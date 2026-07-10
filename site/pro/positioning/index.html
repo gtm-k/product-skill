@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRO: Positioning &amp; GTM — the worked Dunford derivation to a de-risked launch — product-skill</title>
+<meta name="description" content="Derive positioning end-to-end: Dunford's 5 components in sequence, the so-what ladder + DHM/JTBD stress tests, the validation battery, category choice + the chasm, the Moore one-liner + buyer≠user statements, the insight-led two-act sales pitch, JOLT indecision, and launch as risk reduction.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PRO: Positioning & GTM — product-skill">
+<meta property="og:description" content="Dunford 5-component derivation, validation battery, insight-led sales pitch, JOLT, and a de-risked launch plan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  /* ===== page-local: PRO positioning (pn- prefix). No shared-file edits. ===== */
+
+  .pn-load { display:inline-flex; align-items:center; gap:9px; cursor:pointer;
+    font-family:var(--mono); font-size:12px; letter-spacing:.03em; color:var(--on-dark);
+    background:rgba(124,58,237,.16); border:1px solid rgba(167,139,250,.5); border-radius:8px; padding:8px 13px;
+    transition:background .18s ease, border-color .18s ease; }
+  .pn-load:hover { background:rgba(124,58,237,.26); border-color:var(--accent-on-dark); }
+  .pn-load__cmd { color:var(--accent-on-dark); }
+  .pn-load__done { color:var(--fix); }
+
+  .pn-block { background:var(--cream-card); border:1px solid var(--hair); border-radius:var(--radius); padding:24px 26px; color:var(--ink-800); }
+  .ps-band--dark .pn-block { background:#1c1913; border-color:var(--hair-dark); }
+  .pn-block__src { font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
+  .ps-band--dark .pn-block__src { color:var(--accent-on-dark); }
+  .pn-block__name { font-family:var(--serif); font-weight:500; font-size:clamp(20px,2.3vw,26px); line-height:1.12; margin:0 0 12px; }
+  .ps-band--dark .pn-block__name { color:var(--on-dark); }
+  .pn-block__name em { font-style:italic; color:var(--accent); }
+  .ps-band--dark .pn-block__name em { color:var(--accent-on-dark); }
+  .pn-block p { font-size:14.5px; line-height:1.6; color:var(--ink-600); margin:0 0 12px; }
+  .ps-band--dark .pn-block p { color:var(--on-dark-70); }
+  .pn-block p:last-child { margin-bottom:0; }
+  .pn-block b { color:var(--ink-800); font-weight:600; }
+  .ps-band--dark .pn-block b { color:var(--on-dark); }
+  .pn-block .m { font-family:var(--mono); font-size:13px; color:var(--ink-800); }
+  .ps-band--dark .pn-block .m { color:var(--on-dark); }
+  .pn-blocks { display:flex; flex-direction:column; gap:20px; }
+
+  /* tables */
+  .pn-tablewrap { overflow-x:auto; border:1px solid var(--hair); border-radius:var(--radius); background:var(--cream-card); margin:6px 0 0; }
+  .ps-band--dark .pn-tablewrap { border-color:var(--hair-dark); background:#1c1913; }
+  .pn-table { border-collapse:collapse; width:100%; min-width:600px; }
+  .pn-table th, .pn-table td { text-align:left; vertical-align:top; padding:12px 16px; border-top:1px solid var(--hair); font-size:13px; line-height:1.45; }
+  .ps-band--dark .pn-table th, .ps-band--dark .pn-table td { border-top-color:var(--hair-dark); }
+  .pn-table thead th { border-top:0; font-family:var(--mono); font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-400); font-weight:400; }
+  .ps-band--dark .pn-table thead th { color:var(--on-dark-55); }
+  .pn-table tbody th { font-family:var(--serif); font-weight:500; font-size:15px; color:var(--ink-800); }
+  .ps-band--dark .pn-table tbody th { color:var(--on-dark); }
+  .pn-table td { color:var(--ink-600); }
+  .ps-band--dark .pn-table td { color:var(--on-dark-70); }
+  .pn-table td b, .pn-table th b { color:var(--ink-800); }
+  .ps-band--dark .pn-table td b { color:var(--on-dark); }
+  .pn-pass { color:var(--fix); font-weight:600; }
+  .pn-fail { color:var(--tell); font-weight:600; }
+
+  /* progressive disclosure */
+  .pn-more { margin-top:10px; border-top:1px solid var(--hair); padding-top:12px; }
+  .ps-band--dark .pn-more { border-top-color:var(--hair-dark); }
+  .pn-more > summary { cursor:pointer; font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-deep); list-style:none; display:inline-flex; align-items:center; gap:8px; }
+  .ps-band--dark .pn-more > summary { color:var(--accent-on-dark); }
+  .pn-more > summary::-webkit-details-marker { display:none; }
+  .pn-more > summary::before { content:"+"; font-size:14px; width:16px; height:16px; border:1px solid rgba(124,58,237,.4); border-radius:4px; display:grid; place-items:center; }
+  .ps-band--dark .pn-more > summary::before { border-color:rgba(167,139,250,.5); }
+  .pn-more[open] > summary::before { content:"−"; }
+  .pn-more[open] > summary { margin-bottom:10px; }
+
+  /* Derivation ladder (hero signature) */
+  .pn-ladder { display:flex; flex-direction:column; gap:0; }
+  .pn-rung { border:1px solid var(--hair-dark); border-radius:10px; padding:16px 20px; background:rgba(240,235,224,.03); display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start; }
+  .pn-rung + .pn-rung { margin-top:26px; position:relative; }
+  .pn-rung + .pn-rung::before { content:"↓ feeds"; position:absolute; top:-21px; left:34px; font-family:var(--mono); font-size:10px; letter-spacing:.06em; color:var(--accent-on-dark); }
+  .pn-rung__n { width:30px; height:30px; border-radius:8px; background:var(--accent); color:#fff; font-family:var(--mono); font-size:14px; display:grid; place-items:center; }
+  .pn-rung__step { font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-on-dark); }
+  .pn-rung__t { font-family:var(--serif); font-size:clamp(17px,2vw,21px); color:var(--on-dark); margin:2px 0 5px; }
+  .pn-rung__w { font-size:13.5px; line-height:1.5; color:var(--on-dark-70); margin:0; }
+  .pn-rung__w b { color:var(--on-dark); }
+  .pn-rung--cat { border-color:rgba(167,139,250,.55); background:rgba(124,58,237,.12); }
+
+  /* ownership 3-col */
+  .pn-owns { display:grid; gap:14px; grid-template-columns:repeat(3,1fr); }
+  @media (max-width:720px){ .pn-owns{grid-template-columns:1fr;} }
+  .pn-own { border:1px solid var(--hair); border-radius:var(--radius); padding:18px 18px; background:var(--cream-card); border-top:3px solid var(--accent); }
+  .pn-own__t { font-family:var(--serif); font-size:19px; margin:0 0 2px; color:var(--ink-800); }
+  .pn-own__o { font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-deep); }
+  .pn-own__d { font-size:13.5px; line-height:1.5; color:var(--ink-600); margin:8px 0 0; }
+
+  /* so-what ladder */
+  .pn-sowhat { display:flex; flex-direction:column; gap:8px; }
+  .pn-sw { display:flex; align-items:center; gap:12px; font-size:14px; color:var(--ink-600); }
+  .pn-sw__q { font-family:var(--mono); font-size:11px; color:var(--accent-deep); white-space:nowrap; }
+  .pn-sw__v { background:var(--paper); border:1px solid var(--hair); border-radius:6px; padding:8px 12px; flex:1; }
+  .pn-sw--end .pn-sw__v { border-left:3px solid var(--fix); color:var(--ink-800); font-weight:500; }
+
+  /* Moore template fill-in */
+  .pn-tmpl { font-family:var(--serif); font-size:clamp(17px,2.1vw,22px); line-height:1.55; color:var(--ink-800);
+    background:var(--paper); border:1px solid var(--hair); border-left:3px solid var(--accent); border-radius:0 6px 6px 0; padding:18px 22px; margin:4px 0 14px; }
+  .pn-tmpl .slot { color:var(--accent-deep); font-style:italic; }
+  .ps-band--dark .pn-tmpl { background:rgba(240,235,224,.05); color:var(--on-dark); border-color:var(--hair-dark); border-left-color:var(--accent-on-dark); }
+  .ps-band--dark .pn-tmpl .slot { color:var(--accent-on-dark); }
+
+  /* two-act pitch arc */
+  .pn-arc { display:grid; gap:16px; }
+  .pn-act { border:1px solid var(--hair-dark); border-radius:10px; padding:18px 20px; background:rgba(240,235,224,.03); }
+  .pn-act__label { font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-on-dark); margin:0 0 12px; }
+  .pn-steps { display:flex; flex-direction:column; gap:10px; }
+  .pn-pstep { display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start; }
+  .pn-pstep__n { width:24px; height:24px; border-radius:6px; background:rgba(124,58,237,.2); border:1px solid rgba(167,139,250,.5); color:var(--accent-on-dark); font-family:var(--mono); font-size:12px; display:grid; place-items:center; }
+  .pn-pstep__t { font-size:14px; line-height:1.5; color:var(--on-dark-70); margin:0; }
+  .pn-pstep__t b { color:var(--on-dark); }
+
+  /* JOLT 4-card + gauge */
+  .pn-jolt { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+  .pn-jcard { border:1px solid var(--hair); border-radius:var(--radius); padding:16px 16px; background:var(--cream-card); border-left:3px solid var(--accent); }
+  .pn-jcard__l { font-family:var(--serif); font-size:22px; color:var(--accent-deep); line-height:1; }
+  .pn-jcard__t { font-family:var(--serif); font-size:17px; margin:4px 0 4px; color:var(--ink-800); }
+  .pn-jcard p { font-size:13px; line-height:1.45; color:var(--ink-600); margin:0; }
+  .pn-gaugebox { display:flex; align-items:center; gap:20px; flex-wrap:wrap; border:1px solid rgba(168,68,44,.4); background:rgba(168,68,44,.06); border-radius:var(--radius); padding:18px 22px; }
+  .pn-gaugebox__v { font-family:var(--serif); font-size:clamp(40px,6vw,58px); color:var(--tell); line-height:1; }
+  .pn-gaugebox__t { font-size:14px; line-height:1.5; color:var(--ink-600); margin:0; flex:1 1 260px; }
+  .pn-gaugebox__t b { color:var(--ink-800); }
+
+  /* chasm curve */
+  .pn-chasm { width:100%; height:auto; }
+  .pn-chasm .curve { fill:rgba(124,58,237,.10); stroke:var(--accent); stroke-width:2; }
+  .pn-chasm .gap { stroke:var(--tell); stroke-width:2; stroke-dasharray:5 4; }
+  .pn-chasm .lab { font-family:var(--mono); font-size:11px; fill:var(--ink-600); }
+  .pn-chasm .lab-gap { font-family:var(--mono); font-size:11px; fill:var(--tell); }
+
+  /* timeline */
+  .pn-time { display:grid; gap:14px; grid-template-columns:repeat(3,1fr); }
+  @media (max-width:720px){ .pn-time{grid-template-columns:1fr;} }
+  .pn-phase { border:1px solid var(--hair-dark); border-radius:var(--radius); padding:18px 18px; background:rgba(240,235,224,.03); border-top:3px solid var(--accent); }
+  .pn-phase__w { font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-on-dark); }
+  .pn-phase__t { font-family:var(--serif); font-size:19px; margin:3px 0 6px; color:var(--on-dark); }
+  .pn-phase p { font-size:13px; line-height:1.5; color:var(--on-dark-70); margin:0; }
+
+  /* gates */
+  .pn-gates { display:grid; gap:12px; grid-template-columns:repeat(3,1fr); }
+  @media (max-width:640px){ .pn-gates{grid-template-columns:1fr;} }
+  .pn-gate { border:1px solid var(--hair-dark); border-radius:var(--radius); padding:16px; text-align:center; background:rgba(240,235,224,.03); }
+  .pn-gate__t { font-family:var(--serif); font-size:18px; color:var(--on-dark); margin:0 0 4px; }
+  .pn-gate p { font-size:12.5px; line-height:1.4; color:var(--on-dark-70); margin:0; }
+
+  /* checklist code */
+  .pn-check { font-family:var(--mono); font-size:12.5px; line-height:1.75; color:var(--on-dark);
+    background:rgba(240,235,224,.05); border:1px solid var(--hair-dark); border-left:3px solid var(--accent-on-dark);
+    border-radius:0 6px 6px 0; padding:16px 18px; margin:6px 0 0; overflow-x:auto; white-space:pre-wrap; }
+  .pn-check .fill { color:#e0906f; }
+
+  /* mechanisms */
+  .pn-mechs { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+  .pn-mech { border:1px solid var(--hair); border-radius:var(--radius); padding:18px 18px; background:var(--cream-card); }
+  .pn-mech__t { font-family:var(--serif); font-size:18px; margin:0 0 6px; color:var(--ink-800); }
+  .pn-mech p { font-size:13px; line-height:1.5; color:var(--ink-600); margin:0; }
+  .pn-mech p b { color:var(--ink-800); }
+
+  .pn-illus { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent-deep); border:1px dashed rgba(124,58,237,.5); border-radius:30px; padding:3px 9px; }
+  .ps-band--dark .pn-illus { color:var(--accent-on-dark); border-color:rgba(167,139,250,.5); }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Start</span>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../index.html" aria-current="page">PRO</a>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Templates</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Tools</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Reference</span>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#ownership" data-target="Ownership"><span class="ps-rail__label">Ownership</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#derive" data-target="Derive"><span class="ps-rail__label">Derive</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#validate" data-target="Validate"><span class="ps-rail__label">Validate</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#category" data-target="Category"><span class="ps-rail__label">Category</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#statement" data-target="Statement"><span class="ps-rail__label">Statement</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#pitch" data-target="Pitch"><span class="ps-rail__label">Pitch &amp; JOLT</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#launch" data-target="Launch"><span class="ps-rail__label">Launch</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#sustain" data-target="Sustain"><span class="ps-rail__label">Sustain</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">PRO</a><span class="ps-crumb__sep">/</span>
+        <span>Positioning &amp; GTM</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--accent);"></span>PRO module</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>PRO · Positioning &amp; GTM</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Default positioning is an accident of history — the job is to <em>choose</em> the frame that makes your value obvious.</h1>
+      <p class="ps-hero__sub" data-reveal>Derive the five components in sequence, each feeding the next. Reversing it — starting from the category you wish you were in — is how teams end up positioned against a market that doesn't want them. Worked here on a metrics product default-positioned as "yet another BI dashboard tool." <span class="pn-illus" style="margin-left:4px;">illustrative</span></p>
+
+      <div style="margin-top:22px;" data-reveal>
+        <button class="pn-load" type="button" data-copy="Load PRO: positioning" aria-label="Copy the command: Load PRO positioning">
+          <span aria-hidden="true">⧉</span><span>Copy&nbsp;<span class="pn-load__cmd">Load PRO: positioning</span></span>
+        </button>
+      </div>
+
+      <!-- Signature: the 5-component derivation ladder -->
+      <div class="ps-stage" data-reveal>
+        <p class="ps-kicker" style="color:var(--accent-on-dark);margin-bottom:16px;">Dunford's 5 components · derive in order, each feeds the next</p>
+        <div class="pn-ladder" data-stagger>
+          <div class="pn-rung">
+            <span class="pn-rung__n">1</span>
+            <div><span class="pn-rung__step">Competitive alternatives</span>
+              <p class="pn-rung__t">What they use if you don't exist</p>
+              <p class="pn-rung__w">Tableau / Looker head-to-head, <b>and "do nothing"</b> — analysts hand-write SQL per request, metric definitions live in 40 conflicting dashboards. The status quo is the real incumbent.</p></div>
+          </div>
+          <div class="pn-rung">
+            <span class="pn-rung__n">2</span>
+            <div><span class="pn-rung__step">Unique attributes</span>
+              <p class="pn-rung__t">Capabilities the alternatives lack</p>
+              <p class="pn-rung__w">Metric definitions are <b>git-versioned, code-reviewed, and compiled to one semantic layer</b> every tool queries. No BI tool does this. (A specific mechanism — "easier to use" is not unique.)</p></div>
+          </div>
+          <div class="pn-rung">
+            <span class="pn-rung__n">3</span>
+            <div><span class="pn-rung__step">Value</span>
+              <p class="pn-rung__t">What those attributes let them do</p>
+              <p class="pn-rung__w"><b>Consistent, governed numbers</b> — "revenue" means the same thing in every dashboard, board deck, and Slack message; ends the "whose number is right?" fire drill; audit-ready.</p></div>
+          </div>
+          <div class="pn-rung">
+            <span class="pn-rung__n">4</span>
+            <div><span class="pn-rung__step">Best-fit customers</span>
+              <p class="pn-rung__t">Who cares most about that value</p>
+              <p class="pn-rung__w">Mid-to-large data teams (<b>≥5 analysts</b>, illustrative) where <b>conflicting metrics already caused a visible, expensive mistake</b>. NOT the solo analyst at a 10-person startup — no pain yet.</p></div>
+          </div>
+          <div class="pn-rung pn-rung--cat">
+            <span class="pn-rung__n">5</span>
+            <div><span class="pn-rung__step">Market category</span>
+              <p class="pn-rung__t">The frame that makes the value obvious</p>
+              <p class="pn-rung__w">Reframe from "BI dashboard tool" (where git-versioning reads as a quirky checkbox) to <b>"metrics / semantic governance layer"</b> — a frame where versioned definitions are the whole point. Same product, opposite win rate.</p></div>
+          </div>
+        </div>
+        <p class="ps-stage__cap">The category choice (step 5) is where the work pays off — but you can only reach it by deriving 1→4 first.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OWNERSHIP / CORE ===== -->
+  <section class="ps-band ps-band--cream2" id="ownership" data-screen-label="Ownership">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Section 1 · deliberate, not inherited</p>
+        <h2 class="ps-h2" data-reveal>Positioning ≠ messaging ≠ narrative.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Misnaming positioning as "a tagline problem" sends you to copywriting when the frame itself is wrong. Three distinct jobs, three owners.</p>
+      </div>
+
+      <div class="pn-owns" data-stagger data-stagger="scale" style="margin-bottom:32px;">
+        <div class="pn-own">
+          <p class="pn-own__o">PM owns</p>
+          <p class="pn-own__t">Positioning</p>
+          <p class="pn-own__d">What it <b>IS</b> and for whom. The frame of reference — this whole module.</p>
+        </div>
+        <div class="pn-own">
+          <p class="pn-own__o">Marketing owns</p>
+          <p class="pn-own__t">Messaging</p>
+          <p class="pn-own__d">How to <b>say</b> it. The words that carry the positioning to market.</p>
+        </div>
+        <div class="pn-own">
+          <p class="pn-own__o">Sales owns</p>
+          <p class="pn-own__t">Narrative</p>
+          <p class="pn-own__d">How to <b>tell</b> it in context — the pitch shaped for the deal in the room.</p>
+        </div>
+      </div>
+
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">Choose the frame</span>
+          <p class="ps-take__t">Positioning is a choice, not a description.</p>
+          <p class="ps-take__b">You named the product against the alternatives that existed the week you started, and never revisited it. Pre-PMF, treat the statement as a living hypothesis you test in sales calls — not a monument you defend.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">Derive in order</span>
+          <p class="ps-take__t">Each component feeds the next.</p>
+          <p class="ps-take__b">Alternatives → attributes → value → best-fit → category. Fail a validation test and the component <em>above</em> it is wrong — re-derive, don't patch the words.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">The real enemy</span>
+          <p class="ps-take__t">Indecision, not a rival.</p>
+          <p class="ps-take__b">40–60% of B2B deals end in no-decision. A sharp frame reduces the buyer's fear of messing up — position against the <b>status quo</b>, not only competitors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DERIVE: so-what ladder + DHM ===== -->
+  <section class="ps-band ps-band--cream" id="derive" data-screen-label="Derive">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Section 3 · attributes → value</p>
+        <h2 class="ps-h2" data-reveal>Ladder each attribute up to something a buyer would pay for.</h2>
+      </div>
+
+      <div class="pn-blocks" data-stagger>
+        <article class="pn-block">
+          <p class="pn-block__src">April Dunford · the "so what?" ladder</p>
+          <h3 class="pn-block__name">The "so what?" ladder</h3>
+          <p>Ask "so what?" of each unique attribute until you land on a business outcome, not a feature:</p>
+          <div class="pn-sowhat" style="margin-bottom:12px;">
+            <div class="pn-sw"><span class="pn-sw__q">attribute</span><span class="pn-sw__v">git-versioned metric definitions</span></div>
+            <div class="pn-sw"><span class="pn-sw__q">so what?</span><span class="pn-sw__v">numbers can't silently diverge</span></div>
+            <div class="pn-sw"><span class="pn-sw__q">so what?</span><span class="pn-sw__v">board / finance trust the same source</span></div>
+            <div class="pn-sw pn-sw--end"><span class="pn-sw__q">the value</span><span class="pn-sw__v">that's what they'd pay for — stop laddering</span></div>
+          </div>
+          <p><b>Stop laddering</b> when the next "so what?" is a business outcome, not a feature.</p>
+        </article>
+
+        <article class="pn-block">
+          <p class="pn-block__src">Gibson Biddle (DHM) · Christensen (JTBD)</p>
+          <h3 class="pn-block__name">Stress-test the frame</h3>
+          <p><b>DHM hard-to-copy test:</b> a differentiator a competitor can ship next quarter is a <b>feature, not positioning</b>. Ask: does it make customers <b>D</b>elighted, is it <b>H</b>ard to copy, is it <b>M</b>argin-enhancing? Position on attributes that survive a rival's roadmap.</p>
+          <div class="pn-tmpl" style="font-size:16px;"><b style="font-family:var(--sans);">JTBD job-story:</b> When <span class="slot">[situation]</span>, I want to <span class="slot">[motivation]</span>, so I can <span class="slot">[outcome]</span>.</div>
+          <p><b>Sell what's on the truck:</b> position the product you <b>ship today</b>, not the roadmap. AI capability is increasingly <em>table stakes</em> — frame on shipped value; address roadmap on the roadmap, not in the pitch.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VALIDATE ===== -->
+  <section class="ps-band ps-band--cream2" id="validate" data-screen-label="Validate">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Section 4 · the validation battery</p>
+        <h2 class="ps-h2" data-reveal>A frame that reads well to <em>you</em> is worthless.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Run all three falsification tests before you lock the frame (Dunford). Fail any → the component above it is wrong; go back, don't patch the words.</p>
+      </div>
+
+      <div class="pn-tablewrap" data-reveal>
+        <table class="pn-table">
+          <thead><tr><th>Test</th><th>How to run it</th><th>Pass / Fail signal</th></tr></thead>
+          <tbody>
+            <tr>
+              <th>Customer-mirror</th>
+              <td>Read the value statement to 5–8 best-fit customers cold. Ask them to describe, in <em>their</em> words, what it does and who it's for.</td>
+              <td><span class="pn-pass">Pass:</span> they echo your value (often better than you wrote it). <span class="pn-fail">Fail:</span> they reach for the old category ("oh, a dashboard thing") → your category didn't land.</td>
+            </tr>
+            <tr>
+              <th>Substitutability swap-test</th>
+              <td>Swap your product name for the top competitor's in the statement. Re-read.</td>
+              <td><span class="pn-pass">Pass:</span> it now reads <em>false</em> (the differentiator is yours alone). <span class="pn-fail">Fail:</span> still reads true → you described the category. <b>Most generic positioning dies here.</b></td>
+            </tr>
+            <tr>
+              <th>Durability</th>
+              <td>War-game the next 2–3 competitor moves and the next model / tech shift. Does the frame survive them?</td>
+              <td><span class="pn-pass">Pass:</span> the differentiator is structural / hard-to-copy (DHM). <span class="pn-fail">Fail:</span> a rival or base-model upgrade neutralizes it next quarter → it's a feature; re-derive.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="max-width:64ch;margin:16px 0 0;font-size:14px;color:var(--ink-600);" data-reveal><b>Worked swap-test:</b> "Tableau compiles every metric from one code-reviewed source" reads <span class="pn-fail">false</span> → the attribute is genuinely ours. <b>Cadence:</b> re-run customer-mirror every quarter and after any major competitor launch — positioning rots silently as the market moves around you.</p>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORY ===== -->
+  <section class="ps-band ps-band--dark" id="category" data-screen-label="Category">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Section 5 · pick the category</p>
+        <h2 class="ps-h2" data-reveal>Take the cheapest frame your differentiation can actually win in.</h2>
+      </div>
+
+      <div class="pn-tablewrap" data-reveal style="margin-bottom:24px;">
+        <table class="pn-table">
+          <thead><tr><th>Strategy</th><th>What it is</th><th>Cost / when to pick it</th></tr></thead>
+          <tbody>
+            <tr><th>Head-to-head</th><td>Win an existing market <em>as defined</em></td><td><b>Cheapest demand</b> (buyers already shopping) — pick when you can out-execute incumbents on their own terms. Don't pick if your edge is invisible in their feature-compare grid.</td></tr>
+            <tr><th>Big-fish-small-pond</th><td>Sub-segment a market you can dominate</td><td><b>Best default for challengers</b> — own a niche convincingly, then widen. Pick when a clear sub-segment feels your value most.</td></tr>
+            <tr><th>Create-a-new-game</th><td>Define a new category</td><td><b>Highest cost</b> — you must build the demand and educate the buyer. Pick ONLY when no frame fits AND you can fund years of education. <b>Most "new category" plays should have been big-fish.</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pn-block" data-reveal>
+        <p class="pn-block__src">Geoffrey Moore · beachhead &amp; the chasm</p>
+        <h3 class="pn-block__name">Crossing the chasm needs a beachhead</h3>
+        <div style="overflow-x:auto;margin:6px 0 14px;">
+        <svg class="pn-chasm" viewBox="0 0 640 220" width="640" role="img" aria-label="Adoption curve with a gap between early adopters and the early majority. Early adopters buy vision; early majority buys references. A beachhead segment sits at the start of the early majority.">
+          <path class="curve" d="M40,190 C 120,190 150,70 250,55 C 300,48 320,120 340,120 L 340,190 Z"/>
+          <path class="curve" d="M360,190 C 420,120 470,40 540,36 C 600,33 610,120 610,190 Z"/>
+          <line class="gap" x1="350" y1="30" x2="350" y2="200"/>
+          <text class="lab" x="150" y="210" text-anchor="middle">Early adopters — buy vision</text>
+          <text class="lab-gap" x="350" y="20" text-anchor="middle">the chasm</text>
+          <text class="lab" x="500" y="210" text-anchor="middle">Early majority — buy references</text>
+          <text class="lab" x="372" y="132" fill="#a78bfa" font-size="10">beachhead</text>
+        </svg>
+        </div>
+        <p>Crossing from early adopters (buy vision) to the early majority (buy references) requires a <b>beachhead</b>: one narrow segment you dominate completely before expanding. <b>Do not spread thin pre-chasm</b> — the early majority wants a safe, proven choice for <em>their</em> exact use case, not a flexible tool for everyone.</p>
+        <details class="pn-more">
+          <summary>Pick the beachhead — the three criteria</summary>
+          <ul style="margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.7;color:var(--on-dark-70);">
+            <li><b>(a)</b> a compelling reason to buy <em>now</em>,</li>
+            <li><b>(b)</b> a <b>whole product</b> you can actually complete for them,</li>
+            <li><b>(c)</b> <b>word-of-mouth density</b> — they talk to each other.</li>
+          </ul>
+          <p style="margin-top:12px;">Our worked example sits between big-fish ("governance layer for data teams") and create-a-new-game ("metrics layer") — pick big-fish first unless you can fund category education.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATEMENT ===== -->
+  <section class="ps-band ps-band--cream" id="statement" data-screen-label="Statement">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Section 6 · the one-line statement</p>
+        <h2 class="ps-h2" data-reveal>The alignment artifact — not the pitch.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The single-sentence output of the derivation, in Moore's template.</p>
+      </div>
+
+      <div class="pn-block" data-reveal style="margin-bottom:20px;">
+        <div class="pn-tmpl">For <span class="slot">[best-fit segment]</span> who <span class="slot">[need / JTBD]</span>, <span class="slot">[product]</span> is a <span class="slot">[market category]</span> that <span class="slot">[single most important benefit / value]</span>. Unlike <span class="slot">[primary alternative — incl. status quo]</span>, our product <span class="slot">[the differentiating attribute that delivers the benefit]</span>.</div>
+        <p><b>Filled (worked):</b> "For data teams who can't trust that 'revenue' means the same thing twice, [Product] is a metrics governance layer that gives every dashboard one audited, version-controlled definition. Unlike BI tools bolted onto ad-hoc SQL, our product compiles every metric from one code-reviewed source."</p>
+      </div>
+
+      <div class="ps-sechead" style="margin-bottom:18px;">
+        <p class="ps-eyebrow" data-reveal>When buyer ≠ user (PLG / bottom-up B2B)</p>
+        <h3 class="ps-h3" data-reveal style="max-width:36ch;">Write two coherent statements — one adopts, one buys.</h3>
+      </div>
+      <div class="pn-tablewrap" data-reveal>
+        <table class="pn-table">
+          <thead><tr><th></th><th>End-user statement (drives adoption)</th><th>Economic-buyer statement (drives purchase)</th></tr></thead>
+          <tbody>
+            <tr><th>Cares about</th><td>getting the job done today, low friction</td><td>ROI, risk reduction, governance, total cost</td></tr>
+            <tr><th>Lands on</th><td>the product (in-app, docs, free tier)</td><td>the sales deck, security review, the order form</td></tr>
+            <tr><th>Value frame</th><td>"ship a trustworthy metric in minutes — no waiting on the data team"</td><td>"end the 'whose number is right?' fire drill org-wide; audit-ready governance, fewer board-deck errors"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="max-width:66ch;margin:16px 0 0;font-size:14px;color:var(--ink-600);" data-reveal><b>Failure mode:</b> a bottom-up product that only writes the user statement gets viral adoption and then <b>stalls at procurement</b> because no one armed the buyer's ROI case (and vice versa: an ROI-only frame gets shelfware). <b>Pressure-test each</b> — hostile read, real alternative incl. status quo, benefit not feature, target narrow enough to fall in love — then run the §4 battery on it.</p>
+    </div>
+  </section>
+
+  <!-- ===== PITCH + JOLT ===== -->
+  <section class="ps-band ps-band--cream2" id="pitch" data-screen-label="Pitch">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Section 7 · the sales pitch build</p>
+        <h2 class="ps-h2" data-reveal>Insight-led, not product-led. Lead with the insight, never the company.</h2>
+        <p class="ps-lead ps-measure" data-reveal>A two-act arc: <b>setup</b> reframes the buying criteria toward your strengths; <b>follow-through</b> shows your product satisfying the criteria you just reset.</p>
+      </div>
+
+      <div class="pn-arc" data-stagger style="margin-bottom:34px;">
+        <div class="pn-act">
+          <p class="pn-act__label">Act 1 · Setup — reset the buying criteria</p>
+          <div class="pn-steps">
+            <div class="pn-pstep"><span class="pn-pstep__n">1</span><p class="pn-pstep__t"><b>Insight / setup</b> — the non-obvious truth about the buyer's problem. "Every team you query trusts a different 'revenue' number, and you only find out in the board meeting." If they nod, you've reframed the criteria.</p></div>
+            <div class="pn-pstep"><span class="pn-pstep__n">2</span><p class="pn-pstep__t"><b>Alternatives &amp; their inherent tradeoffs</b> — name the options <em>including status quo</em>, and the structural weakness each carries. Be fair; fairness earns trust.</p></div>
+            <div class="pn-pstep"><span class="pn-pstep__n">3</span><p class="pn-pstep__t"><b>"The way we see it" — perfect-world criteria</b> — the 3–4 things a perfect solution would do, <b>stacked toward what only you deliver</b> (governed AND self-serve AND auditable).</p></div>
+          </div>
+        </div>
+        <div class="pn-act">
+          <p class="pn-act__label">Act 2 · Follow-through — satisfy them</p>
+          <div class="pn-steps">
+            <div class="pn-pstep"><span class="pn-pstep__n">4</span><p class="pn-pstep__t"><b>Introduce the product</b> — map each capability → a criterion → a value. Not a feature tour; a criteria-satisfaction walk.</p></div>
+            <div class="pn-pstep"><span class="pn-pstep__n">5</span><p class="pn-pstep__t"><b>Proof</b> — references (the early-majority currency), data, a live demo of the exact JTBD. <b>One on-segment reference beats five generic ones.</b></p></div>
+            <div class="pn-pstep"><span class="pn-pstep__n">6</span><p class="pn-pstep__t"><b>The ask + de-risk the decision</b> — the failure mode here is not losing to a rival, it's the deal stalling. That's JOLT ↓</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-sechead" style="margin-bottom:18px;">
+        <p class="ps-eyebrow" data-reveal>Section 8 · the real B2B enemy is indecision</p>
+        <h3 class="ps-h3" data-reveal style="max-width:40ch;">JOLT — beat the fear of messing up.</h3>
+      </div>
+
+      <div class="pn-gaugebox" data-reveal style="margin-bottom:20px;">
+        <span class="pn-gaugebox__v">40–60%</span>
+        <p class="pn-gaugebox__t">of B2B deals end in <b>no-decision</b> — driven by the buyer's <b>FOMU (fear of messing up)</b>, not a competitor. <b>This is the JOLT Effect — Dixon &amp; McKenna, <em>The JOLT Effect</em> — NOT Dunford.</b> Position against the <b>status quo</b>, not only rivals.</p>
+      </div>
+
+      <div class="pn-jolt" data-stagger>
+        <div class="pn-jcard"><span class="pn-jcard__l">J</span><p class="pn-jcard__t">Judge the indecision</p><p>Is the buyer stuck on <em>valuation</em> (is it worth it?) or <em>outcome uncertainty</em> (will it work for us?)? Diagnose before you push.</p></div>
+        <div class="pn-jcard"><span class="pn-jcard__l">O</span><p class="pn-jcard__t">Offer a recommendation</p><p>Don't lay out 12 options and "let them decide" — that <em>increases</em> FOMU. Tell them what you'd choose for their situation, and why.</p></div>
+        <div class="pn-jcard"><span class="pn-jcard__l">L</span><p class="pn-jcard__t">Limit the options</p><p>Narrow the configuration / tier choices; <b>choice overload kills more deals than price.</b></p></div>
+        <div class="pn-jcard"><span class="pn-jcard__l">T</span><p class="pn-jcard__t">Take risk off the table</p><p>Pilots, success guarantees, staged rollouts, opt-out clauses, proof-of-value periods — make "yes" feel safe.</p></div>
+      </div>
+      <p style="max-width:64ch;margin:16px 0 0;font-size:14px;color:var(--ink-600);" data-reveal>A sharp frame <em>reduces</em> FOMU because the buyer can see this is built for <em>their</em> exact situation. Indecision is a positioning symptom as much as a sales one.</p>
+    </div>
+  </section>
+
+  <!-- ===== LAUNCH ===== -->
+  <section class="ps-band ps-band--dark" id="launch" data-screen-label="Launch">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Section 9 · launch = risk reduction, not a date</p>
+        <h2 class="ps-h2" data-reveal>De-risk on three questions — any one unproven and the launch is theater.</h2>
+      </div>
+
+      <div class="pn-gates" data-stagger style="margin-bottom:26px;">
+        <div class="pn-gate"><p class="pn-gate__t">Valuable</p><p>Does it solve a real problem? Evidence, not assertion.</p></div>
+        <div class="pn-gate"><p class="pn-gate__t">Adoptable</p><p>Can users find it and succeed? Onboarding, discoverability.</p></div>
+        <div class="pn-gate"><p class="pn-gate__t">Viable</p><p>Can you support and sustain it? Cost, ops, COGS envelope.</p></div>
+      </div>
+
+      <p class="ps-body" data-reveal style="max-width:64ch;color:var(--on-dark-70);margin:0 0 26px;"><b style="color:var(--on-dark);">Mechanics:</b> feature-flag to a small cohort first → watch real failure modes → widen (no big-bang). Ship a <b style="color:var(--on-dark);">cohesive bundle</b> — related changes as one coherent narrative, not a dribble of half-features.</p>
+
+      <div class="pn-time" data-stagger style="margin-bottom:26px;">
+        <div class="pn-phase"><span class="pn-phase__w">Pre · ~8–12 wk</span><p class="pn-phase__t">Prepare</p><p>Beta, sales/support enablement, <b>pricing + positioning locked</b>, success metrics + guardrails defined, launch tier/config narrowed.</p></div>
+        <div class="pn-phase"><span class="pn-phase__w">Launch</span><p class="pn-phase__t">Coordinate</p><p>Product / marketing / sales / support in sync; <b>internal comms before external</b>; the §6 statement(s) and §7 pitch are the source of truth for all messaging.</p></div>
+        <div class="pn-phase"><span class="pn-phase__w">Post · ~4–8 wk</span><p class="pn-phase__t">Measure</p><p>Adoption + retained-value metrics, iterate, retro.</p></div>
+      </div>
+
+      <div class="pn-block" data-reveal style="margin-bottom:20px;">
+        <p class="pn-block__src">Launch-readiness checklist (fill-in)</p>
+        <div class="pn-check">Valuable: evidence the problem is real + painful = [<span class="fill">____</span>]
+Adoptable: activation path instrumented? discoverability tested? = [<span class="fill">Y/N</span>]
+Viable: support/ops/COGS sustainable at scale? = [<span class="fill">Y/N</span>]
+Positioning passed §4 battery + statement(s) LOCKED (no live edits during launch)? = [<span class="fill">Y/N</span>]
+Buyer-statement + user-statement both armed (if buyer≠user)? = [<span class="fill">Y/N</span>]
+Enablement: sales/support trained on pitch + objections + JOLT de-risk? = [<span class="fill">Y/N</span>]
+Flagged rollout cohort + rollback plan? = [<span class="fill">____</span>]
+Success metric (adoption/retained value, NOT ship-count) + guardrails = [<span class="fill">____</span>]</div>
+      </div>
+
+      <div class="ps-trap" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
+        <div>
+          <p class="ps-trap__label">Optics-velocity trap</p>
+          <p class="ps-trap__body">Ship-count and launch velocity are vanity. A launch nobody adopts moved no outcome — measure <b>adoption and retained value</b>, not the press hit. (For the launch spec itself, the <b>10-section PRD — Kevin Yien (Square), popularized by Lenny Rachitsky, NOT a "ChatPRD standard"</b> — carries the Non-Goals + Narrative sections a launch needs.)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUSTAIN ===== -->
+  <section class="ps-band ps-band--cream" id="sustain" data-screen-label="Sustain">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Section 10 · keep positioning alive</p>
+        <h2 class="ps-h2" data-reveal>Institutionalize it, or it rots between sprints.</h2>
+      </div>
+
+      <div class="pn-mechs" data-stagger style="margin-bottom:24px;">
+        <div class="pn-mech">
+          <p class="pn-mech__t">Monthly PM↔Sales sync</p>
+          <p>Sales brings <b>top-5 loss reasons + top-5 customer requests</b>; PM shares upcoming releases + positioning guidance. This loop catches drift (and §4 customer-mirror failures) before they become a rewrite.</p>
+        </div>
+        <div class="pn-mech">
+          <p class="pn-mech__t">Customer-committed roadmap gate</p>
+          <p>When Sales promises a feature to close a deal, gate on <b>(1) strategy fit, (2) how many other customers need it, (3) true cost incl. maintenance</b> — separate customer-funded builds from the roadmap.</p>
+        </div>
+        <div class="pn-mech">
+          <p class="pn-mech__t">Deal-breaker escalation</p>
+          <p>When the CRO escalates, make opportunity cost visible: "Here's what we'd deprioritize to do this; want that trade?" Score <b>one-off-vs-generalizable × deal value vs maintenance/opp-cost × reversibility</b> → build / yes-with-conditions / no-with-alternative.</p>
+        </div>
+        <div class="pn-mech">
+          <p class="pn-mech__t">Aumayr split (mature orgs)</p>
+          <p><b>Strategic PM</b> owns market strategy, pricing, positioning; <b>Operational PM</b> owns backlog and delivery — don't let positioning become an afterthought squeezed between sprints.</p>
+        </div>
+      </div>
+
+      <div class="ps-trap" data-reveal style="border-color:rgba(168,68,44,.4);background:rgba(168,68,44,.06);">
+        <span class="ps-trap__icon" aria-hidden="true" style="background:var(--tell);">§</span>
+        <div>
+          <p class="ps-trap__label" style="color:var(--tell);">Regulatory gate</p>
+          <p class="ps-trap__body">In fintech / healthcare, claims in positioning and launch copy are <b>compliance-gated</b> (substantiation, fair-balance, adverse-action rules) — legal review is a mandatory launch gate, and an unsubstantiated benefit claim can block the launch outright.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../guide/gtm/index.html">
+          <span class="ps-rel__kick">Field Guide · base</span>
+          <p class="ps-rel__name">Go-to-market — the base layer</p>
+          <p class="ps-rel__desc">The pointers this module works out in full: positioning, launch as risk reduction, and the sales-narrative split. Start there, load this for the derivation and pitch.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../pricing/index.html">
+          <span class="ps-rel__kick">PRO · sibling</span>
+          <p class="ps-rel__name">Pricing &amp; Packaging</p>
+          <p class="ps-rel__desc">Pre-launch, pricing and positioning lock together (§9). Bimodal PSM curves also reveal the hidden segments you'd tier — and position — against.</p>
+          <span class="ps-rel__arrow">Open module &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../ai-evals/index.html">
+          <span class="ps-rel__kick">PRO · sibling</span>
+          <p class="ps-rel__name">AI Products &amp; Evals</p>
+          <p class="ps-rel__desc">The launch's "Viable" gate is the cost/COGS envelope; shadow-mode + kill-switch is the same de-risking discipline the eval module operationalizes.</p>
+          <span class="ps-rel__arrow">Open module &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+<script>
+  (function () {
+    var btns = document.querySelectorAll("[data-copy]");
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        var text = b.getAttribute("data-copy") || "";
+        function done() {
+          var slot = b.querySelector("span:last-child");
+          if (!slot) return;
+          var prev = slot.innerHTML;
+          slot.innerHTML = '<span class="pn-load__done">Copied ✓</span>';
+          setTimeout(function () { slot.innerHTML = prev; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else { fallback(); }
+        function fallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text; ta.setAttribute("readonly", "");
+            ta.style.position = "absolute"; ta.style.left = "-9999px";
+            document.body.appendChild(ta); ta.select();
+            document.execCommand("copy"); document.body.removeChild(ta); done();
+          } catch (e) {}
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
