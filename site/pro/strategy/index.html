@@ -783,8 +783,12 @@
   }
   function copy(text){
     if(navigator.clipboard && navigator.clipboard.writeText){
-      return navigator.clipboard.writeText(text);
+      // fall through to the legacy path if the API rejects (e.g. permission denied)
+      return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
     }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text){
     return new Promise(function(res, rej){
       try{
         var ta = document.createElement('textarea');
