@@ -46,6 +46,11 @@
     border: 1px dashed rgba(124,58,237,.5); border-radius: 30px; padding: 4px 12px; margin-top: 6px; }
   .pg-pro::before { content: "→"; }
   .ps-band--dark .pg-pro { color: var(--accent-on-dark); }
+  /* Load-PRO copy button (the hero chip only; cross-link chips stay spans) */
+  .pg-pro--copy { cursor: pointer; text-align: left; white-space: normal; line-height: 1.35; -webkit-appearance: none; appearance: none; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+  .pg-pro--copy:focus-visible { outline: 2px solid var(--accent-on-dark); outline-offset: 3px; }
+  .pg-pro--copy.is-copied { color: #7fd8b8; background: rgba(47,111,94,.16); border-style: solid; border-color: rgba(127,216,184,.55); }
+  .pg-pro--copy.is-copied::before { content: "✓"; }
 
   /* progressive-disclosure details */
   .pg-more { margin-top: 10px; border-top: 1px solid var(--hair); padding-top: 12px; }
@@ -83,12 +88,12 @@
   .pg-fbar:nth-child(3) { width: 66%; }
   .pg-fbar:nth-child(4) { width: 50%; }
   .pg-fbar:nth-child(5) { width: 36%; background: rgba(168,68,44,.20); border-color: rgba(168,68,44,.5); }
-  .pg-fleak { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--tell); margin: 10px 0 0; }
+  .pg-fleak { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: #e08a72; margin: 10px 0 0; } /* on-dark-safe tell text (≥4.5:1); --tell stays for borders/swatches */
   /* loop ring */
   .pg-loop { margin: auto auto 0; position: relative; width: 100%; max-width: 210px; }
   .pg-loop svg { width: 100%; height: auto; display: block; }
   .pg-loop__node { font-family: var(--mono); font-size: 9.5px; fill: var(--on-dark); letter-spacing: .02em; }
-  .pg-loop__cap { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--fix); margin: 10px 0 0; text-align: center; }
+  .pg-loop__cap { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: #7fd8b8; margin: 10px 0 0; text-align: center; } /* on-dark-safe fix text (≥4.5:1) */
   .pg-vs__mid { display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--accent-on-dark); }
 
   /* worked-value callout */
@@ -148,7 +153,7 @@
   .pg-lval { font-family: var(--mono); font-size: 11.5px; color: var(--on-dark-70); }
   .pg-lval b { color: var(--on-dark); }
   .pg-lverdict { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; text-align: right; }
-  .pg-lrow--pass .pg-lverdict, .pg-lrow--cut .pg-lverdict { color: var(--fix); }
+  .pg-lrow--pass .pg-lverdict, .pg-lrow--cut .pg-lverdict { color: #7fd8b8; } /* on-dark-safe fix text (≥4.5:1) on pass/cut row bgs */
   .pg-lrow--fail .pg-lverdict { color: var(--on-dark-55); }
   .pg-lcut-label { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-on-dark); }
   .pg-lkey { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--on-dark-55); }
@@ -243,7 +248,7 @@
       <h1 class="ps-hero__oneliner" data-reveal>Instrument the <em>loop</em>; report the funnel as its cross-section.</h1>
       <p class="ps-hero__sub" data-reveal>The worked depth behind §Growth and §Metrics: the gain math for viral, engagement and monetization loops, hybrid-PLG sequencing, and the experiment discipline — OEC, multiplicity correction, marketplace interference, novelty — with every number carried through. All figures illustrative / point-in-time; re-derive on your own data.</p>
 
-      <p style="margin-top:22px;" data-reveal><span class="pg-pro">Load PRO: growth — paste the module when a PM hits loop math or an at-risk experiment</span></p>
+      <p style="margin-top:22px;" data-reveal><button type="button" class="pg-pro pg-pro--copy" data-copy-pro data-copy="Load PRO: growth&#10;Paste from: pro/growth.md" aria-label="Copy the Load PRO: growth command and its paste path to the clipboard"><span data-copy-label>Load PRO: growth — paste the module when a PM hits loop math or an at-risk experiment</span></button><span class="ps-visually-hidden" role="status" aria-live="polite" data-copy-live></span></p>
 
       <!-- Signature diagram: funnel vs loop -->
       <div class="ps-stage" data-reveal>
@@ -656,5 +661,47 @@
 <script src="../../assets/vendor/gsap.min.js"></script>
 <script src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../../assets/site.js"></script>
+<script>
+/* page-local: Load-PRO copy button (no shared-file edits) */
+(function(){
+  var btn = document.querySelector('[data-copy-pro]');
+  if(!btn) return;
+  var label = btn.querySelector('[data-copy-label]');
+  var live = document.querySelector('[data-copy-live]');
+  var original = label ? label.textContent : '';
+  var timer;
+  function reset(){
+    if(label) label.textContent = original;
+    btn.classList.remove('is-copied');
+    if(live) live.textContent = '';
+  }
+  function flip(ok){
+    if(label) label.textContent = ok ? 'Copied' : 'Press to copy again';
+    btn.classList.toggle('is-copied', ok);
+    if(live) live.textContent = ok ? 'Load PRO command copied to clipboard' : 'Copy failed — try again';
+    clearTimeout(timer);
+    timer = setTimeout(reset, 1900);
+  }
+  function copy(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? res() : rej();
+      } catch(e){ rej(e); }
+    });
+  }
+  btn.addEventListener('click', function(){
+    copy(btn.getAttribute('data-copy') || '').then(function(){ flip(true); }, function(){ flip(false); });
+  });
+})();
+</script>
 </body>
 </html>

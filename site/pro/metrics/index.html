@@ -44,6 +44,11 @@
     border: 1px dashed rgba(124,58,237,.5); border-radius: 30px; padding: 4px 12px; margin-top: 6px; }
   .pm-pro::before { content: "→"; }
   .ps-band--dark .pm-pro { color: var(--accent-on-dark); }
+  /* Load-PRO copy button (the hero chip only; cross-link chips stay spans) */
+  .pm-pro--copy { cursor: pointer; text-align: left; white-space: normal; line-height: 1.35; -webkit-appearance: none; appearance: none; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+  .pm-pro--copy:focus-visible { outline: 2px solid var(--accent-on-dark); outline-offset: 3px; }
+  .pm-pro--copy.is-copied { color: #7fd8b8; background: rgba(47,111,94,.16); border-style: solid; border-color: rgba(127,216,184,.55); }
+  .pm-pro--copy.is-copied::before { content: "✓"; }
 
   .pm-more { margin-top: 10px; border-top: 1px solid var(--hair); padding-top: 12px; }
   .pm-more > summary { cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
@@ -191,7 +196,7 @@
       <h1 class="ps-hero__oneliner" data-reveal>Factor the value moment into <em>movable</em> inputs — each with the guardrail that catches it being gamed.</h1>
       <p class="ps-hero__sub" data-reveal>The worked depth behind §Metrics: a North-Star input tree, growth accounting, HEART, NRR vs OMTM, agent outcome metrics, and the two "value trees" — L.E.K.'s driver tornado and the MIT R&D-portfolio ratios. All ~/band numbers are directional / point-in-time; verify against your own data.</p>
 
-      <p style="margin-top:22px;" data-reveal><span class="pm-pro">Load PRO: metrics — paste the module when building a North-Star tree, a retention model, or auditing a metric that "looks up"</span></p>
+      <p style="margin-top:22px;" data-reveal><button type="button" class="pm-pro pm-pro--copy" data-copy-pro data-copy="Load PRO: metrics&#10;Paste from: pro/metrics.md" aria-label="Copy the Load PRO: metrics command and its paste path to the clipboard"><span data-copy-label>Load PRO: metrics — paste the module when building a North-Star tree, a retention model, or auditing a metric that "looks up"</span></button><span class="ps-visually-hidden" role="status" aria-live="polite" data-copy-live></span></p>
 
       <div class="ps-stage" data-reveal>
         <div class="pm-tree" data-stagger>
@@ -610,5 +615,47 @@
 <script src="../../assets/vendor/gsap.min.js"></script>
 <script src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../../assets/site.js"></script>
+<script>
+/* page-local: Load-PRO copy button (no shared-file edits) */
+(function(){
+  var btn = document.querySelector('[data-copy-pro]');
+  if(!btn) return;
+  var label = btn.querySelector('[data-copy-label]');
+  var live = document.querySelector('[data-copy-live]');
+  var original = label ? label.textContent : '';
+  var timer;
+  function reset(){
+    if(label) label.textContent = original;
+    btn.classList.remove('is-copied');
+    if(live) live.textContent = '';
+  }
+  function flip(ok){
+    if(label) label.textContent = ok ? 'Copied' : 'Press to copy again';
+    btn.classList.toggle('is-copied', ok);
+    if(live) live.textContent = ok ? 'Load PRO command copied to clipboard' : 'Copy failed — try again';
+    clearTimeout(timer);
+    timer = setTimeout(reset, 1900);
+  }
+  function copy(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? res() : rej();
+      } catch(e){ rej(e); }
+    });
+  }
+  btn.addEventListener('click', function(){
+    copy(btn.getAttribute('data-copy') || '').then(function(){ flip(true); }, function(){ flip(false); });
+  });
+})();
+</script>
 </body>
 </html>

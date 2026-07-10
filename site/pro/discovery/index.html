@@ -44,6 +44,11 @@
     border: 1px dashed rgba(124,58,237,.5); border-radius: 30px; padding: 4px 12px; margin-top: 6px; }
   .pd-pro::before { content: "→"; }
   .ps-band--dark .pd-pro { color: var(--accent-on-dark); }
+  /* Load-PRO copy button (the hero chip only; cross-link chips stay spans) */
+  .pd-pro--copy { cursor: pointer; text-align: left; white-space: normal; line-height: 1.35; -webkit-appearance: none; appearance: none; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+  .pd-pro--copy:focus-visible { outline: 2px solid var(--accent-on-dark); outline-offset: 3px; }
+  .pd-pro--copy.is-copied { color: #7fd8b8; background: rgba(47,111,94,.16); border-style: solid; border-color: rgba(127,216,184,.55); }
+  .pd-pro--copy.is-copied::before { content: "✓"; }
 
   .pd-more { margin-top: 10px; border-top: 1px solid var(--hair); padding-top: 12px; }
   .pd-more > summary { cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
@@ -207,7 +212,7 @@
       <h1 class="ps-hero__oneliner" data-reveal>Every node ladders to the one above it; every <em>leaf</em> is a test, not a feature.</h1>
       <p class="ps-hero__sub" data-reveal>The worked depth behind §Discovery: templates, scripts and decision bars you paste and fill — a verbatim interview guide, a populated Opportunity Solution Tree, riskiest-first assumption testing, and the QFD House of Quality. All numbers illustrative unless a source is named.</p>
 
-      <p style="margin-top:22px;" data-reveal><span class="pd-pro">Load PRO: discovery — paste the module when writing an interview guide, building an OST, or designing a build/no-build test</span></p>
+      <p style="margin-top:22px;" data-reveal><button type="button" class="pd-pro pd-pro--copy" data-copy-pro data-copy="Load PRO: discovery&#10;Paste from: pro/discovery.md" aria-label="Copy the Load PRO: discovery command and its paste path to the clipboard"><span data-copy-label>Load PRO: discovery — paste the module when writing an interview guide, building an OST, or designing a build/no-build test</span></button><span class="ps-visually-hidden" role="status" aria-live="polite" data-copy-live></span></p>
 
       <div class="ps-stage" data-reveal>
         <div class="pd-ost" data-stagger>
@@ -602,5 +607,47 @@
 <script src="../../assets/vendor/gsap.min.js"></script>
 <script src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../../assets/site.js"></script>
+<script>
+/* page-local: Load-PRO copy button (no shared-file edits) */
+(function(){
+  var btn = document.querySelector('[data-copy-pro]');
+  if(!btn) return;
+  var label = btn.querySelector('[data-copy-label]');
+  var live = document.querySelector('[data-copy-live]');
+  var original = label ? label.textContent : '';
+  var timer;
+  function reset(){
+    if(label) label.textContent = original;
+    btn.classList.remove('is-copied');
+    if(live) live.textContent = '';
+  }
+  function flip(ok){
+    if(label) label.textContent = ok ? 'Copied' : 'Press to copy again';
+    btn.classList.toggle('is-copied', ok);
+    if(live) live.textContent = ok ? 'Load PRO command copied to clipboard' : 'Copy failed — try again';
+    clearTimeout(timer);
+    timer = setTimeout(reset, 1900);
+  }
+  function copy(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? res() : rej();
+      } catch(e){ rej(e); }
+    });
+  }
+  btn.addEventListener('click', function(){
+    copy(btn.getAttribute('data-copy') || '').then(function(){ flip(true); }, function(){ flip(false); });
+  });
+})();
+</script>
 </body>
 </html>

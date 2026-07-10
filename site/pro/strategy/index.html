@@ -46,6 +46,11 @@
     border: 1px dashed rgba(124,58,237,.5); border-radius: 30px; padding: 4px 12px; margin-top: 6px; }
   .ps4-pro::before { content: "→"; }
   .ps-band--dark .ps4-pro { color: var(--accent-on-dark); }
+  /* Load-PRO copy button (the hero chip only; cross-link chips stay spans) */
+  .ps4-pro--copy { cursor: pointer; text-align: left; white-space: normal; line-height: 1.35; -webkit-appearance: none; appearance: none; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+  .ps4-pro--copy:focus-visible { outline: 2px solid var(--accent-on-dark); outline-offset: 3px; }
+  .ps4-pro--copy.is-copied { color: #7fd8b8; background: rgba(47,111,94,.16); border-style: solid; border-color: rgba(127,216,184,.55); }
+  .ps4-pro--copy.is-copied::before { content: "✓"; }
 
   .ps4-more { margin-top: 10px; border-top: 1px solid var(--hair); padding-top: 12px; }
   .ps4-more > summary { cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
@@ -108,6 +113,10 @@
   .ps4-gauge__ring svg { width: 100%; height: 100%; }
   .ps4-gauge__val { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 26px; color: var(--on-dark); }
   .ps4-gauge__cap { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--on-dark-55); margin: 10px 0 0; }
+  .ps4-gauge__cap b { color: var(--on-dark); }
+  /* loud label so the gauges don't read as market/community metrics */
+  .ps4-gaugehead { font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.2; color: var(--on-dark); margin: 16px 0 4px; }
+  .ps4-gaugesub { font-size: 13px; line-height: 1.5; color: var(--on-dark-70); margin: 0 0 12px; }
   @media (max-width: 560px) { .ps4-gauges { grid-template-columns: 1fr; } .ps4-gauge__ring { width: 96px; height: 96px; } }
 
   /* ===== CM waterfall ===== */
@@ -193,7 +202,7 @@
       <h1 class="ps-hero__oneliner" data-reveal>More open isn't more value — tune to the point you can still <em>govern and capture</em>.</h1>
       <p class="ps-hero__sub" data-reveal>The deepest module: strategy documents, portfolio allocation, product-family architecture, multi-sided platform economics, and portfolio evolution. Nineteen worked frameworks, each headline-first with the depth folded behind a toggle. All numbers illustrative / point-in-time unless a source is named.</p>
 
-      <p style="margin-top:22px;" data-reveal><span class="ps4-pro">Load PRO: strategy — paste the module when writing a strategy doc, pricing a platform, or hitting RICE breaking on interdependence</span></p>
+      <p style="margin-top:22px;" data-reveal><button type="button" class="ps4-pro ps4-pro--copy" data-copy-pro data-copy="Load PRO: strategy&#10;Paste from: pro/strategy.md" aria-label="Copy the Load PRO: strategy command and its paste path to the clipboard"><span data-copy-label>Load PRO: strategy — paste the module when writing a strategy doc, pricing a platform, or hitting RICE breaking on interdependence</span></button><span class="ps-visually-hidden" role="status" aria-live="polite" data-copy-live></span></p>
 
       <div class="ps-stage" data-reveal>
         <div class="ps4-arc" role="img" aria-label="An inverted-U curve: external innovation you can govern and capture rises as interfaces open from internal to supply-chain to ecosystem, peaks, then falls as opening further crowds out complementor incentive.">
@@ -382,7 +391,7 @@
         <article class="ps4-block">
           <span class="ps4-block__idx">§5</span>
           <p class="ps4-block__src">Build–Partner–Buy · partner cascade: Caetano &amp; Amaral 2013</p>
-          <h3 class="ps4-block__name">Build–Partner–Buy — market-entry scoring matrix</h3>
+          <h3 class="ps4-block__name">Build–Partner–Buy: the weighted matrix</h3>
           <p>For a new capability needed to enter a market/segment. Score each option 1–5 per criterion, weight to your context, pick the max. [weights illustrative]</p>
           <div class="ps4-tablewrap">
             <table class="ps4-table">
@@ -447,15 +456,16 @@
           <h3 class="ps4-block__name">Commonality vs distinctiveness — divergence, levers &amp; the PCI gauge</h3>
           <p><b>The core failure — divergence:</b> a family realizes LESS commonality than planned, and it <em>erodes over time</em> unless governed. The first/lead variant pays the shared-platform investment while later variants reap the benefit — so scoring only variant 1's ROI makes the platform look unjustified.</p>
 
-          <p class="ps4-clustercount" style="margin:14px 0 8px;">Product Line Commonality Index — score only the non-differentiating components</p>
-          <div class="ps4-gauges" role="img" aria-label="PCI gauges from the paper's Walkman teardown: Sony 87.0, Radio Shack 43.5, RCA 38.4.">
+          <h4 class="ps4-gaugehead">Commonality index (PCI) — how much your variants really share</h4>
+          <p class="ps4-gaugesub">A 0–100 score over the non-differentiating components only: higher = more parts reused across the product line.</p>
+          <div class="ps4-gauges" role="img" aria-label="Product Line Commonality Index, a 0–100 commonality score, from the paper's Walkman teardown: Sony 87.0, Radio Shack 43.5, RCA 38.4.">
             <div class="ps4-gauge">
               <p class="ps4-gauge__name">Sony</p>
               <div class="ps4-gauge__ring">
                 <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(240,235,224,.14)" stroke-width="3.4"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="#a78bfa" stroke-width="3.4" stroke-dasharray="87 100" stroke-linecap="round" transform="rotate(-90 18 18)"></circle></svg>
                 <span class="ps4-gauge__val">87.0</span>
               </div>
-              <p class="ps4-gauge__cap">shared ~87% of non-diff parts</p>
+              <p class="ps4-gauge__cap"><b>PCI 87.0 / 100</b> commonality — shared ~87% of non-diff parts</p>
             </div>
             <div class="ps4-gauge">
               <p class="ps4-gauge__name">Radio Shack</p>
@@ -463,7 +473,7 @@
                 <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(240,235,224,.14)" stroke-width="3.4"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="#7c3aed" stroke-width="3.4" stroke-dasharray="43.5 100" stroke-linecap="round" transform="rotate(-90 18 18)"></circle></svg>
                 <span class="ps4-gauge__val">43.5</span>
               </div>
-              <p class="ps4-gauge__cap">across a ~$27–90 range</p>
+              <p class="ps4-gauge__cap"><b>PCI 43.5 / 100</b> commonality — across a ~$27–90 range</p>
             </div>
             <div class="ps4-gauge">
               <p class="ps4-gauge__name">RCA</p>
@@ -471,7 +481,7 @@
                 <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(240,235,224,.14)" stroke-width="3.4"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="#a8442c" stroke-width="3.4" stroke-dasharray="38.4 100" stroke-linecap="round" transform="rotate(-90 18 18)"></circle></svg>
                 <span class="ps4-gauge__val">38.4</span>
               </div>
-              <p class="ps4-gauge__cap">low sharing = architecture drift</p>
+              <p class="ps4-gauge__cap"><b>PCI 38.4 / 100</b> commonality — low sharing = drift</p>
             </div>
           </div>
           <p class="ps4-formula">PCI = [Σ(ni·f1·f2·f3) − Σ(<b>1/ni²</b>)] / [(P·N) − Σ(<b>1/ni²</b>)] × 100</p>
@@ -750,5 +760,47 @@
 <script src="../../assets/vendor/gsap.min.js"></script>
 <script src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../../assets/site.js"></script>
+<script>
+/* page-local: Load-PRO copy button (no shared-file edits) */
+(function(){
+  var btn = document.querySelector('[data-copy-pro]');
+  if(!btn) return;
+  var label = btn.querySelector('[data-copy-label]');
+  var live = document.querySelector('[data-copy-live]');
+  var original = label ? label.textContent : '';
+  var timer;
+  function reset(){
+    if(label) label.textContent = original;
+    btn.classList.remove('is-copied');
+    if(live) live.textContent = '';
+  }
+  function flip(ok){
+    if(label) label.textContent = ok ? 'Copied' : 'Press to copy again';
+    btn.classList.toggle('is-copied', ok);
+    if(live) live.textContent = ok ? 'Load PRO command copied to clipboard' : 'Copy failed — try again';
+    clearTimeout(timer);
+    timer = setTimeout(reset, 1900);
+  }
+  function copy(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? res() : rej();
+      } catch(e){ rej(e); }
+    });
+  }
+  btn.addEventListener('click', function(){
+    copy(btn.getAttribute('data-copy') || '').then(function(){ flip(true); }, function(){ flip(false); });
+  });
+})();
+</script>
 </body>
 </html>
