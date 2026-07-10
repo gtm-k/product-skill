@@ -114,8 +114,8 @@
   .pp-tri__lab--final { color:var(--on-dark); }
   .pp-tri__lab--peak { color:var(--accent-on-dark); }
   .pp-tri__lab--peak .v { color:var(--accent-on-dark); }
-  .pp-tri__lab--ceil { color:var(--fix); }
-  .pp-tri__lab--ceil .v { color:var(--fix); }
+  .pp-tri__lab--ceil { color:#6fbf9f; }
+  .pp-tri__lab--ceil .v { color:#6fbf9f; }
   .pp-tri__lab--band { color:var(--on-dark-55); }
   .pp-tri__lab--band .v { color:var(--on-dark-70); }
   .pp-triwrap { overflow-x:auto; }
@@ -168,7 +168,7 @@
   .pp-gauge__bar { position:relative; flex:1 1 240px; height:26px; border-radius:14px; background:rgba(240,235,224,.10); border:1px solid var(--hair-dark); overflow:hidden; }
   .pp-gauge__fill { position:absolute; left:0; top:0; bottom:0; width:86%; background:linear-gradient(90deg, rgba(47,111,94,.5), rgba(47,111,94,.85)); }
   .pp-gauge__floor { position:absolute; top:-6px; bottom:-6px; left:70%; width:2px; background:var(--tell); }
-  .pp-gauge__floorlab { position:absolute; left:70%; top:-22px; transform:translateX(-50%); font-family:var(--mono); font-size:10px; color:var(--tell); white-space:nowrap; }
+  .pp-gauge__floorlab { position:absolute; left:70%; top:-22px; transform:translateX(-50%); font-family:var(--mono); font-size:10px; color:#e0906f; white-space:nowrap; }
   .pp-gauge__val { font-family:var(--serif); font-size:34px; color:var(--fix); line-height:1; }
   .ps-band--dark .pp-gauge__val { color:#6fbf9f; }
 
@@ -606,7 +606,7 @@
         </article>
 
         <article class="pp-block" style="border-left:3px solid var(--tell);">
-          <h3 class="pp-block__name" style="color:var(--tell)!important;">The margin-inversion trap</h3>
+          <h3 class="pp-block__name" style="color:var(--on-dark)!important;">The margin-inversion trap</h3>
           <p>Pure outcome pricing <b>inverts margin</b> the moment model cost &gt; price captured — a hard task that needs <b>6 retries</b>, or a model-price / usage spike, can make a "win" lose money per call.</p>
           <p><b>Mitigations:</b> a per-outcome <b>cost ceiling / circuit-breaker</b>, a retry cap, a <b>hybrid floor</b> (small platform fee + usage), and <b>re-pricing rights</b> on model-cost change. Hold the envelope as a <em>live guardrail</em>, not a launch-day assumption.</p>
           <div class="pp-formula" style="border-left-color:var(--accent-on-dark);">Metric stack: quality (eval pass-rate) → experience (resolved-without-handoff) → <b>unit economics (cost per <em>successful</em> task, margin envelope)</b>. Delight that loses money per call doesn't ship.</div>
