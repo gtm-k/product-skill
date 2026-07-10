@@ -418,5 +418,41 @@
     "oneliner": "KR1-3 baseline→target+confidence, a guardrail slot, Key Initiatives = the bets NOT the results.",
     "tags": "okr objective key results guardrail initiatives cutler",
     "url": "templates/#okr"
+  },
+  {
+    "name": "Tools & calculators",
+    "oneliner": "Five live PM instruments you can run in the browser — RICE, positioning, EVC pricing, blind-spot check, task router.",
+    "tags": "tools calculators interactive rice evc positioning blind-spot router",
+    "url": "tools/"
+  },
+  {
+    "name": "RICE scorer",
+    "oneliner": "Rank a backlog by Reach x Impact x Confidence / Effort — with the confidence<50% kill rule.",
+    "tags": "rice prioritization scoring reach impact confidence effort kill rule",
+    "url": "tools/#rice"
+  },
+  {
+    "name": "Positioning statement builder",
+    "oneliner": "Fill the five Dunford components in order; the one-line statement assembles live, then run the substitutability test.",
+    "tags": "positioning dunford gtm statement substitutability",
+    "url": "tools/#positioning"
+  },
+  {
+    "name": "Pricing & EVC calculator",
+    "oneliner": "Economic Value to Customer sets the ceiling; capture ~10-25% and lay out Good/Better/Best tiers.",
+    "tags": "pricing evc economic value customer good better best willingness to pay tiering",
+    "url": "tools/#evc"
+  },
+  {
+    "name": "Blind-spot tagger",
+    "oneliner": "Match the ritual to the stakes — full five-point check for high-stakes calls, one-liner otherwise; writes the decision tag.",
+    "tags": "blind-spot calibration confidence decision tag stakes reversibility",
+    "url": "tools/#blind-spot"
+  },
+  {
+    "name": "Task router",
+    "oneliner": "Say what you're doing; it routes to the one discipline that owns the answer and links into that guide.",
+    "tags": "router task discipline routing navigate",
+    "url": "tools/#router"
   }
 ]
