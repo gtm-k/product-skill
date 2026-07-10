@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRO: Strategy — 19 plays, worked — product-skill</title>
+<meta name="description" content="The deepest module: Strategy Blocks + Aumayr Business Plan (CM waterfall, BEP), Cooper Strategic Buckets, worked RICE-inversion, Build-Partner-Buy + partner cascade, the 8-step platform decision, divergence + PCI + lever menu, Design for Variety (GVI/CI), Rochet-Tirole/Seesaw pricing, winner-take-all, envelopment + openness, cold-start, S-Plan/T-Plan, overshoot + value migration, Ten Types, Aggregate Project Plan, Carr, postponement, and design for changeability.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PRO: Strategy — 19 plays, worked — product-skill">
+<meta property="og:description" content="The worked strategy toolkit across five decisions — documents, allocation, product families, multi-sided platforms, and portfolio evolution.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  /* ===== page-local: PRO strategy (ps4- prefix). No shared-file edits. ===== */
+
+  .ps4-blocks { display: flex; flex-direction: column; gap: 18px; }
+  .ps4-block { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 24px 24px; color: var(--ink-800); }
+  .ps-band--dark .ps4-block { background: #1c1913; border-color: var(--hair-dark); }
+  .ps4-block__idx { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--accent); }
+  .ps-band--dark .ps4-block__idx { color: var(--accent-on-dark); }
+  .ps4-block__src { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-400); margin: 3px 0 8px; }
+  .ps-band--dark .ps4-block__src { color: var(--on-dark-55); }
+  .ps4-block__name { font-family: var(--serif); font-weight: 500; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.14; margin: 0 0 10px; }
+  .ps-band--dark .ps4-block__name { color: var(--on-dark); }
+  .ps4-block__name em { font-style: italic; color: var(--accent); }
+  .ps-band--dark .ps4-block__name em { color: var(--accent-on-dark); }
+  .ps4-block p { font-size: 14px; line-height: 1.58; color: var(--ink-600); margin: 0 0 11px; }
+  .ps-band--dark .ps4-block p { color: var(--on-dark-70); }
+  .ps4-block p:last-child { margin-bottom: 0; }
+  .ps4-block b { color: var(--ink-800); font-weight: 600; }
+  .ps-band--dark .ps4-block b { color: var(--on-dark); }
+  .ps4-block .m { font-family: var(--mono); font-size: 12px; color: var(--ink-800); }
+  .ps-band--dark .ps4-block .m { color: var(--on-dark); }
+  .ps4-note { padding-left: 15px; border-left: 2px solid var(--accent); }
+  .ps4-note--tell { border-left-color: var(--tell); }
+  .ps4-note--fix { border-left-color: var(--fix); }
+
+  .ps4-pro { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: .05em; color: var(--accent-deep); background: rgba(124,58,237,.09);
+    border: 1px dashed rgba(124,58,237,.5); border-radius: 30px; padding: 4px 12px; margin-top: 6px; }
+  .ps4-pro::before { content: "→"; }
+  .ps-band--dark .ps4-pro { color: var(--accent-on-dark); }
+
+  .ps4-more { margin-top: 10px; border-top: 1px solid var(--hair); padding-top: 12px; }
+  .ps4-more > summary { cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--accent-deep); list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+  .ps4-more > summary::-webkit-details-marker { display: none; }
+  .ps4-more > summary::before { content: "+"; font-size: 14px; width: 16px; height: 16px; border: 1px solid rgba(124,58,237,.4);
+    border-radius: 4px; display: grid; place-items: center; }
+  .ps4-more[open] > summary::before { content: "−"; }
+  .ps4-more[open] > summary { margin-bottom: 10px; }
+  .ps-band--dark .ps4-more { border-top-color: var(--hair-dark); }
+  .ps-band--dark .ps4-more > summary { color: var(--accent-on-dark); }
+  .ps-band--dark .ps4-more > summary::before { border-color: rgba(167,139,250,.5); }
+
+  .ps4-formula { font-family: var(--mono); font-size: clamp(12px, 1.6vw, 14.5px); line-height: 1.5;
+    background: var(--paper); border: 1px solid var(--hair); border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0; padding: 12px 15px; margin: 4px 0 12px; color: var(--ink-800); overflow-x: auto; }
+  .ps-band--dark .ps4-formula { background: rgba(124,58,237,.07); border-color: var(--hair-dark); border-left-color: var(--accent-on-dark); color: var(--on-dark); }
+  .ps4-formula b { color: var(--accent-deep); }
+  .ps-band--dark .ps4-formula b { color: var(--accent-on-dark); }
+
+  .ps4-work { background: rgba(124,58,237,.06); border: 1px solid rgba(124,58,237,.28); border-radius: 6px; padding: 12px 15px; margin: 4px 0 11px; }
+  .ps-band--dark .ps4-work { background: rgba(124,58,237,.10); border-color: rgba(167,139,250,.3); }
+  .ps4-work__k { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 6px; }
+  .ps-band--dark .ps4-work__k { color: var(--accent-on-dark); }
+  .ps4-work p { margin: 0; font-size: 13px; line-height: 1.55; }
+
+  .ps4-tablewrap { overflow-x: auto; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--cream-card); margin: 4px 0 8px; }
+  .ps-band--dark .ps4-tablewrap { border-color: var(--hair-dark); background: #1c1913; }
+  .ps4-table { border-collapse: collapse; width: 100%; min-width: 540px; }
+  .ps4-table th, .ps4-table td { text-align: left; vertical-align: top; padding: 10px 13px; border-top: 1px solid var(--hair); font-size: 12.5px; line-height: 1.4; }
+  .ps-band--dark .ps4-table th, .ps-band--dark .ps4-table td { border-top-color: var(--hair-dark); }
+  .ps4-table thead th { border-top: 0; font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--ink-400); font-weight: 400; }
+  .ps-band--dark .ps4-table thead th { color: var(--on-dark-55); }
+  .ps4-table tbody th { font-family: var(--sans); font-weight: 600; color: var(--ink-800); }
+  .ps-band--dark .ps4-table tbody th { color: var(--on-dark); }
+  .ps4-table td { color: var(--ink-600); }
+  .ps-band--dark .ps4-table td { color: var(--on-dark-70); }
+  .ps4-table .num { font-family: var(--mono); font-size: 11.5px; }
+  .ps4-table b { color: var(--ink-800); } .ps-band--dark .ps4-table b { color: var(--on-dark); }
+  .ps4-table .last { color: var(--tell); font-weight: 700; }
+  .ps4-table .first { color: var(--fix); font-weight: 700; }
+  .ps4-table .rice { font-family: var(--mono); font-weight: 700; color: var(--accent-deep); }
+  .ps-band--dark .ps4-table .rice { color: var(--accent-on-dark); }
+
+  /* section eyebrow band-cluster count */
+  .ps4-clustercount { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--accent-deep); }
+  .ps-band--dark .ps4-clustercount { color: var(--accent-on-dark); }
+
+  /* ===== hero signature: openness inverted-U ===== */
+  .ps4-arc { border: 1px solid var(--hair-dark); border-radius: 12px; padding: 22px; background: rgba(240,235,224,.03); }
+  .ps4-arc svg { width: 100%; height: auto; display: block; }
+  .ps4-arc__legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .03em; color: var(--on-dark-55); }
+
+  /* ===== signature: PCI gauge ===== */
+  .ps4-gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 6px 0; }
+  .ps4-gauge { border: 1px solid var(--hair-dark); border-radius: 10px; padding: 16px; text-align: center; background: rgba(240,235,224,.03); }
+  .ps4-gauge__name { font-family: var(--serif); font-size: 17px; color: var(--on-dark); margin: 0 0 10px; }
+  .ps4-gauge__ring { position: relative; width: 108px; height: 108px; margin: 0 auto; }
+  .ps4-gauge__ring svg { width: 100%; height: 100%; }
+  .ps4-gauge__val { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 26px; color: var(--on-dark); }
+  .ps4-gauge__cap { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--on-dark-55); margin: 10px 0 0; }
+  @media (max-width: 560px) { .ps4-gauges { grid-template-columns: 1fr; } .ps4-gauge__ring { width: 96px; height: 96px; } }
+
+  /* ===== CM waterfall ===== */
+  .ps4-wf { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 8px; font-family: var(--mono); font-size: 12.5px; }
+  .ps4-wf__row { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 8px 14px; border-radius: 5px; align-items: center; }
+  .ps4-wf__row--in { background: rgba(240,235,224,.04); color: var(--ink-600); }
+  .ps-band--dark .ps4-wf__row--in { color: var(--on-dark-70); }
+  .ps4-wf__row--sub { background: rgba(124,58,237,.10); color: var(--ink-800); font-weight: 700; }
+  .ps-band--dark .ps4-wf__row--sub { color: var(--on-dark); }
+  .ps4-wf__row--op { background: rgba(47,111,94,.14); color: var(--ink-800); font-weight: 700; }
+  .ps-band--dark .ps4-wf__row--op { color: var(--on-dark); }
+  .ps4-wf__v { font-variant-numeric: tabular-nums; }
+
+  /* mini-grid for 8-step / lists */
+  .ps4-steps { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%,220px),1fr)); margin: 4px 0; }
+  .ps4-mini { border: 1px solid var(--hair); border-radius: 6px; padding: 13px 14px; background: var(--cream-card); color: var(--ink-800); }
+  .ps-band--dark .ps4-mini { background: #1c1913; border-color: var(--hair-dark); }
+  .ps4-mini__n { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--accent); }
+  .ps-band--dark .ps4-mini__n { color: var(--accent-on-dark); }
+  .ps4-mini__t { font-weight: 600; font-size: 13px; margin: 3px 0 4px; }
+  .ps-band--dark .ps4-mini__t { color: var(--on-dark); }
+  .ps4-mini p { font-size: 12px; line-height: 1.45; color: var(--ink-600); margin: 0; }
+  .ps-band--dark .ps4-mini p { color: var(--on-dark-70); }
+
+  @media (max-width: 640px) {
+    .ps4-block { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Start</span>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../index.html" aria-current="page">PRO</a>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Templates</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Tools</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Reference</span>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#documents" data-target="Documents"><span class="ps-rail__label">Documents</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#allocate" data-target="Allocate"><span class="ps-rail__label">Allocate</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#families" data-target="Families"><span class="ps-rail__label">Families</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#networks" data-target="Networks"><span class="ps-rail__label">Platforms</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#portfolio" data-target="Portfolio"><span class="ps-rail__label">Portfolio</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — openness inverted-U ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">PRO</a><span class="ps-crumb__sep">/</span>
+        <span>Strategy</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--accent);"></span>PRO depth</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>PRO: Strategy · 19 plays across five decisions</p>
+      <h1 class="ps-hero__oneliner" data-reveal>More open isn't more value — tune to the point you can still <em>govern and capture</em>.</h1>
+      <p class="ps-hero__sub" data-reveal>The deepest module: strategy documents, portfolio allocation, product-family architecture, multi-sided platform economics, and portfolio evolution. Nineteen worked frameworks, each headline-first with the depth folded behind a toggle. All numbers illustrative / point-in-time unless a source is named.</p>
+
+      <p style="margin-top:22px;" data-reveal><span class="ps4-pro">Load PRO: strategy — paste the module when writing a strategy doc, pricing a platform, or hitting RICE breaking on interdependence</span></p>
+
+      <div class="ps-stage" data-reveal>
+        <div class="ps4-arc" role="img" aria-label="An inverted-U curve: external innovation you can govern and capture rises as interfaces open from internal to supply-chain to ecosystem, peaks, then falls as opening further crowds out complementor incentive.">
+          <svg viewBox="0 0 640 260">
+            <line x1="56" y1="24" x2="56" y2="212" stroke="rgba(240,235,224,.3)"></line>
+            <line x1="56" y1="212" x2="612" y2="212" stroke="rgba(240,235,224,.3)"></line>
+            <text x="20" y="30" font-family="'Space Mono',monospace" font-size="10" fill="rgba(240,235,224,.55)">innovation</text>
+            <text x="20" y="42" font-family="'Space Mono',monospace" font-size="10" fill="rgba(240,235,224,.55)">you capture</text>
+            <!-- x labels -->
+            <text x="90" y="232" font-family="'Space Mono',monospace" font-size="10" fill="rgba(240,235,224,.55)">internal</text>
+            <text x="300" y="232" font-family="'Space Mono',monospace" font-size="10" fill="rgba(240,235,224,.55)" text-anchor="middle">supply-chain</text>
+            <text x="588" y="232" font-family="'Space Mono',monospace" font-size="10" fill="rgba(240,235,224,.55)" text-anchor="end">industry / ecosystem</text>
+            <!-- inverted U -->
+            <path d="M56,196 C180,150 300,58 360,54 C440,49 540,120 612,188" fill="none" stroke="#a78bfa" stroke-width="2.6"></path>
+            <!-- peak -->
+            <line x1="360" y1="40" x2="360" y2="212" stroke="rgba(167,139,250,.4)" stroke-dasharray="4 4"></line>
+            <circle cx="360" cy="54" r="5" fill="#a78bfa"></circle>
+            <text x="372" y="46" font-family="'Space Mono',monospace" font-size="11" fill="#a78bfa">tune to here</text>
+            <text x="372" y="60" font-family="'Space Mono',monospace" font-size="9.5" fill="rgba(240,235,224,.55)">max governable innovation</text>
+            <text x="470" y="150" font-family="'Space Mono',monospace" font-size="9.5" fill="#d97757">opening crowds out</text>
+            <text x="470" y="163" font-family="'Space Mono',monospace" font-size="9.5" fill="#d97757">complementor margin</text>
+          </svg>
+          <div class="ps4-arc__legend"><span>Openness is the governance lever — the multi-sided analog of build-vs-partner-buy (Gawer; Boudreau inverted-U, MODERATE).</span></div>
+        </div>
+        <p class="ps-stage__cap">§11 · Platform openness — more external innovation, but past a point access compresses the incentive to build on you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3 ===== -->
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>Three moves the density is organized around.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Score the uniqueness column.</p>
+          <p class="ps-take__b">A pillar that scores high on value, business and feasibility but low on defensibility is a commodity race. Fund it as table-stakes parity, never as a growth bet. The Hard-to-copy leg is the one teams drop.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">Respect the dependency graph.</p>
+          <p class="ps-take__b">The moment items are interdependent, RICE's independence assumption breaks — the enabler everything depends on ranks dead last. Topologically sort, score the ready set, and re-price the enabler with cost-of-delay.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">Follow the not-good-enough.</p>
+          <p class="ps-take__b">Profit sits at whatever stage still gates performance; as a stage overshoots it modularizes and margin migrates on. Own the underserved interface, outsource the overserved one — never the reverse.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DOCUMENTS (§1–2) ===== -->
+  <section class="ps-band ps-band--cream" id="documents" data-screen-label="Documents">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Decision 1 · <span class="ps4-clustercount">§1–2 · the strategy document</span></p>
+        <h2 class="ps-h2" data-reveal>Two templates: the bet doc and the P&amp;L-owning business plan.</h2>
+      </div>
+
+      <div class="ps4-blocks" data-stagger>
+
+        <!-- §1 Strategy Blocks -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§1</span>
+          <p class="ps4-block__src">Janakiraman, Lenny's 2025 · headline style traces to Lafley &amp; Martin</p>
+          <h3 class="ps4-block__name">Strategy Blocks — full doc template</h3>
+          <p>Funnel discipline first: <span class="m">50–150 raw inputs → cluster to 10–15 → ~3 pillars + explicit non-goals → ~3 HMW → 4-dim bet rubric → 5-phase timeline.</span> Keep small-s (this quarter) and big-S (multi-year) in ONE doc feeding ONE roadmap — never two disconnected plans. Cite as a named framework, not settled canon.</p>
+          <p class="ps4-formula" style="white-space:pre-wrap;"><b>Winning aspiration</b> (the headline — the ASSERTION, not the topic):
+"We will [win X for whom] by [the one unfair thing], so that [outcome] by [when]."
+  ✗ topic: "Improve onboarding"
+  ✓ assertion: "Become the fastest path to first invoice for solo founders
+    — live in &lt;1 day vs the category's 1 week."</p>
+          <p class="ps4-note"><b>Bet rubric — score each pillar 1–5 on 4 dims; uniqueness is the one teams omit.</b> A pillar high on the first three but ≤2 on <b>uniqueness/defensibility</b> is a commodity race — fund only as table-stakes parity, never as a growth bet.</p>
+          <div class="ps4-tablewrap">
+            <table class="ps4-table" style="min-width:460px;">
+              <thead><tr><th scope="col">Pillar</th><th scope="col">Customer value</th><th scope="col">Business value</th><th scope="col">Feasibility/cost</th><th scope="col">Uniqueness/defensibility</th><th scope="col">Σ</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">P1</th><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><b>← do NOT skip this column</b></td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <details class="ps4-more">
+            <summary>Pillars, non-goals, HMW, and the 5-phase rollout</summary>
+            <p><b>Pillars (~3)</b> — each a where-to-play/how-to-win bet, written as a hypothesis: "We believe [action] will result in [outcome], as measured by [metric]." Attach <b>DHM</b> per pillar: Delight / Hard-to-copy / Margin (Biddle). If a pillar has no Hard-to-copy leg, it's a feature — cut or merge it.</p>
+            <p><b>Non-goals [MANDATORY]</b> — "What we're NOT doing this quarter (and why)"; name excluded segments + the cheaper alternative you considered.</p>
+            <p><b>5-phase rollout timeline</b> (phases, not hard dates): 1 Foundation → 2 Prove → 3 Scale → 4 Expand → 5 Defend. Each phase: entry condition · the one metric that graduates it · kill criteria.</p>
+            <span class="ps4-pro">Strategy-doc skeleton → §Templates</span>
+          </details>
+        </article>
+
+        <!-- §2 Aumayr Business Plan -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§2</span>
+          <p class="ps4-block__src">Aumayr, Product Management, Springer 2023</p>
+          <h3 class="ps4-block__name">Aumayr Product Business Plan — the CM waterfall &amp; BEP</h3>
+          <p>Reach for this on <b>B2B-industrial / P&amp;L-owning</b> work where the financial spine matters. Order is fixed: <b>market → positioning → strategy → financials → roadmap → KPIs</b>. The financials are the real "is it worth shipping?" — a multi-level contribution-margin waterfall:</p>
+          <div class="ps4-wf" role="img" aria-label="Contribution-margin waterfall (illustrative): net revenue 100, minus variable COGS 35 gives CM I 65, minus direct product fixed 15 gives CM II 50, minus line/segment fixed 20 gives CM III 30, minus allocated overhead 12 gives operating result 18.">
+            <div class="ps4-wf__row ps4-wf__row--in"><span>Net revenue <span style="opacity:.6;">(illustrative)</span></span><span class="ps4-wf__v">100</span></div>
+            <div class="ps4-wf__row ps4-wf__row--in"><span>− variable product COGS</span><span class="ps4-wf__v">−35</span></div>
+            <div class="ps4-wf__row ps4-wf__row--sub"><span>= CM I (unit margin)</span><span class="ps4-wf__v">65</span></div>
+            <div class="ps4-wf__row ps4-wf__row--in"><span>− direct product fixed (tooling)</span><span class="ps4-wf__v">−15</span></div>
+            <div class="ps4-wf__row ps4-wf__row--sub"><span>= CM II (product margin)</span><span class="ps4-wf__v">50</span></div>
+            <div class="ps4-wf__row ps4-wf__row--in"><span>− line/segment fixed (mktg, support)</span><span class="ps4-wf__v">−20</span></div>
+            <div class="ps4-wf__row ps4-wf__row--sub"><span>= CM III (line margin)</span><span class="ps4-wf__v">30</span></div>
+            <div class="ps4-wf__row ps4-wf__row--in"><span>− allocated overhead</span><span class="ps4-wf__v">−12</span></div>
+            <div class="ps4-wf__row ps4-wf__row--op"><span>= operating result</span><span class="ps4-wf__v">18</span></div>
+          </div>
+          <p class="ps4-formula"><b>Break-even point (BEP)</b> = fixed costs ÷ CM-per-unit → units / $ &nbsp;·&nbsp; <b>Target costing:</b> allowable cost = market price − required margin → design to it</p>
+          <details class="ps4-more">
+            <summary>The full six-section skeleton</summary>
+            <p><b>1. Market</b> — segmentation (geography · demographics · psychographics · behavior · NEEDS · firmographics); sizing bottom-up TAM/SAM/SOM (not top-down %); PESTEL → implications-for-us; Porter applied to ENTRY.</p>
+            <p><b>2. Positioning</b> (Dunford order; "do nothing" is usually competitor #1) — competitive alternatives → unique attributes → value ("so what?") → target segment → category frame → Moore one-liner.</p>
+            <p><b>3. Strategy</b> — where-to-play/how-to-win bets (≤3); Function-Technology matrix whitespace; ABC analysis on revenue AND contribution margin; PLC stage + portfolio age-structure; Type-1 vs Type-2 bets + kill criteria.</p>
+            <p><b>5. Roadmap</b> — outcome-based Now/Next/Later (experiments, not dated promises). <b>6. KPIs</b> — market share by VOLUME and VALUE (a value-share gap = discounting/mix problem); NRR · CM-III trend · BEP progress · CSAT · PLC age-structure.</p>
+          </details>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ALLOCATE (§3–5) ===== -->
+  <section class="ps-band ps-band--cream2" id="allocate" data-screen-label="Allocate">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Decision 2 · <span class="ps4-clustercount">§3–5 · allocate capacity, sequence bets, enter markets</span></p>
+        <h2 class="ps-h2" data-reveal>Allocate before you rank — and stop ranking when items interlock.</h2>
+      </div>
+
+      <div class="ps4-blocks" data-stagger>
+
+        <!-- §3 Cooper -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§3</span>
+          <p class="ps4-block__src">Cooper · Stage-Gate / JPIM</p>
+          <h3 class="ps4-block__name">Cooper Strategic Buckets — allocate, don't rank</h3>
+          <p>Above the backlog you <b>allocate</b> (Perri). Set %-capacity <em>before</em> scoring, rank only <em>within</em> each bucket, and ring-fence the small-bet bucket from the urgent-core default. [bucket %s directional]</p>
+          <div class="ps4-tablewrap">
+            <table class="ps4-table">
+              <thead><tr><th scope="col">Bucket</th><th scope="col">Capacity</th><th scope="col">Rank within by</th><th scope="col">Discipline</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Core (defend/optimize today)</th><td class="num">~60%</td><td>Productivity Index</td><td>the urgent default — cap it, don't let it eat the rest</td></tr>
+                <tr><th scope="row">Growth (adjacent expansion)</th><td class="num">~30%</td><td>Productivity Index</td><td>must clear must-meet gates</td></tr>
+                <tr><th scope="row">New bets (new market/tech, Type-1)</th><td class="num">~10%</td><td>strategic fit + option value</td><td>ring-fenced — starve-proof, or it never ships</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ps4-formula"><b>Productivity Index</b> = NPV ÷ constraining resource (go-forward costs only — sunk costs excluded)</p>
+          <p>Rank within a bucket by PI, not by gut. NewProd-style concept scoring runs ~73–84% pre-Development accuracy (directional). "Stage-Gate" is a trademark.</p>
+        </article>
+
+        <!-- §4 RICE-inversion -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§4</span>
+          <p class="ps4-block__src">Intercom RICE · SAFe/Reinertsen WSJF</p>
+          <h3 class="ps4-block__name">RICE-inversion — worked, where naive RICE breaks on interdependence</h3>
+          <p><span class="m">RICE = Reach × Impact × Confidence ÷ Effort.</span> It assumes items are <b>independent</b>. Marketplace backlog, 5 items; <b>C is shared identity/payments infra that D and E depend on.</b> [all numbers illustrative]</p>
+          <div class="ps4-tablewrap">
+            <table class="ps4-table" style="min-width:600px;">
+              <thead><tr><th scope="col">Item</th><th scope="col">Depends on</th><th scope="col">Reach (k/qtr)</th><th scope="col">Impact</th><th scope="col">Conf</th><th scope="col">Effort (pm)</th><th scope="col">RICE</th><th scope="col">Naive rank</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A Seller onboarding</th><td>—</td><td class="num">40</td><td class="num">1.0</td><td class="num">.80</td><td class="num">4</td><td class="rice">8.0</td><td class="num">4</td></tr>
+                <tr><th scope="row">B Search ranking</th><td>—</td><td class="num">80</td><td class="num">1.0</td><td class="num">.70</td><td class="num">5</td><td class="rice">11.2</td><td class="num">3</td></tr>
+                <tr><th scope="row">C Identity/payments infra</th><td>—</td><td class="num">10</td><td class="num">0.5</td><td class="num">.60</td><td class="num">8</td><td class="rice">0.4</td><td class="num last">5 (last)</td></tr>
+                <tr><th scope="row">D Instant payout</th><td><b>C</b></td><td class="num">30</td><td class="num">2.0</td><td class="num">.70</td><td class="num">3</td><td class="rice">14.0</td><td class="num">2</td></tr>
+                <tr><th scope="row">E Trust badges</th><td><b>C</b></td><td class="num">50</td><td class="num">1.0</td><td class="num">.60</td><td class="num">2</td><td class="rice">15.0</td><td class="num">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ps4-note ps4-note--tell"><b>The break:</b> naive RICE says build <b>E → D → B → A → C</b>. But E and D are <em>blocked on C</em> — that order is physically impossible, and the enabler everything depends on ranks DEAD LAST because its own direct reach is small and effort large. RICE's Effort-in-denominator quietly punishes the big enabling bet; its independence assumption ignores the dependency edge entirely.</p>
+          <details class="ps4-more">
+            <summary>The fix — two moves</summary>
+            <p><b>1. Respect the DAG as a hard constraint</b> — topologically sort, score only the <em>ready</em> set. C is the sole ready prerequisite → it goes first regardless of its score.</p>
+            <p><b>2. Re-score the enabler with WSJF/CD3</b>, where Opportunity-Enablement is an explicit CoD term. <span class="m">CoD = User-Business Value + Time-Criticality + Risk-Reduction/Opportunity-Enablement; WSJF = CoD ÷ Duration.</span> C inherits the value of unblocking D+E (illustrative OE=20 → CoD 33 ÷ dur 8 = <b>4.1</b>, lifting it above A=3.5 and B=3.2 instead of dead last). Then sequence: <b>C first</b>, then highest-WSJF unblocked item.</p>
+            <p>Rule: the moment items are interdependent, strategic, or reach/effort are mostly noise → stop ranking with RICE, score with cost-of-delay and sequence on the dependency graph.</p>
+            <span class="ps4-pro">WSJF/CD3 sequencer + RICE kill rule → §Tools</span>
+          </details>
+        </article>
+
+        <!-- §5 Build-Partner-Buy -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§5</span>
+          <p class="ps4-block__src">Build–Partner–Buy · partner cascade: Caetano &amp; Amaral 2013</p>
+          <h3 class="ps4-block__name">Build–Partner–Buy — market-entry scoring matrix</h3>
+          <p>For a new capability needed to enter a market/segment. Score each option 1–5 per criterion, weight to your context, pick the max. [weights illustrative]</p>
+          <div class="ps4-tablewrap">
+            <table class="ps4-table">
+              <thead><tr><th scope="col">Criterion (weight)</th><th scope="col">Build</th><th scope="col">Partner</th><th scope="col">Buy/Acquire</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Control / ownership (×3)</th><td class="num">5 max control</td><td class="num">2 low control</td><td class="num">4</td></tr>
+                <tr><th scope="row">Speed to market (×3)</th><td class="num">1 slow</td><td class="num">5 fast</td><td class="num">4 fast</td></tr>
+                <tr><th scope="row">Cost / capital (×2)</th><td class="num">3</td><td class="num">4 cheap upfront</td><td class="num">1 costly + integration risk</td></tr>
+                <tr><th scope="row">Strategic fit — CORE? (×3)</th><td class="num">5</td><td class="num">2</td><td class="num">3</td></tr>
+                <tr><th scope="row">Defensibility (Hard-to-copy) (×2)</th><td class="num">5 owned moat</td><td class="num">1 rented</td><td class="num">4 if it adds a real moat</td></tr>
+                <tr><th scope="row">Integration / execution risk (×2)</th><td class="num">3</td><td class="num">4</td><td class="num">1 high</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:11px;"><b>Build</b> when core/differentiating and control &gt; speed (buying a moat, accept the slow clock). <b>Partner</b> when speed &gt; ownership and non-core (fastest, lowest capital — but never rent your differentiator). <b>Buy/Acquire</b> when time-to-market is decisive AND a credible target exists (fast + control, price in integration risk as the #1 failure mode).</p>
+          <p class="ps4-note">Gate the winner with the entry sequence: bottom-up TAM/SAM/SOM → Moore beachhead test → require <b>≥3× Zone-of-Benefit</b> → first-90-day milestones + explicit kill criteria + ring-fenced resources.</p>
+          <details class="ps4-more">
+            <summary>The partner-selection cascade — once you choose 'Partner'</summary>
+            <p>The matrix picks the <em>mode</em>; it's silent on <em>which</em> partner. Cascade partner identification down three roadmap layers (extending Phaal's T-Plan): <b>Market partners</b> (distribute/sell into the segment) · <b>Technology partners</b> (co-develop the capability) · <b>Financial partners</b> (fund the tech project). Prioritise on: confidence/trust · non-competing goals · capacity to pay · prior-collaboration experience · innovation expertise · reputation/honesty · motivation · <b>cultural compatibility</b> (the integration-risk killer the weighted sum hides).</p>
+            <p>Running tech development and product development at <em>different</em> partners in parallel compresses technology-transfer time — but every added partner multiplies integration risk; gate each with explicit kill criteria. <b>MODERATE</b> (single research-group source; B2B / tech-push / open-innovation).</p>
+            <span class="ps4-pro">Build-Partner-Buy weighted matrix → §Tools</span>
+          </details>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAMILIES (§6–8) ===== -->
+  <section class="ps-band ps-band--dark" id="families" data-screen-label="Families">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Decision 3 · <span class="ps4-clustercount">§6–8 · one core, many variants</span></p>
+        <h2 class="ps-h2" data-reveal>Share vs vary — and quantify whether you actually shared.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Every platform trades <b>commonality</b> (cost, speed) against <b>distinctiveness</b> (fit to each segment). The architecture sets that trade; commonality erodes by default unless governed. <span class="ps-chip ps-chip--high" style="margin-left:6px;">HIGH</span></p>
+      </div>
+
+      <div class="ps4-blocks" data-stagger>
+
+        <!-- §6 8-step -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§6</span>
+          <p class="ps4-block__src">Meyer &amp; Lehnerd (1997) · Robertson &amp; Ulrich (1998) · synthesized MIT</p>
+          <h3 class="ps4-block__name">Platform strategy — the 8-step decision, in order</h3>
+          <p>Run the 8 <b>IN ORDER</b> — a teaching synthesis, not a single canonical named framework, so cite the underlying canon.</p>
+          <div class="ps4-steps">
+            <div class="ps4-mini"><span class="ps4-mini__n">1</span><p class="ps4-mini__t">Strategic intent</p><p>cost-savings OR new-markets/revenue — name it; the two imply different sharing</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">2</span><p class="ps4-mini__t">Define market segments</p><p>the segmentation grid: 2 axes (price/perf tier × segment), 4–25 cells</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">3</span><p class="ps4-mini__t">Commonality impact</p><p>does the customer benefit, or is the commonality "hidden" (benefits only the firm)?</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">4</span><p class="ps4-mini__t">Expected customization</p><p>bundled (ladder by tier) vs mix-and-match; express in the customer's need-language</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">5</span><p class="ps4-mini__t">Cost structure</p><p>dev-cost-dominated (software → shared build) or COGS-dominated (hardware → scale)?</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">6</span><p class="ps4-mini__t">Market-variant plan</p><p>place each variant on the grid with a planned volume %</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">7</span><p class="ps4-mini__t">Horizon + stability</p><p>split the STABLE core (plan long) from FAST-refresh modules (short clock)</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">8</span><p class="ps4-mini__t">Sharing strategy</p><p>at what hierarchy level; tag modules common / configurable / unique</p></div>
+          </div>
+        </article>
+
+        <!-- §7 divergence + PCI + levers -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§7</span>
+          <p class="ps4-block__src">Cameron et al. EMJ 2017 · Boas/Cameron/Crawley 2013 · PCI: Kota, Sethuraman &amp; Miller 2000</p>
+          <h3 class="ps4-block__name">Commonality vs distinctiveness — divergence, levers &amp; the PCI gauge</h3>
+          <p><b>The core failure — divergence:</b> a family realizes LESS commonality than planned, and it <em>erodes over time</em> unless governed. The first/lead variant pays the shared-platform investment while later variants reap the benefit — so scoring only variant 1's ROI makes the platform look unjustified.</p>
+
+          <p class="ps4-clustercount" style="margin:14px 0 8px;">Product Line Commonality Index — score only the non-differentiating components</p>
+          <div class="ps4-gauges" role="img" aria-label="PCI gauges from the paper's Walkman teardown: Sony 87.0, Radio Shack 43.5, RCA 38.4.">
+            <div class="ps4-gauge">
+              <p class="ps4-gauge__name">Sony</p>
+              <div class="ps4-gauge__ring">
+                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(240,235,224,.14)" stroke-width="3.4"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="#a78bfa" stroke-width="3.4" stroke-dasharray="87 100" stroke-linecap="round" transform="rotate(-90 18 18)"></circle></svg>
+                <span class="ps4-gauge__val">87.0</span>
+              </div>
+              <p class="ps4-gauge__cap">shared ~87% of non-diff parts</p>
+            </div>
+            <div class="ps4-gauge">
+              <p class="ps4-gauge__name">Radio Shack</p>
+              <div class="ps4-gauge__ring">
+                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(240,235,224,.14)" stroke-width="3.4"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="#7c3aed" stroke-width="3.4" stroke-dasharray="43.5 100" stroke-linecap="round" transform="rotate(-90 18 18)"></circle></svg>
+                <span class="ps4-gauge__val">43.5</span>
+              </div>
+              <p class="ps4-gauge__cap">across a ~$27–90 range</p>
+            </div>
+            <div class="ps4-gauge">
+              <p class="ps4-gauge__name">RCA</p>
+              <div class="ps4-gauge__ring">
+                <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(240,235,224,.14)" stroke-width="3.4"></circle><circle cx="18" cy="18" r="15.9" fill="none" stroke="#a8442c" stroke-width="3.4" stroke-dasharray="38.4 100" stroke-linecap="round" transform="rotate(-90 18 18)"></circle></svg>
+                <span class="ps4-gauge__val">38.4</span>
+              </div>
+              <p class="ps4-gauge__cap">low sharing = architecture drift</p>
+            </div>
+          </div>
+          <p class="ps4-formula">PCI = [Σ(ni·f1·f2·f3) − Σ(<b>1/ni²</b>)] / [(P·N) − Σ(<b>1/ni²</b>)] × 100</p>
+          <p style="font-size:13px;">where <b>ni</b> = models sharing component i · <b>N</b> = models in the family · <b>P</b> = non-differentiating components scored. Three independent factors, each = (most models that share it <em>identically on that dimension</em>) ÷ ni: <b>f1</b> size/shape · <b>f2</b> material/process · <b>f3</b> assembly/fastening. The min-term is <b>1/ni²</b>, not 1/ni — don't drop the square. Low ni = architecture problem; low f1/f2/f3 = needless geometry/material/fastening drift.</p>
+
+          <details class="ps4-more">
+            <summary>The 6 divergence drivers, two penalties &amp; the management-lever menu</summary>
+            <p><b>6 divergence drivers — the last 3 are manager-controllable:</b> market change · learning (the planned premium turns out too costly) · new tech supersedes old interfaces · <b>lifecycle offsets</b> (mature variants resist change) · <b>failure to weigh lifecycle benefits</b> (scoring variant 1 alone) · <b>intentional pursuit of uniqueness</b> (building unique when a capable common part exists).</p>
+            <p><b>Two penalties:</b> <em>commonality risk</em> — a shared part that fails has a broad blast radius; <em>capability penalty</em> — a common part specced to the most-demanding variant over-serves and overcharges the low-end variant.</p>
+            <div class="ps4-tablewrap">
+              <table class="ps4-table"><thead><tr><th scope="col">Type</th><th scope="col">Control</th><th scope="col">Incentive</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Financial</th><td>scope-of-investment eval (count ALL variants); cost allocation; co-investment</td><td>new-part fee (~$7k/part); tax non-common parts; subsidy pool; transfer pricing</td></tr>
+                <tr><th scope="row">Technical</th><td>commonality metric; tag intended-common parts; fixed interfaces; variant-exclusion matrix</td><td>part-proliferation studies; shared reuse database; platform education</td></tr>
+                <tr><th scope="row">Organizational</th><td>a commonality OWNER who sees BOTH cost and savings; module-governance board; design reviews</td><td>commonality target in review/comp; lead-development project; order variants by volume</td></tr>
+              </tbody></table>
+            </div>
+            <p style="margin-top:10px;"><b>Highest-leverage lever</b> (MODERATE — 12 hardware cases): a single <b>commonality owner</b> with visibility to both the upfront investment and the downstream savings. Absent that, every variant optimizes locally and the platform diverges by default. <em>Software:</em> shared services/design systems/monorepos diverge the same way — name an owner who sees both sides of the ledger.</p>
+            <span class="ps4-pro">Renewal-timing pairs with R&amp;D Platform Efficiency E/L → pro §metrics §10</span>
+          </details>
+        </article>
+
+        <!-- §8 Design for Variety -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§8</span>
+          <p class="ps4-block__src">Martin &amp; Ishii, Design for Variety, Res Eng Design 13, 2002</p>
+          <h3 class="ps4-block__name">Design for Variety — isolate what will change (GVI / CI)</h3>
+          <p>Two indices, both built from <em>specification flows</em>: <b>GVI (Generational Variety Index)</b> — estimated redesign effort to meet FUTURE requirements (high-GVI = will change a lot). <b>CI (Coupling Index)</b> — strength of those flows: <b>CI-S (supplying)</b> = specs this part feeds others (changing it forces THEM to change — propagation); <b>CI-R (receiving)</b> = specs this part takes (it must change when THEY do — vulnerability).</p>
+          <p class="ps4-note ps4-note--fix"><b>Standardize</b> the high-redesign-cost component you want to carry across generations: drive its GVI <em>and</em> CI-R toward zero → the durable platform core.</p>
+          <p class="ps4-note ps4-note--tell"><b>Modularize / decouple</b> the high-CI-S <em>and</em> high-GVI parts: put the volatile, high-propagation pieces behind a STABLE INTERFACE so they vary without cascading into the core.</p>
+          <p><b>Reusable heuristic:</b> predict what must vary (GVI), then isolate it behind a fixed interface (kill the coupling). A CI-R-vs-GVI plot (bubble size = CI-S) ranks where to focus. <em>Software:</em> the fast-changing surface (prompts, models, ranking, UI) sits behind a stable contract; the core domain model stays put. <b>HIGH</b> on the indices; blind spot: GVI is an <em>estimate</em> — misjudge what varies and you standardize the wrong core.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NETWORKS (§9–12) ===== -->
+  <section class="ps-band ps-band--cream" id="networks" data-screen-label="Networks">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Decision 4 · <span class="ps4-clustercount">§9–12 · multi-sided platform economics</span></p>
+        <h2 class="ps-h2" data-reveal>Price the sides, win (or share) the market, survive envelopment, ignite the cold start.</h2>
+      </div>
+
+      <div class="ps4-blocks" data-stagger>
+
+        <!-- §9 pricing -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§9</span>
+          <p class="ps4-block__src">Eisenmann/Parker/Van Alstyne HBR 2006 · Rochet &amp; Tirole RAND 2006</p>
+          <h3 class="ps4-block__name">Multi-sided pricing — which side to subsidize, and the Seesaw</h3>
+          <p>A platform prices <em>per side</em>, not per product. One side is the <b>subsidy side</b> (at/below cost — sometimes free — to build volume); the other is the <b>money side</b> (pays a premium for access). Adobe Acrobat Reader is free (~500M readers) while producers pay (~$299); consoles subsidize gamers (hardware at/below cost) and charge developers a per-title royalty.</p>
+          <p class="ps4-clustercount" style="margin-bottom:6px;">Four factors decide which side to subsidize (HBR 2006)</p>
+          <div class="ps4-steps">
+            <div class="ps4-mini"><span class="ps4-mini__n">1</span><p class="ps4-mini__t">Price sensitivity</p><p>subsidize the more price-sensitive side; charge the side that values access more</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">2</span><p class="ps4-mini__t">Quality sensitivity</p><p>counterintuitive: <b>charge the side that SUPPLIES quality</b>, subsidize the side that DEMANDS it — the charge is a filter</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">3</span><p class="ps4-mini__t">Same-side effects</p><p>seed density where a side attracts its own kind; where it repels (sellers fear rivals), consider marquee exclusivity</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">4</span><p class="ps4-mini__t">Output cost</p><p>a giveaway is safe only when each subsidy-side user costs ~$0 — prove money-side WTP before subsidizing a physical good</p></div>
+          </div>
+          <details class="ps4-more">
+            <summary>Rochet–Tirole formal core — the Seesaw &amp; opportunity-cost pricing</summary>
+            <p><b>First confirm two-sidedness</b> (Definition 1, p.648): the market is two-sided only if volume changes when you <b>reallocate</b> the total price across sides <em>holding the total constant</em>; if volume depends only on the level, it's one-sided — stop.</p>
+            <p>Then price each side against <b>opportunity cost, not marginal cost</b>: a transaction's true cost on side i is <span class="m">c − pj</span>, so the Lerner rule becomes <span class="m">(pi − (c − pj))/pi = 1/ηi</span> — and when <span class="m">pj &gt; c</span>, opportunity cost is <em>negative</em>, so side i can rationally be priced <b>below cost or rebated</b>.</p>
+            <p><b>Seesaw Principle (p.659):</b> whatever lets you charge more on one side is also a reason to <em>cut</em> the other — never price the sides independently. <b>Prop 2 (p.663):</b> under posted-price/asymmetric info, subsidize usage below cost (<span class="m">a* &lt; c</span>) and monetize access; under symmetric info, pass cost through (<span class="m">a* = c</span>).</p>
+            <p class="ps4-note ps4-note--tell"><b>Appropriability caution (multi-homing):</b> a subsidy is wasted if the side you subsidize can reach a <em>rival's</em> money side instead of yours. Confirm your money side is appropriable before subsidizing (Netscape's free browser couldn't anchor server sales once rival servers reached the same users).</p>
+            <span class="ps4-pro">EVC / Van Westendorp / Gabor-Granger price WITHIN a side → pro §pricing</span>
+          </details>
+        </article>
+
+        <!-- §10 WTA -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§10</span>
+          <p class="ps4-block__src">Eisenmann/Parker/Van Alstyne, HBR 2006</p>
+          <h3 class="ps4-block__name">Winner-take-all &amp; the fight-vs-share decision</h3>
+          <p><b>Step 1 — will one platform serve the market? Yes iff all three hold:</b> high multi-homing cost on ≥1 side (one OS per PC) · strong positive cross-side network effects · <b>no strong preference for special features</b> (else a niche survives — Amex keeps fat margins at ~5% of Visa's card count, <em>directional</em>, via no-preset-spending-limit). All three → the industry tips to one platform (DVD makers pooled tech into a single 1995 format).</p>
+          <p class="ps4-note"><b>Step 2 — fight for proprietary control, or share?</b> A bet-the-company call. <b>Fight</b> only when you can plausibly win — needs ≥1 of: cost/differentiation edge · preexisting user relationships (Adobe leveraged PostScript to launch Acrobat/PDF) · reputation · deep pockets. <b>Share</b> when you might not win — sharing <em>expands total market size and lessens rivalry and marketing outlays</em>, and sidesteps a format-war standoff.</p>
+          <details class="ps4-more">
+            <summary>Get-big-fast caveat &amp; the late-mover advantage</summary>
+            <p>Racing to amass users is often right but risky when (a) the business isn't readily scalable (needs skilled humans per transaction) or (b) funding could dry up mid-burn. And <b>first-mover advantage is real but not decisive: when a market evolves slowly, late-mover advantages can be more salient</b> (more time to learn from the pioneer's mistakes).</p>
+          </details>
+        </article>
+
+        <!-- §11 envelopment + openness -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§11</span>
+          <p class="ps4-block__src">Eisenmann/Parker/Van Alstyne SMJ 2011 + HBR 2006 · Gawer 2014</p>
+          <h3 class="ps4-block__name">Envelopment &amp; openness — the threat DHM misses, and the governance lever</h3>
+          <p><b>Envelopment.</b> You can nail pricing, win winner-take-all, and still be killed by an <em>adjacent</em> platform that shares your user base and <b>bundles your function into its own at no extra price</b>. Microsoft bundled streaming into Windows/NT and enveloped RealNetworks; mobile phones swallowed cameras, music players, wallets. Three defenses: <b>switch your money side / change the model</b> (Real launched Rhapsody — now <em>charges</em> the consumers it used to subsidize) · <b>find a "bigger brother"</b> (ally with a platform that can counter-attack) · <b>sue</b> (Real extracted a <b>$761M settlement</b> from Microsoft in 2005).</p>
+          <p class="ps4-note"><b>Openness is the governance lever (Gawer).</b> Openness rises along a continuum: <b>internal (closed) → supply-chain → industry/ecosystem (open APIs)</b>. A complementor is an innovator/supplier, not a consumer — so how open your interfaces are sets their incentive to build on you. More open = more external innovation — but an <b>inverted-U</b>: past a point, opening access <em>crowds out</em> complementor incentive as competition compresses their margin (Boudreau 2010). And openness invites <b>role-shift</b> — a complementor that grows can turn competitor (Netscape→Microsoft). Tune openness to maximize ecosystem innovation you can still govern and capture. <span style="opacity:.7;">[Boudreau inverted-U: MODERATE]</span> — see the hero curve.</p>
+        </article>
+
+        <!-- §12 cold-start -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§12</span>
+          <p class="ps4-block__src">Caillaud &amp; Jullien 2003 · Eisenmann/Parker/Van Alstyne 2006</p>
+          <h3 class="ps4-block__name">Chicken-and-egg / cold-start — igniting critical mass</h3>
+          <p>Steady-state value is min(supply, demand), but cold-start is a <em>different</em> problem — neither side joins before the other exists, so there's no liquidity to instrument yet. Manufacture <b>critical mass</b> on the side the other needs most, then let the virtuous cycle take over. Five ignition tactics:</p>
+          <div class="ps4-steps">
+            <div class="ps4-mini"><span class="ps4-mini__n">1</span><p class="ps4-mini__t">Subsidize one side</p><p>choosing the subsidy side <em>is</em> the first cold-start decision</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">2</span><p class="ps4-mini__t">Standalone utility</p><p>a tool useful solo with zero users on the other side — "come for the tool, stay for the network"</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">3</span><p class="ps4-mini__t">Marquee / anchor users</p><p>land a side-defining participant; pay for exclusivity when a few large users are pivotal</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">4</span><p class="ps4-mini__t">Seed / hand-build supply</p><p>concierge or manually recruit one side (Wizard-of-Oz) until organic supply takes over</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">5</span><p class="ps4-mini__t">Narrow the launch market</p><p>ignite in one city/campus where critical mass is reachable, then expand</p></div>
+          </div>
+          <p class="ps4-note" style="margin-top:11px;">Pick the side, pick one ignition tactic, and <b>instrument per-segment liquidity from Wave 0</b>. Once a segment is liquid, switch to the steady-state liquidity + two-North-Star instrumentation.</p>
+          <span class="ps4-pro">Liquidity depth &amp; the two-tree NSM → pro §metrics §1 · seed/hand-build ↔ pro §discovery</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO (§13–19) ===== -->
+  <section class="ps-band ps-band--cream2" id="portfolio" data-screen-label="Portfolio">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Decision 5 · <span class="ps4-clustercount">§13–19 · workshops, evolution &amp; portfolio dynamics</span></p>
+        <h2 class="ps-h2" data-reveal>Align fast, follow the profit as it migrates, and manage the set of projects.</h2>
+      </div>
+
+      <div class="ps4-blocks" data-stagger>
+
+        <!-- §13 workshops -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§13</span>
+          <p class="ps4-block__src">Phaal/Farrukh/Probert · IfM Cambridge</p>
+          <h3 class="ps4-block__name">Fast-start roadmapping workshops — S-Plan / T-Plan</h3>
+          <p>When you need alignment fast, the <em>process is the deliverable</em> — roadmaps are "dirty mirrors": the exercise reflects back the hidden gaps in current strategy. Treat the problems it surfaces as the <em>point</em>, not a flaw. Run it as a workshop, not a doc; <b>customise first — no single format fits</b>.</p>
+          <p><b>S-Plan</b> (strategic landscape): one big wall-chart to build the 'landscape' and spot 'landmarks', then small-group deep-dives (~1½ days) — the fuzzy front end. <b>T-Plan</b> (fast-start, ~1–2 days): four linked workshops — <b>market → product → technology → charting</b> — connected by <b>linkage grids</b>.</p>
+          <p class="ps4-note"><b>Guard the consensus:</b> Motorola required a <b>'minority report'</b> on every consensus roadmap; pair with a written-first pre-mortem. Staff three roles: <b>owner/customer</b> (content, budget, decisions) · <b>facilitator</b> (runs the process) · <b>functional experts</b> (own the layers). Success = confidence + consensus on the decisions each iteration, <b>not</b> forecast accuracy. <b>HIGH.</b></p>
+        </article>
+
+        <!-- §14 overshoot -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§14</span>
+          <p class="ps4-block__src">Christensen, Verlinden &amp; Westerman, Ind. &amp; Corp. Change 11(5), 2002</p>
+          <h3 class="ps4-block__name">Overshoot-driven integrate-vs-modularize &amp; value migration</h3>
+          <p>The dynamic engine under Porter's static map. <b>The cycle:</b> performance improves faster than a tier can absorb, so an <em>underserved</em> tier becomes <em>overserved</em> (overshoot). Then the basis of competition shifts performance → speed/customization, architecture shifts interdependent → modular, and structure shifts vertically-integrated → horizontal specialists.</p>
+          <p class="ps4-note ps4-note--fix"><b>Decision 1 — integrate or modularize? Read satisfaction.</b> Underserved → interdependent/integrated, own the stack. Overserved → modular, disintegrate. <b>An interface can go modular only when all three hold:</b> the customer can <b>specify</b> the attributes, <b>metrics measure</b> them, and the customer <b>understands the interdependencies</b>. Any one missing → keep it inside the firm.</p>
+          <p class="ps4-note ps4-note--tell"><b>Decision 2 — where will profit sit? Follow the not-good-enough.</b> Attractive profit accrues to whatever stage is still performance-limiting; as a stage overshoots and modularizes, scale economics flatten and differentiation collapses — margin migrates to the subsystem that now gates system performance. <b>Law of Conservation of Modularity:</b> interfaces alternate interdependent↔modular, so the profit pool never stops moving.</p>
+          <details class="ps4-more">
+            <summary>The sharpened outsourcing rule &amp; the disk-drive evidence</summary>
+            <p>Replace "outsource everything non-core" with <b>outsource only the overserved (modular, specifiable) interfaces — never the one still performance-limiting, because that's where profit is heading.</b> (The PC assembler that outsourced both microprocessor and OS.)</p>
+            <p><b>Worked (paper figures):</b> over 1988–94 non-integrated disk-drive assemblers returned ~<b>11%/yr</b> to shareholders while the interdependent head/disk makers Komag and Read-Rite returned ~<b>38%/yr</b>; computer systems makers held ~<b>80%</b> of industry profit in 1986 and ~<b>20%</b> by 1991 as PCs modularized and profit moved to Intel/Microsoft/Applied Materials. <b>HIGH</b>; blind spot: "underserved vs overserved" is a judgment call — misread it and both decisions invert.</p>
+          </details>
+        </article>
+
+        <!-- §15 Ten Types -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§15</span>
+          <p class="ps4-block__src">Keeley, Pikkel, Quinn &amp; Walters, 2013 · Doblin</p>
+          <h3 class="ps4-block__name">Ten Types of Innovation — beyond product features</h3>
+          <p>Doblin's empirical taxonomy (~2,000 innovations). <b>Not a sequence</b> — no hierarchy; start anywhere. Ten types in three categories:</p>
+          <p style="font-size:13px;"><b>Configuration</b> — Profit Model · Network · Structure · Process. &nbsp;<b>Offering</b> — Product Performance · Product System. &nbsp;<b>Experience</b> — Service · Channel · Brand · Customer Engagement.</p>
+          <p class="ps4-note ps4-note--tell"><b>The load-bearing finding:</b> product/tech innovation is the <b>easiest to copy</b>, so a Product-Performance-only roadmap is the <em>default trap</em>. Top innovators integrate <b>~2× as many types</b> as average ones (directional). <b>Method:</b> diagnose (map yourself + 2–3 competitors → find errors of omission) → pick where to play → construct a play (combine multiple types — each leg copyable, the combination not).</p>
+          <details class="ps4-more">
+            <summary>The ambition dial &amp; the "don't max it" caution</summary>
+            <p><b>Ambition dial:</b> Core (few types; rarely wins a beachhead) · Adjacent (typically 3–4) · Transformational (5+, orchestrated with care). New-market entry needs adjacent-or-above.</p>
+            <p>⚠️ <b>Don't max the dial:</b> more types = more defensible AND more integration cost, larger teams, more ways to fail — add a type only when it earns its complexity. Overlaps: Product System ≈ §6 platform; Profit Model ≈ §Pricing; Structure ≈ Team Topologies; Customer Engagement ≈ HEART/Hook. <b>HIGH</b> on the taxonomy; MODERATE on the quantified premium.</p>
+          </details>
+        </article>
+
+        <!-- §16 APP -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§16</span>
+          <p class="ps4-block__src">Wheelwright &amp; Clark, HBR 1992 · Revolutionizing Product Development</p>
+          <h3 class="ps4-block__name">Aggregate Project Plan — the project-type mix &amp; capacity math</h3>
+          <p>Use when you own a <em>portfolio</em> and the symptom is over-commitment or drift (the opening case: PreQuip's budget rose while completed projects fell — <b>30 projects against ~2–3× the capacity</b> to deliver them). "No single project defines a company's future; the <em>set</em> does." Classify every project on <b>product change × process change</b> into five types:</p>
+          <div class="ps4-tablewrap">
+            <table class="ps4-table"><thead><tr><th scope="col">Type</th><th scope="col">What it is</th><th scope="col">Intensity</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Derivative</th><td>cost-reduce/enhance existing; incremental</td><td>lowest — bounded, light mgmt</td></tr>
+              <tr><th scope="row">Platform</th><td>more change, no untried new tech; built for easy derivation</td><td>high — heavy up-front planning</td></tr>
+              <tr><th scope="row">Breakthrough</th><td>fundamentally new core + process → new category</td><td>highest — latitude for new processes</td></tr>
+              <tr><th scope="row">R&amp;D</th><td>the know-how precursor; competes for the same engineers</td><td>separate funding &amp; expectations</td></tr>
+              <tr><th scope="row">Alliance/partnership</th><td>any of the above with a partner</td><td>varies — still staff in-house to capture knowledge</td></tr>
+            </tbody></table>
+          </div>
+          <p class="ps4-note" style="margin-top:11px;"><b>Two levers other tools miss:</b> a <b>capacity cushion</b> (PreQuip ran <b>75 of 80</b> engineers, reserving slack — over-commitment produced the delays) and a <b>multi-year sequencing strategy</b>.</p>
+          <details class="ps4-more">
+            <summary>The PreQuip turnaround &amp; the sequencing strategies</summary>
+            <p><b>Worked:</b> PreQuip (&lt;20% of its projects were platforms) cut 30 projects → <b>11</b> (3 platform, 1 breakthrough, 3 derivative, 1 partnership, 3 R&amp;D); the <b>~50% platform / 20% derivative / 10% breakthrough / 10% partnership</b> figures are the capacity allocation across its <b>8 commercial projects</b> (R&amp;D funded separately though it competes for the same engineers) — and productivity ~<b>tripled</b> (case figures, not a universal prescription).</p>
+            <p><b>Sequencing — a senior call:</b> <em>steady stream</em> (a new platform every other year + spaced derivatives) · <em>secondary wave</em> (ship a platform, move the team, refocus a derivative wave) · <em>compressed wave</em> (Kodak: platform → immediate derivative burst → next-gen). Mix follows maturity: mature → weight platforms; growth → weight breakthroughs; revisit every 6–12 months. Platform-refresh cadence is a competitive benchmark — late-1980s autos: EU re-platformed ~every <b>12yr</b>, US ~<b>8</b>, Japan ~<b>4</b> (illustrative). <b>HIGH.</b></p>
+          </details>
+        </article>
+
+        <!-- §17 Carr -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§17</span>
+          <p class="ps4-block__src">Carr, "IT Doesn't Matter," HBR 2003</p>
+          <h3 class="ps4-block__name">Infrastructural-tech commoditization — offense → defense</h3>
+          <p>A technology's strategic value tracks <b>scarcity, not ubiquity</b>. <em>Proprietary</em> tech can be owned and, while protected, is durable advantage. <em>Infrastructural</em> tech is <b>worth far more shared than used in isolation</b>, so broad sharing is inevitable and it ends a commodity. The trap: in early <b>buildout an infrastructural tech masquerades as proprietary</b>, so early movers win — and assume the window stays open. It doesn't.</p>
+          <p><b>Three-phase lifecycle:</b> proprietary (advantage to forward-lookers) → buildout (capital floods in, prices down, standards universal) → commodity (the only edge left is cost). <b>The pivot — offense to defense</b> once a resource is "essential to competition but inconsequential to strategy": <b>(1) spend less</b> (Alinean 2002: the 25 highest-return of 7,500 firms spent ~<b>0.8%</b> of revenue on IT vs <b>3.7%</b> typical) · <b>(2) follow, don't lead</b> · <b>(3) focus on vulnerabilities, not opportunities.</b></p>
+          <details class="ps4-more">
+            <summary>The buildout sprints &amp; the AI trap</summary>
+            <p><b>Buildout sprints (sourced):</b> world rail trackage <b>17,424 → 309,641 km</b> (1846–76); US central generating stations <b>468 → 4,364</b> (1889–1917); processing power <b>$480/MIPS (1978) → $50 (1985) → $4 (1995)</b>.</p>
+            <p class="ps4-note ps4-note--tell">⚠️ <b>The AI trap:</b> the railroad/electricity advantage came largely in the <em>second</em> half of buildout, as firms re-invented practices — the differentiation lives in the <b>business-practice innovation the tech enables, not the technology itself</b> (McKinsey: an IT-productivity link in only <b>6 of 59</b> industries). Apply "follow, don't lead" to the <em>commoditized</em> layer only — for a still-<em>generative</em> tech (frontier AI) the proprietary window is the practice/insight you build on top, not the model you rent. <b>HIGH.</b></p>
+          </details>
+        </article>
+
+        <!-- §18 postponement -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§18</span>
+          <p class="ps4-block__src">Feitzinger &amp; Lee, "The Power of Postponement," HBR 1997</p>
+          <h3 class="ps4-block__name">Postponement / delayed differentiation — where &amp; when to commit a unit</h3>
+          <p>Modularity decides <em>what</em> to share; postponement decides <b>where &amp; when to commit a unit to its final variant</b>. The rule: <b>push the differentiating step to the latest cost-effective point</b> — carry generic stock, customize on order → variety, speed AND lower cost together. Three coupled pillars (all three, or it leaks):</p>
+          <div class="ps4-steps">
+            <div class="ps4-mini"><span class="ps4-mini__n">1</span><p class="ps4-mini__t">Modular product</p><p>common parts early, differentiators last. HP LaserJet <b>universal power supply</b> → total cost <b>−5%/yr</b></p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">2</span><p class="ps4-mini__t">Modular process</p><p>postpone (paint mixed at counter) · resequence (Benetton dyed <em>after</em> knitting) · standardize (apparel cut-and-sew within <b>48 hours</b>)</p></div>
+            <div class="ps4-mini"><span class="ps4-mini__n">3</span><p class="ps4-mini__t">Agile supply network</p><p>HP DeskJet moved customization Singapore factory → Stuttgart DC → total cost <b>−25%</b>, generic inventory <b>−50%</b></p></div>
+          </div>
+          <details class="ps4-more">
+            <summary>The standardization tradeoff &amp; the software translation</summary>
+            <p><b>The tradeoff:</b> a common component costs more in materials; it pays only when the inventory/transport savings beat the premium — and those savings rise with demand uncertainty, lead time, short life cycle, stock-out cost. <b>Build-to-order vs build-to-stock falls out of this:</b> modular product + modular process + on-order customization ⇒ BTO feasible and SKU count collapses; no postponement ⇒ locked into build-to-stock and eat the write-offs.</p>
+            <p><b>Software:</b> the same lever is <b>late binding / config-on-deploy</b> — ship one generic build, differentiate at the latest point (feature flags, tenant/runtime config, edge personalization) instead of forking a build per customer. <b>HIGH.</b></p>
+          </details>
+        </article>
+
+        <!-- §19 changeability -->
+        <article class="ps4-block">
+          <span class="ps4-block__idx">§19</span>
+          <p class="ps4-block__src">Fricke &amp; Schulz 2005 · Suh, de Weck &amp; Chang 2007</p>
+          <h3 class="ps4-block__name">Design for changeability &amp; flexible platforms — price it as a real option</h3>
+          <p>Platforming cost-optimizes <em>predetermined</em> variants; design-for-changeability architects for <b>foreseen AND unforeseen change</b>. The old default — front-load to prevent change because each later phase is ~<b>10× costlier ("Rule of Ten")</b> — fails in fast markets; build the <em>right amount</em> of change-ability in on purpose.</p>
+          <p><b>Name the aspect (Fricke &amp; Schulz)</b> — separated by who acts and how fast: <b>Robustness</b> (delivers unchanged — nobody acts) · <b>Adaptability</b> (self-adjusts) · <b>Flexibility</b> (changed easily by an external actor) · <b>Agility</b> (changed rapidly). Nine enabling principles (3 basic serve all four; 6 extending serve some) <b>conflict</b> — <em>independence ✗ redundancy</em> (Ariane 501: identical redundant controllers failed the same way at once) — so surface the harmful pairs up front.</p>
+          <p class="ps4-note"><b>Size the window — neither max nor min is optimal.</b> Upfront cost-of-changeability trades against lifecycle cost-of-changes; total is <b>U-shaped</b>, minimized in a "window of opportunity" set by market velocity and technology half-life. Skip changeability for short-life expedient systems, precedented systems in slow markets, or ultra-high-performance markets with no performance-loss allowable.</p>
+          <details class="ps4-more">
+            <summary>Value flexibility as a real option (CPI) &amp; the body-in-white case</summary>
+            <p>When the driver is <em>uncertainty</em>, map uncertainty → attributes → design variables → components, use the <b>Change Propagation Index (CPI = changes-sent − changes-received)</b> to find the <b>"multiplier" components (CPI &gt; 0</b> — their change cascades), embed flexibility <em>there</em>, and value it by expected NPV under Monte-Carlo scenarios.</p>
+            <p><b>Worked (automotive body-in-white, paper figures):</b> 10 of 21 components made flexible cost ~<b>34% more upfront</b> but cut switching cost <b>31.9 → 5.4</b> and payback <b>2.5 → 0.5 yrs</b> for a representative future change. Under near-zero uncertainty the <em>rigid</em> design wins — don't pre-abstract. <b>Software:</b> the multiplier is the high-fan-out module (a core schema, a shared contract, an identity/payments layer); paying upfront for a versioned interface there is the real option — justified only when expected avoided rework beats the cost. <b>HIGH;</b> blind spot: flexibility only insures against the uncertainties you <em>named</em>.</p>
+            <span class="ps4-pro">The multiplier / high-fan-out module ↔ Design-for-Variety CI-S · pro §metrics §10 renewal timing</span>
+          </details>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../guide/strategy/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Strategy — the sequence of bets</p>
+          <p class="ps-rel__desc">The base module at field-guide altitude — Strategy Blocks funnel, the Playing-to-Win cascade, the canon-pointers table. Load PRO for the 19 worked frameworks.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <span class="ps-rel ps-rel--soon">
+          <span class="ps-rel__kick">PRO · in progress</span>
+          <p class="ps-rel__name">Metrics</p>
+          <p class="ps-rel__desc">The R&amp;D Platform Efficiency E/L renewal call pairs with §6–7 platform decisions; the value-driver tree feeds the §2 CM waterfall and the business case.</p>
+          <span class="ps-rel__arrow">In progress</span>
+        </span>
+        <span class="ps-rel ps-rel--soon">
+          <span class="ps-rel__kick">PRO · in progress</span>
+          <p class="ps-rel__name">Pricing</p>
+          <p class="ps-rel__desc">EVC / Van Westendorp / Gabor-Granger price WITHIN a side; §9 platform pricing optimizes the whole system across sides.</p>
+          <span class="ps-rel__arrow">In progress</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
