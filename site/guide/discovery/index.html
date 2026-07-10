@@ -87,6 +87,16 @@
   .dv-force h4 { font-family: var(--serif); font-weight: 500; font-size: 18px; margin: 0 0 4px; color: var(--ink-800); }
   .dv-force p { font-size: 13px; line-height: 1.45; color: var(--ink-600); margin: 0 0 14px; }
   .dv-force > div:last-child p { margin-bottom: 0; }
+
+  /* dark-context overrides — the Four Forces + judgment block render in the dark JTBD band,
+     so the default light-context inks must flip to on-dark tones (WCAG AA). */
+  .ps-band--dark .dv-force h4 { color: var(--on-dark); }
+  .ps-band--dark .dv-force p { color: var(--on-dark-70); }
+  .ps-band--dark .dv-force--for { border-left-color: #74b7a2; }
+  .ps-band--dark .dv-force--for .dv-force__k { color: #74b7a2; }
+  .ps-band--dark .dv-force--against { border-left-color: #e0977c; }
+  .ps-band--dark .dv-force--against .dv-force__k { color: #e0977c; }
+  .ps-band--dark .dv-block .m { color: var(--on-dark); }
 </style>
 </head>
 <body>
@@ -298,7 +308,7 @@
         <article class="dv-block">
           <p class="dv-block__src">Christensen · canon</p>
           <h3 class="dv-block__name">The job-story format</h3>
-          <p class="dv-skel">"When I <span class="fill">[situation]</span>, I want to <span class="fill">[motivation]</span>, so I can <span class="fill">[expected outcome]</span>."</p>
+          <p class="dv-skel">"When I <span class="fill">[situation]</span>, I want to <span class="fill">[motivation]</span>, so I can <span class="fill">[expected outcome]</span>"</p>
           <p>Frame the struggle, not the feature. The three job types — <b>functional / emotional / social</b> — are canon.</p>
         </article>
       </div>

@@ -74,6 +74,10 @@
     border-radius: 4px; display: grid; place-items: center; }
   .st-more[open] > summary::before { content: "−"; }
   .st-more[open] > summary { margin-bottom: 10px; }
+  /* dark-context override — the cascade-band <details> summary uses the light-context
+     accent-deep; flip to accent-on-dark (and brighten the marker box) for WCAG AA. */
+  .ps-band--dark .st-more > summary { color: var(--accent-on-dark); }
+  .ps-band--dark .st-more > summary::before { border-color: rgba(167,139,250,.5); }
 
   /* P2W cascade */
   .st-cascade { display: flex; flex-direction: column; gap: 0; }
@@ -106,6 +110,13 @@
   .st-canon td { font-size: 13px; line-height: 1.45; color: var(--on-dark-70); }
   .st-canon td b { color: var(--on-dark); }
   .st-canon .col-use { width: 30%; }
+
+  /* defensibility-spine sub-section — breaks the CPO exec-memo out of the P2W band
+     with its own hairline divider, eyebrow + heading, and an accent spine on the card. */
+  .st-spinehead { margin: 44px 0 16px; padding-top: 30px; border-top: 1px solid var(--hair-dark); }
+  .st-spinehead .ps-kicker { color: var(--accent-on-dark); margin: 0 0 8px; }
+  .st-spinehead .ps-h3 { color: var(--on-dark); margin: 0; }
+  .st-block--spine { border-left: 3px solid var(--accent); }
 </style>
 </head>
 <body>
@@ -285,10 +296,14 @@
           <p>It's a <b>reinforcing cascade</b> (top choices frame the ones below; lower refine the ones above), not 5 independent boxes. Three things people get wrong: <b>(1)</b> where-to-play and how-to-win <b>must reinforce each other</b> — choose them together. <b>(2)</b> The two boxes everyone drops — <b>capabilities</b> (a configuration, not a function list) and <b>management systems</b> (the rules/measures that sustain it). <b>(3)</b> How-to-win is low-cost OR differentiation — and <b>low-cost ≠ low price</b>.</p>
           <p>Pressure-test <em>coherence</em>: do all five read as one whole? It nests down org levels (build a sub-cascade only if meaningfully different from the one above). Sits beside Cagan's sequence of bets: Cagan is the bet portfolio; P2W is the where/how/capabilities/systems spine each bet must satisfy.</p>
         </article>
+      </div>
 
-        <article class="st-block">
-          <p class="st-block__src">Biddle · the defensibility spine</p>
-          <h3 class="st-block__name">CPO / exec strategy memo</h3>
+      <div class="st-spinehead" id="spine" data-reveal>
+        <p class="ps-kicker">Biddle · the defensibility spine</p>
+        <h3 class="ps-h3">The CPO strategy memo — the defensibility spine</h3>
+      </div>
+      <div class="st-blocks" data-stagger>
+        <article class="st-block st-block--spine">
           <p>A board-grade product-strategy memo is built on <b>DHM moat decomposition</b>: <b>Delight</b> (the customer value), <b>Hard-to-copy</b> (the actual moat — network effects / data / brand / ecosystem / tech; the leg teams drop), <b>Margin</b> (does the model improve unit economics?). Sequence the arc with <b>GLEe</b> — Get-big → Lead → Expand, progressing point tool → platform → system-of-record and sizing <b>bottom-up TAM/SAM/SOM</b> at each step.</p>
           <p>Classify each bet <b>Type-1 (irreversible) vs Type-2 (reversible)</b> and attach explicit <b>kill criteria</b>. <b>Exec-memo cue:</b> lead with the bet → DHM moat → GLEe position → reversibility + kill criteria, then evidence.</p>
           <details class="st-more">
@@ -299,7 +314,8 @@
         </article>
       </div>
 
-      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin:36px 0 14px;">Canon pointers · use-when, and the one calibration it gets wrong</p>
+      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin:36px 0 6px;">Canon pointers · use-when, and the one calibration it gets wrong</p>
+      <h3 class="ps-h3" data-reveal style="color:var(--on-dark);margin:0 0 16px;">What the canon frameworks get wrong — SWOT, Porter, DHM, GLEe…</h3>
       <div class="st-tablewrap" data-reveal>
         <table class="st-canon">
           <thead><tr><th scope="col">Framework</th><th scope="col" class="col-use">Use when</th><th scope="col">Gets wrong</th></tr></thead>
@@ -340,7 +356,7 @@
         <div class="st-step"><span class="st-step__n">Step 1</span><p class="st-step__t">Attractiveness</p><p class="st-step__b">Size <b>bottom-up TAM/SAM/SOM</b> (not top-down %), scan macro with PESTEL.</p></div>
         <div class="st-step"><span class="st-step__n">Step 2</span><p class="st-step__t">Competitive intensity</p><p class="st-step__b">Porter applied to <em>entry</em>, not the whole industry.</p></div>
         <div class="st-step"><span class="st-step__n">Step 3</span><p class="st-step__t">Beachhead / wedge</p><p class="st-step__b">Moore beachhead test + <b>Where-to-Fish</b> quadrants (High-Evidence/High-Need first; avoid Low-Ev/Low-Need), Blank "get out of the building" IRL to validate, require <b>≥3× Zone-of-Benefit</b>.</p></div>
-        <div class="st-step"><span class="st-step__n">Step 4</span><p class="st-step__t">Build–Partner–Buy</p><p class="st-step__b"><b>Build</b> = max control, slow, best when core/differentiating; <b>Partner</b> = fast, low control, when speed &gt; ownership and non-core; <b>Acquire</b> = fast+control, costly, when time-to-market is decisive and a target exists.</p></div>
+        <div class="st-step"><span class="st-step__n">Step 4</span><p class="st-step__t">Build–Partner–Buy</p><p class="st-step__b"><b>Build</b> = max control, slow, best when core/differentiating; <b>Partner</b> = fast, low control, when speed &gt; ownership and non-core; <b>Acquire</b> = fast+control, costly/integration-risk, best when time-to-market is decisive and a target exists.</p></div>
         <div class="st-step"><span class="st-step__n">Step 5</span><p class="st-step__t">Go / No-Go</p><p class="st-step__b">Minimum-viable-entry criteria, first-<b>90-day</b> milestones, explicit <b>kill criteria</b>, ring-fenced resources so the bet isn't starved by the core.</p></div>
       </div>
     </div>
@@ -403,7 +419,7 @@
           <p class="st-block__src">Doblin/Deloitte · Keeley, Pikkel, Quinn &amp; Walters, 2013</p>
           <h3 class="st-block__name">Ten Types of Innovation</h3>
           <p>Innovation isn't only product features. Doblin's empirical taxonomy sorts every move into ten types across three groups — <b>Configuration</b> (Profit Model, Network, Structure, Process), <b>Offering</b> (Product Performance, Product System), <b>Experience</b> (Service, Channel, Brand, Customer Engagement).</p>
-          <p>It's a <b>diagnostic, not a sequence</b>: map yourself AND competitors across all ten to find <b>errors of omission</b> (the types your category ignores), then <b>combine several into one integrated "play"</b> (each leg copyable, the combination not). Load-bearing: product/tech innovation is the <em>easiest to copy</em>, so a Product-Performance-only roadmap is the default trap — top innovators integrate ~2× the types (directional).</p>
+          <p>It's a <b>diagnostic, not a sequence</b>: map yourself AND competitors across all ten to find <b>errors of omission</b> (the types your category ignores), then <b>combine several into one integrated "play"</b> (each leg copyable, the combination not). Load-bearing: product/tech innovation is the <em>easiest to copy</em>, so a Product-Performance-only roadmap is the default trap — top innovators integrate ~2× the types (directional; can't credit innovation alone).</p>
           <p><b>Ambition dial:</b> Core (few types) · Adjacent (3-4) · Transformational (5+); new-market entry needs adjacent-or-above.</p>
           <span class="st-pro">The ten types, the diagnose→play method, ambition dial → PRO: strategy</span>
         </article>
