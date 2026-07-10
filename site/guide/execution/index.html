@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Execution, lifecycle & sunsetting — product-skill field guide</title>
+<meta name="description" content="Dual-track agile (~20-30% of PM time on discovery, weekly), product-lifecycle management with age-structure analysis, disciplined deprecation and sunsetting, the sunset-or-double-down 2x2, and the Cooper Stage-Gate pointer for new-product development.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Execution, lifecycle & sunsetting — product-skill">
+<meta property="og:description" content="Shipping is the start of a product's life, not the finish. Killing is harder than launching — frame it as opportunity cost.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+/* ===== Page-local: /guide/execution — prefixed .pg-exec-* only ===== */
+
+/* Signature: sunset-or-double-down 2x2 (hero) */
+.pg-exec-22 { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: stretch; }
+.pg-exec-22__ylab {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--on-dark-55); display: grid; place-items: center; text-align: center;
+}
+.pg-exec-22__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pg-exec-22__q {
+  border: 1px solid var(--hair-dark); border-radius: 8px; padding: 16px 16px; min-height: 118px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.pg-exec-22__do { font-family: var(--serif); font-size: clamp(19px, 2.4vw, 24px); line-height: 1.05; margin: 0; }
+.pg-exec-22__cond { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--on-dark-55); margin: 0 0 2px; }
+.pg-exec-22__note { font-size: 12.5px; line-height: 1.4; color: var(--on-dark-70); margin: 2px 0 0; }
+.pg-exec-22__q--reinvest { background: linear-gradient(160deg, rgba(47,111,94,.20), rgba(47,111,94,.04)); }
+.pg-exec-22__q--reinvest .pg-exec-22__do { color: #7fd8b8; }
+.pg-exec-22__q--harvest { background: linear-gradient(160deg, rgba(201,154,58,.18), rgba(201,154,58,.03)); }
+.pg-exec-22__q--harvest .pg-exec-22__do { color: #e2bd6b; }
+.pg-exec-22__q--migrate { background: linear-gradient(160deg, rgba(124,58,237,.20), rgba(124,58,237,.04)); }
+.pg-exec-22__q--migrate .pg-exec-22__do { color: var(--accent-on-dark); }
+.pg-exec-22__q--kill { background: linear-gradient(160deg, rgba(168,68,44,.22), rgba(168,68,44,.04)); }
+.pg-exec-22__q--kill .pg-exec-22__do { color: #e08a72; }
+.pg-exec-22__xlab {
+  grid-column: 2; display: flex; justify-content: space-between;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--on-dark-55); padding: 2px 4px 0;
+}
+
+/* Generic labelled step-flow (dual-track, PLC, staged retirement, Stage-Gate) */
+.pg-exec-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; }
+.pg-exec-flow__step {
+  flex: 1 1 150px; border: 1px solid var(--hair); background: var(--cream-card);
+  border-radius: var(--radius); padding: 16px 16px; display: flex; flex-direction: column; gap: 6px;
+}
+.pg-exec-flow__arrow { display: grid; place-items: center; color: var(--ink-400); font-family: var(--mono); font-size: 16px; padding: 0 6px; }
+.pg-exec-flow__n { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.pg-exec-flow__name { font-family: var(--serif); font-size: 18px; line-height: 1.1; color: var(--ink-800); margin: 0; }
+.pg-exec-flow__body { font-size: 12.5px; line-height: 1.45; color: var(--ink-600); margin: 0; }
+
+/* Dual-track two-lane */
+.pg-exec-track { display: flex; flex-direction: column; gap: 12px; }
+.pg-exec-lane {
+  display: grid; grid-template-columns: minmax(120px, 180px) 1fr; gap: 16px; align-items: center;
+  border: 1px solid var(--hair); border-radius: var(--radius); padding: 16px 18px; background: var(--cream-card);
+}
+.pg-exec-lane--discovery { border-left: 3px solid var(--accent); }
+.pg-exec-lane--delivery { border-left: 3px solid var(--disc-decision); }
+.pg-exec-lane__tag { display: flex; flex-direction: column; gap: 3px; }
+.pg-exec-lane__name { font-family: var(--serif); font-size: 19px; color: var(--ink-800); }
+.pg-exec-lane__pct { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--accent); }
+.pg-exec-lane__body { font-size: 14px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+.pg-exec-track__feed { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-400); text-align: center; margin: 0; }
+
+@media (max-width: 860px) {
+  .pg-exec-flow__step { flex-basis: 100%; }
+  .pg-exec-flow__arrow { transform: rotate(90deg); padding: 4px 0; }
+  .pg-exec-lane { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 560px) {
+  .pg-exec-22 { gap: 8px; }
+  .pg-exec-22__grid { gap: 7px; }
+  .pg-exec-22__q { min-height: 92px; padding: 13px 12px; }
+  /* keep an even 2x2 on mobile; let the x-axis label span both columns
+     instead of forcing a 2nd track (its default grid-column:2 skews widths) */
+  .pg-exec-22__xlab { grid-column: 1 / -1; }
+  .pg-exec-22__ylab { font-size: 9px; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Start</span>
+      <a class="ps-door" href="../index.html" aria-current="page">Field Guide</a>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">PRO</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Templates</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Tools</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Reference</span>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search (stub) ===== -->
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#build" data-target="Dual-track"><span class="ps-rail__label">Dual-track</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#lifecycle" data-target="Lifecycle"><span class="ps-rail__label">Lifecycle</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#sunsetting" data-target="Sunsetting"><span class="ps-rail__label">Sunsetting</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — one-liner + sunset-or-double-down 2x2 signature ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">Field Guide</a><span class="ps-crumb__sep">/</span>
+        <span>Execution, lifecycle &amp; sunsetting</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#b0602c;"></span>Execution</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>Execution, Lifecycle &amp; Sunsetting</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Shipping is the start of a product's life, not the finish — the hardest, most valuable PM call is deciding <em>when to kill it</em>.</h1>
+      <p class="ps-hero__sub" data-reveal>Discovery runs parallel to delivery, every product ages through the lifecycle, and a disciplined sunset is a brand decision. Read the 2&times;2, then act.</p>
+
+      <!-- Signature diagram: sunset-or-double-down 2x2 -->
+      <div class="ps-stage" data-reveal>
+        <div class="pg-exec-22">
+          <div class="pg-exec-22__ylab" aria-hidden="true">Usage trend &nbsp;·&nbsp; declining → growing</div>
+          <div>
+            <div class="pg-exec-22__grid" data-stagger data-stagger="scale">
+              <div class="pg-exec-22__q pg-exec-22__q--harvest">
+                <p class="pg-exec-22__cond">Growing usage · low fit</p>
+                <p class="pg-exec-22__do">Harvest</p>
+                <p class="pg-exec-22__note">Milk the cash flow; don't reinvest.</p>
+              </div>
+              <div class="pg-exec-22__q pg-exec-22__q--reinvest">
+                <p class="pg-exec-22__cond">Growing usage · high fit</p>
+                <p class="pg-exec-22__do">Reinvest</p>
+                <p class="pg-exec-22__note">Double down — it's working and it matters.</p>
+              </div>
+              <div class="pg-exec-22__q pg-exec-22__q--kill">
+                <p class="pg-exec-22__cond">Declining usage · low fit</p>
+                <p class="pg-exec-22__do">Kill</p>
+                <p class="pg-exec-22__note">Retire it in stages; free the capacity.</p>
+              </div>
+              <div class="pg-exec-22__q pg-exec-22__q--migrate">
+                <p class="pg-exec-22__cond">Declining usage · high fit</p>
+                <p class="pg-exec-22__do">Migrate</p>
+                <p class="pg-exec-22__note">Move users to a better vehicle; reinvent.</p>
+              </div>
+              <div class="pg-exec-22__xlab" aria-hidden="true"><span>Low strategic fit</span><span>High strategic fit</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="ps-stage__cap">Sunset-or-double-down · usage trend &times; strategic fit</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3 ===== -->
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>The three execution moves that matter most.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Run discovery parallel to delivery.</p>
+          <p class="ps-take__b">Time-box ~20–30% of PM time every week; findings feed the backlog 1–2 sprints ahead, never the current sprint. Never trade this week's customer interview for a meeting.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">Manage the whole lifecycle.</p>
+          <p class="ps-take__b">Intro → Growth → Maturity → Decline, each with its own move. Run age-structure analysis — a healthy portfolio holds products in every stage.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">Killing is harder than launching.</p>
+          <p class="ps-take__b">The champion has ego invested and the few remaining users are vocal. Decide with the sunset-or-double-down 2×2 and frame the call as opportunity cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DUAL-TRACK ===== -->
+  <section class="ps-band ps-band--cream" id="build" data-screen-label="Dual-track">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Dual-track agile · Torres / Cagan</p>
+        <h2 class="ps-h2" data-reveal>Discovery runs parallel to delivery.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Time-boxed ~20–30% of PM time <b style="color:var(--ink-800);">every week</b> — not project-based. The trio (PM + design + eng) discovers together.</p>
+      </div>
+
+      <div class="pg-exec-track" data-stagger data-stagger="left">
+        <div class="pg-exec-lane pg-exec-lane--discovery">
+          <div class="pg-exec-lane__tag"><span class="pg-exec-lane__name">Discovery track</span><span class="pg-exec-lane__pct">~20–30% / week</span></div>
+          <p class="pg-exec-lane__body">Continuous, weekly, trio-run. Findings feed the backlog <b style="color:var(--ink-800);">1–2 sprints ahead</b> — never the current sprint.</p>
+        </div>
+        <p class="pg-exec-track__feed" aria-hidden="true">↓ feeds the backlog 1–2 sprints ahead ↓</p>
+        <div class="pg-exec-lane pg-exec-lane--delivery">
+          <div class="pg-exec-lane__tag"><span class="pg-exec-lane__name">Delivery track</span><span class="pg-exec-lane__pct">the current sprint</span></div>
+          <p class="pg-exec-lane__body">Builds what discovery has already de-risked. Never trade this week's customer interview for a meeting.</p>
+        </div>
+      </div>
+
+      <div class="ps-trap" style="margin-top:30px;" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
+        <div>
+          <p class="ps-trap__label">If discovery keeps losing to delivery urgency</p>
+          <p class="ps-trap__body">That's a <b>leadership problem</b>, not time-management. <b>AI-era parallel:</b> the 5-day Proto-Cycle + Shipyard 6-function concurrency (the Udezues, <em>Building Rocketships</em> 2025) — prototype-as-requirements, ship-to-learn in days not sprints. <span class="ps-chip ps-chip--directional" style="vertical-align:middle;">Hedged 2025 · cadence illustrative</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIFECYCLE + STAGE-GATE ===== -->
+  <section class="ps-band ps-band--dark" id="lifecycle" data-screen-label="Lifecycle">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Product lifecycle management · Aumayr</p>
+        <h2 class="ps-h2" data-reveal>Every product ages through four stages.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Run <b style="color:var(--on-dark);">age-structure analysis</b> — a healthy portfolio holds products in every stage.</p>
+      </div>
+
+      <div class="pg-exec-flow" data-stagger style="margin-bottom:8px;">
+        <div class="pg-exec-flow__step" style="border-color:var(--hair-dark);background:#1c1913;">
+          <span class="pg-exec-flow__n">Intro</span>
+          <p class="pg-exec-flow__name" style="color:var(--on-dark);">Educate</p>
+          <p class="pg-exec-flow__body" style="color:var(--on-dark-70);">Early adopters; premium price OK.</p>
+        </div>
+        <div class="pg-exec-flow__arrow" aria-hidden="true" style="color:var(--on-dark-55);">→</div>
+        <div class="pg-exec-flow__step" style="border-color:var(--hair-dark);background:#1c1913;">
+          <span class="pg-exec-flow__n">Growth</span>
+          <p class="pg-exec-flow__name" style="color:var(--on-dark);">Differentiate</p>
+          <p class="pg-exec-flow__body" style="color:var(--on-dark-70);">Capture share, expand distribution.</p>
+        </div>
+        <div class="pg-exec-flow__arrow" aria-hidden="true" style="color:var(--on-dark-55);">→</div>
+        <div class="pg-exec-flow__step" style="border-color:var(--hair-dark);background:#1c1913;">
+          <span class="pg-exec-flow__n">Maturity</span>
+          <p class="pg-exec-flow__name" style="color:var(--on-dark);">Defend</p>
+          <p class="pg-exec-flow__body" style="color:var(--on-dark-70);">Retain, segment, cost-optimize; defend via service / ecosystem.</p>
+        </div>
+        <div class="pg-exec-flow__arrow" aria-hidden="true" style="color:var(--on-dark-55);">→</div>
+        <div class="pg-exec-flow__step" style="border-color:var(--hair-dark);background:#1c1913;">
+          <span class="pg-exec-flow__n">Decline</span>
+          <p class="pg-exec-flow__name" style="color:var(--on-dark);">Harvest</p>
+          <p class="pg-exec-flow__body" style="color:var(--on-dark-70);">Harvest / consolidate / reinvent.</p>
+        </div>
+      </div>
+
+      <!-- Cooper Stage-Gate pointer -->
+      <div class="ps-sechead" style="margin-top:52px;">
+        <p class="ps-eyebrow" data-reveal>New-product development · Cooper Stage-Gate (pointer)</p>
+        <h2 class="ps-h2" data-reveal>Gate NPD on a differentiated, superior product.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The #1 success driver is a differentiated, superior product with <b style="color:var(--on-dark);">sharp early definition</b> — gate on that. &ldquo;Stage-Gate&rdquo; is a trademark.</p>
+      </div>
+      <div class="pg-exec-flow" data-stagger>
+        <div class="pg-exec-flow__step" style="border-color:var(--hair-dark);background:#1c1913;"><span class="pg-exec-flow__n">1</span><p class="pg-exec-flow__name" style="color:var(--on-dark);">Idea</p></div>
+        <div class="pg-exec-flow__arrow" aria-hidden="true" style="color:var(--on-dark-55);">→</div>
+        <div class="pg-exec-flow__step" style="border-color:var(--hair-dark);background:#1c1913;"><span class="pg-exec-flow__n">2</span><p class="pg-exec-flow__name" style="color:var(--on-dark);">Scope</p></div>
+        <div class="pg-exec-flow__arrow" aria-hidden="true" style="color:var(--on-dark-55);">→</div>
+        <div class="pg-exec-flow__step" style="border-color:var(--hair-dark);background:#1c1913;"><span class="pg-exec-flow__n">3</span><p class="pg-exec-flow__name" style="color:var(--on-dark);">Business case</p></div>
+        <div class="pg-exec-flow__arrow" aria-hidden="true" style="color:var(--on-dark-55);">→</div>
+        <div class="pg-exec-flow__step" style="border-color:var(--hair-dark);background:#1c1913;"><span class="pg-exec-flow__n">4</span><p class="pg-exec-flow__name" style="color:var(--on-dark);">Develop</p></div>
+        <div class="pg-exec-flow__arrow" aria-hidden="true" style="color:var(--on-dark-55);">→</div>
+        <div class="pg-exec-flow__step" style="border-color:var(--hair-dark);background:#1c1913;"><span class="pg-exec-flow__n">5</span><p class="pg-exec-flow__name" style="color:var(--on-dark);">Test</p></div>
+        <div class="pg-exec-flow__arrow" aria-hidden="true" style="color:var(--on-dark-55);">→</div>
+        <div class="pg-exec-flow__step" style="border-color:var(--hair-dark);background:#1c1913;"><span class="pg-exec-flow__n">6</span><p class="pg-exec-flow__name" style="color:var(--on-dark);">Launch</p></div>
+      </div>
+      <p class="ps-body ps-measure" style="margin-top:22px;color:var(--on-dark-70);" data-reveal>Score concepts with <b style="color:var(--on-dark);">NewProd</b> <span class="ps-chip ps-chip--directional" style="vertical-align:middle;">~73–84% pre-Development accuracy · directional</span>; rank by <b style="color:var(--on-dark);">Productivity Index</b> (NPV ÷ constraining resource, go-forward costs only); fund <b style="color:var(--on-dark);">Strategic Buckets</b>, not one-off projects. Agile-Stage-Gate suits <em>physical</em> products (documented challenges, not a clean fit).</p>
+    </div>
+  </section>
+
+  <!-- ===== SUNSETTING ===== -->
+  <section class="ps-band ps-band--cream" id="sunsetting" data-screen-label="Sunsetting">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Deprecation &amp; sunsetting</p>
+        <h2 class="ps-h2" data-reveal>The political reality is the point.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Your sunset quality reflects your brand. Tell customers early with a migration path, retire in stages, and feed the post-mortem back into strategy.</p>
+      </div>
+
+      <div class="ps-grid" data-stagger style="margin-bottom:34px;">
+        <article class="ps-sector">
+          <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#a8442c;">!</span><h3 class="ps-sector__name">Triggers</h3></div>
+          <p class="ps-sector__tag">Any one can start it</p>
+          <ul class="ps-checklist">
+            <li>Usage <b>−50% over 12mo</b> with no recovery</li>
+            <li>Maintenance cost &gt; value delivered</li>
+            <li>Conflicts with strategy</li>
+            <li>Unsafe tech debt</li>
+            <li>A better alternative exists</li>
+          </ul>
+        </article>
+        <article class="ps-sector">
+          <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#3f7d8c;">⏱</span><h3 class="ps-sector__name">Notice</h3></div>
+          <p class="ps-sector__tag">Tell customers early</p>
+          <ul class="ps-checklist">
+            <li><b>≥6mo enterprise</b> / <b>≥3mo consumer</b></li>
+            <li>Ship a <b>migration path</b> and tooling</li>
+            <li>Name the sunk cost to leadership, then move on</li>
+          </ul>
+        </article>
+        <article class="ps-sector">
+          <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#16130e;">✓</span><h3 class="ps-sector__name">Decide which</h3></div>
+          <p class="ps-sector__tag">Sunset-or-double-down 2×2</p>
+          <ul class="ps-checklist">
+            <li>Usage trend × strategic fit</li>
+            <li>→ <b>reinvest / harvest / migrate / kill</b></li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Staged retirement</p>
+      <div class="pg-exec-flow" data-stagger style="margin-bottom:30px;">
+        <div class="pg-exec-flow__step"><span class="pg-exec-flow__n">Stage 1</span><p class="pg-exec-flow__name">Stop new signups</p></div>
+        <div class="pg-exec-flow__arrow" aria-hidden="true">→</div>
+        <div class="pg-exec-flow__step"><span class="pg-exec-flow__n">Stage 2</span><p class="pg-exec-flow__name">Freeze updates</p></div>
+        <div class="pg-exec-flow__arrow" aria-hidden="true">→</div>
+        <div class="pg-exec-flow__step"><span class="pg-exec-flow__n">Stage 3</span><p class="pg-exec-flow__name">Kill</p></div>
+        <div class="pg-exec-flow__arrow" aria-hidden="true">→</div>
+        <div class="pg-exec-flow__step"><span class="pg-exec-flow__n">Stage 4</span><p class="pg-exec-flow__name">Post-mortem</p><p class="pg-exec-flow__body">Back into strategy.</p></div>
+      </div>
+
+      <div class="ps-trap" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
+        <div>
+          <p class="ps-trap__label">Calibration trap · killing is harder than launching</p>
+          <p class="ps-trap__body">The champion has <b>ego invested</b> and the few remaining users are vocal — so a dying product survives on sunk cost. Frame the call as opportunity cost: <b>&ldquo;an engineer maintaining X is one not building Y.&rdquo;</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../org/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Org, ProdOps &amp; roadmap</p>
+          <p class="ps-rel__desc">If discovery keeps losing to delivery, that's a leadership problem — an org-design fix, not a scheduling one.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../heuristics/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
+          <p class="ps-rel__desc">Opportunity cost — &ldquo;every yes is a no to something else&rdquo; — is the frame that makes a kill decision defensible.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../growth/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Growth, PLG &amp; experimentation</p>
+          <p class="ps-rel__desc">Don't A/B test strategic or irreversible bets — a sunset is one of them; use judgment, not a split test.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
