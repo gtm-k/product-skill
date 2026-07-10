@@ -1,7 +1,7 @@
 /* ============================================================
    product-skill · field guide v2 — design system
    Tokens extracted faithfully from the live landing page
-   (Newsreader / Hanken Grotesk / Space Mono · terracotta on
+   (Newsreader / Hanken Grotesk / Space Mono · lavender on
    warm cream, alternating with dark ink bands).
    No build step. Hand-authored. View-source-friendly.
    ============================================================ */
@@ -9,8 +9,8 @@
 /* ---- 1. Tokens ------------------------------------------- */
 :root {
   /* brand */
-  --accent:      #d97757;   /* terracotta — the one accent */
-  --accent-deep: #c15f3f;
+  --accent:      #7c3aed;   /* lavender — the one accent (live-page match, R3-6) */
+  --accent-deep: #6d28d9;
 
   /* ink scale (text on cream) */
   --ink-900: #16130e;       /* darkest — dark-band background */
@@ -35,7 +35,7 @@
 
   /* discipline hues (always paired with a text label, never color alone) */
   --disc-calibration: #c99a3a;  /* amber — context & seniority */
-  --disc-decision:    #7c3aed;  /* violet — decision-making */
+  --disc-decision:    #3b5bdb;  /* blue — decision-making (violet freed for brand, R3-6) */
 
   /* lines */
   --hair:      rgba(26,23,18,.12);
@@ -181,8 +181,8 @@ html.anim [data-stagger] > *      { opacity: 0; }
 }
 .ps-door:hover { background: rgba(26,23,18,.06); color: var(--ink-900); }
 .ps-door[aria-current="page"] {
-  color: var(--ink-900); background: rgba(217,119,87,.14);
-  box-shadow: inset 0 0 0 1px rgba(217,119,87,.3);
+  color: var(--ink-900); background: rgba(124,58,237,.14);
+  box-shadow: inset 0 0 0 1px rgba(124,58,237,.3);
 }
 .ps-door--disabled {
   color: var(--ink-400); cursor: not-allowed; position: relative;
@@ -201,7 +201,7 @@ html.anim [data-stagger] > *      { opacity: 0; }
 .ps-progress__fill {
   height: 100%; width: 0%;
   background: var(--accent);
-  box-shadow: 0 0 10px rgba(217,119,87,.5);
+  box-shadow: 0 0 10px rgba(124,58,237,.5);
 }
 
 /* ---- 7. Scroll-spy dot rail ----------------------------- */
@@ -288,7 +288,7 @@ html.anim [data-stagger] > *      { opacity: 0; }
 .ps-switch { display: grid; grid-template-columns: minmax(190px, 260px) 1fr; gap: clamp(20px, 3vw, 44px); align-items: center; }
 .ps-switch__q {
   border: 1px solid var(--hair-dark); border-radius: 8px; padding: 20px 22px;
-  background: rgba(217,119,87,.08);
+  background: rgba(124,58,237,.08);
 }
 .ps-switch__q .ps-kicker { color: var(--accent); }
 .ps-switch__q p {
@@ -422,11 +422,11 @@ html.anim [data-stagger] > *      { opacity: 0; }
 
 /* ---- 13. Calibration-trap callout ----------------------- */
 .ps-trap {
-  border: 1px solid rgba(217,119,87,.4); background: rgba(217,119,87,.08);
+  border: 1px solid rgba(124,58,237,.4); background: rgba(124,58,237,.08);
   border-radius: var(--radius); padding: 22px 24px;
   display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start;
 }
-.ps-band--dark .ps-trap { background: rgba(217,119,87,.1); border-color: rgba(217,119,87,.35); }
+.ps-band--dark .ps-trap { background: rgba(124,58,237,.1); border-color: rgba(124,58,237,.35); }
 .ps-trap__icon {
   width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
   background: var(--accent); color: #fff; display: grid; place-items: center;
@@ -452,7 +452,7 @@ html.anim [data-stagger] > *      { opacity: 0; }
 .ps-chip__meter { display: inline-flex; gap: 2px; }
 .ps-chip__seg { width: 4px; height: 10px; border-radius: 1px; background: rgba(26,23,18,.16); }
 .ps-chip__seg.on { background: currentColor; }
-.ps-chip--directional { color: var(--accent-deep); border-style: dashed; border-color: rgba(217,119,87,.5); }
+.ps-chip--directional { color: var(--accent-deep); border-style: dashed; border-color: rgba(124,58,237,.5); }
 .ps-chip--moderate { color: var(--disc-calibration); }
 .ps-chip--high { color: var(--fix); }
 
@@ -549,7 +549,7 @@ html.anim [data-stagger] > *      { opacity: 0; }
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .ps-band--dark .ps-rel { background: #1c1913; border-color: var(--hair-dark); }
-.ps-rel:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(217,119,87,.5); }
+.ps-rel:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(124,58,237,.5); }
 .ps-rel__kick { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .ps-rel__name { font-family: var(--serif); font-weight: 500; font-size: 20px; margin: 10px 0 6px; color: var(--ink-800); }
 .ps-band--dark .ps-rel__name { color: var(--on-dark); }
@@ -596,14 +596,14 @@ html.anim [data-stagger] > *      { opacity: 0; }
   display: grid; place-items: center; cursor: pointer;
 }
 .ps-search__close:hover {
-  background: rgba(217,119,87,.12); color: var(--ink-900); border-color: rgba(217,119,87,.5);
+  background: rgba(124,58,237,.12); color: var(--ink-900); border-color: rgba(124,58,237,.5);
 }
 .ps-search__results { max-height: 46vh; overflow-y: auto; padding: 8px; }
 .ps-search__empty { font-size: 14px; line-height: 1.55; color: var(--ink-400); padding: 18px 14px; margin: 0; }
 .ps-search__hit {
   display: block; text-decoration: none; padding: 11px 14px; border-radius: 7px;
 }
-.ps-search__hit:hover { background: rgba(217,119,87,.1); }
+.ps-search__hit:hover { background: rgba(124,58,237,.1); }
 .ps-search__hit strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 16px; color: var(--ink-800); }
 .ps-search__hit span { font-size: 13px; color: var(--ink-600); }
 .ps-search__hint {

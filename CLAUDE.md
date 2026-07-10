@@ -6,6 +6,6 @@ Canonical content: `SKILL.md` (v4.2) + `pro/*.md`. Transcribe faithfully — nev
 
 Design system: `site/assets/site.css` + `site/assets/site.js` (tokens/primitives ported from the live landing page).
 
-Deploy: copy `site/` to the `gh-pages` branch (under `/v2/` during preview). Verify on the DEPLOYED URL, not `file://` — all URLs are relative (project-page subpath).
+Deploy: **NEVER push to any public remote (branches or gh-pages) without the owner explicitly approving that push.** All work stays on local branches; previews = local HTTP server (`python -m http.server` in `site/`). When the owner approves publishing: copy `site/` to `gh-pages`; all URLs are relative (project-page subpath) — verify on the deployed URL after an approved push.
 
 Internal docs & planning (PRD, VISION, PLAN, reviews) live in the private `gtm-k/prd/product-skill` repo — never commit them here.
