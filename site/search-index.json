@@ -712,5 +712,11 @@
     "oneliner": "Every recommendation grounded in a named, published practitioner — sources by domain, plus license and DOI.",
     "tags": "sources attribution citation license references bibliography doi",
     "url": "sources/"
+  },
+  {
+    "name": "Glossary — the acronyms decoded",
+    "oneliner": "Every acronym on the site, spelled out in plain language.",
+    "tags": "glossary acronyms jargon definitions terms",
+    "url": "reference/#glossary"
   }
 ]
