@@ -88,6 +88,7 @@
     var head = el("div", "tl-panel__head");
     head.appendChild(el("h3", "tl-panel__title", "Quick Ratio + retention bands"));
     head.appendChild(el("span", "tl-panel__formula", "(new + resurrected) ÷ churned"));
+    head.appendChild(el("span", "tl-illus", "illustrative starting values"));
     container.appendChild(head);
     container.appendChild(el("p", "tl-panel__note",
       "Growth accounting first: are you filling faster than you leak? Then read the retention curve against directional benchmark bands."));

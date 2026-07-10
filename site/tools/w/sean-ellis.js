@@ -52,6 +52,7 @@
     var head = el("div", "tl-panel__head");
     head.appendChild(el("h3", "tl-panel__title", "Sean Ellis PMF meter"));
     head.appendChild(el("span", "tl-panel__formula", "≥ 40% “very disappointed”"));
+    head.appendChild(el("span", "tl-illus", "illustrative starting value"));
     container.appendChild(head);
     container.appendChild(el("p", "tl-panel__note",
       "Survey users: how would you feel if you could no longer use the product? The share answering “very disappointed” is the probe."));
