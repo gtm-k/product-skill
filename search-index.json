@@ -1,0 +1,722 @@
+[
+  {
+    "name": "Industry calibration & base rates",
+    "oneliner": "Detect the user's sector, adapt the defaults — the per-industry gates that change how you ship.",
+    "tags": "calibration industry sector defaults regulated",
+    "url": "guide/calibration/"
+  },
+  {
+    "name": "Fintech / regulated calibration",
+    "oneliner": "Compliance-by-design, Type-1 rigor, model-risk governance, adverse-action notices under ECOA / Reg B.",
+    "tags": "fintech regulated compliance ECOA PSD2 model-risk",
+    "url": "guide/calibration/#sectors"
+  },
+  {
+    "name": "Healthcare calibration",
+    "oneliner": "Cures Act CDS carve-out, BAAs, FHIR / SMART-on-FHIR, clinical safety governance.",
+    "tags": "healthcare HIPAA FDA FHIR clinical",
+    "url": "guide/calibration/#sectors"
+  },
+  {
+    "name": "Marketplace liquidity calibration",
+    "oneliner": "Value is bounded by the short side — min(supply,demand); instrument per-segment liquidity before scoring.",
+    "tags": "marketplace liquidity two-sided GMV",
+    "url": "guide/calibration/#sectors"
+  },
+  {
+    "name": "AI/ML calibration",
+    "oneliner": "Evals-as-QA owns quality; test Model-Capability first; fairness is a guardrail metric.",
+    "tags": "ai ml evals fairness responsible",
+    "url": "guide/calibration/#sectors"
+  },
+  {
+    "name": "Base rates",
+    "oneliner": "~80% of shipped features rarely used; GenAI ~80% adopt / ~5% EBIT impact — directional anchors for realism.",
+    "tags": "base rates benchmarks pendo mckinsey",
+    "url": "guide/calibration/#base-rates"
+  },
+  {
+    "name": "Decision heuristics & anti-patterns",
+    "oneliner": "Name the rule before you argue the case — and classify the door before you decide.",
+    "tags": "decision heuristics anti-patterns reversibility",
+    "url": "guide/heuristics/"
+  },
+  {
+    "name": "Reversibility (Type-1 / Type-2)",
+    "oneliner": "Type-2 (reversible) decide fast & iterate; Type-1 (one-way door) slow down, pre-mortem, diverse input.",
+    "tags": "reversibility one-way door two-way decision",
+    "url": "guide/heuristics/#heuristics"
+  },
+  {
+    "name": "Build-trap detector",
+    "oneliner": "Five tells that success is being measured in features shipped, not outcomes.",
+    "tags": "build trap perri outcomes",
+    "url": "guide/heuristics/#heuristics"
+  },
+  {
+    "name": "Sharp-problem test",
+    "oneliner": "Does it compress a painful workflow and trigger a visceral 'I need this now'?",
+    "tags": "sharp problem udezue discovery",
+    "url": "guide/heuristics/#heuristics"
+  },
+  {
+    "name": "≥3× Zone of Benefit",
+    "oneliner": "Be ~3× better than the status quo on the one dimension that matters — incremental wins don't move people.",
+    "tags": "zone of benefit switching cost",
+    "url": "guide/heuristics/#heuristics"
+  },
+  {
+    "name": "Anti-patterns: the tell and the fix",
+    "oneliner": "Eight classic failure modes and five AI-era ones — how you notice each, and the fix that pulls you out.",
+    "tags": "anti-patterns feature factory hippo demo-theater",
+    "url": "guide/heuristics/#anti-patterns"
+  },
+  {
+    "name": "The operating system — how the skill thinks",
+    "oneliner": "The 5-step loop, the roster, the principles, and the two dials: confidence and altitude.",
+    "tags": "operating protocol router principles confidence bias seniority",
+    "url": "guide/operating-system/"
+  },
+  {
+    "name": "5-step operating protocol & router",
+    "oneliner": "Clarify, pick ONE framework, decision-first, tag confidence, blind-spot check — then route the request.",
+    "tags": "protocol router framework decision-first",
+    "url": "guide/operating-system/#protocol"
+  },
+  {
+    "name": "Confidence scale & inheritance",
+    "oneliner": "VERY HIGH → SPECULATIVE, and the weakest-link rule that caps a synthesis at MODERATE.",
+    "tags": "confidence inheritance weakest link tag",
+    "url": "guide/operating-system/#confidence"
+  },
+  {
+    "name": "Tiered bias check",
+    "oneliner": "Full 5-part check for irreversible calls; a one-line blind-spot tag otherwise.",
+    "tags": "bias blind spot survivorship recency contrarian",
+    "url": "guide/operating-system/#confidence"
+  },
+  {
+    "name": "Seniority calibration",
+    "oneliner": "Answer at the right altitude — Evans' Ask→Suggest→Just-Do-It across APM to CPO.",
+    "tags": "seniority calibration evans magic loop altitude",
+    "url": "guide/operating-system/#seniority"
+  },
+  {
+    "name": "Three levels of product work",
+    "oneliner": "Impact / Execution / Optics — most execution problems are strategy problems in disguise (Doshi).",
+    "tags": "three levels impact execution optics doshi",
+    "url": "guide/operating-system/#levels"
+  },
+  {
+    "name": "Strategy — the sequence of bets",
+    "oneliner": "Strategy is what you say NO to — a focused sequence of bets with a defensibility spine.",
+    "tags": "strategy bets operating model playing to win DHM",
+    "url": "guide/strategy/"
+  },
+  {
+    "name": "Strategy Blocks",
+    "oneliner": "Funnel 50-150 inputs → 10-15 → 3 pillars + non-goals; rubric must include uniqueness/defensibility.",
+    "tags": "strategy blocks janakiraman funnel pillars",
+    "url": "guide/strategy/#foundations"
+  },
+  {
+    "name": "Playing-to-Win cascade",
+    "oneliner": "Five reinforcing choices — aspiration, where, how, capabilities, systems (Lafley & Martin).",
+    "tags": "playing to win cascade lafley martin",
+    "url": "guide/strategy/#cascade"
+  },
+  {
+    "name": "Market-entry sequence",
+    "oneliner": "Attractiveness → intensity → beachhead → Build-Partner-Buy → go/no-go with kill criteria.",
+    "tags": "market entry TAM SAM SOM beachhead build partner buy",
+    "url": "guide/strategy/#markets"
+  },
+  {
+    "name": "Platform share vs vary",
+    "oneliner": "Intent, variant grid, share-vs-vary by level, horizon — and divergence erodes commonality by default.",
+    "tags": "platform architecture share vary modular integral",
+    "url": "guide/strategy/#architecture"
+  },
+  {
+    "name": "Ten Types of Innovation",
+    "oneliner": "Configuration / Offering / Experience — a diagnostic, not a sequence; product/tech is easiest to copy.",
+    "tags": "ten types innovation doblin ambition dial",
+    "url": "guide/strategy/#systems"
+  },
+  {
+    "name": "Discovery — continuous discovery",
+    "oneliner": "Build is cheap; knowing what to build is the constraint. A weekly habit, not a project.",
+    "tags": "discovery torres OST interviewing assumption testing JTBD",
+    "url": "guide/discovery/"
+  },
+  {
+    "name": "Opportunity Solution Tree",
+    "oneliner": "Outcome → opportunities → solutions → assumption tests; every solution ladders to an outcome.",
+    "tags": "OST opportunity solution tree torres",
+    "url": "guide/discovery/#continuous"
+  },
+  {
+    "name": "JTBD & the Four Forces",
+    "oneliner": "Frame the struggle not the feature; push/pull vs anxiety/inertia as the churn diagnostic.",
+    "tags": "jtbd christensen four forces job story milkshake",
+    "url": "guide/discovery/#jtbd"
+  },
+  {
+    "name": "Prioritization — pick the method",
+    "oneliner": "The selection table is the judgment — match method to decision, not to backlog size.",
+    "tags": "prioritization RICE ICE WSJF MoSCoW Kano ODI LNO GEM",
+    "url": "guide/prioritization/"
+  },
+  {
+    "name": "Method selection — RICE, WSJF, Kano…",
+    "oneliner": "Eight methods with use-when, don't, and the one calibration each gets wrong; kill <50% confidence.",
+    "tags": "RICE WSJF CD3 kano moscow ODI method selection",
+    "url": "guide/prioritization/#methods"
+  },
+  {
+    "name": "Portfolio mode & Aggregate Project Plan",
+    "oneliner": "Allocate across Strategic Buckets before ranking; APP sets the type-mix and capacity cushion.",
+    "tags": "portfolio strategic buckets aggregate project plan wheelwright clark",
+    "url": "guide/prioritization/#portfolio"
+  },
+  {
+    "name": "Org, ProdOps & roadmap",
+    "oneliner": "Org design is the fit between strategy, work, people and structure — cascade OKRs by rank and you break it.",
+    "tags": "org prodops roadmap operating model topology okr congruence",
+    "url": "guide/org/"
+  },
+  {
+    "name": "Product Operating Model (7 elements)",
+    "oneliner": "Turn feature teams into empowered teams — and empowered teams need stronger managers, not fewer.",
+    "tags": "operating model cagan svpg empowered teams staffing topology",
+    "url": "guide/org/#operating-model"
+  },
+  {
+    "name": "Team Topologies",
+    "oneliner": "Four team types by what they own: stream-aligned (default), platform, enabling, complicated-subsystem.",
+    "tags": "team topologies skelton pais stream-aligned platform enabling shipyard",
+    "url": "guide/org/#operating-model"
+  },
+  {
+    "name": "OKRs — beating the cascade trap",
+    "oneliner": "Share the Objective verbatim; each squad authors a distinct KR. Sub-total KRs mean you've cascaded.",
+    "tags": "okr cutler cascade anti-cascade confidence scoring product kata",
+    "url": "guide/org/#okrs"
+  },
+  {
+    "name": "Layered roadmap (Now/Next/Later + Phaal)",
+    "oneliner": "One roadmap, three audience cuts, over a why/what/how canvas on one timeline.",
+    "tags": "roadmap mironov phaal t-plan now next later know-why",
+    "url": "guide/org/#roadmap"
+  },
+  {
+    "name": "Nadler-Tushman Congruence Model",
+    "oneliner": "Performance follows congruence among work, people, structure and culture — leverage is the biggest misfit.",
+    "tags": "congruence nadler tushman org fit reorg aumayr raci",
+    "url": "guide/org/#congruence"
+  },
+  {
+    "name": "Execution, lifecycle & sunsetting",
+    "oneliner": "Shipping starts a product's life, not the finish — the hardest PM call is deciding when to kill it.",
+    "tags": "execution lifecycle sunsetting dual-track plc deprecation stage-gate",
+    "url": "guide/execution/"
+  },
+  {
+    "name": "Dual-track agile",
+    "oneliner": "Discovery runs parallel to delivery — ~20–30% of PM time weekly, feeding the backlog 1–2 sprints ahead.",
+    "tags": "dual-track agile discovery delivery torres cagan proto-cycle",
+    "url": "guide/execution/#build"
+  },
+  {
+    "name": "Product lifecycle (PLC) management",
+    "oneliner": "Intro → Growth → Maturity → Decline, each with its move; run age-structure analysis on the portfolio.",
+    "tags": "plc lifecycle aumayr age-structure intro growth maturity decline",
+    "url": "guide/execution/#lifecycle"
+  },
+  {
+    "name": "Sunset-or-double-down 2×2",
+    "oneliner": "Usage trend × strategic fit → reinvest / harvest / migrate / kill; frame the kill as opportunity cost.",
+    "tags": "sunsetting deprecation 2x2 reinvest harvest migrate kill political",
+    "url": "guide/execution/#sunsetting"
+  },
+  {
+    "name": "Cooper Stage-Gate (pointer)",
+    "oneliner": "Gate NPD on a differentiated, superior product with sharp early definition; NewProd ~73–84% (directional).",
+    "tags": "stage-gate cooper newprod productivity index strategic buckets npd",
+    "url": "guide/execution/#lifecycle"
+  },
+  {
+    "name": "Career",
+    "oneliner": "Coach to the gap not the title; the Magic Loop returns to step 4; bet your ladder on judgment.",
+    "tags": "career skills matrix magic loop evans super-ic promotion",
+    "url": "guide/career/"
+  },
+  {
+    "name": "PM skills matrix (8×5)",
+    "oneliner": "Eight domains across five levels, APM to VP/CPO — a strong APM can out-execute a weak Director on a row.",
+    "tags": "skills matrix apm pm senior director vp cpo career levels",
+    "url": "guide/career/#matrix"
+  },
+  {
+    "name": "Magic Loop (Ethan Evans)",
+    "oneliner": "Do the work, ask what's needed, deliver, ask again — the loop returns to step 4, and trust is with this manager.",
+    "tags": "magic loop ethan evans ask suggest just-do-it trust reciprocity",
+    "url": "guide/career/#magic-loop"
+  },
+  {
+    "name": "Super-IC / the great flattening",
+    "oneliner": "As AI collapses build cost, bet your ladder on judgment and leverage over headcount managed (directional).",
+    "tags": "super-ic great flattening ai judgment eval ownership career",
+    "url": "guide/career/#super-ic"
+  },
+  {
+    "name": "Growth, PLG & experimentation",
+    "oneliner": "Compounding loops and trustworthy experiments — most of the discipline is refusing to fool yourself.",
+    "tags": "growth plg experimentation loops ab test oec srm",
+    "url": "guide/growth/"
+  },
+  {
+    "name": "Product-led growth (PLG)",
+    "oneliner": "Use it when the product is the engine; it's hybrid at scale; NRR is the PLG North Star.",
+    "tags": "plg verna hybrid growth loops reforge ttv nrr free-to-paid",
+    "url": "guide/growth/#plg"
+  },
+  {
+    "name": "PQA > PQL",
+    "oneliner": "B2B buys at the account level — score Product-Qualified Accounts, and ring-fence product-led sales.",
+    "tags": "pqa pql product-qualified account verna ring-fence painted-door",
+    "url": "guide/growth/#plg"
+  },
+  {
+    "name": "PLG benchmarks",
+    "oneliner": "Directional: freemium free→paid ~2–5%; NRR >100% healthy, ~120%+ best-in-class; ~80% features rarely used.",
+    "tags": "benchmarks plg free-to-paid nrr pendo directional",
+    "url": "guide/growth/#benchmarks"
+  },
+  {
+    "name": "Experimentation rigor",
+    "oneliner": "OEC + guardrails, SRM-first, validity gate, static segments, invariant check — and when not to test.",
+    "tags": "experimentation kohavi srm twyman oec sutva bonferroni raviv stedi",
+    "url": "guide/growth/#experimentation"
+  },
+  {
+    "name": "Metrics — North Star, AARRR, HEART & the AI stack",
+    "oneliner": "Instrument ONE metric, not the table — every metric is a proxy that needs a paired guardrail.",
+    "tags": "metrics north star aarrr heart quick ratio benchmarks guardrail",
+    "url": "guide/metrics/"
+  },
+  {
+    "name": "North Star + input tree",
+    "oneliner": "One value-delivery metric + 3-5 movable inputs; two North Stars for marketplaces; re-validate quarterly.",
+    "tags": "north star input tree guardrail taxonomy amplitude",
+    "url": "guide/metrics/#north-star"
+  },
+  {
+    "name": "AARRR + Quick Ratio",
+    "oneliner": "Acquisition→Activation→Retention→Revenue→Referral (+Resurrection); Quick Ratio = (new+resurrected) ÷ churned MAU.",
+    "tags": "aarrr pirate metrics quick ratio resurrection retention mcclure",
+    "url": "guide/metrics/#aarrr"
+  },
+  {
+    "name": "Three-tier AI metric stack",
+    "oneliner": "Quality (eval pass-rate) · Experience (task success) · Unit economics (cost per successful task) — never one accuracy number.",
+    "tags": "ai metrics quality experience unit economics vanity",
+    "url": "guide/metrics/#ai-stack"
+  },
+  {
+    "name": "AI-Native PM — Evals-as-QA",
+    "oneliner": "Analyze → measure → improve, NOT test-first — the eval suite IS the spec.",
+    "tags": "ai evals qa error analysis llm judge golden set three gulfs",
+    "url": "guide/ai-native/"
+  },
+  {
+    "name": "Error analysis + LLM-as-judge",
+    "oneliner": "~60-80% of dev time reading traces; binary+critique judges not Likert; report TPR and TNR.",
+    "tags": "error analysis open coding axial llm judge tpr tnr saturation",
+    "url": "guide/ai-native/#evals"
+  },
+  {
+    "name": "MVQ guardrails (Nika)",
+    "oneliner": "Minimum Viable Quality: do-not-ship / acceptable / delight, a cost-per-inference envelope, a weekly failure review.",
+    "tags": "mvq minimum viable quality nika cost envelope",
+    "url": "guide/ai-native/#mvq"
+  },
+  {
+    "name": "Generative vs agentic",
+    "oneliner": "Name the mode — it sets eval, metric, price and guardrail; misclassifying agentic as generative loops in prod.",
+    "tags": "generative agentic trajectory tool-call evals mode fork",
+    "url": "guide/ai-native/#mode-fork"
+  },
+  {
+    "name": "GTM — Positioning, Launch & Enterprise Sales",
+    "oneliner": "Derive positioning in order; the enemy is indecision, not a rival; launch is risk reduction, not a date.",
+    "tags": "gtm positioning dunford launch perri enterprise moore jolt",
+    "url": "guide/gtm/"
+  },
+  {
+    "name": "Dunford 5-component positioning",
+    "oneliner": "Competitive alternatives (incl. do-nothing) → unique attributes → value → target market → market category.",
+    "tags": "positioning dunford so-what dhm validation battery obviously awesome",
+    "url": "guide/gtm/#positioning"
+  },
+  {
+    "name": "JOLT Effect — the enemy is indecision",
+    "oneliner": "40-60% of B2B deals end in no-decision (Dixon & McKenna, not Dunford) — judge, offer, limit, take risk off.",
+    "tags": "jolt indecision fomu no-decision dixon mckenna b2b",
+    "url": "guide/gtm/#positioning"
+  },
+  {
+    "name": "Enterprise sales integration (B2B)",
+    "oneliner": "Moore one-liner, customer-committed roadmap gate, SOC 2 as Opportunity-Enablement, PM/Marketing/Sales split.",
+    "tags": "enterprise b2b moore soc2 roadmap gate ownership monthly sync",
+    "url": "guide/gtm/#enterprise"
+  },
+  {
+    "name": "Pricing & Monetization",
+    "oneliner": "Price is a product decision — no WTP evidence, no spec; value ceiling = EVC, capture ~10-25%.",
+    "tags": "pricing monetization wtp evc good better best leaders fillers killers ramanujam",
+    "url": "guide/pricing/"
+  },
+  {
+    "name": "EVC — the value ceiling",
+    "oneliner": "EVC = next-best-alternative price + value of differentiation − switching cost; capture ~10-25%.",
+    "tags": "evc economic value customer ceiling capture switching cost",
+    "url": "guide/pricing/#evc"
+  },
+  {
+    "name": "Good/Better/Best tiers",
+    "oneliner": "Anchoring + decoy/center-stage; rough inter-tier ratio ~1 : 2.5-3 : 5; never bundle a Leader with a Killer.",
+    "tags": "good better best tiers anchoring leaders fillers killers",
+    "url": "guide/pricing/#evc"
+  },
+  {
+    "name": "Outcome & AI pricing",
+    "oneliner": "Seats break as agents replace them → outcome/consumption; hold a cost envelope so margin doesn't invert.",
+    "tags": "ai pricing outcome consumption margin inversion cost envelope nrr",
+    "url": "guide/pricing/#ai-pricing"
+  },
+  {
+    "name": "Templates — PRD, AI-codegen PRD, Strategy, OKR, Business Plan",
+    "oneliner": "Five fill-in skeletons you can copy as Markdown — pick one, fill it, lead with the decision.",
+    "tags": "templates prd okr strategy business plan copy markdown",
+    "url": "templates/"
+  },
+  {
+    "name": "10-section PRD",
+    "oneliner": "Yien/Rachitsky PRD with mandatory Non-Goals + confidence-tagged open questions + Dependencies. Not a ChatPRD standard.",
+    "tags": "prd 10-section non-goals dependencies scoping cost of delay yien rachitsky",
+    "url": "templates/#prd"
+  },
+  {
+    "name": "AI-codegen PRD (6-block)",
+    "oneliner": "ChatPRD format — specify WHAT never HOW; the golden-prompt set + eval rubric IS the spec.",
+    "tags": "ai-codegen prd chatprd what not how golden prompt eval rubric",
+    "url": "templates/#ai-prd"
+  },
+  {
+    "name": "OKR fill-in",
+    "oneliner": "KR1-3 baseline→target+confidence, a guardrail slot, Key Initiatives = the bets NOT the results.",
+    "tags": "okr objective key results guardrail initiatives cutler",
+    "url": "templates/#okr"
+  },
+  {
+    "name": "Tools & calculators",
+    "oneliner": "Thirteen live PM instruments you can run in the browser — RICE, WSJF/CD3, Kano, ODI, positioning, EVC, Quick Ratio, PMF meter, growth loop, TAM/SAM/SOM, Build-Partner-Buy, blind-spot, router.",
+    "tags": "tools calculators interactive rice wsjf kano odi evc positioning quick ratio pmf sean ellis growth loop tam sam som build partner buy blind-spot router",
+    "url": "tools/"
+  },
+  {
+    "name": "RICE scorer",
+    "oneliner": "Rank a backlog by Reach x Impact x Confidence / Effort — with the confidence<50% kill rule.",
+    "tags": "rice prioritization scoring reach impact confidence effort kill rule",
+    "url": "tools/#rice"
+  },
+  {
+    "name": "Positioning statement builder",
+    "oneliner": "Fill the five Dunford components in order; the one-line statement assembles live, then run the substitutability test.",
+    "tags": "positioning dunford gtm statement substitutability",
+    "url": "tools/#positioning"
+  },
+  {
+    "name": "Pricing & EVC calculator",
+    "oneliner": "Economic Value to Customer sets the ceiling; capture ~10-25% and lay out Good/Better/Best tiers.",
+    "tags": "pricing evc economic value customer good better best willingness to pay tiering",
+    "url": "tools/#evc"
+  },
+  {
+    "name": "Blind-spot tagger",
+    "oneliner": "Match the ritual to the stakes — full five-point check for high-stakes calls, one-liner otherwise; writes the decision tag.",
+    "tags": "blind-spot calibration confidence decision tag stakes reversibility",
+    "url": "tools/#blind-spot"
+  },
+  {
+    "name": "Task router",
+    "oneliner": "Say what you're doing; it routes to the one discipline that owns the answer and links into that guide.",
+    "tags": "router task discipline routing navigate",
+    "url": "tools/#router"
+  },
+  {
+    "name": "PRO modules — load deeper depth on demand",
+    "oneliner": "Seven paste-in modules with worked numbers; Load PRO: <module> — and never fake curated depth.",
+    "tags": "pro modules load pro paste core-3 never fake depth",
+    "url": "pro/"
+  },
+  {
+    "name": "PRO: Pricing — the $199 triangulation",
+    "oneliner": "EVC ceiling, Van Westendorp PSM, Gabor-Granger — three methods converge on one worked price.",
+    "tags": "pro pricing evc van westendorp psm gabor granger triangulation worked example",
+    "url": "pro/pricing/"
+  },
+  {
+    "name": "Van Westendorp PSM",
+    "oneliner": "Four price questions, four curve intersections — PMC, OPP, IPP, PME bound the acceptable band.",
+    "tags": "van westendorp psm price sensitivity meter pmc opp ipp pme",
+    "url": "pro/pricing/#psm"
+  },
+  {
+    "name": "Price fences & packaging",
+    "oneliner": "Good/Better/Best architecture, fences that hold, and never bundling a Leader with a Killer.",
+    "tags": "price fences packaging good better best conjoint maxdiff",
+    "url": "pro/pricing/#packaging"
+  },
+  {
+    "name": "PRO: AI Evals — the full playbook",
+    "oneliner": "Eval plan fill-in, worked error analysis, judge validation with TPR/TNR, shadow-mode rollout.",
+    "tags": "pro ai evals eval plan error analysis judge validation shadow mode",
+    "url": "pro/ai-evals/"
+  },
+  {
+    "name": "LLM-judge validation (TPR/TNR)",
+    "oneliner": "A judge is a prompt with an error rate — align it to human labels; the worked confusion matrix: TPR 0.89, TNR 0.87.",
+    "tags": "llm judge tpr tnr confusion matrix validation binary critique",
+    "url": "pro/ai-evals/#judge"
+  },
+  {
+    "name": "Worked error analysis",
+    "oneliner": "100 traces, open coding, axial coding to a counted failure taxonomy — the mortgage-doc worked pass.",
+    "tags": "error analysis open coding axial taxonomy traces worked example",
+    "url": "pro/ai-evals/#error-analysis"
+  },
+  {
+    "name": "PRO: Positioning — derivation to sales pitch",
+    "oneliner": "The worked Dunford derivation, the validation battery, and the two-act insight-led sales pitch.",
+    "tags": "pro positioning dunford derivation sales pitch launch",
+    "url": "pro/positioning/"
+  },
+  {
+    "name": "Insight-led sales pitch (two acts)",
+    "oneliner": "Act 1 teach the insight, Act 2 show the differentiated answer — six steps from Dunford's Sales Pitch.",
+    "tags": "sales pitch dunford two act insight enterprise",
+    "url": "pro/positioning/#pitch"
+  },
+  {
+    "name": "Launch = risk reduction",
+    "oneliner": "Valuable, adoptable, viable — the launch checklist verbatim, plus keeping positioning alive in the org.",
+    "tags": "launch checklist perri risk reduction positioning ownership",
+    "url": "pro/positioning/#launch"
+  },
+  {
+    "name": "Growth loops & gain math",
+    "oneliner": "Viral K to 1/(1-K), engagement A/(1-r), monetization payback — does the loop amplify or leak.",
+    "tags": "growth loops viral coefficient K factor retention rate LTV CAC payback",
+    "url": "pro/growth/#loops"
+  },
+  {
+    "name": "Hybrid-PLG motion & PQA routing",
+    "oneliner": "Sequence self-serve, product-led sales, sales-led; score Product-Qualified Accounts, not lone-user PQLs.",
+    "tags": "PLG product-led growth PQA PQL NRR sales motion",
+    "url": "pro/growth/#motion"
+  },
+  {
+    "name": "Painted-door / fake-door test",
+    "oneliner": "Ship the entry point, measure intent, then kill or build — the cheapest desirability NO.",
+    "tags": "painted door fake door intent rate desirability test",
+    "url": "pro/growth/#motion"
+  },
+  {
+    "name": "OEC & experiment-design template",
+    "oneliner": "A short-term proxy that predicts the long-term goal; pre-commit OEC, guardrails, MDE and decision rule.",
+    "tags": "OEC experiment design ab test guardrail metrics MDE",
+    "url": "pro/growth/#experiments"
+  },
+  {
+    "name": "Multiplicity, interference & novelty",
+    "oneliner": "Correct many comparisons (Bonferroni/BH), fix SUTVA with cluster/switchback, wait out novelty/primacy.",
+    "tags": "benjamini hochberg bonferroni false discovery rate SUTVA switchback novelty effect",
+    "url": "pro/growth/#rigor"
+  },
+  {
+    "name": "Continuous discovery cadence & interview guide",
+    "oneliner": "A standing Trio loop with a paste-and-fill interview guide that collects stories, not opinions.",
+    "tags": "continuous discovery product trio interview guide customer interviews",
+    "url": "pro/discovery/#loop"
+  },
+  {
+    "name": "Opportunity Solution Tree (worked)",
+    "oneliner": "Build the OST in order — outcome, opportunities, solutions, experiments; rank opportunities with an ODI score.",
+    "tags": "opportunity solution tree OST ODI outcome opportunity mapping worked",
+    "url": "pro/discovery/#tree"
+  },
+  {
+    "name": "Assumption testing — riskiest bet first",
+    "oneliner": "A solution is a bundle of desirability/feasibility/viability bets; test the riskiest cheapest.",
+    "tags": "assumption testing riskiest assumption desirability feasibility viability pre-mortem",
+    "url": "pro/discovery/#tests"
+  },
+  {
+    "name": "JTBD switch & the build gate",
+    "oneliner": "Layer Jobs-to-be-Done onto the story for causal why; gate build on sharp-problem and Zone-of-Benefit.",
+    "tags": "jobs to be done JTBD switch interview sharp problem test zone of benefit",
+    "url": "pro/discovery/#why"
+  },
+  {
+    "name": "House of Quality (QFD)",
+    "oneliner": "Translate customer needs into engineering specs — arbitrate on the relationship matrix, do not average.",
+    "tags": "house of quality QFD quality function deployment needs to spec",
+    "url": "pro/discovery/#house"
+  },
+  {
+    "name": "North Star input tree (worked Spotify)",
+    "oneliner": "One metric of delivered value factored into movable inputs — the worked 220M x 11 x 24 decomposition.",
+    "tags": "north star metric input metrics breadth frequency depth spotify worked",
+    "url": "pro/metrics/#northstar"
+  },
+  {
+    "name": "Growth accounting & Quick Ratio (worked)",
+    "oneliner": "Read the flows, not the level — MAU decomposition and the worked Quick Ratio 1.2.",
+    "tags": "growth accounting quick ratio MAU decomposition churn retention",
+    "url": "pro/metrics/#accounting"
+  },
+  {
+    "name": "HEART & NRR by stage",
+    "oneliner": "HEART for a single feature (the Saved Replies worked rows); pair NRR with a stage-appropriate OMTM.",
+    "tags": "HEART framework NRR net revenue retention OMTM feature metrics",
+    "url": "pro/metrics/#features"
+  },
+  {
+    "name": "Agent & AI-product metrics",
+    "oneliner": "Count jobs completed, not events; never confuse business-capture with delivered customer value.",
+    "tags": "agent metrics AI product metrics job completion vanity metrics",
+    "url": "pro/metrics/#agents"
+  },
+  {
+    "name": "Value-driver tree & R&D-portfolio meta-metrics",
+    "oneliner": "Rank drivers by delta-NPV then filter by controllability; platform efficiency & leverage for the portfolio.",
+    "tags": "value driver tree tornado chart NPV R&D portfolio platform efficiency",
+    "url": "pro/metrics/#valuetrees"
+  },
+  {
+    "name": "Strategy Blocks & Aumayr business plan",
+    "oneliner": "The bet-doc template plus the P&L-owning product business plan — CM waterfall and break-even.",
+    "tags": "strategy blocks strategy doc business plan contribution margin break-even",
+    "url": "pro/strategy/#documents"
+  },
+  {
+    "name": "Strategic Buckets & RICE-inversion",
+    "oneliner": "Allocate before you rank (Cooper buckets); RICE breaks when items interlock — worked inversion.",
+    "tags": "strategic buckets RICE prioritization interdependence worked",
+    "url": "pro/strategy/#allocate"
+  },
+  {
+    "name": "Build-Partner-Buy: the weighted matrix",
+    "oneliner": "Score a market-entry capability across weighted criteria (control, speed, fit, defensibility) and pick the max.",
+    "tags": "build partner buy make vs buy market entry weighted matrix partner cascade",
+    "url": "pro/strategy/#allocate"
+  },
+  {
+    "name": "Platform families & PCI commonality",
+    "oneliner": "The 8-step platform decision, divergence governance, and the Product Line Commonality Index (0-100).",
+    "tags": "platform strategy product family commonality PCI design for variety",
+    "url": "pro/strategy/#families"
+  },
+  {
+    "name": "Multi-sided platforms — pricing, WTA & envelopment",
+    "oneliner": "Price the sides (subsidy vs money), the fight-vs-share call, and envelopment/openness governance.",
+    "tags": "multi-sided platform two-sided market subsidy side winner take all envelopment openness",
+    "url": "pro/strategy/#networks"
+  },
+  {
+    "name": "Profit migration & innovation portfolio",
+    "oneliner": "S-Plan/T-Plan roadmapping, overshoot-driven integrate-vs-modularize, value migration, Ten Types.",
+    "tags": "value migration integrate vs modularize ten types of innovation roadmapping T-Plan",
+    "url": "pro/strategy/#portfolio"
+  },
+  {
+    "name": "WSJF / CD3 sequencer",
+    "oneliner": "Cost of Delay (User-Business Value + Time-Criticality + RR/OE) / duration, re-sorting live; halving duration doubles CD3.",
+    "tags": "wsjf cd3 cost of delay sequencing prioritization safe reinertsen duration",
+    "url": "tools/#wsjf"
+  },
+  {
+    "name": "ODI opportunity score",
+    "oneliner": "Importance + max(importance - satisfaction, 0) — added, never multiplied, so high-importance + high-satisfaction reads as the trap it is.",
+    "tags": "odi opportunity ulwick importance satisfaction underserved jtbd discovery",
+    "url": "tools/#odi"
+  },
+  {
+    "name": "Quick Ratio + retention bands",
+    "oneliner": "(New + resurrected) / churned MAU — below 1 you leak faster than you fill; plus directional D1/D7/D30 and DAU/MAU bands.",
+    "tags": "quick ratio growth accounting retention churn resurrected dau mau stickiness metrics",
+    "url": "tools/#quick-ratio"
+  },
+  {
+    "name": "Sean Ellis PMF meter",
+    "oneliner": ">=40% answering 'very disappointed' signals product-market fit; below the bar, fix retention first, don't scale.",
+    "tags": "pmf product market fit sean ellis very disappointed retention premature scaling metrics",
+    "url": "tools/#pmf"
+  },
+  {
+    "name": "Growth-loop amplifier",
+    "oneliner": "Viral gain K and its 1/(1-K) steady state, plus the engagement loop's A/(1-r) sustained base — a loop that leaks is a funnel in costume.",
+    "tags": "growth loop viral k factor amplification engagement retention reforge plg",
+    "url": "tools/#loop"
+  },
+  {
+    "name": "TAM / SAM / SOM builder",
+    "oneliner": "Size the market bottom-up — accounts x reachable% x obtainable% x price per segment — not a top-down % of a headline figure.",
+    "tags": "tam sam som market sizing bottom-up market entry strategy segments",
+    "url": "tools/#tam"
+  },
+  {
+    "name": "Build - Partner - Buy matrix",
+    "oneliner": "Weight the criteria, score each path 1-5; Build buys control at the cost of time, Partner speed at the cost of ownership, Buy both with integration risk.",
+    "tags": "build partner buy make or buy decision matrix market entry strategy weighted",
+    "url": "tools/#bpb"
+  },
+  {
+    "name": "Kano classifier",
+    "oneliner": "Answer the paired functional/dysfunctional question; the standard Kano table reads off Attractive / Performance / Must-be / Indifferent / Reverse / Questionable.",
+    "tags": "kano attractive performance must-be delighter indifferent reverse prioritization survey",
+    "url": "tools/#kano"
+  },
+  {
+    "name": "Home — the visual field guide",
+    "oneliner": "Senior product judgment for any AI: the operating loop, the task router, and the ten disciplines.",
+    "tags": "home overview start router disciplines operating loop",
+    "url": "index.html"
+  },
+  {
+    "name": "Start — use it in 60 seconds",
+    "oneliner": "Copy SKILL.md, paste it into ChatGPT / Claude / Gemini / Perplexity, and ask — plus the Load PRO mechanic.",
+    "tags": "start setup paste chatgpt claude gemini perplexity load pro usage prompts",
+    "url": "start/"
+  },
+  {
+    "name": "Reference — the A-Z index",
+    "oneliner": "Every framework, tool, template and PRO module, filterable by area and searchable by name.",
+    "tags": "reference index a-z directory search filter",
+    "url": "reference/"
+  },
+  {
+    "name": "Sources & attribution",
+    "oneliner": "Every recommendation grounded in a named, published practitioner — sources by domain, plus license and DOI.",
+    "tags": "sources attribution citation license references bibliography doi",
+    "url": "sources/"
+  },
+  {
+    "name": "Glossary — the acronyms decoded",
+    "oneliner": "Every acronym on the site, spelled out in plain language.",
+    "tags": "glossary acronyms jargon definitions terms",
+    "url": "reference/#glossary"
+  }
+]

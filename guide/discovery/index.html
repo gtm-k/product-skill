@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery — knowing what to build — product-skill field guide</title>
+<meta name="description" content="Continuous discovery (Torres): the trio, the Opportunity Solution Tree, story-based interviewing, riskiest-assumption testing with Model-Capability as a bet, the cheapest-valid-test ladder, JTBD job-stories and the Four Forces, Product Kata and the sharp-problem test.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Discovery — knowing what to build — product-skill">
+<meta property="og:description" content="Build is cheap; knowing what to build is the constraint. Discovery is a weekly habit, not a project.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../tools/w/widgets.css">
+<style>
+  /* ===== page-local: discovery (dv- prefix). No shared-file edits. ===== */
+  /* Opportunity Solution Tree — the hero signature */
+  .dv-tree { display: flex; flex-direction: column; align-items: center; }
+  .dv-link { width: 1px; height: 24px; background: var(--on-dark-55); display: block; }
+  .dv-lvl { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+  .dv-tag { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark-55); }
+  .dv-fan { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .dv-node { border: 1px solid var(--hair-dark); border-radius: 8px; padding: 11px 16px; background: rgba(240,235,224,.03);
+    font-size: 14px; line-height: 1.25; color: var(--on-dark); text-align: center; }
+  .dv-node--root { font-family: var(--serif); font-size: clamp(16px, 2vw, 20px); background: rgba(124,58,237,.14);
+    border-color: rgba(124,58,237,.4); padding: 14px 24px; }
+  .dv-node--hot { background: rgba(124,58,237,.14); border-color: rgba(124,58,237,.4); }
+  .dv-chip2 { font-family: var(--mono); font-size: 11px; letter-spacing: .03em; color: var(--accent-on-dark);
+    border: 1px solid rgba(124,58,237,.35); border-radius: 30px; padding: 6px 13px; background: rgba(124,58,237,.06); }
+
+  /* long-form blocks (shared shape w/ strategy but dv-prefixed) */
+  .dv-blocks { display: flex; flex-direction: column; gap: 20px; }
+  .dv-block { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 26px 26px; color: var(--ink-800); }
+  .ps-band--dark .dv-block { background: #1c1913; border-color: var(--hair-dark); }
+  .dv-block__src { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  .ps-band--dark .dv-block__src { color: var(--accent-on-dark); }
+  .dv-block__name { font-family: var(--serif); font-weight: 500; font-size: clamp(21px, 2.4vw, 27px); line-height: 1.12; margin: 0 0 12px; }
+  .ps-band--dark .dv-block__name { color: var(--on-dark); }
+  .dv-block__name em { font-style: italic; color: var(--accent); }
+  .dv-block p { font-size: 14.5px; line-height: 1.6; color: var(--ink-600); margin: 0 0 12px; }
+  .ps-band--dark .dv-block p { color: var(--on-dark-70); }
+  .dv-block p:last-child { margin-bottom: 0; }
+  .dv-block b { color: var(--ink-800); font-weight: 600; }
+  .ps-band--dark .dv-block b { color: var(--on-dark); }
+  .dv-block .m { font-family: var(--mono); font-size: 13px; color: var(--ink-800); }
+
+  /* interview prompts */
+  .dv-prompt { font-family: var(--serif); font-style: italic; font-size: clamp(15px, 1.9vw, 19px); line-height: 1.5;
+    color: var(--ink-800); border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; margin: 0 0 10px; }
+  .dv-anti { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--tell); }
+  .dv-anti::before { content: "✕"; font-family: var(--mono); }
+
+  /* job-story skeleton */
+  .dv-skel { font-family: var(--serif); font-size: clamp(16px, 2vw, 22px); line-height: 1.5; color: var(--ink-800);
+    background: var(--paper); border: 1px solid var(--hair); border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0; padding: 16px 20px; margin: 4px 0 14px; }
+  .dv-skel .fill { color: var(--accent-deep); font-style: italic; }
+
+  /* default ordering chain */
+  .dv-order { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .dv-order__step { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--ink-800);
+    background: var(--cream-card); border: 1px solid var(--hair); border-radius: 30px; padding: 7px 14px; }
+  .dv-order__step.hot { color: var(--accent-deep); border-color: rgba(124,58,237,.45); background: rgba(124,58,237,.08); }
+  .dv-order__arr { font-family: var(--mono); color: var(--ink-400); }
+
+  /* cheapest-valid-test ladder table */
+  .dv-tablewrap { overflow-x: auto; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--cream-card); }
+  .dv-ladder { border-collapse: collapse; width: 100%; min-width: 520px; color: var(--ink-800); }
+  .dv-ladder th, .dv-ladder td { text-align: left; vertical-align: top; padding: 13px 18px; border-top: 1px solid var(--hair); }
+  .dv-ladder thead th { border-top: 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-400); font-weight: 400; }
+  .dv-ladder tbody th { font-family: var(--serif); font-weight: 500; font-size: 17px; width: 32%; }
+  .dv-ladder td { font-size: 13.5px; line-height: 1.5; color: var(--ink-600); }
+  .dv-ladder td .m { font-family: var(--mono); font-size: 12.5px; color: var(--ink-800); }
+
+  /* Four Forces push/pull */
+  .dv-forces { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 680px) { .dv-forces { grid-template-columns: 1fr; } }
+  .dv-force { border-radius: var(--radius); padding: 22px 22px; border: 1px solid var(--hair); }
+  .dv-force--for { background: rgba(47,111,94,.07); border-left: 3px solid var(--fix); }
+  .dv-force--against { background: rgba(168,68,44,.06); border-left: 3px solid var(--tell); }
+  .dv-force__k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 12px; }
+  .dv-force--for .dv-force__k { color: var(--fix); }
+  .dv-force--against .dv-force__k { color: var(--tell); }
+  .dv-force h4 { font-family: var(--serif); font-weight: 500; font-size: 18px; margin: 0 0 4px; color: var(--ink-800); }
+  .dv-force p { font-size: 13px; line-height: 1.45; color: var(--ink-600); margin: 0 0 14px; }
+  .dv-force > div:last-child p { margin-bottom: 0; }
+
+  /* dark-context overrides — the Four Forces + judgment block render in the dark JTBD band,
+     so the default light-context inks must flip to on-dark tones (WCAG AA). */
+  .ps-band--dark .dv-force h4 { color: var(--on-dark); }
+  .ps-band--dark .dv-force p { color: var(--on-dark-70); }
+  .ps-band--dark .dv-force--for { border-left-color: #74b7a2; }
+  .ps-band--dark .dv-force--for .dv-force__k { color: #74b7a2; }
+  .ps-band--dark .dv-force--against { border-left-color: #e0977c; }
+  .ps-band--dark .dv-force--against .dv-force__k { color: #e0977c; }
+  .ps-band--dark .dv-block .m { color: var(--on-dark); }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html" aria-current="page">Field Guide</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search (stub) ===== -->
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#continuous" data-target="Continuous"><span class="ps-rail__label">Continuous</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#jtbd" data-target="JTBD"><span class="ps-rail__label">JTBD</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#pointers" data-target="Pointers"><span class="ps-rail__label">Pointers</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — the Opportunity Solution Tree ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">Field Guide</a><span class="ps-crumb__sep">/</span>
+        <span>Discovery</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#0f766e;"></span>Discovery</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>Discovery · knowing what to build</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Build is cheap; <em>knowing what to build</em> is the constraint — so discovery is a weekly habit, not a project sprint.</h1>
+      <p class="ps-hero__sub" data-reveal>The trio discovers together and keeps every solution laddered to a real outcome. Interview for stories, test the riskiest assumption first, and — for AI — treat "the model is good enough" as a bet you test on a golden set before any UI.</p>
+
+      <!-- Signature diagram: the Opportunity Solution Tree -->
+      <div class="ps-stage" data-reveal>
+        <div class="dv-tree" data-stagger>
+          <div class="dv-lvl">
+            <span class="dv-tag">Outcome</span>
+            <span class="dv-node dv-node--root">More new teams reach value in week 1</span>
+          </div>
+          <span class="dv-link" aria-hidden="true"></span>
+          <div class="dv-lvl">
+            <span class="dv-tag">Opportunities · needs / pains from interviews</span>
+            <div class="dv-fan">
+              <span class="dv-node">Setup friction</span>
+              <span class="dv-node dv-node--hot">Unclear first value</span>
+              <span class="dv-node">Invite drop-off</span>
+            </div>
+          </div>
+          <span class="dv-link" aria-hidden="true"></span>
+          <div class="dv-lvl">
+            <span class="dv-tag">Solutions</span>
+            <div class="dv-fan">
+              <span class="dv-node">Guided setup</span>
+              <span class="dv-node">Sample project</span>
+            </div>
+          </div>
+          <span class="dv-link" aria-hidden="true"></span>
+          <div class="dv-lvl">
+            <span class="dv-tag">Assumption tests · riskiest first</span>
+            <div class="dv-fan">
+              <span class="dv-chip2">Desirability</span>
+              <span class="dv-chip2">Viability</span>
+              <span class="dv-chip2">Feasibility</span>
+              <span class="dv-chip2">Usability</span>
+            </div>
+          </div>
+        </div>
+        <p class="ps-stage__cap">Opportunity Solution Tree (Torres) — every solution ladders to a real outcome.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3 ===== -->
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>The three moves that keep discovery honest.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Discover as a weekly habit, as a trio.</p>
+          <p class="ps-take__b">PM + design + eng discover together — no sequential handoffs, so the people who build it hear the customer firsthand.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">Interview for stories, never for features.</p>
+          <p class="ps-take__b">"Tell me about the last time you…" — interview to discover opportunities, never to validate a solution you already picked, and never ask "what features do you want?"</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">Test the riskiest assumption first.</p>
+          <p class="ps-take__b">Split a solution into desirability / viability / feasibility / usability — and for AI, Model-Capability is a bet: golden-set eval before any UI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTINUOUS DISCOVERY ===== -->
+  <section class="ps-band ps-band--cream" id="continuous" data-screen-label="Continuous">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Continuous discovery · Torres</p>
+        <h2 class="ps-h2" data-reveal>Trio, tree, interviews, and the riskiest-first gate.</h2>
+      </div>
+
+      <div class="dv-blocks" data-stagger style="margin-bottom:32px;">
+        <article class="dv-block">
+          <p class="dv-block__src">Torres</p>
+          <h3 class="dv-block__name">The trio &amp; the tree</h3>
+          <p><b>Trio</b> (PM + design + eng) discovers together — no sequential handoffs; the people who build it hear the customer firsthand.</p>
+          <p><b>Opportunity Solution Tree:</b> outcome → opportunities (needs/pains from interviews) → solutions → assumption tests. Keeps the team honest that every solution ladders to a real outcome.</p>
+        </article>
+
+        <article class="dv-block">
+          <p class="dv-block__src">Torres · continuous interviewing</p>
+          <h3 class="dv-block__name">Interview to discover, weekly and story-based</h3>
+          <p class="dv-prompt">"Tell me about the last time you…" — for churn: "…opened the app and then stopped."</p>
+          <p>Interview to <em>discover</em> opportunities, never to validate a solution you already picked.</p>
+          <span class="dv-anti">never ask "what features do you want?"</span>
+        </article>
+
+        <article class="dv-block">
+          <p class="dv-block__src">Torres · assumption testing</p>
+          <h3 class="dv-block__name">Split the solution, test the riskiest first</h3>
+          <p>Split a solution into <b>desirability / viability / feasibility / usability</b> assumptions; test the <b>riskiest first</b>. <b>+ Model-Capability</b> (AI only) — "the model is good enough for this job" is a <b>BET</b>; test it on a golden set before any UI. Distinct from feasibility (can we integrate?) and desirability (do users want AI here?).</p>
+          <p style="margin-bottom:10px;"><b>Default category ordering when evidence is unclear:</b></p>
+          <div class="dv-order" style="margin-bottom:16px;">
+            <span class="dv-order__step">Desirability</span><span class="dv-order__arr" aria-hidden="true">→</span>
+            <span class="dv-order__step hot">Model-Capability (AI)</span><span class="dv-order__arr" aria-hidden="true">→</span>
+            <span class="dv-order__step">Viability</span><span class="dv-order__arr" aria-hidden="true">→</span>
+            <span class="dv-order__step">Usability</span><span class="dv-order__arr" aria-hidden="true">→</span>
+            <span class="dv-order__step">Feasibility</span>
+          </div>
+          <p>Before the riskiest-assumption gate, run a <b>written-first pre-mortem</b> (Doshi/Klein) to dodge groupthink and feed surfaced failure modes back into the assumption inventory.</p>
+        </article>
+      </div>
+
+      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Cheapest-valid-test ladder · per category</p>
+      <div class="dv-tablewrap" data-reveal style="margin-bottom:32px;">
+        <table class="dv-ladder">
+          <thead><tr><th scope="col">Category</th><th scope="col">Cheapest valid test</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Desirability</th><td>story interviews / fake-door / concierge</td></tr>
+            <tr><th scope="row">Usability</th><td>5-user / first-click</td></tr>
+            <tr><th scope="row">Feasibility</th><td>spike / POC</td></tr>
+            <tr><th scope="row">Viability</th><td>WTP / unit-economics</td></tr>
+            <tr><th scope="row">Model-Capability</th><td>offline golden-set eval</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="dv-blocks" data-stagger>
+        <article class="dv-block">
+          <p class="dv-block__src">Context &amp; contrarian</p>
+          <h3 class="dv-block__name">Adapt the ritual to the situation</h3>
+          <p><em>Context-adapt:</em> enterprise B2B swaps weekly interviews for an advisory board / design partners; hardware/regulated raises feasibility &amp; compliance and makes tests slower.</p>
+          <p><em>Contrarian:</em> for small <em>reversible</em> features "shipping is the experiment" beats discovery theater (Type-2); and riskiest-first can pass each assumption individually yet fail as a whole — run an end-to-end <b>concierge / Wizard-of-Oz</b> before full build.</p>
+        </article>
+
+        <article class="dv-block">
+          <p class="dv-block__src">2024-26 AI-era · Torres</p>
+          <h3 class="dv-block__name">AI speeds discovery — and misses ~20-40%</h3>
+          <p>AI speeds discovery but <b>misses ~20-40% of opportunities/insights</b> (directional) — keep a human in the loop.</p>
+          <p>Disciplines: decompose monolithic "do my research" prompts into narrow steps; run the <b>error-analysis loop</b> (read outputs → code failures → fix the prompt) like eval traces; <b>verify against raw transcripts, never the AI's summary.</b></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JTBD ===== -->
+  <section class="ps-band ps-band--dark" id="jtbd" data-screen-label="JTBD">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>JTBD judgment · Christensen</p>
+        <h2 class="ps-h2" data-reveal>Frame the struggle, not the feature.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The job-story format, the Four Forces churn diagnostic, and the three things the models miss about competition, consumption, and what a need actually is.</p>
+      </div>
+
+      <div class="dv-blocks" data-stagger style="margin-bottom:32px;">
+        <article class="dv-block">
+          <p class="dv-block__src">Christensen · canon</p>
+          <h3 class="dv-block__name">The job-story format</h3>
+          <p class="dv-skel">"When I <span class="fill">[situation]</span>, I want to <span class="fill">[motivation]</span>, so I can <span class="fill">[expected outcome]</span>"</p>
+          <p>Frame the struggle, not the feature. The three job types — <b>functional / emotional / social</b> — are canon.</p>
+        </article>
+      </div>
+
+      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:14px;">Four Forces of Progress · the churn "why" diagnostic</p>
+      <div class="dv-forces" data-stagger style="margin-bottom:16px;">
+        <div class="dv-force dv-force--for">
+          <p class="dv-force__k">Forces toward the switch</p>
+          <div><h4>Push of the old</h4><p>The struggle with today's situation that drives someone to look.</p></div>
+          <div><h4>Pull of the new</h4><p>The appeal of the new solution.</p></div>
+        </div>
+        <div class="dv-force dv-force--against">
+          <p class="dv-force__k">Forces holding it back</p>
+          <div><h4>Anxiety of the new</h4><p>Fear of the unknown solution.</p></div>
+          <div><h4>Inertia / habit</h4><p>The comfort of the current way.</p></div>
+        </div>
+      </div>
+      <div class="ps-trap" data-reveal style="margin-bottom:32px;">
+        <span class="ps-trap__icon" aria-hidden="true">i</span>
+        <div>
+          <p class="ps-trap__label">Read it as a churn diagnostic</p>
+          <p class="ps-trap__body"><b>Anxiety + inertia</b> are usually the dominant blockers for a <em>new</em> feature class, so <b>reduce friction, don't just add pull.</b></p>
+        </div>
+      </div>
+
+      <div class="dv-blocks" data-stagger>
+        <article class="dv-block">
+          <p class="dv-block__src">What the models miss</p>
+          <h3 class="dv-block__name">Three judgment calls</h3>
+          <p><b>Competition is the outside-category alternative</b> — the Milkshake competes with bananas and boredom, not other shakes (Christensen). Frame the job around the <em>circumstance</em>, not the product category.</p>
+          <p><b>Consumption job ≠ purchase job</b> — design for the moment of use, not just the buy decision; churn hides in the consumption job.</p>
+          <p><b>Need = direction + metric + goal</b> (<span class="m">"cut time-to-first-invoice below a day"</span>), not a feature request — a disciplined need statement is solution-agnostic and measurable.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POINTERS ===== -->
+  <section class="ps-band ps-band--cream" id="pointers" data-screen-label="Pointers">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Pointers</p>
+        <h2 class="ps-h2" data-reveal>Next measurable step, and the bar to fund.</h2>
+      </div>
+      <div class="ps-grid" data-stagger>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Product Kata</h3><span class="ps-heur__src">Perri</span></div>
+          <p class="ps-heur__body"><b>Direction → current state → target condition → obstacle → experiment.</b> Converts vague strategic intent into the next <em>measurable</em> step.</p>
+          <ul class="ps-heur__tells">
+            <li>Failure mode: skipping the target condition and jumping to a solution</li>
+          </ul>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Sharp-problem test</h3><span class="ps-heur__src">the Udezues</span></div>
+          <p class="ps-heur__body">Build only for a <em>sharp</em> problem, judged <b>multi-signal</b> — workflow compression (collapses many painful steps into few) <b>and</b> a visceral "I need this now" in interviews.</p>
+          <p class="ps-heur__body">Pair with the <b>Zone-of-Benefit</b> bar — be <b>≥3× better</b> on the dimension the customer actually feels (illustrative, not a law). Diffuse/weak signal → don't build; keep discovering.</p>
+          <span class="ps-chip ps-chip--directional" style="align-self:flex-start;margin-top:4px;">Directional</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRY IT (embedded tool) ===== -->
+  <section class="ps-band ps-band--cream" id="try-it" data-screen-label="Try it">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Try it</p>
+        <h2 class="ps-h2" data-reveal>Score your own underserved outcomes.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The Ulwick opportunity score, live: importance plus the satisfaction gap — added, never multiplied. High-importance + high-satisfaction lands where it belongs, served rather than a target.</p>
+      </div>
+      <div class="tl-mount" data-tool="odi" data-reveal>
+        <p class="tl-nojs"><b>The opportunity scorer needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#odi">Tools page</a>.</p>
+      </div>
+      <p style="margin-top:22px;"><a class="ps-rel__arrow" href="../../tools/index.html">All 13 tools &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../prioritization/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Prioritization</p>
+          <p class="ps-rel__desc">The written-first pre-mortem and Type-1/Type-2 reversibility carry straight into how you rank — and when to kill rather than rank.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../heuristics/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
+          <p class="ps-rel__desc">The sharp-problem test and ≥3× Zone-of-Benefit live here too — beside the build-trap detector and the AI-era anti-patterns.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../strategy/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Strategy</p>
+          <p class="ps-rel__desc">Discovery finds the opportunities; strategy decides which bets to make and what to say no to. The OST outcomes are the strategy's objectives.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+<script src="../../tools/w/odi.js"></script>
+<script src="../../tools/w/mount.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>
