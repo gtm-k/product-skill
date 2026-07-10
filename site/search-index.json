@@ -688,5 +688,29 @@
     "oneliner": "Answer the paired functional/dysfunctional question; the standard Kano table reads off Attractive / Performance / Must-be / Indifferent / Reverse / Questionable.",
     "tags": "kano attractive performance must-be delighter indifferent reverse prioritization survey",
     "url": "tools/#kano"
+  },
+  {
+    "name": "Home — the visual field guide",
+    "oneliner": "Senior product judgment for any AI: the operating loop, the task router, and the ten disciplines.",
+    "tags": "home overview start router disciplines operating loop",
+    "url": "index.html"
+  },
+  {
+    "name": "Start — use it in 60 seconds",
+    "oneliner": "Copy SKILL.md, paste it into ChatGPT / Claude / Gemini / Perplexity, and ask — plus the Load PRO mechanic.",
+    "tags": "start setup paste chatgpt claude gemini perplexity load pro usage prompts",
+    "url": "start/"
+  },
+  {
+    "name": "Reference — the A-Z index",
+    "oneliner": "Every framework, tool, template and PRO module, filterable by area and searchable by name.",
+    "tags": "reference index a-z directory search filter",
+    "url": "reference/"
+  },
+  {
+    "name": "Sources & attribution",
+    "oneliner": "Every recommendation grounded in a named, published practitioner — sources by domain, plus license and DOI.",
+    "tags": "sources attribution citation license references bibliography doi",
+    "url": "sources/"
   }
 ]
