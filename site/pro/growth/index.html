@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRO: Growth — loop math & experiment rigor — product-skill</title>
+<meta name="description" content="The worked growth module: funnel vs loop, viral/engagement/monetization loop math (K, 1/(1−K), A/(1−r), LTV/CAC payback), hybrid-PLG sequencing + PQA routing, painted-door, a worked OEC, the experiment-design template, Bonferroni/BH step ladder, SUTVA cluster/switchback, and novelty/primacy.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PRO: Growth — loop math & experiment rigor — product-skill">
+<meta property="og:description" content="Instrument the loop, report the funnel as its cross-section. The exact math and the validity gates, worked.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  /* ===== page-local: PRO growth (pg- prefix). No shared-file edits. ===== */
+
+  /* content blocks (mirror of st-block, pg- namespace) */
+  .pg-blocks { display: flex; flex-direction: column; gap: 20px; }
+  .pg-block { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 26px 26px; color: var(--ink-800); }
+  .ps-band--dark .pg-block { background: #1c1913; border-color: var(--hair-dark); }
+  .pg-block__src { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  .ps-band--dark .pg-block__src { color: var(--accent-on-dark); }
+  .pg-block__name { font-family: var(--serif); font-weight: 500; font-size: clamp(20px, 2.3vw, 26px); line-height: 1.13; margin: 0 0 12px; }
+  .ps-band--dark .pg-block__name { color: var(--on-dark); }
+  .pg-block__name em { font-style: italic; color: var(--accent); }
+  .ps-band--dark .pg-block__name em { color: var(--accent-on-dark); }
+  .pg-block p { font-size: 14.5px; line-height: 1.6; color: var(--ink-600); margin: 0 0 12px; }
+  .ps-band--dark .pg-block p { color: var(--on-dark-70); }
+  .pg-block p:last-child { margin-bottom: 0; }
+  .pg-block b { color: var(--ink-800); font-weight: 600; }
+  .ps-band--dark .pg-block b { color: var(--on-dark); }
+  .pg-block .m { font-family: var(--mono); font-size: 12.5px; color: var(--ink-800); }
+  .ps-band--dark .pg-block .m { color: var(--on-dark); }
+  .pg-note { padding-left: 16px; border-left: 2px solid var(--accent); }
+  .pg-note--tell { border-left-color: var(--tell); }
+  .pg-note--fix { border-left-color: var(--fix); }
+
+  /* cross-link chip */
+  .pg-pro { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: .05em; color: var(--accent-deep); background: rgba(124,58,237,.09);
+    border: 1px dashed rgba(124,58,237,.5); border-radius: 30px; padding: 4px 12px; margin-top: 6px; }
+  .pg-pro::before { content: "→"; }
+  .ps-band--dark .pg-pro { color: var(--accent-on-dark); }
+  /* Load-PRO copy button (the hero chip only; cross-link chips stay spans) */
+  .pg-pro--copy { cursor: pointer; text-align: left; white-space: normal; line-height: 1.35; -webkit-appearance: none; appearance: none; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+  .pg-pro--copy:focus-visible { outline: 2px solid var(--accent-on-dark); outline-offset: 3px; }
+  .pg-pro--copy.is-copied { color: #7fd8b8; background: rgba(47,111,94,.16); border-style: solid; border-color: rgba(127,216,184,.55); }
+  .pg-pro--copy.is-copied::before { content: "✓"; }
+
+  /* progressive-disclosure details */
+  .pg-more { margin-top: 10px; border-top: 1px solid var(--hair); padding-top: 12px; }
+  .pg-more > summary { cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--accent-deep); list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+  .pg-more > summary::-webkit-details-marker { display: none; }
+  .pg-more > summary::before { content: "+"; font-size: 14px; width: 16px; height: 16px; border: 1px solid rgba(124,58,237,.4);
+    border-radius: 4px; display: grid; place-items: center; }
+  .pg-more[open] > summary::before { content: "−"; }
+  .pg-more[open] > summary { margin-bottom: 10px; }
+  .ps-band--dark .pg-more { border-top-color: var(--hair-dark); }
+  .ps-band--dark .pg-more > summary { color: var(--accent-on-dark); }
+  .ps-band--dark .pg-more > summary::before { border-color: rgba(167,139,250,.5); }
+
+  /* formula display */
+  .pg-formula { font-family: var(--mono); font-size: clamp(13px, 1.7vw, 15.5px); line-height: 1.5;
+    background: var(--paper); border: 1px solid var(--hair); border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0; padding: 13px 16px; margin: 4px 0 14px; color: var(--ink-800); overflow-x: auto; }
+  .ps-band--dark .pg-formula { background: rgba(124,58,237,.07); border-color: var(--hair-dark); border-left-color: var(--accent-on-dark); color: var(--on-dark); }
+  .pg-formula b { color: var(--accent-deep); }
+  .ps-band--dark .pg-formula b { color: var(--accent-on-dark); }
+
+  /* the hero signature: funnel vs loop */
+  .pg-vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(14px, 2.5vw, 30px); align-items: stretch; }
+  .pg-vs__card { border: 1px solid var(--hair-dark); border-radius: 12px; padding: 22px 20px; background: rgba(240,235,224,.03); display: flex; flex-direction: column; }
+  .pg-vs__tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-on-dark); margin: 0 0 4px; }
+  .pg-vs__q { font-size: 13px; line-height: 1.45; color: var(--on-dark-70); margin: 0 0 16px; min-height: 2.9em; }
+  .pg-vs__q b { color: var(--on-dark); }
+  /* funnel */
+  .pg-funnel { display: flex; flex-direction: column; align-items: center; gap: 5px; margin-top: auto; }
+  .pg-fbar { border-radius: 5px; background: rgba(240,235,224,.10); border: 1px solid var(--hair-dark);
+    padding: 8px 6px; text-align: center; font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--on-dark); }
+  .pg-fbar:nth-child(1) { width: 100%; }
+  .pg-fbar:nth-child(2) { width: 84%; }
+  .pg-fbar:nth-child(3) { width: 66%; }
+  .pg-fbar:nth-child(4) { width: 50%; }
+  .pg-fbar:nth-child(5) { width: 36%; background: rgba(168,68,44,.20); border-color: rgba(168,68,44,.5); }
+  .pg-fleak { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: #e08a72; margin: 10px 0 0; } /* on-dark-safe tell text (≥4.5:1); --tell stays for borders/swatches */
+  /* loop ring */
+  .pg-loop { margin: auto auto 0; position: relative; width: 100%; max-width: 210px; }
+  .pg-loop svg { width: 100%; height: auto; display: block; }
+  .pg-loop__node { font-family: var(--mono); font-size: 9.5px; fill: var(--on-dark); letter-spacing: .02em; }
+  .pg-loop__cap { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: #7fd8b8; margin: 10px 0 0; text-align: center; } /* on-dark-safe fix text (≥4.5:1) */
+  .pg-vs__mid { display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--accent-on-dark); }
+
+  /* worked-value callout */
+  .pg-work { background: rgba(124,58,237,.06); border: 1px solid rgba(124,58,237,.28); border-radius: 6px; padding: 13px 16px; margin: 4px 0 12px; }
+  .ps-band--dark .pg-work { background: rgba(124,58,237,.10); border-color: rgba(167,139,250,.3); }
+  .pg-work__k { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 6px; }
+  .ps-band--dark .pg-work__k { color: var(--accent-on-dark); }
+  .pg-work p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+
+  /* data tables */
+  .pg-tablewrap { overflow-x: auto; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--cream-card); margin: 4px 0 8px; }
+  .ps-band--dark .pg-tablewrap { border-color: var(--hair-dark); background: #1c1913; }
+  .pg-table { border-collapse: collapse; width: 100%; min-width: 540px; }
+  .pg-table th, .pg-table td { text-align: left; vertical-align: top; padding: 11px 15px; border-top: 1px solid var(--hair); font-size: 13px; line-height: 1.45; }
+  .ps-band--dark .pg-table th, .ps-band--dark .pg-table td { border-top-color: var(--hair-dark); }
+  .pg-table thead th { border-top: 0; font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-400); font-weight: 400; }
+  .ps-band--dark .pg-table thead th { color: var(--on-dark-55); }
+  .pg-table tbody th { font-family: var(--sans); font-weight: 600; color: var(--ink-800); white-space: nowrap; }
+  .ps-band--dark .pg-table tbody th { color: var(--on-dark); }
+  .pg-table td { color: var(--ink-600); }
+  .ps-band--dark .pg-table td { color: var(--on-dark-70); }
+  .pg-table .num { font-family: var(--mono); font-size: 12px; }
+  .pg-table b { color: var(--ink-800); }
+  .ps-band--dark .pg-table b { color: var(--on-dark); }
+  .pg-table .route { font-weight: 600; color: var(--accent-deep); }
+  .ps-band--dark .pg-table .route { color: var(--accent-on-dark); }
+
+  /* numbered flow (painted-door / OEC steps) */
+  .pg-flow { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); margin: 4px 0 6px; }
+  .pg-step { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 16px 16px; display: flex; flex-direction: column; gap: 6px; color: var(--ink-800); }
+  .ps-band--dark .pg-step { background: #1c1913; border-color: var(--hair-dark); }
+  .pg-step__n { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--accent); display: inline-flex; align-items: center; gap: 7px; }
+  .pg-step__n::before { content: ""; width: 16px; height: 2px; background: var(--accent); }
+  .ps-band--dark .pg-step__n { color: var(--accent-on-dark); }
+  .ps-band--dark .pg-step__n::before { background: var(--accent-on-dark); }
+  .pg-step__t { font-family: var(--serif); font-size: 16.5px; line-height: 1.15; margin: 0; }
+  .ps-band--dark .pg-step__t { color: var(--on-dark); }
+  .pg-step__b { font-size: 12.5px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+  .ps-band--dark .pg-step__b { color: var(--on-dark-70); }
+  .pg-step__b b { color: var(--ink-800); }
+  .ps-band--dark .pg-step__b b { color: var(--on-dark); }
+
+  /* BH signature ladder */
+  .pg-ladder { display: flex; flex-direction: column; gap: 0; margin: 6px 0 4px; }
+  .pg-lrow { display: grid; grid-template-columns: 42px 1fr 120px 86px; gap: 12px; align-items: center;
+    padding: 12px 16px; border: 1px solid var(--hair-dark); border-top: 0; background: rgba(240,235,224,.03); }
+  .pg-lrow:first-child { border-top: 1px solid var(--hair-dark); border-radius: 8px 8px 0 0; }
+  .pg-lrow:last-child { border-radius: 0 0 8px 8px; }
+  .pg-lrow--pass { background: rgba(47,111,94,.12); }
+  .pg-lrow--cut { background: rgba(124,58,237,.14); border-color: rgba(167,139,250,.5); position: relative; }
+  .pg-lrow--fail { opacity: .62; }
+  .pg-lrank { font-family: var(--mono); font-size: 13px; color: var(--accent-on-dark); font-weight: 700; }
+  .pg-lbar { position: relative; height: 22px; background: rgba(240,235,224,.08); border-radius: 3px; overflow: hidden; }
+  .pg-lbar__p { position: absolute; top: 0; left: 0; height: 100%; background: var(--accent); opacity: .85; border-radius: 3px; }
+  .pg-lbar__thr { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--on-dark); }
+  .pg-lval { font-family: var(--mono); font-size: 11.5px; color: var(--on-dark-70); }
+  .pg-lval b { color: var(--on-dark); }
+  .pg-lverdict { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; text-align: right; }
+  .pg-lrow--pass .pg-lverdict, .pg-lrow--cut .pg-lverdict { color: #7fd8b8; } /* on-dark-safe fix text (≥4.5:1) on pass/cut row bgs */
+  .pg-lrow--fail .pg-lverdict { color: var(--on-dark-55); }
+  .pg-lcut-label { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-on-dark); }
+  .pg-lkey { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--on-dark-55); }
+  .pg-lkey span { display: inline-flex; align-items: center; gap: 6px; }
+  .pg-lkey i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+
+  /* two-design cards (SUTVA) */
+  .pg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 4px 0; }
+  .pg-designcard { border: 1px solid var(--hair); border-radius: var(--radius); padding: 18px 18px; background: var(--cream-card); color: var(--ink-800); }
+  .ps-band--dark .pg-designcard { background: #1c1913; border-color: var(--hair-dark); }
+  .pg-designcard h4 { font-family: var(--serif); font-weight: 500; font-size: 18px; margin: 0 0 4px; }
+  .ps-band--dark .pg-designcard h4 { color: var(--on-dark); }
+  .pg-designcard .when { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 10px; }
+  .ps-band--dark .pg-designcard .when { color: var(--accent-on-dark); }
+  .pg-designcard p { font-size: 13px; line-height: 1.55; color: var(--ink-600); margin: 0 0 8px; }
+  .ps-band--dark .pg-designcard p { color: var(--on-dark-70); }
+
+  /* novelty/primacy chart */
+  .pg-chart { border: 1px solid var(--hair-dark); border-radius: 10px; padding: 18px; background: rgba(240,235,224,.03); }
+  .pg-chart svg { width: 100%; height: auto; display: block; }
+  .pg-chart__legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 10px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .03em; color: var(--on-dark-70); }
+  .pg-chart__legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .pg-chart__legend i { width: 20px; height: 3px; border-radius: 2px; display: inline-block; }
+
+  @media (max-width: 820px) {
+    .pg-vs { grid-template-columns: 1fr; }
+    .pg-vs__mid { transform: rotate(90deg); padding: 6px 0; }
+    .pg-two { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .pg-lrow { grid-template-columns: 34px 1fr 74px; }
+    .pg-lrow .pg-lverdict { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Start</span>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../index.html" aria-current="page">PRO</a>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Templates</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Tools</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Reference</span>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search ===== -->
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#loops" data-target="Loops"><span class="ps-rail__label">Loop math</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#motion" data-target="Motion"><span class="ps-rail__label">PLG motion</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#experiments" data-target="Experiments"><span class="ps-rail__label">OEC + design</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#rigor" data-target="Rigor"><span class="ps-rail__label">Validity</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#pitfalls" data-target="Pitfalls"><span class="ps-rail__label">Pitfalls</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — funnel vs loop signature ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">PRO</a><span class="ps-crumb__sep">/</span>
+        <span>Growth</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--accent);"></span>PRO depth</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>PRO: Growth · loop math &amp; experiment rigor</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Instrument the <em>loop</em>; report the funnel as its cross-section.</h1>
+      <p class="ps-hero__sub" data-reveal>The worked depth behind §Growth and §Metrics: the gain math for viral, engagement and monetization loops, hybrid-PLG sequencing, and the experiment discipline — OEC, multiplicity correction, marketplace interference, novelty — with every number carried through. All figures illustrative / point-in-time; re-derive on your own data.</p>
+
+      <p style="margin-top:22px;" data-reveal><button type="button" class="pg-pro pg-pro--copy" data-copy-pro data-copy="Load PRO: growth&#10;Paste from: pro/growth.md" aria-label="Copy the Load PRO: growth command and its paste path to the clipboard"><span data-copy-label>Load PRO: growth — paste the module when a PM hits loop math or an at-risk experiment</span></button><span class="ps-visually-hidden" role="status" aria-live="polite" data-copy-live></span></p>
+
+      <!-- Signature diagram: funnel vs loop -->
+      <div class="ps-stage" data-reveal>
+        <div class="pg-vs">
+          <div class="pg-vs__card">
+            <p class="pg-vs__tag">Funnel</p>
+            <p class="pg-vs__q">One-shot, top-to-bottom. Asks <b>"where do users drop?"</b> — no engine; every cohort starts from paid input.</p>
+            <div class="pg-funnel" aria-hidden="true">
+              <div class="pg-fbar">Acquisition</div>
+              <div class="pg-fbar">Activation</div>
+              <div class="pg-fbar">Retention</div>
+              <div class="pg-fbar">Referral</div>
+              <div class="pg-fbar">Revenue</div>
+            </div>
+            <p class="pg-fleak">stalls the day you stop buying input</p>
+          </div>
+          <div class="pg-vs__mid" aria-hidden="true">vs</div>
+          <div class="pg-vs__card">
+            <p class="pg-vs__tag">Loop</p>
+            <p class="pg-vs__q">The output of one turn re-feeds the next. Asks <b>"what does a converted user produce that pulls in the next?"</b> — compounding, harder to copy.</p>
+            <div class="pg-loop">
+              <svg viewBox="0 0 200 150" role="img" aria-label="A circular growth loop: a new user creates output that pulls in the next user.">
+                <defs>
+                  <marker id="pgArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"></path>
+                  </marker>
+                </defs>
+                <circle cx="100" cy="75" r="52" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="255" stroke-dashoffset="30" marker-end="url(#pgArrow)" transform="rotate(-90 100 75)"></circle>
+                <circle cx="100" cy="23" r="5" fill="#7c3aed"></circle>
+                <circle cx="152" cy="75" r="5" fill="#7c3aed"></circle>
+                <circle cx="100" cy="127" r="5" fill="#7c3aed"></circle>
+                <circle cx="48" cy="75" r="5" fill="#7c3aed"></circle>
+                <text class="pg-loop__node" x="100" y="12" text-anchor="middle">new user</text>
+                <text class="pg-loop__node" x="150" y="93" text-anchor="end">creates</text>
+                <text class="pg-loop__node" x="100" y="145" text-anchor="middle">output</text>
+                <text class="pg-loop__node" x="50" y="93" text-anchor="start">pulls next</text>
+              </svg>
+            </div>
+            <p class="pg-loop__cap">gain K decides amplify vs leak</p>
+          </div>
+        </div>
+        <p class="ps-stage__cap">If you can't name what the output re-feeds, you have a funnel pretending to be a loop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3 ===== -->
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>Three moves that carry the module.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Pick ONE loop per stage.</p>
+          <p class="ps-take__b">Acquisition early, engagement mid, monetization at scale — they trade off. Don't run three half-instrumented loops. The gain math finds the real lever; it's almost never the obvious knob.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">Set the OEC before launch.</p>
+          <p class="ps-take__b">One short-term proxy chosen because it predicts the long-term goal, validated on history, with must-not-regress guardrails. Never pick metrics after peeking — that's how you ship a confusing UI that "raises sessions."</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">Name the validity threat in the doc.</p>
+          <p class="ps-take__b">Many comparisons, marketplace spillover, novelty — each silently manufactures a fake win. "We randomized by user" in a marketplace is a bug, not a detail. Correct it before you read the result.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOOPS: funnel-vs-loop + loop math ===== -->
+  <section class="ps-band ps-band--cream" id="loops" data-screen-label="Loops">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>§1–2 · model the right thing, then the re-feed math</p>
+        <h2 class="ps-h2" data-reveal>The loop's gain decides amplify or leak.</h2>
+        <p class="ps-lead ps-measure" data-reveal>A generic loop: <span class="m">new_input(t+1) = output(t) × conversion</span>. The gain <b>K</b> tells you whether it compounds or just bleeds. Three loop types, opposite signs — keep them separate.</p>
+      </div>
+
+      <div class="pg-blocks" data-stagger>
+
+        <article class="pg-block">
+          <p class="pg-block__src">Reforge · acquisition / viral loop</p>
+          <h3 class="pg-block__name">Viral loop — the leverage is on <em>conversion</em>, not invite volume</h3>
+          <p class="pg-formula"><b>K</b> = invites_per_user × invite→signup conversion &nbsp;·&nbsp; steady-state amplification = <b>1 / (1 − K)</b> for K&lt;1 &nbsp;·&nbsp; K≥1 = runaway (rare — audit for fraud)</p>
+          <div class="pg-work">
+            <p class="pg-work__k">Worked (illustrative)</p>
+            <p>Base = 1,000 organic signups/wk; each new user sends 2 invites; 8% convert → <b>K = 0.16</b>. Amplifier = 1/(1−0.16) = <b>1.19</b> → effective ~1,190 signups/wk. Double invite-conversion to 16% → K = 0.32 → amplifier <b>1.47</b>. Invites are cheap noise; the <b>accept step</b> is the constraint.</p>
+          </div>
+        </article>
+
+        <article class="pg-block">
+          <p class="pg-block__src">Reforge · engagement loop</p>
+          <h3 class="pg-block__name">Engagement — model a weekly return rate <em>r</em>, and keep the two regimes apart</h3>
+          <p>Output = the content / data / habit a user creates that pulls them (or others) back. <b>r</b> = the share of active users who come back the next period. The two regimes have opposite signs:</p>
+          <p class="pg-formula"><b>With</b> constant acquisition A: &nbsp; N → <b>A / (1 − r)</b> &nbsp;→&nbsp; A = 2k/wk, r = 0.3 → N ≈ 2,000 / 0.7 ≈ <b>2,857</b> sustained actives</p>
+          <p class="pg-note pg-note--tell"><b>Without</b> new acquisition the base decays geometrically by r each week toward zero — 10k → ~3k → ~900 → … There is <b>no positive floor</b>; only acquisition holds the base up.</p>
+          <p>The lever is r itself — measure it by <b>killing the loop output</b> (e.g. notifications off) in a holdout and watching the return rate drop.</p>
+        </article>
+
+        <article class="pg-block">
+          <p class="pg-block__src">Reforge · monetization loop</p>
+          <h3 class="pg-block__name">Monetization — gated by <em>payback period</em>, not the LTV:CAC ratio</h3>
+          <p>Revenue re-feeds paid acquisition. Self-funding iff <b>LTV &gt; CAC</b> AND payback &lt; cash runway. Reinvestable surplus per customer = LTV − CAC; recycle it into CAC at the same unit economics → compounding spend.</p>
+          <div class="pg-work">
+            <p class="pg-work__k">Worked</p>
+            <p>LTV $300, CAC $100, payback 4 mo → each customer funds ~2 more at the same CAC after payback. A <b>3× ratio with an 18-mo payback starves the loop</b> — the ratio looks great while cash never returns in time to recycle.</p>
+          </div>
+          <p class="pg-note"><b>Decision:</b> pick the <b>one</b> loop that is your primary engine this stage — acquisition early, engagement mid, monetization at scale. They trade off; don't run three half-instrumented loops.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MOTION: PLG + painted-door ===== -->
+  <section class="ps-band ps-band--cream2" id="motion" data-screen-label="Motion">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>§3–4 · motion sequencing &amp; the pre-build signal</p>
+        <h2 class="ps-h2" data-reveal>Layer the motions; score accounts, not users.</h2>
+      </div>
+
+      <div class="pg-blocks" data-stagger style="margin-bottom:26px;">
+        <article class="pg-block">
+          <p class="pg-block__src">Elena Verna · hybrid-PLG</p>
+          <h3 class="pg-block__name">Sequence the motions — pure PLG is rare at scale</h3>
+          <div class="pg-flow">
+            <div class="pg-step"><span class="pg-step__n">1</span><p class="pg-step__t">PLG self-serve</p><p class="pg-step__b">Low TTV, freemium/trial, in-product upgrade triggers. Owns acquisition + activation + low-end expansion.</p></div>
+            <div class="pg-step"><span class="pg-step__n">2</span><p class="pg-step__t">Product-led sales</p><p class="pg-step__b">Reps engage <b>only</b> accounts past a usage threshold — layered on top, not instead.</p></div>
+            <div class="pg-step"><span class="pg-step__n">3</span><p class="pg-step__t">Marketing + sales-led</p><p class="pg-step__b">Demand-gen + outbound for segments PLG can't reach — high-ACV, compliance-gated, low-frequency.</p></div>
+          </div>
+          <p style="margin-top:14px;"><b>PQA &gt; PQL.</b> B2B buys at the <b>account</b> level — score Product-Qualified <em>Accounts</em> (usage aggregated per logo), not lone-user PQLs, or sales chases noise. <span class="m">PQA = fit (ICP, employee count, industry) × engagement (breadth: active seats · depth: core-action frequency · velocity: WoW growth).</span></p>
+
+          <p class="ps-kicker" style="margin:18px 0 8px;">Worked routing table (illustrative)</p>
+          <div class="pg-tablewrap">
+            <table class="pg-table">
+              <thead><tr><th scope="col">Account</th><th scope="col">Fit (0–5)</th><th scope="col">Active seats</th><th scope="col">Core-actions/wk</th><th scope="col">WoW velocity</th><th scope="col">PQA</th><th scope="col">Route</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Acme</th><td class="num">5</td><td class="num">14</td><td class="num">90</td><td class="num">+22%</td><td>high</td><td class="route">PLS rep now</td></tr>
+                <tr><th scope="row">Bolt</th><td class="num">2</td><td class="num">30</td><td class="num">200</td><td class="num">+5%</td><td>mid (low fit)</td><td class="route">nurture, don't staff</td></tr>
+                <tr><th scope="row">Cog</th><td class="num">5</td><td class="num">3</td><td class="num">12</td><td class="num">+40%</td><td>rising</td><td class="route">watch; trigger at seat-threshold</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <details class="pg-more">
+            <summary>Ring-fence PLS · the metrics · when PLG is only a feeder</summary>
+            <p><b>Ring-fence PLS (critical).</b> Reps touch an account <b>only</b> past the usage threshold AND where self-conversion is unlikely (multi-team, security review pending). Do <b>not</b> let reps work accounts that would self-convert — that cannibalizes margin and inflates "sales-sourced" revenue. Measure PLS by <b>incremental</b> conversion over a self-serve holdout, not gross.</p>
+            <p><b>Metrics:</b> PQL/PQA, TTV, activation rate, free→paid (~2–5% directional), <b>NRR</b> — the PLG North Star (&gt;100% healthy, ~120%+ best-in-class; directional / point-in-time).</p>
+            <p><b>Not</b> for high-touch, low-frequency, or compliance-gated buying — there, lead sales-led; PLG becomes a lead-gen feeder, not the engine.</p>
+            <span class="pg-pro">PQA routing + NRR North Star ↔ §Growth · pro §metrics §5</span>
+          </details>
+        </article>
+      </div>
+
+      <div class="pg-blocks" data-stagger>
+        <article class="pg-block">
+          <p class="pg-block__src">Painted-door / fake-door test</p>
+          <h3 class="pg-block__name">Ship the entry point, count intent — then kill it fast</h3>
+          <div class="pg-flow">
+            <div class="pg-step"><span class="pg-step__n">1</span><p class="pg-step__t">Ship the entry point</p><p class="pg-step__b">Button, menu item, pricing tier — the door, not the room behind it.</p></div>
+            <div class="pg-step"><span class="pg-step__n">2</span><p class="pg-step__t">Count intent</p><p class="pg-step__b"><b>Intent rate = clicks ÷ exposed users</b>, against a pre-set bar (e.g. build only if &gt;5% click — illustrative). Segment the clickers: are they your ICP?</p></div>
+            <div class="pg-step"><span class="pg-step__n">3</span><p class="pg-step__t">Show "coming soon"</p><p class="pg-step__b">Then <b>kill or build</b>. One exposure window only.</p></div>
+          </div>
+          <p class="pg-note pg-note--tell" style="margin-top:14px;"><b>Never leave it live</b> — repeated dead doors cost trust. Pair with a follow-up survey / concierge to confirm the click meant the job, not curiosity (novelty inflates first-touch).</p>
+          <span class="pg-pro">Cheapest test that can produce a NO for a Desirability bet ↔ pro §discovery §4</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIMENTS: OEC + design template ===== -->
+  <section class="ps-band ps-band--cream" id="experiments" data-screen-label="Experiments">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>§5–6 · the metric you optimize, and the doc you pre-commit</p>
+        <h2 class="ps-h2" data-reveal>A short-term proxy that predicts the thing you can't measure yet.</h2>
+      </div>
+
+      <div class="pg-blocks" data-stagger style="margin-bottom:26px;">
+        <article class="pg-block">
+          <p class="pg-block__src">Kohavi / Tang / Xu · OEC</p>
+          <h3 class="pg-block__name">OEC design — worked (food-delivery)</h3>
+          <p>The <b>Overall Evaluation Criterion</b> is the <b>one</b> metric an experiment optimizes — a short-term, in-window proxy chosen <em>because it predicts</em> the long-term goal you can't measure in two weeks. Set it and its guardrails <b>before</b> launch; never pick metrics after peeking.</p>
+          <div class="pg-flow" style="grid-template-columns: repeat(auto-fit, minmax(min(100%,150px),1fr));">
+            <div class="pg-step"><span class="pg-step__n">1</span><p class="pg-step__t">Name the goal</p><p class="pg-step__b">The long-term value you actually care about (6-mo retained revenue, LTV).</p></div>
+            <div class="pg-step"><span class="pg-step__n">2</span><p class="pg-step__t">List proxies</p><p class="pg-step__b">Short-term metrics measurable inside the window.</p></div>
+            <div class="pg-step"><span class="pg-step__n">3</span><p class="pg-step__t">Validate</p><p class="pg-step__b">On history: does moving the proxy retain/monetize better? Check <b>sensitivity</b> + <b>directional alignment</b> (no proxy that rises while value falls — Goodhart).</p></div>
+            <div class="pg-step"><span class="pg-step__n">4</span><p class="pg-step__t">Compose</p><p class="pg-step__b">Into a single OEC — one primary metric or a normalized weighted combo.</p></div>
+            <div class="pg-step"><span class="pg-step__n">5</span><p class="pg-step__t">Attach guardrails</p><p class="pg-step__b">Must-not-regress metrics that catch the proxy being gamed.</p></div>
+          </div>
+
+          <div class="pg-work" style="margin-top:16px;">
+            <p class="pg-work__k">Worked — food-delivery app (illustrative)</p>
+            <p style="margin-bottom:8px;"><b>Goal:</b> 26-week retained gross profit per signup. <b>Window:</b> 14 days. <b>Candidates:</b> sessions/user, items browsed, completed orders/user (14d), push opt-in.</p>
+            <p style="margin-bottom:8px;"><b>Validation:</b> users with <b>≥3 completed orders in 14d</b> retained at <b>58%</b> to week 26 vs <b>19%</b> for &lt;3 → strong, sensitive, aligned. "Sessions" rose with a confusing UI (users lost, clicking around) → <b>rejected</b> (rises while value falls).</p>
+            <p><b>OEC = completed orders per user in first 14 days.</b></p>
+          </div>
+          <p class="pg-note pg-note--tell"><b>Guardrails (ship-blocking if they regress):</b> median delivery-time SLA, refund/cancellation rate, support-contacts per order, app-crash rate, unsubscribe rate, and (regulated) any consent/disclosure metric. A treatment that lifts the OEC but blows a guardrail does <b>not</b> ship.</p>
+          <p class="pg-note"><b>Effect-size rule:</b> a stat-sig <em>tiny</em> OEC lift may still not be worth shipping once you price the opportunity cost (eng, complexity, surface risk). Judge effect size vs the next-best use of the slot, not just p&lt;0.05.</p>
+        </article>
+      </div>
+
+      <div class="pg-blocks" data-stagger>
+        <article class="pg-block">
+          <p class="pg-block__src">Raviv · state the causal why</p>
+          <h3 class="pg-block__name">Experiment-design template — pre-commit before launch</h3>
+          <p>Fill this in and freeze it <em>before</em> unblinding. The hypothesis states the <b>mechanism</b> (why), not just the prediction (what) — the why is the learning.</p>
+          <p class="pg-formula" style="white-space:pre-wrap;"><b>Hypothesis</b> (causal WHY): We believe [change] will [mechanism] → moving [OEC] because [reason].
+<b>OEC:</b> ____   <b>Guardrails</b> (must-not-regress): ____, ____, ____
+<b>Unit of randomization:</b> user / session / account / cluster / time-slice
+<b>MDE:</b> __%   <b>Power:</b> 80%   <b>α:</b> 0.05   <b>Required N / duration:</b> ____ (don't peek; fix the horizon)
+<b>Validity gates:</b> SRM check (split = design?) · pre-period / A-A balance · no overlapping confound (outage/holiday/price/PR/campaign) · invariant-metric check (a metric the change should NOT move)
+<b>Pre-committed decision rule:</b> win→__ / flat→__ / loss→__   (write before unblinding)
+<b>Segments to read:</b> STATIC pre-treatment only (country, device, signup cohort)
+<b>Multiplicity plan:</b> # comparisons = __ ; correction = Bonferroni / BH
+<b>Interference risk:</b> none / networked / marketplace → design = __
+<b>Analysis:</b> novelty / primacy date-segmentation plan</p>
+          <span class="pg-pro">Model-Capability assumption in an AI experiment ↔ pro §discovery §4 · pro §ai-evals</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RIGOR: BH ladder + SUTVA + novelty ===== -->
+  <section class="ps-band ps-band--dark" id="rigor" data-screen-label="Rigor">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>§7–9 · the three validity threats that manufacture fake wins</p>
+        <h2 class="ps-h2" data-reveal>Correct multiplicity, respect interference, wait out novelty.</h2>
+        <p class="ps-lead ps-measure" data-reveal>At α=0.05, <b>20 independent comparisons → ~64% chance of ≥1 false "win"</b> (1−0.95²⁰). Testing many metrics, variants, or segments inflates false positives — correct it.</p>
+      </div>
+
+      <!-- BH signature ladder -->
+      <div class="pg-blocks" data-stagger style="margin-bottom:30px;">
+        <article class="pg-block">
+          <p class="pg-block__src">Bonferroni vs Benjamini-Hochberg</p>
+          <h3 class="pg-block__name">The multiplicity ladder — worked BH, m = 5, α = 0.05</h3>
+          <p><b>Bonferroni</b> controls the family-wise error: threshold <b>α/m</b> (m=10, α=0.05 → require p&lt;0.005 each). Simple, conservative — right when any single false positive is costly. <b>Benjamini-Hochberg</b> controls the <b>false-discovery rate</b>: sort p ascending, find the <b>largest i with p₍ᵢ₎ ≤ (i/m)·α</b>, declare 1…i significant. More powerful for screening.</p>
+
+          <div class="pg-ladder" role="img" aria-label="Benjamini-Hochberg step ladder: p-values 0.001, 0.008, 0.02, 0.04 pass under their thresholds; 0.21 fails. The cutoff is at rank 4.">
+            <div class="pg-lrow pg-lrow--pass">
+              <span class="pg-lrank">1</span>
+              <div class="pg-lbar"><span class="pg-lbar__p" style="width:2%;"></span><span class="pg-lbar__thr" style="left:20%;"></span></div>
+              <span class="pg-lval">p = <b>0.001</b> ≤ 0.010</span>
+              <span class="pg-lverdict">pass</span>
+            </div>
+            <div class="pg-lrow pg-lrow--pass">
+              <span class="pg-lrank">2</span>
+              <div class="pg-lbar"><span class="pg-lbar__p" style="width:16%;"></span><span class="pg-lbar__thr" style="left:40%;"></span></div>
+              <span class="pg-lval">p = <b>0.008</b> ≤ 0.020</span>
+              <span class="pg-lverdict">pass</span>
+            </div>
+            <div class="pg-lrow pg-lrow--pass">
+              <span class="pg-lrank">3</span>
+              <div class="pg-lbar"><span class="pg-lbar__p" style="width:40%;"></span><span class="pg-lbar__thr" style="left:60%;"></span></div>
+              <span class="pg-lval">p = <b>0.02</b> ≤ 0.030</span>
+              <span class="pg-lverdict">pass</span>
+            </div>
+            <div class="pg-lrow pg-lrow--cut">
+              <span class="pg-lrank">4</span>
+              <div class="pg-lbar"><span class="pg-lbar__p" style="width:80%;"></span><span class="pg-lbar__thr" style="left:80%;"></span></div>
+              <span class="pg-lval">p = <b>0.04</b> ≤ 0.040</span>
+              <span class="pg-lverdict">cutoff ✓</span>
+            </div>
+            <div class="pg-lrow pg-lrow--fail">
+              <span class="pg-lrank">5</span>
+              <div class="pg-lbar"><span class="pg-lbar__p" style="width:100%;"></span><span class="pg-lbar__thr" style="left:100%;"></span></div>
+              <span class="pg-lval">p = <b>0.21</b> &gt; 0.050</span>
+              <span class="pg-lverdict">reject</span>
+            </div>
+          </div>
+          <div class="pg-lkey">
+            <span><i style="background:#7c3aed;opacity:.85;"></i>p-value (bar)</span>
+            <span><i style="background:#f0ebe0;width:3px;"></i>threshold (i/m)·α</span>
+            <span>Largest i with p₍ᵢ₎ ≤ threshold: <b style="color:var(--accent-on-dark);">i = 4</b> → declare first 4 significant</span>
+          </div>
+          <p style="margin-top:14px;">Bonferroni at 0.01 would pass only the first <b>2</b>. Choose <b>BH for exploration</b>, <b>Bonferroni for a go/no-go safety call</b>.</p>
+        </article>
+      </div>
+
+      <!-- SUTVA two designs -->
+      <div class="pg-blocks" data-stagger style="margin-bottom:30px;">
+        <article class="pg-block">
+          <p class="pg-block__src">Interference / SUTVA</p>
+          <h3 class="pg-block__name">When treatment spills between units, stop randomizing by user</h3>
+          <p>Standard A/B assumes <b>SUTVA</b>: one unit's treatment doesn't affect another's outcome. False in <b>two-sided marketplaces, social graphs, shared-supply, shared-budget</b> systems — a treated rider depletes the same driver pool a control rider draws from, biasing the measured effect. Two fixes:</p>
+          <div class="pg-two">
+            <div class="pg-designcard">
+              <h4>Cluster / geo randomization</h4>
+              <p class="when">spatial / organizational interference</p>
+              <p>Randomize whole self-contained units — city, market, region, company/team — so spillover stays <b>within</b> an arm. Cost: far fewer effective units → less power; needs many balanced clusters and often CUPED/variance reduction.</p>
+              <p style="margin:0;"><b>Use for:</b> delivery markets, ride-hail cities, B2B per-account features.</p>
+            </div>
+            <div class="pg-designcard">
+              <h4>Switchback randomization</h4>
+              <p class="when">market too coupled to split by geography</p>
+              <p>Randomize <b>time windows</b> (e.g. 30-min slices) ON/OFF across the <em>entire</em> market — each market is its own control over time. Watch carry-over between slices (add washout buffers) and time-of-day confounds (balance the schedule).</p>
+              <p style="margin:0;"><b>Use for:</b> pricing, matching, surge.</p>
+            </div>
+          </div>
+          <p class="pg-note pg-note--tell" style="margin-top:14px;">Always state the interference risk in the design doc — "we randomized by user" in a marketplace is a <b>silent validity bug</b>, not a detail.</p>
+        </article>
+      </div>
+
+      <!-- Novelty / primacy chart -->
+      <div class="pg-blocks" data-stagger>
+        <article class="pg-block">
+          <p class="pg-block__src">Novelty / primacy</p>
+          <h3 class="pg-block__name">Week-1 lift is contaminated — trust the steady state</h3>
+          <p>Don't read the launch spike as the durable effect. Plot the <b>daily/weekly treatment effect</b> over the window and read the shape:</p>
+          <div class="pg-chart">
+            <svg viewBox="0 0 640 220" role="img" aria-label="Two treatment-effect curves over time: a novelty curve spikes then fades to baseline; a primacy curve rises then plateaus above baseline.">
+              <!-- axes -->
+              <line x1="48" y1="20" x2="48" y2="182" stroke="rgba(240,235,224,.3)" stroke-width="1"></line>
+              <line x1="48" y1="182" x2="612" y2="182" stroke="rgba(240,235,224,.3)" stroke-width="1"></line>
+              <line x1="48" y1="120" x2="612" y2="120" stroke="rgba(240,235,224,.16)" stroke-width="1" stroke-dasharray="4 4"></line>
+              <text x="54" y="115" font-family="'Space Mono',monospace" font-size="10" fill="rgba(240,235,224,.55)">baseline</text>
+              <text x="24" y="26" font-family="'Space Mono',monospace" font-size="10" fill="rgba(240,235,224,.55)">effect</text>
+              <text x="590" y="200" font-family="'Space Mono',monospace" font-size="10" fill="rgba(240,235,224,.55)">time</text>
+              <!-- novelty: spike then fade to baseline -->
+              <path d="M48,120 C110,10 150,20 210,70 C300,140 430,120 612,120" fill="none" stroke="#a8442c" stroke-width="2.5"></path>
+              <!-- primacy: rise then plateau above baseline -->
+              <path d="M48,120 C160,132 240,120 320,92 C420,58 520,64 612,64" fill="none" stroke="#a78bfa" stroke-width="2.5"></path>
+            </svg>
+            <div class="pg-chart__legend">
+              <span><i style="background:#a8442c;"></i>Novelty — fades to baseline (don't ship the spike)</span>
+              <span><i style="background:#a78bfa;"></i>Primacy — rises then plateaus (the steady state is the real, larger effect)</span>
+            </div>
+          </div>
+          <p style="margin-top:14px;">Segment <b>new vs existing</b> users: novelty hits existing users hardest, so a new-user-only readout often shows the true long-run effect sooner. Extend the window past the decay/learning curve; if you must decide early, decide on the <b>trend's asymptote</b>, not the integral.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PITFALLS ===== -->
+  <section class="ps-band ps-band--cream2" id="pitfalls" data-screen-label="Pitfalls">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Pitfalls · fast scan</p>
+        <h2 class="ps-h2" data-reveal>The validity traps to clear first.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <div class="ps-rel" style="cursor:default;">
+          <span class="ps-rel__kick">SRM / Twyman first</span>
+          <p class="ps-rel__name">Debug before interpreting</p>
+          <p class="ps-rel__desc">A surprising, or 51/49-when-designed-50/50, result is probably an instrumentation bug. Twyman's law: any figure that looks interesting is usually wrong. Check the split before you read the effect.</p>
+        </div>
+        <div class="ps-rel" style="cursor:default;">
+          <span class="ps-rel__kick">Static segments only</span>
+          <p class="ps-rel__name">Post-treatment slicing invents fake wins</p>
+          <p class="ps-rel__desc">Segment only on <b>static pre-treatment</b> attributes (country, device, signup cohort). Slicing on post-treatment behavior manufactures wins that vanish on the next cohort.</p>
+        </div>
+        <div class="ps-rel" style="cursor:default;">
+          <span class="ps-rel__kick">Don't A/B everything</span>
+          <p class="ps-rel__name">Some bets earn judgment, not a test</p>
+          <p class="ps-rel__desc">Low-traffic, strategic/irreversible, or un-instrumentable bets → use judgment + qualitative. State the hypothesis (the why), not just the prediction (the what).</p>
+        </div>
+        <div class="ps-rel" style="cursor:default;">
+          <span class="ps-rel__kick">Regulated gates</span>
+          <p class="ps-rel__name">Compliance guardrails gate the test</p>
+          <p class="ps-rel__desc">Fintech / health: consent, adverse-action, and clinical-safety guardrails <b>gate</b> the experiment — they're not optional metrics. A lift that trips one does not ship.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../guide/growth/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Growth &amp; experimentation</p>
+          <p class="ps-rel__desc">The base module that routes here — AARRR, loops, PQA routing and the validity gate at field-guide altitude. Start there, load PRO for the worked math.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <span class="ps-rel ps-rel--soon">
+          <span class="ps-rel__kick">PRO · in progress</span>
+          <p class="ps-rel__name">Metrics</p>
+          <p class="ps-rel__desc">The North-Star input tree, growth accounting + Quick Ratio, and the guardrail taxonomy the OEC leans on. NRR is the shared PLG North Star.</p>
+          <span class="ps-rel__arrow">In progress</span>
+        </span>
+        <span class="ps-rel ps-rel--soon">
+          <span class="ps-rel__kick">PRO · in progress</span>
+          <p class="ps-rel__name">Discovery</p>
+          <p class="ps-rel__desc">The painted-door test is the Desirability leaf of assumption-testing; the Model-Capability bet routes to ai-evals. Same riskiest-first discipline.</p>
+          <span class="ps-rel__arrow">In progress</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+<script>
+/* page-local: Load-PRO copy button (no shared-file edits) */
+(function(){
+  var btn = document.querySelector('[data-copy-pro]');
+  if(!btn) return;
+  var label = btn.querySelector('[data-copy-label]');
+  var live = document.querySelector('[data-copy-live]');
+  var original = label ? label.textContent : '';
+  var timer;
+  function reset(){
+    if(label) label.textContent = original;
+    btn.classList.remove('is-copied');
+    if(live) live.textContent = '';
+  }
+  function flip(ok){
+    if(label) label.textContent = ok ? 'Copied' : 'Press to copy again';
+    btn.classList.toggle('is-copied', ok);
+    if(live) live.textContent = ok ? 'Load PRO command copied to clipboard' : 'Copy failed — try again';
+    clearTimeout(timer);
+    timer = setTimeout(reset, 1900);
+  }
+  function copy(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? res() : rej();
+      } catch(e){ rej(e); }
+    });
+  }
+  btn.addEventListener('click', function(){
+    copy(btn.getAttribute('data-copy') || '').then(function(){ flip(true); }, function(){ flip(false); });
+  });
+})();
+</script>
+</body>
+</html>
