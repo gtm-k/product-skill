@@ -25,7 +25,7 @@
     transition:background .18s ease, border-color .18s ease; }
   .pp-load:hover { background:rgba(124,58,237,.26); border-color:var(--accent-on-dark); }
   .pp-load__cmd { color:var(--accent-on-dark); }
-  .pp-load__done { color:var(--fix); }
+  .pp-load__done { color:#6fbf9f; }
 
   /* Worked card */
   .pp-block { background:var(--cream-card); border:1px solid var(--hair); border-radius:var(--radius);
@@ -165,8 +165,8 @@
 
   /* Margin gauge */
   .pp-gauge { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
-  .pp-gauge__bar { position:relative; flex:1 1 240px; height:26px; border-radius:14px; background:rgba(240,235,224,.10); border:1px solid var(--hair-dark); overflow:hidden; }
-  .pp-gauge__fill { position:absolute; left:0; top:0; bottom:0; width:86%; background:linear-gradient(90deg, rgba(47,111,94,.5), rgba(47,111,94,.85)); }
+  .pp-gauge__bar { position:relative; flex:1 1 240px; height:26px; border-radius:14px; background:rgba(240,235,224,.10); border:1px solid var(--hair-dark); overflow:visible; }
+  .pp-gauge__fill { position:absolute; left:0; top:0; bottom:0; width:86%; border-radius:13px 4px 4px 13px; background:linear-gradient(90deg, rgba(47,111,94,.5), rgba(47,111,94,.85)); }
   .pp-gauge__floor { position:absolute; top:-6px; bottom:-6px; left:70%; width:2px; background:var(--tell); }
   .pp-gauge__floorlab { position:absolute; left:70%; top:-22px; transform:translateX(-50%); font-family:var(--mono); font-size:10px; color:#e0906f; white-space:nowrap; }
   .pp-gauge__val { font-family:var(--serif); font-size:34px; color:var(--fix); line-height:1; }
