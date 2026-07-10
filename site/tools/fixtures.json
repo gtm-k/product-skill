@@ -1,0 +1,205 @@
+{
+  "_meta": {
+    "purpose": "Parity fixtures for the 5 ported tools. Expected outputs are derived byte-for-byte from the old dc-runtime React class in gh-pages-site/index.html (state + renderVals). Every vanilla-JS widget MUST reproduce these exactly.",
+    "source": "gh-pages-site/index.html <script type=text/x-dc> class Component",
+    "conventions": {
+      "parseInput": "Number fields parse with parseFloat then clamp: isNaN -> 0, else Math.max(0, v). Non-numeric and empty -> 0; negatives -> 0.",
+      "money": "fmt(n) = '$' + (Math.round(n) || 0).toLocaleString() — en-US grouping (comma thousands). Locale-dependent by design; identical in the same runtime as the live page.",
+      "rounding": "JS Math.round is half-up toward +Infinity (157.5 -> 158, 427.5 -> 428, 112.5 -> 113, 5.5 -> 6)."
+    }
+  },
+
+  "rice": {
+    "_formula": "score = effort>0 ? (reach*impact*(conf/100))/effort : 0 ; display = raw>=100 ? round(raw) : round(raw*10)/10 . Verdict precedence: conf<50 -> 'kill · <50%' (overrides rank); else rank0/rank1 -> 'ship ✓'; rank2 -> 'defer'; else 'park'. Ranking is by raw score desc across all rows.",
+    "parseInput": [
+      { "in": "49", "out": 49 },
+      { "in": "50", "out": 50 },
+      { "in": "51", "out": 51 },
+      { "in": "", "out": 0 },
+      { "in": "abc", "out": 0 },
+      { "in": "-5", "out": 0 },
+      { "in": "2.5", "out": 2.5 }
+    ],
+    "compute": [
+      {
+        "name": "book preset (default state) — the 'try the book's numbers' rows",
+        "rows": [
+          { "name": "A · In-app onboarding", "reach": 4000, "impact": 2, "conf": 90, "effort": 3 },
+          { "name": "B · Enterprise SSO", "reach": 600, "impact": 3, "conf": 70, "effort": 8 },
+          { "name": "C · Shared workspaces", "reach": 2500, "impact": 2, "conf": 80, "effort": 4 },
+          { "name": "D · Dark mode", "reach": 1800, "impact": 0.5, "conf": 95, "effort": 2 }
+        ],
+        "expect": [
+          { "name": "A · In-app onboarding", "score": 2400, "verdict": "ship ✓", "rankColor": "#7fbf9e" },
+          { "name": "B · Enterprise SSO", "score": 158, "verdict": "park", "rankColor": "rgba(240,235,224,.4)" },
+          { "name": "C · Shared workspaces", "score": 1000, "verdict": "ship ✓", "rankColor": "#7fbf9e" },
+          { "name": "D · Dark mode", "score": 428, "verdict": "defer", "rankColor": "rgba(240,235,224,.6)" }
+        ]
+      },
+      {
+        "name": "confidence 49 -> kill overrides rank0",
+        "rows": [
+          { "name": "X", "reach": 1000, "impact": 2, "conf": 49, "effort": 2 },
+          { "name": "Y", "reach": 1000, "impact": 1, "conf": 80, "effort": 2 }
+        ],
+        "expect": [
+          { "name": "X", "score": 490, "verdict": "kill · <50%", "rankColor": "#c98a6a" },
+          { "name": "Y", "score": 400, "verdict": "ship ✓", "rankColor": "#7fbf9e" }
+        ]
+      },
+      {
+        "name": "confidence 50 -> NOT killed (50 is not <50)",
+        "rows": [
+          { "name": "X", "reach": 1000, "impact": 2, "conf": 50, "effort": 2 },
+          { "name": "Y", "reach": 1000, "impact": 1, "conf": 80, "effort": 2 }
+        ],
+        "expect": [
+          { "name": "X", "score": 500, "verdict": "ship ✓", "rankColor": "#7fbf9e" },
+          { "name": "Y", "score": 400, "verdict": "ship ✓", "rankColor": "#7fbf9e" }
+        ]
+      },
+      {
+        "name": "confidence 51 -> NOT killed",
+        "rows": [
+          { "name": "X", "reach": 1000, "impact": 2, "conf": 51, "effort": 2 },
+          { "name": "Y", "reach": 1000, "impact": 1, "conf": 80, "effort": 2 }
+        ],
+        "expect": [
+          { "name": "X", "score": 510, "verdict": "ship ✓", "rankColor": "#7fbf9e" },
+          { "name": "Y", "score": 400, "verdict": "ship ✓", "rankColor": "#7fbf9e" }
+        ]
+      },
+      {
+        "name": "effort 0 -> score 0 (no divide-by-zero / no Infinity)",
+        "rows": [
+          { "name": "Z", "reach": 1000, "impact": 2, "conf": 80, "effort": 0 }
+        ],
+        "expect": [
+          { "name": "Z", "score": 0, "verdict": "ship ✓", "rankColor": "#7fbf9e" }
+        ]
+      },
+      {
+        "name": "sub-100 rounding case: 80/3 = 26.666… -> 26.7",
+        "rows": [
+          { "name": "R", "reach": 100, "impact": 1, "conf": 80, "effort": 3 }
+        ],
+        "expect": [
+          { "name": "R", "score": 26.7, "verdict": "ship ✓", "rankColor": "#7fbf9e" }
+        ]
+      },
+      {
+        "name": "all-zero row: effort 0 -> score 0, conf 0<50 -> kill overrides rank0",
+        "rows": [
+          { "name": "E", "reach": 0, "impact": 0, "conf": 0, "effort": 0 }
+        ],
+        "expect": [
+          { "name": "E", "score": 0, "verdict": "kill · <50%", "rankColor": "#c98a6a" }
+        ]
+      }
+    ]
+  },
+
+  "positioning": {
+    "_formula": "'For ' + (target||'[target]') + ' who ' + (need||'[need]') + ', we are a ' + (category||'[category]') + ' that ' + (benefit||'[benefit]') + '. Unlike ' + (alt||'[alternative]') + ', ' + (diff||'[differentiation]') + '.'",
+    "cases": [
+      {
+        "name": "book preset (default state)",
+        "in": {
+          "target": "mid-market RevOps teams",
+          "need": "trust their forecast",
+          "category": "revenue-intelligence platform",
+          "benefit": "the board number is defensible every quarter",
+          "alt": "spreadsheets and gut feel",
+          "diff": "we reconcile CRM and billing in real time"
+        },
+        "out": "For mid-market RevOps teams who trust their forecast, we are a revenue-intelligence platform that the board number is defensible every quarter. Unlike spreadsheets and gut feel, we reconcile CRM and billing in real time."
+      },
+      {
+        "name": "all empty -> all placeholders",
+        "in": { "target": "", "need": "", "category": "", "benefit": "", "alt": "", "diff": "" },
+        "out": "For [target] who [need], we are a [category] that [benefit]. Unlike [alternative], [differentiation]."
+      },
+      {
+        "name": "partial fill (target + diff only)",
+        "in": { "target": "solo designers", "need": "", "category": "", "benefit": "", "alt": "", "diff": "nobody else ships offline-first" },
+        "out": "For solo designers who [need], we are a [category] that [benefit]. Unlike [alternative], nobody else ships offline-first."
+      }
+    ]
+  },
+
+  "evc": {
+    "_formula": "evc = max(0, alt+diff-sw); capLow = round(alt + 0.10*diff); capHigh = round(alt + 0.25*diff); good = capLow; better = round(good*2.75); best = round(good*5). NOTE: capLow/capHigh depend only on alt & diff — they do NOT subtract switching cost and are NOT floored by the EVC max(0,…). Replicated exactly from source.",
+    "parseInput": [
+      { "in": "1200", "out": 1200 },
+      { "in": "", "out": 0 },
+      { "in": "abc", "out": 0 },
+      { "in": "-100", "out": 0 },
+      { "in": "10.5", "out": 10.5 }
+    ],
+    "compute": [
+      {
+        "name": "book preset (default state)",
+        "in": { "alt": 1200, "diff": 900, "sw": 250 },
+        "expect": { "evc": "$1,850", "capBand": "$1,290 – $1,425", "good": "$1,290", "better": "$3,548", "best": "$6,450" }
+      },
+      {
+        "name": "clean 10%/25% capture-band edges (diff 1000 -> 100 and 250)",
+        "in": { "alt": 0, "diff": 1000, "sw": 0 },
+        "expect": { "evc": "$1,000", "capBand": "$100 – $250", "good": "$100", "better": "$275", "best": "$500" }
+      },
+      {
+        "name": "switching cost exceeds value -> EVC floored to $0, but cap band stays positive (formula quirk, replicated)",
+        "in": { "alt": 100, "diff": 50, "sw": 500 },
+        "expect": { "evc": "$0", "capBand": "$105 – $113", "good": "$105", "better": "$289", "best": "$525" }
+      },
+      {
+        "name": "rounding (half-up): 0.10*15=1.5->2, 0.25*15=3.75->4, 2*2.75=5.5->6",
+        "in": { "alt": 0, "diff": 15, "sw": 0 },
+        "expect": { "evc": "$15", "capBand": "$2 – $4", "good": "$2", "better": "$6", "best": "$10" }
+      }
+    ]
+  },
+
+  "blindspot": {
+    "_formula": "stakes 'high' + 5/5 checked -> '✓ Full check passed · confidence <LEVEL> — all five blind spots named, act with the stated conviction.'; stakes 'high' + <5 checked -> '⚠ <n>/5 named · confidence caps at MODERATE until all five are addressed, not gestured at.' (confidence level NOT interpolated here); stakes 'low' -> 'Blind spot: [most load-bearing assumption] · counter-take: [strongest opposing view] · confidence <LEVEL>.'",
+    "cases": [
+      {
+        "name": "default: high stakes, 0/5 checked, MODERATE",
+        "in": { "stakes": "high", "checks": { "framework": false, "context": false, "survivorship": false, "recency": false, "contrarian": false }, "conf": "MODERATE" },
+        "out": "⚠ 0/5 named · confidence caps at MODERATE until all five are addressed, not gestured at."
+      },
+      {
+        "name": "high stakes, 5/5 checked, HIGH -> full pass includes the level",
+        "in": { "stakes": "high", "checks": { "framework": true, "context": true, "survivorship": true, "recency": true, "contrarian": true }, "conf": "HIGH" },
+        "out": "✓ Full check passed · confidence HIGH — all five blind spots named, act with the stated conviction."
+      },
+      {
+        "name": "high stakes, 3/5 checked, VERY HIGH -> partial branch ignores the level, still caps at MODERATE",
+        "in": { "stakes": "high", "checks": { "framework": true, "context": true, "survivorship": true, "recency": false, "contrarian": false }, "conf": "VERY HIGH" },
+        "out": "⚠ 3/5 named · confidence caps at MODERATE until all five are addressed, not gestured at."
+      },
+      {
+        "name": "routine stakes, LOW",
+        "in": { "stakes": "low", "checks": { "framework": false, "context": false, "survivorship": false, "recency": false, "contrarian": false }, "conf": "LOW" },
+        "out": "Blind spot: [most load-bearing assumption] · counter-take: [strongest opposing view] · confidence LOW."
+      },
+      {
+        "name": "routine stakes, SPECULATIVE",
+        "in": { "stakes": "low", "checks": { "framework": true, "context": false, "survivorship": false, "recency": false, "contrarian": false }, "conf": "SPECULATIVE" },
+        "out": "Blind spot: [most load-bearing assumption] · counter-take: [strongest opposing view] · confidence SPECULATIVE."
+      }
+    ]
+  },
+
+  "router": {
+    "_formula": "task.key -> routeMap[key] (10 disciplines + templates). null route -> no card. Two tasks ('Sharpen positioning','Plan a launch') share key 'gtm'. The calibration trap: route to the ONE discipline that owns the answer.",
+    "cases": [
+      { "name": "Decide what to build next", "key": "prioritization", "expect": { "num": "03", "title": "Prioritization", "tagline": "Match the method to the decision." } },
+      { "name": "Sharpen positioning -> GTM", "key": "gtm", "expect": { "num": "06", "title": "GTM", "tagline": "Position deliberately; launch to de-risk." } },
+      { "name": "Plan a launch -> also GTM (shared key)", "key": "gtm", "expect": { "num": "06", "title": "GTM", "tagline": "Position deliberately; launch to de-risk." } },
+      { "name": "Write a PRD -> Templates", "key": "templates", "expect": { "num": "T", "title": "Templates", "tagline": "Pick one, fill it, lead with the decision." } },
+      { "name": "Level up my career", "key": "career", "expect": { "num": "10", "title": "Career", "tagline": "Bet on judgment, not headcount." } },
+      { "name": "no selection -> empty", "key": null, "expect": null }
+    ]
+  }
+}
