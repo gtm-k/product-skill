@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy — the sequence of bets — product-skill field guide</title>
+<meta name="description" content="The whole strategy module: Product Operating Model, sequence of bets, Strategy Blocks funnel, Product Vision + PR/FAQ, Playing-to-Win test and cascade, segmentation, market entry, platform share-vs-vary, integrate-vs-modularize, multi-sided platforms, Ten Types, and Carr commoditization.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Strategy — the sequence of bets — product-skill">
+<meta property="og:description" content="Strategy is what you say NO to — a focused sequence of bets, tested for who you win with and against.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  /* ===== page-local: strategy (st- prefix). No shared-file edits. ===== */
+  /* Strategy Blocks funnel — the hero signature */
+  .st-funnel { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .st-frow { width: 100%; display: flex; justify-content: center; }
+  .st-frow__bar { border: 1px solid var(--hair-dark); border-radius: 8px; background: rgba(124,58,237,.08);
+    padding: 14px 22px; text-align: center; }
+  .st-frow:nth-child(1) .st-frow__bar { width: 100%; }
+  .st-frow:nth-child(3) .st-frow__bar { width: 74%; }
+  .st-frow:nth-child(5) .st-frow__bar { width: 50%; background: rgba(124,58,237,.16); }
+  .st-frow:nth-child(7) .st-frow__bar { width: 32%; background: rgba(124,58,237,.22); }
+  .st-frow__n { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--accent-on-dark); }
+  .st-frow__t { font-family: var(--serif); font-size: clamp(15px, 1.7vw, 19px); color: var(--on-dark); margin-top: 3px; }
+  .st-fconn { color: var(--on-dark-55); font-family: var(--mono); font-size: 16px; }
+  @media (max-width: 620px) {
+    .st-frow:nth-child(3) .st-frow__bar, .st-frow:nth-child(5) .st-frow__bar, .st-frow:nth-child(7) .st-frow__bar { width: 100%; }
+  }
+
+  /* Long-form strategy blocks */
+  .st-blocks { display: flex; flex-direction: column; gap: 20px; }
+  .st-block { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 26px 26px; color: var(--ink-800); }
+  .ps-band--dark .st-block { background: #1c1913; border-color: var(--hair-dark); }
+  .st-block__src { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  .ps-band--dark .st-block__src { color: var(--accent-on-dark); }
+  .st-block__name { font-family: var(--serif); font-weight: 500; font-size: clamp(21px, 2.4vw, 27px); line-height: 1.12; margin: 0 0 12px; }
+  .ps-band--dark .st-block__name { color: var(--on-dark); }
+  .st-block__name em { font-style: italic; color: var(--accent); }
+  .ps-band--dark .st-block__name em { color: var(--accent-on-dark); }
+  .st-block p { font-size: 14.5px; line-height: 1.6; color: var(--ink-600); margin: 0 0 12px; }
+  .ps-band--dark .st-block p { color: var(--on-dark-70); }
+  .st-block p:last-child { margin-bottom: 0; }
+  .st-block b { color: var(--ink-800); font-weight: 600; }
+  .ps-band--dark .st-block b { color: var(--on-dark); }
+  .st-block .m { font-family: var(--mono); font-size: 13px; color: var(--ink-800); }
+  .ps-band--dark .st-block .m { color: var(--on-dark); }
+
+  /* PRO pointer chip */
+  .st-pro { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: .05em; color: var(--accent-deep); background: rgba(124,58,237,.09);
+    border: 1px dashed rgba(124,58,237,.5); border-radius: 30px; padding: 4px 12px; margin-top: 4px; }
+  .st-pro::before { content: "→"; }
+  .ps-band--dark .st-pro { color: var(--accent-on-dark); }
+
+  /* fill-in vision skeleton */
+  .st-skel { font-family: var(--serif); font-size: clamp(16px, 2vw, 21px); line-height: 1.5; color: var(--ink-800);
+    background: var(--paper); border: 1px solid var(--hair); border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0; padding: 16px 20px; margin: 4px 0 14px; }
+  .st-skel .fill { color: var(--accent-deep); font-style: italic; }
+
+  /* progressive-disclosure details */
+  .st-more { margin-top: 6px; border-top: 1px solid var(--hair); padding-top: 12px; }
+  .st-more > summary { cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--accent-deep); list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+  .st-more > summary::-webkit-details-marker { display: none; }
+  .st-more > summary::before { content: "+"; font-size: 14px; width: 16px; height: 16px; border: 1px solid rgba(124,58,237,.4);
+    border-radius: 4px; display: grid; place-items: center; }
+  .st-more[open] > summary::before { content: "−"; }
+  .st-more[open] > summary { margin-bottom: 10px; }
+
+  /* P2W cascade */
+  .st-cascade { display: flex; flex-direction: column; gap: 0; }
+  .st-casc { border: 1px solid var(--hair-dark); border-radius: 10px; padding: 18px 22px; background: rgba(240,235,224,.03); }
+  .st-casc + .st-casc { margin-top: 30px; position: relative; }
+  .st-casc + .st-casc::before { content: "↓"; position: absolute; top: -24px; left: 50%; transform: translateX(-50%);
+    font-family: var(--mono); font-size: 16px; color: var(--accent-on-dark); }
+  .st-casc__n { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--accent-on-dark); }
+  .st-casc__t { font-family: var(--serif); font-size: clamp(18px, 2.2vw, 23px); color: var(--on-dark); margin: 4px 0 6px; }
+  .st-casc__b { font-size: 13.5px; line-height: 1.5; color: var(--on-dark-70); margin: 0; }
+
+  /* market-entry 5-step flow */
+  .st-steps { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+  .st-step { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 20px 20px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-800); }
+  .st-step__n { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--accent);
+    display: inline-flex; align-items: center; gap: 8px; }
+  .st-step__n::before { content: ""; width: 20px; height: 2px; background: var(--accent); }
+  .st-step__t { font-family: var(--serif); font-size: 18px; line-height: 1.15; margin: 0; }
+  .st-step__b { font-size: 13px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+  .st-step__b b { color: var(--ink-800); }
+
+  /* canon-pointers table */
+  .st-tablewrap { overflow-x: auto; border: 1px solid var(--hair-dark); border-radius: var(--radius); background: #1c1913; }
+  .st-canon { border-collapse: collapse; width: 100%; min-width: 640px; }
+  .st-canon th, .st-canon td { text-align: left; vertical-align: top; padding: 13px 18px; border-top: 1px solid var(--hair-dark); }
+  .st-canon thead th { border-top: 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--on-dark-55); font-weight: 400; }
+  .st-canon tbody th { font-family: var(--serif); font-weight: 500; font-size: 16px; color: var(--on-dark); width: 26%; white-space: nowrap; }
+  .st-canon td { font-size: 13px; line-height: 1.45; color: var(--on-dark-70); }
+  .st-canon td b { color: var(--on-dark); }
+  .st-canon .col-use { width: 30%; }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Start</span>
+      <a class="ps-door" href="../index.html" aria-current="page">Field Guide</a>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">PRO</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Templates</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Tools</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Reference</span>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search (stub) ===== -->
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#foundations" data-target="Foundations"><span class="ps-rail__label">Foundations</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#cascade" data-target="Cascade"><span class="ps-rail__label">Cascade</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#markets" data-target="Markets"><span class="ps-rail__label">Markets</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#architecture" data-target="Architecture"><span class="ps-rail__label">Architecture</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#systems" data-target="Systems"><span class="ps-rail__label">Platforms</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — the Strategy Blocks funnel ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">Field Guide</a><span class="ps-crumb__sep">/</span>
+        <span>Strategy</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#b45309;"></span>Strategy</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>Strategy · the sequence of bets</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Strategy is what you say <em>no</em> to — a focused sequence of bets, not a dated feature backlog.</h1>
+      <p class="ps-hero__sub" data-reveal>The densest module, narrowed to what carries the judgment. It funnels from many raw inputs to a few pillars, tests each aspiration for who you win with and against, and gives every bet a defensibility spine. Deeper worked treatment lives in PRO: strategy.</p>
+
+      <!-- Signature diagram: the Strategy Blocks funnel -->
+      <div class="ps-stage" data-reveal>
+        <div class="st-funnel" data-stagger>
+          <div class="st-frow"><div class="st-frow__bar"><span class="st-frow__n">Raw inputs</span><div class="st-frow__t">50–150 signals, ideas, asks</div></div></div>
+          <div class="st-fconn" aria-hidden="true">↓ cluster</div>
+          <div class="st-frow"><div class="st-frow__bar"><span class="st-frow__n">Themes</span><div class="st-frow__t">10–15 clusters</div></div></div>
+          <div class="st-fconn" aria-hidden="true">↓ choose + rank</div>
+          <div class="st-frow"><div class="st-frow__bar"><span class="st-frow__n">Pillars</span><div class="st-frow__t">3 pillars + explicit non-goals</div></div></div>
+          <div class="st-fconn" aria-hidden="true">↓ frame</div>
+          <div class="st-frow"><div class="st-frow__bar"><span class="st-frow__n">Questions</span><div class="st-frow__t">~3 HMW questions</div></div></div>
+        </div>
+        <p class="ps-stage__cap">Strategy Blocks (Janakiraman) — the funnel from noise to a few winning-aspiration pillars.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3 ===== -->
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>Three tests every strategy has to pass.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Strategy is what you say NO to.</p>
+          <p class="ps-take__b">A focused sequence of bets bridging vision to reality — insights → bets → objectives, never a dated feature backlog (Cagan).</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">Name who you win WITH and AGAINST.</p>
+          <p class="ps-take__b">A winning aspiration names customers and competition. An internal metric or a statement that survives the substitutability swap is playing-to-play (Lafley &amp; Martin).</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">Don't drop Hard-to-copy.</p>
+          <p class="ps-take__b">Defensibility is the leg teams skip in DHM. Product/tech innovation is the easiest to copy — a Product-Performance-only roadmap is the default trap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOUNDATIONS ===== -->
+  <section class="ps-band ps-band--cream" id="foundations" data-screen-label="Foundations">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Foundations</p>
+        <h2 class="ps-h2" data-reveal>From operating model to a pressure-tested aspiration.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The base layer: empowered teams given problems, strategy as a sequence of bets, the funnel that produces pillars, a vision skeleton, and the litmus test that separates winning from participating.</p>
+      </div>
+
+      <div class="st-blocks" data-stagger>
+
+        <article class="st-block">
+          <p class="st-block__src">Cagan / SVPG</p>
+          <h3 class="st-block__name">Product Operating Model</h3>
+          <p>The shift from <b>feature teams</b> (told what to build) to <b>empowered teams</b> (given problems). Core dimensions: staffing/competency, product vision, team topology, product strategy, team objectives (problems framed as OKRs, <em>not</em> feature lists), discovery + delivery practices.</p>
+          <p>Empowerment needs <b>stronger</b> managers, not fewer — "empowered in name only" (autonomy without coaching or context) underperforms a well-run feature team.</p>
+        </article>
+
+        <article class="st-block">
+          <p class="st-block__src">Cagan</p>
+          <h3 class="st-block__name">Product strategy — a sequence of bets</h3>
+          <p>A focused <b>sequence of bets</b> bridging vision → reality; pick a small number of significant problems. Don't flatten to "have a strategy" — <b>strategy is what you say NO to.</b> Insights → bets → objectives, never a dated feature backlog.</p>
+        </article>
+
+        <article class="st-block">
+          <p class="st-block__src">Janakiraman · Lenny's 2025 — a named framework, not settled canon</p>
+          <h3 class="st-block__name">Strategy Blocks</h3>
+          <p>Two tracks: <b>small-s</b> (this-quarter focus) + <b>big-S</b> (multi-year). Funnel: <span class="m">50-150 raw inputs → cluster to 10-15 → 3 pillars + explicit non-goals → ~3 HMW questions.</span> Score pillars on a 4-dim rubric that <b>MUST include uniqueness/defensibility</b> — the dim most teams omit.</p>
+          <p>Write each pillar as a <b>winning-aspiration headline</b> — the assertion, not the topic (headline style traces to Lafley &amp; Martin, <em>Playing to Win</em>). A 5-phase rollout timeline; the two tracks feed <em>one</em> roadmap — don't run them as two disconnected plans.</p>
+          <span class="st-pro">Strategy-doc skeleton → §Templates</span>
+        </article>
+
+        <article class="st-block">
+          <p class="st-block__src">Cagan / Amazon</p>
+          <h3 class="st-block__name">Product Vision — keep the skeleton</h3>
+          <p class="st-skel">"For <span class="fill">[customer]</span> who <span class="fill">[need]</span>, <span class="fill">[product]</span> is a <span class="fill">[category]</span> that <span class="fill">[benefit]</span>. Unlike <span class="fill">[alternative]</span>, we <span class="fill">[differentiation]</span>."</p>
+          <p>A <b>3-10yr aspiration</b>, not a roadmap. Pressure-test by writing the <b>Amazon PR/FAQ</b> (press release + FAQ) <em>before</em> building — if the customer benefit won't write cleanly, the bet isn't clear yet.</p>
+        </article>
+
+        <article class="st-block">
+          <p class="st-block__src">Lafley &amp; Martin · Playing to Win</p>
+          <h3 class="st-block__name">Playing-to-win vs playing-to-play test</h3>
+          <p>Gut-check any aspiration/vision: a <em>winning</em> aspiration names <b>who you win with (customers) AND who you win against (competition)</b> — playing-to-participate has neither and just "serves a segment." Two tells you're only playing to play:</p>
+          <p style="padding-left:16px;border-left:2px solid var(--tell);"><b>(1) It's an internal metric</b> ('grow 25%', 'be the #1 player') — a scoreboard, not a strategy. <b>(2) It has no competitive dimension</b> — it survives the substitutability swap (paste a rival's name in and it still reads true), e.g. 'be the preeminent brand'.</p>
+          <p style="padding-left:16px;border-left:2px solid var(--fix);"><b>Fix:</b> state winning <em>specifically</em> (leading share of segment X; highest NPS in Y) and name the competitor you take it from. Don't anchor the aspiration on the North-Star number — that's the proxy, not the goal.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CASCADE ===== -->
+  <section class="ps-band ps-band--dark" id="cascade" data-screen-label="Cascade">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>The reinforcing cascade</p>
+        <h2 class="ps-h2" data-reveal>Five choices that answer to each other.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Where Cagan gives the bet portfolio, Playing-to-Win gives the spine each bet must satisfy — plus the canon each strategy leans on and the exec memo that carries it to a board. <span class="ps-chip ps-chip--high" style="margin-left:6px;">HIGH</span></p>
+      </div>
+
+      <div class="st-cascade" data-stagger style="margin-bottom:40px;">
+        <div class="st-casc"><span class="st-casc__n">Choice 1</span><p class="st-casc__t">Winning aspiration</p><p class="st-casc__b">What does winning look like — for whom, against whom.</p></div>
+        <div class="st-casc"><span class="st-casc__n">Choice 2</span><p class="st-casc__t">Where to play</p><p class="st-casc__b">Chosen together with how-to-win — a market you can enter but not win is the wrong where.</p></div>
+        <div class="st-casc"><span class="st-casc__n">Choice 3</span><p class="st-casc__t">How to win</p><p class="st-casc__b">Low-cost OR differentiation — and <b>low-cost ≠ low price</b> (keep the margin).</p></div>
+        <div class="st-casc"><span class="st-casc__n">Choice 4</span><p class="st-casc__t">Core capabilities</p><p class="st-casc__b">A reinforcing <em>configuration</em> of activities — a system, not a list of functions.</p></div>
+        <div class="st-casc"><span class="st-casc__n">Choice 5</span><p class="st-casc__t">Management systems</p><p class="st-casc__b">The rules/measures/structures that sustain the strategy — skip them and it's a wish list.</p></div>
+      </div>
+
+      <div class="st-blocks" data-stagger>
+        <article class="st-block">
+          <p class="st-block__src">Lafley &amp; Martin</p>
+          <h3 class="st-block__name">What the model gets wrong</h3>
+          <p>It's a <b>reinforcing cascade</b> (top choices frame the ones below; lower refine the ones above), not 5 independent boxes. Three things people get wrong: <b>(1)</b> where-to-play and how-to-win <b>must reinforce each other</b> — choose them together. <b>(2)</b> The two boxes everyone drops — <b>capabilities</b> (a configuration, not a function list) and <b>management systems</b> (the rules/measures that sustain it). <b>(3)</b> How-to-win is low-cost OR differentiation — and <b>low-cost ≠ low price</b>.</p>
+          <p>Pressure-test <em>coherence</em>: do all five read as one whole? It nests down org levels (build a sub-cascade only if meaningfully different from the one above). Sits beside Cagan's sequence of bets: Cagan is the bet portfolio; P2W is the where/how/capabilities/systems spine each bet must satisfy.</p>
+        </article>
+
+        <article class="st-block">
+          <p class="st-block__src">Biddle · the defensibility spine</p>
+          <h3 class="st-block__name">CPO / exec strategy memo</h3>
+          <p>A board-grade product-strategy memo is built on <b>DHM moat decomposition</b>: <b>Delight</b> (the customer value), <b>Hard-to-copy</b> (the actual moat — network effects / data / brand / ecosystem / tech; the leg teams drop), <b>Margin</b> (does the model improve unit economics?). Sequence the arc with <b>GLEe</b> — Get-big → Lead → Expand, progressing point tool → platform → system-of-record and sizing <b>bottom-up TAM/SAM/SOM</b> at each step.</p>
+          <p>Classify each bet <b>Type-1 (irreversible) vs Type-2 (reversible)</b> and attach explicit <b>kill criteria</b>. <b>Exec-memo cue:</b> lead with the bet → DHM moat → GLEe position → reversibility + kill criteria, then evidence.</p>
+          <details class="st-more">
+            <summary>Cross-industry adaptation &amp; the contrarian tell</summary>
+            <p>The metric/risk spine shifts by context — public co (durable margin + guidance), regulated/FDA (evidence + approval gates over speed), hardware (irreversible releases → higher pre-commit bar), marketplace (GMV / take-rate, two-sided liquidity).</p>
+            <p><em>Contrarian:</em> a standalone CPO/product-board memo not tied to company strategy can itself <b>signal strategic drift</b> — if it reads as a product wishlist rather than a sequence of bets serving the company thesis, that's the tell.</p>
+          </details>
+        </article>
+      </div>
+
+      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin:36px 0 14px;">Canon pointers · use-when, and the one calibration it gets wrong</p>
+      <div class="st-tablewrap" data-reveal>
+        <table class="st-canon">
+          <thead><tr><th scope="col">Framework</th><th scope="col" class="col-use">Use when</th><th scope="col">Gets wrong</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">DHM (Biddle)</th><td class="col-use">Gut-check any strategy</td><td>Skipping <b>Hard-to-copy</b> — defensibility is the leg people drop</td></tr>
+            <tr><th scope="row">GLEe (Biddle)</th><td class="col-use">Sequencing a 10-15yr arc</td><td>It's an <em>order</em> (Get-big→Lead→Expand); don't expand before you lead — sequence point-tool → platform → <b>system-of-record</b>, sizing TAM/SAM/SOM at each step</td></tr>
+            <tr><th scope="row">SWOT</th><td class="col-use">5-min initial scan</td><td>Unprioritized list, no "so what," no action</td></tr>
+            <tr><th scope="row">Porter 5 Forces</th><td class="col-use">Industry attractiveness</td><td>Static snapshot; ignores complementors &amp; ecosystem shifts</td></tr>
+            <tr><th scope="row">PESTEL</th><td class="col-use">Macro / regulated-entry scan</td><td>Produces trivia instead of implications-for-us</td></tr>
+            <tr><th scope="row">Ansoff</th><td class="col-use">Naming a growth move</td><td>Understates diversification risk (new product × new market)</td></tr>
+            <tr><th scope="row">Value Chain</th><td class="col-use">Where value is created/captured</td><td>Drawn for your firm, not the customer's</td></tr>
+            <tr><th scope="row">Product-Market matrix (Aumayr)</th><td class="col-use">Coverage gaps across segments × products</td><td>Confuses coverage with actual demand</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARKETS ===== -->
+  <section class="ps-band ps-band--cream" id="markets" data-screen-label="Markets">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Segmentation &amp; market entry</p>
+        <h2 class="ps-h2" data-reveal>Who you serve, and how you enter.</h2>
+      </div>
+
+      <div class="st-blocks" data-stagger style="margin-bottom:40px;">
+        <article class="st-block">
+          <p class="st-block__src">Aumayr · non-prior B2B-industrial canon</p>
+          <h3 class="st-block__name">Segmentation &amp; portfolio</h3>
+          <p><b>Segment</b> by geography, demographics, psychographics, behavior, <b>needs</b>, and <b>firmographics</b> (B2B). <b>Product portfolio:</b> <b>ABC analysis</b> on revenue AND contribution margin (not revenue alone) to rank priorities; review age structure across the portfolio.</p>
+          <p><b>Function-Technology matrix:</b> map customer functions/needs × available technologies to surface innovation whitespace.</p>
+        </article>
+      </div>
+
+      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Market-entry sequence · entering a new market or segment</p>
+      <div class="st-steps" data-stagger data-stagger="scale">
+        <div class="st-step"><span class="st-step__n">Step 1</span><p class="st-step__t">Attractiveness</p><p class="st-step__b">Size <b>bottom-up TAM/SAM/SOM</b> (not top-down %), scan macro with PESTEL.</p></div>
+        <div class="st-step"><span class="st-step__n">Step 2</span><p class="st-step__t">Competitive intensity</p><p class="st-step__b">Porter applied to <em>entry</em>, not the whole industry.</p></div>
+        <div class="st-step"><span class="st-step__n">Step 3</span><p class="st-step__t">Beachhead / wedge</p><p class="st-step__b">Moore beachhead test + <b>Where-to-Fish</b> quadrants (High-Evidence/High-Need first; avoid Low-Ev/Low-Need), Blank "get out of the building" IRL to validate, require <b>≥3× Zone-of-Benefit</b>.</p></div>
+        <div class="st-step"><span class="st-step__n">Step 4</span><p class="st-step__t">Build–Partner–Buy</p><p class="st-step__b"><b>Build</b> = max control, slow, best when core/differentiating; <b>Partner</b> = fast, low control, when speed &gt; ownership and non-core; <b>Acquire</b> = fast+control, costly, when time-to-market is decisive and a target exists.</p></div>
+        <div class="st-step"><span class="st-step__n">Step 5</span><p class="st-step__t">Go / No-Go</p><p class="st-step__b">Minimum-viable-entry criteria, first-<b>90-day</b> milestones, explicit <b>kill criteria</b>, ring-fenced resources so the bet isn't starved by the core.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ARCHITECTURE ===== -->
+  <section class="ps-band ps-band--cream2" id="architecture" data-screen-label="Architecture">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Platform &amp; architecture strategy</p>
+        <h2 class="ps-h2" data-reveal>Share vs vary — and where profit migrates.</h2>
+      </div>
+
+      <div class="st-blocks" data-stagger>
+        <article class="st-block">
+          <p class="st-block__src">MIT Designing Product Families · Meyer &amp; Lehnerd</p>
+          <h3 class="st-block__name">Share vs vary</h3>
+          <p>A <b>platform</b> is intentional sharing of parts/code/process across variants to deliver variety on a smaller cost base. Decide in order:</p>
+          <p style="padding-left:16px;border-left:2px solid var(--accent);"><b>(1) intent</b> — cost-savings (leverage one core) <em>or</em> new-markets/revenue (reach segments you couldn't serve one-off); name which. <b>(2) segment the variant grid</b> (price tier × user/job), one variant per cell you'll serve + a volume mix. <b>(3) share-vs-vary by hierarchy level</b> — choose <em>at what level</em> sharing happens (whole-product / assembly / module / component / code) and tag each module <b>common / configurable / unique</b>; differentiate only where the customer <em>feels</em> it — the rest is <b>hidden commonality</b> that benefits only you. <b>(4) horizon</b> — share against a stable core; let fast-refresh modules vary on their own clock.</p>
+          <p><em>Two architecture levers:</em> <b>modular</b> (loosely-coupled, swappable) buys variety/reuse/parallel teams/cheap upgrades; <b>integral</b> (tightly-coupled) buys technical performance (latency/footprint) — tight constraints force integral, and modularity is a <em>spectrum</em> (Höltta-Otto &amp; de Weck 2007). Predict what must <em>change</em> for future segments and <b>isolate it behind stable interfaces</b> so variation can't cascade (Martin &amp; Ishii 2002).</p>
+          <details class="st-more">
+            <summary>The divergence warning</summary>
+            <p>⚠️ <b>Commonality erodes by default — 'divergence'</b> (Boas, Cameron &amp; Crawley 2013; mgmt levers: Cameron et al., EMJ 2017): variants drift to <em>less</em> sharing than planned (variant 1 pays, later variants reap), so hold it with explicit governance. Price in <b>commonality risk</b> (shared-part failure = broad blast radius) and the <b>capability penalty</b> (an over-spec'd common part overcharges the cheap variant).</p>
+            <span class="st-pro">8-decision template, lever menu, GVI/CI, PCI, postponement, design-for-changeability → PRO: strategy</span>
+          </details>
+        </article>
+
+        <article class="st-block">
+          <p class="st-block__src">Christensen, Verlinden &amp; Westerman · Industrial and Corporate Change, 2002</p>
+          <h3 class="st-block__name">Integrate-vs-modularize &amp; profit migration</h3>
+          <p>Set architecture and value-chain boundaries on <b>customer satisfaction</b>, not core-competence instinct: where functionality is <b>underserved</b> → an <b>interdependent/integrated</b> architecture, own the stack (tight coupling wrings out performance); <b>overserved</b> → <b>modular</b>, disintegrate (speed/customization now decide).</p>
+          <p>An interface can modularize only when the customer can <b>specify</b> it, <b>metrics measure</b> it, and the customer <b>understands the interdependencies</b> — until then keep it inside the firm. The sharper outsourcing rule: <b>outsource only overserved interfaces — never the still-performance-limiting one, because that's where attractive profit migrates</b> (profit sits at whatever stage is not-yet-good-enough; as a stage overshoots it commoditizes and margin moves on — the dynamic engine under Porter's static map).</p>
+          <span class="st-pro">Overshoot decision rule, three-condition gate, profit-migration + disk-drive/PC cases → PRO: strategy</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SYSTEMS: platforms & innovation ===== -->
+  <section class="ps-band ps-band--dark" id="systems" data-screen-label="Systems">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Platforms, innovation &amp; commoditization</p>
+        <h2 class="ps-h2" data-reveal>Moves the single-product playbook misses.</h2>
+      </div>
+
+      <div class="st-blocks" data-stagger>
+        <article class="st-block">
+          <p class="st-block__src">Eisenmann/Parker/Van Alstyne, HBR 2006 · Parker &amp; Van Alstyne, Mgmt Sci 2005</p>
+          <h3 class="st-block__name">Multi-sided platform strategy</h3>
+          <p>A platform links ≥2 user groups whose value to each other rises with the <em>other</em> side's size. Beyond steady-state liquidity, four moves the single-product playbook gets wrong:</p>
+          <p><b>Network-effect TYPE.</b> <em>Cross-side</em> (more A pulls B — the engine) vs <em>same-side</em> (more A helps/hurts A). Same-side is often <b>negative</b> — sellers want fewer rivals (Covisint stalled on it). Diagnose both.</p>
+          <p><b>Price the SIDES, not the product.</b> Pick a <b>subsidy side</b> (≤ cost, build the volume) and a <b>money side</b> (pays a premium for access). A side can rationally run free forever (Adobe: readers free, writers pay).</p>
+          <p><b>Winner-take-all?</b> One platform tends to win iff: high multi-homing cost on ≥1 side · strong positive cross-side effects · no strong demand for special features (else niches survive — Amex keeps fat margins at ~5% of Visa, <em>directional</em>). If WTA, fight-vs-share is a bet-the-company call.</p>
+          <p><b>Envelopment</b> is the threat DHM moat-decomposition misses: an <em>adjacent</em> platform sharing your user base bundles your function for free (Microsoft→RealNetworks), not a same-category rival.</p>
+          <span class="st-pro">Which side + 4 failure cases, envelopment defenses, openness governance, cold-start → PRO: strategy</span>
+        </article>
+
+        <article class="st-block">
+          <p class="st-block__src">Doblin/Deloitte · Keeley, Pikkel, Quinn &amp; Walters, 2013</p>
+          <h3 class="st-block__name">Ten Types of Innovation</h3>
+          <p>Innovation isn't only product features. Doblin's empirical taxonomy sorts every move into ten types across three groups — <b>Configuration</b> (Profit Model, Network, Structure, Process), <b>Offering</b> (Product Performance, Product System), <b>Experience</b> (Service, Channel, Brand, Customer Engagement).</p>
+          <p>It's a <b>diagnostic, not a sequence</b>: map yourself AND competitors across all ten to find <b>errors of omission</b> (the types your category ignores), then <b>combine several into one integrated "play"</b> (each leg copyable, the combination not). Load-bearing: product/tech innovation is the <em>easiest to copy</em>, so a Product-Performance-only roadmap is the default trap — top innovators integrate ~2× the types (directional).</p>
+          <p><b>Ambition dial:</b> Core (few types) · Adjacent (3-4) · Transformational (5+); new-market entry needs adjacent-or-above.</p>
+          <span class="st-pro">The ten types, the diagnose→play method, ambition dial → PRO: strategy</span>
+        </article>
+
+        <article class="st-block">
+          <p class="st-block__src">Carr · "IT Doesn't Matter," HBR 2003</p>
+          <h3 class="st-block__name">Infrastructural-tech commoditization — offense → defense</h3>
+          <p>Distinguish <em>proprietary</em> tech (ownable → can sustain advantage) from <em>infrastructural</em> tech (worth more shared → commoditizes through <b>proprietary → buildout → commodity</b>, its power to differentiate any one firm declining as it becomes accessible to all). When a capability becomes <b>essential to competition but inconsequential to strategy</b>, its risks outweigh its advantages → shift offense to defense: <b>spend less · follow don't lead · focus on vulnerabilities, not opportunities.</b></p>
+          <p>⚠️ Apply "follow, don't lead" only to the <em>commoditized</em> layer — for a still-<em>generative</em> tech (frontier AI) the proprietary window is the practice/insight you build on top, not the model you rent.</p>
+          <span class="st-pro">Lifecycle test, three rules, buildout evidence, the AI-trap → PRO: strategy</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../operating-system/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">The operating system</p>
+          <p class="ps-rel__desc">Where the strategy voices come from — the practitioner roster, plus the confidence and altitude dials every bet is tagged against.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../prioritization/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Prioritization</p>
+          <p class="ps-rel__desc">Strategy sets the buckets; prioritization ranks within them. Type-1/Type-2 reversibility and Strategic Buckets carry straight over.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../calibration/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Industry calibration &amp; base rates</p>
+          <p class="ps-rel__desc">The exec memo's metric/risk spine shifts by sector — regulated, hardware, and marketplace each change what a defensible bet looks like.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
