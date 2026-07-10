@@ -4,164 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools &amp; calculators — product-skill field guide</title>
-<meta name="description" content="Five live product-judgment instruments you can run in the browser: a RICE scorer with the kill rule, a positioning-statement builder, an EVC pricing calculator with Good/Better/Best tiers, a blind-spot tagger, and a task router. Eight more calculators are landing.">
+<meta name="description" content="Thirteen live product-judgment instruments you can run in the browser: RICE with the kill rule, WSJF/CD3, Kano, ODI opportunity score, a positioning builder, EVC pricing, Quick Ratio, the Sean Ellis PMF meter, a growth-loop amplifier, bottom-up TAM/SAM/SOM, Build·Partner·Buy, a blind-spot tagger, and a task router.">
 <meta name="theme-color" content="#16130e">
 <meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tools &amp; calculators — product-skill">
-<meta property="og:description" content="Don't just read the frameworks — run them. Five live PM instruments, eight more landing.">
+<meta property="og:description" content="Don't just read the frameworks — run them. Thirteen live PM instruments, ported straight from the skill's own logic.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-<style>
-/* ============================================================
-   tl- : /tools page-local widget system. NOT in the shared
-   stylesheet — tools are the one JS-dependent surface. Dark
-   "instrument" panels on cream, plus one light panel (positioning).
-   Dark-context small text uses on-dark tokens per the design system.
-   ============================================================ */
-.tl-mount { margin-top: clamp(22px, 3vw, 34px); }
-.tl-nojs {
-  font-family: var(--mono); font-size: 13px; line-height: 1.55; color: var(--ink-600);
-  border: 1px dashed var(--hair); border-radius: var(--radius); padding: 18px 20px; margin: 0;
-}
-.tl-nojs b { color: var(--ink-800); }
-.tl-nojs a { color: var(--accent); }
-
-/* ---- Hero instrument index ---- */
-.tl-herochips { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; }
-.tl-herochip {
-  font-family: var(--mono); font-size: 11.5px; letter-spacing: .02em; text-decoration: none;
-  color: var(--on-dark); border: 1px solid var(--hair-dark); border-radius: 999px; padding: 7px 14px;
-  transition: border-color .18s ease, background .18s ease;
-}
-.tl-herochip:hover { border-color: var(--accent-on-dark); background: rgba(124,58,237,.14); }
-.tl-herochip span { color: var(--accent-on-dark); }
-
-/* ---- Shared panel shell ---- */
-.tl-panel { background: var(--ink-900); color: var(--on-dark); border-radius: 10px; padding: clamp(22px, 3vw, 34px); }
-.tl-panel--light { background: var(--cream-card); color: var(--ink-800); border: 1px solid var(--hair); }
-.tl-panel__head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; }
-.tl-panel__title { font-family: var(--serif); font-weight: 500; font-size: clamp(21px, 2.5vw, 27px); line-height: 1.1; margin: 0; color: var(--on-dark); }
-.tl-panel--light .tl-panel__title { color: var(--ink-800); }
-.tl-panel__formula { font-family: var(--mono); font-size: 12px; color: var(--accent-on-dark); }
-.tl-panel__formula--light { color: var(--accent-deep); }
-.tl-panel__note { font-size: 14.5px; line-height: 1.55; color: var(--on-dark-70); margin: 0 0 22px; max-width: 72ch; }
-.tl-panel__note--light { color: var(--ink-600); }
-
-/* ---- Inputs & controls ---- */
-.tl-input { font-family: var(--mono); border-radius: 4px; }
-.tl-input--num { width: 100%; background: rgba(240,235,224,.06); border: 1px solid var(--hair-dark); color: var(--on-dark); font-size: 14px; padding: 7px 8px; }
-.tl-input--text { width: 100%; background: #fff; border: 1px solid var(--hair); color: var(--ink-800); font-family: var(--sans); font-size: 14.5px; padding: 9px 11px; }
-.tl-input:focus-visible { outline: 2px solid var(--accent-on-dark); outline-offset: 2px; }
-.tl-panel--light .tl-input:focus-visible { outline-color: var(--accent); }
-.tl-input--num::-webkit-outer-spin-button, .tl-input--num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.tl-input--num { -moz-appearance: textfield; }
-
-.tl-preset {
-  margin-top: 20px; font-family: var(--mono); font-size: 12px; letter-spacing: .03em; color: var(--on-dark);
-  background: rgba(240,235,224,.08); border: 1px solid var(--hair-dark); border-radius: 999px; padding: 9px 18px;
-  cursor: pointer; transition: background .18s ease, border-color .18s ease;
-}
-.tl-preset:hover { background: rgba(240,235,224,.14); border-color: var(--accent-on-dark); }
-.tl-preset--light { color: var(--ink-800); background: rgba(124,58,237,.06); border-color: var(--hair); }
-.tl-preset--light:hover { background: rgba(124,58,237,.12); border-color: var(--accent); }
-
-/* ---- Calibration-trap line inside a panel ---- */
-.tl-trap { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--hair-dark); font-size: 13.5px; line-height: 1.55; color: var(--on-dark-70); }
-.tl-trap b { color: var(--accent-on-dark); }
-.tl-trap em { font-style: italic; color: var(--on-dark); }
-.tl-trap--light { border-top-color: var(--hair); color: var(--ink-600); }
-.tl-trap--light b { color: var(--accent-deep); }
-
-/* ---- RICE table ---- */
-.tl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.tl-rice { min-width: 540px; }
-.tl-rice__row { display: grid; grid-template-columns: 1.5fr .8fr .8fr .8fr .8fr .9fr 1fr; gap: 10px 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--hair-dark); }
-.tl-rice__row--head { border-top: 0; padding: 0 0 4px; }
-.tl-rice__h { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--on-dark-55); }
-.tl-rice__h--score { text-align: right; }
-.tl-rice__name { font-size: 14.5px; font-weight: 500; color: var(--on-dark); }
-.tl-rice__score { text-align: right; font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--accent-on-dark); }
-.tl-rice__verdict { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
-
-/* ---- EVC ---- */
-.tl-evc-fields { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
-.tl-evc-field { display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 14px; color: var(--on-dark-70); }
-.tl-evc-field .tl-input--num { width: 130px; flex-shrink: 0; }
-.tl-evc-readout { border-top: 1px solid var(--hair-dark); padding-top: 14px; }
-.tl-evc-line { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 12px; }
-.tl-evc-line__k { font-size: 13px; color: var(--on-dark-55); }
-.tl-evc-line__v { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--on-dark); }
-.tl-evc-line__v--accent { color: var(--accent-on-dark); font-size: 15px; }
-.tl-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-.tl-tier { border: 1px solid var(--hair-dark); border-radius: 5px; padding: 12px; text-align: center; }
-.tl-tier--best { border-color: var(--accent-on-dark); background: rgba(124,58,237,.14); }
-.tl-tier__cap { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--on-dark-55); }
-.tl-tier--best .tl-tier__cap { color: var(--accent-on-dark); }
-.tl-tier__v { font-family: var(--serif); font-size: 18px; margin-top: 3px; color: var(--on-dark); }
-
-/* ---- Positioning (light panel) ---- */
-.tl-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin-bottom: 22px; }
-.tl-field { display: flex; flex-direction: column; gap: 5px; }
-.tl-field__label { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-400); }
-.tl-field__hint { text-transform: none; letter-spacing: 0; color: #a89e8c; }
-.tl-statement-box { background: var(--ink-900); border-radius: 6px; padding: 22px 24px; }
-.tl-statement-box__cap { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark-55); margin-bottom: 10px; }
-.tl-statement { margin: 0; font-family: var(--serif); font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--on-dark); }
-
-/* ---- Blind-spot ---- */
-.tl-seg { display: flex; gap: 8px; margin-bottom: 18px; }
-.tl-seg__btn { flex: 1; font-family: var(--mono); font-size: 12px; padding: 9px; border-radius: 5px; cursor: pointer; border: 1px solid var(--hair-dark); background: rgba(240,235,224,.04); color: var(--on-dark); transition: all .16s ease; }
-.tl-seg__btn.is-on { border-color: var(--accent-on-dark); background: rgba(124,58,237,.16); }
-.tl-checks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
-.tl-checks[hidden] { display: none; }
-.tl-check { display: flex; gap: 11px; align-items: flex-start; text-align: left; background: none; border: 0; cursor: pointer; padding: 0; color: var(--on-dark); }
-.tl-check__box { flex-shrink: 0; width: 18px; height: 18px; border-radius: 4px; border: 1px solid var(--hair-dark); display: flex; align-items: center; justify-content: center; font-size: 12px; margin-top: 1px; color: #fff; }
-.tl-check.is-on .tl-check__box { background: var(--accent); border-color: var(--accent); }
-.tl-check__label { font-size: 13.5px; line-height: 1.4; color: var(--on-dark-70); }
-.tl-check.is-on .tl-check__label { color: var(--on-dark); }
-.tl-sublabel { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--on-dark-55); margin-bottom: 8px; }
-.tl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
-.tl-chip { font-family: var(--mono); font-size: 11px; padding: 6px 11px; border-radius: 999px; cursor: pointer; border: 1px solid var(--hair-dark); background: transparent; color: var(--on-dark); transition: all .16s ease; }
-.tl-chip:hover { border-color: var(--accent-on-dark); }
-.tl-chip.is-on { border-color: var(--accent-on-dark); background: rgba(124,58,237,.16); }
-.tl-tagbox { border-top: 1px solid var(--hair-dark); padding-top: 16px; }
-.tl-tagbox__cap { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark-55); margin-bottom: 8px; }
-.tl-tag { margin: 0; font-size: 14px; line-height: 1.55; color: var(--on-dark); }
-
-/* ---- Router ---- */
-.tl-chips--tasks { margin-bottom: 28px; }
-.tl-chip--task { font-family: var(--sans); font-size: 14px; font-weight: 500; padding: 10px 17px; background: rgba(240,235,224,.05); }
-.tl-route { border-top: 1px solid var(--hair-dark); padding-top: 26px; min-height: 120px; }
-.tl-route__empty { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--on-dark-55); margin: 0; }
-.tl-route__card { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; }
-.tl-route__num { font-family: var(--serif); font-style: italic; font-size: 56px; line-height: 1; color: var(--accent-on-dark); }
-.tl-route__kick { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--on-dark-55); margin-bottom: 8px; }
-.tl-route__title { font-family: var(--serif); font-weight: 500; font-size: 26px; margin: 0 0 12px; color: var(--on-dark); }
-.tl-route__blurb { margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: var(--on-dark-70); max-width: 62ch; }
-.tl-route__fws { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.tl-route__fw { font-family: var(--mono); font-size: 11.5px; background: rgba(240,235,224,.07); border: 1px solid var(--hair-dark); border-radius: 3px; padding: 5px 10px; color: var(--on-dark); }
-.tl-route__link { font-family: var(--sans); font-weight: 600; font-size: 14px; color: var(--accent-on-dark); text-decoration: none; }
-.tl-route__link:hover { text-decoration: underline; }
-
-/* ---- In-progress calculators ---- */
-.tl-soon { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
-.tl-soon__chip { border: 1px dashed var(--hair-dark); border-radius: var(--radius); padding: 16px 18px; }
-.tl-soon__name { font-family: var(--serif); font-size: 17px; color: var(--on-dark); margin: 0 0 4px; }
-.tl-soon__meta { font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--accent-on-dark); }
-
-/* ---- Responsive ---- */
-@media (max-width: 680px) {
-  .tl-fields { grid-template-columns: 1fr; }
-  .tl-route__card { grid-template-columns: 1fr; gap: 10px; }
-  .tl-route__num { font-size: 46px; }
-  .tl-evc-field { flex-wrap: wrap; gap: 6px; }
-  .tl-evc-field .tl-input--num { width: 100%; }
-}
-</style>
+<link rel="stylesheet" href="w/widgets.css">
 </head>
 <body>
 
@@ -202,8 +56,15 @@
   <a class="ps-rail__item" href="#positioning" data-target="Positioning"><span class="ps-rail__label">Positioning</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#evc" data-target="EVC"><span class="ps-rail__label">Pricing / EVC</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#blind-spot" data-target="Blind-spot"><span class="ps-rail__label">Blind-spot</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#router" data-target="Router"><span class="ps-rail__label">Router</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#soon" data-target="More"><span class="ps-rail__label">More soon</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#router" data-target="Router"><span class="ps-rail__label">Task router</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#wsjf" data-target="WSJF"><span class="ps-rail__label">WSJF / CD3</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#odi" data-target="ODI"><span class="ps-rail__label">Opportunity</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#quick-ratio" data-target="Quick Ratio"><span class="ps-rail__label">Quick Ratio</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#pmf" data-target="PMF"><span class="ps-rail__label">PMF meter</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#loop" data-target="Growth loop"><span class="ps-rail__label">Growth loop</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#tam" data-target="TAM/SAM/SOM"><span class="ps-rail__label">TAM/SAM/SOM</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#bpb" data-target="Build·Partner·Buy"><span class="ps-rail__label">Build·Partner·Buy</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#kano" data-target="Kano"><span class="ps-rail__label">Kano</span><span class="ps-rail__dot"></span></a>
 </nav>
 
 <main id="main">
@@ -214,17 +75,25 @@
       <div class="ps-crumb">
         <a href="../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
         <span>Tools</span>
-        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--accent);"></span>5 live · 8 landing</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--accent);"></span>13 live</span>
       </div>
       <p class="ps-eyebrow" data-reveal>The toolkit</p>
       <h1 class="ps-hero__oneliner" data-reveal>Don't just read the frameworks — <em>run</em> them.</h1>
-      <p class="ps-hero__sub" data-reveal>Five live instruments, ported straight from the skill's own logic: the arithmetic is the easy part, so each one shows the judgment call the number can hide. Edit the inputs; the verdict updates as you type.</p>
+      <p class="ps-hero__sub" data-reveal>Thirteen live instruments, ported straight from the skill's own logic: the arithmetic is the easy part, so each one shows the judgment call the number can hide. Edit the inputs; the verdict updates as you type.</p>
       <div class="tl-herochips" data-reveal>
         <a class="tl-herochip" href="#rice"><span>01</span> &nbsp;RICE scorer</a>
         <a class="tl-herochip" href="#positioning"><span>02</span> &nbsp;Positioning</a>
         <a class="tl-herochip" href="#evc"><span>03</span> &nbsp;Pricing / EVC</a>
         <a class="tl-herochip" href="#blind-spot"><span>04</span> &nbsp;Blind-spot</a>
         <a class="tl-herochip" href="#router"><span>05</span> &nbsp;Task router</a>
+        <a class="tl-herochip" href="#wsjf"><span>06</span> &nbsp;WSJF / CD3</a>
+        <a class="tl-herochip" href="#odi"><span>07</span> &nbsp;Opportunity</a>
+        <a class="tl-herochip" href="#quick-ratio"><span>08</span> &nbsp;Quick Ratio</a>
+        <a class="tl-herochip" href="#pmf"><span>09</span> &nbsp;PMF meter</a>
+        <a class="tl-herochip" href="#loop"><span>10</span> &nbsp;Growth loop</a>
+        <a class="tl-herochip" href="#tam"><span>11</span> &nbsp;TAM/SAM/SOM</a>
+        <a class="tl-herochip" href="#bpb"><span>12</span> &nbsp;Build·Partner·Buy</a>
+        <a class="tl-herochip" href="#kano"><span>13</span> &nbsp;Kano</a>
       </div>
     </div>
   </section>
@@ -299,23 +168,114 @@
     </div>
   </section>
 
-  <!-- ===== MORE SOON ===== -->
-  <section class="ps-band ps-band--dark" id="soon" data-screen-label="More">
+  <!-- ===== WSJF / CD3 ===== -->
+  <section class="ps-band ps-band--cream2" id="wsjf" data-screen-label="WSJF">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>In progress</p>
-        <h2 class="ps-h2" data-reveal>Eight more calculators are landing.</h2>
-        <p class="ps-lead ps-measure" data-reveal>One interactive widget for every framework that actually computes — each embedded on its discipline page and listed here as it ships.</p>
+        <p class="ps-eyebrow" data-reveal>Prioritization · sequencing</p>
+        <h2 class="ps-h2" data-reveal>WSJF / CD3 sequencer</h2>
+        <p class="ps-lead ps-measure" data-reveal>Cost of Delay decomposed into User-Business Value + Time-Criticality + Risk-Reduction/Opportunity-Enablement, divided by duration. The value is forcing the conversation, not the digit — and halving duration doubles CD3.</p>
       </div>
-      <div class="tl-soon" data-stagger>
-        <div class="tl-soon__chip"><p class="tl-soon__name">WSJF / CD3 sequencer</p><span class="tl-soon__meta">Prioritization · soon</span></div>
-        <div class="tl-soon__chip"><p class="tl-soon__name">ODI opportunity score</p><span class="tl-soon__meta">Discovery · soon</span></div>
-        <div class="tl-soon__chip"><p class="tl-soon__name">Quick Ratio gauge</p><span class="tl-soon__meta">Metrics · soon</span></div>
-        <div class="tl-soon__chip"><p class="tl-soon__name">Sean Ellis PMF meter</p><span class="tl-soon__meta">Growth · soon</span></div>
-        <div class="tl-soon__chip"><p class="tl-soon__name">Growth-loop amplifier</p><span class="tl-soon__meta">Growth · soon</span></div>
-        <div class="tl-soon__chip"><p class="tl-soon__name">TAM / SAM / SOM builder</p><span class="tl-soon__meta">Strategy · soon</span></div>
-        <div class="tl-soon__chip"><p class="tl-soon__name">Build · Partner · Buy matrix</p><span class="tl-soon__meta">Strategy · soon</span></div>
-        <div class="tl-soon__chip"><p class="tl-soon__name">Kano classifier</p><span class="tl-soon__meta">Prioritization · soon</span></div>
+      <div class="tl-mount" data-tool="wsjf" data-reveal>
+        <p class="tl-nojs"><b>The WSJF sequencer needs JavaScript to run.</b> Where it sits among the eight methods is in the <a href="../guide/prioritization/index.html">Prioritization guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ODI ===== -->
+  <section class="ps-band ps-band--cream" id="odi" data-screen-label="ODI">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Discovery · Ulwick ODI</p>
+        <h2 class="ps-h2" data-reveal>Opportunity score</h2>
+        <p class="ps-lead ps-measure" data-reveal>Importance + max(importance − satisfaction, 0) — added, never multiplied. A well-satisfied need scores low no matter how important it is, so high-importance + high-satisfaction reads as the trap it is.</p>
+      </div>
+      <div class="tl-mount" data-tool="odi" data-reveal>
+        <p class="tl-nojs"><b>The opportunity scorer needs JavaScript to run.</b> The JTBD-aligned method is in the <a href="../guide/discovery/index.html">Discovery guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUICK RATIO ===== -->
+  <section class="ps-band ps-band--cream2" id="quick-ratio" data-screen-label="Quick Ratio">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Metrics · growth accounting</p>
+        <h2 class="ps-h2" data-reveal>Quick Ratio + retention bands</h2>
+        <p class="ps-lead ps-measure" data-reveal>(New + resurrected) ÷ churned MAU — below 1 you leak faster than you fill, no matter how strong acquisition looks. Then read D1/D7/D30 and DAU/MAU against directional benchmark bands.</p>
+      </div>
+      <div class="tl-mount" data-tool="quickratio" data-reveal>
+        <p class="tl-nojs"><b>The Quick Ratio gauge needs JavaScript to run.</b> The growth-accounting identity and the benchmark bands are in the <a href="../guide/metrics/index.html">Metrics guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PMF METER ===== -->
+  <section class="ps-band ps-band--cream" id="pmf" data-screen-label="PMF">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Metrics · product-market fit</p>
+        <h2 class="ps-h2" data-reveal>Sean Ellis PMF meter</h2>
+        <p class="ps-lead ps-measure" data-reveal>≥ 40% of users answering “very disappointed” without the product signals product-market fit. Below the bar, more acquisition just fills a leaky bucket — fix retention first, don't scale.</p>
+      </div>
+      <div class="tl-mount" data-tool="seanellis" data-reveal>
+        <p class="tl-nojs"><b>The PMF meter needs JavaScript to run.</b> The probe and its premature-scaling caveat are in the <a href="../guide/metrics/index.html">Metrics guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GROWTH LOOP ===== -->
+  <section class="ps-band ps-band--cream2" id="loop" data-screen-label="Growth loop">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Growth · loops over funnels</p>
+        <h2 class="ps-h2" data-reveal>Growth-loop amplifier</h2>
+        <p class="ps-lead ps-measure" data-reveal>A viral loop's gain K = invites × accept-rate; steady-state amplification is 1 ÷ (1 − K). A loop that leaks (K ≪ 1) is a funnel wearing a costume — the leverage is the accept step, not invite volume.</p>
+      </div>
+      <div class="tl-mount" data-tool="loopamp" data-reveal>
+        <p class="tl-nojs"><b>The growth-loop amplifier needs JavaScript to run.</b> The re-feed math is in the <a href="../guide/growth/index.html">Growth &amp; PLG guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TAM / SAM / SOM ===== -->
+  <section class="ps-band ps-band--cream" id="tam" data-screen-label="TAM/SAM/SOM">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Strategy · market entry</p>
+        <h2 class="ps-h2" data-reveal>TAM / SAM / SOM builder</h2>
+        <p class="ps-lead ps-measure" data-reveal>Size the market bottom-up — accounts × reachable share × obtainable share × price, summed over segments — not as a top-down “1% of a $10B market.” That framing is a wish, not a plan.</p>
+      </div>
+      <div class="tl-mount" data-tool="tamsamsom" data-reveal>
+        <p class="tl-nojs"><b>The TAM/SAM/SOM builder needs JavaScript to run.</b> The bottom-up entry sequence is in the <a href="../guide/strategy/index.html">Strategy guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BUILD / PARTNER / BUY ===== -->
+  <section class="ps-band ps-band--cream2" id="bpb" data-screen-label="Build·Partner·Buy">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Strategy · decision matrix</p>
+        <h2 class="ps-h2" data-reveal>Build · Partner · Buy</h2>
+        <p class="ps-lead ps-measure" data-reveal>Weight the criteria, score each path 1-5, read the weighted totals. Build buys control at the cost of time; Partner buys speed at the cost of ownership; Buy buys both but carries integration risk.</p>
+      </div>
+      <div class="tl-mount" data-tool="bpb" data-reveal>
+        <p class="tl-nojs"><b>The Build·Partner·Buy matrix needs JavaScript to run.</b> The market-entry decision it sits in is in the <a href="../guide/strategy/index.html">Strategy guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KANO ===== -->
+  <section class="ps-band ps-band--cream" id="kano" data-screen-label="Kano">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Prioritization · Kano</p>
+        <h2 class="ps-h2" data-reveal>Kano classifier</h2>
+        <p class="ps-lead ps-measure" data-reveal>Answer the paired functional / dysfunctional question for each feature; the standard Kano table reads off Attractive, Performance, Must-be, Indifferent, Reverse or Questionable. Delighters decay into expected — so re-survey.</p>
+      </div>
+      <div class="tl-mount" data-tool="kano" data-reveal>
+        <p class="tl-nojs"><b>The Kano classifier needs JavaScript to run.</b> Where Kano earns its keep among the methods is in the <a href="../guide/prioritization/index.html">Prioritization guide</a>.</p>
       </div>
     </div>
   </section>
@@ -331,25 +291,25 @@
         <a class="ps-rel" href="../guide/prioritization/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Prioritization</p>
-          <p class="ps-rel__desc">The RICE scorer's home — plus ICE, WSJF, MoSCoW, Kano and when each one earns its keep.</p>
+          <p class="ps-rel__desc">Home of RICE, WSJF/CD3 and Kano — plus ICE, MoSCoW, ODI and when each one earns its keep.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../guide/metrics/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Metrics</p>
+          <p class="ps-rel__desc">Where Quick Ratio and the Sean Ellis PMF probe come from: North Star, AARRR, the benchmark bands and their guardrails.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../guide/strategy/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Strategy</p>
+          <p class="ps-rel__desc">The market-entry sequence behind bottom-up TAM/SAM/SOM and the Build·Partner·Buy decision matrix.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="../guide/pricing/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Pricing</p>
           <p class="ps-rel__desc">Where the EVC calculator comes from: willingness-to-pay, Leaders / Fillers / Killers, and the tiering ratios.</p>
-          <span class="ps-rel__arrow">Read &rarr;</span>
-        </a>
-        <a class="ps-rel" href="../guide/gtm/index.html">
-          <span class="ps-rel__kick">Field Guide</span>
-          <p class="ps-rel__name">GTM &amp; positioning</p>
-          <p class="ps-rel__desc">The five-component derivation the positioning builder assembles, and the validation battery around it.</p>
-          <span class="ps-rel__arrow">Read &rarr;</span>
-        </a>
-        <a class="ps-rel" href="../guide/heuristics/index.html">
-          <span class="ps-rel__kick">Field Guide</span>
-          <p class="ps-rel__name">Decision heuristics</p>
-          <p class="ps-rel__desc">The blind-spot check and the confidence ladder in prose — reversibility, base rates, and the anti-pattern wall.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
       </div>
@@ -371,24 +331,14 @@
 <script src="w/evc.js"></script>
 <script src="w/blindspot.js"></script>
 <script src="w/router.js"></script>
-<script>
-/* Mount each widget into its section. Page-local bootstrap — one failing tool
-   never blocks the others, and a tool with no module keeps its no-JS notice. */
-(function () {
-  "use strict";
-  function mountAll() {
-    var mounts = document.querySelectorAll(".tl-mount[data-tool]");
-    Array.prototype.forEach.call(mounts, function (m) {
-      var name = m.getAttribute("data-tool");
-      var mod = window.psTools && window.psTools[name];
-      if (!mod || typeof mod.init !== "function") return; // leave the notice
-      try { mod.init(m); }
-      catch (e) { if (window.console && console.error) console.error("tool init failed:", name, e); }
-    });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAll);
-  else mountAll();
-})();
-</script>
+<script src="w/wsjf.js"></script>
+<script src="w/odi.js"></script>
+<script src="w/quickratio.js"></script>
+<script src="w/sean-ellis.js"></script>
+<script src="w/loop-amplifier.js"></script>
+<script src="w/tamsamsom.js"></script>
+<script src="w/build-partner-buy.js"></script>
+<script src="w/kano.js"></script>
+<script src="w/mount.js"></script>
 </body>
 </html>

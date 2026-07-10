@@ -1,0 +1,298 @@
+{
+  "_meta": {
+    "purpose": "Parity fixtures for the 8 Phase-5b widgets. Expected outputs are derived from each widget's pure compute() and the SKILL.md / pro-growth source numbers. Run in-browser (fixtures-p5b.html) against window.psTools.* — every widget MUST reproduce these exactly.",
+    "conventions": {
+      "grouping": "grp(n) = (Math.round(n)||0).toLocaleString() — en-US comma thousands in the browser runtime.",
+      "money": "fmtBig compacts: >=1e9 -> $x.xxB, >=1e6 -> $xxxM (1 dp), >=1e3 -> $xxk, else $n.",
+      "colors": "cls good=#7fd8b8, warn=#e08a72, accent=#a78bfa, park=rgba(240,235,224,.5)."
+    }
+  },
+
+  "wsjf": {
+    "_formula": "CoD = UBV+TC+RR/OE; WSJF = CoD/duration (dur>0 else 0); rank by WSJF desc, 1-based.",
+    "cases": [
+      {
+        "name": "worked backlog — Dark mode jumps the queue on short duration",
+        "in": [
+          { "name": "A", "ubv": 9, "tc": 7, "rroe": 3, "dur": 3 },
+          { "name": "B", "ubv": 8, "tc": 5, "rroe": 8, "dur": 5 },
+          { "name": "C", "ubv": 6, "tc": 8, "rroe": 5, "dur": 8 },
+          { "name": "D", "ubv": 7, "tc": 4, "rroe": 9, "dur": 13 },
+          { "name": "E", "ubv": 3, "tc": 2, "rroe": 1, "dur": 2 }
+        ],
+        "expect": [
+          { "name": "A", "cod": 19, "wsjfDisp": "6.33", "rank": 1 },
+          { "name": "B", "cod": 21, "wsjfDisp": "4.2", "rank": 2 },
+          { "name": "C", "cod": 19, "wsjfDisp": "2.38", "rank": 4 },
+          { "name": "D", "cod": 20, "wsjfDisp": "1.54", "rank": 5 },
+          { "name": "E", "cod": 6, "wsjfDisp": "3", "rank": 3 }
+        ]
+      },
+      {
+        "name": "duration 0 -> WSJF 0 (no divide-by-zero)",
+        "in": [
+          { "name": "X", "ubv": 5, "tc": 5, "rroe": 5, "dur": 0 },
+          { "name": "Y", "ubv": 3, "tc": 3, "rroe": 3, "dur": 3 }
+        ],
+        "expect": [
+          { "name": "X", "cod": 15, "wsjfDisp": "0", "rank": 2 },
+          { "name": "Y", "cod": 9, "wsjfDisp": "3", "rank": 1 }
+        ]
+      },
+      {
+        "name": "halving duration doubles CD3 (same CoD)",
+        "in": [
+          { "name": "P", "ubv": 4, "tc": 4, "rroe": 4, "dur": 4 },
+          { "name": "Q", "ubv": 4, "tc": 4, "rroe": 4, "dur": 2 }
+        ],
+        "expect": [
+          { "name": "P", "cod": 12, "wsjfDisp": "3", "rank": 2 },
+          { "name": "Q", "cod": 12, "wsjfDisp": "6", "rank": 1 }
+        ]
+      },
+      {
+        "name": "single row -> rank 1",
+        "in": [ { "name": "S", "ubv": 2, "tc": 2, "rroe": 2, "dur": 2 } ],
+        "expect": [ { "name": "S", "cod": 6, "wsjfDisp": "3", "rank": 1 } ]
+      }
+    ]
+  },
+
+  "odi": {
+    "_formula": "opp = importance + max(importance - satisfaction, 0). Bands: >=15 ripe, >=12 opportunity, >=10 monitor, else served.",
+    "cases": [
+      {
+        "name": "worked outcomes incl. the high/high trap",
+        "in": [
+          { "name": "Fast search results", "imp": 9, "sat": 4 },
+          { "name": "Reliable sync", "imp": 10, "sat": 3 },
+          { "name": "Dark theme", "imp": 4, "sat": 8 },
+          { "name": "Clean onboarding", "imp": 8, "sat": 8 },
+          { "name": "Export to CSV", "imp": 6, "sat": 6 }
+        ],
+        "expect": [
+          { "name": "Fast search results", "oppDisp": "14", "verdict": "opportunity" },
+          { "name": "Reliable sync", "oppDisp": "17", "verdict": "ripe · underserved" },
+          { "name": "Dark theme", "oppDisp": "4", "verdict": "served · not a target" },
+          { "name": "Clean onboarding", "oppDisp": "8", "verdict": "served · not a target" },
+          { "name": "Export to CSV", "oppDisp": "6", "verdict": "served · not a target" }
+        ]
+      },
+      {
+        "name": "satisfaction > importance -> gap 0 (opp = importance)",
+        "in": [ { "name": "over", "imp": 5, "sat": 9 } ],
+        "expect": [ { "name": "over", "oppDisp": "5", "verdict": "served · not a target" } ]
+      },
+      {
+        "name": "high importance + high satisfaction -> served, not a target",
+        "in": [ { "name": "trap", "imp": 9, "sat": 9 } ],
+        "expect": [ { "name": "trap", "oppDisp": "9", "verdict": "served · not a target" } ]
+      },
+      {
+        "name": "band boundaries: 15 ripe / 12 opportunity / 10 monitor",
+        "in": [
+          { "name": "ripe15", "imp": 10, "sat": 5 },
+          { "name": "opp12", "imp": 8, "sat": 4 },
+          { "name": "monitor10", "imp": 6, "sat": 2 },
+          { "name": "max20", "imp": 10, "sat": 0 }
+        ],
+        "expect": [
+          { "name": "ripe15", "oppDisp": "15", "verdict": "ripe · underserved" },
+          { "name": "opp12", "oppDisp": "12", "verdict": "opportunity" },
+          { "name": "monitor10", "oppDisp": "10", "verdict": "monitor" },
+          { "name": "max20", "oppDisp": "20", "verdict": "ripe · underserved" }
+        ]
+      }
+    ]
+  },
+
+  "quickratio": {
+    "_formula": "QR = (new+resurrected)/churned; <1 leaking. Bands directional: D1 25/40, D7 10/20, D30 5/10, stick 20/50.",
+    "cases": [
+      {
+        "name": "worked numbers — QR 1.1, strong D1 masks weak D30",
+        "in": { "nw": 900, "res": 200, "churned": 1000, "d1": 42, "d7": 12, "d30": 4, "stick": 18 },
+        "expect": {
+          "qr": { "ratioDisp": "1.1", "verdict": "net-positive fill", "cls": "good" },
+          "bands": { "d1": { "label": "strong", "cls": "good" }, "d7": { "label": "decent", "cls": "accent" }, "d30": { "label": "weak", "cls": "warn" }, "stick": { "label": "low", "cls": "warn" } }
+        }
+      },
+      {
+        "name": "churned 0, numerator > 0 -> infinite / verify tracking",
+        "in": { "nw": 100, "res": 0, "churned": 0, "d1": 0, "d7": 0, "d30": 0, "stick": 0 },
+        "expect": {
+          "qr": { "ratioDisp": "∞", "verdict": "no churn logged — verify instrumentation", "cls": "accent" },
+          "bands": { "d1": { "label": "weak", "cls": "warn" }, "d7": { "label": "weak", "cls": "warn" }, "d30": { "label": "weak", "cls": "warn" }, "stick": { "label": "low", "cls": "warn" } }
+        }
+      },
+      {
+        "name": "all zero -> no data",
+        "in": { "nw": 0, "res": 0, "churned": 0, "d1": 25, "d7": 20, "d30": 10, "stick": 50 },
+        "expect": {
+          "qr": { "ratioDisp": "—", "verdict": "no data yet", "cls": "park" },
+          "bands": { "d1": { "label": "decent", "cls": "accent" }, "d7": { "label": "strong", "cls": "good" }, "d30": { "label": "strong", "cls": "good" }, "stick": { "label": "daily-habit", "cls": "good" } }
+        }
+      },
+      {
+        "name": "QR exactly 1 -> net-positive (not leaking); band lower edges",
+        "in": { "nw": 500, "res": 500, "churned": 1000, "d1": 24, "d7": 10, "d30": 5, "stick": 19 },
+        "expect": {
+          "qr": { "ratioDisp": "1", "verdict": "net-positive fill", "cls": "good" },
+          "bands": { "d1": { "label": "weak", "cls": "warn" }, "d7": { "label": "decent", "cls": "accent" }, "d30": { "label": "decent", "cls": "accent" }, "stick": { "label": "low", "cls": "warn" } }
+        }
+      },
+      {
+        "name": "QR < 1 -> leaking",
+        "in": { "nw": 400, "res": 100, "churned": 1000, "d1": 40, "d7": 20, "d30": 10, "stick": 20 },
+        "expect": {
+          "qr": { "ratioDisp": "0.5", "verdict": "leaking · you lose faster than you fill", "cls": "warn" },
+          "bands": { "d1": { "label": "strong", "cls": "good" }, "d7": { "label": "strong", "cls": "good" }, "d30": { "label": "strong", "cls": "good" }, "stick": { "label": "decent", "cls": "accent" } }
+        }
+      }
+    ]
+  },
+
+  "seanellis": {
+    "_formula": "pmf = pct >= 40; fill clamps 0..100.",
+    "cases": [
+      { "name": "42 -> PMF", "in": 42, "expect": { "pmf": true, "cls": "good", "fill": 42, "verdict": "signals product-market fit — you've earned the right to scale" } },
+      { "name": "40 exactly -> PMF (>=)", "in": 40, "expect": { "pmf": true, "cls": "good", "fill": 40, "verdict": "signals product-market fit — you've earned the right to scale" } },
+      { "name": "39.9 -> below bar", "in": 39.9, "expect": { "pmf": false, "cls": "warn", "fill": 39.9, "verdict": "below the 40% bar — fix retention first, don't scale" } },
+      { "name": "0 -> below, empty meter", "in": 0, "expect": { "pmf": false, "cls": "warn", "fill": 0, "verdict": "below the 40% bar — fix retention first, don't scale" } },
+      { "name": "100 -> PMF, full meter", "in": 100, "expect": { "pmf": true, "cls": "good", "fill": 100, "verdict": "signals product-market fit — you've earned the right to scale" } }
+    ]
+  },
+
+  "loopamp": {
+    "_formula": "K = invites*(conv/100); amp = 1/(1-K) for K<1 else runaway; eff = base*amp. Engagement N = A/(1-r/100).",
+    "cases": [
+      {
+        "name": "worked: base 1000, invites 2, conv 8% -> K 0.16, amp 1.19, ~1,190; eng A 2000 r 30 -> 2,857",
+        "in": { "base": 1000, "invites": 2, "conv": 8, "a": 2000, "r": 30 },
+        "expect": { "acq": { "kDisp": "0.16", "ampDisp": "1.19", "effectiveDisp": "1,190", "cls": "good", "runaway": false }, "eng": { "nDisp": "2,857", "cls": "good" } }
+      },
+      {
+        "name": "double invite-conversion -> K 0.32, amp 1.47",
+        "in": { "base": 1000, "invites": 2, "conv": 16, "a": 2000, "r": 30 },
+        "expect": { "acq": { "kDisp": "0.32", "ampDisp": "1.47", "effectiveDisp": "1,471", "cls": "good", "runaway": false }, "eng": { "nDisp": "2,857", "cls": "good" } }
+      },
+      {
+        "name": "K = 1 exactly -> runaway guard",
+        "in": { "base": 1000, "invites": 2, "conv": 50, "a": 1000, "r": 30 },
+        "expect": { "acq": { "kDisp": "1", "ampDisp": "—", "effectiveDisp": "runaway", "cls": "accent", "runaway": true }, "eng": { "nDisp": "1,429", "cls": "good" } }
+      },
+      {
+        "name": "K > 1 -> runaway",
+        "in": { "base": 1000, "invites": 4, "conv": 50, "a": 1000, "r": 30 },
+        "expect": { "acq": { "kDisp": "2", "ampDisp": "—", "effectiveDisp": "runaway", "cls": "accent", "runaway": true }, "eng": { "nDisp": "1,429", "cls": "good" } }
+      },
+      {
+        "name": "K = 0 -> no loop (amp 1), engagement r = 100% undefined",
+        "in": { "base": 500, "invites": 0, "conv": 8, "a": 1000, "r": 100 },
+        "expect": { "acq": { "kDisp": "0", "ampDisp": "1", "effectiveDisp": "500", "cls": "warn", "runaway": false }, "eng": { "nDisp": "—", "cls": "warn" } }
+      }
+    ]
+  },
+
+  "tamsamsom": {
+    "_formula": "per segment: TAM=count*price; SAM=count*(reach/100)*price; SOM=count*(reach/100)*(obtain/100)*price; totals summed; fmtBig compacts.",
+    "cases": [
+      {
+        "name": "worked 3 segments -> $1.33B / $334M / $24.2M",
+        "in": [
+          { "name": "Enterprise", "count": 5000, "reach": 40, "obtain": 10, "price": 50000 },
+          { "name": "Mid-market", "count": 40000, "reach": 30, "obtain": 8, "price": 12000 },
+          { "name": "SMB", "count": 500000, "reach": 15, "obtain": 3, "price": 1200 }
+        ],
+        "expect": { "tamDisp": "$1.33B", "samDisp": "$334M", "somDisp": "$24.2M" }
+      },
+      {
+        "name": "single clean segment -> $100k / $50k / $5k",
+        "in": [ { "name": "one", "count": 1000, "reach": 50, "obtain": 10, "price": 100 } ],
+        "expect": { "tamDisp": "$100k", "samDisp": "$50k", "somDisp": "$5k" }
+      },
+      {
+        "name": "reach 0 -> SAM and SOM collapse to $0",
+        "in": [ { "name": "z", "count": 1000, "reach": 0, "obtain": 10, "price": 100 } ],
+        "expect": { "tamDisp": "$100k", "samDisp": "$0", "somDisp": "$0" }
+      },
+      {
+        "name": "reach 100 & obtain 100 -> SAM = SOM = TAM",
+        "in": [ { "name": "full", "count": 100, "reach": 100, "obtain": 100, "price": 1000 } ],
+        "expect": { "tamDisp": "$100k", "samDisp": "$100k", "somDisp": "$100k" }
+      }
+    ]
+  },
+
+  "bpb": {
+    "_formula": "weighted total per option = Σ weight*score; winner = max; ties (max>0) flagged; no winner when max<=0.",
+    "cases": [
+      {
+        "name": "worked matrix -> Build wins 43",
+        "in": [
+          { "name": "Control", "weight": 3, "build": 5, "partner": 2, "buy": 4 },
+          { "name": "Speed", "weight": 3, "build": 2, "partner": 5, "buy": 4 },
+          { "name": "Strategic fit", "weight": 2, "build": 5, "partner": 3, "buy": 3 },
+          { "name": "Defensibility", "weight": 2, "build": 5, "partner": 2, "buy": 3 },
+          { "name": "Cost", "weight": 1, "build": 2, "partner": 4, "buy": 3 }
+        ],
+        "expect": { "build": 43, "partner": 35, "buy": 39, "winner": "build", "tie": false }
+      },
+      {
+        "name": "equal scores -> tie, no winner",
+        "in": [ { "name": "c1", "weight": 1, "build": 3, "partner": 3, "buy": 3 } ],
+        "expect": { "build": 3, "partner": 3, "buy": 3, "winner": null, "tie": true }
+      },
+      {
+        "name": "speed-weighted -> Partner wins",
+        "in": [ { "name": "Speed", "weight": 5, "build": 1, "partner": 5, "buy": 2 } ],
+        "expect": { "build": 5, "partner": 25, "buy": 10, "winner": "partner", "tie": false }
+      },
+      {
+        "name": "time-to-market decisive -> Buy wins",
+        "in": [ { "name": "Speed", "weight": 2, "build": 1, "partner": 1, "buy": 5 } ],
+        "expect": { "build": 2, "partner": 2, "buy": 10, "winner": "buy", "tie": false }
+      },
+      {
+        "name": "all zero -> no winner, no tie",
+        "in": [ { "name": "c1", "weight": 0, "build": 0, "partner": 0, "buy": 0 } ],
+        "expect": { "build": 0, "partner": 0, "buy": 0, "winner": null, "tie": false }
+      }
+    ]
+  },
+
+  "kano": {
+    "_formula": "TABLE[func][dys], answers [like,expect,neutral,tolerate,dislike]; A Attractive, P Performance, M Must-be, I Indifferent, R Reverse, Q Questionable.",
+    "classify": [
+      { "func": "like", "dys": "dislike", "code": "P" },
+      { "func": "like", "dys": "neutral", "code": "A" },
+      { "func": "like", "dys": "expect", "code": "A" },
+      { "func": "expect", "dys": "dislike", "code": "M" },
+      { "func": "neutral", "dys": "dislike", "code": "M" },
+      { "func": "tolerate", "dys": "dislike", "code": "M" },
+      { "func": "neutral", "dys": "neutral", "code": "I" },
+      { "func": "expect", "dys": "expect", "code": "I" },
+      { "func": "dislike", "dys": "like", "code": "R" },
+      { "func": "dislike", "dys": "neutral", "code": "R" },
+      { "func": "like", "dys": "like", "code": "Q" },
+      { "func": "dislike", "dys": "dislike", "code": "Q" }
+    ],
+    "compute": {
+      "name": "worked features -> P, A, M, I, R",
+      "in": [
+        { "name": "One-tap checkout", "func": "like", "dys": "dislike" },
+        { "name": "Surprise reward", "func": "like", "dys": "neutral" },
+        { "name": "Data encryption", "func": "expect", "dys": "dislike" },
+        { "name": "Confetti animation", "func": "neutral", "dys": "neutral" },
+        { "name": "Forced annual billing", "func": "dislike", "dys": "like" }
+      ],
+      "expect": [
+        { "name": "One-tap checkout", "code": "P" },
+        { "name": "Surprise reward", "code": "A" },
+        { "name": "Data encryption", "code": "M" },
+        { "name": "Confetti animation", "code": "I" },
+        { "name": "Forced annual billing", "code": "R" }
+      ]
+    }
+  }
+}
