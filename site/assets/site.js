@@ -43,15 +43,22 @@
       }
     }, { passive: true });
 
-    // rail dots + any in-page hash link scroll smoothly to their section
+    // Rail entries are real in-page anchors (href="#id"), so hash navigation
+    // works with JS disabled. This click handler is the enhancement: a
+    // sticky-header-aware smooth scroll that keeps the URL hash in sync.
     items.forEach(function (it) {
-      it.addEventListener("click", function () {
+      it.addEventListener("click", function (e) {
         var el = document.querySelector('[data-screen-label="' + it.dataset.target + '"]');
-        if (!el) return;
+        if (!el) return; // no match — let the native anchor jump handle it
+        e.preventDefault();
+        var header = document.querySelector(".ps-header");
+        var off = (header ? header.offsetHeight : 0) + 8;
         var top =
           el.getBoundingClientRect().top +
-          (window.scrollY || document.documentElement.scrollTop || 0) - 8;
+          (window.scrollY || document.documentElement.scrollTop || 0) - off;
         window.scrollTo({ top: top, behavior: prefersReduced ? "auto" : "smooth" });
+        var href = it.getAttribute("href");
+        if (href && history.replaceState) history.replaceState(null, "", href);
       });
     });
 
@@ -63,7 +70,6 @@
     if (prefersReduced) return; // content already fully visible
     // Headless / automation (Playwright, screenshot crawlers) must never see a
     // half-revealed page — leave all content visible, skip the hide entirely.
-    // This is the guard that stops a blank-looking capture from shipping.
     if (navigator.webdriver) return;
     var g = window.gsap;
     if (!g) {
@@ -71,101 +77,134 @@
       return setTimeout(function () { initReveal((tries || 0) + 1); }, 60);
     }
     var q = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-    document.documentElement.classList.add("anim");
 
-    // Single reveal with a synchronous failsafe: force the end state even if
-    // the rAF ticker is frozen (backgrounded tab / headless screenshot), so
-    // content is never left blank.
-    function make(el, fromV, toV, dur, delay) {
-      dur = dur || 0.7; delay = delay || 0;
-      var clean = Object.assign({}, toV); delete clean.ease;
-      g.set(el, fromV);
-      var tw = g.to(el, Object.assign({ duration: dur, delay: delay, ease: "power3.out", paused: true }, toV));
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) {
-            io.disconnect();
-            tw.play();
-            setTimeout(function () { g.set(el, clean); }, (dur + delay) * 1000 + 700);
-          }
-        });
-      }, { threshold: 0.06, rootMargin: "0px 0px -6% 0px" });
-      io.observe(el);
-    }
-
-    function makeStagger(grp, fromV, toV, dur, stag) {
-      dur = dur || 0.6; stag = stag || 0.07;
-      var kids = Array.prototype.slice.call(grp.children);
-      if (!kids.length) return;
-      g.set(kids, fromV);
-      var tw = g.to(kids, Object.assign({ duration: dur, ease: "power3.out", stagger: stag, paused: true }, toV));
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) {
-            io.disconnect();
-            tw.play();
-            setTimeout(function () { g.set(kids, toV); }, dur * 1000 + kids.length * stag * 1000 + 700);
-          }
-        });
-      }, { threshold: 0.04, rootMargin: "0px 0px -4% 0px" });
-      io.observe(grp);
-    }
-
-    // hero headline lines
-    q("[data-hero-line]").forEach(function (el, i) {
-      make(el, { yPercent: 115, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0.95, 0.1 + 0.12 * i);
-    });
-    // generic reveals (skip those handled by a stagger parent)
-    q("[data-reveal]").forEach(function (el) {
-      if (!el.closest("[data-stagger]")) make(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0 }, 0.75);
-    });
-    // staggered groups — the signature cascade (sector cards, tell→fix wall, switchboard rows)
-    q("[data-stagger]").forEach(function (grp) {
-      var from = { opacity: 0, y: 30 };
-      if (grp.dataset.stagger === "scale") from = { opacity: 0, scale: 0.92, transformOrigin: "center" };
-      if (grp.dataset.stagger === "left") from = { opacity: 0, x: -22 };
-      makeStagger(grp, from, { opacity: 1, y: 0, x: 0, scale: 1 }, 0.6, 0.08);
-    });
-    // horizontal draw lines (switchboard connectors)
-    q("[data-draw]").forEach(function (el) {
-      make(el, { scaleX: 0 }, { scaleX: 1, transformOrigin: "left center" }, 0.9);
-    });
-
-    // Sweep failsafe — force the end-state on any element still hidden, so
-    // content is NEVER left blank if IO/rAF can't run (backgrounded tab,
-    // headless capture, slow observer). When force=true it reveals every
-    // element regardless of scroll position; otherwise only in-view ones,
-    // so a scrolling reader keeps the reveal animation.
-    function vis(el, m) {
-      var r = el.getBoundingClientRect();
-      var vh = window.innerHeight || 800;
-      return r.top < vh * (m || 1.1) && r.bottom > -60;
-    }
-    function showIfHidden(el) {
-      if (parseFloat(getComputedStyle(el).opacity) < 0.04)
-        g.set(el, { opacity: 1, y: 0, x: 0, yPercent: 0, scale: 1 });
-    }
-    function sweep(force) {
+    // Force every reveal target to its visible end-state and drop inline hides.
+    // The catch-all recovery if anything in the reveal setup below throws.
+    function forceAllVisible() {
       q("[data-reveal],[data-hero-line]").forEach(function (el) {
-        if (force || vis(el)) showIfHidden(el);
+        try { g.set(el, { opacity: 1, y: 0, x: 0, yPercent: 0, scale: 1 }); } catch (e) {}
       });
       q("[data-stagger]").forEach(function (grp) {
-        if (force || vis(grp))
-          Array.prototype.slice.call(grp.children).forEach(showIfHidden);
+        Array.prototype.slice.call(grp.children).forEach(function (el) {
+          try { g.set(el, { opacity: 1, y: 0, x: 0, scale: 1 }); } catch (e) {}
+        });
       });
       q("[data-draw]").forEach(function (el) {
-        if (force || vis(el)) g.set(el, { scaleX: 1 });
+        try { g.set(el, { scaleX: 1 }); } catch (e) {}
       });
     }
-    setTimeout(function () { sweep(false); }, 1400);   // in-view stragglers
-    setTimeout(function () { sweep(true); }, 2600);     // HARD CAP: reveal everything
-    window.addEventListener("scroll", function () {
-      clearTimeout(window.__psSweep); window.__psSweep = setTimeout(function () { sweep(false); }, 200);
-    }, { passive: true });
-    document.addEventListener("visibilitychange", function () {
-      // a tab going hidden may be a capture — reveal all so it can't blank
-      setTimeout(function () { sweep(true); }, 60);
-    });
+
+    // (a) Feature-detect IntersectionObserver BEFORE touching html.anim or
+    // calling any hiding gsap.set. Without IO we cannot drive scroll reveals,
+    // so skip all animation and leave the page fully visible — html.anim is
+    // never added, so the CSS hide rule never applies.
+    if (!window.IntersectionObserver) return;
+
+    try {
+      document.documentElement.classList.add("anim");
+
+      // Single reveal with a synchronous failsafe: force the end state even if
+      // the rAF ticker is frozen (backgrounded tab / headless screenshot).
+      function make(el, fromV, toV, dur, delay) {
+        dur = dur || 0.7; delay = delay || 0;
+        var clean = Object.assign({}, toV); delete clean.ease;
+        g.set(el, fromV);
+        var tw = g.to(el, Object.assign({ duration: dur, delay: delay, ease: "power3.out", paused: true }, toV));
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) {
+              io.disconnect();
+              tw.play();
+              setTimeout(function () { g.set(el, clean); }, (dur + delay) * 1000 + 700);
+            }
+          });
+        }, { threshold: 0.06, rootMargin: "0px 0px -6% 0px" });
+        io.observe(el);
+      }
+
+      function makeStagger(grp, fromV, toV, dur, stag) {
+        dur = dur || 0.6; stag = stag || 0.07;
+        var kids = Array.prototype.slice.call(grp.children);
+        if (!kids.length) return;
+        g.set(kids, fromV);
+        var tw = g.to(kids, Object.assign({ duration: dur, ease: "power3.out", stagger: stag, paused: true }, toV));
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) {
+              io.disconnect();
+              tw.play();
+              setTimeout(function () { g.set(kids, toV); }, dur * 1000 + kids.length * stag * 1000 + 700);
+            }
+          });
+        }, { threshold: 0.04, rootMargin: "0px 0px -4% 0px" });
+        io.observe(grp);
+      }
+
+      // Sweep failsafe — force the end-state on any element still hidden, so
+      // content is NEVER left blank if IO/rAF can't run (backgrounded tab,
+      // headless capture, slow observer). force=true reveals everything
+      // regardless of scroll position; otherwise only in-view ones, so a
+      // scrolling reader keeps the reveal animation.
+      function vis(el, m) {
+        var r = el.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        return r.top < vh * (m || 1.1) && r.bottom > -60;
+      }
+      function showIfHidden(el) {
+        if (parseFloat(getComputedStyle(el).opacity) < 0.04)
+          g.set(el, { opacity: 1, y: 0, x: 0, yPercent: 0, scale: 1 });
+      }
+      function sweep(force) {
+        q("[data-reveal],[data-hero-line]").forEach(function (el) {
+          if (force || vis(el)) showIfHidden(el);
+        });
+        q("[data-stagger]").forEach(function (grp) {
+          if (force || vis(grp))
+            Array.prototype.slice.call(grp.children).forEach(showIfHidden);
+        });
+        q("[data-draw]").forEach(function (el) {
+          if (force || vis(el)) g.set(el, { scaleX: 1 });
+        });
+      }
+
+      // (b) Register the hard-cap reveal timers BEFORE any per-element observer
+      // setup, so the force-reveal still fires even if the setup below throws.
+      setTimeout(function () { sweep(false); }, 1400);   // in-view stragglers
+      setTimeout(function () { sweep(true); }, 2600);     // HARD CAP: reveal everything
+
+      // hero headline lines
+      q("[data-hero-line]").forEach(function (el, i) {
+        make(el, { yPercent: 115, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0.95, 0.1 + 0.12 * i);
+      });
+      // generic reveals (skip those handled by a stagger parent)
+      q("[data-reveal]").forEach(function (el) {
+        if (!el.closest("[data-stagger]")) make(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0 }, 0.75);
+      });
+      // staggered groups — the signature cascade (sector cards, tell→fix wall, switchboard rows)
+      q("[data-stagger]").forEach(function (grp) {
+        var from = { opacity: 0, y: 30 };
+        if (grp.dataset.stagger === "scale") from = { opacity: 0, scale: 0.92, transformOrigin: "center" };
+        if (grp.dataset.stagger === "left") from = { opacity: 0, x: -22 };
+        makeStagger(grp, from, { opacity: 1, y: 0, x: 0, scale: 1 }, 0.6, 0.08);
+      });
+      // horizontal draw lines (switchboard connectors)
+      q("[data-draw]").forEach(function (el) {
+        make(el, { scaleX: 0 }, { scaleX: 1, transformOrigin: "left center" }, 0.9);
+      });
+
+      window.addEventListener("scroll", function () {
+        clearTimeout(window.__psSweep); window.__psSweep = setTimeout(function () { sweep(false); }, 200);
+      }, { passive: true });
+      document.addEventListener("visibilitychange", function () {
+        // a tab going hidden may be a capture — reveal all so it can't blank
+        setTimeout(function () { sweep(true); }, 60);
+      });
+    } catch (err) {
+      // (c) Any failure in reveal setup → drop the hide class and un-hide all
+      // content, so a thrown error can never leave the page blank.
+      document.documentElement.classList.remove("anim");
+      forceAllVisible();
+    }
   }
 
   /* ---- Cmd-K search stub (reads search-index.json) ------- */
@@ -174,9 +213,40 @@
     if (!overlay) return;
     var input = overlay.querySelector("[data-search-input]");
     var results = overlay.querySelector("[data-search-results]");
-    var index = null, loaded = false;
+    var closeBtn = overlay.querySelector("[data-search-close]");
+    var index = null, loaded = false, opener = null;
+
+    // Result targets are attacker-influenced (they come from a fetched JSON
+    // index), so gate every url: allow same-origin relative paths, or
+    // same-origin https absolutes; reject schemes like javascript:/data: and
+    // any cross-origin or protocol-relative target.
+    function safeUrl(raw) {
+      var s = String(raw == null ? "" : raw).trim();
+      if (!s) return null;
+      var hasScheme = /^[a-z][a-z0-9+.\-]*:/i.test(s);
+      var protocolRelative = s.slice(0, 2) === "//";
+      try {
+        var u = new URL(s, window.location.href);
+        if (u.origin !== window.location.origin) return null;
+        if (hasScheme || protocolRelative) {
+          return u.protocol === "https:" ? u.href : null;
+        }
+        return s; // relative path that resolves same-origin — keep it relative
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function emptyMsg(text) {
+      var p = document.createElement("p");
+      p.className = "ps-search__empty";
+      p.textContent = text;
+      return p;
+    }
+    function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
     function open() {
+      opener = document.activeElement;
       overlay.hidden = false;
       document.body.style.overflow = "hidden";
       if (input) { input.value = ""; input.focus(); }
@@ -186,6 +256,10 @@
     function close() {
       overlay.hidden = true;
       document.body.style.overflow = "";
+      if (opener && typeof opener.focus === "function") {
+        try { opener.focus(); } catch (e) {}
+      }
+      opener = null;
     }
     function ensureIndex() {
       if (loaded) return;
@@ -197,17 +271,12 @@
         .then(function (data) { index = data; render(input ? input.value : ""); })
         .catch(function () { index = null; });
     }
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, function (c) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-      });
-    }
     function render(qStr) {
       if (!results) return;
+      clear(results);
       if (!index) {
-        results.innerHTML =
-          '<p class="ps-search__empty">Full search arrives with the Reference index. ' +
-          "For now, browse the Field Guide from the top nav.</p>";
+        results.appendChild(emptyMsg(
+          "Full search arrives with the Reference index. For now, browse the Field Guide from the top nav."));
         return;
       }
       var term = (qStr || "").trim().toLowerCase();
@@ -217,12 +286,35 @@
           (e.oneliner && e.oneliner.toLowerCase().indexOf(term) > -1) ||
           (e.tags && String(e.tags).toLowerCase().indexOf(term) > -1);
       }).slice(0, 12);
-      results.innerHTML = hits.length
-        ? hits.map(function (e) {
-            return '<a class="ps-search__hit" href="' + esc(e.url) + '">' +
-              "<strong>" + esc(e.name) + "</strong><span>" + esc(e.oneliner || "") + "</span></a>";
-          }).join("")
-        : '<p class="ps-search__empty">No match for &ldquo;' + esc(term) + '&rdquo;.</p>';
+
+      // Build result nodes with DOM APIs + textContent (never an HTML string),
+      // so index text can't inject markup, and drop any unsafe-url entry.
+      hits.forEach(function (e) {
+        var href = safeUrl(e.url);
+        if (!href) return;
+        var a = document.createElement("a");
+        a.className = "ps-search__hit";
+        a.setAttribute("href", href);
+        var strong = document.createElement("strong");
+        strong.textContent = e.name || "";
+        var span = document.createElement("span");
+        span.textContent = e.oneliner || "";
+        a.appendChild(strong);
+        a.appendChild(span);
+        results.appendChild(a);
+      });
+
+      if (!results.firstChild) {
+        results.appendChild(emptyMsg(
+          term ? "No match for “" + term + "”." : "No entries yet."));
+      }
+    }
+
+    // Visible focusable controls inside the dialog, in DOM order.
+    function focusables() {
+      return Array.prototype.slice.call(
+        overlay.querySelectorAll('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])')
+      ).filter(function (el) { return el.offsetParent !== null; });
     }
 
     document.addEventListener("keydown", function (e) {
@@ -233,8 +325,18 @@
         close();
       }
     });
+    // Trap Tab / Shift+Tab within the dialog while it is open.
+    overlay.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || overlay.hidden) return;
+      var f = focusables();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     if (input) input.addEventListener("input", function () { render(input.value); });
     overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+    if (closeBtn) closeBtn.addEventListener("click", close);
     var trigger = document.querySelector("[data-search-open]");
     if (trigger) trigger.addEventListener("click", open);
   }

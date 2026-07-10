@@ -40,6 +40,7 @@
 <!-- ===== Cmd-K search (stub) ===== -->
 <div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
   <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
     <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
     <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
     <div class="ps-search__results" data-search-results></div>
@@ -49,17 +50,17 @@
 
 <!-- ===== Right-side scroll-spy rail ===== -->
 <nav class="ps-rail" aria-label="On this page">
-  <button class="ps-rail__item" data-target="Overview" type="button"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></button>
-  <button class="ps-rail__item" data-target="Core moves" type="button"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></button>
-  <button class="ps-rail__item" data-target="Heuristics" type="button"><span class="ps-rail__label">Heuristics</span><span class="ps-rail__dot"></span></button>
-  <button class="ps-rail__item" data-target="Anti-patterns" type="button"><span class="ps-rail__label">Anti-patterns</span><span class="ps-rail__dot"></span></button>
-  <button class="ps-rail__item" data-target="Related" type="button"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></button>
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#heuristics" data-target="Heuristics"><span class="ps-rail__label">Heuristics</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#anti-patterns" data-target="Anti-patterns"><span class="ps-rail__label">Anti-patterns</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
 </nav>
 
 <main id="main">
 
   <!-- ===== HERO — canonical one-liner + two doors ===== -->
-  <section class="ps-band ps-band--dark" data-screen-label="Overview">
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
     <div class="ps-inner">
       <div class="ps-crumb">
         <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
@@ -76,13 +77,13 @@
         <div class="ps-doors2" data-stagger data-stagger="scale">
           <div class="ps-door2 ps-door2--t2">
             <div class="ps-door2__glyph"></div>
-            <p class="ps-door2__type">Type 2 · reversible</p>
+            <p class="ps-door2__type">Type-2 · reversible</p>
             <p class="ps-door2__name">Two-way door</p>
             <p class="ps-door2__do"><b>Decide fast, iterate.</b> Most decisions are reversible — the cost of waiting exceeds the cost of a wrong turn you can undo.</p>
           </div>
           <div class="ps-door2 ps-door2--t1">
             <div class="ps-door2__glyph"></div>
-            <p class="ps-door2__type">Type 1 · one-way</p>
+            <p class="ps-door2__type">Type-1 · one-way</p>
             <p class="ps-door2__name">One-way door</p>
             <p class="ps-door2__do"><b>Slow down.</b> Pre-mortem, gather diverse input, apply regret-minimization. Irreversible bets earn the extra rigor.</p>
           </div>
@@ -93,7 +94,7 @@
   </section>
 
   <!-- ===== CORE-3 ===== -->
-  <section class="ps-band ps-band--cream2" data-screen-label="Core moves">
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Above the fold</p>
@@ -103,7 +104,7 @@
         <div class="ps-take">
           <span class="ps-take__n">01</span>
           <p class="ps-take__t">Classify the door first.</p>
-          <p class="ps-take__b">Type-2 (reversible): decide fast and iterate. Type-1 (one-way): slow down, pre-mortem, seek diverse input. The read sets the rigor.</p>
+          <p class="ps-take__b">Type-2 (reversible): decide fast &amp; iterate. Type-1 (one-way door): slow down, pre-mortem, diverse input. The read sets the rigor.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">02</span>
@@ -120,7 +121,7 @@
   </section>
 
   <!-- ===== HEURISTICS GRID ===== -->
-  <section class="ps-band ps-band--cream" data-screen-label="Heuristics">
+  <section class="ps-band ps-band--cream" id="heuristics" data-screen-label="Heuristics">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Decision heuristics</p>
@@ -150,8 +151,8 @@
           <div class="ps-heur__top"><h3 class="ps-heur__name">Build-trap detector</h3><span class="ps-heur__src">Perri</span></div>
           <p class="ps-heur__body">You're trapped if any of these hold:</p>
           <ul class="ps-heur__tells">
-            <li>success = features shipped, not outcomes</li>
-            <li>roadmap = dated feature-list, not problems</li>
+            <li>success = features shipped not outcomes</li>
+            <li>roadmap = dated feature-list not problems</li>
             <li>PMs are order-takers</li>
             <li>no discovery process</li>
             <li>nobody talks to customers regularly</li>
@@ -179,7 +180,7 @@
   </section>
 
   <!-- ===== ANTI-PATTERN WALL ===== -->
-  <section class="ps-band ps-band--dark" data-screen-label="Anti-patterns">
+  <section class="ps-band ps-band--dark" id="anti-patterns" data-screen-label="Anti-patterns">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Anti-patterns · the tell, and the fix</p>
@@ -193,23 +194,23 @@
           <h3 class="ps-tf__name">Feature Factory</h3>
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Output-measured — success is count of features shipped.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
             <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">A problem + outcome metric per item.</p></div>
           </div>
         </article>
         <article class="ps-tf">
-          <h3 class="ps-tf__name">HiPPO</h3>
+          <h3 class="ps-tf__name">HiPPO<span class="ps-tf__gloss">highest-paid person's opinion</span></h3>
           <div class="ps-tf__split">
-            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Highest-paid person's opinion wins.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Frameworks + experiments settle it.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">authority wins</p></div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">frameworks + experiments</p></div>
           </div>
         </article>
         <article class="ps-tf">
           <h3 class="ps-tf__name">Analysis paralysis</h3>
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Endless research, no decision.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
             <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Time-boxed discovery to a &ldquo;sufficient-confidence&rdquo; bar.</p></div>
           </div>
         </article>
@@ -217,7 +218,7 @@
           <h3 class="ps-tf__name">Solution-first</h3>
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Spec written before the problem is framed.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
             <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">A JTBD problem statement first.</p></div>
           </div>
         </article>
@@ -225,23 +226,23 @@
           <h3 class="ps-tf__name">Stakeholder appeasement</h3>
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Yes to all requests.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
             <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Transparent prioritization + a published &ldquo;not doing&rdquo; list.</p></div>
           </div>
         </article>
         <article class="ps-tf">
           <h3 class="ps-tf__name">Metric vanity</h3>
           <div class="ps-tf__split">
-            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Signups / downloads as the headline.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">North Star + activation / retention.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Signups/downloads as the headline.</p></div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">North Star + activation/retention.</p></div>
           </div>
         </article>
         <article class="ps-tf">
           <h3 class="ps-tf__name">Premature scaling</h3>
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Scaling before product-market fit.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
             <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Fix retention first.</p></div>
           </div>
         </article>
@@ -249,7 +250,7 @@
           <h3 class="ps-tf__name">Ivory-tower PM</h3>
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Data only — no direct customer contact.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
             <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Weekly customer contact.</p></div>
           </div>
         </article>
@@ -261,23 +262,23 @@
           <h3 class="ps-tf__name">Shiny-object<span class="ps-tf__era">AI-era</span></h3>
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Chasing AI because it's AI.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
             <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Demand a sharp problem + an eval plan before building. A demo is not a product.</p></div>
           </div>
         </article>
         <article class="ps-tf">
-          <h3 class="ps-tf__name">CEO / exec-bypass<span class="ps-tf__era">AI-era</span></h3>
+          <h3 class="ps-tf__name">CEO/exec-bypass<span class="ps-tf__era">AI-era</span></h3>
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Leadership drops AI features over the PM.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Surface the opportunity cost; re-anchor the decision on the problem. <span style="opacity:.7;">(Udezue)</span></p></div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Surface the opportunity cost, re-anchor the decision on the problem. <span style="opacity:.7;">(Udezue)</span></p></div>
           </div>
         </article>
         <article class="ps-tf">
           <h3 class="ps-tf__name">Demo-theater<span class="ps-tf__era">AI-era</span></h3>
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">A happy-path demo treated as shippable.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
             <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Gate on eval pass-rate + real traces, not the rehearsed path.</p></div>
           </div>
         </article>
@@ -285,7 +286,7 @@
           <h3 class="ps-tf__name">Build-every-idea<span class="ps-tf__era">AI-era</span></h3>
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Cheap generation floods the backlog.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
             <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Raise the bar, not the throughput. Most ideas still shouldn't ship.</p></div>
           </div>
         </article>
@@ -293,7 +294,7 @@
           <h3 class="ps-tf__name">Shipping-velocity-as-vanity<span class="ps-tf__era">AI-era</span></h3>
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Ship-count as the headline metric.</p></div>
-            <div class="ps-tf__arrow">&rarr;</div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
             <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Learning velocity &gt; shipping velocity. Measure outcomes, not output.</p></div>
           </div>
         </article>
@@ -302,7 +303,7 @@
   </section>
 
   <!-- ===== RELATED ===== -->
-  <section class="ps-band ps-band--cream2" data-screen-label="Related">
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Keep reading</p>

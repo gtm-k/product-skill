@@ -40,6 +40,7 @@
 <!-- ===== Cmd-K search (stub) ===== -->
 <div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
   <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
     <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
     <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
     <div class="ps-search__results" data-search-results></div>
@@ -49,17 +50,17 @@
 
 <!-- ===== Right-side scroll-spy rail ===== -->
 <nav class="ps-rail" aria-label="On this page">
-  <button class="ps-rail__item" data-target="Overview" type="button"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></button>
-  <button class="ps-rail__item" data-target="Core moves" type="button"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></button>
-  <button class="ps-rail__item" data-target="Sectors" type="button"><span class="ps-rail__label">8 sectors</span><span class="ps-rail__dot"></span></button>
-  <button class="ps-rail__item" data-target="Base rates" type="button"><span class="ps-rail__label">Base rates</span><span class="ps-rail__dot"></span></button>
-  <button class="ps-rail__item" data-target="Related" type="button"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></button>
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#sectors" data-target="Sectors"><span class="ps-rail__label">8 sectors</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#base-rates" data-target="Base rates"><span class="ps-rail__label">Base rates</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
 </nav>
 
 <main id="main">
 
   <!-- ===== HERO — canonical one-liner + switchboard ===== -->
-  <section class="ps-band ps-band--dark" data-screen-label="Overview">
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
     <div class="ps-inner">
       <div class="ps-crumb">
         <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
@@ -78,7 +79,7 @@
             <p class="ps-kicker">Same question</p>
             <p>&ldquo;What's the right default here?&rdquo;</p>
             <span class="ps-chip ps-chip--moderate" style="margin-top:14px;">
-              <span class="ps-chip__meter"><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span><span class="ps-chip__seg"></span><span class="ps-chip__seg"></span></span>
+              <span class="ps-chip__meter" aria-hidden="true"><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span><span class="ps-chip__seg"></span><span class="ps-chip__seg"></span></span>
               8 answers
             </span>
           </div>
@@ -99,7 +100,7 @@
   </section>
 
   <!-- ===== CORE-3: the calibration moves that matter most ===== -->
-  <section class="ps-band ps-band--cream2" data-screen-label="Core moves">
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Above the fold</p>
@@ -126,7 +127,7 @@
   </section>
 
   <!-- ===== THE 8 SECTORS ===== -->
-  <section class="ps-band ps-band--cream" data-screen-label="Sectors">
+  <section class="ps-band ps-band--cream" id="sectors" data-screen-label="Sectors">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Per-sector defaults</p>
@@ -139,7 +140,7 @@
         <!-- B2B SaaS -->
         <article class="ps-sector">
           <div class="ps-sector__head">
-            <span class="ps-sector__glyph" style="background:#d97757;">B2B</span>
+            <span class="ps-sector__glyph" aria-hidden="true" style="background:#d97757;">B2B</span>
             <h3 class="ps-sector__name">B2B SaaS</h3>
           </div>
           <p class="ps-sector__tag">Multi-persona · land-and-expand</p>
@@ -153,7 +154,7 @@
         <!-- B2C consumer -->
         <article class="ps-sector">
           <div class="ps-sector__head">
-            <span class="ps-sector__glyph" style="background:#c99a3a;">B2C</span>
+            <span class="ps-sector__glyph" aria-hidden="true" style="background:#c99a3a;">B2C</span>
             <h3 class="ps-sector__name">B2C consumer</h3>
           </div>
           <p class="ps-sector__tag">Habit · network effects</p>
@@ -167,7 +168,7 @@
         <!-- Fintech / regulated -->
         <article class="ps-sector">
           <div class="ps-sector__head">
-            <span class="ps-sector__glyph" style="background:#a8442c;">FIN</span>
+            <span class="ps-sector__glyph" aria-hidden="true" style="background:#a8442c;">FIN</span>
             <h3 class="ps-sector__name">Fintech / regulated</h3>
           </div>
           <p class="ps-sector__tag">Compliance-by-design · low reversibility</p>
@@ -187,7 +188,7 @@
         <!-- Healthcare -->
         <article class="ps-sector">
           <div class="ps-sector__head">
-            <span class="ps-sector__glyph" style="background:#2f6f5e;">HLT</span>
+            <span class="ps-sector__glyph" aria-hidden="true" style="background:#2f6f5e;">HLT</span>
             <h3 class="ps-sector__name">Healthcare</h3>
           </div>
           <p class="ps-sector__tag">Patient outcomes · clinical safety</p>
@@ -207,17 +208,17 @@
         <!-- E-comm / marketplace -->
         <article class="ps-sector">
           <div class="ps-sector__head">
-            <span class="ps-sector__glyph" style="background:#3b5bdb;">MKT</span>
+            <span class="ps-sector__glyph" aria-hidden="true" style="background:#3b5bdb;">MKT</span>
             <h3 class="ps-sector__name">E-comm / marketplace</h3>
           </div>
           <p class="ps-sector__tag">Liquidity first · two-sided</p>
           <ul class="ps-checklist">
-            <li>Value is bounded by the short side — <b class="m">min(supply, demand)</b></li>
+            <li>Value is bounded by the short side — <b class="m">min(supply,demand)</b></li>
             <li><b>Two North Stars</b> (supply + demand); GMV / take-rate</li>
             <li>Two-sided trust &amp; safety; search quality</li>
           </ul>
           <div class="ps-reg" style="border-left-color:#3b5bdb;background:rgba(59,91,219,.07);">
-            <p class="ps-reg__label" style="color:#2f47a8;"><span style="background:#3b5bdb;">i</span>Liquidity diagnostic</p>
+            <p class="ps-reg__label" style="color:#2f47a8;"><span style="background:#3b5bdb;" aria-hidden="true">i</span>Liquidity diagnostic</p>
             <p>Diagnose the binding side via <b>fill rate / seller utilization / time-to-match / zero-result-search %</b>. Instrument per-segment liquidity <b>before scoring (Wave 0)</b>, then sequence to the constraint (Theory of Constraints).</p>
           </div>
         </article>
@@ -225,7 +226,7 @@
         <!-- Platform / API -->
         <article class="ps-sector">
           <div class="ps-sector__head">
-            <span class="ps-sector__glyph" style="background:#7c3aed;">API</span>
+            <span class="ps-sector__glyph" aria-hidden="true" style="background:#7c3aed;">API</span>
             <h3 class="ps-sector__name">Platform / API</h3>
           </div>
           <p class="ps-sector__tag">DevEx · contract stability</p>
@@ -239,7 +240,7 @@
         <!-- Hardware + SW -->
         <article class="ps-sector">
           <div class="ps-sector__head">
-            <span class="ps-sector__glyph" style="background:#56503f;">HW</span>
+            <span class="ps-sector__glyph" aria-hidden="true" style="background:#56503f;">HW</span>
             <h3 class="ps-sector__name">Hardware + SW</h3>
           </div>
           <p class="ps-sector__tag">Long cycles · can't recall</p>
@@ -252,7 +253,7 @@
         <!-- AI / ML -->
         <article class="ps-sector">
           <div class="ps-sector__head">
-            <span class="ps-sector__glyph" style="background:#16130e;">AI</span>
+            <span class="ps-sector__glyph" aria-hidden="true" style="background:#16130e;">AI</span>
             <h3 class="ps-sector__name">AI / ML</h3>
           </div>
           <p class="ps-sector__tag">Evals-as-QA · responsible-AI</p>
@@ -262,7 +263,7 @@
             <li>Data flywheel = product design</li>
           </ul>
           <div class="ps-reg" style="border-left-color:#7c3aed;background:rgba(124,58,237,.07);">
-            <p class="ps-reg__label" style="color:#5b23b8;"><span style="background:#7c3aed;">✓</span>Responsible-AI pass</p>
+            <p class="ps-reg__label" style="color:#5b23b8;"><span style="background:#7c3aed;" aria-hidden="true">✓</span>Responsible-AI pass</p>
             <p><b>Model-metric literacy</b> — precision / recall / F1 / ROC-AUC, basic MLOps — plus bias detection, fairness across segments, explainability (xAI), human-in-loop for high-stakes. <b>Fairness is a guardrail metric, not a launch afterthought.</b></p>
           </div>
         </article>
@@ -271,7 +272,7 @@
 
       <!-- Calibration-trap callout -->
       <div class="ps-trap" style="margin-top:34px;" data-reveal>
-        <span class="ps-trap__icon">!</span>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
         <div>
           <p class="ps-trap__label">Calibration trap</p>
           <p class="ps-trap__body">In regulated sectors a raw-volume North Star (transactions, originations, GMV) reads as momentum but can be gamed against the customer. It's defensible <b>only</b> when quality lives in circuit-breaker floors — Ring-1 in fintech, the short-side liquidity metric in marketplaces — set <b>before</b> the metric ships, not after an incident.</p>
@@ -281,7 +282,7 @@
   </section>
 
   <!-- ===== BASE RATES ===== -->
-  <section class="ps-band ps-band--dark" data-screen-label="Base rates">
+  <section class="ps-band ps-band--dark" id="base-rates" data-screen-label="Base rates">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Base rates</p>
@@ -298,7 +299,7 @@
           </div>
         </div>
         <div class="ps-stat">
-          <span class="ps-stat__fig">~80 / 5</span>
+          <span class="ps-stat__fig">~80% / ~5%</span>
           <p class="ps-stat__label">GenAI: <b>~80% adopt</b> but <b>~5% see EBIT/P&amp;L impact</b> &rarr; judgment is the scarce input.</p>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <span class="ps-stat__src">McKinsey / BCG</span>
@@ -318,7 +319,7 @@
   </section>
 
   <!-- ===== RELATED ===== -->
-  <section class="ps-band ps-band--cream2" data-screen-label="Related">
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Keep reading</p>
