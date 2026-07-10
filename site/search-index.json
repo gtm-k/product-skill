@@ -1,0 +1,14 @@
+[
+  { "name": "Industry calibration & base rates", "oneliner": "Detect the user's sector, adapt the defaults — the per-industry gates that change how you ship.", "tags": "calibration industry sector defaults regulated", "url": "guide/calibration/" },
+  { "name": "Fintech / regulated calibration", "oneliner": "Compliance-by-design, Type-1 rigor, model-risk governance, adverse-action notices under ECOA / Reg B.", "tags": "fintech regulated compliance ECOA PSD2 model-risk", "url": "guide/calibration/#sectors" },
+  { "name": "Healthcare calibration", "oneliner": "Cures Act CDS carve-out, BAAs, FHIR / SMART-on-FHIR, clinical safety governance.", "tags": "healthcare HIPAA FDA FHIR clinical", "url": "guide/calibration/#sectors" },
+  { "name": "Marketplace liquidity calibration", "oneliner": "Value is bounded by the short side — min(supply,demand); instrument per-segment liquidity before scoring.", "tags": "marketplace liquidity two-sided GMV", "url": "guide/calibration/#sectors" },
+  { "name": "AI/ML calibration", "oneliner": "Evals-as-QA owns quality; test Model-Capability first; fairness is a guardrail metric.", "tags": "ai ml evals fairness responsible", "url": "guide/calibration/#sectors" },
+  { "name": "Base rates", "oneliner": "~80% of shipped features rarely used; GenAI ~80% adopt / ~5% EBIT impact — directional anchors for realism.", "tags": "base rates benchmarks pendo mckinsey", "url": "guide/calibration/#base-rates" },
+  { "name": "Decision heuristics & anti-patterns", "oneliner": "Name the rule before you argue the case — and classify the door before you decide.", "tags": "decision heuristics anti-patterns reversibility", "url": "guide/heuristics/" },
+  { "name": "Reversibility (Type-1 / Type-2)", "oneliner": "Type-2 (reversible) decide fast & iterate; Type-1 (one-way door) slow down, pre-mortem, diverse input.", "tags": "reversibility one-way door two-way decision", "url": "guide/heuristics/#heuristics" },
+  { "name": "Build-trap detector", "oneliner": "Five tells that success is being measured in features shipped, not outcomes.", "tags": "build trap perri outcomes", "url": "guide/heuristics/#heuristics" },
+  { "name": "Sharp-problem test", "oneliner": "Does it compress a painful workflow and trigger a visceral 'I need this now'?", "tags": "sharp problem udezue discovery", "url": "guide/heuristics/#heuristics" },
+  { "name": "≥3× Zone of Benefit", "oneliner": "Be ~3× better than the status quo on the one dimension that matters — incremental wins don't move people.", "tags": "zone of benefit switching cost", "url": "guide/heuristics/#heuristics" },
+  { "name": "Anti-patterns: the tell and the fix", "oneliner": "Eight classic failure modes and five AI-era ones — how you notice each, and the fix that pulls you out.", "tags": "anti-patterns feature factory hippo demo-theater", "url": "guide/heuristics/#anti-patterns" }
+]

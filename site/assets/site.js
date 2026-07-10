@@ -266,6 +266,9 @@
       loaded = true;
       // The reference index ships in a later phase; degrade honestly if absent.
       var base = overlay.getAttribute("data-search-src") || "search-index.json";
+      // Index urls are site-root-relative; the src attribute tells us where
+      // root is from this page ("../../search-index.json" → prefix "../../").
+      var prefix = base.replace(/[^\/]*$/, "");
       fetch(base)
         .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
         .then(function (data) { index = data; render(input ? input.value : ""); })
@@ -290,7 +293,7 @@
       // Build result nodes with DOM APIs + textContent (never an HTML string),
       // so index text can't inject markup, and drop any unsafe-url entry.
       hits.forEach(function (e) {
-        var href = safeUrl(e.url);
+        var href = safeUrl(prefix + e.url);
         if (!href) return;
         var a = document.createElement("a");
         a.className = "ps-search__hit";
