@@ -650,3 +650,13 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   :root { --pad: 20px; }
   .ps-door { padding: 6px 8px; }
 }
+
+/* ---- accent small-text in dark contexts → on-dark token (Codex r3) ---- */
+.ps-band--dark .ps-crumb a:hover,
+.ps-band--dark .ps-switch__q .ps-kicker,
+.ps-band--dark .ps-rel__kick,
+.ps-band--dark .ps-rel__arrow,
+.ps-band--dark .ps-footer__stamp a:hover,
+.ps-band--dark .ps-take__n,
+.ps-band--dark .ps-stat__fig,
+.ps-band--dark .ps-h3 em { color: var(--accent-on-dark); }

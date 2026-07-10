@@ -26,7 +26,8 @@
       <span class="ps-door ps-door--disabled" aria-disabled="true">Templates</span>
       <span class="ps-door ps-door--disabled" aria-disabled="true">Tools</span>
       <span class="ps-door ps-door--disabled" aria-disabled="true">Reference</span>
-    </nav>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">&#8984;K</button>
+      </nav>
   </div>
 </header>
 
@@ -73,5 +74,15 @@
 </footer>
 
 <script src="../assets/site.js"></script>
+
+<div class="ps-search" data-search data-search-src="../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">&times;</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics&#8230;" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close &middot; full index arrives with Reference</div>
+  </div>
+</div>
 </body>
 </html>
