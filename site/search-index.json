@@ -421,8 +421,8 @@
   },
   {
     "name": "Tools & calculators",
-    "oneliner": "Five live PM instruments you can run in the browser — RICE, positioning, EVC pricing, blind-spot check, task router.",
-    "tags": "tools calculators interactive rice evc positioning blind-spot router",
+    "oneliner": "Thirteen live PM instruments you can run in the browser — RICE, WSJF/CD3, Kano, ODI, positioning, EVC, Quick Ratio, PMF meter, growth loop, TAM/SAM/SOM, Build-Partner-Buy, blind-spot, router.",
+    "tags": "tools calculators interactive rice wsjf kano odi evc positioning quick ratio pmf sean ellis growth loop tam sam som build partner buy blind-spot router",
     "url": "tools/"
   },
   {
@@ -640,5 +640,53 @@
     "oneliner": "S-Plan/T-Plan roadmapping, overshoot-driven integrate-vs-modularize, value migration, Ten Types.",
     "tags": "value migration integrate vs modularize ten types of innovation roadmapping T-Plan",
     "url": "pro/strategy/#portfolio"
+  },
+  {
+    "name": "WSJF / CD3 sequencer",
+    "oneliner": "Cost of Delay (User-Business Value + Time-Criticality + RR/OE) / duration, re-sorting live; halving duration doubles CD3.",
+    "tags": "wsjf cd3 cost of delay sequencing prioritization safe reinertsen duration",
+    "url": "tools/#wsjf"
+  },
+  {
+    "name": "ODI opportunity score",
+    "oneliner": "Importance + max(importance - satisfaction, 0) — added, never multiplied, so high-importance + high-satisfaction reads as the trap it is.",
+    "tags": "odi opportunity ulwick importance satisfaction underserved jtbd discovery",
+    "url": "tools/#odi"
+  },
+  {
+    "name": "Quick Ratio + retention bands",
+    "oneliner": "(New + resurrected) / churned MAU — below 1 you leak faster than you fill; plus directional D1/D7/D30 and DAU/MAU bands.",
+    "tags": "quick ratio growth accounting retention churn resurrected dau mau stickiness metrics",
+    "url": "tools/#quick-ratio"
+  },
+  {
+    "name": "Sean Ellis PMF meter",
+    "oneliner": ">=40% answering 'very disappointed' signals product-market fit; below the bar, fix retention first, don't scale.",
+    "tags": "pmf product market fit sean ellis very disappointed retention premature scaling metrics",
+    "url": "tools/#pmf"
+  },
+  {
+    "name": "Growth-loop amplifier",
+    "oneliner": "Viral gain K and its 1/(1-K) steady state, plus the engagement loop's A/(1-r) sustained base — a loop that leaks is a funnel in costume.",
+    "tags": "growth loop viral k factor amplification engagement retention reforge plg",
+    "url": "tools/#loop"
+  },
+  {
+    "name": "TAM / SAM / SOM builder",
+    "oneliner": "Size the market bottom-up — accounts x reachable% x obtainable% x price per segment — not a top-down % of a headline figure.",
+    "tags": "tam sam som market sizing bottom-up market entry strategy segments",
+    "url": "tools/#tam"
+  },
+  {
+    "name": "Build - Partner - Buy matrix",
+    "oneliner": "Weight the criteria, score each path 1-5; Build buys control at the cost of time, Partner speed at the cost of ownership, Buy both with integration risk.",
+    "tags": "build partner buy make or buy decision matrix market entry strategy weighted",
+    "url": "tools/#bpb"
+  },
+  {
+    "name": "Kano classifier",
+    "oneliner": "Answer the paired functional/dysfunctional question; the standard Kano table reads off Attractive / Performance / Must-be / Indifferent / Reverse / Questionable.",
+    "tags": "kano attractive performance must-be delighter indifferent reverse prioritization survey",
+    "url": "tools/#kano"
   }
 ]
