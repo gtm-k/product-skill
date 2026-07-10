@@ -1,0 +1,166 @@
+/* WSJF / CD3 sequencer — Cost of Delay ÷ duration (SAFe / Reinertsen).
+   SKILL.md §Prioritization: decompose CoD into User-Business Value +
+   Time-Criticality + Risk-Reduction/Opportunity-Enablement; the value is
+   forcing the conversation, not the digit. Numbers below are ILLUSTRATIVE —
+   the source names the method, not a worked example.
+   Exposes window.psTools.wsjf = { init, compute, clampNum, BOOK }. */
+(function () {
+  "use strict";
+
+  // Illustrative top-5 backlog — Dark mode (tiny duration) out-sequences bigger
+  // CoD items, which is the point: halving duration doubles CD3.
+  var BOOK = [
+    { name: "A · In-app onboarding", ubv: 9, tc: 7, rroe: 3, dur: 3 },
+    { name: "B · Enterprise SSO",    ubv: 8, tc: 5, rroe: 8, dur: 5 },
+    { name: "C · Billing revamp",    ubv: 6, tc: 8, rroe: 5, dur: 8 },
+    { name: "D · Public API v2",     ubv: 7, tc: 4, rroe: 9, dur: 13 },
+    { name: "E · Dark mode",         ubv: 3, tc: 2, rroe: 1, dur: 2 }
+  ];
+  var FIELDS = ["ubv", "tc", "rroe", "dur"];
+
+  function clampNum(str) {
+    var v = parseFloat(str);
+    return isNaN(v) ? 0 : Math.max(0, v);
+  }
+
+  // Round to at most 2 decimals; JS toString drops trailing zeros (4.2, 6.33, 3).
+  function fmtWsjf(n) { return String(Math.round(n * 100) / 100); }
+
+  // Pure sequencing. CoD = UBV + TC + RR/OE; WSJF = CoD / duration (guard dur>0).
+  // Rank by WSJF desc across all rows; rank is 1-based.
+  function compute(rows) {
+    var scored = rows.map(function (r) {
+      var cod = r.ubv + r.tc + r.rroe;
+      var wsjf = r.dur > 0 ? cod / r.dur : 0;
+      return { name: r.name, ubv: r.ubv, tc: r.tc, rroe: r.rroe, dur: r.dur, cod: cod, wsjf: wsjf };
+    });
+    var ranked = scored.slice().sort(function (a, b) { return b.wsjf - a.wsjf; });
+    return scored.map(function (r, i) {
+      var rank = ranked.indexOf(r) + 1;
+      var verdict, color;
+      if (rank === 1) { verdict = "#1 · sequence first"; color = "#7fd8b8"; }
+      else if (rank === 2) { verdict = "#2 · next"; color = "#7fd8b8"; }
+      else if (rank === 3) { verdict = "#3"; color = "#a78bfa"; }
+      else { verdict = "#" + rank + " · defer"; color = "rgba(240,235,224,.5)"; }
+      return { idx: i, name: r.name, ubv: r.ubv, tc: r.tc, rroe: r.rroe, dur: r.dur,
+               cod: cod0(r.cod), wsjf: r.wsjf, wsjfDisp: fmtWsjf(r.wsjf),
+               rank: rank, verdict: verdict, color: color };
+    });
+  }
+  function cod0(n) { return Math.round(n); }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function rich(node, parts) {
+    parts.forEach(function (p) {
+      if (p[0] === "b") node.appendChild(el("b", null, p[1]));
+      else if (p[0] === "em") node.appendChild(el("em", null, p[1]));
+      else node.appendChild(document.createTextNode(p[1]));
+    });
+    return node;
+  }
+  function labelFor(f) {
+    return f === "ubv" ? "User-business value" : f === "tc" ? "Time-criticality"
+      : f === "rroe" ? "Risk-reduction or opportunity-enablement" : "Duration";
+  }
+
+  function init(container) {
+    var rows = BOOK.map(function (r) { return { name: r.name, ubv: r.ubv, tc: r.tc, rroe: r.rroe, dur: r.dur }; });
+    container.textContent = "";
+    container.classList.add("tl-panel");
+
+    var head = el("div", "tl-panel__head");
+    head.appendChild(el("h3", "tl-panel__title", "WSJF / CD3 sequencer"));
+    head.appendChild(el("span", "tl-panel__formula", "CoD ÷ duration"));
+    container.appendChild(head);
+    var note = el("p", "tl-panel__note");
+    note.appendChild(document.createTextNode(
+      "Cost of Delay = User-Business Value + Time-Criticality + Risk-Reduction/Opportunity-Enablement, divided by duration. Edit the numbers — the sequence re-sorts live."));
+    note.appendChild(el("span", "tl-illus", "illustrative backlog"));
+    container.appendChild(note);
+
+    var scroll = el("div", "tl-scroll");
+    var table = el("div", "tl-tbl tl-wsjf");
+    var headr = el("div", "tl-tbl__row tl-tbl__row--head");
+    [["Feature", ""], ["UBV", ""], ["Time-crit", ""], ["RR/OE", ""], ["Duration", ""], ["CoD", "r"], ["WSJF", "r"], ["Sequence", ""]].forEach(function (h) {
+      headr.appendChild(el("span", "tl-tbl__h" + (h[1] === "r" ? " tl-tbl__h--r" : ""), h[0]));
+    });
+    table.appendChild(headr);
+
+    var cells = [];
+    rows.forEach(function (r) {
+      var row = el("div", "tl-tbl__row");
+      row.appendChild(el("span", "tl-tbl__name", r.name));
+      FIELDS.forEach(function (f) {
+        var input = document.createElement("input");
+        input.type = "number";
+        input.className = "tl-input tl-input--num";
+        input.value = String(r[f]);
+        input.step = "1";
+        input.min = "0";
+        input.setAttribute("inputmode", "decimal");
+        input.setAttribute("aria-label", labelFor(f) + " for " + r.name);
+        input.addEventListener("input", function () { r[f] = clampNum(input.value); render(); });
+        row.appendChild(input);
+      });
+      var cod = el("span", "tl-tbl__out");
+      var wsjf = el("span", "tl-tbl__out tl-tbl__out--accent");
+      var verdict = el("span", "tl-tbl__verdict");
+      row.appendChild(cod); row.appendChild(wsjf); row.appendChild(verdict);
+      table.appendChild(row);
+      cells.push({ cod: cod, wsjf: wsjf, verdict: verdict });
+    });
+    scroll.appendChild(table);
+    container.appendChild(scroll);
+
+    var live = el("p", "tl-sublabel");
+    live.setAttribute("aria-live", "polite");
+    live.style.marginTop = "12px";
+    container.appendChild(live);
+
+    var trap = el("p", "tl-trap");
+    rich(trap, [
+      ["b", "Calibration trap: "],
+      ["t", "the value is forcing the "],
+      ["em", "conversation"],
+      ["t", " — the decomposition, not the digit. Score the real top-5 backlog so the bet ranks against actual alternatives, not in isolation; halving duration "],
+      ["em", "doubles"],
+      ["t", " CD3, so a buy/embed option can beat a slow build."]
+    ]);
+    container.appendChild(trap);
+
+    var preset = el("button", "tl-preset", "Try the worked backlog");
+    preset.type = "button";
+    preset.addEventListener("click", function () {
+      rows.forEach(function (r, idx) { var b = BOOK[idx]; r.ubv = b.ubv; r.tc = b.tc; r.rroe = b.rroe; r.dur = b.dur; });
+      var rowEls = container.querySelectorAll(".tl-tbl__row:not(.tl-tbl__row--head)");
+      Array.prototype.forEach.call(rowEls, function (rowEl, idx) {
+        var ins = rowEl.querySelectorAll("input");
+        FIELDS.forEach(function (f, fi) { ins[fi].value = String(rows[idx][f]); });
+      });
+      render();
+    });
+    container.appendChild(preset);
+
+    function render() {
+      var out = compute(rows);
+      var first = null;
+      out.forEach(function (o, idx) {
+        cells[idx].cod.textContent = String(o.cod);
+        cells[idx].wsjf.textContent = o.wsjfDisp;
+        cells[idx].verdict.textContent = o.verdict;
+        cells[idx].verdict.style.color = o.color;
+        if (o.rank === 1) first = o.name;
+      });
+      live.textContent = first ? ("Sequence first: " + first) : "";
+    }
+    render();
+  }
+
+  window.psTools = window.psTools || {};
+  window.psTools.wsjf = { init: init, compute: compute, clampNum: clampNum, BOOK: BOOK };
+})();

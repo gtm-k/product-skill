@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../tools/w/widgets.css">
 <style>
   /* ===== page-local: strategy (st- prefix). No shared-file edits. ===== */
   /* Strategy Blocks funnel — the hero signature */
@@ -435,6 +436,24 @@
     </div>
   </section>
 
+  <!-- ===== TRY IT (embedded tools) ===== -->
+  <section class="ps-band ps-band--cream" id="try-it" data-screen-label="Try it">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Try it</p>
+        <h2 class="ps-h2" data-reveal>Size the market and the make-or-buy call.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Two market-entry instruments, live — bottom-up TAM/SAM/SOM built from the segments up, and the weighted Build · Partner · Buy decision matrix.</p>
+      </div>
+      <div class="tl-mount" data-tool="tamsamsom" data-reveal>
+        <p class="tl-nojs"><b>The TAM/SAM/SOM builder needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#tam">Tools page</a>.</p>
+      </div>
+      <div class="tl-mount" data-tool="bpb" data-reveal>
+        <p class="tl-nojs"><b>The Build·Partner·Buy matrix needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#bpb">Tools page</a>.</p>
+      </div>
+      <p style="margin-top:22px;"><a class="ps-rel__arrow" href="../../tools/index.html">All 13 tools &rarr;</a></p>
+    </div>
+  </section>
+
   <!-- ===== RELATED ===== -->
   <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
     <div class="ps-inner">
@@ -475,5 +494,8 @@
 <script src="../../assets/vendor/gsap.min.js"></script>
 <script src="../../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../../assets/site.js"></script>
+<script src="../../tools/w/tamsamsom.js"></script>
+<script src="../../tools/w/build-partner-buy.js"></script>
+<script src="../../tools/w/mount.js"></script>
 </body>
 </html>
