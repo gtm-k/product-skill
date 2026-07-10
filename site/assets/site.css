@@ -191,7 +191,7 @@ html.anim [data-stagger] > *      { opacity: 0; }
 .ps-door--disabled:hover { background: transparent; color: var(--ink-400); }
 .ps-door--disabled::after {
   content: "soon"; font-size: 8px; letter-spacing: .08em;
-  color: var(--accent); margin-left: 5px; vertical-align: 2px; opacity: .8;
+  color: var(--accent-deep); margin-left: 5px; vertical-align: 2px;
 }
 
 /* ---- 6. Progress bar ------------------------------------ */
