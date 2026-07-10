@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prioritization — pick the method, don't run them all — product-skill field guide</title>
+<meta name="description" content="The eight-method selection table (RICE, ICE, WSJF/CD3, MoSCoW, Kano, ODI, LNO, GEM) with use-when, don't, and the one calibration each gets wrong; plus the watch-outs, the pre-mortem, portfolio mode with Strategic Buckets, and the Aggregate Project Plan.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prioritization — pick the method, don't run them all — product-skill">
+<meta property="og:description" content="The selection table IS the judgment — match the method to the decision, not to the backlog size.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  /* ===== page-local: prioritization (pz- prefix). No shared-file edits. ===== */
+  /* Hero board — 8 methods at a glance */
+  .pz-board { display: grid; gap: 10px; grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 820px) { .pz-board { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .pz-board { grid-template-columns: 1fr; } }
+  .pz-tile { border: 1px solid var(--hair-dark); border-radius: 8px; padding: 14px 15px; background: rgba(240,235,224,.03);
+    display: flex; flex-direction: column; gap: 5px; }
+  .pz-tile__name { font-family: var(--serif); font-size: 18px; color: var(--on-dark); line-height: 1.1; }
+  .pz-tile__f { font-family: var(--mono); font-size: 10px; letter-spacing: .02em; color: var(--accent-on-dark); }
+  .pz-tile__use { font-size: 12px; line-height: 1.35; color: var(--on-dark-70); margin-top: auto; }
+
+  /* interactive comparison grid */
+  .pz-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); }
+  .pz-method { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 22px 22px; color: var(--ink-800); display: flex; flex-direction: column; gap: 12px;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .pz-method:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(124,58,237,.4); }
+  .pz-method:focus-within { border-color: rgba(124,58,237,.6); }
+  .pz-method__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .pz-method__name { font-family: var(--serif); font-weight: 500; font-size: 21px; margin: 0; }
+  .pz-method__src { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--accent); white-space: nowrap; }
+  .pz-method__f { font-family: var(--mono); font-size: 12px; color: var(--ink-800); background: var(--paper);
+    border: 1px solid var(--hair); border-radius: 5px; padding: 7px 10px; }
+  .pz-row { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: start; }
+  .pz-row__k { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
+  .pz-row--use .pz-row__k { color: var(--fix); }
+  .pz-row--dont .pz-row__k { color: var(--tell); }
+  .pz-row--cal .pz-row__k { color: var(--accent-deep); }
+  .pz-row__v { font-size: 13.5px; line-height: 1.5; color: var(--ink-600); }
+  .pz-row__v b { color: var(--ink-800); }
+  .pz-row--cal { background: rgba(124,58,237,.06); border-radius: 6px; padding: 10px 12px; margin: 0 -12px;
+    transition: background .18s ease; }
+  .pz-method:hover .pz-row--cal { background: rgba(124,58,237,.1); }
+  .pz-kill { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10px;
+    letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--tell);
+    border-radius: 30px; padding: 4px 11px; margin-top: 2px; align-self: flex-start; }
+  .pz-scorer { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: .04em; color: var(--ink-400); background: var(--paper); border: 1px dashed var(--hair);
+    border-radius: 30px; padding: 5px 12px; align-self: flex-start; }
+  .pz-scorer::after { content: "Tools · in progress"; color: var(--accent-deep); }
+
+  /* pre-mortem ritual */
+  .pz-mortem { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center;
+    border: 1px solid var(--hair-dark); border-radius: 10px; padding: 30px 30px; background: rgba(240,235,224,.03); }
+  @media (max-width: 680px) { .pz-mortem { grid-template-columns: 1fr; gap: 18px; } }
+  .pz-mortem__q { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 3.4vw, 34px); line-height: 1.15; color: var(--on-dark); }
+  .pz-mortem__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .pz-mortem__steps li { position: relative; padding-left: 26px; font-size: 14px; line-height: 1.5; color: var(--on-dark-70); }
+  .pz-mortem__steps li::before { content: counter(pm); counter-increment: pm; position: absolute; left: 0; top: 0;
+    font-family: var(--mono); font-size: 11px; color: var(--accent-on-dark); border: 1px solid rgba(124,58,237,.4);
+    border-radius: 50%; width: 18px; height: 18px; display: grid; place-items: center; }
+  .pz-mortem__steps { counter-reset: pm; }
+  .pz-mortem__steps li b { color: var(--on-dark); }
+
+  /* portfolio buckets bar */
+  .pz-buckets { display: grid; grid-template-columns: 3fr 2fr 1fr; gap: 4px; border-radius: 8px; overflow: hidden; border: 1px solid var(--hair); }
+  @media (max-width: 560px) { .pz-buckets { grid-template-columns: 1fr; } }
+  .pz-bucket { padding: 18px 18px; display: flex; flex-direction: column; gap: 5px; }
+  .pz-bucket--core { background: rgba(124,58,237,.1); }
+  .pz-bucket--growth { background: rgba(124,58,237,.16); }
+  .pz-bucket--bets { background: rgba(124,58,237,.24); }
+  .pz-bucket__k { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep); }
+  .pz-bucket__t { font-family: var(--serif); font-size: 18px; color: var(--ink-800); }
+  .pz-bucket__b { font-size: 12px; line-height: 1.4; color: var(--ink-600); }
+
+  /* APP 5 types */
+  .pz-types { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+  .pz-type { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 16px 16px; color: var(--ink-800); }
+  .pz-type__t { font-family: var(--serif); font-size: 17px; margin: 0 0 4px; }
+  .pz-type__b { font-size: 12.5px; line-height: 1.4; color: var(--ink-600); margin: 0; }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Start</span>
+      <a class="ps-door" href="../index.html" aria-current="page">Field Guide</a>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">PRO</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Templates</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Tools</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Reference</span>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search (stub) ===== -->
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#methods" data-target="Methods"><span class="ps-rail__label">8 methods</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#premortem" data-target="Pre-mortem"><span class="ps-rail__label">Pre-mortem</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#portfolio" data-target="Portfolio"><span class="ps-rail__label">Portfolio</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — the method board ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">Field Guide</a><span class="ps-crumb__sep">/</span>
+        <span>Prioritization</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#4338ca;"></span>Prioritization</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>Prioritization · pick the method, don't run them all</p>
+      <h1 class="ps-hero__oneliner" data-reveal>The selection table <em>is</em> the judgment — match the method to the decision, not to the backlog size.</h1>
+      <p class="ps-hero__sub" data-reveal>The arithmetic is canon the model already reproduces; the skill is choosing which one to run. Eight methods, each with what it's for, when not to reach for it, and the one calibration it quietly gets wrong.</p>
+
+      <!-- Signature diagram: the method board -->
+      <div class="ps-stage" data-reveal>
+        <div class="pz-board" data-stagger data-stagger="scale">
+          <div class="pz-tile"><span class="pz-tile__name">RICE</span><span class="pz-tile__f">R×I×C÷E</span><span class="pz-tile__use">50+ comparable items, reach data exists</span></div>
+          <div class="pz-tile"><span class="pz-tile__name">ICE</span><span class="pz-tile__f">Sean Ellis</span><span class="pz-tile__use">fast growth-experiment screening</span></div>
+          <div class="pz-tile"><span class="pz-tile__name">WSJF / CD3</span><span class="pz-tile__f">CoD ÷ duration</span><span class="pz-tile__use">portfolio sequencing, time-sensitive</span></div>
+          <div class="pz-tile"><span class="pz-tile__name">MoSCoW</span><span class="pz-tile__f">DSDM</span><span class="pz-tile__use">fixed-scope release, stakeholder alignment</span></div>
+          <div class="pz-tile"><span class="pz-tile__name">Kano</span><span class="pz-tile__f">Noriaki Kano</span><span class="pz-tile__use">delight vs. baseline features</span></div>
+          <div class="pz-tile"><span class="pz-tile__name">Opportunity</span><span class="pz-tile__f">Ulwick ODI</span><span class="pz-tile__use">JTBD, finding underserved needs</span></div>
+          <div class="pz-tile"><span class="pz-tile__name">LNO</span><span class="pz-tile__f">Doshi</span><span class="pz-tile__use">your own task triage, not features</span></div>
+          <div class="pz-tile"><span class="pz-tile__name">GEM</span><span class="pz-tile__f">G/E/M · Biddle</span><span class="pz-tile__use">balancing a portfolio across goals</span></div>
+        </div>
+        <p class="ps-stage__cap">Eight methods — the skill is picking the one the decision calls for.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3 ===== -->
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>The three moves that carry the judgment.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Match the method to the decision.</p>
+          <p class="ps-take__b">Not to the backlog size. The selection table is the judgment; the arithmetic is canon the model already reproduces.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">Kill anything under 50% confidence.</p>
+          <p class="ps-take__b">In RICE, confidence is an honest discount, not a fudge factor — below 50%, kill the item rather than rank it.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">Classify Type-1 vs Type-2 before speed.</p>
+          <p class="ps-take__b">Naive RICE inverts on interdependent items; switch to cost-of-delay / WSJF when the call is time-sensitive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8 METHODS ===== -->
+  <section class="ps-band ps-band--cream" id="methods" data-screen-label="Methods">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>The selection table</p>
+        <h2 class="ps-h2" data-reveal>Eight methods — use-when, don't, and the trap.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Match the method to the decision, not to the backlog size. <span class="m" style="font-family:var(--mono);font-size:13px;">~</span> numbers are directional rules of thumb.</p>
+      </div>
+
+      <div class="pz-grid" data-stagger>
+
+        <article class="pz-method">
+          <div class="pz-method__head"><h3 class="pz-method__name">RICE</h3><span class="pz-method__src">Intercom</span></div>
+          <p class="pz-method__f">Reach × Impact × Confidence ÷ Effort</p>
+          <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">50+ comparable items, reach data exists</span></div>
+          <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">items interdependent, or strategic bets</span></div>
+          <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">Confidence is an <b>honest discount</b>, not a fudge factor; Effort in the denominator quietly punishes big bets.</span></div>
+          <span class="pz-kill">kill anything &lt;50% confidence — don't rank it</span>
+          <span class="pz-scorer">RICE scorer →&nbsp;</span>
+        </article>
+
+        <article class="pz-method">
+          <div class="pz-method__head"><h3 class="pz-method__name">ICE</h3><span class="pz-method__src">Sean Ellis</span></div>
+          <p class="pz-method__f">Impact × Confidence × Ease</p>
+          <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">fast growth-experiment screening, early stage</span></div>
+          <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">you need defensible cross-team ranking</span></div>
+          <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">gut "Impact" inflates — <b>re-score after results land</b></span></div>
+        </article>
+
+        <article class="pz-method">
+          <div class="pz-method__head"><h3 class="pz-method__name">WSJF / CD3</h3><span class="pz-method__src">SAFe / Reinertsen</span></div>
+          <p class="pz-method__f">cost-of-delay ÷ duration</p>
+          <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">portfolio sequencing, time-sensitive</span></div>
+          <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">cost-of-delay is pure guess</span></div>
+          <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">decompose CoD into <b>User-Business Value + Time-Criticality + Risk-Reduction/Opportunity-Enablement</b>; the value is forcing that <em>conversation</em>, not the digit. Score the real top-5 backlog so the bet ranks vs actual alternatives; halving duration doubles CD3 (a buy/embed option can beat a slow build).</span></div>
+        </article>
+
+        <article class="pz-method">
+          <div class="pz-method__head"><h3 class="pz-method__name">MoSCoW</h3><span class="pz-method__src">DSDM</span></div>
+          <p class="pz-method__f">Must · Should · Could · Won't</p>
+          <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">fixed-scope release, stakeholder alignment</span></div>
+          <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">continuous prioritization</span></div>
+          <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">everything becomes "Must" — <b>cap Musts at ~60% of capacity</b></span></div>
+        </article>
+
+        <article class="pz-method">
+          <div class="pz-method__head"><h3 class="pz-method__name">Kano</h3><span class="pz-method__src">Noriaki Kano</span></div>
+          <p class="pz-method__f">basic · performance · delighter</p>
+          <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">categorizing delight vs. baseline features</span></div>
+          <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">no survey data</span></div>
+          <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">delighters decay into expected over time — <b>re-survey</b></span></div>
+        </article>
+
+        <article class="pz-method">
+          <div class="pz-method__head"><h3 class="pz-method__name">Opportunity scoring</h3><span class="pz-method__src">Ulwick ODI</span></div>
+          <p class="pz-method__f">importance + max(importance − satisfaction)</p>
+          <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">JTBD-aligned, finding underserved needs</span></div>
+          <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">no importance/satisfaction data</span></div>
+          <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v"><b>high-importance + high-satisfaction is a trap, not a target</b></span></div>
+        </article>
+
+        <article class="pz-method">
+          <div class="pz-method__head"><h3 class="pz-method__name">LNO</h3><span class="pz-method__src">Doshi</span></div>
+          <p class="pz-method__f">Leverage · Neutral · Overhead</p>
+          <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v"><em>your own</em> task triage, not features</span></div>
+          <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">team-level bets</span></div>
+          <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">match quality-of-effort to tier — <b>over-polishing N/O work is the real leak</b></span></div>
+        </article>
+
+        <article class="pz-method">
+          <div class="pz-method__head"><h3 class="pz-method__name">GEM</h3><span class="pz-method__src">Biddle</span></div>
+          <p class="pz-method__f">Growth / Engagement / Monetization</p>
+          <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">balancing a portfolio across goals</span></div>
+          <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">single-feature calls</span></div>
+          <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">one lens dominates by stage — <b>name which, on purpose</b></span></div>
+        </article>
+
+      </div>
+
+      <!-- Watch-outs -->
+      <div class="ps-trap" style="margin-top:34px;" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
+        <div>
+          <p class="ps-trap__label">Watch-outs</p>
+          <p class="ps-trap__body">Naive RICE <b>inverts</b> on interdependent items (and where reach/effort are mostly noise) — switch to <b>cost-of-delay / WSJF</b> when the call is time-sensitive, and classify <b>Type-1 (irreversible) vs Type-2 (reversible)</b> <em>before</em> deciding speed. <b>Recency/capital calibration:</b> monetization timing differs in cheap- vs tight-capital eras — a "grow now, monetize later" default is a recency artifact, not a law.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRE-MORTEM ===== -->
+  <section class="ps-band ps-band--dark" id="premortem" data-screen-label="Pre-mortem">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Pre-mortem · Klein; Doshi in PM</p>
+        <h2 class="ps-h2" data-reveal>Before any Type-1 bet, imagine it failed.</h2>
+      </div>
+      <div class="pz-mortem" data-reveal>
+        <p class="pz-mortem__q">"It's 6 months out, this failed — why?"</p>
+        <ol class="pz-mortem__steps">
+          <li><b>Written-first responses</b> — everyone writes before anyone speaks, which kills groupthink.</li>
+          <li><b>Mitigate the top few</b> surfaced failure modes.</li>
+          <li><b>Trigger = irreversibility</b>, not every sprint.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO ===== -->
+  <section class="ps-band ps-band--cream" id="portfolio" data-screen-label="Portfolio">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Portfolio mode · leaders</p>
+        <h2 class="ps-h2" data-reveal>Above the backlog, you allocate — you don't rank.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Set strategic buckets with %-capacity <em>before</em> scoring, rank within each bucket, and ring-fence the small-bet bucket from the urgent-core default. CPO work shifts from prioritizing features to allocating capacity across horizons (Perri).</p>
+      </div>
+
+      <div class="pz-buckets" data-reveal style="margin-bottom:14px;">
+        <div class="pz-bucket pz-bucket--core"><span class="pz-bucket__k">Bucket</span><span class="pz-bucket__t">Core</span><span class="pz-bucket__b">the run-the-business default</span></div>
+        <div class="pz-bucket pz-bucket--growth"><span class="pz-bucket__k">Bucket</span><span class="pz-bucket__t">Growth</span><span class="pz-bucket__b">scale what's working</span></div>
+        <div class="pz-bucket pz-bucket--bets"><span class="pz-bucket__k">Bucket · ring-fenced</span><span class="pz-bucket__t">New-bets</span><span class="pz-bucket__b">protected from the urgent core</span></div>
+      </div>
+      <p class="ps-body" style="margin:0 0 40px;"><span class="ps-chip ps-chip--directional">bucket %s directional · illustrative split</span> &nbsp;Strategic Buckets (Cooper): core / growth / new-bets.</p>
+
+      <div class="ps-sechead" style="margin-bottom:24px;">
+        <p class="ps-eyebrow" data-reveal>Aggregate Project Plan · Wheelwright &amp; Clark, HBR 1992</p>
+        <h2 class="ps-h2" data-reveal>Manage the project <em>set</em>, not each project.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The origin of the platform/derivative/breakthrough vocabulary: classify every dev project by <b>product change × process change</b> into five types, set a desired type-mix % against capacity, and hold a capacity cushion.</p>
+      </div>
+
+      <div class="pz-types" data-stagger data-stagger="scale" style="margin-bottom:22px;">
+        <div class="pz-type"><p class="pz-type__t">Derivative</p><p class="pz-type__b">small change to an existing product/process</p></div>
+        <div class="pz-type"><p class="pz-type__t">Platform</p><p class="pz-type__b">the shared base later variants build on</p></div>
+        <div class="pz-type"><p class="pz-type__t">Breakthrough</p><p class="pz-type__b">new product and new process</p></div>
+        <div class="pz-type"><p class="pz-type__t">R&amp;D</p><p class="pz-type__b">create the know-how that feeds the others</p></div>
+        <div class="pz-type"><p class="pz-type__t">Partnership</p><p class="pz-type__b">delivered with or through another party</p></div>
+      </div>
+
+      <div class="ps-trap" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">i</span>
+        <div>
+          <p class="ps-trap__label">Hold a capacity cushion</p>
+          <p class="ps-trap__body"><b>Don't commit 100%</b> — slack absorbs crises; over-commitment is what causes cascading delays. Mature market → weight platforms; growth → weight breakthroughs; <b>revisit every 6-12 months</b>. Distinct from Cooper buckets (fund by horizon) and RICE (score single projects) — APP sets the mix, the capacity math, and the multi-year sequence.</p>
+          <span class="ps-chip ps-chip--directional" style="margin-top:12px;">8-step method, mix math, sequencing → PRO: strategy</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../heuristics/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
+          <p class="ps-rel__desc">Opportunity cost and reversibility are the heuristics behind method choice — and the pre-mortem is the ritual the one-way door earns.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../strategy/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Strategy</p>
+          <p class="ps-rel__desc">Portfolio mode is where prioritization meets strategy: Strategic Buckets and the Aggregate Project Plan set the mix each bet competes within.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../discovery/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Discovery</p>
+          <p class="ps-rel__desc">Opportunity scoring is JTBD-aligned; the underserved needs it ranks come out of the Opportunity Solution Tree.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
