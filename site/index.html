@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-skill site v2 — preview</title>
+<meta name="description" content="Work-in-progress preview of the product-skill field guide v2: hand-built static pages carrying the current brand.">
+<meta name="theme-color" content="#16130e">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d97757'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<main id="main">
+  <section class="ps-band ps-band--dark ps-band--tight">
+    <div class="ps-inner">
+      <div style="display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(217,119,87,.4);border-radius:40px;padding:5px 13px;margin-bottom:24px;">
+        <span style="width:7px;height:7px;border-radius:50%;background:var(--accent);"></span>v2 preview · work in progress
+      </div>
+      <h1 class="ps-hero__oneliner">The field guide, rebuilt page by page.</h1>
+      <p class="ps-hero__sub">A temporary index for the hand-built v2 pages. These carry the current brand — Newsreader / Hanken Grotesk / Space Mono, terracotta on warm cream — as plain, view-source-friendly static HTML. Phase 1 ships the design system plus two proof pages.</p>
+    </div>
+  </section>
+
+  <section class="ps-band ps-band--cream">
+    <div class="ps-inner">
+      <p class="ps-eyebrow">Proof pages · built end-to-end</p>
+      <div class="ps-related" style="margin-bottom:44px;">
+        <a class="ps-rel" href="guide/calibration/index.html">
+          <span class="ps-rel__kick">Field Guide · Calibration</span>
+          <p class="ps-rel__name">Industry calibration &amp; base rates</p>
+          <p class="ps-rel__desc">8 sector cards with regulatory gates + directional base-rate tiles. The biggest coverage gap in the current site.</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
+        <a class="ps-rel" href="guide/heuristics/index.html">
+          <span class="ps-rel__kick">Field Guide · Decision-making</span>
+          <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
+          <p class="ps-rel__desc">Heuristic card grid + the 13 tell-and-fix anti-pattern wall (Classic 8 + AI-era 5).</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
+        <a class="ps-rel" href="guide/index.html">
+          <span class="ps-rel__kick">Field Guide · hub</span>
+          <p class="ps-rel__name">Guide hub (placeholder)</p>
+          <p class="ps-rel__desc">Stub hub linking the built pages and the sections still to come.</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
+      </div>
+      <p class="ps-body ps-measure">Design system lives in <code style="font-family:var(--mono);font-size:13px;">assets/site.css</code> and <code style="font-family:var(--mono);font-size:13px;">assets/site.js</code>. All content renders without JavaScript; GSAP only enhances.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from SKILL.md v4.2 · CC BY-SA 4.0</p>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

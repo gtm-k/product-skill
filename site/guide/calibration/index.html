@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industry calibration & base rates — product-skill field guide</title>
+<meta name="description" content="Per-sector product defaults for B2B SaaS, B2C, fintech, healthcare, marketplace, platform/API, hardware and AI/ML — with the regulatory gates each one carries, plus directional base rates. Don't apply startup advice to a regulated enterprise.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Industry calibration & base rates — product-skill">
+<meta property="og:description" content="Eight sectors, eight sets of defaults. Detect the reader's sector before you answer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23d97757'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Start</span>
+      <a class="ps-door" href="../index.html" aria-current="page">Field Guide</a>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">PRO</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Templates</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Tools</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Reference</span>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search (stub) ===== -->
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <button class="ps-rail__item" data-target="Overview" type="button"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></button>
+  <button class="ps-rail__item" data-target="Core moves" type="button"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></button>
+  <button class="ps-rail__item" data-target="Sectors" type="button"><span class="ps-rail__label">8 sectors</span><span class="ps-rail__dot"></span></button>
+  <button class="ps-rail__item" data-target="Base rates" type="button"><span class="ps-rail__label">Base rates</span><span class="ps-rail__dot"></span></button>
+  <button class="ps-rail__item" data-target="Related" type="button"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></button>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — canonical one-liner + switchboard ===== -->
+  <section class="ps-band ps-band--dark" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">Field Guide</a><span class="ps-crumb__sep">/</span>
+        <span>Industry calibration</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--disc-calibration);"></span>Calibration</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>Seniority &amp; Industry Calibration</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Detect the reader's sector <em>before</em> you answer — startup advice applied to a regulated enterprise is confident, and wrong.</h1>
+      <p class="ps-hero__sub" data-reveal>Pick the user's sector, adapt the defaults, and don't carry one industry's playbook into another. The gates below are load-bearing, not footnotes.</p>
+
+      <!-- Signature diagram: the switchboard -->
+      <div class="ps-stage" data-reveal>
+        <div class="ps-switch">
+          <div class="ps-switch__q">
+            <p class="ps-kicker">Same question</p>
+            <p>&ldquo;What's the right default here?&rdquo;</p>
+            <span class="ps-chip ps-chip--moderate" style="margin-top:14px;">
+              <span class="ps-chip__meter"><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span><span class="ps-chip__seg"></span><span class="ps-chip__seg"></span></span>
+              8 answers
+            </span>
+          </div>
+          <div class="ps-switch__list" data-stagger>
+            <div class="ps-switch__row"><span class="ps-switch__sector">B2B SaaS</span><span class="ps-switch__ans"><b>NRR</b> as North Star; multi-persona buy, land-and-expand</span></div>
+            <div class="ps-switch__row"><span class="ps-switch__sector">B2C</span><span class="ps-switch__ans"><b>Habit &amp; retention</b>; viral loops, network effects</span></div>
+            <div class="ps-switch__row"><span class="ps-switch__sector">Fintech</span><span class="ps-switch__ans"><b>Compliance-by-design</b>; volume metric only behind Ring-1 floors</span></div>
+            <div class="ps-switch__row"><span class="ps-switch__sector">Healthcare</span><span class="ps-switch__ans"><b>Patient outcomes</b> + clinical-workflow fit, not usage</span></div>
+            <div class="ps-switch__row"><span class="ps-switch__sector">Marketplace</span><span class="ps-switch__ans"><b>Two North Stars</b> — supply &amp; demand; liquidity first</span></div>
+            <div class="ps-switch__row"><span class="ps-switch__sector">Platform / API</span><span class="ps-switch__ans"><b>DevEx &amp; contract stability</b> — breaking changes are forever</span></div>
+            <div class="ps-switch__row"><span class="ps-switch__sector">Hardware + SW</span><span class="ps-switch__ans"><b>Higher discovery bar</b> — releases you can't recall</span></div>
+            <div class="ps-switch__row"><span class="ps-switch__sector">AI / ML</span><span class="ps-switch__ans"><b>Evals-as-QA</b> owns quality; fairness is a guardrail</span></div>
+          </div>
+        </div>
+        <p class="ps-stage__cap">Pick the user's sector, then adapt — don't apply startup advice to enterprise.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3: the calibration moves that matter most ===== -->
+  <section class="ps-band ps-band--cream2" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>The three calibration moves that matter most.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Detect the sector first.</p>
+          <p class="ps-take__b">Before recommending anything, name the user's industry and adapt to its defaults. The most expensive error is a fluent answer aimed at the wrong sector.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">Low reversibility means Type-1 rigor.</p>
+          <p class="ps-take__b">In fintech and healthcare, decisions are one-way doors: staged approvals, pre-mortems, and Compliance in the room — gating, not advisory.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">A volume metric needs quality floors.</p>
+          <p class="ps-take__b">Marketplace liquidity and fintech circuit-breakers exist so a raw-volume North Star can't be gamed against the customer. Ship the floor with the metric.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== THE 8 SECTORS ===== -->
+  <section class="ps-band ps-band--cream" data-screen-label="Sectors">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Per-sector defaults</p>
+        <h2 class="ps-h2" data-reveal>Eight sectors. Eight sets of defaults.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Each card carries what to emphasize and — where it applies — the regulatory gate that changes how you ship. Pick the user's; don't apply startup advice to enterprise.</p>
+      </div>
+
+      <div class="ps-grid" data-stagger data-stagger="scale">
+
+        <!-- B2B SaaS -->
+        <article class="ps-sector">
+          <div class="ps-sector__head">
+            <span class="ps-sector__glyph" style="background:#d97757;">B2B</span>
+            <h3 class="ps-sector__name">B2B SaaS</h3>
+          </div>
+          <p class="ps-sector__tag">Multi-persona · land-and-expand</p>
+          <ul class="ps-checklist">
+            <li>Multi-persona buy — <b>buyer / user / admin</b> each need a reason</li>
+            <li>Land-and-expand motion; watch implementation &amp; onboarding cost</li>
+            <li><b>NRR as North Star</b> — net revenue retention over raw signups</li>
+          </ul>
+        </article>
+
+        <!-- B2C consumer -->
+        <article class="ps-sector">
+          <div class="ps-sector__head">
+            <span class="ps-sector__glyph" style="background:#c99a3a;">B2C</span>
+            <h3 class="ps-sector__name">B2C consumer</h3>
+          </div>
+          <p class="ps-sector__tag">Habit · network effects</p>
+          <ul class="ps-checklist">
+            <li>Viral loops and <b>habit formation</b> drive growth</li>
+            <li>Engagement / retention and emotional design</li>
+            <li>Network effects and freemium conversion</li>
+          </ul>
+        </article>
+
+        <!-- Fintech / regulated -->
+        <article class="ps-sector">
+          <div class="ps-sector__head">
+            <span class="ps-sector__glyph" style="background:#a8442c;">FIN</span>
+            <h3 class="ps-sector__name">Fintech / regulated</h3>
+          </div>
+          <p class="ps-sector__tag">Compliance-by-design · low reversibility</p>
+          <ul class="ps-checklist">
+            <li>Compliance-by-design, audit trails, trust/security as features</li>
+            <li>Low reversibility &rarr; <b>Type-1 rigor</b> + staged approvals</li>
+            <li>Distinct <b>underwriting / actuarial / risk-management</b> lens — not the same as compliance</li>
+          </ul>
+          <div class="ps-reg">
+            <p class="ps-reg__label">Regulatory</p>
+            <p>For ML credit/risk: <b>model-risk governance</b> — drift, override rates, explainability, valid <b>adverse-action reason codes</b>; ship <b>adverse-action notices on time under ECOA / Reg B</b>.</p>
+            <p><b>Capital / liquidity &amp; reserve-adequacy guardrails</b> for balance/credit-holders. A volume NSM is defensible only if quality sits in <b>circuit-breaker (Ring-1) floors</b> derived via a Doshi pre-mortem with Compliance in the room.</p>
+            <p>Intl: <b>PSD2 / SCA</b>, FCA safeguarding <b>+ Consumer Duty</b>, GDPR / data-privacy, local AML.</p>
+          </div>
+        </article>
+
+        <!-- Healthcare -->
+        <article class="ps-sector">
+          <div class="ps-sector__head">
+            <span class="ps-sector__glyph" style="background:#2f6f5e;">HLT</span>
+            <h3 class="ps-sector__name">Healthcare</h3>
+          </div>
+          <p class="ps-sector__tag">Patient outcomes · clinical safety</p>
+          <ul class="ps-checklist">
+            <li>Patient outcomes, clinical-workflow fit, <b>HIPAA / FDA</b></li>
+            <li><b>IRB / clinical-study design</b> is a multi-month long-pole — budget it</li>
+            <li>Human-in-loop fallback, always</li>
+          </ul>
+          <div class="ps-reg">
+            <p class="ps-reg__label">Regulatory</p>
+            <p>The <b>21st Century Cures Act CDS carve-out</b> decides clinical-decision-support vs FDA SaMD. Sign <b>BAAs with every subprocessor</b>; PHI minimization + encryption in transit/at rest + access-control &amp; audit logging.</p>
+            <p><b>FHIR / HL7 / SMART-on-FHIR</b> interoperability is both a buyer requirement and a moat; distribution via EHR app-markets (<b>Epic App Orchard</b>) can substitute partner trust for your own evidence cycle.</p>
+            <p>Named <b>clinical safety governance</b> — CMO/CMIO sign-off + change-control so velocity doesn't outrun safety.</p>
+          </div>
+        </article>
+
+        <!-- E-comm / marketplace -->
+        <article class="ps-sector">
+          <div class="ps-sector__head">
+            <span class="ps-sector__glyph" style="background:#3b5bdb;">MKT</span>
+            <h3 class="ps-sector__name">E-comm / marketplace</h3>
+          </div>
+          <p class="ps-sector__tag">Liquidity first · two-sided</p>
+          <ul class="ps-checklist">
+            <li>Value is bounded by the short side — <b class="m">min(supply, demand)</b></li>
+            <li><b>Two North Stars</b> (supply + demand); GMV / take-rate</li>
+            <li>Two-sided trust &amp; safety; search quality</li>
+          </ul>
+          <div class="ps-reg" style="border-left-color:#3b5bdb;background:rgba(59,91,219,.07);">
+            <p class="ps-reg__label" style="color:#2f47a8;"><span style="background:#3b5bdb;">i</span>Liquidity diagnostic</p>
+            <p>Diagnose the binding side via <b>fill rate / seller utilization / time-to-match / zero-result-search %</b>. Instrument per-segment liquidity <b>before scoring (Wave 0)</b>, then sequence to the constraint (Theory of Constraints).</p>
+          </div>
+        </article>
+
+        <!-- Platform / API -->
+        <article class="ps-sector">
+          <div class="ps-sector__head">
+            <span class="ps-sector__glyph" style="background:#7c3aed;">API</span>
+            <h3 class="ps-sector__name">Platform / API</h3>
+          </div>
+          <p class="ps-sector__tag">DevEx · contract stability</p>
+          <ul class="ps-checklist">
+            <li>DevEx and <b>API / contract stability</b> — breaking changes are forever</li>
+            <li>Ecosystem health; docs-as-product</li>
+            <li>Partner economics</li>
+          </ul>
+        </article>
+
+        <!-- Hardware + SW -->
+        <article class="ps-sector">
+          <div class="ps-sector__head">
+            <span class="ps-sector__glyph" style="background:#56503f;">HW</span>
+            <h3 class="ps-sector__name">Hardware + SW</h3>
+          </div>
+          <p class="ps-sector__tag">Long cycles · can't recall</p>
+          <ul class="ps-checklist">
+            <li>Long cycles; manufacturing / firmware constraints</li>
+            <li>Releases you can't recall &rarr; <b>higher discovery bar before commit</b></li>
+          </ul>
+        </article>
+
+        <!-- AI / ML -->
+        <article class="ps-sector">
+          <div class="ps-sector__head">
+            <span class="ps-sector__glyph" style="background:#16130e;">AI</span>
+            <h3 class="ps-sector__name">AI / ML</h3>
+          </div>
+          <p class="ps-sector__tag">Evals-as-QA · responsible-AI</p>
+          <ul class="ps-checklist">
+            <li>Evals-as-QA owns quality; test Model-Capability first on a golden set</li>
+            <li>Non-determinism, cost-per-call envelope, weekly failure-mode review</li>
+            <li>Data flywheel = product design</li>
+          </ul>
+          <div class="ps-reg" style="border-left-color:#7c3aed;background:rgba(124,58,237,.07);">
+            <p class="ps-reg__label" style="color:#5b23b8;"><span style="background:#7c3aed;">✓</span>Responsible-AI pass</p>
+            <p><b>Model-metric literacy</b> — precision / recall / F1 / ROC-AUC, basic MLOps — plus bias detection, fairness across segments, explainability (xAI), human-in-loop for high-stakes. <b>Fairness is a guardrail metric, not a launch afterthought.</b></p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Calibration-trap callout -->
+      <div class="ps-trap" style="margin-top:34px;" data-reveal>
+        <span class="ps-trap__icon">!</span>
+        <div>
+          <p class="ps-trap__label">Calibration trap</p>
+          <p class="ps-trap__body">In regulated sectors a raw-volume North Star (transactions, originations, GMV) reads as momentum but can be gamed against the customer. It's defensible <b>only</b> when quality lives in circuit-breaker floors — Ring-1 in fintech, the short-side liquidity metric in marketplaces — set <b>before</b> the metric ships, not after an incident.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BASE RATES ===== -->
+  <section class="ps-band ps-band--dark" data-screen-label="Base rates">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Base rates</p>
+        <h2 class="ps-h2" data-reveal>Three numbers that anchor realism.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Directional priors, not targets — each is point-in-time. Cite them to calibrate expectations, then verify the current figure before you lean on it.</p>
+      </div>
+      <div class="ps-stats" data-stagger>
+        <div class="ps-stat">
+          <span class="ps-stat__fig">~80%</span>
+          <p class="ps-stat__label">of shipped features are <b>rarely used</b> &rarr; optimize adoption, not output count.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span class="ps-stat__src">Pendo</span>
+            <span class="ps-chip ps-chip--directional">Directional · verify current</span>
+          </div>
+        </div>
+        <div class="ps-stat">
+          <span class="ps-stat__fig">~80 / 5</span>
+          <p class="ps-stat__label">GenAI: <b>~80% adopt</b> but <b>~5% see EBIT/P&amp;L impact</b> &rarr; judgment is the scarce input.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span class="ps-stat__src">McKinsey / BCG</span>
+            <span class="ps-chip ps-chip--directional">Directional · verify current</span>
+          </div>
+        </div>
+        <div class="ps-stat">
+          <span class="ps-stat__fig">~5%</span>
+          <p class="ps-stat__label">of large orgs hit <b>target time-to-market</b> at 40+ PMs &rarr; scale erodes speed by default.</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <span class="ps-stat__src">McKinsey</span>
+            <span class="ps-chip ps-chip--directional">Directional · verify current</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../heuristics/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
+          <p class="ps-rel__desc">Reversibility (Type-1/Type-2) is the rigor dial the regulated sectors turn up. The anti-pattern wall shows the traps that survive any industry.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <span class="ps-rel ps-rel--soon">
+          <span class="ps-rel__kick">Field Guide · soon</span>
+          <p class="ps-rel__name">Seniority calibration</p>
+          <p class="ps-rel__desc">The other half of calibration: match the output altitude to the reader's level (Evans' Ask &rarr; Suggest &rarr; Just-Do-It), not just their sector.</p>
+          <span class="ps-rel__arrow">In progress</span>
+        </span>
+        <span class="ps-rel ps-rel--soon">
+          <span class="ps-rel__kick">Field Guide · soon</span>
+          <p class="ps-rel__name">Growth &amp; experimentation</p>
+          <p class="ps-rel__desc">Where fintech and healthcare compliance gates constrain what experiments you can even run — the calibration story continued.</p>
+          <span class="ps-rel__arrow">In progress</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
