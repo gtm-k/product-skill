@@ -51,6 +51,8 @@
 .tp-item { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--ink-600); }
 .ps-band--dark .tp-item { color: var(--on-dark-70); }
 .tp-item__n { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.ps-band--dark .tp-item__n { color: var(--accent-on-dark); }
+.ps-band--dark .tp-card__src { color: var(--on-dark-70); }
 .tp-item b { color: var(--ink-800); }
 .ps-band--dark .tp-item b { color: var(--on-dark); }
 .tp-note { margin-top: 14px; border-left: 2px solid var(--accent); background: rgba(124,58,237,.06); border-radius: 0 4px 4px 0; padding: 11px 14px; font-size: 13px; line-height: 1.5; color: var(--ink-600); }
@@ -110,7 +112,7 @@
   <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
     <div class="ps-inner">
       <div class="ps-crumb">
-        <a href="../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">product-skill</a><span class="ps-crumb__sep" aria-hidden="true">/</span>
         <span>Templates</span>
         <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#56503f;"></span>Fill-in skeletons</span>
       </div>
@@ -408,7 +410,7 @@
 
 > Regulated/sensitive features: spec regulated-content handling — masking, audit logging, sensitive-data-on-shared-screen rules.
 > Multi-context calibration: B2C leans habit-formation hooks; early-stage PRDs over-scope by default; don't over-build v1 to match Slack/Linear's mature surface.
-> Scoping (Milestones §10): dollarize Cost of Delay as $/month AND recurring LTV impact, then ship the narrowest slice first (one IdP before SAML + OIDC + SCIM sprawl).
+> Scoping (Milestones §10): dollarize Cost of Delay as $/month AND recurring LTV impact, then ship the narrowest slice first (one IdP before a SAML + OIDC + SCIM + directory-sync sprawl).
 </script>
 <script type="text/plain" id="md-ai-prd">
 # AI-Codegen PRD — [Feature name]
