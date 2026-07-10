@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTM — Positioning, Launch & Enterprise Sales — product-skill field guide</title>
+<meta name="description" content="Derive positioning deliberately through Dunford's 5 ordered components, stress-test with DHM and a three-part validation battery, pick one of three market frames, launch as risk-reduction (valuable / adoptable / viable), and run the enterprise PM/Marketing/Sales split.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GTM — Positioning, Launch & Enterprise Sales — product-skill">
+<meta property="og:description" content="Derive positioning in order. The enemy is indecision, not a rival. Launch is risk reduction, not a date.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+/* ===== page-local: gtm signatures (gt- prefix) ===== */
+/* 5-component derivation chain */
+.gt-chain { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; align-items: stretch; }
+.gt-link { position: relative; padding-right: 22px; }
+.gt-link:last-child { padding-right: 0; }
+.gt-node {
+  height: 100%; border: 1px solid var(--hair-dark); border-radius: 9px; padding: 16px 14px;
+  background: rgba(240,235,224,.03);
+}
+.gt-link--1 .gt-node { background: rgba(124,58,237,.1); border-color: rgba(124,58,237,.4); }
+.gt-node__n { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--accent-on-dark); }
+.gt-node__t { font-family: var(--serif); font-size: clamp(15px,1.7vw,19px); line-height: 1.12; color: var(--on-dark); margin: 6px 0 6px; }
+.gt-node__d { font-size: 11.5px; line-height: 1.4; color: var(--on-dark-70); margin: 0; }
+.gt-link::after {
+  content: "\2192"; position: absolute; right: 3px; top: 50%; transform: translateY(-50%);
+  font-family: var(--mono); font-size: 16px; color: var(--accent-on-dark);
+}
+.gt-link:last-child::after { content: none; }
+@media (max-width: 760px) {
+  .gt-chain { grid-template-columns: 1fr; gap: 10px; }
+  .gt-link { padding-right: 0; padding-bottom: 22px; }
+  .gt-link:last-child { padding-bottom: 0; }
+  .gt-link::after { right: 50%; top: auto; bottom: 2px; transform: translateX(50%) rotate(90deg); }
+}
+
+/* Moore one-liner template */
+.gt-moore {
+  border: 1px solid var(--hair); border-radius: var(--radius); background: var(--paper);
+  padding: 22px 24px; font-family: var(--mono); font-size: clamp(14px,1.9vw,16px); line-height: 1.9; color: var(--ink-800);
+}
+.gt-slot { color: var(--accent-deep); background: rgba(124,58,237,.1); border-radius: 4px; padding: 1px 6px; }
+
+/* launch 3-phase timeline */
+.gt-phases { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.gt-phase { border: 1px solid var(--hair); border-radius: var(--radius); background: var(--cream-card); padding: 18px 18px; border-top: 4px solid var(--accent); }
+.gt-phase--launch { border-top-color: var(--fix); }
+.gt-phase__lab { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 4px; }
+.gt-phase--launch .gt-phase__lab { color: var(--fix); }
+.gt-phase__wk { font-family: var(--serif); font-size: 20px; color: var(--ink-800); margin: 0 0 8px; }
+.gt-phase__b { font-size: 13px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+@media (max-width: 720px) { .gt-phases { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Start</span>
+      <a class="ps-door" href="../index.html" aria-current="page">Field Guide</a>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">PRO</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Templates</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Tools</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Reference</span>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search (stub) ===== -->
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#positioning" data-target="Positioning"><span class="ps-rail__label">Positioning</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#frames" data-target="Frames"><span class="ps-rail__label">Market frames</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#launch" data-target="Launch"><span class="ps-rail__label">Launch</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#enterprise" data-target="Enterprise"><span class="ps-rail__label">Enterprise</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — 5-component derivation chain ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">Field Guide</a><span class="ps-crumb__sep">/</span>
+        <span>GTM</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#d97757;"></span>Go-to-market</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>Positioning · Launch · Enterprise sales</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Positioning is an accident of history unless you <em>derive</em> it — five components, in order, each feeding the next.</h1>
+      <p class="ps-hero__sub" data-reveal>Default positioning happens to you; deliberate positioning is built. Start from what the customer uses if you don't exist — including doing nothing — and work forward to the category that makes your value obvious.</p>
+
+      <!-- Signature diagram: the 5-component derivation chain -->
+      <div class="ps-stage" data-reveal>
+        <div class="gt-chain" data-stagger data-stagger="left">
+          <div class="gt-link gt-link--1">
+            <div class="gt-node"><span class="gt-node__n">01</span><p class="gt-node__t">Competitive alternatives</p><p class="gt-node__d">What the customer uses if you don't exist. Include "do nothing" — usually your #1 competitor.</p></div>
+          </div>
+          <div class="gt-link">
+            <div class="gt-node"><span class="gt-node__n">02</span><p class="gt-node__t">Unique attributes</p><p class="gt-node__d">Capabilities only you have vs. those alternatives.</p></div>
+          </div>
+          <div class="gt-link">
+            <div class="gt-node"><span class="gt-node__n">03</span><p class="gt-node__t">Value</p><p class="gt-node__d">What those attributes let the customer <em>do</em> — reach it with the "so what?" test.</p></div>
+          </div>
+          <div class="gt-link">
+            <div class="gt-node"><span class="gt-node__n">04</span><p class="gt-node__t">Target market</p><p class="gt-node__d">The segment that cares <em>most</em> — best-fit, not all-addressable.</p></div>
+          </div>
+          <div class="gt-link">
+            <div class="gt-node"><span class="gt-node__n">05</span><p class="gt-node__t">Market category</p><p class="gt-node__d">The frame of reference that makes the value obvious.</p></div>
+          </div>
+        </div>
+        <p class="ps-stage__cap">Dunford, <em>Obviously Awesome</em> · derive the 5 components in order</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3 ===== -->
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>The three moves that carry go-to-market.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Derive positioning in order.</p>
+          <p class="ps-take__b">Competitive alternatives (incl. "do nothing") → unique attributes → value → target market → market category. Each component feeds the next; you can't skip to the category.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">The enemy is indecision, not a rival.</p>
+          <p class="ps-take__b">40–60% of B2B deals end in no-decision (JOLT — Dixon &amp; McKenna, not Dunford). Judge the indecision, recommend, limit options, take risk off the table.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">Launch is risk reduction, not a date.</p>
+          <p class="ps-take__b">Prove it's valuable, adoptable and viable before committing. Any one unproven → the launch is theater, however coordinated the press hit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POSITIONING ===== -->
+  <section class="ps-band ps-band--cream" id="positioning" data-screen-label="Positioning">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Positioning · Dunford (Obviously Awesome)</p>
+        <h2 class="ps-h2" data-reveal>Stress-test the attributes, then validate the statement.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Reach <b>Value</b> with the "so what?" test: ask "so what?" of each attribute until you land on a value worth paying for. Then check the differentiator holds and the statement survives a real customer.</p>
+      </div>
+
+      <div class="ps-grid" data-stagger style="margin-bottom:36px;">
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">DHM hard-to-copy test</h3><span class="ps-heur__src">Biddle</span></div>
+          <p class="ps-heur__body">A differentiator a rival can <b>copy next quarter is a feature, not positioning</b>. Frame the underlying need as a <b>JTBD job-story</b>.</p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">PLG / bottom-up nuance</h3><span class="ps-heur__src">canon</span></div>
+          <p class="ps-heur__body">When buyer ≠ user you may need <b>two positioning statements</b> — one for the end-user (adoption), one for the economic buyer (purchase).</p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Living hypothesis</h3><span class="ps-heur__src">contrarian</span></div>
+          <p class="ps-heur__body">Formal positioning can be <b>premature pre-PMF</b> — treat the statement as a living hypothesis to test in sales calls, not a fixed artifact.</p>
+        </article>
+      </div>
+
+      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Validation battery · three falsification tests</p>
+      <div class="ps-wall" data-stagger>
+        <article class="ps-tf">
+          <h3 class="ps-tf__name">Customer-mirror</h3>
+          <div class="ps-tf__split">
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Test</p><p class="ps-tf__text">Does a real customer describe the value the way you wrote it?</p></div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Pass</p><p class="ps-tf__text">Their words echo yours — the value lands unaided.</p></div>
+          </div>
+        </article>
+        <article class="ps-tf">
+          <h3 class="ps-tf__name">Substitutability</h3>
+          <div class="ps-tf__split">
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Test</p><p class="ps-tf__text">Swap your name for a competitor's — does the statement still read true?</p></div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Pass</p><p class="ps-tf__text">If it still reads true, it <b>isn't differentiated</b> — rewrite until only you can claim it.</p></div>
+          </div>
+        </article>
+        <article class="ps-tf">
+          <h3 class="ps-tf__name">Durability</h3>
+          <div class="ps-tf__split">
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Test</p><p class="ps-tf__text">Will it survive the next 2–3 competitor moves?</p></div>
+            <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Pass</p><p class="ps-tf__text">The claim holds even after rivals react — not a position you'll lose next release.</p></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="ps-trap" style="margin-top:30px;border-color:rgba(168,68,44,.4);background:rgba(168,68,44,.07);" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true" style="background:var(--tell);">!</span>
+        <div>
+          <p class="ps-trap__label" style="color:var(--tell);">Attribution warning · JOLT ≠ Dunford</p>
+          <p class="ps-trap__body">"40–60% of B2B deals end in no-decision" is the <b>JOLT Effect — Dixon &amp; McKenna, not Dunford.</b> The enemy is customer <b>indecision / FOMU</b> (fear of messing up), not a rival: <b>j</b>udge the indecision, <b>o</b>ffer a recommendation, <b>l</b>imit the options, <b>t</b>ake risk off the table. Position against the status quo, not only competitors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARKET FRAMES ===== -->
+  <section class="ps-band ps-band--cream2" id="frames" data-screen-label="Frames">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Pick the category · 3 market-frame strategies</p>
+        <h2 class="ps-h2" data-reveal>Choose the frame that makes your value obvious.</h2>
+      </div>
+      <div class="ps-grid" data-stagger data-stagger="scale">
+        <article class="ps-sector">
+          <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#3b5bdb;">1</span><h3 class="ps-sector__name">Head-to-head</h3></div>
+          <p class="ps-sector__tag">Lowest ambiguity</p>
+          <ul class="ps-checklist"><li>Win an <b>existing market as defined</b> — compete on the terms buyers already understand.</li></ul>
+        </article>
+        <article class="ps-sector">
+          <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#c99a3a;">2</span><h3 class="ps-sector__name">Big-fish-small-pond</h3></div>
+          <p class="ps-sector__tag">Dominate a sub-segment</p>
+          <ul class="ps-checklist"><li>Sub-segment a market you <b>can dominate</b> rather than fighting the whole field.</li></ul>
+        </article>
+        <article class="ps-sector">
+          <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#a8442c;">3</span><h3 class="ps-sector__name">Create-a-new-game</h3></div>
+          <p class="ps-sector__tag">Highest cost</p>
+          <ul class="ps-checklist"><li>New category — <b>highest cost; you must build the demand</b> yourself.</li></ul>
+        </article>
+      </div>
+
+      <div class="ps-trap" style="margin-top:30px;" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">&#9660;</span>
+        <div>
+          <p class="ps-trap__label">Sell what's on the truck</p>
+          <p class="ps-trap__body">Position the product you ship <b>today</b>, not the roadmap. AI capability is increasingly <b>table stakes</b>; in positioning, ignore future/competitor moves and frame on shipped value — address them on the roadmap, not in the pitch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LAUNCH ===== -->
+  <section class="ps-band ps-band--dark" id="launch" data-screen-label="Launch">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Launch · Perri</p>
+        <h2 class="ps-h2" data-reveal>De-risk on three questions before committing.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Is it <b>valuable</b> (solves a real problem), <b>adoptable</b> (users find it and succeed with it), <b>viable</b> (you can support and sustain it)? Any one unproven → the launch is theater.</p>
+      </div>
+
+      <div class="ps-grid" data-stagger style="margin-bottom:34px;">
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Feature-flag a subset first</h3><span class="ps-heur__src">Perri</span></div>
+          <p class="ps-heur__body">Release behind a flag to a small cohort, watch real failure modes, then widen. <b>No big-bang.</b></p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Cohesive bundle</h3><span class="ps-heur__src">Perri</span></div>
+          <p class="ps-heur__body">Ship related changes as <b>one coherent story</b>, not a dribble of half-features — the launch should land as a narrative, not noise.</p>
+        </article>
+      </div>
+
+      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:14px;">Cadence · directional</p>
+      <div class="gt-phases" data-stagger data-stagger="left">
+        <div class="gt-phase">
+          <p class="gt-phase__lab">Pre</p>
+          <p class="gt-phase__wk">~8–12 wk</p>
+          <p class="gt-phase__b">Beta, enablement, pricing + positioning locked, success metrics defined.</p>
+        </div>
+        <div class="gt-phase gt-phase--launch">
+          <p class="gt-phase__lab">Launch</p>
+          <p class="gt-phase__wk">The moment</p>
+          <p class="gt-phase__b">Coordinated product / mktg / sales / support; internal + external comms.</p>
+        </div>
+        <div class="gt-phase">
+          <p class="gt-phase__lab">Post</p>
+          <p class="gt-phase__wk">~4–8 wk</p>
+          <p class="gt-phase__b">Adoption metrics, iterate, retro.</p>
+        </div>
+      </div>
+
+      <div class="ps-trap" style="margin-top:28px;" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
+        <div>
+          <p class="ps-trap__label">Optics-velocity trap</p>
+          <p class="ps-trap__body">Ship-count and launch velocity are <b>vanity</b>. A launch nobody adopts moved no outcome; measure <b>adoption and retained value</b>, not the press hit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ENTERPRISE / SALES ===== -->
+  <section class="ps-band ps-band--cream" id="enterprise" data-screen-label="Enterprise">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Enterprise / sales integration · B2B</p>
+        <h2 class="ps-h2" data-reveal>One statement, one roadmap gate, one ownership split.</h2>
+      </div>
+
+      <p class="ps-kicker" data-reveal style="margin-bottom:12px;">Moore positioning statement · the one-line output of the Dunford work</p>
+      <div class="gt-moore" data-reveal>
+        For <span class="gt-slot">[target]</span> who <span class="gt-slot">[need]</span>, <span class="gt-slot">[product]</span> is a <span class="gt-slot">[category]</span> that <span class="gt-slot">[benefit]</span>. Unlike <span class="gt-slot">[primary alternative]</span>, our product <span class="gt-slot">[differentiation]</span>.
+      </div>
+
+      <div class="ps-grid" data-stagger style="margin-top:34px;">
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Customer-committed roadmap</h3><span class="ps-heur__src">gate</span></div>
+          <p class="ps-heur__body">When sales promises a feature to close a deal, gate on <b>(1) strategy fit, (2) how many other customers need it, (3) true cost incl. maintenance</b> — separate "customer-funded" builds from the roadmap.</p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">SOC 2 = Opportunity-Enablement</h3><span class="ps-heur__src">WSJF</span></div>
+          <p class="ps-heur__body">Enterprise-readiness / security posture isn't just for the deal on the table — it's an <b>Opportunity-Enablement lever</b> that unblocks a whole future cohort. Weight it as <b>future revenue unlocked</b>, not one-off cost.</p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Deal-breaker escalation</h3><span class="ps-heur__src">script</span></div>
+          <p class="ps-heur__body">When the CRO escalates, make opportunity cost visible: <b>"Here's what we'd deprioritize to do this; want that trade?"</b> Score one-off-vs-generalizable × deal value vs. maintenance/opp-cost × reversibility → build / yes-with-conditions / no-with-alternative.</p>
+        </article>
+      </div>
+
+      <div class="ps-trap" style="margin-top:28px;" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">&#8644;</span>
+        <div>
+          <p class="ps-trap__label">Ownership split + monthly sync</p>
+          <p class="ps-trap__body"><b>PM owns positioning</b> (what it IS, for whom), <b>Marketing owns messaging</b> (how to say it), <b>Sales owns the narrative</b> (how to tell it in context) — keep all three aligned. Run a <b>monthly PM↔Sales sync</b>: Sales brings top-5 loss reasons + top-5 customer requests; PM shares upcoming releases + positioning guidance. This prevents drift.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../pricing/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Pricing &amp; monetization</p>
+          <p class="ps-rel__desc">Positioning decides who cares most; pricing decides what they'll pay. WTP evidence gates the spec, and the value ceiling comes straight from the alternatives you named here.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../calibration/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Industry calibration</p>
+          <p class="ps-rel__desc">B2B SaaS, marketplace and enterprise each move the GTM defaults — land-and-expand, two-sided liquidity, and the SOC 2 gate change how you launch.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <span class="ps-rel ps-rel--soon">
+          <span class="ps-rel__kick">PRO · in progress</span>
+          <p class="ps-rel__name">Positioning — the worked module</p>
+          <p class="ps-rel__desc">The full Dunford 5-component derivation worked end-to-end, the sales-pitch build, and keeping positioning alive in the org.</p>
+          <span class="ps-rel__arrow">In progress</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

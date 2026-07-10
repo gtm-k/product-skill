@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates — PRD, AI-codegen PRD, Strategy, OKR & Business Plan — product-skill</title>
+<meta name="description" content="Five fill-in skeletons you can copy as Markdown: the 10-section PRD with mandatory Non-Goals, the 6-block AI-codegen PRD (WHAT never HOW), the Strategy Blocks doc, the OKR template, and Aumayr's Product Business Plan spine. Pick one, fill it, lead with the decision.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Templates — PRD, AI-codegen PRD, Strategy, OKR & Business Plan">
+<meta property="og:description" content="Pick ONE, fill it, lead with the decision — not the structure. Copy any skeleton as Markdown.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* ===== page-local: templates (tp- prefix) ===== */
+/* hero PRD document skeleton — a paper sheet on the dark band */
+.tp-doc { background: var(--paper); border-radius: 8px; box-shadow: 0 18px 50px rgba(20,16,10,.4); padding: clamp(20px,3vw,32px); max-width: 640px; margin: 0 auto; }
+.tp-doc__kick { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 4px; }
+.tp-doc__title { font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--ink-900); margin: 0 0 8px; }
+.tp-sec { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--hair-soft); }
+.tp-sec__n { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.tp-sec__t { font-size: 14px; color: var(--ink-800); }
+.tp-sec__t small { color: var(--ink-400); }
+.tp-badge { font-family: var(--mono); font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--tell); border-radius: 20px; padding: 2px 8px; white-space: nowrap; }
+
+/* template skeleton cards */
+.tp-card { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); overflow: hidden; }
+.ps-band--dark .tp-card { background: #1c1913; border-color: var(--hair-dark); }
+.tp-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 20px 22px 14px; border-bottom: 1px solid var(--hair); }
+.ps-band--dark .tp-card__head { border-color: var(--hair-dark); }
+.tp-card__meta { min-width: 0; }
+.tp-card__name { font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--ink-800); margin: 0; }
+.ps-band--dark .tp-card__name { color: var(--on-dark); }
+.tp-card__src { font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--ink-400); margin: 4px 0 0; }
+.tp-copy {
+  flex-shrink: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .03em;
+  color: var(--accent-deep); background: rgba(124,58,237,.08); border: 1px solid rgba(124,58,237,.4);
+  border-radius: 7px; padding: 7px 12px; cursor: pointer; white-space: nowrap;
+  transition: background .18s ease, color .18s ease;
+}
+.tp-copy:hover { background: rgba(124,58,237,.16); color: var(--ink-900); }
+.ps-band--dark .tp-copy { color: var(--accent-on-dark); }
+.ps-band--dark .tp-copy:hover { color: var(--on-dark); }
+.tp-copy[data-copied="1"] { color: var(--fix); border-color: var(--fix); background: rgba(47,111,94,.1); }
+.tp-card__body { padding: 18px 22px 22px; }
+.tp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: sec; }
+.tp-item { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--ink-600); }
+.ps-band--dark .tp-item { color: var(--on-dark-70); }
+.tp-item__n { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.tp-item b { color: var(--ink-800); }
+.ps-band--dark .tp-item b { color: var(--on-dark); }
+.tp-note { margin-top: 14px; border-left: 2px solid var(--accent); background: rgba(124,58,237,.06); border-radius: 0 4px 4px 0; padding: 11px 14px; font-size: 13px; line-height: 1.5; color: var(--ink-600); }
+.ps-band--dark .tp-note { color: var(--on-dark-70); }
+.tp-note b { color: var(--ink-800); }
+.ps-band--dark .tp-note b { color: var(--on-dark); }
+.tp-note--mand { border-left-color: var(--tell); background: rgba(168,68,44,.06); }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Start</span>
+      <a class="ps-door" href="../guide/index.html">Field Guide</a>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">PRO</span>
+      <a class="ps-door" href="index.html" aria-current="page">Templates</a>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Tools</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Reference</span>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search (stub) ===== -->
+<div class="ps-search" data-search data-search-src="../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#prd" data-target="PRD"><span class="ps-rail__label">10-section PRD</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#ai-prd" data-target="AI PRD"><span class="ps-rail__label">AI-codegen PRD</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#strategy" data-target="Strategy"><span class="ps-rail__label">Strategy doc</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#okr" data-target="OKR"><span class="ps-rail__label">OKR</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#business-plan" data-target="Business plan"><span class="ps-rail__label">Business plan</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — the 10-section PRD document skeleton ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <span>Templates</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#56503f;"></span>Fill-in skeletons</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>PRD · AI-codegen PRD · Strategy · OKR · Business Plan</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Pick <em>one</em>, fill it, and lead with the decision — not the structure.</h1>
+      <p class="ps-hero__sub" data-reveal>Five fill-in skeletons, each copyable as Markdown. The moment a feature is LLM-powered, switch to the AI-codegen PRD. Non-Goals and open questions are mandatory, not optional.</p>
+
+      <!-- Signature: the PRD document skeleton -->
+      <div class="ps-stage" data-reveal>
+        <div class="tp-doc" data-stagger data-stagger="left">
+          <p class="tp-doc__kick">Template · 10-section PRD</p>
+          <p class="tp-doc__title">PRD — [Feature name]</p>
+          <div class="tp-sec"><span class="tp-sec__n">1</span><span class="tp-sec__t">TL;DR + <b>decision requested</b></span><span></span></div>
+          <div class="tp-sec"><span class="tp-sec__n">2</span><span class="tp-sec__t">Problem <small>(+ evidence)</small></span><span></span></div>
+          <div class="tp-sec"><span class="tp-sec__n">3</span><span class="tp-sec__t">Goals — business &amp; user</span><span></span></div>
+          <div class="tp-sec"><span class="tp-sec__n">4</span><span class="tp-sec__t"><b>Non-Goals</b></span><span class="tp-badge">mandatory</span></div>
+          <div class="tp-sec"><span class="tp-sec__n">5</span><span class="tp-sec__t">User Stories / JTBD</span><span></span></div>
+          <div class="tp-sec"><span class="tp-sec__n">6</span><span class="tp-sec__t">UX <small>(flows, mocks)</small></span><span></span></div>
+          <div class="tp-sec"><span class="tp-sec__n">7</span><span class="tp-sec__t">Narrative <small>(press-release)</small></span><span></span></div>
+          <div class="tp-sec"><span class="tp-sec__n">8</span><span class="tp-sec__t">Success Metrics <small>(primary + guardrails)</small></span><span></span></div>
+          <div class="tp-sec"><span class="tp-sec__n">9</span><span class="tp-sec__t">Technical + open questions <small>(tag confidence)</small></span><span class="tp-badge">mandatory</span></div>
+          <div class="tp-sec"><span class="tp-sec__n">10</span><span class="tp-sec__t">Milestones <small>(phases, not dates)</small></span><span></span></div>
+          <div class="tp-sec"><span class="tp-sec__n">+</span><span class="tp-sec__t"><b>Dependencies</b> <small>(incl. instrumentation cost)</small></span><span></span></div>
+        </div>
+        <p class="ps-stage__cap">Kevin Yien (Square), popularized via Lenny Rachitsky — not a "ChatPRD standard"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3 ===== -->
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>The three moves that carry a good template.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Pick ONE, fill it, lead with the decision.</p>
+          <p class="ps-take__b">Don't lead with the structure. A template earns its place by making the decision requested obvious on the first line — everything else supports it.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">Non-Goals are mandatory, not optional.</p>
+          <p class="ps-take__b">Non-Goals must name excluded segments AND the cheaper alternative you considered NOT building. The open-questions list, tagged with confidence, is mandatory too.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">The moment it's LLM-powered, switch templates.</p>
+          <p class="ps-take__b">Move to the AI-codegen PRD: specify WHAT, never HOW. For LLM features the golden-prompt set + eval rubric IS the spec.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEMPLATE 1 — PRD ===== -->
+  <section class="ps-band ps-band--cream" id="prd" data-screen-label="PRD">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Template 1 · the workhorse</p>
+        <h2 class="ps-h2" data-reveal>PRD — 10-section.</h2>
+      </div>
+      <div class="tp-card" data-reveal>
+        <div class="tp-card__head">
+          <div class="tp-card__meta">
+            <p class="tp-card__name">PRD — 10-section</p>
+            <p class="tp-card__src">Kevin Yien (Square) · popularized via Lenny Rachitsky</p>
+          </div>
+          <button class="tp-copy" type="button" data-copy="md-prd" aria-label="Copy the 10-section PRD as Markdown">Copy as Markdown</button>
+        </div>
+        <div class="tp-card__body">
+          <ul class="tp-list">
+            <li class="tp-item"><span class="tp-item__n">1</span><span><b>TL;DR + decision requested</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">2</span><span>Problem (+ evidence)</span></li>
+            <li class="tp-item"><span class="tp-item__n">3</span><span>Goals — business &amp; user</span></li>
+            <li class="tp-item"><span class="tp-item__n">4</span><span><b>Non-Goals</b> — what we're explicitly NOT building</span></li>
+            <li class="tp-item"><span class="tp-item__n">5</span><span>User Stories / JTBD</span></li>
+            <li class="tp-item"><span class="tp-item__n">6</span><span>UX (flows, mocks)</span></li>
+            <li class="tp-item"><span class="tp-item__n">7</span><span>Narrative (press-release / customer story)</span></li>
+            <li class="tp-item"><span class="tp-item__n">8</span><span>Success Metrics (primary + guardrails)</span></li>
+            <li class="tp-item"><span class="tp-item__n">9</span><span>Technical considerations + open questions <b>tagged with confidence</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">10</span><span>Milestones (phases, not hard dates)</span></li>
+            <li class="tp-item"><span class="tp-item__n">+</span><span><b>Dependencies</b> — incl. cross-team instrumentation cost (the analytics/events another team must ship for you to measure success)</span></li>
+          </ul>
+          <p class="tp-note tp-note--mand"><b>§4 Non-Goals + the open-questions list are mandatory.</b> Non-Goals must name <b>excluded segments</b> (e.g. single-player/single-seat users are NOT the target) and the <b>cheaper alternative you considered NOT building</b> (e.g. improve existing email before building an in-app center).</p>
+          <p class="tp-note">For regulated/sensitive features, spec <b>regulated-content handling</b> — masking, audit logging, sensitive-data-on-shared-screen rules. <b>Multi-context calibration:</b> B2C leans habit-formation hooks; early-stage PRDs over-scope by default — and don't over-build v1 to match Slack/Linear's mature surface.</p>
+        </div>
+      </div>
+
+      <div class="ps-trap" style="margin-top:26px;" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">$</span>
+        <div>
+          <p class="ps-trap__label">Scoping discipline · Milestones §10</p>
+          <p class="ps-trap__body">Dollarize <b>Cost of Delay</b> as <b>$/month</b> <em>and</em> recurring <b>LTV</b> impact (not a one-time number) so the bet ranks on the right magnitude — then <b>ship the narrowest slice first</b> (one IdP before a SAML + OIDC + SCIM + directory-sync sprawl). A narrow slice that ships beats a broad slice that slips.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEMPLATE 2 — AI-CODEGEN PRD ===== -->
+  <section class="ps-band ps-band--cream2" id="ai-prd" data-screen-label="AI PRD">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Template 2 · when it's LLM-powered</p>
+        <h2 class="ps-h2" data-reveal>PRD for AI codegen — 6-section.</h2>
+        <p class="ps-lead ps-measure" data-reveal>ChatPRD format. Specify <b>WHAT, never HOW</b>: describe behavior, inputs/outputs, constraints, and testable acceptance criteria; let the coding agent choose implementation.</p>
+      </div>
+      <div class="tp-card" data-reveal>
+        <div class="tp-card__head">
+          <div class="tp-card__meta">
+            <p class="tp-card__name">AI-codegen PRD — 6-block</p>
+            <p class="tp-card__src">ChatPRD format</p>
+          </div>
+          <button class="tp-copy" type="button" data-copy="md-ai-prd" aria-label="Copy the AI-codegen PRD as Markdown">Copy as Markdown</button>
+        </div>
+        <div class="tp-card__body">
+          <ul class="tp-list">
+            <li class="tp-item"><span class="tp-item__n">1</span><span>Overview / goal</span></li>
+            <li class="tp-item"><span class="tp-item__n">2</span><span>User stories</span></li>
+            <li class="tp-item"><span class="tp-item__n">3</span><span>Functional requirements <b>(observable behavior)</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">4</span><span>Non-functional constraints <b>(latency, cost, safety)</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">5</span><span>Acceptance criteria</span></li>
+            <li class="tp-item"><span class="tp-item__n">6</span><span>Out-of-scope</span></li>
+          </ul>
+          <p class="tp-note"><b>Attach the golden-prompt set + eval rubric</b> (→ §AI-Native). For LLM features, that IS the spec.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEMPLATE 3 — STRATEGY DOC ===== -->
+  <section class="ps-band ps-band--cream" id="strategy" data-screen-label="Strategy">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Template 3 · direction + execution in one doc</p>
+        <h2 class="ps-h2" data-reveal>Strategy doc — "Strategy Blocks."</h2>
+      </div>
+      <div class="tp-card" data-reveal>
+        <div class="tp-card__head">
+          <div class="tp-card__meta">
+            <p class="tp-card__name">Strategy Blocks</p>
+            <p class="tp-card__src">Chandra Janakiraman (Lenny's, 2025)</p>
+          </div>
+          <button class="tp-copy" type="button" data-copy="md-strategy" aria-label="Copy the Strategy Blocks doc as Markdown">Copy as Markdown</button>
+        </div>
+        <div class="tp-card__body">
+          <ul class="tp-list">
+            <li class="tp-item"><span class="tp-item__n">1</span><span><b>Winning-aspiration headline</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">2</span><span>~3 pillars + <b>explicit non-goals</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">3</span><span>~3 HMW questions</span></li>
+            <li class="tp-item"><span class="tp-item__n">4</span><span>4-dim bet rubric (incl. <b>uniqueness / defensibility</b>)</span></li>
+            <li class="tp-item"><span class="tp-item__n">5</span><span>5-phase timeline</span></li>
+          </ul>
+          <p class="tp-note">Frame each bet as a hypothesis — <b>"We believe [action] will result in [outcome], as measured by [metric]"</b> — with an inline <b>DHM assessment</b> and an explicit <b>"What we're NOT doing (and why)"</b> block. Keep small-s execution and big-S direction in one doc; cite as a named framework, not settled canon.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEMPLATE 4 — OKR ===== -->
+  <section class="ps-band ps-band--cream2" id="okr" data-screen-label="OKR">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Template 4 · the fill-in</p>
+        <h2 class="ps-h2" data-reveal>OKR — objective, key results, guardrails.</h2>
+      </div>
+      <div class="tp-card" data-reveal>
+        <div class="tp-card__head">
+          <div class="tp-card__meta">
+            <p class="tp-card__name">OKR fill-in</p>
+            <p class="tp-card__src">baseline → target + confidence</p>
+          </div>
+          <button class="tp-copy" type="button" data-copy="md-okr" aria-label="Copy the OKR template as Markdown">Copy as Markdown</button>
+        </div>
+        <div class="tp-card__body">
+          <ul class="tp-list">
+            <li class="tp-item"><span class="tp-item__n">O</span><span><b>Objective</b> — qualitative, inspiring</span></li>
+            <li class="tp-item"><span class="tp-item__n">KR</span><span>KR1–3, each with <b>baseline → target + confidence</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">G</span><span><b>Guardrail-metrics slot</b> — what must not regress</span></li>
+            <li class="tp-item"><span class="tp-item__n">I</span><span><b>Key Initiatives = the bets, NOT the results</b></span></li>
+          </ul>
+          <p class="tp-note tp-note--mand">The most common OKR error is listing initiatives as key results. <b>Key Initiatives are the bets; Key Results are the outcomes those bets aim to move.</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEMPLATE 5 — BUSINESS PLAN ===== -->
+  <section class="ps-band ps-band--dark" id="business-plan" data-screen-label="Business plan">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Template 5 · when the financial spine matters</p>
+        <h2 class="ps-h2" data-reveal>Product Business Plan — the Aumayr spine.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Reach for it on B2B-industrial / P&amp;L-owning PM work. The full fill-in skeleton lives in PRO — this is the spine to copy and expand.</p>
+      </div>
+      <div class="tp-card" data-reveal>
+        <div class="tp-card__head">
+          <div class="tp-card__meta">
+            <p class="tp-card__name">Product Business Plan</p>
+            <p class="tp-card__src">Aumayr</p>
+          </div>
+          <button class="tp-copy" type="button" data-copy="md-bizplan" aria-label="Copy the Product Business Plan spine as Markdown">Copy as Markdown</button>
+        </div>
+        <div class="tp-card__body">
+          <ul class="tp-list">
+            <li class="tp-item"><span class="tp-item__n">1</span><span>Market</span></li>
+            <li class="tp-item"><span class="tp-item__n">2</span><span>Positioning</span></li>
+            <li class="tp-item"><span class="tp-item__n">3</span><span>Strategy</span></li>
+            <li class="tp-item"><span class="tp-item__n">4</span><span>Financials <b>(contribution margin, break-even point)</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">5</span><span>Roadmap</span></li>
+            <li class="tp-item"><span class="tp-item__n">6</span><span>KPIs</span></li>
+          </ul>
+          <p class="tp-note">Full fill-in skeleton lives in <b>PRO MODULES → Strategy &amp; Roadmap</b> <span style="opacity:.7;">(in progress)</span>. Reach for it where the financial spine matters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../guide/ai-native/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">AI-Native PM — Evals-as-QA</p>
+          <p class="ps-rel__desc">The golden-prompt set + eval rubric that IS the spec for the AI-codegen PRD. See how the eval loop discovers that spec from real traces.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../guide/metrics/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Metrics — North Star &amp; guardrails</p>
+          <p class="ps-rel__desc">§8 Success Metrics and the OKR guardrail slot both come from here: a primary metric paired with the guardrail that must not degrade.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <span class="ps-rel ps-rel--soon">
+          <span class="ps-rel__kick">PRO · in progress</span>
+          <p class="ps-rel__name">Strategy &amp; roadmap — full skeletons</p>
+          <p class="ps-rel__desc">The full Aumayr Product Business Plan fill-in, Strategy Blocks worked end-to-end, and the roadmap architecture.</p>
+          <span class="ps-rel__arrow">In progress</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<!-- ===== Markdown sources for copy-as-markdown (raw text; not rendered) ===== -->
+<script type="text/plain" id="md-prd">
+# PRD — [Feature name]
+
+## 1. TL;DR + decision requested
+[One-paragraph summary. State the decision you need, and from whom.]
+
+## 2. Problem (+ evidence)
+[The problem, with evidence.]
+
+## 3. Goals — business & user
+[Business goals and user goals.]
+
+## 4. Non-Goals   [MANDATORY]
+[What we're explicitly NOT building.]
+- Excluded segments (e.g. single-player / single-seat users are NOT the target)
+- The cheaper alternative you considered NOT building (e.g. improve existing email before an in-app center)
+
+## 5. User Stories / JTBD
+[Stories or job statements.]
+
+## 6. UX (flows, mocks)
+[Flows and mocks.]
+
+## 7. Narrative (press-release / customer story)
+[The customer-facing story.]
+
+## 8. Success Metrics (primary + guardrails)
+[Primary metric + guardrails.]
+
+## 9. Technical considerations + open questions   [MANDATORY — tag each with confidence]
+[Considerations. Open questions tagged (high / med / low confidence).]
+
+## 10. Milestones (phases, not hard dates)
+[Phased plan.]
+
+## Dependencies
+[Cross-team dependencies incl. instrumentation cost — the analytics/events another team must ship for you to measure success.]
+
+> Regulated/sensitive features: spec regulated-content handling — masking, audit logging, sensitive-data-on-shared-screen rules.
+> Multi-context calibration: B2C leans habit-formation hooks; early-stage PRDs over-scope by default; don't over-build v1 to match Slack/Linear's mature surface.
+> Scoping (Milestones §10): dollarize Cost of Delay as $/month AND recurring LTV impact, then ship the narrowest slice first (one IdP before SAML + OIDC + SCIM sprawl).
+</script>
+<script type="text/plain" id="md-ai-prd">
+# AI-Codegen PRD — [Feature name]
+
+Specify WHAT, never HOW. Describe behavior, inputs/outputs, constraints, and testable acceptance criteria; let the coding agent choose implementation.
+
+## 1. Overview / goal
+[...]
+
+## 2. User stories
+[...]
+
+## 3. Functional requirements (observable behavior)
+[...]
+
+## 4. Non-functional constraints (latency, cost, safety)
+[...]
+
+## 5. Acceptance criteria
+[...]
+
+## 6. Out-of-scope
+[...]
+
+## Attach: golden-prompt set + eval rubric
+[For LLM features, the golden-prompt set + eval rubric IS the spec.]
+</script>
+<script type="text/plain" id="md-strategy">
+# Strategy — [Winning-aspiration headline]
+
+## Pillars (~3) + explicit non-goals
+[~3 pillars, and what this strategy explicitly does NOT pursue.]
+
+## How-Might-We questions (~3)
+[~3 HMW framings.]
+
+## Bet rubric (4 dimensions, incl. uniqueness / defensibility)
+[Score each bet across the 4 dimensions.]
+
+## Timeline (5-phase)
+[The 5 phases.]
+
+## Bets — as hypotheses
+For each bet: "We believe [action] will result in [outcome], as measured by [metric]."
++ inline DHM assessment.
+
+## What we're NOT doing (and why)
+[Explicit non-goals block.]
+</script>
+<script type="text/plain" id="md-okr">
+# OKR — [Objective: qualitative, inspiring]
+
+## Key Results
+- KR1: [baseline] → [target]   (confidence: [ ])
+- KR2: [baseline] → [target]   (confidence: [ ])
+- KR3: [baseline] → [target]   (confidence: [ ])
+
+## Guardrail metrics
+[What must NOT regress.]
+
+## Key Initiatives
+[The bets, NOT the results.]
+</script>
+<script type="text/plain" id="md-bizplan">
+# Product Business Plan — [Product]
+
+1. Market
+2. Positioning
+3. Strategy
+4. Financials (contribution margin, break-even point)
+5. Roadmap
+6. KPIs
+
+> Full fill-in skeleton lives in PRO MODULES → Strategy & Roadmap. Reach for it on B2B-industrial / P&L-owning PM work where the financial spine matters.
+</script>
+
+<!-- ===== page-local: copy-as-markdown (does NOT touch site.js) ===== -->
+<script>
+(function () {
+  "use strict";
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "absolute";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        ok ? resolve() : reject();
+      } catch (e) { reject(e); }
+    });
+  }
+  Array.prototype.slice.call(document.querySelectorAll("[data-copy]")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var src = document.getElementById(btn.getAttribute("data-copy"));
+      if (!src) return;
+      var label = btn.textContent;
+      copyText(src.textContent.replace(/^\n/, "")).then(function () {
+        btn.textContent = "Copied ✓";
+        btn.setAttribute("data-copied", "1");
+        setTimeout(function () { btn.textContent = label; btn.removeAttribute("data-copied"); }, 1800);
+      }).catch(function () {
+        btn.textContent = "Press ⌘/Ctrl-C";
+        setTimeout(function () { btn.textContent = label; }, 1800);
+      });
+    });
+  });
+})();
+</script>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
