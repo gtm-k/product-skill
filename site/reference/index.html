@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference — the A–Z of every framework · product-skill</title>
+<meta name="description" content="The A–Z index of every framework, tool, template and PRO module in product-skill — filterable by area and searchable by name, one line each, each linking to where it lives.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reference — the A–Z of every framework">
+<meta property="og:description" content="Every framework, one line each, filterable and searchable.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/glossary.css">
+
+<style>
+  /* rf- : page-local reference styling. Tokens only. */
+
+  /* ---- Controls ---- */
+  .rf-controls { margin-top: clamp(30px, 4vw, 44px); }
+  .rf-controls[hidden] { display: none; }
+  .rf-search { position: relative; margin-bottom: 18px; }
+  .rf-search__input {
+    width: 100%; font-family: var(--sans); font-size: 16px; color: var(--ink-800);
+    background: var(--cream-card); border: 1px solid var(--hair); border-radius: 10px;
+    padding: 14px 16px 14px 44px; outline: none;
+  }
+  .rf-search__input:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
+  .rf-search__input::placeholder { color: var(--ink-400); }
+  .rf-search__ico {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    width: 15px; height: 15px; border: 2px solid var(--ink-400); border-radius: 50%;
+  }
+  .rf-search__ico::after { content: ""; position: absolute; right: -5px; bottom: -4px; width: 7px; height: 2px; background: var(--ink-400); transform: rotate(45deg); }
+  .rf-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .rf-chip {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .02em; cursor: pointer;
+    border: 1px solid var(--hair); border-radius: 999px; padding: 7px 14px;
+    background: var(--paper); color: var(--ink-600); transition: all .16s ease;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .rf-chip:hover { border-color: rgba(124,58,237,.5); color: var(--ink-900); }
+  .rf-chip.is-on { border-color: var(--accent); background: rgba(124,58,237,.12); color: var(--ink-900); }
+  .rf-chip__dot { width: 8px; height: 8px; border-radius: 50%; }
+  .rf-chip__ct { color: var(--ink-400); }
+  .rf-count { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--ink-400); margin: 20px 0 0; }
+
+  /* ---- Results ---- */
+  .rf-group { margin-top: clamp(30px, 4vw, 44px); }
+  .rf-group__head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--hair); }
+  .rf-group__dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .rf-group__name { font-family: var(--serif); font-weight: 500; font-size: 22px; margin: 0; color: var(--ink-800); }
+  .rf-group__ct { font-family: var(--mono); font-size: 11px; color: var(--ink-400); }
+  .rf-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  .rf-card {
+    display: flex; flex-direction: column; text-decoration: none;
+    background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 16px 18px; color: var(--ink-800); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .rf-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: rgba(124,58,237,.5); }
+  .rf-card__name { font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.2; margin: 0 0 5px; }
+  .rf-card__desc { font-size: 13px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+  .rf-empty { font-size: 15px; line-height: 1.6; color: var(--ink-600); margin: 30px 0; }
+
+  /* ---- Static (no-JS) directory ---- */
+  .rf-static__note {
+    font-size: 14px; line-height: 1.55; color: var(--ink-600); margin: 0 0 24px;
+    border-left: 2px solid var(--accent); padding-left: 14px;
+  }
+  .rf-dir { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .rf-dir__group { }
+  .rf-dir__h { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 10px; }
+  .rf-dir__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .rf-dir__list a { font-size: 14.5px; color: var(--ink-800); text-decoration: none; }
+  .rf-dir__list a:hover { color: var(--accent); text-decoration: underline; }
+
+  /* ---- Glossary (static A–Z) ---- */
+  .gl-list {
+    display: grid; gap: 1px; margin: 0;
+    background: var(--hair); border: 1px solid var(--hair);
+    border-radius: var(--radius); overflow: hidden;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  }
+  .gl-row { background: var(--cream-card); padding: 15px 18px; display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 84px; }
+  .gl-term { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--accent-deep); }
+  .gl-def { display: flex; flex-direction: column; gap: 3px; margin: 0; }
+  .gl-full { font-family: var(--serif); font-size: 16px; line-height: 1.25; color: var(--ink-800); }
+  .gl-gloss { font-size: 13px; line-height: 1.5; color: var(--ink-600); }
+  .gl-count { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; color: var(--ink-400); margin: 18px 0 0; }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../start/index.html">Start</a>
+      <a class="ps-door" href="../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../pro/index.html">PRO</a>
+      <a class="ps-door" href="../templates/index.html">Templates</a>
+      <a class="ps-door" href="../tools/index.html">Tools</a>
+      <a class="ps-door" href="index.html" aria-current="page">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search ===== -->
+<div class="ps-search" data-search data-search-src="../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, disciplines, tools…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · the same index powers the A–Z below</div>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="ps-band ps-band--dark ps-band--tight" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <span>Reference</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>The A–Z</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Every framework, one line each — filter it, or just search.</h1>
+      <p class="ps-hero__sub" data-reveal>The whole index in one place: disciplines, PRO modules, templates and tools. Filter by area, type to narrow, and follow any card to where it's explained. Press <b style="color:var(--on-dark);">⌘K</b> from any page to search from wherever you are.</p>
+    </div>
+  </section>
+
+  <!-- ===== INDEX ===== -->
+  <section class="ps-band ps-band--cream" id="index" data-screen-label="Index">
+    <div class="ps-inner">
+
+      <!-- JS-driven filterable grid (revealed on successful load) -->
+      <div class="rf-controls" id="rf-controls" hidden>
+        <div class="rf-search">
+          <span class="rf-search__ico" aria-hidden="true"></span>
+          <label class="ps-visually-hidden" for="rf-q">Filter the index</label>
+          <input class="rf-search__input" id="rf-q" type="text" placeholder="Filter by name, tag or one-liner…" autocomplete="off">
+        </div>
+        <div class="rf-chips" id="rf-chips" role="group" aria-label="Filter by area"></div>
+        <p class="rf-count" id="rf-count" aria-live="polite"></p>
+      </div>
+      <div id="rf-results"></div>
+
+      <!-- No-JS / fallback: a hand-authored directory of the pages -->
+      <div id="rf-static">
+        <p class="rf-static__note">The full filterable A–Z needs JavaScript. Here's the static directory of every page — each links straight through.</p>
+        <div class="rf-dir">
+          <div class="rf-dir__group">
+            <p class="rf-dir__h">Field Guide</p>
+            <ul class="rf-dir__list">
+              <li><a href="../guide/index.html">Field Guide hub</a></li>
+              <li><a href="../guide/operating-system/index.html">Operating system</a></li>
+              <li><a href="../guide/strategy/index.html">Strategy</a></li>
+              <li><a href="../guide/discovery/index.html">Discovery</a></li>
+              <li><a href="../guide/prioritization/index.html">Prioritization</a></li>
+              <li><a href="../guide/metrics/index.html">Metrics</a></li>
+              <li><a href="../guide/ai-native/index.html">AI-Native PM</a></li>
+              <li><a href="../guide/gtm/index.html">GTM</a></li>
+              <li><a href="../guide/pricing/index.html">Pricing</a></li>
+              <li><a href="../guide/growth/index.html">Growth &amp; PLG</a></li>
+              <li><a href="../guide/org/index.html">Org &amp; Roadmap</a></li>
+              <li><a href="../guide/career/index.html">Career</a></li>
+              <li><a href="../guide/calibration/index.html">Industry calibration</a></li>
+              <li><a href="../guide/heuristics/index.html">Decision heuristics</a></li>
+              <li><a href="../guide/execution/index.html">Execution &amp; delivery</a></li>
+            </ul>
+          </div>
+          <div class="rf-dir__group">
+            <p class="rf-dir__h">PRO modules</p>
+            <ul class="rf-dir__list">
+              <li><a href="../pro/index.html">PRO hub</a></li>
+              <li><a href="../pro/pricing/index.html">Pricing &amp; Packaging</a></li>
+              <li><a href="../pro/ai-evals/index.html">AI Products &amp; Evals</a></li>
+              <li><a href="../pro/positioning/index.html">Positioning &amp; GTM</a></li>
+              <li><a href="../pro/growth/index.html">Experimentation &amp; Growth</a></li>
+              <li><a href="../pro/discovery/index.html">Discovery &amp; Research</a></li>
+              <li><a href="../pro/metrics/index.html">Metrics &amp; North Star</a></li>
+              <li><a href="../pro/strategy/index.html">Strategy &amp; Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="rf-dir__group">
+            <p class="rf-dir__h">Templates &amp; Tools</p>
+            <ul class="rf-dir__list">
+              <li><a href="../templates/index.html">Templates</a></li>
+              <li><a href="../tools/index.html">Tools (13 calculators)</a></li>
+            </ul>
+          </div>
+          <div class="rf-dir__group">
+            <p class="rf-dir__h">Get started</p>
+            <ul class="rf-dir__list">
+              <li><a href="../start/index.html">Start — use it in 60 seconds</a></li>
+              <li><a href="../sources/index.html">Sources &amp; attribution</a></li>
+              <li><a href="../index.html">Home</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== GLOSSARY (static, no-JS friendly) ===== -->
+  <section class="ps-band ps-band--cream2" id="glossary" data-no-gloss>
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>The glossary</p>
+        <h2 class="ps-h2" data-reveal>Every acronym on the site, decoded.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The jargon this field guide leans on, spelled out in plain language. On any page, the first time one of these appears it becomes a dotted link you can tap for the same definition in context.</p>
+      </div>
+      <dl class="gl-list">
+        <div class="gl-row" id="gl-aarrr">
+          <dt class="gl-term">AARRR</dt>
+          <dd class="gl-def"><span class="gl-full">Acquisition, Activation, Retention, Revenue, Referral</span><span class="gl-gloss">The five pirate-metric stages of growth (McClure).</span></dd>
+        </div>
+        <div class="gl-row" id="gl-aipdl">
+          <dt class="gl-term">AIPDL</dt>
+          <dd class="gl-def"><span class="gl-full">AI Product Development Lifecycle</span><span class="gl-gloss">Nika and Granados' lifecycle for AI products.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-aml">
+          <dt class="gl-term">AML</dt>
+          <dd class="gl-def"><span class="gl-full">Anti-Money-Laundering</span><span class="gl-gloss">Rules to detect and block illicit funds.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-app">
+          <dt class="gl-term">APP</dt>
+          <dd class="gl-def"><span class="gl-full">Aggregate Project Plan</span><span class="gl-gloss">Sets the portfolio mix and capacity math.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-baa">
+          <dt class="gl-term">BAA</dt>
+          <dd class="gl-def"><span class="gl-full">Business Associate Agreement</span><span class="gl-gloss">HIPAA contract for handling protected health data.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-bep">
+          <dt class="gl-term">BEP</dt>
+          <dd class="gl-def"><span class="gl-full">Break-Even Point</span><span class="gl-gloss">Fixed costs divided by contribution margin per unit.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-cac">
+          <dt class="gl-term">CAC</dt>
+          <dd class="gl-def"><span class="gl-full">Customer Acquisition Cost</span><span class="gl-gloss">What it costs to win one customer.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-cd3">
+          <dt class="gl-term">CD3</dt>
+          <dd class="gl-def"><span class="gl-full">Cost of Delay Divided by Duration</span><span class="gl-gloss">Sequences work by delay cost per week.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-cds">
+          <dt class="gl-term">CDS</dt>
+          <dd class="gl-def"><span class="gl-full">Clinical Decision Support</span><span class="gl-gloss">Software that guides clinicians' decisions.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-cpo">
+          <dt class="gl-term">CPO</dt>
+          <dd class="gl-def"><span class="gl-full">Chief Product Officer</span><span class="gl-gloss">The executive who owns product strategy.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-dau">
+          <dt class="gl-term">DAU</dt>
+          <dd class="gl-def"><span class="gl-full">Daily Active Users</span><span class="gl-gloss">Distinct users active in a day.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-dhm">
+          <dt class="gl-term">DHM</dt>
+          <dd class="gl-def"><span class="gl-full">Delight, Hard-to-copy, Margin-enhancing</span><span class="gl-gloss">The three tests of a durable moat (Biddle).</span></dd>
+        </div>
+        <div class="gl-row" id="gl-ebit">
+          <dt class="gl-term">EBIT</dt>
+          <dd class="gl-def"><span class="gl-full">Earnings Before Interest and Taxes</span><span class="gl-gloss">Operating profit before financing and tax.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-ecoa">
+          <dt class="gl-term">ECOA</dt>
+          <dd class="gl-def"><span class="gl-full">Equal Credit Opportunity Act</span><span class="gl-gloss">US law barring discrimination in lending.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-ehr">
+          <dt class="gl-term">EHR</dt>
+          <dd class="gl-def"><span class="gl-full">Electronic Health Record</span><span class="gl-gloss">A patient's digital medical record system.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-evc">
+          <dt class="gl-term">EVC</dt>
+          <dd class="gl-def"><span class="gl-full">Economic Value to Customer</span><span class="gl-gloss">Next-best price plus the extra value delivered.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-f1">
+          <dt class="gl-term">F1</dt>
+          <dd class="gl-def"><span class="gl-full">F1 score</span><span class="gl-gloss">Harmonic mean of precision and recall.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-fhir">
+          <dt class="gl-term">FHIR</dt>
+          <dd class="gl-def"><span class="gl-full">Fast Healthcare Interoperability Resources</span><span class="gl-gloss">A modern standard for exchanging health data.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-fomu">
+          <dt class="gl-term">FOMU</dt>
+          <dd class="gl-def"><span class="gl-full">Fear Of Messing Up</span><span class="gl-gloss">Buyer indecision, the real enemy in sales.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-g-b-b">
+          <dt class="gl-term">G/B/B</dt>
+          <dd class="gl-def"><span class="gl-full">Good, Better, Best</span><span class="gl-gloss">Three-tier packaging using anchoring and decoy psychology.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-gem">
+          <dt class="gl-term">GEM</dt>
+          <dd class="gl-def"><span class="gl-full">Growth, Engagement, Monetization</span><span class="gl-gloss">Balance a portfolio across these three goals (Biddle).</span></dd>
+        </div>
+        <div class="gl-row" id="gl-glee">
+          <dt class="gl-term">GLEe</dt>
+          <dd class="gl-def"><span class="gl-full">Get-big, Lead, Expand</span><span class="gl-gloss">Sequences a long strategic arc in order (Biddle).</span></dd>
+        </div>
+        <div class="gl-row" id="gl-gmv">
+          <dt class="gl-term">GMV</dt>
+          <dd class="gl-def"><span class="gl-full">Gross Merchandise Value</span><span class="gl-gloss">Total value of goods sold through a marketplace.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-gtm">
+          <dt class="gl-term">GTM</dt>
+          <dd class="gl-def"><span class="gl-full">Go-To-Market</span><span class="gl-gloss">The plan for launching and selling a product.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-gvi">
+          <dt class="gl-term">GVI</dt>
+          <dd class="gl-def"><span class="gl-full">Generational Variety Index</span><span class="gl-gloss">Estimated redesign effort a component will need.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-heart">
+          <dt class="gl-term">HEART</dt>
+          <dd class="gl-def"><span class="gl-full">Happiness, Engagement, Adoption, Retention, Task-success</span><span class="gl-gloss">Google's five-lens UX metric framework.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-hipaa">
+          <dt class="gl-term">HIPAA</dt>
+          <dd class="gl-def"><span class="gl-full">Health Insurance Portability and Accountability Act</span><span class="gl-gloss">US law protecting patient health data.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-hippo">
+          <dt class="gl-term">HiPPO</dt>
+          <dd class="gl-def"><span class="gl-full">Highest-Paid Person's Opinion</span><span class="gl-gloss">When authority overrides data in decisions.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-hl7">
+          <dt class="gl-term">HL7</dt>
+          <dd class="gl-def"><span class="gl-full">Health Level Seven</span><span class="gl-gloss">Long-standing healthcare data-exchange standards body.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-ice">
+          <dt class="gl-term">ICE</dt>
+          <dd class="gl-def"><span class="gl-full">Impact, Confidence, Ease</span><span class="gl-gloss">A faster, rougher three-factor priority score.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-idp">
+          <dt class="gl-term">IdP</dt>
+          <dd class="gl-def"><span class="gl-full">Identity Provider</span><span class="gl-gloss">The service that authenticates users.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-irb">
+          <dt class="gl-term">IRB</dt>
+          <dd class="gl-def"><span class="gl-full">Institutional Review Board</span><span class="gl-gloss">Ethics board approving human-subject studies.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-jtbd">
+          <dt class="gl-term">JTBD</dt>
+          <dd class="gl-def"><span class="gl-full">Jobs To Be Done</span><span class="gl-gloss">Frame the job a product is hired for.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-kpi">
+          <dt class="gl-term">KPI</dt>
+          <dd class="gl-def"><span class="gl-full">Key Performance Indicator</span><span class="gl-gloss">A headline metric a team is judged on.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-kr">
+          <dt class="gl-term">KR</dt>
+          <dd class="gl-def"><span class="gl-full">Key Result</span><span class="gl-gloss">A measurable outcome under an objective.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-lno">
+          <dt class="gl-term">LNO</dt>
+          <dd class="gl-def"><span class="gl-full">Leverage, Neutral, Overhead</span><span class="gl-gloss">Triage your own tasks by payoff (Doshi).</span></dd>
+        </div>
+        <div class="gl-row" id="gl-ltv">
+          <dt class="gl-term">LTV</dt>
+          <dd class="gl-def"><span class="gl-full">Lifetime Value</span><span class="gl-gloss">Total profit expected from one customer.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-mau">
+          <dt class="gl-term">MAU</dt>
+          <dd class="gl-def"><span class="gl-full">Monthly Active Users</span><span class="gl-gloss">Distinct users active in a month.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-mde">
+          <dt class="gl-term">MDE</dt>
+          <dd class="gl-def"><span class="gl-full">Minimum Detectable Effect</span><span class="gl-gloss">Smallest effect an experiment can reliably detect.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-moscow">
+          <dt class="gl-term">MoSCoW</dt>
+          <dd class="gl-def"><span class="gl-full">Must, Should, Could, Won't</span><span class="gl-gloss">Sorts scope into four commitment tiers.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-mvq">
+          <dt class="gl-term">MVQ</dt>
+          <dd class="gl-def"><span class="gl-full">Minimum Viable Quality</span><span class="gl-gloss">A per-feature quality bar in three tiers (Nika).</span></dd>
+        </div>
+        <div class="gl-row" id="gl-npd">
+          <dt class="gl-term">NPD</dt>
+          <dd class="gl-def"><span class="gl-full">New Product Development</span><span class="gl-gloss">The academic discipline of launching new products.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-nps">
+          <dt class="gl-term">NPS</dt>
+          <dd class="gl-def"><span class="gl-full">Net Promoter Score</span><span class="gl-gloss">Recommend score: promoters minus detractors.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-nrr">
+          <dt class="gl-term">NRR</dt>
+          <dd class="gl-def"><span class="gl-full">Net Revenue Retention</span><span class="gl-gloss">Revenue kept and expanded from existing customers.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-odi">
+          <dt class="gl-term">ODI</dt>
+          <dd class="gl-def"><span class="gl-full">Outcome-Driven Innovation</span><span class="gl-gloss">Scores unmet needs by importance and satisfaction.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-oec">
+          <dt class="gl-term">OEC</dt>
+          <dd class="gl-def"><span class="gl-full">Overall Evaluation Criterion</span><span class="gl-gloss">The single metric an experiment optimizes.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-oidc">
+          <dt class="gl-term">OIDC</dt>
+          <dd class="gl-def"><span class="gl-full">OpenID Connect</span><span class="gl-gloss">An identity layer on top of OAuth.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-okr">
+          <dt class="gl-term">OKR</dt>
+          <dd class="gl-def"><span class="gl-full">Objectives and Key Results</span><span class="gl-gloss">One goal plus a few measurable results.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-ost">
+          <dt class="gl-term">OST</dt>
+          <dd class="gl-def"><span class="gl-full">Opportunity Solution Tree</span><span class="gl-gloss">Outcome to opportunities to solutions to tests (Torres).</span></dd>
+        </div>
+        <div class="gl-row" id="gl-pci">
+          <dt class="gl-term">PCI</dt>
+          <dd class="gl-def"><span class="gl-full">Product-Line Commonality Index</span><span class="gl-gloss">How much a product line shares components.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-pestel">
+          <dt class="gl-term">PESTEL</dt>
+          <dd class="gl-def"><span class="gl-full">Political, Economic, Social, Technological, Environmental, Legal</span><span class="gl-gloss">A macro-environment scan across six forces.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-plc">
+          <dt class="gl-term">PLC</dt>
+          <dd class="gl-def"><span class="gl-full">Product Life Cycle</span><span class="gl-gloss">A product's arc from launch to decline.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-plg">
+          <dt class="gl-term">PLG</dt>
+          <dd class="gl-def"><span class="gl-full">Product-Led Growth</span><span class="gl-gloss">The product itself drives acquisition and expansion.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-pmf">
+          <dt class="gl-term">PMF</dt>
+          <dd class="gl-def"><span class="gl-full">Product-Market Fit</span><span class="gl-gloss">Evidence a market genuinely wants the product.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-pom">
+          <dt class="gl-term">POM</dt>
+          <dd class="gl-def"><span class="gl-full">Product Operating Model</span><span class="gl-gloss">How empowered teams are structured to deliver (Cagan).</span></dd>
+        </div>
+        <div class="gl-row" id="gl-pqa">
+          <dt class="gl-term">PQA</dt>
+          <dd class="gl-def"><span class="gl-full">Product-Qualified Account</span><span class="gl-gloss">An account scored on aggregate product usage (Verna).</span></dd>
+        </div>
+        <div class="gl-row" id="gl-pql">
+          <dt class="gl-term">PQL</dt>
+          <dd class="gl-def"><span class="gl-full">Product-Qualified Lead</span><span class="gl-gloss">A user whose usage signals buying intent.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-prd">
+          <dt class="gl-term">PRD</dt>
+          <dd class="gl-def"><span class="gl-full">Product Requirements Document</span><span class="gl-gloss">The spec of what to build and why.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-prodops">
+          <dt class="gl-term">ProdOps</dt>
+          <dd class="gl-def"><span class="gl-full">Product Operations</span><span class="gl-gloss">The function that scales product-team practice.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-psd2">
+          <dt class="gl-term">PSD2</dt>
+          <dd class="gl-def"><span class="gl-full">Payment Services Directive 2</span><span class="gl-gloss">EU rules for payments and open banking.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-psm">
+          <dt class="gl-term">PSM</dt>
+          <dd class="gl-def"><span class="gl-full">Price Sensitivity Meter</span><span class="gl-gloss">Van Westendorp survey finding an acceptable price band.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-qfd">
+          <dt class="gl-term">QFD</dt>
+          <dd class="gl-def"><span class="gl-full">Quality Function Deployment</span><span class="gl-gloss">Translates customer needs into engineering specs.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-rice">
+          <dt class="gl-term">RICE</dt>
+          <dd class="gl-def"><span class="gl-full">Reach, Impact, Confidence, Effort</span><span class="gl-gloss">Score = Reach x Impact x Confidence / Effort.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-roc-auc">
+          <dt class="gl-term">ROC-AUC</dt>
+          <dd class="gl-def"><span class="gl-full">Area Under the ROC Curve</span><span class="gl-gloss">One score for a classifier's ranking quality.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-roi">
+          <dt class="gl-term">ROI</dt>
+          <dd class="gl-def"><span class="gl-full">Return on Investment</span><span class="gl-gloss">Gain relative to the cost of a bet.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-ros">
+          <dt class="gl-term">ROS</dt>
+          <dd class="gl-def"><span class="gl-full">Return on Sales</span><span class="gl-gloss">Operating profit as a share of revenue.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-sam">
+          <dt class="gl-term">SAM</dt>
+          <dd class="gl-def"><span class="gl-full">Serviceable Addressable Market</span><span class="gl-gloss">The slice your model can actually reach.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-samd">
+          <dt class="gl-term">SaMD</dt>
+          <dd class="gl-def"><span class="gl-full">Software as a Medical Device</span><span class="gl-gloss">Software regulated as a medical device.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-saml">
+          <dt class="gl-term">SAML</dt>
+          <dd class="gl-def"><span class="gl-full">Security Assertion Markup Language</span><span class="gl-gloss">An XML standard for enterprise single sign-on.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-sca">
+          <dt class="gl-term">SCA</dt>
+          <dd class="gl-def"><span class="gl-full">Strong Customer Authentication</span><span class="gl-gloss">EU rule requiring multi-factor payment checks.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-scim">
+          <dt class="gl-term">SCIM</dt>
+          <dd class="gl-def"><span class="gl-full">System for Cross-domain Identity Management</span><span class="gl-gloss">A standard for syncing user accounts.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-soc-2">
+          <dt class="gl-term">SOC 2</dt>
+          <dd class="gl-def"><span class="gl-full">Service Organization Control 2</span><span class="gl-gloss">An audit of security and data-handling controls.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-som">
+          <dt class="gl-term">SOM</dt>
+          <dd class="gl-def"><span class="gl-full">Serviceable Obtainable Market</span><span class="gl-gloss">The share you can realistically win.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-srm">
+          <dt class="gl-term">SRM</dt>
+          <dd class="gl-def"><span class="gl-full">Sample Ratio Mismatch</span><span class="gl-gloss">Traffic split differs from the intended design.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-sso">
+          <dt class="gl-term">SSO</dt>
+          <dd class="gl-def"><span class="gl-full">Single Sign-On</span><span class="gl-gloss">One login across multiple applications.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-stedi">
+          <dt class="gl-term">STEDI</dt>
+          <dd class="gl-def"><span class="gl-full">experimentation-maturity model</span><span class="gl-gloss">Rates how mature an org's experimentation program is.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-sutva">
+          <dt class="gl-term">SUTVA</dt>
+          <dd class="gl-def"><span class="gl-full">Stable Unit Treatment Value Assumption</span><span class="gl-gloss">One unit's treatment doesn't affect another's outcome.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-svpg">
+          <dt class="gl-term">SVPG</dt>
+          <dd class="gl-def"><span class="gl-full">Silicon Valley Product Group</span><span class="gl-gloss">Cagan's firm; source of empowered-team ideas.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-tam">
+          <dt class="gl-term">TAM</dt>
+          <dd class="gl-def"><span class="gl-full">Total Addressable Market</span><span class="gl-gloss">All demand if you captured everyone.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-tnr">
+          <dt class="gl-term">TNR</dt>
+          <dd class="gl-def"><span class="gl-full">True Negative Rate</span><span class="gl-gloss">Share of good outputs correctly passed.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-tpr">
+          <dt class="gl-term">TPR</dt>
+          <dd class="gl-def"><span class="gl-full">True Positive Rate</span><span class="gl-gloss">Share of real failures the eval catches.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-ttv">
+          <dt class="gl-term">TTV</dt>
+          <dd class="gl-def"><span class="gl-full">Time To Value</span><span class="gl-gloss">How long until a user first benefits.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-wsjf">
+          <dt class="gl-term">WSJF</dt>
+          <dd class="gl-def"><span class="gl-full">Weighted Shortest Job First</span><span class="gl-gloss">Cost of delay divided by job duration.</span></dd>
+        </div>
+        <div class="gl-row" id="gl-wtp">
+          <dt class="gl-term">WTP</dt>
+          <dd class="gl-def"><span class="gl-full">Willingness To Pay</span><span class="gl-gloss">The most a customer would pay.</span></dd>
+        </div>
+      </dl>
+      <p class="gl-count">84 terms &middot; the acronyms this guide uses, A&ndash;Z</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../sources/index.html">SKILL.md v4.2</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a></p>
+</footer>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/site.js"></script>
+
+<!-- ===== Page-local: the filterable A–Z, rendered from search-index.json ===== -->
+<script>
+(function () {
+  "use strict";
+
+  // Area derivation + presentation. Index urls are site-root-relative; this
+  // page sits at depth 1, so links get a "../" prefix.
+  var AREAS = [
+    { key: "guide",     label: "Field Guide", dot: "#7c3aed", test: function (u) { return u.indexOf("guide/") === 0; } },
+    { key: "pro",       label: "PRO",         dot: "#3b5bdb", test: function (u) { return u.indexOf("pro/") === 0; } },
+    { key: "templates", label: "Templates",   dot: "#c99a3a", test: function (u) { return u.indexOf("templates") === 0; } },
+    { key: "tools",     label: "Tools",       dot: "#2f6f5e", test: function (u) { return u.indexOf("tools") === 0; } },
+    { key: "other",     label: "Elsewhere",   dot: "#56503f", test: function ()  { return true; } }
+  ];
+  function areaOf(url) {
+    var u = String(url || "");
+    for (var i = 0; i < AREAS.length; i++) if (AREAS[i].test(u)) return AREAS[i];
+    return AREAS[AREAS.length - 1];
+  }
+
+  // Result links come from a fetched JSON index — gate every url: allow only
+  // same-origin relative paths (mirrors the shared search hardening).
+  function safeUrl(raw) {
+    var s = String(raw == null ? "" : raw).trim();
+    if (!s) return null;
+    if (/^[a-z][a-z0-9+.\-]*:/i.test(s) || s.slice(0, 2) === "//") return null; // no scheme / protocol-relative
+    try { new URL("../" + s, window.location.href); } catch (e) { return null; }
+    return "../" + s;
+  }
+
+  var controls = document.getElementById("rf-controls");
+  var staticDir = document.getElementById("rf-static");
+  var results = document.getElementById("rf-results");
+  var chipsBox = document.getElementById("rf-chips");
+  var countEl = document.getElementById("rf-count");
+  var input = document.getElementById("rf-q");
+  var DATA = [], activeArea = "all", term = "";
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  function present() {
+    var t = term.trim().toLowerCase();
+    var shown = DATA.filter(function (e) {
+      if (activeArea !== "all" && e._area.key !== activeArea) return false;
+      if (!t) return true;
+      return (e.name && e.name.toLowerCase().indexOf(t) > -1) ||
+             (e.oneliner && e.oneliner.toLowerCase().indexOf(t) > -1) ||
+             (e.tags && String(e.tags).toLowerCase().indexOf(t) > -1);
+    });
+    results.textContent = "";
+    countEl.textContent = shown.length + (shown.length === 1 ? " entry" : " entries") +
+      (activeArea === "all" ? "" : " in " + areaLabel(activeArea)) + (t ? " matching “" + term.trim() + "”" : "");
+    if (!shown.length) {
+      results.appendChild(el("p", "rf-empty", "No match. Try a different word, or clear the filter."));
+      return;
+    }
+    AREAS.forEach(function (a) {
+      if (a.key === "all") return;
+      var inArea = shown.filter(function (e) { return e._area.key === a.key; });
+      if (!inArea.length) return;
+      var group = el("div", "rf-group");
+      var head = el("div", "rf-group__head");
+      var dot = el("span", "rf-group__dot"); dot.style.background = a.dot; dot.setAttribute("aria-hidden", "true");
+      head.appendChild(dot);
+      head.appendChild(el("h2", "rf-group__name", a.label));
+      head.appendChild(el("span", "rf-group__ct", inArea.length + ""));
+      group.appendChild(head);
+      var grid = el("div", "rf-grid");
+      inArea.forEach(function (e) {
+        var href = safeUrl(e.url);
+        if (!href) return;
+        var card = el("a", "rf-card"); card.setAttribute("href", href);
+        card.appendChild(el("p", "rf-card__name", e.name || ""));
+        if (e.oneliner) card.appendChild(el("p", "rf-card__desc", e.oneliner));
+        grid.appendChild(card);
+      });
+      group.appendChild(grid);
+      results.appendChild(group);
+    });
+  }
+  function areaLabel(key) { for (var i = 0; i < AREAS.length; i++) if (AREAS[i].key === key) return AREAS[i].label; return key; }
+
+  function buildChips() {
+    var counts = {}; DATA.forEach(function (e) { counts[e._area.key] = (counts[e._area.key] || 0) + 1; });
+    var defs = [{ key: "all", label: "All", dot: null }].concat(AREAS.filter(function (a) { return counts[a.key]; }));
+    defs.forEach(function (d) {
+      var btn = el("button", "rf-chip" + (d.key === "all" ? " is-on" : ""));
+      btn.type = "button"; btn.setAttribute("aria-pressed", d.key === "all" ? "true" : "false");
+      if (d.dot) { var dot = el("span", "rf-chip__dot"); dot.style.background = d.dot; dot.setAttribute("aria-hidden", "true"); btn.appendChild(dot); }
+      btn.appendChild(document.createTextNode(d.label));
+      btn.appendChild(el("span", "rf-chip__ct", d.key === "all" ? DATA.length + "" : counts[d.key] + ""));
+      btn.addEventListener("click", function () {
+        activeArea = d.key;
+        Array.prototype.forEach.call(chipsBox.children, function (c) { c.classList.remove("is-on"); c.setAttribute("aria-pressed", "false"); });
+        btn.classList.add("is-on"); btn.setAttribute("aria-pressed", "true");
+        present();
+      });
+      chipsBox.appendChild(btn);
+    });
+  }
+
+  fetch("../search-index.json")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (data) {
+      if (!Array.isArray(data) || !data.length) throw new Error("empty");
+      DATA = data.map(function (e) { return Object.assign({}, e, { _area: areaOf(e.url) }); })
+                 .sort(function (a, b) { return String(a.name).toLowerCase() < String(b.name).toLowerCase() ? -1 : 1; });
+      buildChips();
+      present();
+      if (input) input.addEventListener("input", function () { term = input.value; present(); });
+      staticDir.hidden = true;
+      controls.hidden = false;
+    })
+    .catch(function () { /* leave the static directory visible — honest degradation */ });
+})();
+</script>
+<script src="../assets/glossary.js" defer></script>
+</body>
+</html>

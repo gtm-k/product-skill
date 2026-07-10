@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools &amp; calculators — product-skill field guide</title>
+<meta name="description" content="Thirteen live product-judgment instruments you can run in the browser: RICE with the kill rule, WSJF/CD3, Kano, ODI opportunity score, a positioning builder, EVC pricing, Quick Ratio, the Sean Ellis PMF meter, a growth-loop amplifier, bottom-up TAM/SAM/SOM, Build·Partner·Buy, a blind-spot tagger, and a task router.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tools &amp; calculators — product-skill">
+<meta property="og:description" content="Don't just read the frameworks — run them. Thirteen live PM instruments, ported straight from the skill's own logic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/glossary.css">
+<link rel="stylesheet" href="w/widgets.css">
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../start/index.html">Start</a>
+      <a class="ps-door" href="../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../pro/index.html">PRO</a>
+      <a class="ps-door" href="../templates/index.html">Templates</a>
+      <a class="ps-door" href="../tools/index.html" aria-current="page">Tools</a>
+      <a class="ps-door" href="../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search (stub) ===== -->
+<div class="ps-search" data-search data-search-src="../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#rice" data-target="RICE"><span class="ps-rail__label">RICE scorer</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#positioning" data-target="Positioning"><span class="ps-rail__label">Positioning</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#evc" data-target="EVC"><span class="ps-rail__label">Pricing / EVC</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#blind-spot" data-target="Blind-spot"><span class="ps-rail__label">Blind-spot</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#router" data-target="Router"><span class="ps-rail__label">Task router</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#wsjf" data-target="WSJF"><span class="ps-rail__label">WSJF / CD3</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#odi" data-target="ODI"><span class="ps-rail__label">Opportunity</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#quick-ratio" data-target="Quick Ratio"><span class="ps-rail__label">Quick Ratio</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#pmf" data-target="PMF"><span class="ps-rail__label">PMF meter</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#loop" data-target="Growth loop"><span class="ps-rail__label">Growth loop</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#tam" data-target="TAM/SAM/SOM"><span class="ps-rail__label">TAM/SAM/SOM</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#bpb" data-target="Build·Partner·Buy"><span class="ps-rail__label">Build·Partner·Buy</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#kano" data-target="Kano"><span class="ps-rail__label">Kano</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <span>Tools</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--accent);"></span>13 live</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>The toolkit</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Don't just read the frameworks — <em>run</em> them.</h1>
+      <p class="ps-hero__sub" data-reveal>Thirteen live instruments, ported straight from the skill's own logic: the arithmetic is the easy part, so each one shows the judgment call the number can hide. Edit the inputs; the verdict updates as you type.</p>
+      <div class="tl-herochips" data-reveal>
+        <a class="tl-herochip" href="#rice"><span>01</span> &nbsp;RICE scorer</a>
+        <a class="tl-herochip" href="#positioning"><span>02</span> &nbsp;Positioning</a>
+        <a class="tl-herochip" href="#evc"><span>03</span> &nbsp;Pricing / EVC</a>
+        <a class="tl-herochip" href="#blind-spot"><span>04</span> &nbsp;Blind-spot</a>
+        <a class="tl-herochip" href="#router"><span>05</span> &nbsp;Task router</a>
+        <a class="tl-herochip" href="#wsjf"><span>06</span> &nbsp;WSJF / CD3</a>
+        <a class="tl-herochip" href="#odi"><span>07</span> &nbsp;Opportunity</a>
+        <a class="tl-herochip" href="#quick-ratio"><span>08</span> &nbsp;Quick Ratio</a>
+        <a class="tl-herochip" href="#pmf"><span>09</span> &nbsp;PMF meter</a>
+        <a class="tl-herochip" href="#loop"><span>10</span> &nbsp;Growth loop</a>
+        <a class="tl-herochip" href="#tam"><span>11</span> &nbsp;TAM/SAM/SOM</a>
+        <a class="tl-herochip" href="#bpb"><span>12</span> &nbsp;Build·Partner·Buy</a>
+        <a class="tl-herochip" href="#kano"><span>13</span> &nbsp;Kano</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RICE ===== -->
+  <section class="ps-band ps-band--cream" id="rice" data-screen-label="RICE">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Prioritization</p>
+        <h2 class="ps-h2" data-reveal>RICE scorer <em>with the kill rule</em></h2>
+        <p class="ps-lead ps-measure" data-reveal>Rank a backlog by Reach × Impact × Confidence ÷ Effort — and watch confidence act as an honest discount, not a fudge factor. Anything under 50% is a kill, not a low rank.</p>
+      </div>
+      <div class="tl-mount" data-tool="rice" data-reveal>
+        <p class="tl-nojs"><b>The RICE scorer needs JavaScript to run.</b> The framework it computes — and its failure modes — are written up in the <a href="../guide/prioritization/index.html">Prioritization guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POSITIONING ===== -->
+  <section class="ps-band ps-band--cream2" id="positioning" data-screen-label="Positioning">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>GTM · Positioning</p>
+        <h2 class="ps-h2" data-reveal>Positioning statement builder</h2>
+        <p class="ps-lead ps-measure" data-reveal>Fill the five Dunford components in order; the one-line statement assembles live. Then run the substitutability test — swap a rival's name in and see if it still reads true.</p>
+      </div>
+      <div class="tl-mount" data-tool="positioning" data-reveal>
+        <p class="tl-nojs"><b>The positioning builder needs JavaScript to run.</b> The five-component derivation is in the <a href="../guide/gtm/index.html">GTM guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EVC ===== -->
+  <section class="ps-band ps-band--cream" id="evc" data-screen-label="EVC">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Pricing</p>
+        <h2 class="ps-h2" data-reveal>Pricing &amp; EVC calculator</h2>
+        <p class="ps-lead ps-measure" data-reveal>Economic Value to Customer sets the ceiling: next-best alternative plus the value of your differentiation, minus switching cost. Capture a share of it, then lay out Good / Better / Best.</p>
+      </div>
+      <div class="tl-mount" data-tool="evc" data-reveal>
+        <p class="tl-nojs"><b>The EVC calculator needs JavaScript to run.</b> The pricing logic and tiering ratios are in the <a href="../guide/pricing/index.html">Pricing guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLIND-SPOT ===== -->
+  <section class="ps-band ps-band--cream2" id="blind-spot" data-screen-label="Blind-spot">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Calibration</p>
+        <h2 class="ps-h2" data-reveal>Blind-spot tagger</h2>
+        <p class="ps-lead ps-measure" data-reveal>Match the ritual to the stakes: the full five-point check for high-stakes, irreversible calls; a one-line tag for routine ones. It writes the decision tag for you.</p>
+      </div>
+      <div class="tl-mount" data-tool="blindspot" data-reveal>
+        <p class="tl-nojs"><b>The blind-spot tagger needs JavaScript to run.</b> The confidence ladder and the check itself live in the <a href="../guide/heuristics/index.html">Decision heuristics guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ROUTER ===== -->
+  <section class="ps-band ps-band--cream" id="router" data-screen-label="Router">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>The router</p>
+        <h2 class="ps-h2" data-reveal>Task router</h2>
+        <p class="ps-lead ps-measure" data-reveal>Tell it what you're trying to do; it routes to the one discipline that owns the answer — and links you straight into that guide. Picking one framework is the judgment; dumping all of them is the tell.</p>
+      </div>
+      <div class="tl-mount" data-tool="router" data-reveal>
+        <p class="tl-nojs"><b>The task router needs JavaScript to run.</b> Every discipline it routes to is browsable from the <a href="../guide/index.html">Field Guide hub</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WSJF / CD3 ===== -->
+  <section class="ps-band ps-band--cream2" id="wsjf" data-screen-label="WSJF">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Prioritization · sequencing</p>
+        <h2 class="ps-h2" data-reveal>WSJF / CD3 sequencer</h2>
+        <p class="ps-lead ps-measure" data-reveal>Cost of Delay decomposed into User-Business Value + Time-Criticality + Risk-Reduction/Opportunity-Enablement, divided by duration. The value is forcing the conversation, not the digit — and halving duration doubles CD3.</p>
+      </div>
+      <div class="tl-mount" data-tool="wsjf" data-reveal>
+        <p class="tl-nojs"><b>The WSJF sequencer needs JavaScript to run.</b> Where it sits among the eight methods is in the <a href="../guide/prioritization/index.html">Prioritization guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ODI ===== -->
+  <section class="ps-band ps-band--cream" id="odi" data-screen-label="ODI">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Discovery · Ulwick ODI</p>
+        <h2 class="ps-h2" data-reveal>Opportunity score</h2>
+        <p class="ps-lead ps-measure" data-reveal>Importance + max(importance − satisfaction, 0) — added, never multiplied. A well-satisfied need scores low no matter how important it is, so high-importance + high-satisfaction reads as the trap it is.</p>
+      </div>
+      <div class="tl-mount" data-tool="odi" data-reveal>
+        <p class="tl-nojs"><b>The opportunity scorer needs JavaScript to run.</b> The JTBD-aligned method is in the <a href="../guide/discovery/index.html">Discovery guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUICK RATIO ===== -->
+  <section class="ps-band ps-band--cream2" id="quick-ratio" data-screen-label="Quick Ratio">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Metrics · growth accounting</p>
+        <h2 class="ps-h2" data-reveal>Quick Ratio + retention bands</h2>
+        <p class="ps-lead ps-measure" data-reveal>(New + resurrected) ÷ churned MAU — below 1 you leak faster than you fill, no matter how strong acquisition looks. Then read D1/D7/D30 and DAU/MAU against directional benchmark bands.</p>
+      </div>
+      <div class="tl-mount" data-tool="quickratio" data-reveal>
+        <p class="tl-nojs"><b>The Quick Ratio gauge needs JavaScript to run.</b> The growth-accounting identity and the benchmark bands are in the <a href="../guide/metrics/index.html">Metrics guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PMF METER ===== -->
+  <section class="ps-band ps-band--cream" id="pmf" data-screen-label="PMF">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Metrics · product-market fit</p>
+        <h2 class="ps-h2" data-reveal>Sean Ellis PMF meter</h2>
+        <p class="ps-lead ps-measure" data-reveal>≥ 40% of users answering “very disappointed” without the product signals product-market fit. Below the bar, more acquisition just fills a leaky bucket — fix retention first, don't scale.</p>
+      </div>
+      <div class="tl-mount" data-tool="seanellis" data-reveal>
+        <p class="tl-nojs"><b>The PMF meter needs JavaScript to run.</b> The probe and its premature-scaling caveat are in the <a href="../guide/metrics/index.html">Metrics guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GROWTH LOOP ===== -->
+  <section class="ps-band ps-band--cream2" id="loop" data-screen-label="Growth loop">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Growth · loops over funnels</p>
+        <h2 class="ps-h2" data-reveal>Growth-loop amplifier</h2>
+        <p class="ps-lead ps-measure" data-reveal>A viral loop's gain K = invites × accept-rate; steady-state amplification is 1 ÷ (1 − K). A loop that leaks (K ≪ 1) is a funnel wearing a costume — the leverage is the accept step, not invite volume.</p>
+      </div>
+      <div class="tl-mount" data-tool="loopamp" data-reveal>
+        <p class="tl-nojs"><b>The growth-loop amplifier needs JavaScript to run.</b> The re-feed math is in the <a href="../guide/growth/index.html">Growth &amp; PLG guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TAM / SAM / SOM ===== -->
+  <section class="ps-band ps-band--cream" id="tam" data-screen-label="TAM/SAM/SOM">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Strategy · market entry</p>
+        <h2 class="ps-h2" data-reveal>TAM / SAM / SOM builder</h2>
+        <p class="ps-lead ps-measure" data-reveal>Size the market bottom-up — accounts × reachable share × obtainable share × price, summed over segments — not as a top-down “1% of a $10B market.” That framing is a wish, not a plan.</p>
+      </div>
+      <div class="tl-mount" data-tool="tamsamsom" data-reveal>
+        <p class="tl-nojs"><b>The TAM/SAM/SOM builder needs JavaScript to run.</b> The bottom-up entry sequence is in the <a href="../guide/strategy/index.html">Strategy guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BUILD / PARTNER / BUY ===== -->
+  <section class="ps-band ps-band--cream2" id="bpb" data-screen-label="Build·Partner·Buy">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Strategy · decision matrix</p>
+        <h2 class="ps-h2" data-reveal>Build · Partner · Buy</h2>
+        <p class="ps-lead ps-measure" data-reveal>Weight the criteria, score each path 1-5, read the weighted totals. Build buys control at the cost of time; Partner buys speed at the cost of ownership; Buy buys both but carries integration risk.</p>
+      </div>
+      <div class="tl-mount" data-tool="bpb" data-reveal>
+        <p class="tl-nojs"><b>The Build·Partner·Buy matrix needs JavaScript to run.</b> The market-entry decision it sits in is in the <a href="../guide/strategy/index.html">Strategy guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KANO ===== -->
+  <section class="ps-band ps-band--cream" id="kano" data-screen-label="Kano">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Prioritization · Kano</p>
+        <h2 class="ps-h2" data-reveal>Kano classifier</h2>
+        <p class="ps-lead ps-measure" data-reveal>Answer the paired functional / dysfunctional question for each feature; the standard Kano table reads off Attractive, Performance, Must-be, Indifferent, Reverse or Questionable. Delighters decay into expected — so re-survey.</p>
+      </div>
+      <div class="tl-mount" data-tool="kano" data-reveal>
+        <p class="tl-nojs"><b>The Kano classifier needs JavaScript to run.</b> Where Kano earns its keep among the methods is in the <a href="../guide/prioritization/index.html">Prioritization guide</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where these connect.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../guide/prioritization/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Prioritization</p>
+          <p class="ps-rel__desc">Home of RICE, WSJF/CD3 and Kano — plus ICE, MoSCoW, ODI and when each one earns its keep.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../guide/metrics/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Metrics</p>
+          <p class="ps-rel__desc">Where Quick Ratio and the Sean Ellis PMF probe come from: North Star, AARRR, the benchmark bands and their guardrails.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../guide/strategy/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Strategy</p>
+          <p class="ps-rel__desc">The market-entry sequence behind bottom-up TAM/SAM/SOM and the Build·Partner·Buy decision matrix.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../guide/pricing/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Pricing</p>
+          <p class="ps-rel__desc">Where the EVC calculator comes from: willingness-to-pay, Leaders / Fillers / Killers, and the tiering ratios.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/site.js"></script>
+<script src="w/rice.js"></script>
+<script src="w/positioning.js"></script>
+<script src="w/evc.js"></script>
+<script src="w/blindspot.js"></script>
+<script src="w/router.js"></script>
+<script src="w/wsjf.js"></script>
+<script src="w/odi.js"></script>
+<script src="w/quickratio.js"></script>
+<script src="w/sean-ellis.js"></script>
+<script src="w/loop-amplifier.js"></script>
+<script src="w/tamsamsom.js"></script>
+<script src="w/build-partner-buy.js"></script>
+<script src="w/kano.js"></script>
+<script src="w/mount.js"></script>
+<script src="../assets/glossary.js" defer></script>
+</body>
+</html>

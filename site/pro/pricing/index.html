@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRO: Pricing &amp; Packaging — the worked spine to a defended number — product-skill</title>
+<meta name="description" content="Run the full pricing spine: EVC ceiling → Van Westendorp PSM band → Gabor-Granger revenue-max → Good/Better/Best tiers + price fences → cohort cannibalization check. Survey wording, formulas, the worked $199 triangulation, outcome/AI pricing envelope, and the pre-lock blind-spot check.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PRO: Pricing & Packaging — product-skill">
+<meta property="og:description" content="EVC ceiling → PSM band → Gabor-Granger revenue-max → tiers + fences → cohort check. The worked method to a defended list price.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<style>
+  /* ===== page-local: PRO pricing (pp- prefix). No shared-file edits. ===== */
+
+  /* Load-PRO copy chip */
+  .pp-load { display:inline-flex; align-items:center; gap:9px; cursor:pointer;
+    font-family:var(--mono); font-size:12px; letter-spacing:.03em; color:var(--on-dark);
+    background:rgba(124,58,237,.16); border:1px solid rgba(167,139,250,.5); border-radius:8px; padding:8px 13px;
+    transition:background .18s ease, border-color .18s ease; }
+  .pp-load:hover { background:rgba(124,58,237,.26); border-color:var(--accent-on-dark); }
+  .pp-load__cmd { color:var(--accent-on-dark); }
+  .pp-load__done { color:#6fbf9f; }
+
+  /* Worked card */
+  .pp-block { background:var(--cream-card); border:1px solid var(--hair); border-radius:var(--radius);
+    padding:24px 26px; color:var(--ink-800); }
+  .ps-band--dark .pp-block { background:#1c1913; border-color:var(--hair-dark); }
+  .pp-block__src { font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
+  .ps-band--dark .pp-block__src { color:var(--accent-on-dark); }
+  .pp-block__name { font-family:var(--serif); font-weight:500; font-size:clamp(20px,2.3vw,26px); line-height:1.12; margin:0 0 12px; }
+  .ps-band--dark .pp-block__name { color:var(--on-dark); }
+  .pp-block__name em { font-style:italic; color:var(--accent); }
+  .ps-band--dark .pp-block__name em { color:var(--accent-on-dark); }
+  .pp-block p { font-size:14.5px; line-height:1.6; color:var(--ink-600); margin:0 0 12px; }
+  .ps-band--dark .pp-block p { color:var(--on-dark-70); }
+  .pp-block p:last-child { margin-bottom:0; }
+  .pp-block b { color:var(--ink-800); font-weight:600; }
+  .ps-band--dark .pp-block b { color:var(--on-dark); }
+  .pp-block .m { font-family:var(--mono); font-size:13px; color:var(--ink-800); }
+  .ps-band--dark .pp-block .m { color:var(--on-dark); }
+  .pp-blocks { display:flex; flex-direction:column; gap:20px; }
+  .pp-grid2 { display:grid; gap:20px; grid-template-columns:repeat(auto-fit, minmax(min(100%,320px),1fr)); }
+
+  /* Formula card */
+  .pp-formula { font-family:var(--mono); font-size:13.5px; line-height:1.6; color:var(--ink-800);
+    background:var(--paper); border:1px solid var(--hair); border-left:3px solid var(--accent);
+    border-radius:0 6px 6px 0; padding:14px 18px; margin:4px 0 14px; overflow-x:auto; }
+  .ps-band--dark .pp-formula { background:rgba(240,235,224,.05); border-color:var(--hair-dark); border-left-color:var(--accent-on-dark); color:var(--on-dark); }
+  .pp-formula .var { color:var(--accent-deep); }
+  .ps-band--dark .pp-formula .var { color:var(--accent-on-dark); }
+
+  /* Fill-in field */
+  .pp-fill { color:var(--accent-deep); font-family:var(--mono); border-bottom:1px dashed var(--accent); padding:0 4px; }
+  .ps-band--dark .pp-fill { color:var(--accent-on-dark); border-bottom-color:var(--accent-on-dark); }
+
+  /* Tables */
+  .pp-tablewrap { overflow-x:auto; border:1px solid var(--hair); border-radius:var(--radius); background:var(--cream-card); margin:6px 0 0; }
+  .ps-band--dark .pp-tablewrap { border-color:var(--hair-dark); background:#1c1913; }
+  .pp-table { border-collapse:collapse; width:100%; min-width:560px; }
+  .pp-table th, .pp-table td { text-align:left; vertical-align:top; padding:12px 16px; border-top:1px solid var(--hair); font-size:13px; line-height:1.45; }
+  .ps-band--dark .pp-table th, .ps-band--dark .pp-table td { border-top-color:var(--hair-dark); }
+  .pp-table thead th { border-top:0; font-family:var(--mono); font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-400); font-weight:400; }
+  .ps-band--dark .pp-table thead th { color:var(--on-dark-55); }
+  .pp-table tbody th { font-family:var(--serif); font-weight:500; font-size:15px; color:var(--ink-800); white-space:nowrap; }
+  .ps-band--dark .pp-table tbody th { color:var(--on-dark); }
+  .pp-table td { color:var(--ink-600); }
+  .ps-band--dark .pp-table td { color:var(--on-dark-70); }
+  .pp-table td b, .pp-table th b { color:var(--ink-800); }
+  .ps-band--dark .pp-table td b, .ps-band--dark .pp-table th b { color:var(--on-dark); }
+  .pp-table .m { font-family:var(--mono); font-size:12px; color:var(--accent-deep); }
+  .ps-band--dark .pp-table .m { color:var(--accent-on-dark); }
+
+  /* progressive disclosure */
+  .pp-more { margin-top:10px; border-top:1px solid var(--hair); padding-top:12px; }
+  .ps-band--dark .pp-more { border-top-color:var(--hair-dark); }
+  .pp-more > summary { cursor:pointer; font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-deep); list-style:none; display:inline-flex; align-items:center; gap:8px; }
+  .ps-band--dark .pp-more > summary { color:var(--accent-on-dark); }
+  .pp-more > summary::-webkit-details-marker { display:none; }
+  .pp-more > summary::before { content:"+"; font-size:14px; width:16px; height:16px; border:1px solid rgba(124,58,237,.4); border-radius:4px; display:grid; place-items:center; }
+  .ps-band--dark .pp-more > summary::before { border-color:rgba(167,139,250,.5); }
+  .pp-more[open] > summary::before { content:"−"; }
+  .pp-more[open] > summary { margin-bottom:10px; }
+
+  /* Spine 5-step flow */
+  .pp-spine { display:flex; flex-wrap:wrap; align-items:stretch; gap:0; }
+  .pp-spine__node { flex:1 1 150px; min-width:150px; background:var(--cream-card); border:1px solid var(--hair); border-radius:var(--radius); padding:16px 16px; display:flex; flex-direction:column; gap:6px; }
+  .pp-spine__n { font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--accent); }
+  .pp-spine__t { font-family:var(--serif); font-size:16px; line-height:1.15; color:var(--ink-800); }
+  .pp-spine__d { font-size:12px; line-height:1.4; color:var(--ink-600); margin:0; }
+  .pp-spine__arrow { display:grid; place-items:center; padding:0 8px; color:var(--accent); font-family:var(--mono); font-size:18px; flex:0 0 auto; }
+  @media (max-width:760px){ .pp-spine{flex-direction:column;} .pp-spine__arrow{transform:rotate(90deg); padding:6px 0;} }
+
+  /* Triangulation number-line (hero signature) */
+  .pp-tri { position:relative; padding:86px 8px 82px; }
+  .pp-tri__track { position:relative; height:14px; border-radius:8px;
+    background:linear-gradient(90deg, rgba(240,235,224,.10), rgba(240,235,224,.16)); }
+  .pp-tri__band { position:absolute; top:0; bottom:0; border-radius:8px;
+    background:rgba(124,58,237,.28); border:1px solid rgba(167,139,250,.55); }
+  .pp-tri__tick { position:absolute; top:-8px; width:2px; height:30px; background:var(--on-dark-70); transform:translateX(-1px); }
+  .pp-tri__tick--peak { background:var(--accent-on-dark); height:34px; top:-10px; width:3px; }
+  .pp-tri__tick--final { background:#fff; height:40px; top:-13px; width:3px; box-shadow:0 0 10px rgba(167,139,250,.7); }
+  .pp-tri__tick--ceil { background:var(--fix); }
+  .pp-tri__lab { position:absolute; font-family:var(--mono); font-size:10.5px; letter-spacing:.02em; white-space:nowrap; transform:translateX(-50%); }
+  .pp-tri__lab .v { display:block; font-family:var(--serif); font-size:16px; letter-spacing:0; }
+  .pp-tri__lab--up { bottom:calc(50% + 26px); }
+  .pp-tri__lab--dn { top:calc(50% + 30px); }
+  .pp-tri__lab--final .v { color:#fff; font-size:22px; }
+  .pp-tri__lab--final { color:var(--on-dark); }
+  .pp-tri__lab--peak { color:var(--accent-on-dark); }
+  .pp-tri__lab--peak .v { color:var(--accent-on-dark); }
+  .pp-tri__lab--ceil { color:#6fbf9f; }
+  .pp-tri__lab--ceil .v { color:#6fbf9f; }
+  .pp-tri__lab--band { color:var(--on-dark-55); }
+  .pp-tri__lab--band .v { color:var(--on-dark-70); }
+  .pp-triwrap { overflow-x:auto; }
+  .pp-tri__inner { min-width:700px; }
+
+  /* PSM intersecting-curves chart */
+  .pp-psm { width:100%; height:auto; }
+  .pp-psm .axis { stroke:var(--hair); stroke-width:1; }
+  .pp-psm .grid { stroke:var(--hair-soft); stroke-width:1; }
+  .pp-psm .curve { fill:none; stroke-width:2.4; }
+  .pp-psm .c-tc { stroke:#c99a3a; }        /* too cheap - amber */
+  .pp-psm .c-bg { stroke:#3b5bdb; }        /* a bargain - blue */
+  .pp-psm .c-ex { stroke:#a8442c; }        /* getting expensive - rust */
+  .pp-psm .c-te { stroke:#7c3aed; }        /* too expensive - lavender */
+  .pp-psm .band { fill:rgba(124,58,237,.10); }
+  .pp-psm .dot { fill:#16130e; stroke:#f0ebe0; stroke-width:2; }
+  .pp-psm .plab { font-family:var(--mono); font-size:11px; fill:var(--ink-800); }
+  .pp-psm .pval { font-family:var(--mono); font-size:10px; fill:var(--ink-400); }
+  .pp-psm .atxt { font-family:var(--mono); font-size:9.5px; fill:var(--ink-400); }
+  .pp-legend { display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; }
+  .pp-legend span { font-family:var(--mono); font-size:11px; color:var(--ink-600); display:inline-flex; align-items:center; gap:6px; }
+  .pp-legend i { width:16px; height:3px; border-radius:2px; display:inline-block; }
+
+  /* G/B/B ladder */
+  .pp-ladder { display:grid; gap:14px; grid-template-columns:repeat(3,1fr); align-items:end; }
+  @media (max-width:720px){ .pp-ladder{grid-template-columns:1fr;} }
+  .pp-tier { background:var(--cream-card); border:1px solid var(--hair); border-radius:var(--radius); padding:20px 18px; display:flex; flex-direction:column; gap:6px; position:relative; }
+  .pp-tier--good { }
+  .pp-tier--better { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), var(--shadow); }
+  .pp-tier--best { }
+  .pp-tier__pop { position:absolute; top:-11px; left:50%; transform:translateX(-50%); font-family:var(--mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:var(--accent); border-radius:20px; padding:3px 10px; white-space:nowrap; }
+  .pp-tier__name { font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-400); }
+  .pp-tier__price { font-family:var(--serif); font-size:clamp(28px,3.4vw,38px); color:var(--ink-800); line-height:1; }
+  .pp-tier__price span { font-size:15px; color:var(--ink-400); }
+  .pp-tier__ratio { font-family:var(--mono); font-size:11px; color:var(--accent-deep); }
+  .pp-tier__note { font-size:12.5px; line-height:1.45; color:var(--ink-600); margin:4px 0 0; }
+
+  /* Leaders / Fillers / Killers */
+  .pp-lfk { display:grid; gap:14px; grid-template-columns:repeat(3,1fr); }
+  @media (max-width:720px){ .pp-lfk{grid-template-columns:1fr;} }
+  .pp-lfk__card { border:1px solid var(--hair); border-radius:var(--radius); padding:16px 16px; background:var(--cream-card); }
+  .pp-lfk__t { font-family:var(--serif); font-size:18px; margin:0 0 6px; color:var(--ink-800); }
+  .pp-lfk__card p { font-size:13px; line-height:1.5; color:var(--ink-600); margin:0; }
+  .pp-lfk--l { border-left:3px solid var(--fix); }
+  .pp-lfk--f { border-left:3px solid var(--disc-calibration); }
+  .pp-lfk--k { border-left:3px solid var(--tell); }
+
+  /* Margin gauge */
+  .pp-gauge { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .pp-gauge__bar { position:relative; flex:1 1 240px; height:26px; border-radius:14px; background:rgba(240,235,224,.10); border:1px solid var(--hair-dark); overflow:visible; }
+  .pp-gauge__fill { position:absolute; left:0; top:0; bottom:0; width:86%; border-radius:13px 4px 4px 13px; background:linear-gradient(90deg, rgba(47,111,94,.5), rgba(47,111,94,.85)); }
+  .pp-gauge__floor { position:absolute; top:-6px; bottom:-6px; left:70%; width:2px; background:var(--tell); }
+  .pp-gauge__floorlab { position:absolute; left:70%; top:-22px; transform:translateX(-50%); font-family:var(--mono); font-size:10px; color:#e0906f; white-space:nowrap; }
+  .pp-gauge__val { font-family:var(--serif); font-size:34px; color:var(--fix); line-height:1; }
+  .ps-band--dark .pp-gauge__val { color:#6fbf9f; }
+
+  /* Pre-lock checklist */
+  .pp-check { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .pp-check li { display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start;
+    background:var(--cream-card); border:1px solid var(--hair); border-radius:var(--radius); padding:14px 16px; color:var(--ink-800); }
+  .ps-band--dark .pp-check li { background:#1c1913; border-color:var(--hair-dark); }
+  .pp-check__n { font-family:var(--mono); font-size:12px; color:#fff; background:var(--accent); width:24px; height:24px; border-radius:6px; display:grid; place-items:center; }
+  .pp-check__t { font-size:14px; line-height:1.5; color:var(--ink-600); margin:0; }
+  .ps-band--dark .pp-check__t { color:var(--on-dark-70); }
+  .pp-check__t b { color:var(--ink-800); }
+  .ps-band--dark .pp-check__t b { color:var(--on-dark); }
+
+  /* illustrative pill */
+  .pp-illus { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent-deep); border:1px dashed rgba(124,58,237,.5); border-radius:30px; padding:3px 9px; }
+  .ps-band--dark .pp-illus { color:var(--accent-on-dark); border-color:rgba(167,139,250,.5); }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../pro/index.html" aria-current="page">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#spine" data-target="Spine"><span class="ps-rail__label">The spine</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#methods" data-target="Methods"><span class="ps-rail__label">Find the number</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#triangulation" data-target="Triangulation"><span class="ps-rail__label">$199 worked</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#packaging" data-target="Packaging"><span class="ps-rail__label">Tiers &amp; fences</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#aipricing" data-target="AI pricing"><span class="ps-rail__label">AI pricing</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#confirm" data-target="Confirm"><span class="ps-rail__label">Confirm &amp; lock</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">PRO</a><span class="ps-crumb__sep">/</span>
+        <span>Pricing &amp; Packaging</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--accent);"></span>PRO module</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>PRO · Pricing &amp; Packaging</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Price is <em>discovered</em> from the customer, never derived from your costs — and three methods have to agree before you lock it.</h1>
+      <p class="ps-hero__sub" data-reveal>The base file names the tools; this module runs them. EVC sets the ceiling, Van Westendorp finds the band, Gabor-Granger finds the revenue-max point inside it — and here they converge on one defended number. All figures illustrative; every rule of thumb directional — re-test on your own data.</p>
+
+      <div style="margin-top:22px;" data-reveal>
+        <button class="pp-load" type="button" data-copy="Load PRO: pricing" aria-label="Copy the command: Load PRO pricing">
+          <span aria-hidden="true">⧉</span><span>Copy&nbsp;<span class="pp-load__cmd">Load PRO: pricing</span></span>
+        </button>
+      </div>
+
+      <!-- Signature: the triangulation number-line -->
+      <div class="ps-stage" data-reveal>
+        <p class="ps-kicker" style="color:var(--accent-on-dark);margin-bottom:6px;">The whole spine on one axis</p>
+        <div class="pp-triwrap">
+        <div class="pp-tri__inner">
+        <div class="pp-tri" role="img" aria-label="Price axis from 0 to 500 dollars. Van Westendorp acceptable band runs 120 to 320 dollars. PSM optimal near 180. Gabor-Granger revenue-max peak at 200. Defended list price 199. Value-based intent floor near 275. EVC ceiling at 450, leaving roughly 2x headroom.">
+          <div class="pp-tri__track">
+            <!-- band $120-$320 : 24%-64% -->
+            <div class="pp-tri__band" style="left:24%; right:36%;"></div>
+            <!-- PMC floor $120 @24% (up) -->
+            <div class="pp-tri__tick" style="left:24%;"></div>
+            <div class="pp-tri__lab pp-tri__lab--band pp-tri__lab--up" style="left:24%;">PMC floor<span class="v">$120</span></div>
+            <!-- PSM optimal ~$180 @36% (down) -->
+            <div class="pp-tri__tick" style="left:36%;"></div>
+            <div class="pp-tri__lab pp-tri__lab--band pp-tri__lab--dn" style="left:36%;">PSM optimal<span class="v">~$180</span></div>
+            <!-- convergence peak: G-G $200 = defended $199 @40% (up) -->
+            <div class="pp-tri__tick pp-tri__tick--peak" style="left:40%;"></div>
+            <div class="pp-tri__tick pp-tri__tick--final" style="left:39.8%;"></div>
+            <div class="pp-tri__lab pp-tri__lab--final pp-tri__lab--up" style="left:39.8%;">G-G max $200 · list<span class="v">$199</span></div>
+            <!-- value floor ~$275 @55% (down) -->
+            <div class="pp-tri__tick" style="left:55%;"></div>
+            <div class="pp-tri__lab pp-tri__lab--band pp-tri__lab--dn" style="left:55%;">intent floor<span class="v">~$275</span></div>
+            <!-- PME ceiling $320 @64% (up) -->
+            <div class="pp-tri__tick" style="left:64%;"></div>
+            <div class="pp-tri__lab pp-tri__lab--band pp-tri__lab--up" style="left:64%;">PME ceiling<span class="v">$320</span></div>
+            <!-- EVC ceiling $450 @90% (down) -->
+            <div class="pp-tri__tick pp-tri__tick--ceil" style="left:90%;"></div>
+            <div class="pp-tri__lab pp-tri__lab--ceil pp-tri__lab--dn" style="left:90%;">EVC ceiling<span class="v">$450</span></div>
+          </div>
+        </div>
+        </div>
+        </div>
+        <p class="ps-stage__cap">Revenue-max on the demand curve, inside the acceptable band, with ~2× EVC headroom for upsell.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPINE ===== -->
+  <section class="ps-band ps-band--cream2" id="spine" data-screen-label="Spine">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>The spine · don't skip the order</p>
+        <h2 class="ps-h2" data-reveal>Five steps, always value-based, never cost-plus.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Price is discovered from the customer, not derived from your costs (Ramanujam, <em>Monetizing Innovation</em>; Campbell, ProfitWell/Paddle). Run the steps in order — each bounds the next.</p>
+      </div>
+
+      <div class="pp-spine" data-stagger>
+        <div class="pp-spine__node"><span class="pp-spine__n">1 · Ceiling</span><span class="pp-spine__t">EVC</span><p class="pp-spine__d">Value ceiling WTP can reach.</p></div>
+        <div class="pp-spine__arrow" aria-hidden="true">→</div>
+        <div class="pp-spine__node"><span class="pp-spine__n">2 · Band</span><span class="pp-spine__t">Van Westendorp</span><p class="pp-spine__d">The acceptable range.</p></div>
+        <div class="pp-spine__arrow" aria-hidden="true">→</div>
+        <div class="pp-spine__node"><span class="pp-spine__n">3 · Point</span><span class="pp-spine__t">Gabor-Granger</span><p class="pp-spine__d">Revenue-max inside the band.</p></div>
+        <div class="pp-spine__arrow" aria-hidden="true">→</div>
+        <div class="pp-spine__node"><span class="pp-spine__n">4 · Capture</span><span class="pp-spine__t">Tiers + fences</span><p class="pp-spine__d">Architecture that captures it.</p></div>
+        <div class="pp-spine__arrow" aria-hidden="true">→</div>
+        <div class="pp-spine__node"><span class="pp-spine__n">5 · Confirm</span><span class="pp-spine__t">Cohort model</span><p class="pp-spine__d">Proof it's incremental.</p></div>
+      </div>
+
+      <div class="ps-takeaways" data-stagger style="margin-top:34px;">
+        <div class="ps-take">
+          <span class="ps-take__n">Value, not cost</span>
+          <p class="ps-take__t">EVC is the ceiling, not the price.</p>
+          <p class="ps-take__b">Capture only ~10–25% of the quantified differentiation value — leave the rest as the customer's surplus or you kill adoption.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">Band vs point</span>
+          <p class="ps-take__t">PSM bounds; Gabor-Granger picks.</p>
+          <p class="ps-take__b">PSM measures stated perception, not intent or volume — it never picks the price alone. Never ship a price on PSM alone.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">Illustrative</span>
+          <p class="ps-take__t">Every number here is a worked example.</p>
+          <p class="ps-take__b">The figures triangulate to teach the method. Rules of thumb are directional / point-in-time — re-run the study on your own segment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FIND THE NUMBER: EVC / PSM / G-G ===== -->
+  <section class="ps-band ps-band--cream" id="methods" data-screen-label="Methods">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Steps 1–3 · find the number</p>
+        <h2 class="ps-h2" data-reveal>Ceiling, band, revenue-max point.</h2>
+      </div>
+
+      <div class="pp-blocks" data-stagger>
+
+        <!-- §1 EVC -->
+        <article class="pp-block" id="evc">
+          <p class="pp-block__src">Nagle &amp; Holden · Strategy &amp; Tactics of Pricing</p>
+          <h3 class="pp-block__name">1 · EVC — the value ceiling</h3>
+          <p>Economic Value to Customer is the ceiling WTP <em>can</em> reach — it is <b>not</b> the price. Capture ~10–25% of the <em>quantified differentiation value</em> (directional) and leave the rest as surplus.</p>
+          <div class="pp-formula"><span class="var">EVC</span> = price of next-best alternative + monetized value of your differentiation − switching cost</div>
+          <p><b>Fill-in worksheet:</b></p>
+          <div class="pp-formula">alternative $<span class="pp-fill">____</span> + differentiation $<span class="pp-fill">____</span> <span style="color:var(--ink-400);">(hours saved × loaded rate · error cost avoided · revenue unlocked)</span> − switching $<span class="pp-fill">____</span> = <b>EVC $<span class="pp-fill">____</span>/period</b></div>
+          <p><b>Judgment:</b> a large EVC–WTP gap means <b>communication</b> is your lever — the value isn't believed — not the number. Sell the differentiation before you raise the price.</p>
+        </article>
+
+        <!-- §2 PSM -->
+        <article class="pp-block" id="psm">
+          <p class="pp-block__src">Peter van Westendorp · 1976</p>
+          <h3 class="pp-block__name">2 · Van Westendorp PSM — the acceptable band</h3>
+          <p>Survey the <b>target segment only</b> (≥~100 responses, directional). Four questions about your specific product, plotted as cumulative curves; read the four intersections.</p>
+          <ol style="margin:0 0 14px; padding-left:20px; font-size:14px; line-height:1.6; color:var(--ink-600);">
+            <li><b>Too cheap</b> — at what price so low you'd doubt the quality?</li>
+            <li><b>Cheap / a bargain</b> — at what price is it a good deal?</li>
+            <li><b>Expensive</b> — at what price does it start to feel expensive but you'd still consider it?</li>
+            <li><b>Too expensive</b> — at what price is it so high you'd never consider it?</li>
+          </ol>
+
+          <!-- PSM intersecting-curves signature chart -->
+          <div style="background:var(--paper); border:1px solid var(--hair); border-radius:var(--radius); padding:16px; margin-bottom:14px;">
+            <div style="overflow-x:auto;">
+            <svg class="pp-psm" viewBox="0 0 640 340" width="640" role="img" aria-label="Van Westendorp price sensitivity chart: two descending curves (too cheap, a bargain) and two ascending curves (getting expensive, too expensive). Four intersections marked: PMC 120 dollars, OPP 180, IPP 210, PME 320. Acceptable band shaded from PMC to PME.">
+              <!-- band PMC(x=134) to PME(x=558) -->
+              <rect class="band" x="134" y="30" width="424" height="250"/>
+              <!-- axes -->
+              <line class="axis" x1="60" y1="280" x2="610" y2="280"/>
+              <line class="axis" x1="60" y1="30" x2="60" y2="280"/>
+              <!-- x grid + price labels -->
+              <text class="atxt" x="60" y="298" text-anchor="middle">$90</text>
+              <text class="atxt" x="188" y="298" text-anchor="middle">$150</text>
+              <text class="atxt" x="336" y="298" text-anchor="middle">$210</text>
+              <text class="atxt" x="484" y="298" text-anchor="middle">$270</text>
+              <text class="atxt" x="600" y="298" text-anchor="middle">$320</text>
+              <text class="atxt" x="30" y="40">100%</text>
+              <text class="atxt" x="38" y="278">0%</text>
+              <!-- curves -->
+              <path class="curve c-tc" d="M70,58 C 190,96 300,240 600,286"/>
+              <path class="curve c-bg" d="M70,80 C 250,128 430,250 600,280"/>
+              <path class="curve c-ex" d="M70,272 C 240,250 380,150 600,54"/>
+              <path class="curve c-te" d="M70,286 C 300,272 430,196 600,44"/>
+              <!-- intersection dots -->
+              <circle class="dot" cx="134" cy="214" r="5"/>
+              <circle class="dot" cx="234" cy="182" r="5"/>
+              <circle class="dot" cx="324" cy="150" r="5"/>
+              <circle class="dot" cx="558" cy="96" r="5"/>
+              <!-- point labels -->
+              <text class="plab" x="134" y="234" text-anchor="middle">PMC</text>
+              <text class="pval" x="134" y="247" text-anchor="middle">$120</text>
+              <text class="plab" x="234" y="172" text-anchor="middle">OPP</text>
+              <text class="pval" x="234" y="160" text-anchor="middle">$180</text>
+              <text class="plab" x="330" y="140" text-anchor="start">IPP</text>
+              <text class="pval" x="330" y="128" text-anchor="start">$210</text>
+              <text class="plab" x="558" y="84" text-anchor="middle">PME</text>
+              <text class="pval" x="558" y="72" text-anchor="middle">$320</text>
+            </svg>
+            </div>
+            <div class="pp-legend">
+              <span><i style="background:#c99a3a;"></i>Too cheap ↘</span>
+              <span><i style="background:#3b5bdb;"></i>A bargain ↘</span>
+              <span><i style="background:#a8442c;"></i>Getting expensive ↗</span>
+              <span><i style="background:#7c3aed;"></i>Too expensive ↗</span>
+            </div>
+          </div>
+
+          <div class="pp-tablewrap">
+            <table class="pp-table">
+              <thead><tr><th>Point</th><th>Intersection of</th><th>Reads as</th></tr></thead>
+              <tbody>
+                <tr><th><b>PMC</b> · $120</th><td>too-cheap × expensive</td><td><b>Floor</b> — below this, quality doubt costs you sales</td></tr>
+                <tr><th><b>OPP</b> · $180</th><td>too-cheap × too-expensive</td><td>Price where resistance is balanced / minimized</td></tr>
+                <tr><th><b>IPP</b> · $210</th><td>cheap × expensive</td><td>The "normal / expected" price; median WTP; where a market leader often sits</td></tr>
+                <tr><th><b>PME</b> · $320</th><td>cheap × too-expensive</td><td><b>Ceiling</b> — above this, too-expensive dominates</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px;"><b>Range of Acceptable Pricing = PMC → PME</b> ($120–$320). OPP and IPP sit inside it. Read the <em>distribution</em>, not the average — a <b>bimodal too-expensive curve = two segments</b> hiding in one survey; split and tier to each.</p>
+          <div class="ps-trap" style="margin-top:12px;">
+            <span class="ps-trap__icon" aria-hidden="true">!</span>
+            <div>
+              <p class="ps-trap__label">Say it out loud</p>
+              <p class="ps-trap__body">PSM measures <b>stated price perception</b>, not purchase intent or volume — it bounds the band, it does <b>not</b> pick the price. That's Gabor-Granger's job. <b>Never ship a price on PSM alone.</b></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- §3 Gabor-Granger -->
+        <article class="pp-block" id="gg">
+          <p class="pp-block__src">André Gabor &amp; Clive Granger</p>
+          <h3 class="pp-block__name">3 · Gabor-Granger — demand &amp; the revenue-max price</h3>
+          <p>Inside the PSM band, test <b>discrete price points</b>: "at $X, how likely are you to buy?" (binary, or top-2-box of a Likert) across 4–6 prices. Build the demand curve = % accepting at each price.</p>
+          <div class="pp-formula"><span class="var">Revenue index(P)</span> = P × acceptance(P) &nbsp;→&nbsp; the price that maximizes it is your revenue-max price</div>
+          <div class="pp-tablewrap">
+            <table class="pp-table">
+              <thead><tr><th>Price P</th><th>$150</th><th>$200</th><th>$250</th><th>$300</th></tr></thead>
+              <tbody>
+                <tr><th>Acceptance</th><td>70%</td><td>55%</td><td>38%</td><td>22%</td></tr>
+                <tr><th>Revenue index</th><td>105</td><td class="m"><b>110</b> ← max</td><td>95</td><td>66</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px;"><b>Revenue-max ≈ $200/mo.</b> Assumes ~zero marginal cost; for high-COGS or AI features, maximize <span class="m">P × accept × margin%</span> instead (see AI pricing below).</p>
+          <p><b>Bias watch:</b> respondents over-accept hypothetical prices — discount stated acceptance, and validate the top candidate with a real <b>fake-door / checkout test</b> before locking. Gabor-Granger gives revenue-max and elasticity; it does <b>not</b> test packaging or feature trade-offs — that's conjoint.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRIANGULATION (worked §5) ===== -->
+  <section class="ps-band ps-band--dark" id="triangulation" data-screen-label="Triangulation">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Worked example · steps 1–3 reconciled</p>
+        <h2 class="ps-h2" data-reveal>How three methods triangulate to $199.</h2>
+        <p class="ps-lead ps-measure" data-reveal>B2B analytics product, new "Pro" tier, target = mid-market data teams. Every number illustrative. <span class="pp-illus" style="margin-left:6px;">illustrative</span></p>
+      </div>
+
+      <div class="pp-blocks" data-stagger>
+        <article class="pp-block">
+          <h3 class="pp-block__name">EVC · the ceiling</h3>
+          <div class="pp-formula">next-best tool $200/mo + differentiation $300/mo <span style="color:var(--on-dark-55);">(saves an analyst ~5 hrs/mo × $60/hr loaded)</span> − switching ~$50/mo = <b style="color:var(--on-dark);">EVC ceiling ≈ $450/mo</b></div>
+          <p>Capturing 25% of the $300 differentiation ≈ <b>$75 premium</b> over the alternative → value-based intent floor ~$275; ceiling $450. Headroom exists; <b>WTP, not value, will bind.</b></p>
+        </article>
+        <article class="pp-block">
+          <h3 class="pp-block__name">PSM · the band <span style="font-family:var(--mono);font-size:12px;color:var(--on-dark-55);">(n≈150)</span></h3>
+          <div class="pp-formula">PMC <b>$120</b> · OPP <b>$180</b> · IPP <b>$210</b> · PME <b>$320</b> → acceptable band <b style="color:var(--on-dark);">$120–$320</b>, optimal ~$180</div>
+          <p>The acceptable band brackets everything the two point-methods propose.</p>
+        </article>
+        <article class="pp-block">
+          <h3 class="pp-block__name">Gabor-Granger · the point</h3>
+          <div class="pp-formula">$150/$200/$250/$300 → accept 70% / 55% / 38% / 22% → revenue index 105 / <b style="color:var(--on-dark);">110</b> / 95 / 66 → <b style="color:var(--on-dark);">revenue-max ≈ $200/mo</b></div>
+        </article>
+        <article class="pp-block" style="border-left:3px solid var(--accent);">
+          <h3 class="pp-block__name">Reconcile → <em>defended list price</em></h3>
+          <p>EVC ceiling <b>$450</b> (lots of room — not over-charging on value), PSM optimal <b>$180</b> / ceiling <b>$320</b>, G-G revenue-max <b>$200</b>. The three agree on a <b>~$180–$220 zone.</b></p>
+          <p style="font-family:var(--serif); font-size:clamp(20px,2.6vw,28px); color:var(--on-dark); line-height:1.3;">Defended list price: <b style="color:#fff;">$199/mo</b> — at the G-G revenue peak, just above PSM OPP (resistance-minimized), far under the EVC ceiling (expansion headroom + a credible value story). Annual: <b style="color:#fff;">$2,000/yr</b> (round, ~16% off).</p>
+          <p style="padding-left:16px;border-left:2px solid var(--fix); color:var(--on-dark);"><b>Defense in one line:</b> "Revenue-max on the demand curve, inside the acceptable band, with 2× EVC headroom for upsell."</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PACKAGING: conjoint, tiers, fences ===== -->
+  <section class="ps-band ps-band--cream" id="packaging" data-screen-label="Packaging">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Steps 4 &amp; 6–7 · capture it</p>
+        <h2 class="ps-h2" data-reveal>Compose the tiers, then fence them.</h2>
+        <p class="ps-lead ps-measure" data-reveal>PSM and Gabor-Granger price the <em>whole</em> product; conjoint prices the <em>parts</em> so you can build Good / Better / Best — then fences let segments self-sort.</p>
+      </div>
+
+      <div class="pp-blocks" data-stagger>
+
+        <!-- §4 Conjoint / MaxDiff + L/F/K -->
+        <article class="pp-block" id="conjoint">
+          <p class="pp-block__src">Green &amp; Rao (conjoint) · Louviere (MaxDiff) · Ramanujam</p>
+          <h3 class="pp-block__name">4 · Conjoint / MaxDiff — what goes in which tier</h3>
+          <div class="pp-tablewrap" style="margin-bottom:14px;">
+            <table class="pp-table">
+              <thead><tr><th>Method</th><th>What it does</th><th>Use it to</th></tr></thead>
+              <tbody>
+                <tr><th>Choice-based conjoint (CBC)</th><td>Show bundles (features × price), force trade-off choices, estimate <b>part-worth utility</b> per feature. <span class="m">WTP for attribute = utility ÷ price-coefficient</span></td><td>Decide tier-movers vs table stakes; simulate share/revenue under a proposed line-up</td></tr>
+                <tr><th>MaxDiff (best–worst)</th><td>Cheaper, no price; ranks features by relative importance</td><td><b>Triage</b> the feature list when you only need "what do they value most?"</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Use <b>MaxDiff to triage</b> the feature list, <b>conjoint to price</b> the bundle. Map outputs to Ramanujam's three buckets:</p>
+          <div class="pp-lfk">
+            <div class="pp-lfk__card pp-lfk--l"><p class="pp-lfk__t">Leaders</p><p>High WTP + tier-mover — lead the tier, charge for it.</p></div>
+            <div class="pp-lfk__card pp-lfk--f"><p class="pp-lfk__t">Fillers</p><p>Low WTP — round out the tier, don't build the story on them.</p></div>
+            <div class="pp-lfk__card pp-lfk--k"><p class="pp-lfk__t">Killers</p><p>Negative part-worth or "expected free" — <b>never bundle a Killer with a Leader.</b></p></div>
+          </div>
+        </article>
+
+        <!-- §6 Tiers -->
+        <article class="pp-block" id="tiers">
+          <p class="pp-block__src">Ramanujam · Campbell (value metric)</p>
+          <h3 class="pp-block__name">6 · Tier architecture — Good / Better / Best</h3>
+          <p>Inter-tier ratio <b>~1 : 2.5–3 : 5</b> (directional). With Better = $199 → Good ≈ $79 (the "1"), Best ≈ $399–$499 ($79 × 5 ≈ $395, rounded to an anchor).</p>
+          <div class="pp-ladder" style="margin:8px 0 14px;">
+            <div class="pp-tier pp-tier--good">
+              <span class="pp-tier__name">Good</span>
+              <span class="pp-tier__price">$79<span>/mo</span></span>
+              <span class="pp-tier__ratio">the "1"</span>
+              <p class="pp-tier__note">Entry — charm-priced for self-serve.</p>
+            </div>
+            <div class="pp-tier pp-tier--better">
+              <span class="pp-tier__pop">Most popular</span>
+              <span class="pp-tier__name">Better</span>
+              <span class="pp-tier__price">$199<span>/mo</span></span>
+              <span class="pp-tier__ratio">~2.5–3×</span>
+              <p class="pp-tier__note">Center-stage default — the triangulated price.</p>
+            </div>
+            <div class="pp-tier pp-tier--best">
+              <span class="pp-tier__name">Best</span>
+              <span class="pp-tier__price">$399–499<span>/mo</span></span>
+              <span class="pp-tier__ratio">~5×</span>
+              <p class="pp-tier__note">Anchors the page — list first / most-prominent.</p>
+            </div>
+          </div>
+          <p>Want a higher Best ($499–$599)? Fine — but that's <b>stretching above 5×</b> as a deliberate anchor (read it as ~1 : 2.5–3 : 5–6); don't present it as a clean 5× derivation, because it isn't.</p>
+          <ul style="margin:0 0 12px; padding-left:20px; font-size:14px; line-height:1.6; color:var(--ink-600);">
+            <li><b>Anchoring</b> — list Best first / most-prominent so it sets the reference and makes Better look reasonable.</li>
+            <li><b>Center-stage</b> — make Better the highlighted "most popular"; most buyers pick the middle when one is framed as default.</li>
+            <li><b>Decoy (asymmetric dominance)</b> — a tier clearly dominated by Better pushes choice toward it; use sparingly, never deceptively.</li>
+          </ul>
+          <div class="pp-formula" style="border-left-color:var(--disc-calibration);">Round vs charm: <b>charm</b> ($199, $49) signals <b>value / deal</b> — self-serve, monthly, B2C. <b>Round</b> ($200, $2,000, $50k) signals <b>quality / trust / premium</b> — B2B annual, sales-led. Match the signal to the buyer.</div>
+          <p>Each tier needs a <b>value metric</b> (Campbell) — the unit that scales with delivered value (seats, events, GB, resolved tasks). The bill should grow as the customer succeeds.</p>
+        </article>
+
+        <!-- §7 Fences -->
+        <article class="pp-block" id="fences">
+          <h3 class="pp-block__name">7 · Price fences — let segments self-sort without arbitrage</h3>
+          <p>A fence is a rule that keeps a low-WTP buyer from taking the high-WTP price. Three families:</p>
+          <div class="pp-tablewrap">
+            <table class="pp-table">
+              <thead><tr><th>Fence</th><th>Mechanism</th><th>Examples</th><th>Watch-out</th></tr></thead>
+              <tbody>
+                <tr><th>Feature / product</th><td>capability gating</td><td>advanced analytics, SSO/SAML, API limits, SLA, audit logs</td><td>gate SSO behind premium <b>only when moving up-market</b> — "SSO is table stakes" is survivorship bias</td></tr>
+                <tr><th>Usage / metric</th><td>quantity of the value metric</td><td>seats, events, rows, storage, calls, environments</td><td>the metric must be one the buyer equates with "more value," and hard to game / under-report</td></tr>
+                <tr><th>Segment / identity</th><td>who or how they buy</td><td>student / nonprofit / region / PPP, channel, annual vs monthly, volume</td><td>needs verification + must be defensible; geographic fences invite grey-market arbitrage</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px;"><b>Rule:</b> a fence is legitimate only if the lower-WTP segment <b>can't easily jump it</b> and the gating tracks real value — not artificial crippling (which becomes a Killer).</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AI / OUTCOME PRICING ===== -->
+  <section class="ps-band ps-band--dark" id="aipricing" data-screen-label="AI pricing">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Step 8 · outcome &amp; AI pricing</p>
+        <h2 class="ps-h2" data-reveal>Cost-per-call envelope + the margin-inversion trap.</h2>
+        <p class="ps-lead ps-measure" data-reveal>As agents replace seats, per-seat logic breaks → price on <b>outcomes</b> (per resolved ticket) or <b>consumption</b> (per run/token). But inference is variable COGS — model <span class="m">P × accept × margin%</span>, not <span class="m">P × accept</span>.</p>
+      </div>
+
+      <div class="pp-blocks" data-stagger>
+        <article class="pp-block">
+          <h3 class="pp-block__name">The cost-per-call envelope</h3>
+          <div class="pp-formula">cost per successful outcome = (tokens/attempt × $/token + infra/attempt) × attempts per success</div>
+          <div class="pp-gauge" style="margin:16px 0;">
+            <div>
+              <span class="pp-gauge__val">~86%</span>
+              <p style="font-family:var(--mono);font-size:11px;color:var(--on-dark-55);margin:2px 0 0;">gross margin</p>
+            </div>
+            <div style="flex:1 1 240px;">
+              <div class="pp-gauge__bar">
+                <div class="pp-gauge__fill"></div>
+                <div class="pp-gauge__floor"></div>
+                <div class="pp-gauge__floorlab">margin floor ≥70%</div>
+              </div>
+              <p style="font-family:var(--mono);font-size:11px;color:var(--on-dark-70);margin:10px 0 0;">$0.04/attempt × 1.8 attempts = <b style="color:var(--on-dark);">$0.072 COGS</b> per resolved ticket · price $0.50 → margin ~86%</p>
+            </div>
+          </div>
+          <p>Set a <b>margin floor</b> (e.g. ≥70%) as a guardrail metric — anything under it is a pricing bug, not a growth cost.</p>
+        </article>
+
+        <article class="pp-block" style="border-left:3px solid var(--tell);">
+          <h3 class="pp-block__name" style="color:var(--on-dark)!important;">The margin-inversion trap</h3>
+          <p>Pure outcome pricing <b>inverts margin</b> the moment model cost &gt; price captured — a hard task that needs <b>6 retries</b>, or a model-price / usage spike, can make a "win" lose money per call.</p>
+          <p><b>Mitigations:</b> a per-outcome <b>cost ceiling / circuit-breaker</b>, a retry cap, a <b>hybrid floor</b> (small platform fee + usage), and <b>re-pricing rights</b> on model-cost change. Hold the envelope as a <em>live guardrail</em>, not a launch-day assumption.</p>
+          <div class="pp-formula" style="border-left-color:var(--accent-on-dark);">Metric stack: quality (eval pass-rate) → experience (resolved-without-handoff) → <b>unit economics (cost per <em>successful</em> task, margin envelope)</b>. Delight that loses money per call doesn't ship.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONFIRM: cohort + pre-lock ===== -->
+  <section class="ps-band ps-band--cream" id="confirm" data-screen-label="Confirm">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Step 5 &amp; the lock · confirm it's incremental</p>
+        <h2 class="ps-h2" data-reveal>Is the tier real revenue — and did you check your blind spots?</h2>
+      </div>
+
+      <div class="pp-blocks" data-stagger style="margin-bottom:34px;">
+        <article class="pp-block" id="cohort">
+          <h3 class="pp-block__name">9 · Cannibalization / cohort-migration model</h3>
+          <p>A new tier that just relocates revenue you already had is a loss dressed as a win. Decompose monthly:</p>
+          <div class="pp-formula"><span class="var">Net-new revenue</span> = (net-new customers × tier price) + (upsell × Δprice) − (downgrades × Δprice) − (cannibalized from higher tiers × Δprice) − churn delta</div>
+          <p><b>Cohort split:</b> tag every buyer of the new tier as <b>net-new / upsell / lateral / downgrade.</b> Only <b>net-new + upsell are expansion</b>; lateral and downgrade are migration. Track ≥2–3 cohorts before declaring success.</p>
+          <p style="padding-left:16px;border-left:2px solid var(--fix);"><b>Decision rule:</b> ship / keep the tier if <b>expansion &gt; migration</b> AND it doesn't degrade the guardrails.</p>
+          <details class="pp-more">
+            <summary>Post-launch instrumentation</summary>
+            <p style="margin-top:6px;">NRR, tier mix / attach rate, win rate by tier, and a <b>sales-cycle-length guardrail</b> — a new tier that adds a decision and slows deals can be net-negative even if mix looks good. Re-test pricing ≥ quarterly and on every packaging or model-cost change.</p>
+          </details>
+        </article>
+      </div>
+
+      <div class="ps-sechead" style="margin-bottom:20px;">
+        <p class="ps-eyebrow" data-reveal>Pre-lock · pricing is Type-1 / high-stakes</p>
+        <h3 class="ps-h3" data-reveal style="max-width:34ch;">Run the FULL blind-spot check before you lock.</h3>
+      </div>
+      <ol class="pp-check" data-stagger>
+        <li><span class="pp-check__n">1</span><p class="pp-check__t">Which method am I trusting, and what does the <b>other</b> say? Name the disagreement — PSM band vs G-G point vs EVC ceiling.</p></li>
+        <li><span class="pp-check__n">2</span><p class="pp-check__t">Is my survey segment the <b>real buyer</b>, or a convenience sample?</p></li>
+        <li><span class="pp-check__n">3</span><p class="pp-check__t">Are my benchmark ratios <b>outlier-winner survivorship</b>?</p></li>
+        <li><span class="pp-check__n">4</span><p class="pp-check__t">Is "outcome pricing is inevitable" a <b>recency artifact</b> of cheap capital / current model prices?</p></li>
+        <li><span class="pp-check__n">5</span><p class="pp-check__t"><b>Contrarian:</b> would a single simple price out-convert this whole architecture by removing choice friction? <b>Name a concrete failure mode to watch.</b></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../guide/pricing/index.html">
+          <span class="ps-rel__kick">Field Guide · base</span>
+          <p class="ps-rel__name">Pricing — the base layer</p>
+          <p class="ps-rel__desc">Leaders / Fillers / Killers, the value metric, the SSO-survivorship note, post-launch instrumentation. This module runs the tools that page names.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../ai-evals/index.html">
+          <span class="ps-rel__kick">PRO · sibling</span>
+          <p class="ps-rel__name">AI Products &amp; Evals</p>
+          <p class="ps-rel__desc">Outcome pricing treats model cost as variable COGS; the eval module sets the quality bar and cost-per-successful-task envelope that pricing leans on.</p>
+          <span class="ps-rel__arrow">Open module &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../positioning/index.html">
+          <span class="ps-rel__kick">PRO · sibling</span>
+          <p class="ps-rel__name">Positioning &amp; GTM</p>
+          <p class="ps-rel__desc">Bimodal PSM curves reveal hidden segments to tier against; pre-launch, pricing and positioning lock together.</p>
+          <span class="ps-rel__arrow">Open module &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+<script>
+  (function () {
+    var btns = document.querySelectorAll("[data-copy]");
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        var text = b.getAttribute("data-copy") || "";
+        function done() {
+          var slot = b.querySelector("span:last-child");
+          if (!slot) return;
+          var prev = slot.innerHTML;
+          slot.innerHTML = '<span class="pp-load__done">Copied ✓</span>';
+          setTimeout(function () { slot.innerHTML = prev; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else { fallback(); }
+        function fallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text; ta.setAttribute("readonly", "");
+            ta.style.position = "absolute"; ta.style.left = "-9999px";
+            document.body.appendChild(ta); ta.select();
+            document.execCommand("copy"); document.body.removeChild(ta); done();
+          } catch (e) {}
+        }
+      });
+    });
+  })();
+</script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career — product-skill field guide</title>
+<meta name="description" content="The PM career page: the full 8-domain by 5-level skills matrix (APM to VP/CPO), Ethan Evans' Magic Loop that returns to step 4 not step 1, the Ask to Suggest to Just-Do-It trust ladder, and the AI-era super-IC bet on judgment over headcount.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Career — product-skill">
+<meta property="og:description" content="Coach to the gap, not the title. The Magic Loop returns to step 4, not step 1 — and trust is with this manager, not your seniority.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<style>
+/* ===== Page-local: /guide/career — prefixed .pg-career-* only ===== */
+
+/* Signature: circular Magic Loop with return-to-step-4 arrow (hero) */
+.pg-career-loop { position: relative; width: 100%; max-width: 460px; margin: 0 auto; aspect-ratio: 1 / 1; }
+.pg-career-loop__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pg-career-loop__center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  text-align: center; max-width: 150px;
+}
+.pg-career-loop__center b { font-family: var(--serif); font-size: 19px; color: var(--on-dark); display: block; }
+.pg-career-loop__center span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-on-dark); line-height: 1.5; }
+.pg-career-node {
+  position: absolute; transform: translate(-50%, -50%);
+  width: 108px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.pg-career-node__badge {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--mono); font-size: 14px; color: var(--on-dark);
+  border: 1.5px solid var(--hair-dark); background: #1c1913;
+}
+.pg-career-node__lab { font-family: var(--sans); font-size: 12px; line-height: 1.3; color: var(--on-dark-70); }
+.pg-career-node--live .pg-career-node__badge { border-color: var(--accent); background: rgba(124,58,237,.22); color: var(--on-dark); }
+.pg-career-node--live .pg-career-node__lab { color: var(--on-dark); }
+.pg-career-loop__note { display: none; }
+
+/* Ask -> Suggest -> Just-Do-It ladder */
+.pg-career-ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pg-career-ladder__step {
+  border: 1px solid var(--hair-dark); border-radius: var(--radius); padding: 16px 16px; background: #1c1913;
+  position: relative;
+}
+.pg-career-ladder__step:nth-child(1) { border-bottom: 3px solid rgba(124,58,237,.35); }
+.pg-career-ladder__step:nth-child(2) { border-bottom: 3px solid rgba(124,58,237,.6); }
+.pg-career-ladder__step:nth-child(3) { border-bottom: 3px solid var(--accent); }
+.pg-career-ladder__mode { font-family: var(--serif); font-size: 20px; color: var(--on-dark); margin: 0 0 4px; }
+.pg-career-ladder__body { font-size: 13px; line-height: 1.45; color: var(--on-dark-70); margin: 0; }
+
+/* 8x5 skills matrix */
+.pg-career-matrix__wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--hair); border-radius: var(--radius); }
+.pg-career-matrix { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 13px; background: var(--cream-card); }
+.pg-career-matrix caption { text-align: left; padding: 0 0 14px; color: var(--ink-600); font-size: 14px; }
+.pg-career-matrix th, .pg-career-matrix td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--hair-soft); vertical-align: top; line-height: 1.4; }
+.pg-career-matrix thead th {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--accent-deep); background: var(--cream-2); position: sticky; top: 0; border-bottom: 1px solid var(--hair);
+}
+.pg-career-matrix thead th:first-child { color: var(--ink-400); }
+.pg-career-matrix tbody th[scope="row"] {
+  font-family: var(--serif); font-weight: 500; font-size: 15px; color: var(--ink-800);
+  white-space: nowrap; background: var(--paper);
+}
+.pg-career-matrix td { color: var(--ink-600); }
+.pg-career-matrix tbody tr:last-child th, .pg-career-matrix tbody tr:last-child td { border-bottom: 0; }
+.pg-career-matrix td:last-child { color: var(--ink-800); }
+
+@media (max-width: 680px) {
+  .pg-career-loop { max-width: none; aspect-ratio: auto; display: flex; flex-direction: column; gap: 10px; }
+  .pg-career-loop__svg, .pg-career-loop__center { display: none; }
+  .pg-career-node { position: static; transform: none; width: 100%; flex-direction: row; gap: 12px; text-align: left; align-items: center;
+    border: 1px solid var(--hair-dark); border-radius: var(--radius); padding: 12px 14px; background: #1c1913; }
+  .pg-career-node__lab { font-size: 14px; }
+  .pg-career-loop__note { display: block; margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--on-dark-70);
+    border-left: 2px solid var(--accent); padding-left: 12px; }
+  .pg-career-loop__note b { color: var(--on-dark); }
+  .pg-career-ladder { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html" aria-current="page">Field Guide</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search (stub) ===== -->
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#matrix" data-target="Skills matrix"><span class="ps-rail__label">Skills matrix</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#magic-loop" data-target="Magic Loop"><span class="ps-rail__label">Magic Loop</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#super-ic" data-target="Super-IC"><span class="ps-rail__label">Super-IC</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — one-liner + circular Magic Loop signature ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">Field Guide</a><span class="ps-crumb__sep">/</span>
+        <span>Career</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#9c4f8c;"></span>Career</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>Career</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Your career compounds through one loop — do the work, ask what's needed, deliver, ask again — and the loop <em>returns to step 4</em>, never step 1.</h1>
+      <p class="ps-hero__sub" data-reveal>Eight skill domains across five levels, the trust-compounding loop that drives promotion, and the AI-era bet on judgment over headcount.</p>
+
+      <!-- Signature diagram: circular Magic Loop -->
+      <div class="ps-stage" data-reveal>
+        <div class="pg-career-loop">
+          <svg class="pg-career-loop__svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="pgcArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"></path>
+              </marker>
+            </defs>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(240,235,224,.16)" stroke-width="1" stroke-dasharray="2 3"></circle>
+            <!-- return arrow: step 5 -> step 4 (the loop returns here) -->
+            <path d="M12,37.6 Q1,61 25,81" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#pgcArrow)"></path>
+          </svg>
+
+          <div class="pg-career-node" style="left:50%;top:10%;">
+            <span class="pg-career-node__badge">1</span>
+            <span class="pg-career-node__lab">Excel at your current job</span>
+          </div>
+          <div class="pg-career-node" style="left:88%;top:37.6%;">
+            <span class="pg-career-node__badge">2</span>
+            <span class="pg-career-node__lab">Ask what your manager needs</span>
+          </div>
+          <div class="pg-career-node" style="left:73.5%;top:82.4%;">
+            <span class="pg-career-node__badge">3</span>
+            <span class="pg-career-node__lab">Deliver it well</span>
+          </div>
+          <div class="pg-career-node pg-career-node--live" style="left:26.5%;top:82.4%;">
+            <span class="pg-career-node__badge">4</span>
+            <span class="pg-career-node__lab">Report done + ask again</span>
+          </div>
+          <div class="pg-career-node pg-career-node--live" style="left:12%;top:37.6%;">
+            <span class="pg-career-node__badge">5</span>
+            <span class="pg-career-node__lab">Repeat</span>
+          </div>
+
+          <div class="pg-career-loop__center">
+            <b>Magic Loop</b>
+            <span>Trust compounds:<br>Ask → Suggest → Just-Do-It</span>
+          </div>
+
+          <p class="pg-career-loop__note"><b>The loop returns to step 4, not step 1.</b> Steps 1–3 happen once; then you cycle step 4 &harr; step 5 — &ldquo;what else?&rdquo; — you never restart from scratch.</p>
+        </div>
+        <p class="ps-stage__cap">Ethan Evans (Lenny's) · the return arrow lands on step 4</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3 ===== -->
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>The three career moves that matter most.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Coach to the gap, not the title.</p>
+          <p class="ps-take__b">Eight domains, five levels — a strong APM can out-execute a weak Director on any single row. Level the person against the specific skill, not the label.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">Run the Magic Loop.</p>
+          <p class="ps-take__b">Do the work, ask what's needed, deliver, report + ask again. Trust compounds Ask → Suggest → Just-Do-It — and it tracks <b>this manager</b>, not your seniority.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">Bet your ladder on judgment.</p>
+          <p class="ps-take__b">As AI collapses build cost, the durable premium is deciding <b>what's worth building</b> — problem selection, taste, eval ownership — not coordinating who builds it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS MATRIX ===== -->
+  <section class="ps-band ps-band--cream" id="matrix" data-screen-label="Skills matrix">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Skills matrix · 8 domains × 5 levels</p>
+        <h2 class="ps-h2" data-reveal>Coach to the gap, not the title.</h2>
+        <p class="ps-lead ps-measure" data-reveal>A strong APM can out-execute a weak Director on any single row. Read down a column for the level, across a row for the growth path.</p>
+      </div>
+
+      <div class="pg-career-matrix__wrap" data-reveal role="region" aria-label="Skills matrix, scroll horizontally" tabindex="0">
+        <table class="pg-career-matrix">
+          <caption class="ps-visually-hidden">PM skills across eight domains and five levels, from APM to VP/CPO.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Skill</th>
+              <th scope="col">APM</th>
+              <th scope="col">PM</th>
+              <th scope="col">Senior PM</th>
+              <th scope="col">Director</th>
+              <th scope="col">VP / CPO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Customer</th>
+              <td>run interviews</td>
+              <td>design research programs</td>
+              <td>train teams on discovery</td>
+              <td>org-wide research culture</td>
+              <td>set customer-centric vision</td>
+            </tr>
+            <tr>
+              <th scope="row">Data / analytics</th>
+              <td>query + analyze</td>
+              <td>own metrics frameworks</td>
+              <td>North Star + experiments</td>
+              <td>data-infra strategy</td>
+              <td>data for board decisions</td>
+            </tr>
+            <tr>
+              <th scope="row">Strategy</th>
+              <td>grasp team strategy</td>
+              <td>own feature strategy</td>
+              <td>own product strategy</td>
+              <td>own portfolio strategy</td>
+              <td>own company product strategy</td>
+            </tr>
+            <tr>
+              <th scope="row">Execution</th>
+              <td>tickets + backlog</td>
+              <td>own delivery end-to-end</td>
+              <td>optimize team process</td>
+              <td>scale delivery across teams</td>
+              <td>transform org delivery</td>
+            </tr>
+            <tr>
+              <th scope="row">Leadership</th>
+              <td>influence via analysis</td>
+              <td>influence via vision</td>
+              <td>mentor PMs, lead by example</td>
+              <td>build + manage PM teams</td>
+              <td>shape product culture</td>
+            </tr>
+            <tr>
+              <th scope="row">Business</th>
+              <td>unit economics</td>
+              <td>build business cases</td>
+              <td>own area P&amp;L</td>
+              <td>portfolio economics</td>
+              <td>company financial strategy</td>
+            </tr>
+            <tr>
+              <th scope="row">Technical</th>
+              <td>architecture basics</td>
+              <td>informed tradeoffs</td>
+              <td>guide tech strategy</td>
+              <td>set portfolio direction</td>
+              <td>align product + eng orgs</td>
+            </tr>
+            <tr>
+              <th scope="row">Communication</th>
+              <td>clear writing</td>
+              <td>stakeholder mgmt</td>
+              <td>exec comms</td>
+              <td>board presentations</td>
+              <td>industry thought leadership</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAGIC LOOP DETAIL ===== -->
+  <section class="ps-band ps-band--dark" id="magic-loop" data-screen-label="Magic Loop">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Magic Loop · Ethan Evans (Lenny's)</p>
+        <h2 class="ps-h2" data-reveal>Trust compounds — and the ladder is with this manager.</h2>
+        <p class="ps-lead ps-measure" data-reveal>As trust compounds, your mode shifts Ask → Suggest → Just-Do-It. That ladder tracks <b style="color:var(--on-dark);">growing trust with this manager</b>, not seniority — a freshly-hired Senior PM still starts at Ask.</p>
+      </div>
+
+      <div class="pg-career-ladder" data-stagger style="margin-bottom:34px;">
+        <div class="pg-career-ladder__step">
+          <p class="pg-career-ladder__mode">Ask</p>
+          <p class="pg-career-ladder__body">Ask your manager what they need before acting. Where every new relationship starts.</p>
+        </div>
+        <div class="pg-career-ladder__step">
+          <p class="pg-career-ladder__mode">Suggest</p>
+          <p class="pg-career-ladder__body">Propose what's worth doing; you've earned the right to shape the &ldquo;what.&rdquo;</p>
+        </div>
+        <div class="pg-career-ladder__step">
+          <p class="pg-career-ladder__mode">Just-Do-It</p>
+          <p class="pg-career-ladder__body">Skip step 2 once a manager trusts your judgment — act, then report.</p>
+        </div>
+      </div>
+
+      <p class="ps-body ps-measure" data-reveal style="color:var(--on-dark-70);">Promotion is a <b style="color:var(--on-dark);">trailing indicator</b> of value already delivered (paraphrase) — you cycle &ldquo;what else?&rdquo; back to step 4, you don't restart from scratch.</p>
+
+      <div class="ps-trap" style="margin-top:30px;" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
+        <div>
+          <p class="ps-trap__label">Calibration trap · reciprocity is the contract</p>
+          <p class="ps-trap__body">If a manager takes the work and <b>gives nothing back</b>, exit — reciprocity is the contract, not optional. Autonomy is earned with a person; a title doesn't buy it, and a new VP restarts at Ask.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUPER-IC ===== -->
+  <section class="ps-band ps-band--cream" id="super-ic" data-screen-label="Super-IC">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Super-IC · the great flattening <span class="ps-chip ps-chip--directional" style="vertical-align:middle;">Directional · 2025–26</span></p>
+        <h2 class="ps-h2" data-reveal>Bet your ladder on judgment, not headcount.</h2>
+      </div>
+      <p class="ps-lead ps-measure" data-reveal>As AI collapses build cost, one AI-amplified <b style="color:var(--ink-800);">&ldquo;super-IC&rdquo;</b> can match a small team's output and org layers thin. Bet your ladder on judgment and leverage — <b style="color:var(--ink-800);">problem selection, taste, eval ownership</b> — over headcount managed.</p>
+      <p class="ps-body ps-measure" style="margin-top:20px;" data-reveal>The durable premium is deciding <b style="color:var(--ink-800);">what's worth building</b>, not coordinating who builds it.</p>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../calibration/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Industry calibration &amp; base rates</p>
+          <p class="ps-rel__desc">The other half of calibration — matching the output altitude to the reader's level, the same Ask → Suggest → Just-Do-It ladder.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../org/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Org, ProdOps &amp; roadmap</p>
+          <p class="ps-rel__desc">Where the skills matrix meets org design — empowered teams need stronger managers, and the ladder shapes who coaches whom.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../heuristics/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
+          <p class="ps-rel__desc">Judgment over headcount is a career bet on problem selection — the same taste the decision heuristics sharpen.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

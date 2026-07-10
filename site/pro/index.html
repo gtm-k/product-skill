@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRO modules — deeper worked depth on demand — product-skill</title>
+<meta name="description" content="The PRO layer: seven curated worked-depth modules you load on demand by typing 'Load PRO: <module>' and pasting a plain-text block. Core-3 to start: Pricing, AI & Evals, Positioning & GTM. Never fake curated depth — the actor-observability rule.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PRO modules — product-skill">
+<meta property="og:description" content="Load deeper worked depth on demand — a plain-text block you paste, zero install. Core-3: Pricing, AI & Evals, Positioning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/glossary.css">
+<style>
+  /* ===== page-local: PRO hub (pi- prefix). No shared-file edits. ===== */
+
+  /* Signature: the paste block — PRO is a plain-text block you paste */
+  .pi-paste {
+    border: 1px solid var(--hair-dark); border-radius: 10px; overflow: hidden;
+    background: rgba(240,235,224,.03); max-width: 640px;
+  }
+  .pi-paste__bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 16px; border-bottom: 1px solid var(--hair-dark);
+    font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--on-dark-70);
+  }
+  .pi-paste__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--hair-dark); flex-shrink: 0; }
+  .pi-paste__dot--on { background: var(--accent-on-dark); }
+  .pi-paste__file { margin-left: auto; color: var(--on-dark-55); }
+  .pi-paste__body { padding: 16px 18px; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; }
+  .pi-paste__delim { color: var(--accent-on-dark); }
+  .pi-paste__txt { color: var(--on-dark-70); }
+  .pi-paste__dots { color: var(--on-dark-55); }
+  .pi-paste__cap {
+    display: flex; align-items: center; gap: 8px; margin: 14px 0 0;
+    font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--on-dark-55);
+  }
+  .pi-paste__cap::before { content: "↑"; color: var(--accent-on-dark); }
+
+  /* Load-PRO copy chip (shared visual across pages, pi- here) */
+  .pi-load {
+    display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .03em;
+    color: var(--on-dark); background: rgba(124,58,237,.16);
+    border: 1px solid rgba(167,139,250,.5); border-radius: 8px; padding: 8px 13px;
+    transition: background .18s ease, border-color .18s ease;
+  }
+  .pi-load:hover { background: rgba(124,58,237,.26); border-color: var(--accent-on-dark); }
+  .pi-load__cmd { color: var(--accent-on-dark); }
+  .pi-load__icon { font-size: 13px; opacity: .8; }
+  .pi-load__done { color: #6fbf9f; }
+  /* light-context variant for cards */
+  .pi-load--lite { color: var(--ink-800); background: rgba(124,58,237,.09); border-color: rgba(124,58,237,.4); }
+  .pi-load--lite:hover { background: rgba(124,58,237,.16); border-color: var(--accent); }
+  .pi-load--lite .pi-load__cmd { color: var(--accent-deep); }
+
+  /* Mechanic: 3-step how-it-works */
+  .pi-steps { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .pi-step {
+    background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 22px 22px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-800);
+  }
+  .pi-step__n {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--accent);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .pi-step__n::before { content: ""; width: 20px; height: 2px; background: var(--accent); }
+  .pi-step__t { font-family: var(--serif); font-size: 19px; line-height: 1.15; margin: 0; }
+  .pi-step__b { font-size: 14px; line-height: 1.55; color: var(--ink-600); margin: 0; }
+  .pi-step__b code, .pi-step__b .m { font-family: var(--mono); font-size: 12.5px; color: var(--ink-800); background: rgba(124,58,237,.08); padding: 1px 5px; border-radius: 4px; }
+
+  /* Module cards */
+  .pi-mods { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  .pi-mod {
+    background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 22px 22px; display: flex; flex-direction: column; gap: 0; color: var(--ink-800);
+    position: relative; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  a.pi-mod:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(124,58,237,.5); text-decoration: none; }
+  .pi-mod--soon { opacity: .72; border-style: dashed; }
+  .pi-mod__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .pi-mod__name { font-family: var(--serif); font-weight: 500; font-size: 21px; margin: 0; line-height: 1.1; }
+  .pi-mod__count { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--ink-400); white-space: nowrap; }
+  .pi-mod__cmd {
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: .02em; color: var(--accent-deep);
+    background: rgba(124,58,237,.08); border: 1px solid rgba(124,58,237,.22);
+    border-radius: 6px; padding: 4px 9px; margin: 12px 0 12px; align-self: flex-start;
+  }
+  .pi-mod__cmd b { font-weight: 700; }
+  .pi-mod__use { font-size: 14px; line-height: 1.5; color: var(--ink-600); margin: 0 0 16px; }
+  .pi-mod__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pi-mod__go { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--accent); }
+  a.pi-mod:hover .pi-mod__go { color: var(--accent-deep); }
+  .pi-mod__chip {
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-400); border: 1px solid var(--hair); border-radius: 30px; padding: 3px 9px;
+  }
+  .pi-mod__core {
+    position: absolute; top: -9px; right: 16px;
+    font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase;
+    color: #fff; background: var(--accent); border-radius: 20px; padding: 3px 9px;
+  }
+
+  /* Core-3 note strip */
+  .pi-core3 {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    border: 1px solid rgba(124,58,237,.3); background: rgba(124,58,237,.06);
+    border-radius: var(--radius); padding: 14px 18px; margin: 0 0 26px;
+  }
+  .pi-core3__label {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent-deep); white-space: nowrap;
+  }
+  .pi-core3__txt { font-size: 14px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+  .pi-core3__txt b { color: var(--ink-800); }
+
+  /* never-fake-depth rule — verbatim callout on dark */
+  .pi-rule {
+    border: 1px solid rgba(124,58,237,.35); background: rgba(124,58,237,.1);
+    border-radius: 10px; padding: clamp(24px, 3vw, 34px);
+    display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start;
+  }
+  .pi-rule__mark {
+    width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
+    background: var(--accent); color: #fff; display: grid; place-items: center;
+    font-family: var(--serif); font-size: 22px; font-style: italic; font-weight: 600;
+  }
+  .pi-rule__label {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent-on-dark); margin: 0 0 10px;
+  }
+  .pi-rule__body { font-size: clamp(15px, 1.9vw, 17px); line-height: 1.6; color: var(--on-dark); margin: 0; }
+  .pi-rule__body b { color: #fff; }
+  .pi-rule__body em { font-style: italic; color: var(--accent-on-dark); }
+  .pi-rule__body code {
+    font-family: var(--mono); font-size: .92em; color: var(--accent-on-dark);
+    background: rgba(124,58,237,.16); padding: 1px 6px; border-radius: 4px;
+  }
+  @media (max-width: 560px) { .pi-rule, .pi-paste__cap { } .pi-rule { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../start/index.html">Start</a>
+      <a class="ps-door" href="../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../pro/index.html" aria-current="page">PRO</a>
+      <a class="ps-door" href="../templates/index.html">Templates</a>
+      <a class="ps-door" href="../tools/index.html">Tools</a>
+      <a class="ps-door" href="../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search (stub) ===== -->
+<div class="ps-search" data-search data-search-src="../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#how" data-target="How it works"><span class="ps-rail__label">How it works</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#modules" data-target="Modules"><span class="ps-rail__label">7 modules</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#rule" data-target="The rule"><span class="ps-rail__label">The rule</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <span>PRO</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--accent);"></span>PRO layer</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>PRO · deeper worked depth on demand</p>
+      <h1 class="ps-hero__oneliner" data-reveal>The base file is self-sufficient. When a job needs the <em>worked</em> depth, you load one module — a plain-text block you paste, zero install.</h1>
+      <p class="ps-hero__sub" data-reveal>Seven curated modules carry the executable depth the base file points to: the survey wording, the formulas, the confusion-matrix cells, the worked derivations. You type <code style="font-family:var(--mono);color:var(--accent-on-dark);">Load PRO: &lt;module&gt;</code> and paste the matching block. Identical bytes on every platform.</p>
+
+      <!-- Signature: the paste block -->
+      <div class="ps-stage" data-reveal style="max-width:720px;">
+        <div class="pi-paste">
+          <div class="pi-paste__bar">
+            <span class="pi-paste__dot pi-paste__dot--on" aria-hidden="true"></span>
+            <span class="pi-paste__dot" aria-hidden="true"></span>
+            <span class="pi-paste__dot" aria-hidden="true"></span>
+            <span class="pi-paste__file">pro/pricing.md</span>
+          </div>
+          <div class="pi-paste__body">
+            <div class="pi-paste__delim">===== BEGIN PRO: PRICING =====</div>
+            <div class="pi-paste__txt">Load when: you must set or defend an actual <em style="color:var(--on-dark);font-style:italic;">number</em>…</div>
+            <div class="pi-paste__dots">&nbsp;&nbsp;⋮&nbsp;&nbsp;the worked spine, formulas &amp; tables</div>
+            <div class="pi-paste__delim">===== END PRO: PRICING =====</div>
+          </div>
+        </div>
+        <p class="pi-paste__cap">Paste the whole delimited block after typing <span style="color:var(--on-dark);">Load PRO: pricing</span> — the model reads it as curated depth.</p>
+        <div style="margin-top:18px;">
+          <button class="pi-load" type="button" data-copy="Load PRO: pricing" aria-label="Copy the command: Load PRO pricing">
+            <span class="pi-load__icon" aria-hidden="true">⧉</span>
+            <span>Copy&nbsp;<span class="pi-load__cmd">Load PRO: pricing</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="ps-band ps-band--cream2" id="how" data-screen-label="How it works">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>The paste mechanic</p>
+        <h2 class="ps-h2" data-reveal>Three moves, no install.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The only always-loaded overhead is the ~14-line PRO index inside the base file. Everything below loads on demand.</p>
+      </div>
+
+      <div class="pi-steps" data-stagger data-stagger="scale">
+        <div class="pi-step">
+          <span class="pi-step__n">Step 1</span>
+          <p class="pi-step__t">Name the module</p>
+          <p class="pi-step__b">Type <code>Load PRO: pricing</code> (or <code>ai-evals</code>, <code>positioning</code>…). This tells the assistant which curated block is coming.</p>
+        </div>
+        <div class="pi-step">
+          <span class="pi-step__n">Step 2</span>
+          <p class="pi-step__t">Paste the block</p>
+          <p class="pi-step__b">Copy the matching <code>pro/&lt;module&gt;.md</code> file and paste it — delimited <code>===== BEGIN PRO: NAME =====</code> to <code>===== END PRO: NAME =====</code> so the boundary is unambiguous.</p>
+        </div>
+        <div class="pi-step">
+          <span class="pi-step__n">Step 3</span>
+          <p class="pi-step__t">Get worked depth</p>
+          <p class="pi-step__b">Now the answer runs the actual method — survey wording, formulas, worked numbers — not a paraphrase. The block is plain text: identical bytes on every platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MODULES ===== -->
+  <section class="ps-band ps-band--cream" id="modules" data-screen-label="Modules">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>The seven modules</p>
+        <h2 class="ps-h2" data-reveal>Load the depth the job actually needs.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Each card carries the exact <code style="font-family:var(--mono);font-size:.9em;">Load PRO:</code> command and its use-when, verbatim from the base file's PRO index.</p>
+      </div>
+
+      <div class="pi-core3" data-reveal>
+        <span class="pi-core3__label">Core-3 · start here</span>
+        <p class="pi-core3__txt">Launching smaller? Load just three: <b>Pricing</b>, <b>AI &amp; Evals</b>, and <b>Positioning &amp; GTM</b> — the modules whose worked depth most often decides a real call. The other four are one paste away when you need them.</p>
+      </div>
+
+      <div class="pi-mods" data-stagger>
+
+        <!-- Pricing — LIVE, core-3 -->
+        <a class="pi-mod" href="pricing/index.html">
+          <span class="pi-mod__core">Core-3</span>
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">Pricing &amp; Packaging</h3>
+            <span class="pi-mod__count">9 tools + check</span>
+          </div>
+          <span class="pi-mod__cmd">Load PRO: <b>pricing</b></span>
+          <p class="pi-mod__use">WTP study, tiering, outcome/AI pricing, packaging redesign</p>
+          <div class="pi-mod__foot">
+            <span class="pi-mod__go">Open module &rarr;</span>
+            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
+          </div>
+        </a>
+
+        <!-- AI & Evals — LIVE, core-3 -->
+        <a class="pi-mod" href="ai-evals/index.html">
+          <span class="pi-mod__core">Core-3</span>
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">AI Products &amp; Evals</h3>
+            <span class="pi-mod__count">10 stages</span>
+          </div>
+          <span class="pi-mod__cmd">Load PRO: <b>ai-evals</b></span>
+          <p class="pi-mod__use">full eval plan, judge validation, monitoring/EDDOps, MVQ bars</p>
+          <div class="pi-mod__foot">
+            <span class="pi-mod__go">Open module &rarr;</span>
+            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
+          </div>
+        </a>
+
+        <!-- Positioning — LIVE, core-3 -->
+        <a class="pi-mod" href="positioning/index.html">
+          <span class="pi-mod__core">Core-3</span>
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">Positioning &amp; GTM</h3>
+            <span class="pi-mod__count">10 sections</span>
+          </div>
+          <span class="pi-mod__cmd">Load PRO: <b>positioning</b></span>
+          <p class="pi-mod__use">end-to-end Dunford derivation, sales-pitch build, launch plan</p>
+          <div class="pi-mod__foot">
+            <span class="pi-mod__go">Open module &rarr;</span>
+            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
+          </div>
+        </a>
+
+        <!-- Growth — in progress -->
+        <a class="pi-mod" href="growth/index.html">
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">Experimentation &amp; Growth</h3>
+            <span class="pi-mod__count">10 sections</span>
+          </div>
+          <span class="pi-mod__cmd">Load PRO: <b>growth</b></span>
+          <p class="pi-mod__use">OEC design, growth-loop modeling, PLG motion sequencing</p>
+          <div class="pi-mod__foot">
+            <span class="pi-mod__go">Open module &rarr;</span>
+            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
+          </div>
+        </a>
+
+        <!-- Discovery — in progress -->
+        <a class="pi-mod" href="discovery/index.html">
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">Discovery &amp; Research</h3>
+            <span class="pi-mod__count">10 sections</span>
+          </div>
+          <span class="pi-mod__cmd">Load PRO: <b>discovery</b></span>
+          <p class="pi-mod__use">interview guides, OST build-out, assumption-test design, needs&rarr;spec (House of Quality / QFD)</p>
+          <div class="pi-mod__foot">
+            <span class="pi-mod__go">Open module &rarr;</span>
+            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
+          </div>
+        </a>
+
+        <!-- Metrics — in progress -->
+        <a class="pi-mod" href="metrics/index.html">
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">Metrics &amp; North Star</h3>
+            <span class="pi-mod__count">10 sections</span>
+          </div>
+          <span class="pi-mod__cmd">Load PRO: <b>metrics</b></span>
+          <p class="pi-mod__use">North Star + input-metric tree, value-driver tree, R&amp;D-portfolio / platform-renewal metrics, guardrail design, agent metrics</p>
+          <div class="pi-mod__foot">
+            <span class="pi-mod__go">Open module &rarr;</span>
+            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
+          </div>
+        </a>
+
+        <!-- Strategy — in progress -->
+        <a class="pi-mod" href="strategy/index.html">
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">Strategy &amp; Roadmap</h3>
+            <span class="pi-mod__count">the deep module</span>
+          </div>
+          <span class="pi-mod__cmd">Load PRO: <b>strategy</b></span>
+          <p class="pi-mod__use">Strategy Blocks &amp; P2W, platform/product-family + multi-sided-platform strategy, integrate-vs-modularize &amp; profit migration, Ten Types of Innovation, project-type mix, tech-commoditization, postponement, IfM roadmapping, Aumayr Business Plan</p>
+          <div class="pi-mod__foot">
+            <span class="pi-mod__go">Open module &rarr;</span>
+            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== THE RULE ===== -->
+  <section class="ps-band ps-band--dark" id="rule" data-screen-label="The rule">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Actor-observability · never fake depth</p>
+        <h2 class="ps-h2" data-reveal>The one rule that makes the layer trustworthy.</h2>
+        <p class="ps-lead ps-measure" data-reveal>If the block isn't in context, the assistant can't see the curated depth — so it must not pretend to. This is the load-bearing contract, quoted verbatim from the base file.</p>
+      </div>
+
+      <div class="pi-rule" data-reveal>
+        <span class="pi-rule__mark" aria-hidden="true">!</span>
+        <div>
+          <p class="pi-rule__label">Rule (actor-observability — never fake depth)</p>
+          <p class="pi-rule__body">if a requested <code>Load PRO</code> block is <b>not</b> already in context, do <b>NOT</b> improvise curated depth. Reply with the exact path to paste <b>and</b> offer a clearly <em>flagged lower-fidelity</em> answer from the base file. State which you're giving.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../guide/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">The field guide</p>
+          <p class="ps-rel__desc">The self-sufficient base layer — one page per discipline. PRO deepens what these pages point to; start here, load a module only when a job needs the worked spine.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="pricing/index.html">
+          <span class="ps-rel__kick">PRO · Core-3</span>
+          <p class="ps-rel__name">Pricing &amp; Packaging</p>
+          <p class="ps-rel__desc">Run the full spine — EVC ceiling &rarr; Van Westendorp band &rarr; Gabor-Granger revenue-max &rarr; tiers + fences &rarr; cohort check — to a defended list price.</p>
+          <span class="ps-rel__arrow">Open module &rarr;</span>
+        </a>
+        <a class="ps-rel" href="ai-evals/index.html">
+          <span class="ps-rel__kick">PRO · Core-3</span>
+          <p class="ps-rel__name">AI Products &amp; Evals</p>
+          <p class="ps-rel__desc">The executable eval playbook — error-analysis-first loop, judge validation with a confusion matrix, MVQ bars, shadow-mode rollout with a kill-switch.</p>
+          <span class="ps-rel__arrow">Open module &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+  /* page-local: Load-PRO copy chips. Progressive enhancement — the command
+     is already visible as text, so a copy failure loses nothing. */
+  (function () {
+    var btns = document.querySelectorAll("[data-copy]");
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        var text = b.getAttribute("data-copy") || "";
+        function done() {
+          var slot = b.querySelector("span:last-child");
+          if (!slot) return;
+          var prev = slot.innerHTML;
+          slot.innerHTML = '<span class="pi-load__done">Copied ✓</span>';
+          setTimeout(function () { slot.innerHTML = prev; }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else { fallback(); }
+        function fallback() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text; ta.setAttribute("readonly", "");
+            ta.style.position = "absolute"; ta.style.left = "-9999px";
+            document.body.appendChild(ta); ta.select();
+            document.execCommand("copy"); document.body.removeChild(ta); done();
+          } catch (e) {}
+        }
+      });
+    });
+  })();
+</script>
+<script src="../assets/glossary.js" defer></script>
+</body>
+</html>

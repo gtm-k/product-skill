@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use it in 60 seconds — product-skill</title>
+<meta name="description" content="How to use product-skill: copy SKILL.md, paste it as your first message in ChatGPT, Claude, Gemini or Perplexity, and ask your product question. Plus starter prompts and the Load PRO mechanic for deeper modules.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Use it in 60 seconds — product-skill">
+<meta property="og:description" content="One free file. Paste it into the AI you already use, and ask your product question normally.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/glossary.css">
+
+<style>
+  /* st- : page-local styling for the usage page. Tokens only; no .ps-* overrides. */
+
+  /* ---- 3-step rail ---- */
+  .st-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(34px, 4vw, 48px); }
+  @media (max-width: 760px) { .st-steps { grid-template-columns: 1fr; } }
+  .st-step { border: 1px solid var(--hair-dark); border-radius: 10px; padding: 24px 24px; background: rgba(240,235,224,.03); }
+  .st-step__n { font-family: var(--serif); font-style: italic; font-size: 44px; line-height: 1; color: var(--accent-on-dark); }
+  .st-step__t { font-family: var(--serif); font-weight: 500; font-size: 21px; margin: 12px 0 6px; color: var(--on-dark); }
+  .st-step__b { font-size: 14.5px; line-height: 1.55; color: var(--on-dark-70); margin: 0; }
+  .st-step__b b { color: var(--on-dark); }
+
+  /* ---- Copy button ---- */
+  .st-copy {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .03em;
+    border-radius: 8px; padding: 9px 15px; border: 1px solid var(--hair);
+    background: var(--paper); color: var(--ink-800); transition: background .16s ease, border-color .16s ease, color .16s ease;
+  }
+  .st-copy:hover { background: rgba(124,58,237,.1); border-color: rgba(124,58,237,.5); }
+  .st-copy.is-done { background: rgba(47,111,94,.12); border-color: var(--fix); color: var(--fix); }
+  .st-copy__ico { width: 13px; height: 13px; border: 1.5px solid currentColor; border-radius: 3px; position: relative; }
+  .st-copy__ico::after { content: ""; position: absolute; left: 3px; top: -3px; width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 3px; background: var(--paper); }
+  .st-copy.is-done .st-copy__ico { border-radius: 0; border: 0; }
+  .st-copy.is-done .st-copy__ico::after { content: "\2713"; border: 0; width: auto; height: auto; left: 0; top: -2px; background: none; font-size: 13px; line-height: 1; }
+  .st-copy--dark { background: rgba(240,235,224,.06); border-color: var(--hair-dark); color: var(--on-dark); }
+  .st-copy--dark:hover { background: rgba(124,58,237,.18); border-color: var(--accent-on-dark); }
+  .st-copy--dark.is-done { background: rgba(47,111,94,.2); border-color: #7fd8b8; color: #7fd8b8; }
+
+  /* ---- Platform cards ---- */
+  .st-platforms { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .st-plat { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 24px 24px; color: var(--ink-800); display: flex; flex-direction: column; }
+  .st-plat__name { font-family: var(--serif); font-weight: 500; font-size: 22px; margin: 0 0 4px; }
+  .st-plat__badge { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 14px; }
+  .st-plat__b { font-size: 14.5px; line-height: 1.55; color: var(--ink-600); margin: 0 0 12px; }
+  .st-plat__b b { color: var(--ink-800); }
+  .st-plat__tip { font-size: 13px; line-height: 1.5; color: var(--ink-600); margin: auto 0 0; border-left: 2px solid var(--accent); padding-left: 12px; }
+  .st-plat__tip b { color: var(--ink-800); }
+
+  /* ---- Code / prompt block ---- */
+  .st-block { background: var(--ink-900); border-radius: 10px; padding: 22px 24px; margin-top: 18px; }
+  .st-block__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .st-block__cap { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark-55); }
+  .st-block__body { font-family: var(--mono); font-size: 13.5px; line-height: 1.65; color: var(--on-dark); margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .st-block__body .st-var { color: var(--accent-on-dark); }
+
+  /* ---- Starter prompts list ---- */
+  .st-prompts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+  .st-prompt { border: 1px solid var(--hair); border-radius: var(--radius); background: var(--cream-card); padding: 18px 20px; color: var(--ink-800); }
+  .st-prompt__k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 8px; }
+  .st-prompt__q { font-family: var(--serif); font-style: italic; font-size: 16.5px; line-height: 1.4; color: var(--ink-800); margin: 0 0 12px; }
+
+  /* ---- PRO load table ---- */
+  .st-pro { display: grid; gap: 1px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); background: var(--hair-dark); border: 1px solid var(--hair-dark); border-radius: var(--radius); overflow: hidden; }
+  .st-pro__row { background: #1c1913; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+  .st-pro__cmd { font-family: var(--mono); font-size: 12.5px; color: var(--accent-on-dark); }
+  .st-pro__use { font-size: 13.5px; line-height: 1.5; color: var(--on-dark-70); margin: 0; }
+  .st-pro__path { font-family: var(--mono); font-size: 11px; color: var(--on-dark-55); }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="index.html" aria-current="page">Start</a>
+      <a class="ps-door" href="../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../pro/index.html">PRO</a>
+      <a class="ps-door" href="../templates/index.html">Templates</a>
+      <a class="ps-door" href="../tools/index.html">Tools</a>
+      <a class="ps-door" href="../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search ===== -->
+<div class="ps-search" data-search data-search-src="../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, disciplines, tools…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · or open the full A–Z on Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#steps" data-target="Steps"><span class="ps-rail__label">3 steps</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#platforms" data-target="Platforms"><span class="ps-rail__label">Platforms</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#prompts" data-target="Starter prompts"><span class="ps-rail__label">Starters</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#pro" data-target="Load PRO"><span class="ps-rail__label">Load PRO</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO + 3 STEPS ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <span>Start</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>One free file · no install, no account</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Use it in 60 seconds — paste it into the AI you already have.</h1>
+      <p class="ps-hero__sub" data-reveal>product-skill is one text file. Paste it as your first message and generic answers become senior-PM advice: a recommendation, the right framework, and a blind-spot check. Nothing to sign up for, nothing to install.</p>
+
+      <div class="st-steps" id="steps" data-screen-label="Steps" data-stagger>
+        <div class="st-step">
+          <div class="st-step__n">1</div>
+          <p class="st-step__t">Copy</p>
+          <p class="st-step__b">Open <b>SKILL.md</b> and copy the whole file — every line, top to bottom.</p>
+          <p style="margin:16px 0 0;"><a class="st-copy st-copy--dark" href="https://github.com/gtm-k/product-skill/blob/main/SKILL.md" target="_blank" rel="noopener"><span class="st-copy__ico" aria-hidden="true"></span>Open SKILL.md to copy</a></p>
+        </div>
+        <div class="st-step">
+          <div class="st-step__n">2</div>
+          <p class="st-step__t">Paste</p>
+          <p class="st-step__b">Start a <b>new chat</b> in your AI and paste it as the <b>first message</b> — or attach the file where that's supported.</p>
+        </div>
+        <div class="st-step">
+          <div class="st-step__n">3</div>
+          <p class="st-step__t">Ask</p>
+          <p class="st-step__b">Ask your product question normally. The skill picks the framework, gives a recommendation, and tags its confidence. <b>Done.</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PER-PLATFORM ===== -->
+  <section class="ps-band ps-band--cream" id="platforms" data-screen-label="Platforms">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Per platform</p>
+        <h2 class="ps-h2" data-reveal>Same file, wherever you work.</h2>
+        <p class="ps-lead ps-measure" data-reveal>It's built to behave the same way across assistants. Paste once per new chat — or make it permanent so you never re-paste.</p>
+      </div>
+      <div class="st-platforms" data-stagger data-stagger="scale">
+
+        <article class="st-plat">
+          <p class="st-plat__name">ChatGPT</p>
+          <p class="st-plat__badge">paste · or a Custom GPT</p>
+          <p class="st-plat__b">Paste <b>SKILL.md</b> as your first message in a new chat — or attach the file. Then ask away.</p>
+          <p class="st-plat__tip"><b>Never re-paste:</b> save it as the instructions for a <b>Custom GPT</b> or a <b>Project</b>. On the free tier without a saved GPT, re-paste it in each new conversation.</p>
+        </article>
+
+        <article class="st-plat">
+          <p class="st-plat__name">Claude</p>
+          <p class="st-plat__badge">paste · Project · Skill</p>
+          <p class="st-plat__b">Paste <b>SKILL.md</b> into a new chat — or add it to a <b>Project's</b> custom instructions, or load it as a <b>Skill</b>.</p>
+          <p class="st-plat__tip"><b>Never re-paste:</b> drop it into a <b>Project</b> as a knowledge file and it's always on.</p>
+        </article>
+
+        <article class="st-plat">
+          <p class="st-plat__name">Gemini</p>
+          <p class="st-plat__badge">paste · or a Gem</p>
+          <p class="st-plat__b">Paste <b>SKILL.md</b> as your first message in a new chat — or save it as a <b>Gem</b>. Then ask away.</p>
+          <p class="st-plat__tip"><b>Never re-paste:</b> a saved <b>Gem</b> keeps the skill loaded for every new conversation.</p>
+        </article>
+
+        <article class="st-plat">
+          <p class="st-plat__name">Perplexity</p>
+          <p class="st-plat__badge">paste · same thread</p>
+          <p class="st-plat__b">Paste <b>SKILL.md</b> as your first message in a new thread, then ask. Keep the conversation in that thread so the skill stays in context.</p>
+          <p class="st-plat__tip"><b>Note:</b> Perplexity is answer-first, so lead with your question right after pasting. A fresh thread needs the file pasted again.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STARTER PROMPTS ===== -->
+  <section class="ps-band ps-band--cream2" id="prompts" data-screen-label="Starter prompts">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Try these first</p>
+        <h2 class="ps-h2" data-reveal>Copy a line, paste your own details, and go.</h2>
+      </div>
+
+      <div class="st-block" data-reveal>
+        <div class="st-block__head">
+          <span class="st-block__cap">Starter prompt · after you've pasted SKILL.md</span>
+          <button class="st-copy st-copy--dark" type="button" data-copy="#st-starter"><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy</span></button>
+        </div>
+        <p class="st-block__body" id="st-starter">I have 5 features requested for next quarter but room for only 2. Here's the context: <span class="st-var">&lt;paste your features, rough reach/effort, and the goal this quarter&gt;</span>. Recommend which to ship, which to defer, and flag where the method could mislead me.</p>
+      </div>
+
+      <div class="st-prompts" data-stagger style="margin-top:24px;">
+        <div class="st-prompt">
+          <p class="st-prompt__k">Prioritize</p>
+          <p class="st-prompt__q">“I have 5 features and room for 2 next quarter. Help me decide.”</p>
+          <button class="st-copy" type="button" data-copy-text="I have 5 features and room for 2 next quarter. Help me decide."><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy</span></button>
+        </div>
+        <div class="st-prompt">
+          <p class="st-prompt__k">Draft a PRD</p>
+          <p class="st-prompt__q">“Turn these messy notes into a one-page PRD: &lt;paste notes&gt;”</p>
+          <button class="st-copy" type="button" data-copy-text="Turn these messy notes into a one-page PRD: <paste notes>"><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy</span></button>
+        </div>
+        <div class="st-prompt">
+          <p class="st-prompt__k">Sharpen positioning</p>
+          <p class="st-prompt__q">“Poke holes in this positioning statement: &lt;paste&gt;”</p>
+          <button class="st-copy" type="button" data-copy-text="Poke holes in this positioning statement: <paste>"><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy</span></button>
+        </div>
+        <div class="st-prompt">
+          <p class="st-prompt__k">Pick a metric</p>
+          <p class="st-prompt__q">“What metric should we use for &lt;feature&gt; — and how could it backfire?”</p>
+          <button class="st-copy" type="button" data-copy-text="What metric should we use for <feature> — and how could it backfire?"><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy</span></button>
+        </div>
+        <div class="st-prompt">
+          <p class="st-prompt__k">Pressure-test pricing</p>
+          <p class="st-prompt__q">“Here's our pricing. What will people actually pay, and where's the risk? &lt;paste&gt;”</p>
+          <button class="st-copy" type="button" data-copy-text="Here's our pricing. What will people actually pay, and where's the risk? <paste>"><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOAD PRO ===== -->
+  <section class="ps-band ps-band--dark" id="pro" data-screen-label="Load PRO">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Going deeper</p>
+        <h2 class="ps-h2" data-reveal>Load a PRO module when a job needs worked depth.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The base file is self-sufficient. For a job that needs curated depth, type <b style="color:var(--on-dark);">Load PRO: &lt;module&gt;</b> and paste the matching block from <span style="font-family:var(--mono);color:var(--accent-on-dark);">pro/&lt;module&gt;.md</span>. The skill never fakes depth — if the block isn't in context, it tells you exactly what to paste.</p>
+      </div>
+
+      <div class="st-block" data-reveal style="margin-bottom:26px;">
+        <div class="st-block__head">
+          <span class="st-block__cap">The mechanic</span>
+          <button class="st-copy st-copy--dark" type="button" data-copy="#st-load"><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy</span></button>
+        </div>
+        <p class="st-block__body" id="st-load">Load PRO: <span class="st-var">pricing</span>
+&lt;paste the contents of pro/pricing.md here&gt;</p>
+      </div>
+
+      <div class="st-pro" data-stagger>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: pricing</span><p class="st-pro__use">WTP study, tiering, outcome/AI pricing, packaging redesign.</p><span class="st-pro__path">pro/pricing.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: ai-evals</span><p class="st-pro__use">Full eval plan, judge validation, monitoring, MVQ bars.</p><span class="st-pro__path">pro/ai-evals.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: positioning</span><p class="st-pro__use">End-to-end Dunford derivation, sales-pitch build, launch plan.</p><span class="st-pro__path">pro/positioning.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: growth</span><p class="st-pro__use">OEC design, growth-loop modeling, PLG motion sequencing.</p><span class="st-pro__path">pro/growth.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: discovery</span><p class="st-pro__use">Interview guides, OST build-out, assumption-test design, needs → spec.</p><span class="st-pro__path">pro/discovery.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: metrics</span><p class="st-pro__use">North Star + input-metric tree, value-driver tree, guardrail design, agent metrics.</p><span class="st-pro__path">pro/metrics.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: strategy</span><p class="st-pro__use">Strategy Blocks &amp; P2W, platform &amp; multi-sided strategy, Ten Types, project-type mix, roadmapping.</p><span class="st-pro__path">pro/strategy.md</span></div>
+      </div>
+
+      <p class="ps-body" style="color:var(--on-dark-70);margin-top:26px;">Browse the modules on the <a href="../pro/index.html" style="color:var(--accent-on-dark);">PRO page</a>, or read the whole thing on <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener" style="color:var(--accent-on-dark);">GitHub</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../sources/index.html">SKILL.md v4.2</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a></p>
+</footer>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/site.js"></script>
+
+<!-- ===== Page-local: copy buttons ===== -->
+<script>
+(function () {
+  "use strict";
+  function flash(btn) {
+    btn.classList.add("is-done");
+    var t = btn.querySelector(".st-copy__t");
+    var prev = t ? t.textContent : null;
+    if (t) t.textContent = "Copied";
+    setTimeout(function () {
+      btn.classList.remove("is-done");
+      if (t && prev !== null) t.textContent = prev;
+    }, 1600);
+  }
+  function copyText(text, btn) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { flash(btn); }).catch(function () { legacy(text, btn); });
+    } else {
+      legacy(text, btn);
+    }
+  }
+  function legacy(text, btn) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "absolute"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      flash(btn);
+    } catch (e) {}
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".st-copy[data-copy], .st-copy[data-copy-text]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var sel = btn.getAttribute("data-copy");
+      var text = sel ? (document.querySelector(sel) || {}).textContent : btn.getAttribute("data-copy-text");
+      if (text) copyText(text.trim(), btn);
+    });
+  });
+})();
+</script>
+<script src="../assets/glossary.js" defer></script>
+</body>
+</html>

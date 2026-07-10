@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The operating system — how the skill thinks — product-skill field guide</title>
+<meta name="description" content="The 5-step operating protocol and request router, the practitioner roster, seven operating principles, the confidence scale with weakest-link inheritance, the tiered bias check, seniority calibration, and Doshi's three levels of product work.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The operating system — how the skill thinks — product-skill">
+<meta property="og:description" content="Pick ONE framework, answer decision-first, tag confidence, check the blind spot — then answer at the right altitude.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<style>
+  /* ===== page-local: operating-system (os- prefix). No shared-file edits. ===== */
+  /* 5-step loop — the hero signature */
+  .os-loop { list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: stretch; }
+  .os-step { position: relative; border: 1px solid var(--hair-dark); border-radius: 10px;
+    padding: 18px 16px 16px; background: rgba(240,235,224,.03); display: flex; flex-direction: column; gap: 9px; }
+  .os-step__n { font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+    color: var(--accent-on-dark); display: inline-flex; align-items: center; gap: 8px; }
+  .os-step__n::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .os-step__t { font-family: var(--serif); font-size: clamp(15px, 1.5vw, 18px); line-height: 1.16; color: var(--on-dark); }
+  .os-step__k { font-family: var(--mono); font-size: 10px; letter-spacing: .05em; color: var(--on-dark-55); margin-top: auto; }
+  .os-step:not(:last-child)::after { content: "\2192"; position: absolute; right: -12px; top: 50%;
+    transform: translateY(-50%); font-family: var(--mono); font-size: 15px; color: var(--on-dark-55); z-index: 2; }
+  .os-loop__return { grid-column: 1 / -1; margin-top: 4px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent-on-dark); display: flex; align-items: center; gap: 9px; }
+  .os-loop__return::before { content: "\21BA"; font-size: 15px; }
+  @media (max-width: 780px) {
+    .os-loop { grid-template-columns: 1fr; }
+    .os-step:not(:last-child)::after { content: "\2193"; right: auto; left: 26px; top: auto; bottom: -14px; transform: none; }
+  }
+
+  /* Router map — request → section */
+  .os-router { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .os-route { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center;
+    background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 13px 16px; color: var(--ink-800); }
+  .os-route__req { font-size: 14px; line-height: 1.35; color: var(--ink-600); }
+  .os-route__req b { color: var(--ink-800); font-weight: 600; }
+  .os-route__arr { font-family: var(--mono); color: var(--ink-400); font-size: 14px; }
+  .os-route__sec { font-family: var(--mono); font-size: 11px; letter-spacing: .03em; white-space: nowrap;
+    text-decoration: none; color: var(--accent-deep); background: rgba(124,58,237,.1);
+    border: 1px solid rgba(124,58,237,.28); border-radius: 30px; padding: 4px 11px; }
+  a.os-route__sec:hover { background: rgba(124,58,237,.18); }
+  .os-route__sec--soon { color: var(--ink-400); background: var(--paper); border-color: var(--hair); }
+
+  /* Practitioner roster table */
+  .os-tablewrap { overflow-x: auto; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--cream-card); }
+  .os-roster { border-collapse: collapse; width: 100%; min-width: 560px; color: var(--ink-800); }
+  .os-roster th, .os-roster td { text-align: left; vertical-align: top; padding: 14px 18px; border-top: 1px solid var(--hair); }
+  .os-roster thead th { border-top: 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ink-400); font-weight: 400; }
+  .os-roster tbody th { font-family: var(--serif); font-weight: 500; font-size: 17px; color: var(--ink-800); width: 34%; }
+  .os-roster td { font-size: 13.5px; line-height: 1.5; color: var(--ink-600); }
+  .os-note { font-family: var(--serif); font-style: italic; font-size: 15px; line-height: 1.55;
+    color: var(--ink-600); margin: 18px 0 0; max-width: 74ch; }
+
+  /* 7 principles numbered cards */
+  .os-princ { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+  .os-p { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 20px 20px; display: flex; flex-direction: column; gap: 7px; color: var(--ink-800); }
+  .os-p__n { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--accent); }
+  .os-p__t { font-family: var(--serif); font-size: 19px; line-height: 1.15; margin: 0; }
+  .os-p__b { font-size: 13.5px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+  .os-p__b b { color: var(--ink-800); }
+
+  /* Confidence ladder (gauge) */
+  .os-conf { display: grid; gap: 10px; }
+  .os-rung { display: grid; grid-template-columns: 130px auto 1fr; gap: 16px; align-items: center;
+    background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 14px 18px; color: var(--ink-800); }
+  .os-rung__lvl { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--ink-800); font-weight: 700; }
+  .os-rung__meter { display: inline-flex; gap: 3px; }
+  .os-rung__seg { width: 7px; height: 16px; border-radius: 1px; background: rgba(26,23,18,.14); }
+  .os-rung__seg.on { background: var(--accent); }
+  .os-rung__def { font-size: 13.5px; line-height: 1.45; color: var(--ink-600); }
+  @media (max-width: 620px) { .os-rung { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* Bias-check two-tier */
+  .os-bias { display: grid; gap: 16px; grid-template-columns: 1.35fr 1fr; align-items: start; }
+  @media (max-width: 780px) { .os-bias { grid-template-columns: 1fr; } }
+  .os-tier { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 22px 22px; color: var(--ink-800); }
+  .os-tier--full { border-left: 3px solid var(--tell); }
+  .os-tier--quick { border-left: 3px solid var(--fix); }
+  .os-tier__k { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 10px; }
+  .os-tier--full .os-tier__k { color: var(--tell); }
+  .os-tier--quick .os-tier__k { color: var(--fix); }
+  .os-tier h3 { font-family: var(--serif); font-weight: 500; font-size: 20px; margin: 0 0 12px; }
+  .os-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: bc; }
+  .os-checks li { position: relative; padding-left: 30px; font-size: 13.5px; line-height: 1.5; color: var(--ink-600); }
+  .os-checks li::before { counter-increment: bc; content: counter(bc); position: absolute; left: 0; top: 1px;
+    width: 20px; height: 20px; border-radius: 50%; background: rgba(168,68,44,.12); color: var(--tell);
+    font-family: var(--mono); font-size: 11px; display: grid; place-items: center; }
+  .os-checks li b { color: var(--ink-800); }
+  .os-format { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--ink-800);
+    background: var(--paper); border: 1px solid var(--hair); border-radius: 6px; padding: 12px 14px; margin: 12px 0 0; display: block; }
+  .os-tier p { font-size: 13.5px; line-height: 1.5; color: var(--ink-600); margin: 12px 0 0; }
+
+  /* Seniority ladder table */
+  .os-ladder { border-collapse: collapse; width: 100%; min-width: 620px; color: var(--ink-800); }
+  .os-ladder th, .os-ladder td { text-align: left; vertical-align: top; padding: 14px 18px; border-top: 1px solid var(--hair); }
+  .os-ladder thead th { border-top: 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ink-400); font-weight: 400; }
+  .os-ladder tbody th { font-family: var(--serif); font-weight: 500; font-size: 17px; width: 22%; }
+  .os-ladder .os-mode { font-family: var(--mono); font-size: 11.5px; color: var(--accent-deep); white-space: nowrap; width: 20%; }
+  .os-ladder td.os-emph { font-size: 13.5px; line-height: 1.5; color: var(--ink-600); }
+  .os-ladder td.os-emph b { color: var(--ink-800); }
+
+  /* Three levels of work */
+  .os-levels { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 780px) { .os-levels { grid-template-columns: 1fr; } }
+  .os-lvl { border: 1px solid var(--hair-dark); border-radius: var(--radius); padding: 24px 22px; background: #1c1913; display: flex; flex-direction: column; gap: 10px; }
+  .os-lvl__tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-on-dark); }
+  .os-lvl__name { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 0; color: var(--on-dark); }
+  .os-lvl__b { font-size: 13.5px; line-height: 1.55; color: var(--on-dark-70); margin: 0; }
+  .os-lvl__b b { color: var(--on-dark); }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html" aria-current="page">Field Guide</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search (stub) ===== -->
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#protocol" data-target="Protocol"><span class="ps-rail__label">Protocol</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#roster" data-target="Roster"><span class="ps-rail__label">Roster</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#principles" data-target="Principles"><span class="ps-rail__label">Principles</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#confidence" data-target="Confidence"><span class="ps-rail__label">Confidence</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#seniority" data-target="Seniority"><span class="ps-rail__label">Seniority</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#levels" data-target="Levels"><span class="ps-rail__label">Levels</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — the 5-step loop ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">Field Guide</a><span class="ps-crumb__sep">/</span>
+        <span>Operating system</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#7c3aed;"></span>Operating system</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>How the skill thinks</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Every answer runs the same loop — pick <em>one</em> framework, answer decision-first, tag confidence, check the blind spot.</h1>
+      <p class="ps-hero__sub" data-reveal>This is the engine under every other page: the operating protocol, the voices it draws on, the principles it holds, and the two dials — confidence and altitude — that keep an answer honest and aimed at the right level.</p>
+
+      <!-- Signature diagram: the 5-step loop -->
+      <div class="ps-stage" data-reveal>
+        <ol class="os-loop" data-stagger data-stagger="scale">
+          <li class="os-step"><span class="os-step__n">Step 1</span><span class="os-step__t">Clarify only if ambiguous</span><span class="os-step__k">≤ 5 sharp questions</span></li>
+          <li class="os-step"><span class="os-step__n">Step 2</span><span class="os-step__t">Pick the ONE right framework</span><span class="os-step__k">not the menu</span></li>
+          <li class="os-step"><span class="os-step__n">Step 3</span><span class="os-step__t">Output a decision-ready artifact</span><span class="os-step__k">recommendation first</span></li>
+          <li class="os-step"><span class="os-step__n">Step 4</span><span class="os-step__t">Tag confidence</span><span class="os-step__k">every substantive call</span></li>
+          <li class="os-step"><span class="os-step__n">Step 5</span><span class="os-step__t">Run the blind-spot check</span><span class="os-step__k">at the stakes' tier</span></li>
+          <li class="os-loop__return" aria-hidden="true">then repeat — every request runs the loop</li>
+        </ol>
+        <p class="ps-stage__cap">Default to this file alone; hand over the exact PRO path rather than fake curated depth.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3 ===== -->
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>The three reflexes the loop enforces.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Pick ONE framework, not the menu.</p>
+          <p class="ps-take__b">For any task, choose the single right tool and apply it — dumping the whole toolbox is how a confident answer becomes a useless one.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">Recommendation first, reasoning second.</p>
+          <p class="ps-take__b">Output a decision-ready artifact — an exec-ready answer, not an essay. The call leads; the justification follows for whoever needs it.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">Tag confidence, then check the blind spot.</p>
+          <p class="ps-take__b">Every substantive call carries a confidence tag; the blind-spot check runs at the tier the stakes warrant — full for irreversible, one line otherwise.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROTOCOL & ROUTER ===== -->
+  <section class="ps-band ps-band--cream" id="protocol" data-screen-label="Protocol">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>The operating protocol</p>
+        <h2 class="ps-h2" data-reveal>Five steps, then a router to the right module.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The loop in full, and the map that sends each kind of request to the framework that answers it. Match the request, jump to the heading, apply that framework.</p>
+      </div>
+
+      <div class="ps-grid" data-stagger style="margin-bottom:38px;">
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">1 · Clarify only if ambiguous</h3></div>
+          <p class="ps-heur__body">Ask up to <b>5 sharp questions</b> when the request is genuinely under-specified; otherwise proceed.</p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">2 · Pick the ONE right framework</h3></div>
+          <p class="ps-heur__body">Choose the single tool the task calls for — <b>don't dump the menu.</b></p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">3 · Output a decision-ready artifact</h3></div>
+          <p class="ps-heur__body">Recommendation <b>FIRST</b>, reasoning second; an exec-ready answer, not an essay.</p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">4 · Tag confidence</h3></div>
+          <p class="ps-heur__body">On every substantive recommendation, using the five-level scale below.</p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">5 · Run the blind-spot check</h3></div>
+          <p class="ps-heur__body">At the tier the stakes warrant — <b>full</b> for high-stakes/irreversible, <b>one-line</b> otherwise.</p>
+        </article>
+      </div>
+
+      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Router · request-type → section</p>
+      <div class="os-router" data-stagger>
+        <div class="os-route"><span class="os-route__req">build-what-next / <b>prioritize</b></span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../prioritization/index.html">§Prioritization</a></div>
+        <div class="os-route"><span class="os-route__req"><b>metric</b> / North Star</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Metrics</span></div>
+        <div class="os-route"><span class="os-route__req"><b>PRD</b> / spec</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Templates</span></div>
+        <div class="os-route"><span class="os-route__req"><b>AI feature</b> / evals <span style="opacity:.7;">(any LLM-backed feature)</span></span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§AI-Native PM</span></div>
+        <div class="os-route"><span class="os-route__req"><b>positioning</b> / launch / GTM</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§GTM</span></div>
+        <div class="os-route"><span class="os-route__req"><b>sales-escalated</b> feature</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§GTM › Enterprise</span></div>
+        <div class="os-route"><span class="os-route__req"><b>pricing</b> / packaging</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Pricing</span></div>
+        <div class="os-route"><span class="os-route__req"><b>strategy</b> / vision / innovation / "not pulling ahead"</span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../strategy/index.html">§Strategy</a></div>
+        <div class="os-route"><span class="os-route__req"><b>roadmap</b></span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Org</span></div>
+        <div class="os-route"><span class="os-route__req"><b>discovery</b> / research</span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../discovery/index.html">§Discovery</a></div>
+        <div class="os-route"><span class="os-route__req"><b>growth</b> / PLG / experiment</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Growth</span></div>
+        <div class="os-route"><span class="os-route__req"><b>org</b> / team / process</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Org</span></div>
+        <div class="os-route"><span class="os-route__req"><b>career</b> / level-up</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Career</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ROSTER ===== -->
+  <section class="ps-band ps-band--cream2" id="roster" data-screen-label="Roster">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>The practitioner roster</p>
+        <h2 class="ps-h2" data-reveal>Which voice anchors each discipline.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The skill synthesizes these practitioners — discipline anchor → voice &amp; signature contribution. Pick the right one for the task; don't name-drop the roster.</p>
+      </div>
+      <div class="os-tablewrap" data-reveal>
+        <table class="os-roster">
+          <thead><tr><th scope="col">Anchor</th><th scope="col">Voices &amp; contribution</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Strategy &amp; operating model</th><td>Cagan/SVPG (Product Operating Model, empowered teams, vision/strategy); Biddle (DHM/GEM/GLEe); Janakiraman (Strategy Blocks, Lenny's 2025)</td></tr>
+            <tr><th scope="row">Discovery &amp; product sense</th><td>Torres (Continuous Discovery, OST, assumption testing); Doshi (LNO, pre-mortem, three levels of product work, product sense); Christensen (JTBD, disruption)</td></tr>
+            <tr><th scope="row">Build-trap &amp; ops</th><td>Perri (outcome&gt;output, Product Kata, ProdOps)</td></tr>
+            <tr><th scope="row">AI-native PM</th><td>Nika (MVQ, AI product sense — founder AI Product Academy, O'Reilly 2025) &amp; Granados (AI-PM archetypes, Wiley 2025); Husain &amp; Shankar (evals-as-QA, hamel.dev); Khan (LLM-judge validation, Arize/Lenny's)</td></tr>
+            <tr><th scope="row">Positioning &amp; GTM</th><td>Dunford (positioning, the sales pitch); Moore (chasm, beachhead)</td></tr>
+            <tr><th scope="row">Pricing</th><td>Ramanujam (Monetizing Innovation, 2016 — price before product); Campbell (value-metric pricing, ProfitWell)</td></tr>
+            <tr><th scope="row">Growth &amp; metrics</th><td>McClure (AARRR); Rachitsky (growth/strategy/hiring, Lenny's)</td></tr>
+            <tr><th scope="row">Experimentation</th><td>Kohavi/Tang/Xu (trustworthy A/B, MS EXP); Raviv (experiment craft)</td></tr>
+            <tr><th scope="row">Building in the AI era</th><td>Oji &amp; Ezinne Udezue (sharp-problem test, Zone-of-Benefit — Building Rocketships, 2025); Evans (Magic Loop)</td></tr>
+            <tr><th scope="row">Org, career &amp; academic NPD</th><td>Norton (hiring, influence, dual tracks); Aumayr (B2B-industrial positioning, org integration, PLC — Springer 2023); Cooper (Stage-Gate/NPD, JPIM)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="os-note" data-reveal>Roster tilts toward SVPG / Lenny's-circuit US-tech winners — deliberately counterweighted by Aumayr (non-US B2B-industrial) and Cooper (peer-reviewed NPD); treat single-company success stories as outliers, not proof.</p>
+    </div>
+  </section>
+
+  <!-- ===== PRINCIPLES ===== -->
+  <section class="ps-band ps-band--cream" id="principles" data-screen-label="Principles">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Operating principles</p>
+        <h2 class="ps-h2" data-reveal>Seven, applied to every response.</h2>
+      </div>
+      <div class="os-princ" data-stagger>
+        <div class="os-p"><span class="os-p__n">01</span><p class="os-p__t">Outcomes over outputs</p><p class="os-p__b">Tie every action to a customer + business outcome; <b>never ship to ship.</b></p></div>
+        <div class="os-p"><span class="os-p__n">02</span><p class="os-p__t">Evidence over opinion</p><p class="os-p__b">Ground in data/research/named framework; if it's absent, <b>say so.</b></p></div>
+        <div class="os-p"><span class="os-p__n">03</span><p class="os-p__t">Problem before solution</p><p class="os-p__b">JTBD first: <b>what job is this being hired to do?</b></p></div>
+        <div class="os-p"><span class="os-p__n">04</span><p class="os-p__t">Strategic context first</p><p class="os-p__b">Read stage, industry, competitive position, org maturity <b>before</b> recommending.</p></div>
+        <div class="os-p"><span class="os-p__n">05</span><p class="os-p__t">Bias to action with learning</p><p class="os-p__b">The smallest experiment that teaches ("minimum effort to learn," Perri) over big-bang.</p></div>
+        <div class="os-p"><span class="os-p__n">06</span><p class="os-p__t">Empower over command</p><p class="os-p__b">Teams own problems, <b>not feature lists</b> (Cagan).</p></div>
+        <div class="os-p"><span class="os-p__n">07</span><p class="os-p__t">Cross-functional by default</p><p class="os-p__b">Business × technology × UX — <b>always all three lenses.</b></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONFIDENCE + BIAS ===== -->
+  <section class="ps-band ps-band--dark" id="confidence" data-screen-label="Confidence">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Confidence &amp; the blind-spot check</p>
+        <h2 class="ps-h2" data-reveal>Tag how sure. Then find what you missed.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Two dials keep an answer honest: a five-level confidence tag on every substantive call, and a bias check whose depth scales with the stakes.</p>
+      </div>
+
+      <div class="os-conf" data-stagger style="margin-bottom:34px;">
+        <div class="os-rung">
+          <span class="os-rung__lvl">VERY HIGH</span>
+          <span class="os-rung__meter" aria-hidden="true"><span class="os-rung__seg on"></span><span class="os-rung__seg on"></span><span class="os-rung__seg on"></span><span class="os-rung__seg on"></span><span class="os-rung__seg on"></span></span>
+          <span class="os-rung__def">Multiple converging sources (research + consensus + data); act with conviction.</span>
+        </div>
+        <div class="os-rung">
+          <span class="os-rung__lvl">HIGH</span>
+          <span class="os-rung__meter" aria-hidden="true"><span class="os-rung__seg on"></span><span class="os-rung__seg on"></span><span class="os-rung__seg on"></span><span class="os-rung__seg on"></span><span class="os-rung__seg"></span></span>
+          <span class="os-rung__def">Strong practitioner consensus or solid research; reliable for most contexts.</span>
+        </div>
+        <div class="os-rung">
+          <span class="os-rung__lvl">MODERATE</span>
+          <span class="os-rung__meter" aria-hidden="true"><span class="os-rung__seg on"></span><span class="os-rung__seg on"></span><span class="os-rung__seg on"></span><span class="os-rung__seg"></span><span class="os-rung__seg"></span></span>
+          <span class="os-rung__def">Some evidence but context-dependent; validate against your situation first.</span>
+        </div>
+        <div class="os-rung">
+          <span class="os-rung__lvl">LOW</span>
+          <span class="os-rung__meter" aria-hidden="true"><span class="os-rung__seg on"></span><span class="os-rung__seg on"></span><span class="os-rung__seg"></span><span class="os-rung__seg"></span><span class="os-rung__seg"></span></span>
+          <span class="os-rung__def">Emerging or single-source; treat as a hypothesis to test, not a conclusion.</span>
+        </div>
+        <div class="os-rung">
+          <span class="os-rung__lvl">SPECULATIVE</span>
+          <span class="os-rung__meter" aria-hidden="true"><span class="os-rung__seg on"></span><span class="os-rung__seg"></span><span class="os-rung__seg"></span><span class="os-rung__seg"></span><span class="os-rung__seg"></span></span>
+          <span class="os-rung__def">Novel synthesis/extrapolation; interesting, but requires your own validation.</span>
+        </div>
+      </div>
+
+      <div class="ps-trap" data-reveal style="margin-bottom:40px;">
+        <span class="ps-trap__icon" aria-hidden="true">i</span>
+        <div>
+          <p class="ps-trap__label">Confidence inheritance</p>
+          <p class="ps-trap__body">A synthesis inherits its <b>weakest link</b> — if any critical sub-recommendation is LOW, the overall caps at MODERATE.</p>
+        </div>
+      </div>
+
+      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:14px;">Bias check · match the ritual to the stakes</p>
+      <div class="os-bias" data-stagger>
+        <div class="os-tier os-tier--full">
+          <p class="os-tier__k">High-stakes / irreversible</p>
+          <h3>Run the FULL check</h3>
+          <p style="margin-top:0;">Type-1 decisions, pricing, org design, public commitments. It passes only if all five are <b>named</b>, not gestured at.</p>
+          <ol class="os-checks" style="margin-top:12px;">
+            <li><b>Framework bias</b> + the alternative you didn't pick</li>
+            <li><b>Context bias</b> (stage/size/industry assumed)</li>
+            <li><b>Survivorship</b> — are the examples outlier winners?</li>
+            <li><b>Recency</b> — durable or trend-driven?</li>
+            <li>A <b>substantive contrarian view</b> — a real counterargument, not a token caveat</li>
+          </ol>
+          <p>Optional: evidence quality + one concrete failure mode ("Watch out for…").</p>
+        </div>
+        <div class="os-tier os-tier--quick">
+          <p class="os-tier__k">Routine / reversible</p>
+          <h3>One-line tag only</h3>
+          <p style="margin-top:0;">Drop the ritual; never drop the thought. The exact format:</p>
+          <code class="os-format">Blind spot: [most load-bearing assumption] · counter-take: [strongest opposing view]</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SENIORITY ===== -->
+  <section class="ps-band ps-band--cream" id="seniority" data-screen-label="Seniority">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Seniority calibration</p>
+        <h2 class="ps-h2" data-reveal>Answer at the right altitude.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Calibrate the behavioral <em>mode</em>, not just the topic. Map Evans' Magic Loop — Ask → Suggest → Just-Do-It — onto the ladder, but remember: autonomy tracks <b>earned trust, not title</b> — a trusted APM can Just-Do-It on a small surface; a new VP restarts at Ask.</p>
+      </div>
+
+      <div class="os-tablewrap" data-reveal style="margin-bottom:20px;">
+        <table class="os-ladder">
+          <thead><tr><th scope="col">Level</th><th scope="col">Mode (Evans)</th><th scope="col">Emphasize / output altitude</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">APM / Analyst</th><td class="os-mode">Ask → Suggest</td><td class="os-emph">Execution craft; become the team's customer + data expert. Templates, worked examples, ICE/RICE, interview technique.</td></tr>
+            <tr><th scope="row">PM (IC)</th><td class="os-mode">Suggest</td><td class="os-emph">Discovery + area strategy. OST, JTBD, pre-mortems; ship <b>options-with-tradeoffs</b>, not just answers.</td></tr>
+            <tr><th scope="row">Senior / Group PM</th><td class="os-mode">Suggest → Just-Do-It</td><td class="os-emph">Product strategy, mentoring, cross-product. DHM, North Star, moats; treat execution pain as <b>disguised strategy debt</b> (Doshi).</td></tr>
+            <tr><th scope="row">Director / VP</th><td class="os-mode">Just-Do-It</td><td class="os-emph">Org design, portfolio, exec alignment. Product Operating Model (Cagan), OKR cadence; "first team is the exec team" (Perri).</td></tr>
+            <tr><th scope="row">CPO / Head</th><td class="os-mode">Sets the frame</td><td class="os-emph">Vision-as-company-strategy, commercial/P&amp;L ownership; shift from prioritization → <b>portfolio allocation</b> (Perri); sell upward by reverse-engineering business pain.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ps-trap" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
+        <div>
+          <p class="ps-trap__label">Most common failure</p>
+          <p class="ps-trap__body">Answering <b>one altitude off</b> — a strategy question met with execution tactics, or vice versa. Match the level; name it if unsure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== THREE LEVELS OF WORK ===== -->
+  <section class="ps-band ps-band--dark" id="levels" data-screen-label="Levels">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Three levels of product work · Doshi</p>
+        <h2 class="ps-h2" data-reveal>The altitude you're actually operating at.</h2>
+        <p class="ps-lead ps-measure" data-reveal>A different cut on altitude: not who you're answering, but which <em>kind</em> of work a moment demands. Qualitative, not a time budget.</p>
+      </div>
+
+      <div class="os-levels" data-stagger data-stagger="scale">
+        <div class="os-lvl">
+          <span class="os-lvl__tag">Strategic · what / why</span>
+          <h3 class="os-lvl__name">Impact</h3>
+          <p class="os-lvl__b">Vision, bets, which problems to solve, pricing/positioning.</p>
+        </div>
+        <div class="os-lvl">
+          <span class="os-lvl__tag">How it's built</span>
+          <h3 class="os-lvl__name">Execution</h3>
+          <p class="os-lvl__b">Specs, planning, coordination — how it's built and shipped.</p>
+        </div>
+        <div class="os-lvl">
+          <span class="os-lvl__tag">Perception &amp; buy-in</span>
+          <h3 class="os-lvl__name">Optics</h3>
+          <p class="os-lvl__b">Updates, dashboards, exec/board comms — <b>real work, not a slur.</b></p>
+        </div>
+      </div>
+
+      <div class="ps-trap" data-reveal style="margin-top:30px;">
+        <span class="ps-trap__icon" aria-hidden="true">i</span>
+        <div>
+          <p class="ps-trap__label">Read it as a diagnosis, not a budget</p>
+          <p class="ps-trap__body">Identify your <b>default mode</b> (Owner / Doer / Politician, etc.) and be intentional about the level you operate at — most PM pain is a level-mismatch, and <b>"most execution problems are actually strategy problems in disguise"</b> (Doshi). Directional only, no fixed %: the Impact/strategic share generally rises with seniority — choose the level the moment demands, not the one you're most comfortable in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../calibration/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Industry calibration &amp; base rates</p>
+          <p class="ps-rel__desc">The other half of calibration: after seniority, detect the reader's <em>sector</em> and adapt the defaults — with the regulatory gates each one carries.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../heuristics/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
+          <p class="ps-rel__desc">The blind-spot check has a sibling: name-invocable decision rules, and the thirteen anti-patterns each shown as a tell and a fix.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../strategy/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Strategy</p>
+          <p class="ps-rel__desc">Where the roster's strategy voices land in practice — the operating model, the sequence of bets, and the cascade each bet must satisfy.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

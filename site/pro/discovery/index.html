@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRO: Discovery — the tree, the tests, the House of Quality — product-skill</title>
+<meta name="description" content="The worked discovery module: the weekly loop, a verbatim story-based interview guide, a populated Opportunity Solution Tree (ODI formula, 34→50% activation), assumption-test design, pre-mortem, JTBD + Four Forces, the sharp-problem build gate + Zone-of-Benefit, synthesis snapshots, AI-era disciplines, and the QFD House of Quality.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PRO: Discovery — the tree, the tests, the House of Quality — product-skill">
+<meta property="og:description" content="Run discovery as a system: every node ladders to the one above it, and every leaf is a test, not a feature.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<style>
+  /* ===== page-local: PRO discovery (pd- prefix). No shared-file edits. ===== */
+
+  .pd-blocks { display: flex; flex-direction: column; gap: 20px; }
+  .pd-block { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 26px 26px; color: var(--ink-800); }
+  .ps-band--dark .pd-block { background: #1c1913; border-color: var(--hair-dark); }
+  .pd-block__src { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  .ps-band--dark .pd-block__src { color: var(--accent-on-dark); }
+  .pd-block__name { font-family: var(--serif); font-weight: 500; font-size: clamp(20px, 2.3vw, 26px); line-height: 1.13; margin: 0 0 12px; }
+  .ps-band--dark .pd-block__name { color: var(--on-dark); }
+  .pd-block__name em { font-style: italic; color: var(--accent); }
+  .ps-band--dark .pd-block__name em { color: var(--accent-on-dark); }
+  .pd-block p { font-size: 14.5px; line-height: 1.6; color: var(--ink-600); margin: 0 0 12px; }
+  .ps-band--dark .pd-block p { color: var(--on-dark-70); }
+  .pd-block p:last-child { margin-bottom: 0; }
+  .pd-block b { color: var(--ink-800); font-weight: 600; }
+  .ps-band--dark .pd-block b { color: var(--on-dark); }
+  .pd-block .m { font-family: var(--mono); font-size: 12.5px; color: var(--ink-800); }
+  .ps-band--dark .pd-block .m { color: var(--on-dark); }
+  .pd-note { padding-left: 16px; border-left: 2px solid var(--accent); }
+  .pd-note--tell { border-left-color: var(--tell); }
+  .pd-note--fix { border-left-color: var(--fix); }
+
+  .pd-pro { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: .05em; color: var(--accent-deep); background: rgba(124,58,237,.09);
+    border: 1px dashed rgba(124,58,237,.5); border-radius: 30px; padding: 4px 12px; margin-top: 6px; }
+  .pd-pro::before { content: "→"; }
+  .ps-band--dark .pd-pro { color: var(--accent-on-dark); }
+  /* Load-PRO copy button (the hero chip only; cross-link chips stay spans) */
+  .pd-pro--copy { cursor: pointer; text-align: left; white-space: normal; line-height: 1.35; -webkit-appearance: none; appearance: none; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+  .pd-pro--copy:focus-visible { outline: 2px solid var(--accent-on-dark); outline-offset: 3px; }
+  .pd-pro--copy.is-copied { color: #7fd8b8; background: rgba(47,111,94,.16); border-style: solid; border-color: rgba(127,216,184,.55); }
+  .pd-pro--copy.is-copied::before { content: "✓"; }
+
+  .pd-more { margin-top: 10px; border-top: 1px solid var(--hair); padding-top: 12px; }
+  .pd-more > summary { cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--accent-deep); list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+  .pd-more > summary::-webkit-details-marker { display: none; }
+  .pd-more > summary::before { content: "+"; font-size: 14px; width: 16px; height: 16px; border: 1px solid rgba(124,58,237,.4);
+    border-radius: 4px; display: grid; place-items: center; }
+  .pd-more[open] > summary::before { content: "−"; }
+  .pd-more[open] > summary { margin-bottom: 10px; }
+  .ps-band--dark .pd-more { border-top-color: var(--hair-dark); }
+  .ps-band--dark .pd-more > summary { color: var(--accent-on-dark); }
+  .ps-band--dark .pd-more > summary::before { border-color: rgba(167,139,250,.5); }
+
+  .pd-formula { font-family: var(--mono); font-size: clamp(13px, 1.7vw, 15.5px); line-height: 1.5;
+    background: var(--paper); border: 1px solid var(--hair); border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0; padding: 13px 16px; margin: 4px 0 14px; color: var(--ink-800); overflow-x: auto; }
+  .ps-band--dark .pd-formula { background: rgba(124,58,237,.07); border-color: var(--hair-dark); border-left-color: var(--accent-on-dark); color: var(--on-dark); }
+  .pd-formula b { color: var(--accent-deep); }
+  .ps-band--dark .pd-formula b { color: var(--accent-on-dark); }
+
+  /* verbatim interview script */
+  .pd-script { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; white-space: pre-wrap;
+    background: #1c1913; color: var(--on-dark-70); border: 1px solid var(--hair-dark); border-radius: 8px;
+    padding: 18px 20px; overflow-x: auto; margin: 4px 0 8px; }
+  .pd-script b { color: var(--on-dark); }
+  .pd-script .cue { color: var(--accent-on-dark); }
+
+  .pd-work { background: rgba(124,58,237,.06); border: 1px solid rgba(124,58,237,.28); border-radius: 6px; padding: 13px 16px; margin: 4px 0 12px; }
+  .ps-band--dark .pd-work { background: rgba(124,58,237,.10); border-color: rgba(167,139,250,.3); }
+  .pd-work__k { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 6px; }
+  .ps-band--dark .pd-work__k { color: var(--accent-on-dark); }
+  .pd-work p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+
+  .pd-tablewrap { overflow-x: auto; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--cream-card); margin: 4px 0 8px; }
+  .ps-band--dark .pd-tablewrap { border-color: var(--hair-dark); background: #1c1913; }
+  .pd-table { border-collapse: collapse; width: 100%; min-width: 560px; }
+  .pd-table th, .pd-table td { text-align: left; vertical-align: top; padding: 11px 15px; border-top: 1px solid var(--hair); font-size: 13px; line-height: 1.45; }
+  .ps-band--dark .pd-table th, .ps-band--dark .pd-table td { border-top-color: var(--hair-dark); }
+  .pd-table thead th { border-top: 0; font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-400); font-weight: 400; }
+  .ps-band--dark .pd-table thead th { color: var(--on-dark-55); }
+  .pd-table tbody th { font-family: var(--sans); font-weight: 600; color: var(--ink-800); }
+  .ps-band--dark .pd-table tbody th { color: var(--on-dark); }
+  .pd-table td { color: var(--ink-600); }
+  .ps-band--dark .pd-table td { color: var(--on-dark-70); }
+  .pd-table b { color: var(--ink-800); }
+  .ps-band--dark .pd-table b { color: var(--on-dark); }
+
+  /* ===== signature: Opportunity Solution Tree ===== */
+  .pd-ost { display: flex; flex-direction: column; align-items: center; }
+  .pd-ost__tier { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; width: 100%; }
+  .pd-ost__conn { font-family: var(--mono); font-size: 15px; color: var(--accent-on-dark); margin: 4px 0; }
+  .pd-node { border-radius: 8px; padding: 11px 15px; text-align: center; border: 1px solid var(--hair-dark); background: rgba(240,235,224,.04); }
+  .pd-node__k { font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-on-dark); display: block; margin-bottom: 3px; }
+  .pd-node__t { font-size: 13px; line-height: 1.35; color: var(--on-dark); }
+  .pd-node__t b { color: #fff; }
+  .pd-node--root { background: rgba(124,58,237,.14); border-color: rgba(167,139,250,.5); max-width: 460px; }
+  .pd-node--root .pd-node__t { font-family: var(--serif); font-size: clamp(15px,1.9vw,18px); }
+  .pd-node--opp { flex: 1 1 150px; max-width: 210px; }
+  .pd-node--chosen { border-color: var(--accent-on-dark); background: rgba(124,58,237,.12); }
+  .pd-node--dim { opacity: .5; }
+  .pd-node__count { font-family: var(--mono); font-size: 11px; color: var(--accent-on-dark); margin-top: 4px; display: block; }
+  .pd-node--sol { flex: 1 1 120px; max-width: 175px; font-size: 12px; }
+  .pd-node--test { flex: 1 1 120px; max-width: 175px; background: rgba(47,111,94,.10); border-color: rgba(47,111,94,.4); }
+  .pd-node--test .pd-node__k { color: #5fbfa5; }
+  .pd-branchlabel { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--on-dark-55); text-transform: uppercase; margin: 6px 0; text-align: center; }
+
+  /* Four Forces */
+  .pd-forces { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 6px 0; }
+  .pd-force { border-radius: 8px; padding: 16px 18px; border: 1px solid var(--hair); background: var(--cream-card); color: var(--ink-800); }
+  .ps-band--dark .pd-force { background: #1c1913; border-color: var(--hair-dark); }
+  .pd-force--go { border-left: 3px solid var(--fix); }
+  .pd-force--stop { border-left: 3px solid var(--tell); }
+  .pd-force__dir { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+  .pd-force--go .pd-force__dir { color: var(--fix); }
+  .pd-force--stop .pd-force__dir { color: var(--tell); }
+  .pd-force h4 { font-family: var(--serif); font-weight: 500; font-size: 17px; margin: 0 0 4px; }
+  .ps-band--dark .pd-force h4 { color: var(--on-dark); }
+  .pd-force p { font-size: 12.5px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+  .ps-band--dark .pd-force p { color: var(--on-dark-70); }
+
+  /* ===== signature: House of Quality ===== */
+  .pd-house { max-width: 620px; margin: 6px auto 0; }
+  .pd-house__roof { display: grid; grid-template-columns: 150px 1fr; }
+  .pd-house__roofcell { grid-column: 2; height: 46px; position: relative;
+    background: repeating-linear-gradient(135deg, rgba(124,58,237,.10) 0 10px, rgba(124,58,237,.04) 10px 20px);
+    border: 1px solid var(--hair-dark); border-bottom: 0; display: grid; place-items: center;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .pd-hlabel { font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-on-dark); }
+  .pd-house__ceiling { display: grid; grid-template-columns: 150px 1fr; }
+  .pd-house__mid { display: grid; grid-template-columns: 150px 1fr 130px; }
+  .pd-house__base { display: grid; grid-template-columns: 150px 1fr 130px; }
+  .pd-hroom { border: 1px solid var(--hair-dark); padding: 12px 13px; background: rgba(240,235,224,.03); }
+  .pd-hroom__k { font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-on-dark); margin: 0 0 5px; }
+  .pd-hroom__t { font-size: 12px; line-height: 1.4; color: var(--on-dark-70); margin: 0; }
+  .pd-hroom__t b { color: var(--on-dark); }
+  .pd-hroom--wall { background: rgba(124,58,237,.06); }
+  .pd-hroom--body { background: rgba(240,235,224,.05); }
+  .pd-house__ceiling .pd-hroom:first-child, .pd-house__mid .pd-hroom:first-child, .pd-house__base .pd-hroom:first-child { }
+  @media (max-width: 640px) {
+    .pd-house__roof, .pd-house__ceiling, .pd-house__mid, .pd-house__base { grid-template-columns: 1fr; }
+    .pd-house__roofcell { grid-column: 1; clip-path: none; height: auto; padding: 10px; }
+    .pd-forces { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../pro/index.html" aria-current="page">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#loop" data-target="Loop"><span class="ps-rail__label">Loop + interview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#tree" data-target="Tree"><span class="ps-rail__label">The tree</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#tests" data-target="Tests"><span class="ps-rail__label">Testing bets</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#why" data-target="Why"><span class="ps-rail__label">JTBD + gate</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#synthesis" data-target="Synthesis"><span class="ps-rail__label">Synthesis + AI</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#house" data-target="House"><span class="ps-rail__label">House of Quality</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — populated OST ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">PRO</a><span class="ps-crumb__sep">/</span>
+        <span>Discovery</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--accent);"></span>PRO depth</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>PRO: Discovery · the tree, the tests, the House</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Every node ladders to the one above it; every <em>leaf</em> is a test, not a feature.</h1>
+      <p class="ps-hero__sub" data-reveal>The worked depth behind §Discovery: templates, scripts and decision bars you paste and fill — a verbatim interview guide, a populated Opportunity Solution Tree, riskiest-first assumption testing, and the QFD House of Quality. All numbers illustrative unless a source is named.</p>
+
+      <p style="margin-top:22px;" data-reveal><button type="button" class="pd-pro pd-pro--copy" data-copy-pro data-copy="Load PRO: discovery&#10;Paste from: pro/discovery.md" aria-label="Copy the Load PRO: discovery command and its paste path to the clipboard"><span data-copy-label>Load PRO: discovery — paste the module when writing an interview guide, building an OST, or designing a build/no-build test</span></button><span class="ps-visually-hidden" role="status" aria-live="polite" data-copy-live></span></p>
+
+      <div class="ps-stage" data-reveal>
+        <div class="pd-ost" data-stagger>
+          <div class="pd-ost__tier">
+            <div class="pd-node pd-node--root">
+              <span class="pd-node__k">Outcome (root · one measurable behavior)</span>
+              <span class="pd-node__t">Lift week-1 activation — first successful data export — <b>34% → 50%</b></span>
+            </div>
+          </div>
+          <div class="pd-ost__conn" aria-hidden="true">│</div>
+          <div class="pd-branchlabel">Opportunities — needs in the customer's words · mention-counts from ~20 interviews</div>
+          <div class="pd-ost__tier">
+            <div class="pd-node pd-node--opp pd-node--chosen">
+              <span class="pd-node__k">O1 · work first</span>
+              <span class="pd-node__t">"I couldn't tell if my import actually worked"</span>
+              <span class="pd-node__count">12 / 20</span>
+            </div>
+            <div class="pd-node pd-node--opp pd-node--dim">
+              <span class="pd-node__k">O2 · parked</span>
+              <span class="pd-node__t">"I didn't have my data file ready when I signed up"</span>
+              <span class="pd-node__count">7 / 20</span>
+            </div>
+            <div class="pd-node pd-node--opp pd-node--dim">
+              <span class="pd-node__k">O3 · parked</span>
+              <span class="pd-node__t">"The sample template didn't match my use case"</span>
+              <span class="pd-node__count">5 / 20</span>
+            </div>
+          </div>
+          <div class="pd-ost__conn" aria-hidden="true">│</div>
+          <div class="pd-branchlabel">Solutions branched under O1 — diverge: competing, not one idea ×3</div>
+          <div class="pd-ost__tier">
+            <div class="pd-node pd-node--sol"><span class="pd-node__t">S1 · progress bar + success/failure screen</span></div>
+            <div class="pd-node pd-node--sol"><span class="pd-node__t">S2 · inline validation preview</span></div>
+            <div class="pd-node pd-node--sol"><span class="pd-node__t">S3 · concierge white-glove import</span></div>
+            <div class="pd-node pd-node--sol"><span class="pd-node__t">S4 · (AI) auto-map columns to schema</span></div>
+          </div>
+          <div class="pd-ost__conn" aria-hidden="true">│</div>
+          <div class="pd-branchlabel">Assumption tests — the leaves · riskiest first</div>
+          <div class="pd-ost__tier">
+            <div class="pd-node pd-node--test"><span class="pd-node__k">S4 · Model-Capability</span><span class="pd-node__t">golden-set eval ≥90% correct maps on 50 files</span></div>
+            <div class="pd-node pd-node--test"><span class="pd-node__k">S3 · Viability</span><span class="pd-node__t">margin model — time-per-import × volume</span></div>
+            <div class="pd-node pd-node--test"><span class="pd-node__k">S1 · Desirability</span><span class="pd-node__t">5-user prototype task</span></div>
+          </div>
+        </div>
+        <p class="ps-stage__cap">Opportunity Solution Tree (Torres) — outcome down, evidence up. A tree with two roots is two trees.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3 ===== -->
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>Three disciplines that keep the tree honest.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Run it as a system, not a study.</p>
+          <p class="ps-take__b">A standing weekly cadence: ≥1 customer touch → ≥1 opportunity updated → ≥1 assumption test in flight. A week with zero customer contact is the bug. Recruiting is the silent killer — automate it.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">Mine stories, not opinions.</p>
+          <p class="ps-take__b">People can't predict future behavior or design your product; they can recount what they actually did. Every question anchors to one recent, specific instance. The workaround they hired is the demand signal.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">Pre-commit the pass bar.</p>
+          <p class="ps-take__b">Write the threshold and the decision it triggers before you run the test, or you'll rationalize whatever number you get. Riskiest-first is necessary — then Wizard-of-Oz the integrated flow before full build.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOOP + INTERVIEW ===== -->
+  <section class="ps-band ps-band--cream" id="loop" data-screen-label="Loop">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>§1–2 · the cadence and the guide</p>
+        <h2 class="ps-h2" data-reveal>A standing loop, and a script that collects stories.</h2>
+      </div>
+
+      <div class="pd-blocks" data-stagger style="margin-bottom:26px;">
+        <article class="pd-block">
+          <p class="pd-block__src">Torres · the weekly loop</p>
+          <h3 class="pd-block__name">Discovery is a cadence the Trio owns, not a phase before build</h3>
+          <p><b>Every week:</b> ≥1 customer touch (interview, observed session, or support-ticket read) → ≥1 opportunity added/updated on the tree → ≥1 assumption test in flight. If a week passes with zero customer contact, <b>that's the bug</b> — fix the cadence before fixing any feature.</p>
+          <p class="pd-note pd-note--tell"><b>Recruiting is the silent killer.</b> Set up automated, continuous recruiting (in-app "talk to us" triggered on a relevant action, a rolling panel, a recruiter cadence) so you never have to <em>start</em> finding people. Target a steady trickle (1–2/wk) over a quarterly batch of 20.</p>
+          <p class="pd-note pd-note--fix"><b>Who you talk to is the result.</b> Recruit on <em>recent behavior</em> ("did the job in the last 2 weeks"), not volunteers or your friendliest power users — a panel skewed to fans produces a tree skewed to confirmation.</p>
+        </article>
+      </div>
+
+      <div class="pd-blocks" data-stagger>
+        <article class="pd-block">
+          <p class="pd-block__src">Torres · story-based interviewing</p>
+          <h3 class="pd-block__name">The interview guide — paste and fill (verbatim)</h3>
+          <p>Collect <b>specific past stories</b>, not opinions or feature wishlists. Every question mines a concrete, recent instance.</p>
+          <div class="pd-script" role="img" aria-label="Story-based interview guide script with setup, context, the story, extract, and close sections."><b>SETUP</b> (90 sec): <span class="cue">"There are no right answers — I'm here to learn how you actually
+  work, not to demo anything. Mind if I record so I don't miss details?"</span>
+
+<b>CONTEXT</b> (warm-up, 2–3 min):
+  <span class="cue">"Walk me through your role and what a typical [relevant period] looks like."</span>
+
+<b>THE STORY</b> (the core — anchor to ONE recent real instance):
+  <span class="cue">"Tell me about the LAST time you [did the job / hit the situation]."</span>
+   → for churn/abandonment: "...the last time you opened [product] and then
+      stopped before finishing — what was going on?"
+  Then stay in that story with WHAT-happened probes, NOT why-opinion probes:
+   - "What were you trying to get done right before that?"
+   - "What did you do next? ...and then?"  (walk the timeline step by step)
+   - "Show me / where were you / what else was open?"  (recreate the scene)
+   - "Last time that happened, what did you do instead?"  (workaround = demand signal)
+   - "What made you finally decide to [act]?"  (trigger / push)
+   - "What almost stopped you?"  (anxiety / inertia — see Four Forces)
+
+<b>EXTRACT</b> (do NOT skip): before ending, name back the moments of friction you
+  heard and confirm: <span class="cue">"So the painful part was [X] — is that right?"</span>
+<b>CLOSE:</b> <span class="cue">"Who else lives this problem that I should talk to?"</span>  (snowball recruiting)</div>
+          <details class="pd-more">
+            <summary>Interviewing anti-patterns — each invalidates the data</summary>
+            <p>• Asking <b>"what features do you want?"</b> or "would you use X?" — pitching, not discovering. You've contaminated the session into solution-validation theater.</p>
+            <p>• Letting them <b>generalize</b> ("I usually…") — pull them back to the <em>specific last time</em>. Generalizations are reconstructed opinion; stories are evidence.</p>
+            <p>• <b>Leading</b> ("don't you find X frustrating?") — you'll get agreement, not truth.</p>
+            <p>• Taking <b>interpreted</b> notes. Capture verbatim moments and quotes; interpretation happens in synthesis, against the transcript — never against the AI's or your own summary.</p>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== THE TREE ===== -->
+  <section class="ps-band ps-band--cream2" id="tree" data-screen-label="Tree">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>§3 · outcome down, evidence up</p>
+        <h2 class="ps-h2" data-reveal>Build the Opportunity Solution Tree in order.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The OST is a living artifact. The discipline: every node ladders to the node above it. Attack <b>one</b> opportunity at a time — don't boil the tree.</p>
+      </div>
+
+      <div class="pd-blocks" data-stagger>
+        <article class="pd-block">
+          <p class="pd-block__src">Torres · Perri (Product Kata) · Ulwick (ODI)</p>
+          <h3 class="pd-block__name">Five steps — and the ODI score for a defensible ranking</h3>
+          <p><b>Step 1 — anchor the single outcome at the root.</b> One <em>product</em> outcome (a measurable behavior change), not a business metric and not a feature. "Increase weekly active teams" ✓; "ship collaboration" ✗ (a solution); "grow revenue" ✗ (translate it down to the product behavior that drives it).</p>
+          <p><b>Step 2 — populate opportunities from interview snippets (evidence up).</b> An opportunity is a <b>need, pain or desire in the customer's words</b>, never a solution in disguise. "A faster export" is a solution; "I lose the thread when I have to leave the app to share results" is the opportunity. De-dupe into a hierarchy; keep each snippet→opportunity link traceable.</p>
+          <p><b>Step 3 — size, then pick ONE.</b> Rank by <em>importance × prevalence × strategic fit</em>. Lightweight for weekly steering; ODI when you need a defensible, quantified ranking for a roadmap argument:</p>
+          <p class="pd-formula">Ulwick opportunity score = <b>importance + max(importance − satisfaction, 0)</b></p>
+          <p>High-importance / low-satisfaction outcomes are <b>underserved</b> → the real opportunities. High-importance / high-satisfaction = <b>table stakes</b> (don't over-invest). Low-importance = ignore, or <b>over</b>served (candidates to cut).</p>
+          <p><b>Step 4 — branch 2–3 competing solutions</b> under the chosen opportunity (diverge before converge). A single-branch tree means you're committed, not discovering.</p>
+          <p><b>Step 5 — drop assumption tests under each solution.</b> The leaves are <em>tests</em>, not features. Product Kata plugs in here: outcome → current state → <b>target condition</b> → obstacle (the chosen opportunity) → experiment (the leaf). Skipping the target condition and jumping root→solution is the classic kata failure.</p>
+
+          <div class="pd-work">
+            <p class="pd-work__k">Worked — B2B SaaS activation (all numbers illustrative)</p>
+            <p style="margin-bottom:8px;"><b>Outcome:</b> lift week-1 activation (new accounts that complete a first successful data export) from <b>34% → 50%</b>.</p>
+            <p style="margin-bottom:8px;"><b>Opportunities:</b> O1 "I couldn't tell if my import actually worked" — <b>12/20</b> (highest prevalence + emotion → work first); O2 "I didn't have my data file ready" — <b>7/20</b>; O3 "The sample template didn't match my use case" — <b>5/20</b>. O1 chosen; O2/O3 parked, not deleted.</p>
+            <p style="margin-bottom:8px;"><b>Solutions under O1:</b> S1 progress bar + success/failure confirmation · S2 inline validation preview ("row 14: invalid date") · S3 concierge white-glove · S4 (AI) LLM auto-maps columns to schema.</p>
+            <p><b>Tests (riskiest first):</b> S4 = Model-Capability → offline golden-set eval <em>before any UI</em>, bar ≥90% correct column maps on 50 real files · S3 = Viability → margin model · S1 = Desirability/Usability → 5-user prototype. Then <b>pre-mortem</b> the winning branch and run <b>one end-to-end Wizard-of-Oz</b> of the whole import flow before full build.</p>
+          </div>
+          <span class="pd-pro">Model-Capability leaf → pro §ai-evals · ODI ranking pairs with Kano → §Prioritization</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTING BETS ===== -->
+  <section class="ps-band ps-band--dark" id="tests" data-screen-label="Tests">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>§4–5 · the riskiest-first engine, and the irreversible-bet check</p>
+        <h2 class="ps-h2" data-reveal>Surface the bets, test the riskiest cheaply, pre-mortem the one-way doors.</h2>
+      </div>
+
+      <div class="pd-blocks" data-stagger style="margin-bottom:30px;">
+        <article class="pd-block">
+          <p class="pd-block__src">Assumption-test design</p>
+          <h3 class="pd-block__name">A solution is a bundle of bets — rank by risk, test the riskiest first</h3>
+          <p><b>Step 1 — decompose into assumptions by category:</b></p>
+          <div class="pd-tablewrap">
+            <table class="pd-table">
+              <thead><tr><th scope="col">Category</th><th scope="col">The bet</th><th scope="col">"We're betting that…"</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Desirability</th><td>they want it</td><td>users care enough to change behavior</td></tr>
+                <tr><th scope="row">Viability</th><td>works for the business</td><td>it doesn't break revenue / cost / legal / strategy</td></tr>
+                <tr><th scope="row">Feasibility</th><td>we can build it</td><td>eng can integrate/ship it in our constraints</td></tr>
+                <tr><th scope="row">Usability</th><td>they can use it</td><td>users can find and operate it without help</td></tr>
+                <tr><th scope="row">Model-Capability <em>(AI)</em></th><td>the model is good enough</td><td>the model does <b>this job</b> on <b>our</b> data at the bar — test on a golden set before any UI</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px;"><b>Step 2 — map on importance × evidence.</b> Plot how much the solution depends on the assumption (importance) against how much evidence you already have. <b>Test the high-importance / low-evidence corner first</b> — the leap-of-faith assumptions that sink the solution if wrong. Don't re-prove what you already have evidence for.</p>
+          <p><b>Step 3 — pick the cheapest test that can produce a NO:</b></p>
+          <div class="pd-tablewrap">
+            <table class="pd-table">
+              <thead><tr><th scope="col">Riskiest assumption</th><th scope="col">Cheap test</th><th scope="col">What a NO looks like</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Desirability</th><td>painted/fake-door, landing-page intent, concierge offer</td><td>intent rate ≤ baseline</td></tr>
+                <tr><th scope="row">Usability</th><td>unmoderated prototype task, 5-user think-aloud</td><td>users can't complete the core task</td></tr>
+                <tr><th scope="row">Feasibility</th><td>eng spike / tech prototype on real constraints</td><td>can't hit latency/integration bar</td></tr>
+                <tr><th scope="row">Viability</th><td>WTP probe, margin model, compliance review</td><td>unit economics or legal won't clear</td></tr>
+                <tr><th scope="row">Model-Capability</th><td>offline eval on a labeled golden set</td><td>accuracy/quality below the pre-set bar</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px;"><b>Step 4 — pre-commit the pass bar BEFORE running</b> (write the threshold + decision first, or you'll rationalize):</p>
+          <p class="pd-formula" style="white-space:pre-wrap;"><b>Assumption:</b> We believe [X is true].
+<b>Risk if wrong:</b> [what breaks].  <b>Current evidence:</b> [none / weak / strong].
+<b>Test:</b> [method] with [N] [target-segment] users.
+<b>Pass bar</b> (pre-committed): [metric] ≥ [threshold] → proceed; below → revise/kill.
+<b>Run by:</b> [date].  <b>Owner:</b> [Trio member].</p>
+          <p style="margin-bottom:6px;"><b>Step 5 — guard the two traps:</b></p>
+          <p class="pd-note pd-note--tell"><b>(1) Each assumption can pass alone yet the whole flow fails.</b> Riskiest-first is necessary, not sufficient. Before full build, run an end-to-end <b>concierge / Wizard-of-Oz</b> (you manually deliver the outcome behind a real-looking front end) to test the integrated experience and the value, not just the parts.</p>
+          <p class="pd-note pd-note--fix"><b>(2) Don't out-discover a reversible bet.</b> For a small, low-cost, Type-2 change, <b>shipping behind a flag is the experiment</b> — discovery theater on a one-way-cheap decision is wasted weeks. Reserve full rigor for irreversible or expensive bets.</p>
+          <span class="pd-pro">Desirability test = painted-door → pro §growth §4 · Model-Capability → pro §ai-evals</span>
+        </article>
+      </div>
+
+      <div class="pd-blocks" data-stagger>
+        <article class="pd-block">
+          <p class="pd-block__src">Klein · Doshi in PM</p>
+          <h3 class="pd-block__name">Pre-mortem the irreversible bet — written-first, independently</h3>
+          <p>Before committing to a Type-1 / one-way-door solution off the tree, run a pre-mortem — <em>not</em> on every sprint, only when irreversibility is real (data model, pricing change, public API, regulated flow).</p>
+          <p><b>Frame:</b> "It's 6 months out. We shipped this and it <b>failed</b>. Write down why." <b>Written-first, independently</b> — everyone writes before anyone speaks, which kills the groupthink that makes a confident team blind to its own riskiest assumption.</p>
+          <p>Cluster the failure modes → the top 2–3 become <b>new assumption tests</b> on the tree (this is how a pre-mortem feeds §4 rather than just generating anxiety). In regulated/fintech/health contexts, put <b>Compliance in the room</b> — consent, adverse-action and safety failure modes are gating, not advisory.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY: JTBD + build gate ===== -->
+  <section class="ps-band ps-band--cream" id="why" data-screen-label="Why">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>§6–7 · causal understanding, then the no-build filter</p>
+        <h2 class="ps-h2" data-reveal>Diagnose the switch — then make it clear the bar.</h2>
+      </div>
+
+      <div class="pd-blocks" data-stagger style="margin-bottom:26px;">
+        <article class="pd-block">
+          <p class="pd-block__src">Christensen · JTBD + Four Forces</p>
+          <h3 class="pd-block__name">Layer JTBD onto the story for causal "why," not a pain list</h3>
+          <p><b>Job statement</b> from the story: "When I [situation], I want [motivation], so I can [outcome]." Frame the job around the <em>circumstance</em>, not your product category — the Milkshake competes with a banana and boredom, so ask what they <b>actually hired and fired</b> to make progress.</p>
+          <p><b>Four Forces timeline</b> — reconstruct the switch moment and tag each force:</p>
+          <div class="pd-forces" role="img" aria-label="Four Forces of progress: push and pull drive toward the new; anxiety and inertia hold back at the current situation.">
+            <div class="pd-force pd-force--go"><p class="pd-force__dir">drives toward new →</p><h4>Push</h4><p>of the old situation — what's no longer tolerable</p></div>
+            <div class="pd-force pd-force--go"><p class="pd-force__dir">drives toward new →</p><h4>Pull</h4><p>of the new solution — the promised progress</p></div>
+            <div class="pd-force pd-force--stop"><p class="pd-force__dir">← holds back</p><h4>Anxiety</h4><p>about the new — fear of the unknown, switching risk</p></div>
+            <div class="pd-force pd-force--stop"><p class="pd-force__dir">← holds back</p><h4>Inertia / habit</h4><p>of the current way — the comfort of the status quo</p></div>
+          </div>
+          <p style="margin-top:12px;">For a <em>new</em> feature class, <b>anxiety + inertia are usually the dominant blockers</b> — so the insight is "reduce friction/risk," not "add more pull." For churn, run the forces <b>backwards</b>: what pushed them off you, what pulled them away.</p>
+          <p class="pd-note"><b>Consumption job ≠ purchase job</b> — interview the moment of <em>use</em>, not just the buy; durable churn hides in the consumption job. Three job types (functional / emotional / social) — probe all three; emotional and social are the ones surveys miss.</p>
+        </article>
+      </div>
+
+      <div class="pd-blocks" data-stagger>
+        <article class="pd-block">
+          <p class="pd-block__src">The Udezues · Building Rocketships (2025)</p>
+          <h3 class="pd-block__name">The build gate — sharp-problem test + Zone-of-Benefit</h3>
+          <p>Before an opportunity earns build, it must clear a <em>sharpness</em> bar — the no-build filter that keeps the tree honest. It sits between OST Step 3 (opportunity chosen) and Step 4 (solutions branched).</p>
+          <p><b>Sharp problem, judged multi-signal:</b> (a) <b>workflow compression</b> — your solution collapses many painful steps into few; AND (b) a visceral, in-interview <b>"I need this now"</b> — not polite interest. <b>Both</b> signals, not one. A diffuse or merely-agreeable problem → keep discovering, don't build.</p>
+          <p><b>Zone-of-Benefit bar:</b> aim to be <b>≥3× better</b> on the <em>one dimension the customer actually feels</em> (speed, effort, cost — whichever the stories centered on), not 3× on a spec they don't notice. The 3× is illustrative — the real test is "noticeably, switch-worthy better on the felt dimension."</p>
+          <p class="pd-note pd-note--tell"><b>Diffuse signal + weak differentiation</b> is the single most common reason a well-built feature lands flat.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SYNTHESIS + AI ===== -->
+  <section class="ps-band ps-band--cream2" id="synthesis" data-screen-label="Synthesis">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>§8–9 · capture as you go, and keep AI honest</p>
+        <h2 class="ps-h2" data-reveal>Synthesize continuously, against the transcript.</h2>
+      </div>
+
+      <div class="pd-blocks" data-stagger>
+        <article class="pd-block">
+          <p class="pd-block__src">Synthesis &amp; the interview snapshot</p>
+          <h3 class="pd-block__name">One snapshot per interview — map, don't list</h3>
+          <p>Synthesize <em>continuously</em>, one snapshot per interview, against the transcript — not in a big-bang readout weeks later (by then the specifics have decayed into your bias).</p>
+          <p class="pd-formula" style="white-space:pre-wrap;"><b>WHO + CONTEXT:</b> [role, segment, did-the-job-when]
+<b>THE STORY:</b> situation → step-by-step sequence → where it broke
+<b>VERBATIM QUOTES:</b> "[exact words — the friction + the emotion]"
+<b>OPPORTUNITIES SURFACED:</b> [needs in their words, solution-agnostic]
+<b>EXISTING WORKAROUND / ALTERNATIVE:</b> [what they hired instead = demand signal]</p>
+          <p><b>Roll-up onto the tree:</b> cluster snapshots into opportunities; track <b>mention counts</b> as a rough size signal (directional — small-n, not a survey; don't over-read a single mention). <b>Saturation</b> ≈ when new interviews stop adding new opportunities — that's your "enough for now," not a fixed N.</p>
+          <p class="pd-note pd-note--fix"><b>Map, don't list.</b> The OST <em>is</em> the synthesis artifact; a flat "findings" list loses the outcome→opportunity→solution lineage and lets pet solutions sneak back in unattached.</p>
+        </article>
+
+        <article class="pd-block">
+          <p class="pd-block__src">Torres · AI-era discovery (2024–26)</p>
+          <h3 class="pd-block__name">AI is a research assistant, not the researcher</h3>
+          <p>AI accelerates synthesis but used naively it manufactures false confidence.</p>
+          <p>• <b>It misses ~20–40% of opportunities/insights</b> <em>(directional — not a measured constant)</em>: keep a human in the loop and treat AI synthesis as a first pass to verify, never the source of truth.</p>
+          <p>• <b>Decompose the prompt.</b> A monolithic "do my user research" prompt buries failures. Break it into narrow steps (extract verbatim pains → cluster → phrase as needs) you can inspect at each stage.</p>
+          <p>• <b>Run the error-analysis loop</b> like eval traces: read AI outputs → code where it failed → fix the prompt → re-run.</p>
+          <p class="pd-note pd-note--tell"><b>Verify against raw transcripts, never the AI's summary.</b> The summary is where hallucinated or flattened insight enters; the transcript is the evidence.</p>
+          <span class="pd-pro">Error-analysis loop → pro §ai-evals</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOUSE OF QUALITY ===== -->
+  <section class="ps-band ps-band--dark" id="house" data-screen-label="House">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>§10 · voice of the customer → measurable spec</p>
+        <h2 class="ps-h2" data-reveal>Quality Function Deployment — the House of Quality.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The bridge from interviews (voice of the customer) to engineering targets that survive the handoff. Kano <em>categorizes</em> features; QFD <em>translates</em> them into specs and trade-offs — a different job. <span class="ps-chip ps-chip--high" style="margin-left:6px;">HIGH</span></p>
+      </div>
+
+      <!-- signature: the house -->
+      <div class="ps-stage" data-reveal style="margin-top:0;">
+        <div class="pd-house" role="img" aria-label="The House of Quality: a roof of engineering trade-offs above a ceiling of engineering characteristics, a left wall of customer attributes, a body relationship matrix, a right wall of importance and competitive benchmark, and a basement of targets.">
+          <div class="pd-house__roof">
+            <div class="pd-house__roofcell"><span class="pd-hlabel">Roof · EC × EC trade-off grid</span></div>
+          </div>
+          <div class="pd-house__ceiling">
+            <div class="pd-hroom pd-hroom--wall"><p class="pd-hroom__k">③ Ceiling</p><p class="pd-hroom__t"><b>Engineering characteristics</b> — the "hows" in measurable units</p></div>
+            <div class="pd-hroom"><p class="pd-hroom__k">measurable AND directly felt</p><p class="pd-hroom__t">door <b>weight</b> is an EC; sheet-metal <b>thickness</b> is a part characteristic the customer never perceives</p></div>
+          </div>
+          <div class="pd-house__mid">
+            <div class="pd-hroom pd-hroom--wall"><p class="pd-hroom__k">① Left wall</p><p class="pd-hroom__t"><b>Customer attributes</b> — needs in their own words ("easy to close"); preserve the clichés</p></div>
+            <div class="pd-hroom pd-hroom--body"><p class="pd-hroom__k">④ Body · relationship matrix</p><p class="pd-hroom__t">strength of each EC↔attribute link. EC linked to no attribute = redundant; attribute linked to no EC = whitespace</p></div>
+            <div class="pd-hroom pd-hroom--wall"><p class="pd-hroom__k">② Right wall</p><p class="pd-hroom__t"><b>Importance + competitive benchmark</b> — this wall <em>is</em> a perceptual map</p></div>
+          </div>
+          <div class="pd-house__base">
+            <div class="pd-hroom" style="background:transparent;border-right:0;"></div>
+            <div class="pd-hroom pd-hroom--wall"><p class="pd-hroom__k">⑥ Basement · targets</p><p class="pd-hroom__t">set each as a <b>customer-satisfaction value</b> — "<b>7.5 ft-lb</b>," not "between 6 and 8" (tolerance language rewards drift to the cheap end)</p></div>
+            <div class="pd-hroom" style="background:transparent;border-left:0;"></div>
+          </div>
+        </div>
+        <p class="ps-stage__cap">Build order: left wall → right wall → ceiling → body → roof → basement. The roof is the most critical room.</p>
+      </div>
+
+      <div class="pd-blocks" data-stagger style="margin-top:30px;">
+        <article class="pd-block">
+          <p class="pd-block__src">Hauser &amp; Clausing · HBR May 1988</p>
+          <h3 class="pd-block__name">Arbitrate, don't average — the car-door example</h3>
+          <p>Same chart, opposite calls, driven by <b>importance × competitive position × roof trade-off</b>, not gut:</p>
+          <p class="pd-note pd-note--fix"><b>Fix the door:</b> doors harder to close than competitors' + that attribute is important + the roof shows the fix drags other specs → marketing + engineering + GM jointly decide the benefit wins → target <b>7.5 ft-lb</b>.</p>
+          <p class="pd-note pd-note--tell"><b>Leave the road noise:</b> "no road noise" is mildly important, we already lead, and the fix hurts higher-priority attributes → <b>don't touch it</b>.</p>
+          <p><b>Cascade:</b> the "hows" of one house become the "whats" of the next (product → parts → process → production), so the customer's voice can't drift across handoffs. <em>(Originated 1972 at Mitsubishi's Kobe shipyard; early use cut Toyota Auto Body startup/preproduction cost &gt;60% between 1977 and 1984.)</em></p>
+          <details class="pd-more">
+            <summary>Software translation · when NOT to draw the full house</summary>
+            <p><b>Software translation:</b> customer attributes = the ranked opportunities off the OST; ECs = measurable system behaviors (p95 latency, time-to-first-value, error rate); the roof = architecture trade-offs (cache freshness vs write cost; recall vs precision). The discipline that ports: <b>set targets as satisfaction values, not ranges, and surface the roof trade-off before committing the spec</b> — most "the feature shipped but something else got worse" misses are unmapped roof effects.</p>
+            <p><b>When NOT to draw the full house:</b> it's heavy — reserve the full grid for multi-team, high-coordination, expensive-to-change builds (hardware, regulated, platform). For a small reversible software bet, borrow the relationship-matrix <em>thinking</em> (which spec serves which ranked need, what it trades against) without drawing the chart.</p>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../guide/discovery/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Discovery &amp; validation</p>
+          <p class="ps-rel__desc">The base module that names the models — continuous discovery, the OST, JTBD, assumption testing — at field-guide altitude. Load PRO for the scripts and worked bars.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../growth/index.html">
+          <span class="ps-rel__kick">PRO</span>
+          <p class="ps-rel__name">Growth</p>
+          <p class="ps-rel__desc">The painted-door test is the Desirability leaf here; the experiment-design template carries the same pre-commit discipline into A/B rigor.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../ai-evals/index.html">
+          <span class="ps-rel__kick">PRO</span>
+          <p class="ps-rel__name">AI-evals</p>
+          <p class="ps-rel__desc">The Model-Capability assumption tests on a golden set before any UI; the AI-era error-analysis loop reads outputs like eval traces.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+<script>
+/* page-local: Load-PRO copy button (no shared-file edits) */
+(function(){
+  var btn = document.querySelector('[data-copy-pro]');
+  if(!btn) return;
+  var label = btn.querySelector('[data-copy-label]');
+  var live = document.querySelector('[data-copy-live]');
+  var original = label ? label.textContent : '';
+  var timer;
+  function reset(){
+    if(label) label.textContent = original;
+    btn.classList.remove('is-copied');
+    if(live) live.textContent = '';
+  }
+  function flip(ok){
+    if(label) label.textContent = ok ? 'Copied' : 'Press to copy again';
+    btn.classList.toggle('is-copied', ok);
+    if(live) live.textContent = ok ? 'Load PRO command copied to clipboard' : 'Copy failed — try again';
+    clearTimeout(timer);
+    timer = setTimeout(reset, 1900);
+  }
+  function copy(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      // fall through to the legacy path if the API rejects (e.g. permission denied)
+      return navigator.clipboard.writeText(text).catch(function(){ return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+  function legacyCopy(text){
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? res() : rej();
+      } catch(e){ rej(e); }
+    });
+  }
+  btn.addEventListener('click', function(){
+    copy(btn.getAttribute('data-copy') || '').then(function(){ flip(true); }, function(){ flip(false); });
+  });
+})();
+</script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>
