@@ -87,6 +87,11 @@
   .pz-type { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 16px 16px; color: var(--ink-800); }
   .pz-type__t { font-family: var(--serif); font-size: 17px; margin: 0 0 4px; }
   .pz-type__b { font-size: 12.5px; line-height: 1.4; color: var(--ink-600); margin: 0; }
+
+  /* Try-it band: give the three live widgets more breathing room than the
+     default tool spacing — stacked, they read heavier than the prose above. */
+  #try-it .tl-mount { margin-top: clamp(38px, 5vw, 58px); }
+  #try-it .tl-mount:first-of-type { margin-top: clamp(30px, 4vw, 44px); }
 </style>
 </head>
 <body>
@@ -99,12 +104,12 @@
   <div class="ps-header__inner">
     <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
     <nav class="ps-doors" aria-label="Primary">
-      <span class="ps-door ps-door--disabled" aria-disabled="true">Start</span>
-      <a class="ps-door" href="../index.html" aria-current="page">Field Guide</a>
-      <span class="ps-door ps-door--disabled" aria-disabled="true">PRO</span>
-      <span class="ps-door ps-door--disabled" aria-disabled="true">Templates</span>
-      <span class="ps-door ps-door--disabled" aria-disabled="true">Tools</span>
-      <span class="ps-door ps-door--disabled" aria-disabled="true">Reference</span>
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html" aria-current="page">Field Guide</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
       <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
     </nav>
   </div>
@@ -302,7 +307,7 @@
   <section class="ps-band ps-band--cream" id="portfolio" data-screen-label="Portfolio">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Portfolio mode · leaders</p>
+        <p class="ps-eyebrow" data-reveal>Portfolio mode · two instruments, one move</p>
         <h2 class="ps-h2" data-reveal>Above the backlog, you allocate — you don't rank.</h2>
         <p class="ps-lead ps-measure" data-reveal>Set strategic buckets with %-capacity <em>before</em> scoring, rank within each bucket, and ring-fence the small-bet bucket from the urgent-core default. CPO work shifts from prioritizing features to allocating capacity across horizons (Perri).</p>
       </div>
@@ -312,12 +317,12 @@
         <div class="pz-bucket pz-bucket--growth"><span class="pz-bucket__k">Bucket</span><span class="pz-bucket__t">Growth</span><span class="pz-bucket__b">scale what's working</span></div>
         <div class="pz-bucket pz-bucket--bets"><span class="pz-bucket__k">Bucket · ring-fenced</span><span class="pz-bucket__t">New-bets</span><span class="pz-bucket__b">protected from the urgent core</span></div>
       </div>
-      <p class="ps-body" style="margin:0 0 40px;"><span class="ps-chip ps-chip--directional">bucket %s directional · illustrative split</span> &nbsp;Strategic Buckets (Cooper): core / growth / new-bets.</p>
+      <p class="ps-body" style="margin:0 0 32px;"><span class="ps-chip ps-chip--directional">bucket %s directional · illustrative split</span> &nbsp;<b>The first instrument · Strategic Buckets</b> (Cooper): core / growth / new-bets.</p>
 
       <div class="ps-sechead" style="margin-bottom:24px;">
-        <p class="ps-eyebrow" data-reveal>Aggregate Project Plan · Wheelwright &amp; Clark, HBR 1992</p>
-        <h2 class="ps-h2" data-reveal>Manage the project <em>set</em>, not each project.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The origin of the platform/derivative/breakthrough vocabulary: classify every dev project by <b>product change × process change</b> into five types, set a desired type-mix % against capacity, and hold a capacity cushion.</p>
+        <p class="ps-eyebrow" data-reveal>The second instrument · Aggregate Project Plan (Wheelwright &amp; Clark, HBR 1992)</p>
+        <h3 class="ps-h3" data-reveal>Manage the project <em>set</em>, not each project.</h3>
+        <p class="ps-lead ps-measure" data-reveal>Buckets set the <em>%-split</em>; this sets what <em>kind</em> of work fills them. The origin of the platform/derivative/breakthrough vocabulary: classify every dev project by <b>product change × process change</b> into five types, set a desired type-mix % against capacity, and hold a capacity cushion.</p>
       </div>
 
       <div class="pz-types" data-stagger data-stagger="scale" style="margin-bottom:22px;">
