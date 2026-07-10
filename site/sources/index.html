@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources &amp; attribution — product-skill</title>
+<meta name="description" content="Every recommendation in product-skill is grounded in a named, published practitioner, cited inline. The primary sources by domain, the roster's deliberate counterweights, the CC BY-SA 4.0 license, and how to cite the work.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sources & attribution — product-skill">
+<meta property="og:description" content="Grounded in named, published practitioners — cited inline, never invented.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+<style>
+  /* sr- : page-local sources styling. Tokens only. */
+  .sr-groups { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
+  .sr-group { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 24px 26px; color: var(--ink-800); }
+  .sr-group__head { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+  .sr-group__dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .sr-group__name { font-family: var(--serif); font-weight: 500; font-size: 21px; margin: 0; }
+  .sr-group__body { font-size: 14.5px; line-height: 1.7; color: var(--ink-600); margin: 0; }
+  .sr-group__body em { font-style: italic; color: var(--ink-800); }
+
+  .sr-license { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 4vw, 48px); align-items: start; }
+  @media (max-width: 760px) { .sr-license { grid-template-columns: 1fr; gap: 28px; } }
+  .sr-badge { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; border: 1px solid var(--hair-dark); border-radius: 40px; padding: 6px 14px; color: var(--on-dark); margin-bottom: 18px; }
+  .sr-badge__dot { width: 8px; height: 8px; border-radius: 50%; background: #7fd8b8; }
+  .sr-cite { background: rgba(240,235,224,.04); border: 1px solid var(--hair-dark); border-radius: 10px; padding: 22px 24px; }
+  .sr-cite__cap { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark-55); margin: 0 0 12px; }
+  .sr-cite__row { font-size: 14px; line-height: 1.6; color: var(--on-dark-70); margin: 0 0 8px; }
+  .sr-cite__row b { color: var(--on-dark); }
+  .sr-cite__row a { color: var(--accent-on-dark); text-decoration: none; }
+  .sr-cite__row a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../start/index.html">Start</a>
+      <a class="ps-door" href="../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../pro/index.html">PRO</a>
+      <a class="ps-door" href="../templates/index.html">Templates</a>
+      <a class="ps-door" href="../tools/index.html">Tools</a>
+      <a class="ps-door" href="../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search ===== -->
+<div class="ps-search" data-search data-search-src="../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, disciplines, tools…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · or open the full A–Z on Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#domains" data-target="By domain"><span class="ps-rail__label">By domain</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#counterweight" data-target="Counterweight"><span class="ps-rail__label">Counterweight</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#license" data-target="License"><span class="ps-rail__label">License</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="ps-band ps-band--dark ps-band--tight" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <span>Sources</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>Grounded in named sources</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Every recommendation traces to a published practitioner — cited inline, never invented.</h1>
+      <p class="ps-hero__sub" data-reveal>product-skill synthesizes named practitioners and published frameworks; every recommendation is grounded in the source named inline. The primary sources, by domain:</p>
+    </div>
+  </section>
+
+  <!-- ===== BY DOMAIN ===== -->
+  <section class="ps-band ps-band--cream" id="domains" data-screen-label="By domain">
+    <div class="ps-inner">
+      <div class="sr-groups" data-stagger data-stagger="scale">
+
+        <article class="sr-group">
+          <div class="sr-group__head"><span class="sr-group__dot" style="background:#3b5bdb;" aria-hidden="true"></span><h2 class="sr-group__name">Strategy &amp; ops</h2></div>
+          <p class="sr-group__body">Cagan/SVPG (<em>Inspired/Empowered/Transformed</em>); Biddle (DHM/GEM/GLEe); Janakiraman (Strategy Blocks, Lenny's 2025); Lafley &amp; Martin (<em>Playing to Win</em>); Perri (<em>Escaping the Build Trap</em>, <em>Product Operations</em> w/ Tilles, Product Kata); Cutler (cascade trap, subtractive ops); Meyer &amp; Lehnerd / Robertson &amp; Ulrich / Martin &amp; Ishii / Cameron et al. (product-platform &amp; modularity, MIT <em>Designing Product Families</em>); Eisenmann/Parker/Van Alstyne &amp; Gawer / Rochet &amp; Tirole (multi-sided platforms &amp; price structure); Phaal/Farrukh/Probert (IfM Cambridge roadmapping / T-Plan); Wheelwright &amp; Clark (Aggregate Project Plan, HBR); Christensen/Verlinden/Westerman (integrate-vs-modularize &amp; profit migration); Keeley/Doblin (Ten Types of Innovation); Carr (infrastructural-tech commoditization); Feitzinger &amp; Lee (postponement); Fricke &amp; Schulz / Suh, de Weck &amp; Chang (design for changeability &amp; flexible platforms); Kota/Sethuraman/Miller (Product Line Commonality Index).</p>
+        </article>
+
+        <article class="sr-group">
+          <div class="sr-group__head"><span class="sr-group__dot" style="background:#2f6f5e;" aria-hidden="true"></span><h2 class="sr-group__name">Discovery &amp; product sense</h2></div>
+          <p class="sr-group__body">Torres (<em>Continuous Discovery Habits</em>, OST); Doshi (LNO, three levels, pre-mortem); Christensen (JTBD, <em>Innovator's Dilemma</em>); Ulwick (ODI); Hauser &amp; Clausing (QFD / House of Quality, HBR).</p>
+        </article>
+
+        <article class="sr-group">
+          <div class="sr-group__head"><span class="sr-group__dot" style="background:#7c3aed;" aria-hidden="true"></span><h2 class="sr-group__name">AI-native PM</h2></div>
+          <p class="sr-group__body">Husain &amp; Shankar (hamel.dev evals-faq, Field Guide, Three Gulfs, arXiv:2404.12272); Khan (Arize; Lenny's “Beyond vibe checks”); Nika (MVQ, AIPDL — O'Reilly 2025) &amp; Granados (archetypes, Wiley 2025); IDEO/Tim Brown (D/V/F base).</p>
+        </article>
+
+        <article class="sr-group">
+          <div class="sr-group__head"><span class="sr-group__dot" style="background:#a8442c;" aria-hidden="true"></span><h2 class="sr-group__name">Positioning, GTM &amp; pricing</h2></div>
+          <p class="sr-group__body">Dunford (<em>Obviously Awesome</em>, <em>Sales Pitch</em>); Moore (<em>Crossing the Chasm</em>); Dixon &amp; McKenna (<em>The JOLT Effect</em>); Ramanujam (<em>Monetizing Innovation</em>); Campbell (ProfitWell/Paddle); Van Westendorp (PSM).</p>
+        </article>
+
+        <article class="sr-group">
+          <div class="sr-group__head"><span class="sr-group__dot" style="background:#c99a3a;" aria-hidden="true"></span><h2 class="sr-group__name">Growth, metrics &amp; experimentation</h2></div>
+          <p class="sr-group__body">McClure (AARRR); Verna (hybrid-PLG, PQA); Rachitsky (Lenny's); Amplitude (North Star); Google (HEART); Eyal (Hook); Ries (Lean Startup / Build-Measure-Learn); Kohavi/Tang/Xu (<em>Trustworthy Online Controlled Experiments</em> — SRM, Twyman's law, peeking); Raviv (experiment craft); L.E.K. (key value drivers); Meyer/Tertzakian/Utterback (R&amp;D-portfolio meta-metrics, MIT).</p>
+        </article>
+
+        <article class="sr-group">
+          <div class="sr-group__head"><span class="sr-group__dot" style="background:#6d28d9;" aria-hidden="true"></span><h2 class="sr-group__name">AI era, org, career &amp; NPD</h2></div>
+          <p class="sr-group__body">the Udezues (<em>Building Rocketships</em> 2025); Evans (Magic Loop); Ng (via Rachitsky); Norton (hiring); Aumayr (<em>Product Management</em>, Springer 2023); Cooper (Stage-Gate/NewProd, JPIM); Skelton &amp; Pais (<em>Team Topologies</em>); Mironov (roadmaps); Klein (pre-mortem); Kano; Reinertsen/SAFe (WSJF); Nadler &amp; Tushman (Congruence Model).</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ROSTER COUNTERWEIGHT ===== -->
+  <section class="ps-band ps-band--cream2" id="counterweight" data-screen-label="Counterweight">
+    <div class="ps-inner">
+      <div class="ps-trap" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
+        <div>
+          <p class="ps-trap__label">Roster counterweight</p>
+          <p class="ps-trap__body">The roster tilts toward SVPG / Lenny's-circuit US-tech winners — deliberately counterweighted by <b>Aumayr</b> (non-US B2B-industrial) and <b>Cooper</b> (peer-reviewed NPD). Treat single-company success stories as <b>outliers, not proof.</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LICENSE + CITE ===== -->
+  <section class="ps-band ps-band--dark" id="license" data-screen-label="License">
+    <div class="ps-inner">
+      <div class="sr-license">
+        <div>
+          <span class="sr-badge"><span class="sr-badge__dot" aria-hidden="true"></span>CC BY-SA 4.0</span>
+          <h2 class="ps-h2" data-reveal>Reuse and adapt — with attribution, share-alike.</h2>
+          <p class="ps-lead" data-reveal style="max-width:52ch;">Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:var(--accent-on-dark);">CC BY-SA 4.0</a>: reuse and adapt with attribution, and share alike. If you build on it, keep the attribution and pass the openness forward.</p>
+        </div>
+        <div class="sr-cite">
+          <p class="sr-cite__cap">Cite this work</p>
+          <p class="sr-cite__row"><b>Kethineedi, Gowtham.</b> product-skill — 30+ product-management frameworks as an AI skill (2026).</p>
+          <p class="sr-cite__row">DOI: <a href="https://doi.org/10.5281/zenodo.21136453" target="_blank" rel="noopener">10.5281/zenodo.21136453</a></p>
+          <p class="sr-cite__row">Repository + <a href="https://github.com/gtm-k/product-skill/blob/main/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a> on <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">GitHub</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a></p>
+</footer>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

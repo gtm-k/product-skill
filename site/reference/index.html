@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference — the A–Z of every framework · product-skill</title>
+<meta name="description" content="The A–Z index of every framework, tool, template and PRO module in product-skill — filterable by area and searchable by name, one line each, each linking to where it lives.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reference — the A–Z of every framework">
+<meta property="og:description" content="Every framework, one line each, filterable and searchable.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+
+<style>
+  /* rf- : page-local reference styling. Tokens only. */
+
+  /* ---- Controls ---- */
+  .rf-controls { margin-top: clamp(30px, 4vw, 44px); }
+  .rf-controls[hidden] { display: none; }
+  .rf-search { position: relative; margin-bottom: 18px; }
+  .rf-search__input {
+    width: 100%; font-family: var(--sans); font-size: 16px; color: var(--ink-800);
+    background: var(--cream-card); border: 1px solid var(--hair); border-radius: 10px;
+    padding: 14px 16px 14px 44px; outline: none;
+  }
+  .rf-search__input:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
+  .rf-search__input::placeholder { color: var(--ink-400); }
+  .rf-search__ico {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    width: 15px; height: 15px; border: 2px solid var(--ink-400); border-radius: 50%;
+  }
+  .rf-search__ico::after { content: ""; position: absolute; right: -5px; bottom: -4px; width: 7px; height: 2px; background: var(--ink-400); transform: rotate(45deg); }
+  .rf-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .rf-chip {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .02em; cursor: pointer;
+    border: 1px solid var(--hair); border-radius: 999px; padding: 7px 14px;
+    background: var(--paper); color: var(--ink-600); transition: all .16s ease;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .rf-chip:hover { border-color: rgba(124,58,237,.5); color: var(--ink-900); }
+  .rf-chip.is-on { border-color: var(--accent); background: rgba(124,58,237,.12); color: var(--ink-900); }
+  .rf-chip__dot { width: 8px; height: 8px; border-radius: 50%; }
+  .rf-chip__ct { color: var(--ink-400); }
+  .rf-count { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--ink-400); margin: 20px 0 0; }
+
+  /* ---- Results ---- */
+  .rf-group { margin-top: clamp(30px, 4vw, 44px); }
+  .rf-group__head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--hair); }
+  .rf-group__dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .rf-group__name { font-family: var(--serif); font-weight: 500; font-size: 22px; margin: 0; color: var(--ink-800); }
+  .rf-group__ct { font-family: var(--mono); font-size: 11px; color: var(--ink-400); }
+  .rf-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  .rf-card {
+    display: flex; flex-direction: column; text-decoration: none;
+    background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius);
+    padding: 16px 18px; color: var(--ink-800); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .rf-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: rgba(124,58,237,.5); }
+  .rf-card__name { font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.2; margin: 0 0 5px; }
+  .rf-card__desc { font-size: 13px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+  .rf-empty { font-size: 15px; line-height: 1.6; color: var(--ink-600); margin: 30px 0; }
+
+  /* ---- Static (no-JS) directory ---- */
+  .rf-static__note {
+    font-size: 14px; line-height: 1.55; color: var(--ink-600); margin: 0 0 24px;
+    border-left: 2px solid var(--accent); padding-left: 14px;
+  }
+  .rf-dir { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .rf-dir__group { }
+  .rf-dir__h { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 10px; }
+  .rf-dir__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .rf-dir__list a { font-size: 14.5px; color: var(--ink-800); text-decoration: none; }
+  .rf-dir__list a:hover { color: var(--accent); text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../start/index.html">Start</a>
+      <a class="ps-door" href="../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../pro/index.html">PRO</a>
+      <a class="ps-door" href="../templates/index.html">Templates</a>
+      <a class="ps-door" href="../tools/index.html">Tools</a>
+      <a class="ps-door" href="index.html" aria-current="page">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search ===== -->
+<div class="ps-search" data-search data-search-src="../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, disciplines, tools…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · the same index powers the A–Z below</div>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="ps-band ps-band--dark ps-band--tight" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <span>Reference</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>The A–Z</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Every framework, one line each — filter it, or just search.</h1>
+      <p class="ps-hero__sub" data-reveal>The whole index in one place: disciplines, PRO modules, templates and tools. Filter by area, type to narrow, and follow any card to where it's explained. Press <b style="color:var(--on-dark);">⌘K</b> from any page to search from wherever you are.</p>
+    </div>
+  </section>
+
+  <!-- ===== INDEX ===== -->
+  <section class="ps-band ps-band--cream" id="index" data-screen-label="Index">
+    <div class="ps-inner">
+
+      <!-- JS-driven filterable grid (revealed on successful load) -->
+      <div class="rf-controls" id="rf-controls" hidden>
+        <div class="rf-search">
+          <span class="rf-search__ico" aria-hidden="true"></span>
+          <label class="ps-visually-hidden" for="rf-q">Filter the index</label>
+          <input class="rf-search__input" id="rf-q" type="text" placeholder="Filter by name, tag or one-liner…" autocomplete="off">
+        </div>
+        <div class="rf-chips" id="rf-chips" role="group" aria-label="Filter by area"></div>
+        <p class="rf-count" id="rf-count" aria-live="polite"></p>
+      </div>
+      <div id="rf-results"></div>
+
+      <!-- No-JS / fallback: a hand-authored directory of the pages -->
+      <div id="rf-static">
+        <p class="rf-static__note">The full filterable A–Z needs JavaScript. Here's the static directory of every page — each links straight through.</p>
+        <div class="rf-dir">
+          <div class="rf-dir__group">
+            <p class="rf-dir__h">Field Guide</p>
+            <ul class="rf-dir__list">
+              <li><a href="../guide/index.html">Field Guide hub</a></li>
+              <li><a href="../guide/operating-system/index.html">Operating system</a></li>
+              <li><a href="../guide/strategy/index.html">Strategy</a></li>
+              <li><a href="../guide/discovery/index.html">Discovery</a></li>
+              <li><a href="../guide/prioritization/index.html">Prioritization</a></li>
+              <li><a href="../guide/metrics/index.html">Metrics</a></li>
+              <li><a href="../guide/ai-native/index.html">AI-Native PM</a></li>
+              <li><a href="../guide/gtm/index.html">GTM</a></li>
+              <li><a href="../guide/pricing/index.html">Pricing</a></li>
+              <li><a href="../guide/growth/index.html">Growth &amp; PLG</a></li>
+              <li><a href="../guide/org/index.html">Org &amp; Roadmap</a></li>
+              <li><a href="../guide/career/index.html">Career</a></li>
+              <li><a href="../guide/calibration/index.html">Industry calibration</a></li>
+              <li><a href="../guide/heuristics/index.html">Decision heuristics</a></li>
+              <li><a href="../guide/execution/index.html">Execution &amp; delivery</a></li>
+            </ul>
+          </div>
+          <div class="rf-dir__group">
+            <p class="rf-dir__h">PRO modules</p>
+            <ul class="rf-dir__list">
+              <li><a href="../pro/index.html">PRO hub</a></li>
+              <li><a href="../pro/pricing/index.html">Pricing &amp; Packaging</a></li>
+              <li><a href="../pro/ai-evals/index.html">AI Products &amp; Evals</a></li>
+              <li><a href="../pro/positioning/index.html">Positioning &amp; GTM</a></li>
+              <li><a href="../pro/growth/index.html">Experimentation &amp; Growth</a></li>
+              <li><a href="../pro/discovery/index.html">Discovery &amp; Research</a></li>
+              <li><a href="../pro/metrics/index.html">Metrics &amp; North Star</a></li>
+              <li><a href="../pro/strategy/index.html">Strategy &amp; Roadmap</a></li>
+            </ul>
+          </div>
+          <div class="rf-dir__group">
+            <p class="rf-dir__h">Templates &amp; Tools</p>
+            <ul class="rf-dir__list">
+              <li><a href="../templates/index.html">Templates</a></li>
+              <li><a href="../tools/index.html">Tools (13 calculators)</a></li>
+            </ul>
+          </div>
+          <div class="rf-dir__group">
+            <p class="rf-dir__h">Get started</p>
+            <ul class="rf-dir__list">
+              <li><a href="../start/index.html">Start — use it in 60 seconds</a></li>
+              <li><a href="../sources/index.html">Sources &amp; attribution</a></li>
+              <li><a href="../index.html">Home</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../sources/index.html">SKILL.md v4.2</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a></p>
+</footer>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/site.js"></script>
+
+<!-- ===== Page-local: the filterable A–Z, rendered from search-index.json ===== -->
+<script>
+(function () {
+  "use strict";
+
+  // Area derivation + presentation. Index urls are site-root-relative; this
+  // page sits at depth 1, so links get a "../" prefix.
+  var AREAS = [
+    { key: "guide",     label: "Field Guide", dot: "#7c3aed", test: function (u) { return u.indexOf("guide/") === 0; } },
+    { key: "pro",       label: "PRO",         dot: "#3b5bdb", test: function (u) { return u.indexOf("pro/") === 0; } },
+    { key: "templates", label: "Templates",   dot: "#c99a3a", test: function (u) { return u.indexOf("templates") === 0; } },
+    { key: "tools",     label: "Tools",       dot: "#2f6f5e", test: function (u) { return u.indexOf("tools") === 0; } },
+    { key: "other",     label: "Elsewhere",   dot: "#56503f", test: function ()  { return true; } }
+  ];
+  function areaOf(url) {
+    var u = String(url || "");
+    for (var i = 0; i < AREAS.length; i++) if (AREAS[i].test(u)) return AREAS[i];
+    return AREAS[AREAS.length - 1];
+  }
+
+  // Result links come from a fetched JSON index — gate every url: allow only
+  // same-origin relative paths (mirrors the shared search hardening).
+  function safeUrl(raw) {
+    var s = String(raw == null ? "" : raw).trim();
+    if (!s) return null;
+    if (/^[a-z][a-z0-9+.\-]*:/i.test(s) || s.slice(0, 2) === "//") return null; // no scheme / protocol-relative
+    try { new URL("../" + s, window.location.href); } catch (e) { return null; }
+    return "../" + s;
+  }
+
+  var controls = document.getElementById("rf-controls");
+  var staticDir = document.getElementById("rf-static");
+  var results = document.getElementById("rf-results");
+  var chipsBox = document.getElementById("rf-chips");
+  var countEl = document.getElementById("rf-count");
+  var input = document.getElementById("rf-q");
+  var DATA = [], activeArea = "all", term = "";
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  function present() {
+    var t = term.trim().toLowerCase();
+    var shown = DATA.filter(function (e) {
+      if (activeArea !== "all" && e._area.key !== activeArea) return false;
+      if (!t) return true;
+      return (e.name && e.name.toLowerCase().indexOf(t) > -1) ||
+             (e.oneliner && e.oneliner.toLowerCase().indexOf(t) > -1) ||
+             (e.tags && String(e.tags).toLowerCase().indexOf(t) > -1);
+    });
+    results.textContent = "";
+    countEl.textContent = shown.length + (shown.length === 1 ? " entry" : " entries") +
+      (activeArea === "all" ? "" : " in " + areaLabel(activeArea)) + (t ? " matching “" + term.trim() + "”" : "");
+    if (!shown.length) {
+      results.appendChild(el("p", "rf-empty", "No match. Try a different word, or clear the filter."));
+      return;
+    }
+    AREAS.forEach(function (a) {
+      if (a.key === "all") return;
+      var inArea = shown.filter(function (e) { return e._area.key === a.key; });
+      if (!inArea.length) return;
+      var group = el("div", "rf-group");
+      var head = el("div", "rf-group__head");
+      var dot = el("span", "rf-group__dot"); dot.style.background = a.dot; dot.setAttribute("aria-hidden", "true");
+      head.appendChild(dot);
+      head.appendChild(el("h2", "rf-group__name", a.label));
+      head.appendChild(el("span", "rf-group__ct", inArea.length + ""));
+      group.appendChild(head);
+      var grid = el("div", "rf-grid");
+      inArea.forEach(function (e) {
+        var href = safeUrl(e.url);
+        if (!href) return;
+        var card = el("a", "rf-card"); card.setAttribute("href", href);
+        card.appendChild(el("p", "rf-card__name", e.name || ""));
+        if (e.oneliner) card.appendChild(el("p", "rf-card__desc", e.oneliner));
+        grid.appendChild(card);
+      });
+      group.appendChild(grid);
+      results.appendChild(group);
+    });
+  }
+  function areaLabel(key) { for (var i = 0; i < AREAS.length; i++) if (AREAS[i].key === key) return AREAS[i].label; return key; }
+
+  function buildChips() {
+    var counts = {}; DATA.forEach(function (e) { counts[e._area.key] = (counts[e._area.key] || 0) + 1; });
+    var defs = [{ key: "all", label: "All", dot: null }].concat(AREAS.filter(function (a) { return counts[a.key]; }));
+    defs.forEach(function (d) {
+      var btn = el("button", "rf-chip" + (d.key === "all" ? " is-on" : ""));
+      btn.type = "button"; btn.setAttribute("aria-pressed", d.key === "all" ? "true" : "false");
+      if (d.dot) { var dot = el("span", "rf-chip__dot"); dot.style.background = d.dot; dot.setAttribute("aria-hidden", "true"); btn.appendChild(dot); }
+      btn.appendChild(document.createTextNode(d.label));
+      btn.appendChild(el("span", "rf-chip__ct", d.key === "all" ? DATA.length + "" : counts[d.key] + ""));
+      btn.addEventListener("click", function () {
+        activeArea = d.key;
+        Array.prototype.forEach.call(chipsBox.children, function (c) { c.classList.remove("is-on"); c.setAttribute("aria-pressed", "false"); });
+        btn.classList.add("is-on"); btn.setAttribute("aria-pressed", "true");
+        present();
+      });
+      chipsBox.appendChild(btn);
+    });
+  }
+
+  fetch("../search-index.json")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (data) {
+      if (!Array.isArray(data) || !data.length) throw new Error("empty");
+      DATA = data.map(function (e) { return Object.assign({}, e, { _area: areaOf(e.url) }); })
+                 .sort(function (a, b) { return String(a.name).toLowerCase() < String(b.name).toLowerCase() ? -1 : 1; });
+      buildChips();
+      present();
+      if (input) input.addEventListener("input", function () { term = input.value; present(); });
+      staticDir.hidden = true;
+      controls.hidden = false;
+    })
+    .catch(function () { /* leave the static directory visible — honest degradation */ });
+})();
+</script>
+</body>
+</html>
