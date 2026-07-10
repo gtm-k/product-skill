@@ -498,6 +498,7 @@ html.anim [data-stagger] > *      { opacity: 0; }
 .ps-tf {
   border: 1px solid var(--hair); border-radius: var(--radius); overflow: hidden;
   background: var(--cream-card); display: grid; grid-template-rows: auto 1fr auto;
+  color: var(--ink-800); /* cards sit on the dark band — reset inherited light ink */
 }
 .ps-tf__name {
   font-family: var(--serif); font-weight: 500; font-size: 19px; margin: 0;
