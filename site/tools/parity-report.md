@@ -76,7 +76,7 @@ row sinks to the bottom → `park` (live). Both are the source's behaviour, and 
 widget matches the live page for the identical input. No divergence.
 
 Verdict colours are also parity-checked (`#7fbf9e` ship, `rgba(240,235,224,.6)`
-defer, `rgba(240,235,224,.4)` park, `#c98a6a` kill) and match.
+defer, `rgba(240,235,224,.5)` park (raised from .4 for 4.6:1 contrast, prov-review finding 1), `#c98a6a` kill) and match.
 
 ---
 

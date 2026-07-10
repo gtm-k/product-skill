@@ -27,7 +27,7 @@
     var ranked = scored.slice().sort(function (a, b) { return b.raw - a.raw; });
     return scored.map(function (r, i) {
       var rank = ranked.indexOf(ranked.filter(function (x) { return x.name === r.name; })[0]);
-      var verdict = "park", rankColor = "rgba(240,235,224,.4)";
+      var verdict = "park", rankColor = "rgba(240,235,224,.5)";
       if (r.conf < 50) { verdict = "kill · <50%"; rankColor = "#c98a6a"; }
       else if (rank === 0) { verdict = "ship ✓"; rankColor = "#7fbf9e"; }
       else if (rank === 1) { verdict = "ship ✓"; rankColor = "#7fbf9e"; }

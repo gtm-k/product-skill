@@ -31,7 +31,7 @@
         ],
         "expect": [
           { "name": "A · In-app onboarding", "score": 2400, "verdict": "ship ✓", "rankColor": "#7fbf9e" },
-          { "name": "B · Enterprise SSO", "score": 158, "verdict": "park", "rankColor": "rgba(240,235,224,.4)" },
+          { "name": "B · Enterprise SSO", "score": 158, "verdict": "park", "rankColor": "rgba(240,235,224,.5)" },
           { "name": "C · Shared workspaces", "score": 1000, "verdict": "ship ✓", "rankColor": "#7fbf9e" },
           { "name": "D · Dark mode", "score": 428, "verdict": "defer", "rankColor": "rgba(240,235,224,.6)" }
         ]
