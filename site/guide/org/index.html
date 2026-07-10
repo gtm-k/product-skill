@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Org, ProdOps & roadmap — product-skill field guide</title>
+<meta name="description" content="Product org design: the 7-element operating model, four team topologies, subtractive ProdOps, OKRs that beat the cascade trap (shared Objective, distinct squad KRs), audience-cut and layered roadmaps, and the Nadler-Tushman congruence diagnostic.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Org, ProdOps & roadmap — product-skill">
+<meta property="og:description" content="Empowered teams need stronger managers, not fewer. Share the Objective verbatim; let squads author distinct KRs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+/* ===== Page-local: /guide/org — prefixed .pg-org-* only, no shared-class edits ===== */
+
+/* Signature: two-layer OKR anti-cascade diagram (hero) */
+.pg-org-okr__obj {
+  border: 1px solid var(--hair-dark); border-radius: 8px;
+  background: rgba(124,58,237,.10); padding: 18px 22px; text-align: center;
+}
+.pg-org-okr__k {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent-on-dark); margin: 0 0 8px;
+}
+.pg-org-okr__objtext {
+  font-family: var(--serif); font-size: clamp(18px, 2.2vw, 24px); line-height: 1.2;
+  color: var(--on-dark); margin: 0;
+}
+.pg-org-okr__branch {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--on-dark-55); text-align: center; margin: 14px 0 4px; position: relative;
+}
+.pg-org-okr__krs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+.pg-org-okr__kr {
+  border: 1px solid var(--hair-dark); border-radius: 8px; padding: 16px 16px;
+  background: rgba(240,235,224,.04); display: flex; flex-direction: column; gap: 6px;
+}
+.pg-org-okr__squad {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--on-dark-55);
+}
+.pg-org-okr__metric { font-size: 13px; line-height: 1.35; color: var(--on-dark-70); margin: 0; }
+.pg-org-okr__fig {
+  font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 3vw, 30px); line-height: 1;
+  color: var(--accent-on-dark); letter-spacing: -.01em;
+}
+.pg-org-okr__fig .to { color: var(--on-dark-55); font-size: .6em; margin: 0 3px; }
+.pg-org-okr__tell {
+  margin-top: 16px; border-left: 2px solid var(--tell);
+  background: rgba(168,68,44,.12); border-radius: 0 4px 4px 0; padding: 11px 14px;
+  font-size: 13px; line-height: 1.5; color: var(--on-dark-70);
+}
+.pg-org-okr__tell b { color: var(--on-dark); }
+
+/* Seven-element operating-model strip */
+.pg-org-seven { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
+.pg-org-seven li {
+  display: inline-flex; align-items: baseline; gap: 9px;
+  background: var(--cream-card); border: 1px solid var(--hair); border-radius: 40px;
+  padding: 9px 16px 9px 13px; font-size: 14px; color: var(--ink-800);
+}
+.pg-org-seven li b { font-weight: 600; }
+.pg-org-seven__n { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.pg-org-seven li .note { color: var(--ink-400); font-size: 12.5px; }
+
+/* OKR cadence + confidence rows (dark band) */
+.pg-org-cadence { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hair-dark); border: 1px solid var(--hair-dark); border-radius: var(--radius); overflow: hidden; }
+.pg-org-cadence__cell { background: #1c1913; padding: 18px 18px; }
+.pg-org-cadence__when { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-on-dark); margin: 0 0 6px; }
+.pg-org-cadence__what { font-family: var(--serif); font-size: 18px; color: var(--on-dark); margin: 0; }
+
+/* Roadmap: 3 layers (Phaal) stacked on one timeline */
+.pg-org-layers { display: flex; flex-direction: column; gap: 10px; }
+.pg-org-layer {
+  border: 1px solid var(--hair); border-radius: var(--radius); padding: 16px 18px;
+  background: var(--cream-card); display: grid; grid-template-columns: minmax(130px, 210px) 1fr; gap: 16px; align-items: baseline;
+}
+.pg-org-layer__lab { display: flex; flex-direction: column; gap: 3px; }
+.pg-org-layer__know { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.pg-org-layer__name { font-family: var(--serif); font-size: 19px; color: var(--ink-800); }
+.pg-org-layer__body { font-size: 14px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+.pg-org-layer--why { border-left: 3px solid var(--disc-decision); }
+.pg-org-layer--what { border-left: 3px solid var(--accent); }
+.pg-org-layer--how { border-left: 3px solid var(--fix); }
+.pg-org-layers__axis { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-400); display: flex; justify-content: space-between; padding: 0 4px; }
+
+/* Congruence interlock (Nadler-Tushman) */
+.pg-org-cong { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(14px, 2.4vw, 28px); align-items: center; }
+.pg-org-cong__io { text-align: center; max-width: 130px; }
+.pg-org-cong__io .lab { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-400); display: block; margin-bottom: 5px; }
+.pg-org-cong__io .val { font-family: var(--serif); font-size: 20px; color: var(--ink-800); }
+.pg-org-cong__io .arrow { color: var(--accent); font-family: var(--mono); font-size: 20px; }
+.pg-org-cong__quad { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pg-org-cong__c {
+  border: 1px solid var(--hair); border-radius: 6px; padding: 13px 14px; background: var(--cream-card);
+}
+.pg-org-cong__c b { font-family: var(--serif); font-weight: 500; font-size: 16px; display: block; margin-bottom: 3px; color: var(--ink-800); }
+.pg-org-cong__c span { font-size: 12.5px; line-height: 1.4; color: var(--ink-600); }
+
+@media (max-width: 860px) {
+  .pg-org-okr__krs { grid-template-columns: 1fr; }
+  .pg-org-cadence { grid-template-columns: 1fr; }
+  .pg-org-cong { grid-template-columns: 1fr; }
+  .pg-org-cong__io { max-width: none; }
+  .pg-org-layer { grid-template-columns: 1fr; gap: 6px; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<!-- ===== Sticky header: the six doors ===== -->
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Start</span>
+      <a class="ps-door" href="../index.html" aria-current="page">Field Guide</a>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">PRO</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Templates</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Tools</span>
+      <span class="ps-door ps-door--disabled" aria-disabled="true">Reference</span>
+      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Cmd-K search (stub) ===== -->
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+  </div>
+</div>
+
+<!-- ===== Right-side scroll-spy rail ===== -->
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#operating-model" data-target="Operating model"><span class="ps-rail__label">Operating model</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#okrs" data-target="OKRs"><span class="ps-rail__label">OKRs</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#roadmap" data-target="Roadmap"><span class="ps-rail__label">Roadmap</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#congruence" data-target="Org fit"><span class="ps-rail__label">Org fit</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- ===== HERO — one-liner + OKR anti-cascade signature ===== -->
+  <section class="ps-band ps-band--dark" id="overview" data-screen-label="Overview">
+    <div class="ps-inner">
+      <div class="ps-crumb">
+        <a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
+        <a href="../index.html">Field Guide</a><span class="ps-crumb__sep">/</span>
+        <span>Org, ProdOps &amp; roadmap</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#3f7d8c;"></span>Org &amp; Ops</span>
+      </div>
+      <p class="ps-eyebrow" data-reveal>Org, ProdOps &amp; Roadmap</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Org design isn't the org chart — it's the <em>fit</em> between strategy, work, people and structure; cascade OKRs by rank and you quietly break it.</h1>
+      <p class="ps-hero__sub" data-reveal>Empowered teams, subtractive ops, and a roadmap that speaks three languages — held together by congruence, not the reporting line.</p>
+
+      <!-- Signature diagram: two-layer OKR anti-cascade -->
+      <div class="ps-stage" data-reveal>
+        <div class="pg-org-okr">
+          <div class="pg-org-okr__obj">
+            <p class="pg-org-okr__k">One shared Objective · inherited verbatim</p>
+            <p class="pg-org-okr__objtext">&ldquo;New teams reach real value in their first session.&rdquo;</p>
+          </div>
+          <p class="pg-org-okr__branch" aria-hidden="true">↓ &nbsp;each squad authors a <b style="color:var(--on-dark);">distinct</b> KR &nbsp;↓</p>
+          <div class="pg-org-okr__krs" data-stagger data-stagger="scale">
+            <div class="pg-org-okr__kr">
+              <span class="pg-org-okr__squad">Squad A</span>
+              <span class="pg-org-okr__fig">28%<span class="to">→</span>42%</span>
+              <p class="pg-org-okr__metric">Activation rate</p>
+            </div>
+            <div class="pg-org-okr__kr">
+              <span class="pg-org-okr__squad">Squad B</span>
+              <span class="pg-org-okr__fig">9d<span class="to">→</span>3d</span>
+              <p class="pg-org-okr__metric">Time-to-value</p>
+            </div>
+            <div class="pg-org-okr__kr">
+              <span class="pg-org-okr__squad">Squad C</span>
+              <span class="pg-org-okr__fig">61%<span class="to">→</span>70%</span>
+              <p class="pg-org-okr__metric">Retention</p>
+            </div>
+          </div>
+          <p class="pg-org-okr__tell"><b>The anti-cascade tell:</b> if squad KRs read like sub-totals of one area KR, you've cascaded by rank — not empowered. Distinct KRs under a shared Objective is where empowerment becomes real.</p>
+        </div>
+        <p class="ps-stage__cap">Leaders own Objectives (what problems) · teams own Key Results (how measured)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE-3 ===== -->
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Above the fold</p>
+        <h2 class="ps-h2" data-reveal>The three org moves that matter most.</h2>
+      </div>
+      <div class="ps-takeaways" data-stagger>
+        <div class="ps-take">
+          <span class="ps-take__n">01</span>
+          <p class="ps-take__t">Give teams problems, not features.</p>
+          <p class="ps-take__b">The Product Operating Model turns feature teams into empowered ones — but the hard part isn't the diagram. Empowered teams need <b>stronger</b> managers and coaches, not fewer.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">02</span>
+          <p class="ps-take__t">Share the Objective verbatim; author distinct KRs.</p>
+          <p class="ps-take__b">Leadership supplies stable inputs; squads set their own goals under a shared Objective. KRs that read like sub-totals mean you've cascaded down the org chart.</p>
+        </div>
+        <div class="ps-take">
+          <span class="ps-take__n">03</span>
+          <p class="ps-take__t">Diagnose the misfit before you reorg.</p>
+          <p class="ps-take__b">Performance follows congruence among work, people, structure and culture — not any one box. Leverage is the biggest misfit, not the loudest symptom.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OPERATING MODEL + TOPOLOGY + PRODOPS ===== -->
+  <section class="ps-band ps-band--cream" id="operating-model" data-screen-label="Operating model">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Product Operating Model · Cagan/SVPG, <em>Transformed</em></p>
+        <h2 class="ps-h2" data-reveal>Seven elements turn feature teams into empowered teams.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Feature teams are told what to build; empowered teams are given problems to solve. Skip this and &ldquo;be product-led&rdquo; stays a platitude.</p>
+      </div>
+
+      <ul class="pg-org-seven" data-stagger aria-label="The seven elements">
+        <li><span class="pg-org-seven__n">1</span> <b>Staffing</b></li>
+        <li><span class="pg-org-seven__n">2</span> <b>Vision</b></li>
+        <li><span class="pg-org-seven__n">3</span> <b>Team topology</b></li>
+        <li><span class="pg-org-seven__n">4</span> <b>Strategy</b></li>
+        <li><span class="pg-org-seven__n">5</span> <b>Team objectives</b> <span class="note">problems, not features</span></li>
+        <li><span class="pg-org-seven__n">6</span> <b>Discovery</b></li>
+        <li><span class="pg-org-seven__n">7</span> <b>Delivery</b></li>
+      </ul>
+
+      <!-- Empowerment trap -->
+      <div class="ps-trap" style="margin-top:30px;" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
+        <div>
+          <p class="ps-trap__label">Calibration trap · empowered in name only</p>
+          <p class="ps-trap__body">A team called &ldquo;empowered&rdquo; but still handed features underperforms a well-run feature team. Empowerment needs <b>stronger</b> managers and coaches, not fewer — and standing up platform or enabling teams <b>before any stream team is starved for them</b> is the classic premature-structure error.</p>
+        </div>
+      </div>
+
+      <!-- Team topologies -->
+      <div class="ps-sechead" style="margin-top:52px;">
+        <p class="ps-eyebrow" data-reveal>Team topology · Skelton &amp; Pais, <em>Team Topologies</em></p>
+        <h2 class="ps-h2" data-reveal>Four team types, chosen by what the team owns.</h2>
+      </div>
+      <div class="ps-grid" data-stagger data-stagger="scale">
+        <article class="ps-sector">
+          <div class="ps-sector__head">
+            <span class="ps-sector__glyph" aria-hidden="true" style="background:#3f7d8c;">SA</span>
+            <h3 class="ps-sector__name">Stream-aligned</h3>
+          </div>
+          <p class="ps-sector__tag">The default</p>
+          <ul class="ps-checklist">
+            <li>Owns a single <b>customer value stream</b> end-to-end</li>
+            <li>Most teams should be this one</li>
+          </ul>
+        </article>
+        <article class="ps-sector">
+          <div class="ps-sector__head">
+            <span class="ps-sector__glyph" aria-hidden="true" style="background:#7c3aed;">PLT</span>
+            <h3 class="ps-sector__name">Platform</h3>
+          </div>
+          <p class="ps-sector__tag">Lowers cognitive load</p>
+          <ul class="ps-checklist">
+            <li>Self-serve capabilities that <b>lower other teams' cognitive load</b></li>
+          </ul>
+        </article>
+        <article class="ps-sector">
+          <div class="ps-sector__head">
+            <span class="ps-sector__glyph" aria-hidden="true" style="background:#2f6f5e;">ENA</span>
+            <h3 class="ps-sector__name">Enabling</h3>
+          </div>
+          <p class="ps-sector__tag">Temporary embed</p>
+          <ul class="ps-checklist">
+            <li>Temporary specialist embed — <b>ML, security, a11y</b></li>
+          </ul>
+        </article>
+        <article class="ps-sector">
+          <div class="ps-sector__head">
+            <span class="ps-sector__glyph" aria-hidden="true" style="background:#a8442c;">CS</span>
+            <h3 class="ps-sector__name">Complicated-subsystem</h3>
+          </div>
+          <p class="ps-sector__tag">Deep tech</p>
+          <ul class="ps-checklist">
+            <li>Deep tech: <b>ranking, video, pricing</b></li>
+          </ul>
+        </article>
+      </div>
+      <p class="ps-body ps-measure" style="margin-top:22px;" data-reveal><b style="color:var(--ink-800);">AI-era extension —</b> the <b style="color:var(--ink-800);">Shipyard 6-function squad</b> (the Udezues, <em>Building Rocketships</em> 2025; hedged prediction) collapses EPD into one small cross-skilled pod where AI absorbs the handoffs. Treat as an option for greenfield AI teams, not a reorg mandate. <span class="ps-chip ps-chip--directional" style="vertical-align:middle;">Hedged prediction</span></p>
+
+      <!-- ProdOps -->
+      <div class="ps-sechead" style="margin-top:52px;">
+        <p class="ps-eyebrow" data-reveal>ProdOps · Perri &amp; Tilles, <em>Product Operations</em></p>
+        <h2 class="ps-h2" data-reveal>Three pillars — kept subtractive.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Hire ProdOps when scale (multiple product trios) makes insight and rituals leak — not before. It builds the system PMs run; it doesn't run the roadmap.</p>
+      </div>
+      <div class="ps-grid" data-stagger>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Business / Data Insights</h3><span class="ps-heur__src">Pillar 1</span></div>
+          <p class="ps-heur__body">The data and analysis layer product trios lean on to decide.</p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Customer / Market Insights</h3><span class="ps-heur__src">Pillar 2</span></div>
+          <p class="ps-heur__body">Shared research and market signal so every trio isn't re-gathering it.</p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Process &amp; Practices</h3><span class="ps-heur__src">Pillar 3</span></div>
+          <p class="ps-heur__body">The rituals and tooling PMs run on. Keep it <b>subtractive</b> (Cutler) — kill rituals whose friction costs more than they return.</p>
+        </article>
+      </div>
+      <p class="ps-body ps-measure" style="margin-top:22px;" data-reveal>Boundary: ProdOps is <b style="color:var(--ink-800);">not</b> program management and <b style="color:var(--ink-800);">not</b> a PM-task dumping ground.</p>
+    </div>
+  </section>
+
+  <!-- ===== OKRs — anti-cascade ===== -->
+  <section class="ps-band ps-band--dark" id="okrs" data-screen-label="OKRs">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>OKRs · beating the cascade trap (Cutler)</p>
+        <h2 class="ps-h2" data-reveal>Don't cascade objectives down the org chart.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Leadership supplies <b style="color:var(--on-dark);">stable strategic inputs</b> — vision, a few bets, guardrails. Teams set their own goals against them. Under a shared Objective each squad commits a <b style="color:var(--on-dark);">distinct KR</b>; do not split one KR across squads.</p>
+      </div>
+
+      <div class="ps-grid" data-stagger style="margin-bottom:34px;">
+        <article class="ps-heur" style="background:#1c1913;border-color:var(--hair-dark);color:var(--on-dark);">
+          <div class="ps-heur__top"><h3 class="ps-heur__name" style="color:var(--on-dark);">Planning loop = Product Kata</h3><span class="ps-heur__src" style="color:var(--accent-on-dark);">Perri</span></div>
+          <p class="ps-heur__body" style="color:var(--on-dark-70);">Direction → current state → next target condition → squads choose the problems → experiment.</p>
+        </article>
+        <article class="ps-heur" style="background:#1c1913;border-color:var(--hair-dark);color:var(--on-dark);">
+          <div class="ps-heur__top"><h3 class="ps-heur__name" style="color:var(--on-dark);">Confidence scoring</h3><span class="ps-heur__src" style="color:var(--accent-on-dark);">decouple from comp</span></div>
+          <p class="ps-heur__body" style="color:var(--on-dark-70);"><b style="color:var(--on-dark);">5/10</b> baseline · <b style="color:var(--on-dark);">9–10</b> = sandbagging · <b style="color:var(--on-dark);">~70% hit</b> = success. Decouple grading from comp to kill sandbagging.</p>
+        </article>
+        <article class="ps-heur" style="background:#1c1913;border-color:var(--hair-dark);color:var(--on-dark);">
+          <div class="ps-heur__top"><h3 class="ps-heur__name" style="color:var(--on-dark);">Before you lock</h3><span class="ps-heur__src" style="color:var(--accent-on-dark);">Doshi</span></div>
+          <p class="ps-heur__body" style="color:var(--on-dark-70);">Publish <b style="color:var(--on-dark);">&ldquo;What we're NOT doing this quarter&rdquo;</b>; pre-mortem the draft; gut-check candidate objectives against DHM.</p>
+        </article>
+      </div>
+
+      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:14px;">Cadence</p>
+      <div class="pg-org-cadence" data-stagger>
+        <div class="pg-org-cadence__cell"><p class="pg-org-cadence__when">Set</p><p class="pg-org-cadence__what">Quarterly</p></div>
+        <div class="pg-org-cadence__cell"><p class="pg-org-cadence__when">Review</p><p class="pg-org-cadence__what">Bi-weekly</p></div>
+        <div class="pg-org-cadence__cell"><p class="pg-org-cadence__when">Score</p><p class="pg-org-cadence__what">Monthly</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ROADMAP ===== -->
+  <section class="ps-band ps-band--cream" id="roadmap" data-screen-label="Roadmap">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Roadmap design</p>
+        <h2 class="ps-h2" data-reveal>One roadmap, three audience cuts.</h2>
+        <p class="ps-lead ps-measure" data-reveal>A roadmap is a communication and alignment tool, <b style="color:var(--ink-800);">not</b> a dated commitment — outcome-based Now / Next / Later. Audience-segment it (Mironov); never hand sales the internal version.</p>
+      </div>
+
+      <div class="ps-grid" data-stagger style="margin-bottom:26px;">
+        <article class="ps-sector">
+          <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#16130e;">BRD</span><h3 class="ps-sector__name">Board</h3></div>
+          <p class="ps-sector__tag">The bets</p>
+          <ul class="ps-checklist"><li>Bets + <b>outcomes</b></li></ul>
+        </article>
+        <article class="ps-sector">
+          <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#3f7d8c;">SLS</span><h3 class="ps-sector__name">Sales</h3></div>
+          <p class="ps-sector__tag">Rough timing</p>
+          <ul class="ps-checklist"><li>Themes + <b>rough timing</b></li></ul>
+        </article>
+        <article class="ps-sector">
+          <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#56503f;">INT</span><h3 class="ps-sector__name">Internal</h3></div>
+          <p class="ps-sector__tag">Full detail</p>
+          <ul class="ps-checklist"><li>The <b>detail</b> — never handed to sales</li></ul>
+        </article>
+      </div>
+      <p class="ps-body ps-measure" data-reveal>Treat items as <b style="color:var(--ink-800);">experiments, not promises</b>; for AI bets run a <b style="color:var(--ink-800);">capability funnel</b> — many probes narrow to the few that clear the quality bar before earning a slot. External roadmaps carry a no-commitment disclaimer.</p>
+
+      <!-- Phaal layered architecture -->
+      <div class="ps-sechead" style="margin-top:52px;">
+        <p class="ps-eyebrow" data-reveal>Layered roadmap architecture · Phaal / Probert / Farrukh (IfM Cambridge, T-Plan)</p>
+        <h2 class="ps-h2" data-reveal>Under Now/Next/Later sits a why / what / how canvas.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Now/Next/Later is the <em>communication</em> format; underneath, three perspectives link on <b style="color:var(--ink-800);">one timeline</b> (now → short → medium → long → vision). Most PM roadmaps draw only the product layer. <span class="ps-chip ps-chip--high" style="vertical-align:middle;"><span class="ps-chip__meter" aria-hidden="true"><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span></span>Very high</span></p>
+      </div>
+      <div class="pg-org-layers" data-stagger data-stagger="left">
+        <div class="pg-org-layer pg-org-layer--why">
+          <div class="pg-org-layer__lab"><span class="pg-org-layer__know">Know-WHY</span><span class="pg-org-layer__name">Market / business</span></div>
+          <p class="pg-org-layer__body">Drivers, strategy, needs — the demand / market-pull side. Reads top-down (pull).</p>
+        </div>
+        <div class="pg-org-layer pg-org-layer--what">
+          <div class="pg-org-layer__lab"><span class="pg-org-layer__know">Know-WHAT</span><span class="pg-org-layer__name">Product / service</span></div>
+          <p class="pg-org-layer__body">Form, function, performance — the bridge between why and how.</p>
+        </div>
+        <div class="pg-org-layer pg-org-layer--how">
+          <div class="pg-org-layer__lab"><span class="pg-org-layer__know">Know-HOW</span><span class="pg-org-layer__name">Technology / resources</span></div>
+          <p class="pg-org-layer__body">Solutions, capabilities — the supply / technology-push side. Reads bottom-up (push).</p>
+        </div>
+      </div>
+      <div class="pg-org-layers__axis" style="margin-top:8px;" aria-hidden="true"><span>Now</span><span>Short</span><span>Medium</span><span>Long</span><span>Vision</span></div>
+      <p class="ps-body ps-measure" style="margin-top:22px;" data-reveal>Without the market-why above and the tech/resource-how below, you can't tell whether a feature ladders to a driver or whether the capability to ship it even exists. Align why / what / how before sequencing Now / Next / Later.</p>
+    </div>
+  </section>
+
+  <!-- ===== ORG FIT — Aumayr + Nadler-Tushman ===== -->
+  <section class="ps-band ps-band--cream2" id="congruence" data-screen-label="Org fit">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Org-fit diagnostic · Nadler-Tushman Congruence Model (1980)</p>
+        <h2 class="ps-h2" data-reveal>Diagnose the misfit before you reorg.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Strategy is the input, performance the output. Between them, four components must <b style="color:var(--ink-800);">fit each other</b> — performance follows from congruence among the four, not from any one box being &ldquo;good.&rdquo;</p>
+      </div>
+
+      <div class="ps-stage" style="background:var(--cream-card);border-color:var(--hair);" data-reveal>
+        <div class="pg-org-cong">
+          <div class="pg-org-cong__io">
+            <span class="lab">Input</span>
+            <span class="val">Strategy</span>
+            <div class="arrow" aria-hidden="true">→</div>
+          </div>
+          <div class="pg-org-cong__quad">
+            <div class="pg-org-cong__c"><b>Work</b><span>The actual tasks / JTBD</span></div>
+            <div class="pg-org-cong__c"><b>People</b><span>Skills, motivation</span></div>
+            <div class="pg-org-cong__c"><b>Formal structure</b><span>Roles, topology, process, metrics, incentives</span></div>
+            <div class="pg-org-cong__c"><b>Informal org</b><span>Culture, norms, real power</span></div>
+          </div>
+          <div class="pg-org-cong__io">
+            <div class="arrow" aria-hidden="true">→</div>
+            <span class="lab">Output</span>
+            <span class="val">Performance</span>
+          </div>
+        </div>
+        <p class="ps-stage__cap" style="color:var(--ink-400);">Pairwise fits: work ↔ structure · structure ↔ culture · people ↔ work</p>
+      </div>
+
+      <div class="ps-trap" style="margin-top:30px;" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
+        <div>
+          <p class="ps-trap__label">Leverage = the biggest misfit, not the loudest symptom</p>
+          <p class="ps-trap__body">Re-tuning incentives while work and culture stay misaligned just relocates the dysfunction (systems-thinking). Classic tell: a strategy change with <b>no matching change</b> to the four → execution stalls.</p>
+        </div>
+      </div>
+
+      <p class="ps-body ps-measure" style="margin-top:34px;" data-reveal><b style="color:var(--ink-800);">Aumayr org integration</b> — in mature orgs split <b style="color:var(--ink-800);">Strategic PM</b> (market strategy, pricing, positioning) from <b style="color:var(--ink-800);">Operational PM</b> (backlog, delivery); PM can report to Marketing / Eng / GM / standalone (each a tradeoff); define <b style="color:var(--ink-800);">RACI</b> for every interface (Sales, Mktg, R&amp;D, Ops, Finance, Legal); the advanced model runs PM as a <b style="color:var(--ink-800);">profit-center</b> with P&amp;L ownership.</p>
+    </div>
+  </section>
+
+  <!-- ===== RELATED ===== -->
+  <section class="ps-band ps-band--cream" id="related" data-screen-label="Related">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Keep reading</p>
+        <h2 class="ps-h2" data-reveal>Where this connects.</h2>
+      </div>
+      <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../execution/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Execution, lifecycle &amp; sunsetting</p>
+          <p class="ps-rel__desc">The operating model runs on dual-track agile and manages products across the full lifecycle — including the disciplined kill.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../calibration/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Industry calibration &amp; base rates</p>
+          <p class="ps-rel__desc">Only ~5% of large orgs hit target time-to-market at 40+ PMs — scale erodes speed, which is what org design fights.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../heuristics/index.html">
+          <span class="ps-rel__kick">Field Guide</span>
+          <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
+          <p class="ps-rel__desc">Pre-mortem the OKR draft and gut-check with DHM — the reversibility and opportunity-cost rules feed org decisions too.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer stamp ===== -->
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/vendor/gsap.min.js"></script>
+<script src="../../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
