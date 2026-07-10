@@ -454,5 +454,191 @@
     "oneliner": "Say what you're doing; it routes to the one discipline that owns the answer and links into that guide.",
     "tags": "router task discipline routing navigate",
     "url": "tools/#router"
+  },
+  {
+    "name": "PRO modules — load deeper depth on demand",
+    "oneliner": "Seven paste-in modules with worked numbers; Load PRO: <module> — and never fake curated depth.",
+    "tags": "pro modules load pro paste core-3 never fake depth",
+    "url": "pro/"
+  },
+  {
+    "name": "PRO: Pricing — the $199 triangulation",
+    "oneliner": "EVC ceiling, Van Westendorp PSM, Gabor-Granger — three methods converge on one worked price.",
+    "tags": "pro pricing evc van westendorp psm gabor granger triangulation worked example",
+    "url": "pro/pricing/"
+  },
+  {
+    "name": "Van Westendorp PSM",
+    "oneliner": "Four price questions, four curve intersections — PMC, OPP, IPP, PME bound the acceptable band.",
+    "tags": "van westendorp psm price sensitivity meter pmc opp ipp pme",
+    "url": "pro/pricing/#psm"
+  },
+  {
+    "name": "Price fences & packaging",
+    "oneliner": "Good/Better/Best architecture, fences that hold, and never bundling a Leader with a Killer.",
+    "tags": "price fences packaging good better best conjoint maxdiff",
+    "url": "pro/pricing/#packaging"
+  },
+  {
+    "name": "PRO: AI Evals — the full playbook",
+    "oneliner": "Eval plan fill-in, worked error analysis, judge validation with TPR/TNR, shadow-mode rollout.",
+    "tags": "pro ai evals eval plan error analysis judge validation shadow mode",
+    "url": "pro/ai-evals/"
+  },
+  {
+    "name": "LLM-judge validation (TPR/TNR)",
+    "oneliner": "A judge is a prompt with an error rate — align it to human labels; the worked confusion matrix: TPR 0.89, TNR 0.87.",
+    "tags": "llm judge tpr tnr confusion matrix validation binary critique",
+    "url": "pro/ai-evals/#judge"
+  },
+  {
+    "name": "Worked error analysis",
+    "oneliner": "100 traces, open coding, axial coding to a counted failure taxonomy — the mortgage-doc worked pass.",
+    "tags": "error analysis open coding axial taxonomy traces worked example",
+    "url": "pro/ai-evals/#error-analysis"
+  },
+  {
+    "name": "PRO: Positioning — derivation to sales pitch",
+    "oneliner": "The worked Dunford derivation, the validation battery, and the two-act insight-led sales pitch.",
+    "tags": "pro positioning dunford derivation sales pitch launch",
+    "url": "pro/positioning/"
+  },
+  {
+    "name": "Insight-led sales pitch (two acts)",
+    "oneliner": "Act 1 teach the insight, Act 2 show the differentiated answer — six steps from Dunford's Sales Pitch.",
+    "tags": "sales pitch dunford two act insight enterprise",
+    "url": "pro/positioning/#pitch"
+  },
+  {
+    "name": "Launch = risk reduction",
+    "oneliner": "Valuable, adoptable, viable — the launch checklist verbatim, plus keeping positioning alive in the org.",
+    "tags": "launch checklist perri risk reduction positioning ownership",
+    "url": "pro/positioning/#launch"
+  },
+  {
+    "name": "Growth loops & gain math",
+    "oneliner": "Viral K to 1/(1-K), engagement A/(1-r), monetization payback — does the loop amplify or leak.",
+    "tags": "growth loops viral coefficient K factor retention rate LTV CAC payback",
+    "url": "pro/growth/#loops"
+  },
+  {
+    "name": "Hybrid-PLG motion & PQA routing",
+    "oneliner": "Sequence self-serve, product-led sales, sales-led; score Product-Qualified Accounts, not lone-user PQLs.",
+    "tags": "PLG product-led growth PQA PQL NRR sales motion",
+    "url": "pro/growth/#motion"
+  },
+  {
+    "name": "Painted-door / fake-door test",
+    "oneliner": "Ship the entry point, measure intent, then kill or build — the cheapest desirability NO.",
+    "tags": "painted door fake door intent rate desirability test",
+    "url": "pro/growth/#motion"
+  },
+  {
+    "name": "OEC & experiment-design template",
+    "oneliner": "A short-term proxy that predicts the long-term goal; pre-commit OEC, guardrails, MDE and decision rule.",
+    "tags": "OEC experiment design ab test guardrail metrics MDE",
+    "url": "pro/growth/#experiments"
+  },
+  {
+    "name": "Multiplicity, interference & novelty",
+    "oneliner": "Correct many comparisons (Bonferroni/BH), fix SUTVA with cluster/switchback, wait out novelty/primacy.",
+    "tags": "benjamini hochberg bonferroni false discovery rate SUTVA switchback novelty effect",
+    "url": "pro/growth/#rigor"
+  },
+  {
+    "name": "Continuous discovery cadence & interview guide",
+    "oneliner": "A standing Trio loop with a paste-and-fill interview guide that collects stories, not opinions.",
+    "tags": "continuous discovery product trio interview guide customer interviews",
+    "url": "pro/discovery/#loop"
+  },
+  {
+    "name": "Opportunity Solution Tree (worked)",
+    "oneliner": "Build the OST in order — outcome, opportunities, solutions, experiments; rank opportunities with an ODI score.",
+    "tags": "opportunity solution tree OST ODI outcome opportunity mapping worked",
+    "url": "pro/discovery/#tree"
+  },
+  {
+    "name": "Assumption testing — riskiest bet first",
+    "oneliner": "A solution is a bundle of desirability/feasibility/viability bets; test the riskiest cheapest.",
+    "tags": "assumption testing riskiest assumption desirability feasibility viability pre-mortem",
+    "url": "pro/discovery/#tests"
+  },
+  {
+    "name": "JTBD switch & the build gate",
+    "oneliner": "Layer Jobs-to-be-Done onto the story for causal why; gate build on sharp-problem and Zone-of-Benefit.",
+    "tags": "jobs to be done JTBD switch interview sharp problem test zone of benefit",
+    "url": "pro/discovery/#why"
+  },
+  {
+    "name": "House of Quality (QFD)",
+    "oneliner": "Translate customer needs into engineering specs — arbitrate on the relationship matrix, do not average.",
+    "tags": "house of quality QFD quality function deployment needs to spec",
+    "url": "pro/discovery/#house"
+  },
+  {
+    "name": "North Star input tree (worked Spotify)",
+    "oneliner": "One metric of delivered value factored into movable inputs — the worked 220M x 11 x 24 decomposition.",
+    "tags": "north star metric input metrics breadth frequency depth spotify worked",
+    "url": "pro/metrics/#northstar"
+  },
+  {
+    "name": "Growth accounting & Quick Ratio (worked)",
+    "oneliner": "Read the flows, not the level — MAU decomposition and the worked Quick Ratio 1.2.",
+    "tags": "growth accounting quick ratio MAU decomposition churn retention",
+    "url": "pro/metrics/#accounting"
+  },
+  {
+    "name": "HEART & NRR by stage",
+    "oneliner": "HEART for a single feature (the Saved Replies worked rows); pair NRR with a stage-appropriate OMTM.",
+    "tags": "HEART framework NRR net revenue retention OMTM feature metrics",
+    "url": "pro/metrics/#features"
+  },
+  {
+    "name": "Agent & AI-product metrics",
+    "oneliner": "Count jobs completed, not events; never confuse business-capture with delivered customer value.",
+    "tags": "agent metrics AI product metrics job completion vanity metrics",
+    "url": "pro/metrics/#agents"
+  },
+  {
+    "name": "Value-driver tree & R&D-portfolio meta-metrics",
+    "oneliner": "Rank drivers by delta-NPV then filter by controllability; platform efficiency & leverage for the portfolio.",
+    "tags": "value driver tree tornado chart NPV R&D portfolio platform efficiency",
+    "url": "pro/metrics/#valuetrees"
+  },
+  {
+    "name": "Strategy Blocks & Aumayr business plan",
+    "oneliner": "The bet-doc template plus the P&L-owning product business plan — CM waterfall and break-even.",
+    "tags": "strategy blocks strategy doc business plan contribution margin break-even",
+    "url": "pro/strategy/#documents"
+  },
+  {
+    "name": "Strategic Buckets & RICE-inversion",
+    "oneliner": "Allocate before you rank (Cooper buckets); RICE breaks when items interlock — worked inversion.",
+    "tags": "strategic buckets RICE prioritization interdependence worked",
+    "url": "pro/strategy/#allocate"
+  },
+  {
+    "name": "Build-Partner-Buy: the weighted matrix",
+    "oneliner": "Score a market-entry capability across weighted criteria (control, speed, fit, defensibility) and pick the max.",
+    "tags": "build partner buy make vs buy market entry weighted matrix partner cascade",
+    "url": "pro/strategy/#allocate"
+  },
+  {
+    "name": "Platform families & PCI commonality",
+    "oneliner": "The 8-step platform decision, divergence governance, and the Product Line Commonality Index (0-100).",
+    "tags": "platform strategy product family commonality PCI design for variety",
+    "url": "pro/strategy/#families"
+  },
+  {
+    "name": "Multi-sided platforms — pricing, WTA & envelopment",
+    "oneliner": "Price the sides (subsidy vs money), the fight-vs-share call, and envelopment/openness governance.",
+    "tags": "multi-sided platform two-sided market subsidy side winner take all envelopment openness",
+    "url": "pro/strategy/#networks"
+  },
+  {
+    "name": "Profit migration & innovation portfolio",
+    "oneliner": "S-Plan/T-Plan roadmapping, overshoot-driven integrate-vs-modularize, value migration, Ten Types.",
+    "tags": "value migration integrate vs modularize ten types of innovation roadmapping T-Plan",
+    "url": "pro/strategy/#portfolio"
   }
 ]
