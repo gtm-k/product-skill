@@ -1,6 +1,6 @@
 # 🎯 product-skill
 
-### Turn ChatGPT, Claude, or Gemini into a senior product mentor — with one copy-paste.
+### Turn ChatGPT, Claude, Gemini, or Perplexity into a senior product mentor — with one copy-paste.
 
 **One free file. No install, no account, no subscription.** Paste it into the AI you already use, and generic answers become the kind of advice a seasoned product leader gives: a clear recommendation, the right framework for the moment, and a gut-check on your blind spots.
 
@@ -8,7 +8,7 @@
 ![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-22c55e)
 ![Price: Free](https://img.shields.io/badge/Price-Free-22c55e)
 ![Setup: One file, no install](https://img.shields.io/badge/Setup-One%20file%20·%20no%20install-2563eb)
-![Works with: ChatGPT · Claude · Gemini](https://img.shields.io/badge/Works%20with-ChatGPT%20·%20Claude%20·%20Gemini-7c3aed)
+![Works with: ChatGPT · Claude · Gemini · Perplexity](https://img.shields.io/badge/Works%20with-ChatGPT%20·%20Claude%20·%20Gemini%20·%20Perplexity-7c3aed)
 ![Skill level: If you can paste, you can use it](https://img.shields.io/badge/If%20you%20can%20paste%2C%20you%20can%20use%20it-f59e0b)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21136453.svg)](https://doi.org/10.5281/zenodo.21136453)
 
@@ -144,7 +144,7 @@ Copy a line, paste your own details, and go:
 
 **Does it send my data anywhere?** No. It's just text instructions for the AI you're already using — your conversation stays wherever you're working.
 
-**Which AI is best for it?** It's built to work the same way across ChatGPT, Claude, and Gemini. Use whichever you have.
+**Which AI is best for it?** It's built to work the same way across ChatGPT, Claude, Gemini, and Perplexity. Use whichever you have.
 
 **Do I need to be technical?** No. If you can copy and paste, you can use it.
 
