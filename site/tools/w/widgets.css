@@ -92,8 +92,8 @@
 /* ---- Positioning (light panel) ---- */
 .tl-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin-bottom: 22px; }
 .tl-field { display: flex; flex-direction: column; gap: 5px; }
-.tl-field__label { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-400); }
-.tl-field__hint { text-transform: none; letter-spacing: 0; color: #a89e8c; }
+.tl-field__label { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-600); }
+.tl-field__hint { text-transform: none; letter-spacing: 0; color: var(--ink-600); opacity: 1; font-style: italic; }
 .tl-statement-box { background: var(--ink-900); border-radius: 6px; padding: 22px 24px; }
 .tl-statement-box__cap { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--on-dark-55); margin-bottom: 10px; }
 .tl-statement { margin: 0; font-family: var(--serif); font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--on-dark); }

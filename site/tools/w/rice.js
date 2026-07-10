@@ -15,7 +15,7 @@
   // Number fields: parseFloat then clamp non-negative; non-numeric/empty -> 0.
   function clampNum(str) {
     var v = parseFloat(str);
-    return isNaN(v) ? 0 : Math.max(0, v);
+    return (typeof v !== "number" || !isFinite(v)) ? 0 : Math.max(0, v);
   }
 
   // Pure scoring — the exact renderVals() logic from the source class.
@@ -70,6 +70,7 @@
 
     var scroll = el("div", "tl-scroll");
     var table = el("div", "tl-rice");
+    table.setAttribute("aria-live", "polite");
     var headr = el("div", "tl-rice__row tl-rice__row--head");
     ["Feature", "Reach", "Impact", "Conf %", "Effort", "Score", "Verdict"].forEach(function (h, i) {
       headr.appendChild(el("span", i === 5 ? "tl-rice__h tl-rice__h--score" : "tl-rice__h", h));

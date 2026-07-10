@@ -76,6 +76,7 @@
     var box = el("div", "tl-statement-box");
     box.appendChild(el("div", "tl-statement-box__cap", "Your positioning statement"));
     out = el("p", "tl-statement");
+    out.setAttribute("aria-live", "polite");
     box.appendChild(out);
     container.appendChild(box);
 

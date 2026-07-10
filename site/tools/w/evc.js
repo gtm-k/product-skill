@@ -13,7 +13,7 @@
 
   function clampNum(str) {
     var v = parseFloat(str);
-    return isNaN(v) ? 0 : Math.max(0, v);
+    return (typeof v !== "number" || !isFinite(v)) ? 0 : Math.max(0, v);
   }
   // Exact money format from source: locale-grouped, 0 for NaN/zero.
   function fmt(n) { return "$" + (Math.round(n) || 0).toLocaleString(); }
@@ -75,6 +75,7 @@
     container.appendChild(fieldsWrap);
 
     var readout = el("div", "tl-evc-readout");
+    readout.setAttribute("aria-live", "polite");
     var evcRow = el("div", "tl-evc-line");
     evcRow.appendChild(el("span", "tl-evc-line__k", "Value ceiling (EVC)"));
     var evcV = el("span", "tl-evc-line__v");
