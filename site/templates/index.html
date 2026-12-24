@@ -541,6 +541,7 @@ For each bet: "We believe [action] will result in [outcome], as measured by [met
       if (!src) return;
       var text = src.textContent.replace(/^\n/, "");
       copyText(text).then(function () { flip("Copied ✓", true); }, function () {
+        if (window.console) console.error("Copy failed: the browser refused the copy command.");
         showText(text);
         flip("Press ⌘/Ctrl-C", false);
       });

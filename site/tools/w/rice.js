@@ -18,12 +18,15 @@
     return (typeof v !== "number" || !isFinite(v)) ? 0 : Math.max(0, v);
   }
 
-  // Pure scoring — the exact renderVals() logic from the source class.
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
+
+  // Pure scoring.
   function compute(rows) {
     var scored = rows.map(function (r) {
       // No effort, no score: a blank or zero effort is missing data, not a free win.
-      var raw = r.effort > 0 ? (r.reach * r.impact * (r.conf / 100)) / r.effort : null;
-      var disp = raw === null ? null : raw >= 100 ? Math.round(raw) : Math.round(raw * 10) / 10;
+      var raw = r.effort > 0 ? clean(r.reach * r.impact * r.conf / 100 / r.effort) : null;
+      var disp = raw === null ? null : raw >= 100 ? Math.round(raw) : Math.round(clean(raw * 10)) / 10;
       return { name: r.name, reach: r.reach, impact: r.impact, conf: r.conf, effort: r.effort, score: disp };
     });
     // Kill <50% confidence rather than rank it: killed rows take no rank slot.

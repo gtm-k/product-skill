@@ -13,15 +13,18 @@
     var v = parseFloat(str);
     return isNaN(v) ? 0 : Math.max(0, v);
   }
-  function fmt2(n) { return String(Math.round(n * 100) / 100); }
+  function fmt2(n) { return String(Math.round(clean(n * 100)) / 100); }
   // Never show "1" for a K below 1, or "0" for a K above 0: the verdict would disagree.
   function fmtK(k) { var d = fmt2(k); return d === "1" && k < 1 ? "<1" : d === "0" && k > 0 ? "<0.01" : d; }
-  function grp(n) { return (Math.round(n) || 0).toLocaleString(); }
+  function grp(n) { return (Math.round(clean(n)) || 0).toLocaleString(); }
+
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
 
   // Pure loop math. Two independent regimes with opposite failure modes.
   function compute(s) {
     // Acquisition / viral loop
-    var k = s.invites * (s.conv / 100);
+    var k = clean(s.invites * s.conv / 100);
     var acq;
     if (k >= 1) {
       acq = { k: k, kDisp: fmtK(k), runaway: true, amp: null, ampDisp: "—",

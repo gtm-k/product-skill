@@ -22,12 +22,14 @@
     return Math.max(1, Math.min(10, v));
   }
   function fmt(n) { return String(Math.round(n * 10) / 10); }
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
 
   // Pure: additive opportunity score + directional band (Ulwick).
   function compute(rows) {
     return rows.map(function (r, i) {
       var gap = Math.max(r.imp - r.sat, 0);
-      var opp = Math.round((r.imp + gap) * 10) / 10; // band the score that is shown
+      var opp = Math.round(clean((r.imp + gap) * 10)) / 10; // band the score that is shown
       var verdict, color;
       if (opp >= 15) { verdict = "ripe · underserved"; color = "#7fd8b8"; }
       else if (opp >= 12) { verdict = "opportunity"; color = "#a78bfa"; }

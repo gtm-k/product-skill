@@ -623,7 +623,7 @@
     if(live) live.textContent = '';
   }
   function flip(ok){
-    if(label) label.textContent = ok ? 'Copied' : 'Press to copy again';
+    if(label) label.textContent = ok ? 'Copied' : 'Copy failed · press to try again';
     btn.classList.toggle('is-copied', ok);
     if(live) live.textContent = ok ? 'Load PRO command copied to clipboard' : 'Copy failed — try again';
     clearTimeout(timer);

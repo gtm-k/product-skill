@@ -25,9 +25,10 @@
   // Compact money — $1.33B / $334M / $24k / $500.
   function fmtBig(n) {
     n = n || 0;
-    if (n >= 1e9) return "$" + (Math.round(n / 1e7) / 100) + "B";
-    if (n >= 1e6) return "$" + (Math.round(n / 1e5) / 10) + "M";
-    if (n >= 1e3) return "$" + Math.round(n / 1e3) + "k";
+    // Each unit starts where the one below would round up to it: $999,600 is "$1M", not "$1000k".
+    if (n >= 999.95e6) return "$" + (Math.round(n / 1e7) / 100) + "B";
+    if (n >= 999.5e3) return "$" + (Math.round(n / 1e5) / 10) + "M";
+    if (n >= 999.5) return "$" + Math.round(n / 1e3) + "k";
     return "$" + Math.round(n);
   }
 

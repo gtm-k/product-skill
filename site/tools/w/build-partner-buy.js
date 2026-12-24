@@ -35,6 +35,9 @@
     return Math.max(1, Math.min(5, v));
   }
 
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
+
   // Pure: weighted total per option = Σ weight × score; winner = max (ties flagged).
   function compute(criteria) {
     var tot = { build: 0, partner: 0, buy: 0 };
@@ -43,9 +46,8 @@
       tot.partner += c.weight * c.partner;
       tot.buy += c.weight * c.buy;
     });
-    // Remove float noise (0.1 + 0.2), so decimal weights cannot split a tie. The
-    // same full total is compared and shown.
-    OPTS.forEach(function (o) { tot[o] = Math.round(tot[o] * 1e6) / 1e6; });
+    // Decimal weights cannot split a tie, and the total compared is the total shown.
+    OPTS.forEach(function (o) { tot[o] = clean(tot[o]); });
     var max = Math.max(tot.build, tot.partner, tot.buy);
     var winners = OPTS.filter(function (o) { return tot[o] === max; });
     var tie = winners.length > 1 && max > 0;

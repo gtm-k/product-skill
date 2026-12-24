@@ -29,6 +29,22 @@
         ]
       },
       {
+        "name": "1.1 + 4.6 and 5.7 are the same cost of delay -> same score, same rank",
+        "in": [
+          { "name": "X", "ubv": 1.1, "tc": 4.6, "rroe": 0, "dur": 4 },
+          { "name": "Y", "ubv": 5.7, "tc": 0, "rroe": 0, "dur": 4 }
+        ],
+        "expect": [
+          { "name": "X", "cod": 5.7, "wsjfDisp": "1.43", "rank": 1 },
+          { "name": "Y", "cod": 5.7, "wsjfDisp": "1.43", "rank": 1 }
+        ]
+      },
+      {
+        "name": "no value entered -> no sequence verdict",
+        "in": [ { "name": "X", "ubv": 0, "tc": 0, "rroe": 0, "dur": 2 } ],
+        "expect": [ { "name": "X", "cod": 0, "wsjfDisp": "0", "verdict": "no cost of delay" } ]
+      },
+      {
         "name": "duration 0 -> no WSJF and no rank (missing data)",
         "in": [
           { "name": "X", "ubv": 5, "tc": 5, "rroe": 5, "dur": 0 },
@@ -92,6 +108,14 @@
         ]
       },
       {
+        "name": "9.04 + 0.91 and 9 + 0.95 are both 9.95 -> same score, same band",
+        "in": [ { "name": "a", "imp": 9.04, "sat": 8.13 }, { "name": "b", "imp": 9, "sat": 8.05 } ],
+        "expect": [
+          { "name": "a", "oppDisp": "10", "verdict": "monitor" },
+          { "name": "b", "oppDisp": "10", "verdict": "monitor" }
+        ]
+      },
+      {
         "name": "satisfaction > importance -> gap 0 (opp = importance)",
         "in": [ { "name": "over", "imp": 5, "sat": 9 } ],
         "expect": [ { "name": "over", "oppDisp": "5", "verdict": "served · not a target" } ]
@@ -145,6 +169,16 @@
           "qr": { "ratioDisp": "—", "verdict": "no data yet", "cls": "park" },
           "bands": { "d1": { "label": "decent", "cls": "accent" }, "d7": { "label": "strong", "cls": "good" }, "d30": { "label": "strong", "cls": "good" }, "stick": { "label": "daily-habit", "cls": "good" } }
         }
+      },
+      {
+        "name": "1.2 + 2.4 against 3.6 is exactly 1 -> flat",
+        "in": { "nw": 1.2, "res": 2.4, "churned": 3.6, "d1": 0, "d7": 0, "d30": 0, "stick": 0 },
+        "expect": { "qr": { "ratioDisp": "1", "verdict": "flat · you fill exactly what you lose", "cls": "accent" } }
+      },
+      {
+        "name": "a ratio just above 0 is shown as <0.01",
+        "in": { "nw": 1, "res": 0, "churned": 1000, "d1": 0, "d7": 0, "d30": 0, "stick": 0 },
+        "expect": { "qr": { "ratioDisp": "<0.01", "verdict": "leaking · you lose faster than you fill", "cls": "warn" } }
       },
       {
         "name": "QR exactly 1 -> flat (fill equals loss); band lower edges",
@@ -224,6 +258,11 @@
           { "name": "SMB", "count": 500000, "reach": 15, "obtain": 3, "price": 1200 }
         ],
         "expect": { "tamDisp": "$1.33B", "samDisp": "$334M", "somDisp": "$24.2M" }
+      },
+      {
+        "name": "$999,600 reads as $1M, not $1000k",
+        "in": [ { "name": "edge", "count": 999.6, "reach": 100, "obtain": 100, "price": 1000 } ],
+        "expect": { "tamDisp": "$1M", "samDisp": "$1M", "somDisp": "$1M" }
       },
       {
         "name": "single clean segment -> $100k / $50k / $5k",

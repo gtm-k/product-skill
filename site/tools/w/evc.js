@@ -15,48 +15,50 @@
     var v = parseFloat(str);
     return (typeof v !== "number" || !isFinite(v)) ? 0 : Math.max(0, v);
   }
-  // Exact money format from source: locale-grouped, 0 for NaN/zero.
-  // Under $100 an amount that is not whole keeps its cents, so −0.25 is not "$0".
+  // Whole dollars when the amount is whole, cents when it is not.
   function fmt(n) {
-    var a = Math.abs(n || 0);
-    if (a < 100 && Math.abs(a - Math.round(a)) >= 0.005) return (n < 0 ? "−" : "") + fmtCents(a);
-    var r = Math.round(a);
+    n = n || 0;
+    var a = Math.abs(n), r = Math.round(a);
+    if (Math.abs(a - r) >= 0.005) return (n < 0 ? "−" : "") + fmtCents(a);
     return (n < 0 && r > 0 ? "−$" : "$") + r.toLocaleString();
   }
   function fmtCents(n) {
     return "$" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
+
   // Test band = alternative + 10–25% of the differentiation value, capped at
   // EVC. If even the low end is above EVC, there is no band to test: switching
   // cost has used up the premium.
   function compute(pr) {
     var alt = pr.alt || 0, diff = pr.diff || 0, sw = pr.sw || 0;
-    var evc = alt + diff - sw; // negative when switching costs more than the value
-    var low = alt + 0.10 * diff, high = Math.min(alt + 0.25 * diff, evc);
+    var evc = clean(alt + diff - sw); // negative when switching costs more than the value
+    var low = clean(alt + 0.10 * diff), high = Math.min(clean(alt + 0.25 * diff), evc);
     // Round inward (low up, high down), so each price shown is inside the band.
-    // Use cents when no whole-dollar price fits. 1e-6 absorbs float noise.
-    var unit = 1, capLow = Math.ceil(low - 1e-6), capHigh = Math.floor(high + 1e-6);
+    // Use cents, for the tiers too, when no whole-dollar price fits.
+    var unit = 1, capLow = Math.ceil(low), capHigh = Math.floor(high);
     if (capLow > capHigh) {
       unit = 100;
-      capLow = Math.ceil(low * 100 - 1e-6) / 100;
-      capHigh = Math.floor(high * 100 + 1e-6) / 100;
+      capLow = Math.ceil(clean(low * 100)) / 100;
+      capHigh = Math.floor(clean(high * 100)) / 100;
     }
     if (capLow > capHigh) {
       return {
         evc: evc, capLow: null, capHigh: null, good: null, better: null, best: null,
-        evcF: fmt(evc), capBand: "none · the premium starts above EVC",
+        evcF: fmt(evc), capBand: low > high ? "none · the premium starts above EVC" : "none · the band is narrower than one cent",
         goodF: "—", betterF: "—", bestF: "—"
       };
     }
     var show = unit === 1 ? fmt : fmtCents;
     var good = capLow;
-    var better = Math.round(good * 2.75);
-    var best = Math.round(good * 5);
+    var better = Math.round(clean(good * 2.75 * unit)) / unit;
+    var best = Math.round(clean(good * 5 * unit)) / unit;
     return {
       evc: evc, capLow: capLow, capHigh: capHigh, good: good, better: better, best: best,
       evcF: fmt(evc), capBand: show(capLow) + " – " + show(capHigh),
-      goodF: show(good), betterF: fmt(better), bestF: fmt(best)
+      goodF: show(good), betterF: show(better), bestF: show(best)
     };
   }
 

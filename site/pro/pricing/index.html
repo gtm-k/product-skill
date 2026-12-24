@@ -27,6 +27,7 @@
   .pp-load:hover { background:rgba(124,58,237,.26); border-color:var(--accent-on-dark); }
   .pp-load__cmd { color:var(--accent-on-dark); }
   .pp-load__done { color:#6fbf9f; }
+  .pp-load__fail { color:#e08a72; }
 
   /* Worked card */
   .pp-block { background:var(--cream-card); border:1px solid var(--hair); border-radius:var(--radius);
@@ -700,12 +701,18 @@
       var text = b.getAttribute("data-copy") || "";
       var slot = b.querySelector("span:last-child");
       var label = slot ? slot.innerHTML : "", timer;
-      function show(msg, ms) {
+      // The button has a fixed aria-label, so a screen reader needs the message here.
+      var live = document.createElement("span");
+      live.className = "ps-visually-hidden"; live.setAttribute("role", "status");
+      b.insertAdjacentElement("afterend", live);
+      function show(msg, ms, cls) {
+        live.textContent = msg;
         if (!slot) return;
-        slot.innerHTML = '<span class="pp-load__done"></span>';
+        slot.innerHTML = '<span></span>';
+        slot.firstChild.className = cls || "pp-load__done";
         slot.firstChild.textContent = msg;
         clearTimeout(timer);
-        timer = setTimeout(function () { slot.innerHTML = label; }, ms);
+        timer = setTimeout(function () { slot.innerHTML = label; live.textContent = ""; }, ms);
       }
       function done() { show("Copied ✓", 1600); }
       function fallback() {
@@ -713,10 +720,11 @@
         ta.value = text; ta.setAttribute("readonly", "");
         ta.style.position = "absolute"; ta.style.left = "-9999px";
         document.body.appendChild(ta); ta.select();
-        try { ok = document.execCommand("copy"); }
-        catch (e) { if (window.console) console.error("Copy failed:", e); }
+        try { ok = document.execCommand("copy"); } catch (e) { /* reported below */ }
         document.body.removeChild(ta);
-        if (ok) done(); else show("Copy failed · type: " + text, 6000);
+        if (ok) { done(); return; }
+        if (window.console) console.error("Copy failed: the browser refused the copy command.");
+        show("Copy failed · type: " + text, 6000, "pp-load__fail");
       }
       b.addEventListener("click", function () {
         if (navigator.clipboard && navigator.clipboard.writeText) {

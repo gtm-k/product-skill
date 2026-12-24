@@ -679,7 +679,9 @@
   fetch("../search-index.json")
     .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function (data) {
-      var usable = Array.isArray(data) ? data.filter(function (e) { return e && e.name && e.url; }) : [];
+      var usable = Array.isArray(data) ? data.filter(function (e) {
+        return e && typeof e.name === "string" && e.name.trim() && typeof e.url === "string" && e.url.trim();
+      }) : [];
       if (!usable.length) throw new Error("the index has no usable entries");
       if (usable.length < data.length && window.console) console.error("Reference index: skipped " + (data.length - usable.length) + " malformed entries");
       DATA = usable.map(function (e) {

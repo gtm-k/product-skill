@@ -146,7 +146,6 @@
   .pg-lrow:last-child { border-radius: 0 0 8px 8px; }
   .pg-lrow--pass { background: rgba(47,111,94,.12); }
   .pg-lrow--cut { background: rgba(124,58,237,.14); border-color: rgba(167,139,250,.5); position: relative; }
-  .pg-lrow--fail { opacity: .62; }
   .pg-lrank { font-family: var(--mono); font-size: 13px; color: var(--accent-on-dark); font-weight: 700; }
   .pg-lbar { position: relative; height: 22px; background: rgba(240,235,224,.08); border-radius: 3px; overflow: hidden; }
   .pg-lbar__p { position: absolute; top: 0; left: 0; height: 100%; background: var(--accent); opacity: .85; border-radius: 3px; }
@@ -678,7 +677,7 @@
     if(live) live.textContent = '';
   }
   function flip(ok){
-    if(label) label.textContent = ok ? 'Copied' : 'Press to copy again';
+    if(label) label.textContent = ok ? 'Copied' : 'Copy failed · press to try again';
     btn.classList.toggle('is-copied', ok);
     if(live) live.textContent = ok ? 'Load PRO command copied to clipboard' : 'Copy failed — try again';
     clearTimeout(timer);

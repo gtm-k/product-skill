@@ -271,7 +271,7 @@
         .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
         .then(function (data) {
           var usable = Array.isArray(data) ? data.filter(function (e) {
-            return e && typeof e.name === "string" && typeof e.url === "string";
+            return e && typeof e.name === "string" && e.name.trim() && typeof e.url === "string" && e.url.trim();
           }) : [];
           if (!usable.length) throw new Error("the index has no usable entries");
           if (usable.length < data.length && window.console) {
@@ -293,7 +293,7 @@
       if (!index) {
         results.appendChild(emptyMsg(
           failed
-            ? "Search could not load. Browse the Field Guide or Reference from the top nav."
+            ? "Search could not load. Close and reopen it to try again, or browse the Field Guide or Reference from the top nav."
             : "Loading search…"));
         return;
       }

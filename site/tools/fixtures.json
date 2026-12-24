@@ -1,11 +1,11 @@
 {
   "_meta": {
-    "purpose": "Parity fixtures for the 5 ported tools. Expected outputs are derived byte-for-byte from the old dc-runtime React class in gh-pages-site/index.html (state + renderVals). Every vanilla-JS widget MUST reproduce these exactly.",
+    "purpose": "Expected outputs for 5 tools. They began as a copy of the old React page, and RICE and EVC have since been corrected against SKILL.md. SKILL.md and pro/*.md decide what is right, not the old page.",
     "source": "gh-pages-site/index.html <script type=text/x-dc> class Component",
     "conventions": {
       "parseInput": "Number fields parse with parseFloat then clamp: isNaN -> 0, else Math.max(0, v). Non-numeric and empty -> 0; negatives -> 0.",
-      "money": "fmt(n) = '$' + (Math.round(n) || 0).toLocaleString() — en-US grouping (comma thousands). Locale-dependent by design; identical in the same runtime as the live page.",
-      "rounding": "JS Math.round is half-up toward +Infinity (157.5 -> 158, 427.5 -> 428, 112.5 -> 113, 5.5 -> 6)."
+      "money": "Whole dollars with grouping when the amount is whole, cents when it is not ($103.60), and a minus sign before the $ when it is negative.",
+      "rounding": "Each sum is cut to 12 significant digits first, so 0.1 + 0.2 equals 0.3. Then JS Math.round: half-up toward +Infinity (157.5 -> 158, 5.5 -> 6)."
     },
     "nonfinite_note": "clampNum guards non-finite input (e.g. 1e309 -> Infinity) to 0, same as NaN — Codex authoritative P5a finding 3"
   },
@@ -147,6 +147,19 @@
           { "name": "P", "score": 800, "verdict": "ship ✓", "rankColor": "#7fbf9e" },
           { "name": "Q", "score": 400, "verdict": "ship ✓", "rankColor": "#7fbf9e" },
           { "name": "R", "score": 200, "verdict": "defer", "rankColor": "rgba(240,235,224,.6)" }
+        ]
+      },
+      {
+        "name": "350 x 57% and 399 x 50% are both 199.5 -> same score, same rank",
+        "rows": [
+          { "name": "X", "reach": 350, "impact": 1, "conf": 57, "effort": 1 },
+          { "name": "Y", "reach": 399, "impact": 1, "conf": 50, "effort": 1 },
+          { "name": "Z", "reach": 300, "impact": 1, "conf": 100, "effort": 1 }
+        ],
+        "expect": [
+          { "name": "X", "score": 200, "verdict": "ship ✓" },
+          { "name": "Y", "score": 200, "verdict": "ship ✓" },
+          { "name": "Z", "score": 300, "verdict": "ship ✓" }
         ]
       },
       {
@@ -415,7 +428,17 @@
       {
         "name": "no whole dollar fits between $99.85 and $99.85: use cents, never a price below the alternative",
         "in": { "alt": 99.75, "diff": 1, "sw": 0.9 },
-        "expect": { "evc": "$99.85", "capBand": "$99.85 – $99.85", "good": "$99.85", "better": "$275", "best": "$499" }
+        "expect": { "evc": "$99.85", "capBand": "$99.85 – $99.85", "good": "$99.85", "better": "$274.59", "best": "$499.25" }
+      },
+      {
+        "name": "a price per call: band and tiers in cents, never a $0 tier",
+        "in": { "alt": 0.1, "diff": 0.5, "sw": 0 },
+        "expect": { "evc": "$0.60", "capBand": "$0.15 – $0.22", "good": "$0.15", "better": "$0.41", "best": "$0.75" }
+      },
+      {
+        "name": "band $10.003 – $10.0075: below the ceiling, but no cent fits",
+        "in": { "alt": 10, "diff": 0.03, "sw": 0 },
+        "expect": { "evc": "$10.03", "capBand": "none · the band is narrower than one cent", "good": null, "better": null, "best": null }
       },
       {
         "name": "a small negative EVC keeps its sign",
@@ -430,7 +453,7 @@
       {
         "name": "the cap is rounded down: EVC 103.6 -> top of band 103, never 104",
         "in": { "alt": 100, "diff": 20, "sw": 16.4 },
-        "expect": { "evc": "$104", "capBand": "$102 – $103", "good": "$102", "better": "$281", "best": "$510" }
+        "expect": { "evc": "$103.60", "capBand": "$102 – $103", "good": "$102", "better": "$281", "best": "$510" }
       },
       {
         "name": "EVC between the 10% and 25% edges -> band is capped at EVC",

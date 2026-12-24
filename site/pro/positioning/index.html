@@ -26,6 +26,7 @@
   .pn-load:hover { background:rgba(124,58,237,.26); border-color:var(--accent-on-dark); }
   .pn-load__cmd { color:var(--accent-on-dark); }
   .pn-load__done { color:#6fbf9f; }
+  .pn-load__fail { color:#e08a72; }
 
   .pn-block { background:var(--cream-card); border:1px solid var(--hair); border-radius:var(--radius); padding:24px 26px; color:var(--ink-800); }
   .ps-band--dark .pn-block { background:#1c1913; border-color:var(--hair-dark); }
@@ -640,12 +641,18 @@ Success metric (adoption/retained value, NOT ship-count) + guardrails = [<span c
       var text = b.getAttribute("data-copy") || "";
       var slot = b.querySelector("span:last-child");
       var label = slot ? slot.innerHTML : "", timer;
-      function show(msg, ms) {
+      // The button has a fixed aria-label, so a screen reader needs the message here.
+      var live = document.createElement("span");
+      live.className = "ps-visually-hidden"; live.setAttribute("role", "status");
+      b.insertAdjacentElement("afterend", live);
+      function show(msg, ms, cls) {
+        live.textContent = msg;
         if (!slot) return;
-        slot.innerHTML = '<span class="pn-load__done"></span>';
+        slot.innerHTML = '<span></span>';
+        slot.firstChild.className = cls || "pn-load__done";
         slot.firstChild.textContent = msg;
         clearTimeout(timer);
-        timer = setTimeout(function () { slot.innerHTML = label; }, ms);
+        timer = setTimeout(function () { slot.innerHTML = label; live.textContent = ""; }, ms);
       }
       function done() { show("Copied ✓", 1600); }
       function fallback() {
@@ -653,10 +660,11 @@ Success metric (adoption/retained value, NOT ship-count) + guardrails = [<span c
         ta.value = text; ta.setAttribute("readonly", "");
         ta.style.position = "absolute"; ta.style.left = "-9999px";
         document.body.appendChild(ta); ta.select();
-        try { ok = document.execCommand("copy"); }
-        catch (e) { if (window.console) console.error("Copy failed:", e); }
+        try { ok = document.execCommand("copy"); } catch (e) { /* reported below */ }
         document.body.removeChild(ta);
-        if (ok) done(); else show("Copy failed · type: " + text, 6000);
+        if (ok) { done(); return; }
+        if (window.console) console.error("Copy failed: the browser refused the copy command.");
+        show("Copy failed · type: " + text, 6000, "pn-load__fail");
       }
       b.addEventListener("click", function () {
         if (navigator.clipboard && navigator.clipboard.writeText) {

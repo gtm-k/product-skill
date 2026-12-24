@@ -24,14 +24,16 @@
   }
 
   // Round to at most 2 decimals; JS toString drops trailing zeros (4.2, 6.33, 3).
-  function round2(n) { return Math.round(n * 100) / 100; }
+  function round2(n) { return Math.round(clean(n * 100)) / 100; }
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
 
   // Pure sequencing. CoD = UBV + TC + RR/OE; WSJF = CoD / duration.
   // Rank by the displayed WSJF, desc, 1-based: equal scores share a rank, and a
   // row with no duration takes none (missing data, not a zero-length job).
   function compute(rows) {
     var scored = rows.map(function (r) {
-      var cod = r.ubv + r.tc + r.rroe;
+      var cod = clean(r.ubv + r.tc + r.rroe);
       return { name: r.name, ubv: r.ubv, tc: r.tc, rroe: r.rroe, dur: r.dur, cod: cod,
                wsjf: r.dur > 0 ? round2(cod / r.dur) : null };
     });
@@ -40,12 +42,13 @@
         : 1 + scored.filter(function (x) { return x.wsjf !== null && x.wsjf > r.wsjf; }).length;
       var verdict, color;
       if (rank === null) { verdict = "set duration"; color = "#e08a72"; }
+      else if (r.wsjf === 0) { verdict = "no cost of delay"; color = "rgba(240,235,224,.5)"; }
       else if (rank === 1) { verdict = "#1 · sequence first"; color = "#7fd8b8"; }
       else if (rank === 2) { verdict = "#2 · next"; color = "#7fd8b8"; }
       else if (rank === 3) { verdict = "#3"; color = "#a78bfa"; }
       else { verdict = "#" + rank + " · defer"; color = "rgba(240,235,224,.5)"; }
       return { idx: i, name: r.name, ubv: r.ubv, tc: r.tc, rroe: r.rroe, dur: r.dur,
-               cod: Math.round(r.cod * 1e6) / 1e6, wsjf: r.wsjf, wsjfDisp: r.wsjf === null ? "—" : String(r.wsjf),
+               cod: r.cod, wsjf: r.wsjf, wsjfDisp: r.wsjf === null ? "—" : String(r.wsjf),
                rank: rank, verdict: verdict, color: color };
     });
   }
@@ -155,7 +158,7 @@
         cells[idx].wsjf.textContent = o.wsjfDisp;
         cells[idx].verdict.textContent = o.verdict;
         cells[idx].verdict.style.color = o.color;
-        if (o.rank === 1) first.push(o.name);
+        if (o.rank === 1 && o.wsjf > 0) first.push(o.name);
       });
       live.textContent = !first.length ? "" : (first.length > 1 ? "Tied for first: " : "Sequence first: ") + first.join(", ");
     }
