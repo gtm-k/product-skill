@@ -67,7 +67,7 @@ It's the same [`SKILL.md`](SKILL.md) you paste into your AI — just rendered as
 
 ## Start in 3 steps
 
-> **1. Copy** the contents of [`SKILL.md`](SKILL.md) (the whole file). · **2. Paste** it as your first message in a new chat. · **3. Ask** your product question normally. **Done.**
+> **1. Copy** the contents of [`SKILL.md`](SKILL.md) (the whole file). · **2. Paste** (or attach) it in a new chat and add: *Follow this file as your instructions.* · **3. Ask** your product question normally. **Done.**
 
 <details open>
 <summary><b>📋 ChatGPT</b></summary>
@@ -76,15 +76,15 @@ Attach or paste `SKILL.md` in a **new chat** (ChatGPT turns a paste this long in
 
 💡 *Never re-paste:* create a **Project**, add `SKILL.md` to its files, and set the project instructions to: *Follow SKILL.md for every product question.* (The whole file is too long for the instructions box.)
 
-⚠️ *Free plan:* the file is about twice the input size ChatGPT lists for Free (~12 pages), so it may work from only part of it.
+⚠️ *Free plan:* ChatGPT lists about 12 pages of input for Free. This file is longer, so ChatGPT may use only part of it.
 </details>
 
 <details>
 <summary><b>📋 Claude</b></summary>
 
-Paste `SKILL.md` into a **new chat** — or add it to a **Project's** custom instructions, or load it as a **Skill**: open **Customize → Skills** (or **Plugins**), choose **Add → Upload skill**, and pick `SKILL.md`.
+Paste `SKILL.md` into a **new chat** and add: *Follow this file as your instructions.* Or load it as a **Skill**: open **Customize → Skills** (or **Plugins**), choose **Add → Upload skill**, pick `SKILL.md`, then turn the skill on.
 
-💡 *Never re-paste:* drop it into a **Project** as a knowledge file and it's always on.
+💡 *Never re-paste:* use the Skill, or create a **Project**, add `SKILL.md` to its knowledge, and set the project instructions to: *Follow SKILL.md for every product question.*
 </details>
 
 <details>
@@ -92,13 +92,15 @@ Paste `SKILL.md` into a **new chat** — or add it to a **Project's** custom ins
 
 Attach `SKILL.md` to a **new chat** (or paste it as your first message) and add: *Follow this file as your instructions.* Then ask away.
 
-💡 *Never re-paste:* on gemini.google.com, open **Customize → Skills → Create → Upload** and pick `SKILL.md` (personal accounts, 18+). Work accounts keep **Gems** until March 2027, school accounts until June 2027.
+💡 *Never re-paste:* on gemini.google.com, open **Customize → Skills → Create → Upload**, pick `SKILL.md`, choose **Upload**, then **Create** (personal accounts, 18+). Work accounts keep **Gems** until March 2027, school accounts until June 2027.
 </details>
 
 <details>
 <summary><b>📋 Perplexity</b></summary>
 
-Paste `SKILL.md` as your first message in a **new thread**, then ask. Stay in that thread — a fresh one needs the file again.
+Paste `SKILL.md` in a **new thread** and add: *Follow this file as your instructions.* Then ask. Stay in that thread — a fresh one needs the file again.
+
+💡 *Never re-paste:* if your plan includes **Computer**, open its **Plugins** page, choose **Add custom**, and upload `SKILL.md` as a skill.
 </details>
 
 ---
@@ -143,7 +145,7 @@ Copy a line, paste your own details, and go:
 | **Works in the AI you already use** | ✅ | ✅ | ✅ | Sometimes |
 | **One file, nothing to set up** | ✅ | — | Varies | ❌ |
 | **Gives a recommendation, not a lecture** | ✅ | Rarely | Varies | ✅ |
-| **Blind-spot check on by default** | ✅ | ❌ | Some, on request | Varies |
+| **Blind-spot check on by default** | ✅ | ❌ | Varies | Varies |
 | **Open — read it, edit it, make it yours** | ✅ | ❌ | Often | ❌ |
 
 ---
