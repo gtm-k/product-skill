@@ -82,7 +82,7 @@ Attach or paste `SKILL.md` in a **new chat** (ChatGPT turns a paste this long in
 <details>
 <summary><b>📋 Claude</b></summary>
 
-Paste `SKILL.md` into a **new chat** and add: *Follow this file as your instructions.* Or load it as a **Skill**: open **Customize → Skills** (or **Plugins**), choose **Add → Upload skill**, pick `SKILL.md`, then turn the skill on.
+Paste `SKILL.md` into a **new chat** and add: *Follow this file as your instructions.* Or load it as a **Skill**: open **Customize → Skills** (or **Plugins**), choose **Add → Upload skill** (or **Upload plugin**, if that is the option shown), pick `SKILL.md`, choose **Upload** if asked, then turn the skill on.
 
 💡 *Never re-paste:* use the Skill, or create a **Project**, add `SKILL.md` to its knowledge, and set the project instructions to: *Follow SKILL.md for every product question.*
 </details>
@@ -100,7 +100,7 @@ Attach `SKILL.md` to a **new chat** (or paste it as your first message) and add:
 
 Paste `SKILL.md` in a **new thread** and add: *Follow this file as your instructions.* Then ask. Stay in that thread — a fresh one needs the file again.
 
-💡 *Never re-paste:* if your plan includes **Computer**, open its **Plugins** page, choose **Add custom**, and upload `SKILL.md` as a skill.
+💡 *Never re-paste:* if your plan includes **Computer**, open **Plugins → Add custom → Upload plugin or skill**, pick `SKILL.md`, and ask your product questions in Computer.
 </details>
 
 ---
