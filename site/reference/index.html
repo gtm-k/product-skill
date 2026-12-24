@@ -620,9 +620,7 @@
     var shown = DATA.filter(function (e) {
       if (activeArea !== "all" && e._area.key !== activeArea) return false;
       if (!t) return true;
-      return (e.name && e.name.toLowerCase().indexOf(t) > -1) ||
-             (e.oneliner && e.oneliner.toLowerCase().indexOf(t) > -1) ||
-             (e.tags && String(e.tags).toLowerCase().indexOf(t) > -1);
+      return (e.name + "\n" + e.oneliner + "\n" + e.tags).toLowerCase().indexOf(t) > -1;
     });
     results.textContent = "";
     countEl.textContent = shown.length + (shown.length === 1 ? " entry" : " entries") +
@@ -644,10 +642,8 @@
       group.appendChild(head);
       var grid = el("div", "rf-grid");
       inArea.forEach(function (e) {
-        var href = safeUrl(e.url);
-        if (!href) return;
-        var card = el("a", "rf-card"); card.setAttribute("href", href);
-        card.appendChild(el("p", "rf-card__name", e.name || ""));
+        var card = el("a", "rf-card"); card.setAttribute("href", e.href);
+        card.appendChild(el("p", "rf-card__name", e.name));
         if (e.oneliner) card.appendChild(el("p", "rf-card__desc", e.oneliner));
         grid.appendChild(card);
       });
@@ -679,16 +675,16 @@
   fetch("../search-index.json")
     .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function (data) {
-      var usable = Array.isArray(data) ? data.filter(function (e) {
-        return e && typeof e.name === "string" && e.name.trim() && typeof e.url === "string" && e.url.trim();
-      }) : [];
+      // Check each entry once, here: present() then only sees strings and safe links.
+      var str = function (v) { return typeof v === "string" ? v.trim() : ""; };
+      var all = Array.isArray(data) ? data : [], usable = [];
+      all.forEach(function (e) {
+        var name = str(e && e.name), url = str(e && e.url), href = safeUrl(url);
+        if (name && href) usable.push({ name: name, href: href, oneliner: str(e.oneliner), tags: str(e.tags), _area: areaOf(url) });
+      });
       if (!usable.length) throw new Error("the index has no usable entries");
-      if (usable.length < data.length && window.console) console.error("Reference index: skipped " + (data.length - usable.length) + " malformed entries");
-      DATA = usable.map(function (e) {
-                   return Object.assign({}, e, { name: String(e.name), oneliner: String(e.oneliner || ""),
-                     tags: String(e.tags || ""), _area: areaOf(e.url) });
-                 })
-                 .sort(function (a, b) { return String(a.name).toLowerCase() < String(b.name).toLowerCase() ? -1 : 1; });
+      if (usable.length < all.length && window.console) console.error("Reference index: skipped " + (all.length - usable.length) + " malformed entries");
+      DATA = usable.sort(function (a, b) { return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1; });
       buildChips();
       present();
       if (input) input.addEventListener("input", function () { term = input.value; present(); });

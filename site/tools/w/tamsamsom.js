@@ -22,13 +22,15 @@
     if (isNaN(v)) return 0;
     return Math.max(0, Math.min(100, v));
   }
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
   // Compact money — $1.33B / $334M / $24k / $500.
   function fmtBig(n) {
-    n = n || 0;
+    n = clean(n || 0);
     // Each unit starts where the one below would round up to it: $999,600 is "$1M", not "$1000k".
-    if (n >= 999.95e6) return "$" + (Math.round(n / 1e7) / 100) + "B";
-    if (n >= 999.5e3) return "$" + (Math.round(n / 1e5) / 10) + "M";
-    if (n >= 999.5) return "$" + Math.round(n / 1e3) + "k";
+    if (n >= 999.95e6) return "$" + (Math.round(clean(n / 1e7)) / 100) + "B";
+    if (n >= 999.5e3) return "$" + (Math.round(clean(n / 1e5)) / 10) + "M";
+    if (n >= 999.5) return "$" + Math.round(clean(n / 1e3)) + "k";
     return "$" + Math.round(n);
   }
 

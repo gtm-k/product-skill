@@ -18,9 +18,8 @@
   // Whole dollars when the amount is whole, cents when it is not.
   function fmt(n) {
     n = n || 0;
-    var a = Math.abs(n), r = Math.round(a);
-    if (Math.abs(a - r) >= 0.005) return (n < 0 ? "−" : "") + fmtCents(a);
-    return (n < 0 && r > 0 ? "−$" : "$") + r.toLocaleString();
+    var cents = Math.round(clean(Math.abs(n) * 100)), sign = n < 0 && cents > 0 ? "−" : "";
+    return sign + (cents % 100 ? fmtCents(cents / 100) : "$" + (cents / 100).toLocaleString());
   }
   function fmtCents(n) {
     return "$" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });

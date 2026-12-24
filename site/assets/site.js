@@ -263,6 +263,7 @@
     var base = overlay.getAttribute("data-search-src") || "search-index.json";
     var prefix = base.replace(/[^\/]*$/, "");
     var failed = false;
+    function str(v) { return typeof v === "string" ? v.trim() : ""; }
     function ensureIndex() {
       if (loaded) return;
       loaded = true;
@@ -270,12 +271,16 @@
       fetch(base)
         .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
         .then(function (data) {
-          var usable = Array.isArray(data) ? data.filter(function (e) {
-            return e && typeof e.name === "string" && e.name.trim() && typeof e.url === "string" && e.url.trim();
-          }) : [];
+          // Check each entry once, here: render() then only sees strings and safe links.
+          var all = Array.isArray(data) ? data : [], usable = [];
+          all.forEach(function (e) {
+            var name = str(e && e.name), url = str(e && e.url);
+            var href = url && safeUrl(url) && safeUrl(prefix + url);
+            if (name && href) usable.push({ name: name, href: href, oneliner: str(e.oneliner), tags: str(e.tags) });
+          });
           if (!usable.length) throw new Error("the index has no usable entries");
-          if (usable.length < data.length && window.console) {
-            console.error("Search index: skipped " + (data.length - usable.length) + " malformed entries");
+          if (usable.length < all.length && window.console) {
+            console.error("Search index: skipped " + (all.length - usable.length) + " malformed entries");
           }
           index = usable;
         })
@@ -299,20 +304,15 @@
       }
       var term = (qStr || "").trim().toLowerCase();
       var hits = index.filter(function (e) {
-        return !term ||
-          (e.name && e.name.toLowerCase().indexOf(term) > -1) ||
-          (e.oneliner && String(e.oneliner).toLowerCase().indexOf(term) > -1) ||
-          (e.tags && String(e.tags).toLowerCase().indexOf(term) > -1);
+        return !term || (e.name + "\n" + e.oneliner + "\n" + e.tags).toLowerCase().indexOf(term) > -1;
       }).slice(0, 12);
 
       // Build result nodes with DOM APIs + textContent (never an HTML string),
-      // so index text can't inject markup, and drop any unsafe-url entry.
+      // so index text can't inject markup.
       hits.forEach(function (e) {
-        var href = safeUrl(prefix + e.url);
-        if (!href) return;
         var a = document.createElement("a");
         a.className = "ps-search__hit";
-        a.setAttribute("href", href);
+        a.setAttribute("href", e.href);
         // A result can point at a section of this same page: close the dialog, or
         // it stays open over the section with the page scroll locked.
         a.addEventListener("click", function (ev) {
@@ -321,9 +321,9 @@
           close();
         });
         var strong = document.createElement("strong");
-        strong.textContent = e.name || "";
+        strong.textContent = e.name;
         var span = document.createElement("span");
-        span.textContent = e.oneliner || "";
+        span.textContent = e.oneliner;
         a.appendChild(strong);
         a.appendChild(span);
         results.appendChild(a);

@@ -658,7 +658,7 @@
     });
   }
   btn.addEventListener('click', function(){
-    copy(btn.getAttribute('data-copy') || '').then(function(){ flip(true); }, function(){ flip(false); });
+    copy(btn.getAttribute('data-copy') || '').then(function(){ flip(true); }, function(err){ console.error("Copy failed:", err || "the browser refused the copy command"); flip(false); });
   });
 })();
 </script>

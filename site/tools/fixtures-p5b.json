@@ -40,6 +40,11 @@
         ]
       },
       {
+        "name": "a small cost of delay is not none: 1 / 250 -> <0.01",
+        "in": [ { "name": "X", "ubv": 1, "tc": 0, "rroe": 0, "dur": 250 } ],
+        "expect": [ { "name": "X", "cod": 1, "wsjfDisp": "<0.01", "rank": 1, "verdict": "#1 · sequence first" } ]
+      },
+      {
         "name": "no value entered -> no sequence verdict",
         "in": [ { "name": "X", "ubv": 0, "tc": 0, "rroe": 0, "dur": 2 } ],
         "expect": [ { "name": "X", "cod": 0, "wsjfDisp": "0", "verdict": "no cost of delay" } ]
@@ -258,6 +263,11 @@
           { "name": "SMB", "count": 500000, "reach": 15, "obtain": 3, "price": 1200 }
         ],
         "expect": { "tamDisp": "$1.33B", "samDisp": "$334M", "somDisp": "$24.2M" }
+      },
+      {
+        "name": "50 x $19.99 is $999.50, the same as 1 x $999.50 -> $1k",
+        "in": [ { "name": "edge", "count": 50, "reach": 100, "obtain": 100, "price": 19.99 } ],
+        "expect": { "tamDisp": "$1k", "samDisp": "$1k", "somDisp": "$1k" }
       },
       {
         "name": "$999,600 reads as $1M, not $1000k",
