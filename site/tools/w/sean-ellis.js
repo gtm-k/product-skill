@@ -15,15 +15,21 @@
     return Math.max(0, Math.min(100, v));
   }
 
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
+
   // Pure: PMF read against the 40% bar.
   function compute(pct) {
     var pmf = pct >= THRESHOLD;
+    // Below the bar, round down: 39.99 must not read as 40%.
+    var tenths = pmf ? Math.round(pct * 10) : Math.min(THRESHOLD * 10 - 1, Math.floor(clean(pct * 10)));
     return {
       pct: pct,
+      disp: (tenths / 10) + "%",
       pmf: pmf,
       fill: Math.max(0, Math.min(100, pct)),
       verdict: pmf
-        ? "signals product-market fit — you've earned the right to scale"
+        ? "at or above the 40% bar — signals product-market fit"
         : "below the 40% bar — fix retention first, don't scale",
       cls: pmf ? "good" : "warn"
     };
@@ -111,7 +117,7 @@
 
     function render() {
       var out = compute(state.pct);
-      bigV.textContent = (Math.round(out.pct * 10) / 10) + "%";
+      bigV.textContent = out.disp;
       bigV.style.color = out.cls === "good" ? "#7fd8b8" : "#e08a72";
       fill.style.width = out.fill + "%";
       fill.style.background = out.cls === "good" ? "#7fd8b8" : "#e08a72";

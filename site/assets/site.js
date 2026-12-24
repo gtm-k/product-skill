@@ -80,18 +80,13 @@
 
     // Force every reveal target to its visible end-state and drop inline hides.
     // The catch-all recovery if anything in the reveal setup below throws.
+    // Native styles only: the animation library may be the part that failed.
     function forceAllVisible() {
-      q("[data-reveal],[data-hero-line]").forEach(function (el) {
-        try { g.set(el, { opacity: 1, y: 0, x: 0, yPercent: 0, scale: 1 }); } catch (e) {}
-      });
+      var els = q("[data-reveal],[data-hero-line],[data-draw]");
       q("[data-stagger]").forEach(function (grp) {
-        Array.prototype.slice.call(grp.children).forEach(function (el) {
-          try { g.set(el, { opacity: 1, y: 0, x: 0, scale: 1 }); } catch (e) {}
-        });
+        els = els.concat(Array.prototype.slice.call(grp.children));
       });
-      q("[data-draw]").forEach(function (el) {
-        try { g.set(el, { scaleX: 1 }); } catch (e) {}
-      });
+      els.forEach(function (el) { el.style.opacity = "1"; el.style.transform = "none"; });
     }
 
     // (a) Feature-detect IntersectionObserver BEFORE touching html.anim or
@@ -202,6 +197,7 @@
     } catch (err) {
       // (c) Any failure in reveal setup → drop the hide class and un-hide all
       // content, so a thrown error can never leave the page blank.
+      if (window.console) console.error("Reveal setup failed:", err);
       document.documentElement.classList.remove("anim");
       forceAllVisible();
     }
@@ -261,47 +257,73 @@
       }
       opener = null;
     }
+    // Index urls are site-root-relative; the src attribute tells us where
+    // root is from this page ("../../search-index.json" → prefix "../../").
+    // render() needs prefix too, so both live in this outer scope.
+    var base = overlay.getAttribute("data-search-src") || "search-index.json";
+    var prefix = base.replace(/[^\/]*$/, "");
+    var failed = false;
+    function str(v) { return typeof v === "string" ? v.trim() : ""; }
     function ensureIndex() {
       if (loaded) return;
       loaded = true;
-      // The reference index ships in a later phase; degrade honestly if absent.
-      var base = overlay.getAttribute("data-search-src") || "search-index.json";
-      // Index urls are site-root-relative; the src attribute tells us where
-      // root is from this page ("../../search-index.json" → prefix "../../").
-      var prefix = base.replace(/[^\/]*$/, "");
+      failed = false;
       fetch(base)
         .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-        .then(function (data) { index = data; render(input ? input.value : ""); })
-        .catch(function () { index = null; });
+        .then(function (data) {
+          // Check each entry once, here: render() then only sees strings and safe links.
+          var all = Array.isArray(data) ? data : [], usable = [];
+          all.forEach(function (e) {
+            var name = str(e && e.name), url = str(e && e.url);
+            var href = url && safeUrl(url) && safeUrl(prefix + url);
+            if (name && href) usable.push({ name: name, href: href, oneliner: str(e.oneliner), tags: str(e.tags) });
+          });
+          if (!usable.length) throw new Error("the index has no usable entries");
+          if (usable.length < all.length && window.console) {
+            console.error("Search index: skipped " + (all.length - usable.length) + " malformed entries");
+          }
+          index = usable;
+        })
+        .catch(function (err) {
+          // Load failures only: allow a retry on the next open, and say so.
+          failed = true; loaded = false;
+          if (window.console) console.error("Search index failed to load:", err);
+        })
+        // Outside the catch, so a render error reaches the console.
+        .then(function () { render(input ? input.value : ""); });
     }
     function render(qStr) {
       if (!results) return;
       clear(results);
       if (!index) {
         results.appendChild(emptyMsg(
-          "Full search arrives with the Reference index. For now, browse the Field Guide from the top nav."));
+          failed
+            ? "Search could not load. Close and reopen it to try again, or browse the Field Guide or Reference from the top nav."
+            : "Loading search…"));
         return;
       }
       var term = (qStr || "").trim().toLowerCase();
       var hits = index.filter(function (e) {
-        return !term ||
-          (e.name && e.name.toLowerCase().indexOf(term) > -1) ||
-          (e.oneliner && e.oneliner.toLowerCase().indexOf(term) > -1) ||
-          (e.tags && String(e.tags).toLowerCase().indexOf(term) > -1);
+        return !term || (e.name + "\n" + e.oneliner + "\n" + e.tags).toLowerCase().indexOf(term) > -1;
       }).slice(0, 12);
 
       // Build result nodes with DOM APIs + textContent (never an HTML string),
-      // so index text can't inject markup, and drop any unsafe-url entry.
+      // so index text can't inject markup.
       hits.forEach(function (e) {
-        var href = safeUrl(prefix + e.url);
-        if (!href) return;
         var a = document.createElement("a");
         a.className = "ps-search__hit";
-        a.setAttribute("href", href);
+        a.setAttribute("href", e.href);
+        // A result can point at a section of this same page: close the dialog, or
+        // it stays open over the section with the page scroll locked.
+        a.addEventListener("click", function (ev) {
+          if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; // opens elsewhere
+          opener = null;
+          close();
+        });
         var strong = document.createElement("strong");
-        strong.textContent = e.name || "";
+        strong.textContent = e.name;
         var span = document.createElement("span");
-        span.textContent = e.oneliner || "";
+        span.textContent = e.oneliner;
         a.appendChild(strong);
         a.appendChild(span);
         results.appendChild(a);

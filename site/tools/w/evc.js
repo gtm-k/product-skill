@@ -15,23 +15,49 @@
     var v = parseFloat(str);
     return (typeof v !== "number" || !isFinite(v)) ? 0 : Math.max(0, v);
   }
-  // Exact money format from source: locale-grouped, 0 for NaN/zero.
-  function fmt(n) { return "$" + (Math.round(n) || 0).toLocaleString(); }
+  // Whole dollars when the amount is whole, cents when it is not.
+  function fmt(n) {
+    n = n || 0;
+    var cents = Math.round(clean(Math.abs(n) * 100)), sign = n < 0 && cents > 0 ? "−" : "";
+    return sign + (cents % 100 ? fmtCents(cents / 100) : "$" + (cents / 100).toLocaleString());
+  }
+  function fmtCents(n) {
+    return "$" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
 
-  // Exact EVC maths. capLow/capHigh depend on alt & diff only — they do NOT
-  // subtract switching cost and are NOT floored by the EVC max(0,…). Faithful.
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
+
+  // Test band = alternative + 10–25% of the differentiation value, capped at
+  // EVC. If even the low end is above EVC, there is no band to test: switching
+  // cost has used up the premium.
   function compute(pr) {
     var alt = pr.alt || 0, diff = pr.diff || 0, sw = pr.sw || 0;
-    var evc = Math.max(0, alt + diff - sw);
-    var capLow = Math.round(alt + 0.10 * diff);
-    var capHigh = Math.round(alt + 0.25 * diff);
+    var evc = clean(alt + diff - sw); // negative when switching costs more than the value
+    var low = clean(alt + 0.10 * diff), high = Math.min(clean(alt + 0.25 * diff), evc);
+    // Round inward (low up, high down), so each price shown is inside the band.
+    // Use cents, for the tiers too, when no whole-dollar price fits.
+    var unit = 1, capLow = Math.ceil(low), capHigh = Math.floor(high);
+    if (capLow > capHigh) {
+      unit = 100;
+      capLow = Math.ceil(clean(low * 100)) / 100;
+      capHigh = Math.floor(clean(high * 100)) / 100;
+    }
+    if (capLow > capHigh) {
+      return {
+        evc: evc, capLow: null, capHigh: null, good: null, better: null, best: null,
+        evcF: fmt(evc), capBand: low > high ? "none · the premium starts above EVC" : "none · the band is narrower than one cent",
+        goodF: "—", betterF: "—", bestF: "—"
+      };
+    }
+    var show = unit === 1 ? fmt : fmtCents;
     var good = capLow;
-    var better = Math.round(good * 2.75);
-    var best = Math.round(good * 5);
+    var better = Math.round(clean(good * 2.75 * unit)) / unit;
+    var best = Math.round(clean(good * 5 * unit)) / unit;
     return {
       evc: evc, capLow: capLow, capHigh: capHigh, good: good, better: better, best: best,
-      evcF: fmt(evc), capBand: fmt(capLow) + " – " + fmt(capHigh),
-      goodF: fmt(good), betterF: fmt(better), bestF: fmt(best)
+      evcF: fmt(evc), capBand: show(capLow) + " – " + show(capHigh),
+      goodF: show(good), betterF: show(better), bestF: show(best)
     };
   }
 
@@ -52,7 +78,7 @@
     head.appendChild(el("span", "tl-panel__formula", "alt + diff − switch"));
     container.appendChild(head);
     container.appendChild(el("p", "tl-panel__note",
-      "Capture ~10–25% of the value you quantify; tiers at ~1 : 2.75 : 5."));
+      "Capture ~10–25% of the value you quantify; capped at EVC. Tiers at ~1 : 2.5–3 : 5 (2.75 used here); a higher tier needs its own EVC check."));
 
     var fieldsWrap = el("div", "tl-evc-fields");
     FIELDS.forEach(function (spec) {

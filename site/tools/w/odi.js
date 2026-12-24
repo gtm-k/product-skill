@@ -18,16 +18,18 @@
 
   function clamp10(str) {
     var v = parseFloat(str);
-    if (isNaN(v)) return 0;
-    return Math.max(0, Math.min(10, v));
+    if (isNaN(v)) return 1;
+    return Math.max(1, Math.min(10, v));
   }
   function fmt(n) { return String(Math.round(n * 10) / 10); }
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
 
   // Pure: additive opportunity score + directional band (Ulwick).
   function compute(rows) {
     return rows.map(function (r, i) {
       var gap = Math.max(r.imp - r.sat, 0);
-      var opp = r.imp + gap;
+      var opp = Math.round(clean((r.imp + gap) * 10)) / 10; // band the score that is shown
       var verdict, color;
       if (opp >= 15) { verdict = "ripe · underserved"; color = "#7fd8b8"; }
       else if (opp >= 12) { verdict = "opportunity"; color = "#a78bfa"; }
@@ -85,7 +87,7 @@
         input.type = "number";
         input.className = "tl-input tl-input--num";
         input.value = String(r[f]);
-        input.step = "1"; input.min = "0"; input.max = "10";
+        input.step = "1"; input.min = "1"; input.max = "10";
         input.setAttribute("inputmode", "decimal");
         input.setAttribute("aria-label", (f === "imp" ? "Importance" : "Satisfaction") + " for " + r.name + " (1 to 10)");
         input.addEventListener("input", function () { r[f] = clamp10(input.value); render(); });
@@ -129,14 +131,15 @@
 
     function render() {
       var out = compute(rows);
-      var top = null, topScore = -1;
+      var top = [], topScore = -1;
       out.forEach(function (o, idx) {
         cells[idx].opp.textContent = o.oppDisp;
         cells[idx].verdict.textContent = o.verdict;
         cells[idx].verdict.style.color = o.color;
-        if (o.opp > topScore) { topScore = o.opp; top = o.name; }
+        if (o.opp > topScore) { topScore = o.opp; top = [o.name]; }
+        else if (o.opp === topScore) top.push(o.name);
       });
-      live.textContent = top ? ("Highest opportunity: " + top + " (" + fmt(topScore) + ")") : "";
+      live.textContent = (top.length > 1 ? "Tied for highest opportunity: " : "Highest opportunity: ") + top.join(", ") + " (" + fmt(topScore) + ")";
     }
     render();
   }

@@ -18,23 +18,29 @@
     return (typeof v !== "number" || !isFinite(v)) ? 0 : Math.max(0, v);
   }
 
-  // Pure scoring — the exact renderVals() logic from the source class.
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
+
+  // Pure scoring.
   function compute(rows) {
     var scored = rows.map(function (r) {
-      var score = r.effort > 0 ? (r.reach * r.impact * (r.conf / 100)) / r.effort : 0;
-      return { name: r.name, reach: r.reach, impact: r.impact, conf: r.conf, effort: r.effort, raw: score };
+      // No effort, no score: a blank or zero effort is missing data, not a free win.
+      var raw = r.effort > 0 ? clean(r.reach * r.impact * r.conf / 100 / r.effort) : null;
+      var disp = raw === null ? null : raw >= 100 ? Math.round(raw) : Math.round(clean(raw * 10)) / 10;
+      return { name: r.name, reach: r.reach, impact: r.impact, conf: r.conf, effort: r.effort, score: disp };
     });
-    var ranked = scored.slice().sort(function (a, b) { return b.raw - a.raw; });
+    // Kill <50% confidence rather than rank it: killed rows take no rank slot.
+    var ranked = scored.filter(function (r) { return r.conf >= 50 && r.score !== null; });
     return scored.map(function (r, i) {
-      var rank = ranked.indexOf(ranked.filter(function (x) { return x.name === r.name; })[0]);
+      // Rows that show the same score share a rank.
+      var rank = ranked.filter(function (x) { return x.score > r.score; }).length;
       var verdict = "park", rankColor = "rgba(240,235,224,.5)";
       if (r.conf < 50) { verdict = "kill · <50%"; rankColor = "#c98a6a"; }
-      else if (rank === 0) { verdict = "ship ✓"; rankColor = "#7fbf9e"; }
-      else if (rank === 1) { verdict = "ship ✓"; rankColor = "#7fbf9e"; }
-      else if (rank === 2) { verdict = "defer"; rankColor = "rgba(240,235,224,.6)"; }
-      var disp = r.raw >= 100 ? Math.round(r.raw) : Math.round(r.raw * 10) / 10;
+      else if (r.score === null) { verdict = "set effort"; rankColor = "#c98a6a"; }
+      else if (r.score > 0 && rank <= 1) { verdict = "ship ✓"; rankColor = "#7fbf9e"; }
+      else if (r.score > 0 && rank === 2) { verdict = "defer"; rankColor = "rgba(240,235,224,.6)"; }
       return { idx: i, name: r.name, reach: r.reach, impact: r.impact, conf: r.conf,
-               effort: r.effort, score: disp, verdict: verdict, rankColor: rankColor };
+               effort: r.effort, score: r.score, verdict: verdict, rankColor: rankColor };
     });
   }
 
@@ -88,10 +94,11 @@
         input.value = String(r[f]);
         input.step = f === "impact" ? "0.25" : "1";
         input.min = "0";
+        if (f === "conf") input.max = "100";
         input.setAttribute("inputmode", "decimal");
         input.setAttribute("aria-label", labelFor(f) + " for " + r.name);
         input.addEventListener("input", function () {
-          r[f] = clampNum(input.value);
+          r[f] = f === "conf" ? Math.min(100, clampNum(input.value)) : clampNum(input.value);
           render();
         });
         row.appendChild(input);
@@ -136,7 +143,7 @@
     function render() {
       var out = compute(rows);
       out.forEach(function (o, idx) {
-        cells[idx].score.textContent = String(o.score);
+        cells[idx].score.textContent = o.score === null ? "—" : String(o.score);
         cells[idx].verdict.textContent = o.verdict;
         cells[idx].verdict.style.color = o.rankColor;
       });

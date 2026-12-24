@@ -27,6 +27,7 @@
   .pp-load:hover { background:rgba(124,58,237,.26); border-color:var(--accent-on-dark); }
   .pp-load__cmd { color:var(--accent-on-dark); }
   .pp-load__done { color:#6fbf9f; }
+  .pp-load__fail { color:#e08a72; }
 
   /* Worked card */
   .pp-block { background:var(--cream-card); border:1px solid var(--hair); border-radius:var(--radius);
@@ -216,7 +217,7 @@
     <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
     <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
     <div class="ps-search__results" data-search-results></div>
-    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
   </div>
 </div>
 
@@ -367,38 +368,39 @@
           <div style="background:var(--paper); border:1px solid var(--hair); border-radius:var(--radius); padding:16px; margin-bottom:14px;">
             <div style="overflow-x:auto;">
             <svg class="pp-psm" viewBox="0 0 640 340" width="640" role="img" aria-label="Van Westendorp price sensitivity chart: two descending curves (too cheap, a bargain) and two ascending curves (getting expensive, too expensive). Four intersections marked: PMC 120 dollars, OPP 180, IPP 210, PME 320. Acceptable band shaded from PMC to PME.">
-              <!-- band PMC(x=134) to PME(x=558) -->
-              <rect class="band" x="134" y="30" width="424" height="250"/>
+              <!-- x = 60 + (price - 90) * 540/260; every tick, dot and curve uses it -->
+              <!-- band PMC to PME -->
+              <rect class="band" x="122.3" y="30" width="415.4" height="250"/>
               <!-- axes -->
               <line class="axis" x1="60" y1="280" x2="610" y2="280"/>
               <line class="axis" x1="60" y1="30" x2="60" y2="280"/>
               <!-- x grid + price labels -->
               <text class="atxt" x="60" y="298" text-anchor="middle">$90</text>
-              <text class="atxt" x="188" y="298" text-anchor="middle">$150</text>
-              <text class="atxt" x="336" y="298" text-anchor="middle">$210</text>
-              <text class="atxt" x="484" y="298" text-anchor="middle">$270</text>
-              <text class="atxt" x="600" y="298" text-anchor="middle">$320</text>
+              <text class="atxt" x="184.6" y="298" text-anchor="middle">$150</text>
+              <text class="atxt" x="309.2" y="298" text-anchor="middle">$210</text>
+              <text class="atxt" x="433.8" y="298" text-anchor="middle">$270</text>
+              <text class="atxt" x="558.5" y="298" text-anchor="middle">$330</text>
               <text class="atxt" x="30" y="40">100%</text>
               <text class="atxt" x="38" y="278">0%</text>
-              <!-- curves -->
-              <path class="curve c-tc" d="M70,58 C 190,96 300,240 600,286"/>
-              <path class="curve c-bg" d="M70,80 C 250,128 430,250 600,280"/>
-              <path class="curve c-ex" d="M70,272 C 240,250 380,150 600,54"/>
-              <path class="curve c-te" d="M70,286 C 300,272 430,196 600,44"/>
+              <!-- curves: monotone, drawn through the four crossings -->
+              <path class="curve c-tc" d="M60,158 C 80.8,180.8 101.5,217.7 122.3,226.3 C 163.8,243.6 205.4,249.1 246.9,255.6 C 288.5,262.1 330,268 371.5,270.2 C 447.7,274.3 523.8,275.1 600,277.6"/>
+              <path class="curve c-bg" d="M60,43.3 C 80.8,49 101.5,53.2 122.3,60.4 C 163.8,74.9 205.4,104.8 246.9,126.3 C 267.7,137 288.5,151.2 309.2,158 C 385.4,182.9 461.5,193.4 537.7,206.8 C 558.5,210.4 579.2,213.3 600,216.6"/>
+              <path class="curve c-ex" d="M60,255.6 C 80.8,245.8 101.5,235.1 122.3,226.3 C 163.8,208.8 205.4,195 246.9,180 C 267.7,172.5 288.5,165.3 309.2,158 C 385.4,131.2 461.5,100.4 537.7,77.5 C 558.5,71.2 579.2,66.1 600,60.4"/>
+              <path class="curve c-te" d="M60,277.6 C 80.8,275.9 101.5,274.7 122.3,272.7 C 163.8,268.7 205.4,261.7 246.9,255.6 C 288.5,249.5 330,243 371.5,236.1 C 426.9,226.9 482.3,217.2 537.7,206.8 C 558.5,202.9 579.2,198.7 600,194.6"/>
               <!-- intersection dots -->
-              <circle class="dot" cx="134" cy="214" r="5"/>
-              <circle class="dot" cx="234" cy="182" r="5"/>
-              <circle class="dot" cx="324" cy="150" r="5"/>
-              <circle class="dot" cx="558" cy="96" r="5"/>
+              <circle class="dot" cx="122.3" cy="226.3" r="5"/>
+              <circle class="dot" cx="246.9" cy="255.6" r="5"/>
+              <circle class="dot" cx="309.2" cy="158" r="5"/>
+              <circle class="dot" cx="537.7" cy="206.8" r="5"/>
               <!-- point labels -->
-              <text class="plab" x="134" y="234" text-anchor="middle">PMC</text>
-              <text class="pval" x="134" y="247" text-anchor="middle">$120</text>
-              <text class="plab" x="234" y="172" text-anchor="middle">OPP</text>
-              <text class="pval" x="234" y="160" text-anchor="middle">$180</text>
-              <text class="plab" x="330" y="140" text-anchor="start">IPP</text>
-              <text class="pval" x="330" y="128" text-anchor="start">$210</text>
-              <text class="plab" x="558" y="84" text-anchor="middle">PME</text>
-              <text class="pval" x="558" y="72" text-anchor="middle">$320</text>
+              <text class="plab" x="122.3" y="200.3" text-anchor="middle">PMC</text>
+              <text class="pval" x="122.3" y="212.3" text-anchor="middle">$120</text>
+              <text class="plab" x="246.9" y="231.6" text-anchor="middle">OPP</text>
+              <text class="pval" x="246.9" y="243.6" text-anchor="middle">$180</text>
+              <text class="plab" x="309.2" y="131" text-anchor="middle">IPP</text>
+              <text class="pval" x="309.2" y="143" text-anchor="middle">$210</text>
+              <text class="plab" x="537.7" y="180.8" text-anchor="middle">PME</text>
+              <text class="pval" x="537.7" y="192.8" text-anchor="middle">$320</text>
             </svg>
             </div>
             <div class="pp-legend">
@@ -406,6 +408,7 @@
               <span><i style="background:#3b5bdb;"></i>A bargain ↘</span>
               <span><i style="background:#a8442c;"></i>Getting expensive ↗</span>
               <span><i style="background:#7c3aed;"></i>Too expensive ↗</span>
+              <span>Curve shapes are schematic; the four crossings are the example's.</span>
             </div>
           </div>
 
@@ -695,27 +698,38 @@
   (function () {
     var btns = document.querySelectorAll("[data-copy]");
     Array.prototype.forEach.call(btns, function (b) {
+      var text = b.getAttribute("data-copy") || "";
+      var slot = b.querySelector("span:last-child");
+      var label = slot ? slot.innerHTML : "", timer;
+      // The button has a fixed aria-label, so a screen reader needs the message here.
+      var live = document.createElement("span");
+      live.className = "ps-visually-hidden"; live.setAttribute("role", "status");
+      b.insertAdjacentElement("afterend", live);
+      function show(msg, ms, cls) {
+        live.textContent = msg;
+        if (!slot) return;
+        slot.innerHTML = '<span></span>';
+        slot.firstChild.className = cls || "pp-load__done";
+        slot.firstChild.textContent = msg;
+        clearTimeout(timer);
+        timer = setTimeout(function () { slot.innerHTML = label; live.textContent = ""; }, ms);
+      }
+      function done() { show("Copied ✓", 1600); }
+      function fallback() {
+        var ok = false, ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "absolute"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch (e) { /* reported below */ }
+        document.body.removeChild(ta);
+        if (ok) { done(); return; }
+        if (window.console) console.error("Copy failed: the browser refused the copy command.");
+        show("Copy failed · type: " + text, 6000, "pp-load__fail");
+      }
       b.addEventListener("click", function () {
-        var text = b.getAttribute("data-copy") || "";
-        function done() {
-          var slot = b.querySelector("span:last-child");
-          if (!slot) return;
-          var prev = slot.innerHTML;
-          slot.innerHTML = '<span class="pp-load__done">Copied ✓</span>';
-          setTimeout(function () { slot.innerHTML = prev; }, 1600);
-        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(fallback);
+          navigator.clipboard.writeText(text).then(done, fallback);
         } else { fallback(); }
-        function fallback() {
-          try {
-            var ta = document.createElement("textarea");
-            ta.value = text; ta.setAttribute("readonly", "");
-            ta.style.position = "absolute"; ta.style.left = "-9999px";
-            document.body.appendChild(ta); ta.select();
-            document.execCommand("copy"); document.body.removeChild(ta); done();
-          } catch (e) {}
-        }
       });
     });
   })();

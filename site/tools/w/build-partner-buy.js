@@ -3,24 +3,26 @@
    Build = max control, slow, best when core/differentiating; Partner = fast,
    low control, best when speed > ownership and the capability is non-core;
    Buy = fast + control, costly/integration-risk, best when time-to-market
-   is decisive and a target exists. Preset weights/scores ILLUSTRATIVE.
+   is decisive and a target exists. Preset = the ILLUSTRATIVE matrix in
+   pro/strategy.md §5. A higher score is always better (low risk = 5).
    Exposes window.psTools.bpb = { init, compute, clampW, clampScore, BOOK, RATIONALE }. */
 (function () {
   "use strict";
 
   var BOOK = [
     { name: "Control", weight: 3, build: 5, partner: 2, buy: 4, fixed: true },
-    { name: "Speed", weight: 3, build: 2, partner: 5, buy: 4, fixed: true },
-    { name: "Strategic fit", weight: 2, build: 5, partner: 3, buy: 3, fixed: true },
-    { name: "Defensibility", weight: 2, build: 5, partner: 2, buy: 3, fixed: true },
-    { name: "Cost", weight: 1, build: 2, partner: 4, buy: 3, fixed: false }
+    { name: "Speed", weight: 3, build: 1, partner: 5, buy: 4, fixed: true },
+    { name: "Cost", weight: 2, build: 3, partner: 4, buy: 1, fixed: true },
+    { name: "Strategic fit", weight: 3, build: 5, partner: 2, buy: 3, fixed: true },
+    { name: "Defensibility", weight: 2, build: 5, partner: 1, buy: 4, fixed: true },
+    { name: "Integration risk", weight: 2, build: 3, partner: 4, buy: 1, fixed: false }
   ];
   var OPTS = ["build", "partner", "buy"];
   var LABEL = { build: "Build", partner: "Partner", buy: "Buy" };
   var RATIONALE = {
-    build: "max control, slow — best when the capability is core / differentiating",
+    build: "max control, slow — best when the capability is core / differentiating and control > speed",
     partner: "fast, low control — best when speed > ownership and it's non-core",
-    buy: "fast + control, costly / integration-risk — best when time-to-market is decisive"
+    buy: "fast + control, costly / integration-risk — best when time-to-market is decisive and a credible target exists"
   };
 
   function clampW(str) {
@@ -29,9 +31,12 @@
   }
   function clampScore(str) {
     var v = parseFloat(str);
-    if (isNaN(v)) return 0;
-    return Math.max(0, Math.min(5, v));
+    if (isNaN(v)) return 1;
+    return Math.max(1, Math.min(5, v));
   }
+
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
 
   // Pure: weighted total per option = Σ weight × score; winner = max (ties flagged).
   function compute(criteria) {
@@ -41,6 +46,8 @@
       tot.partner += c.weight * c.partner;
       tot.buy += c.weight * c.buy;
     });
+    // Decimal weights cannot split a tie, and the total compared is the total shown.
+    OPTS.forEach(function (o) { tot[o] = clean(tot[o]); });
     var max = Math.max(tot.build, tot.partner, tot.buy);
     var winners = OPTS.filter(function (o) { return tot[o] === max; });
     var tie = winners.length > 1 && max > 0;
@@ -109,7 +116,7 @@
       }
       row.appendChild(numInput(c.weight, 0, null, "1", "Weight for " + c.name, function (v) { c.weight = clampW(v); render(); }));
       OPTS.forEach(function (o) {
-        row.appendChild(numInput(c[o], 0, 5, "1", LABEL[o] + " score for " + c.name + " (1 to 5)", function (v) { c[o] = clampScore(v); render(); }));
+        row.appendChild(numInput(c[o], 1, 5, "1", LABEL[o] + " score for " + c.name + " (1 to 5)", function (v) { c[o] = clampScore(v); render(); }));
       });
       table.appendChild(row);
     });
@@ -174,7 +181,7 @@
     function render() {
       var out = compute(criteria);
       OPTS.forEach(function (o) {
-        totals[o].textContent = String(Math.round(out[o] * 100) / 100);
+        totals[o].textContent = String(out[o]);
         totals[o].className = "tl-line__v" + (out.winner === o ? " tl-line__v--accent" : "");
       });
       verdict.textContent = "";

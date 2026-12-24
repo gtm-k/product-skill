@@ -1,16 +1,16 @@
 {
   "_meta": {
-    "purpose": "Parity fixtures for the 5 ported tools. Expected outputs are derived byte-for-byte from the old dc-runtime React class in gh-pages-site/index.html (state + renderVals). Every vanilla-JS widget MUST reproduce these exactly.",
+    "purpose": "Expected outputs for 5 tools. They began as a copy of the old React page, and RICE and EVC have since been corrected against SKILL.md. SKILL.md and pro/*.md decide what is right, not the old page.",
     "source": "gh-pages-site/index.html <script type=text/x-dc> class Component",
     "conventions": {
       "parseInput": "Number fields parse with parseFloat then clamp: isNaN -> 0, else Math.max(0, v). Non-numeric and empty -> 0; negatives -> 0.",
-      "money": "fmt(n) = '$' + (Math.round(n) || 0).toLocaleString() — en-US grouping (comma thousands). Locale-dependent by design; identical in the same runtime as the live page.",
-      "rounding": "JS Math.round is half-up toward +Infinity (157.5 -> 158, 427.5 -> 428, 112.5 -> 113, 5.5 -> 6)."
+      "money": "Whole dollars with grouping when the amount is whole, cents when it is not ($103.60), and a minus sign before the $ when it is negative.",
+      "rounding": "Each sum is cut to 12 significant digits first, so 0.1 + 0.2 equals 0.3. Then JS Math.round: half-up toward +Infinity (157.5 -> 158, 5.5 -> 6)."
     },
     "nonfinite_note": "clampNum guards non-finite input (e.g. 1e309 -> Infinity) to 0, same as NaN — Codex authoritative P5a finding 3"
   },
   "rice": {
-    "_formula": "score = effort>0 ? (reach*impact*(conf/100))/effort : 0 ; display = raw>=100 ? round(raw) : round(raw*10)/10 . Verdict precedence: conf<50 -> 'kill · <50%' (overrides rank); else rank0/rank1 -> 'ship ✓'; rank2 -> 'defer'; else 'park'. Ranking is by raw score desc across all rows.",
+    "_formula": "score = effort>0 ? (reach*impact*(conf/100))/effort : none ; display = raw>=100 ? round(raw) : round(raw*10)/10 . Verdict precedence: conf<50 -> 'kill · <50%' (overrides rank); else no effort -> 'set effort'; else rank0/rank1 -> 'ship ✓'; rank2 -> 'defer'; else 'park' (and with conf>=50 a score of 0 is always 'park'). Ranking is by displayed score desc across scored rows with conf>=50; equal scores share a rank; killed and unscored rows take no rank (SKILL.md §Prioritization: kill rather than rank).",
     "parseInput": [
       {
         "in": "49",
@@ -135,6 +135,34 @@
         ]
       },
       {
+        "name": "a killed top scorer takes no ship slot -> the next two still ship",
+        "rows": [
+          { "name": "K", "reach": 5000, "impact": 3, "conf": 40, "effort": 1 },
+          { "name": "P", "reach": 1000, "impact": 2, "conf": 80, "effort": 2 },
+          { "name": "Q", "reach": 1000, "impact": 1, "conf": 80, "effort": 2 },
+          { "name": "R", "reach": 1000, "impact": 0.5, "conf": 80, "effort": 2 }
+        ],
+        "expect": [
+          { "name": "K", "score": 6000, "verdict": "kill · <50%", "rankColor": "#c98a6a" },
+          { "name": "P", "score": 800, "verdict": "ship ✓", "rankColor": "#7fbf9e" },
+          { "name": "Q", "score": 400, "verdict": "ship ✓", "rankColor": "#7fbf9e" },
+          { "name": "R", "score": 200, "verdict": "defer", "rankColor": "rgba(240,235,224,.6)" }
+        ]
+      },
+      {
+        "name": "350 x 57% and 399 x 50% are both 199.5 -> same score, same rank",
+        "rows": [
+          { "name": "X", "reach": 350, "impact": 1, "conf": 57, "effort": 1 },
+          { "name": "Y", "reach": 399, "impact": 1, "conf": 50, "effort": 1 },
+          { "name": "Z", "reach": 300, "impact": 1, "conf": 100, "effort": 1 }
+        ],
+        "expect": [
+          { "name": "X", "score": 200, "verdict": "ship ✓" },
+          { "name": "Y", "score": 200, "verdict": "ship ✓" },
+          { "name": "Z", "score": 300, "verdict": "ship ✓" }
+        ]
+      },
+      {
         "name": "confidence 50 -> NOT killed (50 is not <50)",
         "rows": [
           {
@@ -201,7 +229,7 @@
         ]
       },
       {
-        "name": "effort 0 -> score 0 (no divide-by-zero / no Infinity)",
+        "name": "effort 0 -> no score and no rank (missing data, not a free win)",
         "rows": [
           {
             "name": "Z",
@@ -214,10 +242,34 @@
         "expect": [
           {
             "name": "Z",
-            "score": 0,
-            "verdict": "ship ✓",
-            "rankColor": "#7fbf9e"
+            "score": null,
+            "verdict": "set effort",
+            "rankColor": "#c98a6a"
           }
+        ]
+      },
+      {
+        "name": "an unscored row takes no ship slot; equal scores share a rank",
+        "rows": [
+          { "name": "U", "reach": 9000, "impact": 3, "conf": 90, "effort": 0 },
+          { "name": "P", "reach": 1000, "impact": 2, "conf": 80, "effort": 2 },
+          { "name": "Q", "reach": 1000, "impact": 2, "conf": 80, "effort": 2 },
+          { "name": "R", "reach": 1000, "impact": 1, "conf": 80, "effort": 2 }
+        ],
+        "expect": [
+          { "name": "U", "score": null, "verdict": "set effort" },
+          { "name": "P", "score": 800, "verdict": "ship ✓" },
+          { "name": "Q", "score": 800, "verdict": "ship ✓" },
+          { "name": "R", "score": 400, "verdict": "defer" }
+        ]
+      },
+      {
+        "name": "a score of 0 never ships",
+        "rows": [
+          { "name": "N", "reach": 0, "impact": 2, "conf": 80, "effort": 2 }
+        ],
+        "expect": [
+          { "name": "N", "score": 0, "verdict": "park" }
         ]
       },
       {
@@ -241,7 +293,7 @@
         ]
       },
       {
-        "name": "all-zero row: effort 0 -> score 0, conf 0<50 -> kill overrides rank0",
+        "name": "all-zero row: conf 0<50 -> kill comes before set effort",
         "rows": [
           {
             "name": "E",
@@ -254,7 +306,7 @@
         "expect": [
           {
             "name": "E",
-            "score": 0,
+            "score": null,
             "verdict": "kill · <50%",
             "rankColor": "#c98a6a"
           }
@@ -304,7 +356,7 @@
     ]
   },
   "evc": {
-    "_formula": "evc = max(0, alt+diff-sw); capLow = round(alt + 0.10*diff); capHigh = round(alt + 0.25*diff); good = capLow; better = round(good*2.75); best = round(good*5). NOTE: capLow/capHigh depend only on alt & diff — they do NOT subtract switching cost and are NOT floored by the EVC max(0,…). Replicated exactly from source.",
+    "_formula": "evc = alt+diff-sw (can be negative); low = alt + 0.10*diff, high = min(alt + 0.25*diff, evc); capLow = ceil(low), capHigh = floor(high) in whole dollars, or in cents if no whole dollar fits; good = capLow; better = round(good*2.75); best = round(good*5). If no price fits (low > evc) there is no band and no tiers (SKILL.md §Pricing: cap at EVC).",
     "parseInput": [
       {
         "in": "1200",
@@ -359,22 +411,67 @@
         }
       },
       {
-        "name": "switching cost exceeds value -> EVC floored to $0, but cap band stays positive (formula quirk, replicated)",
+        "name": "switching cost exceeds value -> EVC is negative, no band and no tiers",
         "in": {
           "alt": 100,
           "diff": 50,
           "sw": 500
         },
         "expect": {
-          "evc": "$0",
-          "capBand": "$105 – $113",
-          "good": "$105",
-          "better": "$289",
-          "best": "$525"
+          "evc": "−$350",
+          "capBand": "none · the premium starts above EVC",
+          "good": null,
+          "better": null,
+          "best": null
         }
       },
       {
-        "name": "rounding (half-up): 0.10*15=1.5->2, 0.25*15=3.75->4, 2*2.75=5.5->6",
+        "name": "no whole dollar fits between $99.85 and $99.85: use cents, never a price below the alternative",
+        "in": { "alt": 99.75, "diff": 1, "sw": 0.9 },
+        "expect": { "evc": "$99.85", "capBand": "$99.85 – $99.85", "good": "$99.85", "better": "$274.59", "best": "$499.25" }
+      },
+      {
+        "name": "a price per call: band and tiers in cents, never a $0 tier",
+        "in": { "alt": 0.1, "diff": 0.5, "sw": 0 },
+        "expect": { "evc": "$0.60", "capBand": "$0.15 – $0.22", "good": "$0.15", "better": "$0.41", "best": "$0.75" }
+      },
+      {
+        "name": "band $10.003 – $10.0075: below the ceiling, but no cent fits",
+        "in": { "alt": 10, "diff": 0.03, "sw": 0 },
+        "expect": { "evc": "$10.03", "capBand": "none · the band is narrower than one cent", "good": null, "better": null, "best": null }
+      },
+      {
+        "name": "a small negative EVC keeps its sign",
+        "in": { "alt": 0, "diff": 0.75, "sw": 1 },
+        "expect": { "evc": "−$0.25", "capBand": "none · the premium starts above EVC", "good": null, "better": null, "best": null }
+      },
+      {
+        "name": "low end is 0.4 above EVC: compare unrounded, so there is no band",
+        "in": { "alt": 100, "diff": 4, "sw": 4 },
+        "expect": { "evc": "$100", "capBand": "none · the premium starts above EVC", "good": null, "better": null, "best": null }
+      },
+      {
+        "name": "the cap is rounded down: EVC 103.6 -> top of band 103, never 104",
+        "in": { "alt": 100, "diff": 20, "sw": 16.4 },
+        "expect": { "evc": "$103.60", "capBand": "$102 – $103", "good": "$102", "better": "$281", "best": "$510" }
+      },
+      {
+        "name": "EVC between the 10% and 25% edges -> band is capped at EVC",
+        "in": {
+          "alt": 1000,
+          "diff": 1000,
+          "sw": 800
+        },
+        "expect": {
+          "evc": "$1,200",
+          "capBand": "$1,100 – $1,200",
+          "good": "$1,100",
+          "better": "$3,025",
+          "best": "$5,500"
+        }
+      },
+      {
+        "name": "rounding inward: 1.5 -> 2 and 3.75 -> 3; 2*2.75 = 5.5 -> 6 (half-up)",
         "in": {
           "alt": 0,
           "diff": 15,
@@ -382,7 +479,7 @@
         },
         "expect": {
           "evc": "$15",
-          "capBand": "$2 – $4",
+          "capBand": "$2 – $3",
           "good": "$2",
           "better": "$6",
           "best": "$10"
@@ -391,7 +488,7 @@
     ]
   },
   "blindspot": {
-    "_formula": "stakes 'high' + 5/5 checked -> '✓ Full check passed · confidence <LEVEL> — all five blind spots named, act with the stated conviction.'; stakes 'high' + <5 checked -> '⚠ <n>/5 named · confidence caps at MODERATE until all five are addressed, not gestured at.' (confidence level NOT interpolated here); stakes 'low' -> 'Blind spot: [most load-bearing assumption] · counter-take: [strongest opposing view] · confidence <LEVEL>.'",
+    "_formula": "stakes 'high' + 5/5 checked -> '✓ Full check passed · confidence <LEVEL> — all five blind spots named, act with the stated conviction.'; stakes 'high' + <5 checked -> '⚠ <n>/5 named · the check passes only if all five are named, not gestured at.' (confidence level NOT interpolated here); stakes 'low' -> 'Blind spot: [most load-bearing assumption] · counter-take: [strongest opposing view] · confidence <LEVEL>.'",
     "cases": [
       {
         "name": "default: high stakes, 0/5 checked, MODERATE",
@@ -406,7 +503,7 @@
           },
           "conf": "MODERATE"
         },
-        "out": "⚠ 0/5 named · confidence caps at MODERATE until all five are addressed, not gestured at."
+        "out": "⚠ 0/5 named · the check passes only if all five are named, not gestured at."
       },
       {
         "name": "high stakes, 5/5 checked, HIGH -> full pass includes the level",
@@ -424,7 +521,7 @@
         "out": "✓ Full check passed · confidence HIGH — all five blind spots named, act with the stated conviction."
       },
       {
-        "name": "high stakes, 3/5 checked, VERY HIGH -> partial branch ignores the level, still caps at MODERATE",
+        "name": "high stakes, 3/5 checked, VERY HIGH -> partial branch ignores the level",
         "in": {
           "stakes": "high",
           "checks": {
@@ -436,7 +533,7 @@
           },
           "conf": "VERY HIGH"
         },
-        "out": "⚠ 3/5 named · confidence caps at MODERATE until all five are addressed, not gestured at."
+        "out": "⚠ 3/5 named · the check passes only if all five are named, not gestured at."
       },
       {
         "name": "routine stakes, LOW",

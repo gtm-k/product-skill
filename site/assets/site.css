@@ -17,7 +17,7 @@
   --ink-900: #16130e;       /* darkest — dark-band background */
   --ink-800: #1a1712;       /* primary body */
   --ink-600: #56503f;       /* secondary body */
-  --ink-400: #7a7263;       /* tertiary / captions */
+  --ink-400: #6b6456;       /* tertiary / captions */
 
   /* cream field */
   --cream:      #f4f1ea;     /* page + primary band */
@@ -439,7 +439,10 @@ html.anim [data-stagger] > *      { opacity: 0; }
 }
 .ps-band--dark .ps-trap__label { color: var(--accent-on-dark); }
 .ps-trap p.ps-trap__body { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-600); }
-.ps-band--dark .ps-trap__body { color: var(--on-dark-70); }
+.ps-band--dark .ps-trap p.ps-trap__body { color: var(--on-dark-70); }
+.ps-band--cream .ps-stage__cap, .ps-band--cream2 .ps-stage__cap { color: var(--ink-400); }
+.ps-band--dark .ps-door2--t1 .ps-door2__type { color: #e0977c; }
+.ps-band--dark .ps-door2--t2 .ps-door2__type { color: #74b7a2; }
 .ps-trap__body b { color: var(--ink-800); }
 .ps-band--dark .ps-trap__body b { color: var(--on-dark); }
 
@@ -454,7 +457,7 @@ html.anim [data-stagger] > *      { opacity: 0; }
 .ps-chip__seg { width: 4px; height: 10px; border-radius: 1px; background: rgba(26,23,18,.16); }
 .ps-chip__seg.on { background: currentColor; }
 .ps-chip--directional { color: var(--accent-deep); border-style: dashed; border-color: rgba(124,58,237,.5); }
-.ps-chip--moderate { color: var(--disc-calibration); }
+.ps-chip--moderate { color: #7d5a0c; }
 .ps-chip--high { color: var(--fix); }
 
 /* ---- 15. Base-rate stat tiles --------------------------- */
