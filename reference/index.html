@@ -46,7 +46,7 @@
   .rf-chip:hover { border-color: rgba(124,58,237,.5); color: var(--ink-900); }
   .rf-chip.is-on { border-color: var(--accent); background: rgba(124,58,237,.12); color: var(--ink-900); }
   .rf-chip__dot { width: 8px; height: 8px; border-radius: 50%; }
-  .rf-chip__ct { color: var(--ink-400); }
+  .rf-chip__ct { color: var(--ink-600); }
   .rf-count { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: var(--ink-400); margin: 20px 0 0; }
 
   /* ---- Results ---- */
@@ -620,9 +620,7 @@
     var shown = DATA.filter(function (e) {
       if (activeArea !== "all" && e._area.key !== activeArea) return false;
       if (!t) return true;
-      return (e.name && e.name.toLowerCase().indexOf(t) > -1) ||
-             (e.oneliner && e.oneliner.toLowerCase().indexOf(t) > -1) ||
-             (e.tags && String(e.tags).toLowerCase().indexOf(t) > -1);
+      return (e.name + "\n" + e.oneliner + "\n" + e.tags).toLowerCase().indexOf(t) > -1;
     });
     results.textContent = "";
     countEl.textContent = shown.length + (shown.length === 1 ? " entry" : " entries") +
@@ -644,10 +642,8 @@
       group.appendChild(head);
       var grid = el("div", "rf-grid");
       inArea.forEach(function (e) {
-        var href = safeUrl(e.url);
-        if (!href) return;
-        var card = el("a", "rf-card"); card.setAttribute("href", href);
-        card.appendChild(el("p", "rf-card__name", e.name || ""));
+        var card = el("a", "rf-card"); card.setAttribute("href", e.href);
+        card.appendChild(el("p", "rf-card__name", e.name));
         if (e.oneliner) card.appendChild(el("p", "rf-card__desc", e.oneliner));
         grid.appendChild(card);
       });
@@ -679,16 +675,29 @@
   fetch("../search-index.json")
     .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function (data) {
-      if (!Array.isArray(data) || !data.length) throw new Error("empty");
-      DATA = data.map(function (e) { return Object.assign({}, e, { _area: areaOf(e.url) }); })
-                 .sort(function (a, b) { return String(a.name).toLowerCase() < String(b.name).toLowerCase() ? -1 : 1; });
+      // Check each entry once, here: present() then only sees strings and safe links.
+      var str = function (v) { return typeof v === "string" ? v.trim() : ""; };
+      var all = Array.isArray(data) ? data : [], usable = [];
+      all.forEach(function (e) {
+        var name = str(e && e.name), url = str(e && e.url), href = safeUrl(url);
+        if (name && href) usable.push({ name: name, href: href, oneliner: str(e.oneliner), tags: str(e.tags), _area: areaOf(url) });
+      });
+      if (!usable.length) throw new Error("the index has no usable entries");
+      if (usable.length < all.length && window.console) console.error("Reference index: skipped " + (all.length - usable.length) + " malformed entries");
+      DATA = usable.sort(function (a, b) { return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1; });
       buildChips();
       present();
       if (input) input.addEventListener("input", function () { term = input.value; present(); });
       staticDir.hidden = true;
       controls.hidden = false;
     })
-    .catch(function () { /* leave the static directory visible — honest degradation */ });
+    .catch(function (err) {
+      // Keep the static directory, and say why the filter is missing.
+      if (window.console) console.error("Reference index failed to load:", err);
+      controls.hidden = true; staticDir.hidden = false; results.textContent = "";
+      var note = staticDir.querySelector(".rf-static__note");
+      if (note) note.textContent = "The filterable A–Z could not load. Reload the page to try again. The static directory below links to every page.";
+    });
 })();
 </script>
 <script src="../assets/glossary.js" defer></script>

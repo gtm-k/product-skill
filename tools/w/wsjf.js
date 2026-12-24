@@ -24,30 +24,34 @@
   }
 
   // Round to at most 2 decimals; JS toString drops trailing zeros (4.2, 6.33, 3).
-  function fmtWsjf(n) { return String(Math.round(n * 100) / 100); }
+  function round2(n) { return Math.round(clean(n * 100)) / 100; }
+  // 12 significant digits: removes float noise (0.1 + 0.2) before a sum is rounded or compared.
+  function clean(n) { return Number(n.toPrecision(12)); }
 
-  // Pure sequencing. CoD = UBV + TC + RR/OE; WSJF = CoD / duration (guard dur>0).
-  // Rank by WSJF desc across all rows; rank is 1-based.
+  // Pure sequencing. CoD = UBV + TC + RR/OE; WSJF = CoD / duration.
+  // Rank by the displayed WSJF, desc, 1-based: equal scores share a rank, and a
+  // row with no duration takes none (missing data, not a zero-length job).
   function compute(rows) {
     var scored = rows.map(function (r) {
-      var cod = r.ubv + r.tc + r.rroe;
-      var wsjf = r.dur > 0 ? cod / r.dur : 0;
-      return { name: r.name, ubv: r.ubv, tc: r.tc, rroe: r.rroe, dur: r.dur, cod: cod, wsjf: wsjf };
+      var cod = clean(r.ubv + r.tc + r.rroe);
+      return { name: r.name, ubv: r.ubv, tc: r.tc, rroe: r.rroe, dur: r.dur, cod: cod,
+               wsjf: r.dur > 0 ? round2(cod / r.dur) : null };
     });
-    var ranked = scored.slice().sort(function (a, b) { return b.wsjf - a.wsjf; });
     return scored.map(function (r, i) {
-      var rank = ranked.indexOf(r) + 1;
+      var rank = r.wsjf === null ? null
+        : 1 + scored.filter(function (x) { return x.wsjf !== null && x.wsjf > r.wsjf; }).length;
       var verdict, color;
-      if (rank === 1) { verdict = "#1 · sequence first"; color = "#7fd8b8"; }
+      if (rank === null) { verdict = "set duration"; color = "#e08a72"; }
+      else if (r.cod === 0) { verdict = "no cost of delay"; color = "rgba(240,235,224,.5)"; }
+      else if (rank === 1) { verdict = "#1 · sequence first"; color = "#7fd8b8"; }
       else if (rank === 2) { verdict = "#2 · next"; color = "#7fd8b8"; }
       else if (rank === 3) { verdict = "#3"; color = "#a78bfa"; }
       else { verdict = "#" + rank + " · defer"; color = "rgba(240,235,224,.5)"; }
       return { idx: i, name: r.name, ubv: r.ubv, tc: r.tc, rroe: r.rroe, dur: r.dur,
-               cod: cod0(r.cod), wsjf: r.wsjf, wsjfDisp: fmtWsjf(r.wsjf),
+               cod: r.cod, wsjf: r.wsjf, wsjfDisp: r.wsjf === null ? "—" : r.wsjf === 0 && r.cod > 0 ? "<0.01" : String(r.wsjf),
                rank: rank, verdict: verdict, color: color };
     });
   }
-  function cod0(n) { return Math.round(n); }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -79,7 +83,7 @@
     container.appendChild(head);
     var note = el("p", "tl-panel__note");
     note.appendChild(document.createTextNode(
-      "Cost of Delay = User-Business Value + Time-Criticality + Risk-Reduction/Opportunity-Enablement, divided by duration. Edit the numbers — the sequence re-sorts live."));
+      "Cost of Delay = User-Business Value + Time-Criticality + Risk-Reduction/Opportunity-Enablement. WSJF = Cost of Delay ÷ duration. Edit the numbers — the sequence updates live."));
     note.appendChild(el("span", "tl-illus", "illustrative backlog"));
     container.appendChild(note);
 
@@ -148,15 +152,15 @@
 
     function render() {
       var out = compute(rows);
-      var first = null;
+      var first = [];
       out.forEach(function (o, idx) {
         cells[idx].cod.textContent = String(o.cod);
         cells[idx].wsjf.textContent = o.wsjfDisp;
         cells[idx].verdict.textContent = o.verdict;
         cells[idx].verdict.style.color = o.color;
-        if (o.rank === 1) first = o.name;
+        if (o.rank === 1 && o.cod > 0) first.push(o.name);
       });
-      live.textContent = first ? ("Sequence first: " + first) : "";
+      live.textContent = !first.length ? "" : (first.length > 1 ? "Tied for first: " : "Sequence first: ") + first.join(", ");
     }
     render();
   }

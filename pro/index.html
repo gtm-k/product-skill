@@ -54,6 +54,7 @@
   .pi-load__cmd { color: var(--accent-on-dark); }
   .pi-load__icon { font-size: 13px; opacity: .8; }
   .pi-load__done { color: #6fbf9f; }
+  .pi-load__fail { color: #e08a72; }
   /* light-context variant for cards */
   .pi-load--lite { color: var(--ink-800); background: rgba(124,58,237,.09); border-color: rgba(124,58,237,.4); }
   .pi-load--lite:hover { background: rgba(124,58,237,.16); border-color: var(--accent); }
@@ -172,7 +173,7 @@
     <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
     <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
     <div class="ps-search__results" data-search-results></div>
-    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+    <div class="ps-search__hint">Esc to close · <a href="../reference/index.html">full A–Z on Reference</a></div>
   </div>
 </div>
 
@@ -441,27 +442,38 @@
   (function () {
     var btns = document.querySelectorAll("[data-copy]");
     Array.prototype.forEach.call(btns, function (b) {
+      var text = b.getAttribute("data-copy") || "";
+      var slot = b.querySelector("span:last-child");
+      var label = slot ? slot.innerHTML : "", timer;
+      // The button has a fixed aria-label, so a screen reader needs the message here.
+      var live = document.createElement("span");
+      live.className = "ps-visually-hidden"; live.setAttribute("role", "status");
+      b.insertAdjacentElement("afterend", live);
+      function show(msg, ms, cls) {
+        live.textContent = msg;
+        if (!slot) return;
+        slot.innerHTML = '<span></span>';
+        slot.firstChild.className = cls || "pi-load__done";
+        slot.firstChild.textContent = msg;
+        clearTimeout(timer);
+        timer = setTimeout(function () { slot.innerHTML = label; live.textContent = ""; }, ms);
+      }
+      function done() { show("Copied ✓", 1600); }
+      function fallback() {
+        var ok = false, ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "absolute"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch (e) { /* reported below */ }
+        document.body.removeChild(ta);
+        if (ok) { done(); return; }
+        if (window.console) console.error("Copy failed: the browser refused the copy command.");
+        show("Copy failed · type: " + text, 6000, "pi-load__fail");
+      }
       b.addEventListener("click", function () {
-        var text = b.getAttribute("data-copy") || "";
-        function done() {
-          var slot = b.querySelector("span:last-child");
-          if (!slot) return;
-          var prev = slot.innerHTML;
-          slot.innerHTML = '<span class="pi-load__done">Copied ✓</span>';
-          setTimeout(function () { slot.innerHTML = prev; }, 1600);
-        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(fallback);
+          navigator.clipboard.writeText(text).then(done, fallback);
         } else { fallback(); }
-        function fallback() {
-          try {
-            var ta = document.createElement("textarea");
-            ta.value = text; ta.setAttribute("readonly", "");
-            ta.style.position = "absolute"; ta.style.left = "-9999px";
-            document.body.appendChild(ta); ta.select();
-            document.execCommand("copy"); document.body.removeChild(ta); done();
-          } catch (e) {}
-        }
       });
     });
   })();

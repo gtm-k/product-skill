@@ -141,7 +141,7 @@
         <div class="st-step">
           <div class="st-step__n">2</div>
           <p class="st-step__t">Paste</p>
-          <p class="st-step__b">Start a <b>new chat</b> in your AI and paste it as the <b>first message</b> — or attach the file where that's supported.</p>
+          <p class="st-step__b">Start a <b>new chat</b> in your AI, paste or attach the file, and add: <b>Follow this file as your instructions.</b></p>
         </div>
         <div class="st-step">
           <div class="st-step__n">3</div>
@@ -164,30 +164,30 @@
 
         <article class="st-plat">
           <p class="st-plat__name">ChatGPT</p>
-          <p class="st-plat__badge">paste · or a Custom GPT</p>
-          <p class="st-plat__b">Paste <b>SKILL.md</b> as your first message in a new chat — or attach the file. Then ask away.</p>
-          <p class="st-plat__tip"><b>Never re-paste:</b> save it as the instructions for a <b>Custom GPT</b> or a <b>Project</b>. On the free tier without a saved GPT, re-paste it in each new conversation.</p>
+          <p class="st-plat__badge">attach · or a Project</p>
+          <p class="st-plat__b">Attach or paste <b>SKILL.md</b> in a new chat and add: <b>Follow this file as your instructions.</b> A paste this long becomes an attachment — that's fine. Then ask away.</p>
+          <p class="st-plat__tip"><b>Never re-paste:</b> add it as a file in a <b>Project</b> and set the project instructions to "Follow SKILL.md for every product question." <b>Free plan:</b> ChatGPT lists about 12 pages of input for Free. This file is longer, so ChatGPT may use only part of it.</p>
         </article>
 
         <article class="st-plat">
           <p class="st-plat__name">Claude</p>
           <p class="st-plat__badge">paste · Project · Skill</p>
-          <p class="st-plat__b">Paste <b>SKILL.md</b> into a new chat — or add it to a <b>Project's</b> custom instructions, or load it as a <b>Skill</b>.</p>
-          <p class="st-plat__tip"><b>Never re-paste:</b> drop it into a <b>Project</b> as a knowledge file and it's always on.</p>
+          <p class="st-plat__b">Paste <b>SKILL.md</b> into a new chat and add: <b>Follow this file as your instructions.</b> Or load it as a <b>Skill</b>: Customize → Skills (or Plugins) → Add → Upload skill (or Upload plugin, if that is the option shown), pick the file, choose Upload if asked, then turn the skill on.</p>
+          <p class="st-plat__tip"><b>Never re-paste:</b> use the Skill, or add the file to a <b>Project's</b> knowledge and set the project instructions to "Follow SKILL.md for every product question."</p>
         </article>
 
         <article class="st-plat">
           <p class="st-plat__name">Gemini</p>
-          <p class="st-plat__badge">paste · or a Gem</p>
-          <p class="st-plat__b">Paste <b>SKILL.md</b> as your first message in a new chat — or save it as a <b>Gem</b>. Then ask away.</p>
-          <p class="st-plat__tip"><b>Never re-paste:</b> a saved <b>Gem</b> keeps the skill loaded for every new conversation.</p>
+          <p class="st-plat__badge">attach · or a Skill</p>
+          <p class="st-plat__b">Attach <b>SKILL.md</b> to a new chat (or paste it as your first message) and add: <b>Follow this file as your instructions.</b> Then ask away.</p>
+          <p class="st-plat__tip"><b>Never re-paste:</b> on gemini.google.com, Customize → Skills → Create → Upload, pick the file, choose Upload, then Create (personal accounts, 18+). Work accounts keep <b>Gems</b> until March 2027, school accounts until June 2027.</p>
         </article>
 
         <article class="st-plat">
           <p class="st-plat__name">Perplexity</p>
           <p class="st-plat__badge">paste · same thread</p>
-          <p class="st-plat__b">Paste <b>SKILL.md</b> as your first message in a new thread, then ask. Keep the conversation in that thread so the skill stays in context.</p>
-          <p class="st-plat__tip"><b>Note:</b> Perplexity is answer-first, so lead with your question right after pasting. A fresh thread needs the file pasted again.</p>
+          <p class="st-plat__b">Paste <b>SKILL.md</b> in a new thread and add: <b>Follow this file as your instructions.</b> Then ask, and stay in that thread so the skill stays in context.</p>
+          <p class="st-plat__tip"><b>Never re-paste:</b> if your plan includes <b>Computer</b>, open Plugins → Add custom → Upload plugin or skill, pick the file, and ask your product questions in Computer. Otherwise a fresh thread needs the file again.</p>
         </article>
 
       </div>
@@ -287,33 +287,34 @@
 <script>
 (function () {
   "use strict";
-  function flash(btn) {
-    btn.classList.add("is-done");
+  function flash(btn, ok) {
     var t = btn.querySelector(".st-copy__t");
-    var prev = t ? t.textContent : null;
-    if (t) t.textContent = "Copied";
-    setTimeout(function () {
+    if (!t) return;
+    if (btn._label == null) btn._label = t.textContent;
+    clearTimeout(btn._timer);
+    btn.classList.toggle("is-done", ok);
+    t.textContent = ok ? "Copied" : "Copy failed · select the text";
+    btn._timer = setTimeout(function () {
       btn.classList.remove("is-done");
-      if (t && prev !== null) t.textContent = prev;
-    }, 1600);
+      t.textContent = btn._label;
+    }, ok ? 1600 : 5000);
   }
   function copyText(text, btn) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { flash(btn); }).catch(function () { legacy(text, btn); });
+      navigator.clipboard.writeText(text).then(function () { flash(btn, true); }, function () { legacy(text, btn); });
     } else {
       legacy(text, btn);
     }
   }
   function legacy(text, btn) {
-    try {
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.setAttribute("readonly", "");
-      ta.style.position = "absolute"; ta.style.left = "-9999px";
-      document.body.appendChild(ta); ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      flash(btn);
-    } catch (e) {}
+    var ok = false, ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "absolute"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch (e) { /* reported below */ }
+    document.body.removeChild(ta);
+    if (!ok && window.console) console.error("Copy failed: the browser refused the copy command.");
+    flash(btn, ok);
   }
   Array.prototype.forEach.call(document.querySelectorAll(".st-copy[data-copy], .st-copy[data-copy-text]"), function (btn) {
     btn.addEventListener("click", function () {

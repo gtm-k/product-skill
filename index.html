@@ -30,7 +30,7 @@
   var MAP = {
     "hero": null,
     "operating loop": "guide/operating-system/",
-    "disciplines": "guide/",
+    "disciplines": "#disciplines",
     "router": "#router",
     "confidence": "guide/operating-system/#confidence",
     "seniority": "guide/operating-system/#seniority",
@@ -57,9 +57,17 @@
     var dest = MAP[key];
     if (dest === null) return;                                    // #Hero → stay
     if (dest.charAt(0) === "#") {                                 // in-page → scroll after parse
-      document.addEventListener("DOMContentLoaded", function () {
+      var hash = location.hash, moved = false;
+      var go = function () {
         var el = document.querySelector(dest);
-        if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+        if (el) el.scrollIntoView({ behavior: "instant", block: "start" });
+      };
+      ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (t) {
+        window.addEventListener(t, function () { moved = true; }, { once: true, passive: true });
+      });
+      document.addEventListener("DOMContentLoaded", go);
+      window.addEventListener("load", function () {                 // again, after the page has settled,
+        if (!moved && location.hash === hash) go();                 // unless the reader has moved on
       });
       return;
     }
@@ -331,7 +339,7 @@
       </div>
       <div class="hm-routerwrap" data-reveal>
         <div class="tl-mount" data-tool="router">
-          <p class="tl-nojs"><b>The task router needs JavaScript to run.</b> Or jump straight in from the <a href="guide/index.html">Field Guide</a> — every discipline is one hop away.</p>
+          <p class="tl-nojs"><b>The task router needs JavaScript to run.</b> You can go straight in from the <a href="guide/index.html">Field Guide</a> — every discipline is one hop away.</p>
         </div>
       </div>
     </div>

@@ -56,8 +56,8 @@
     border-radius: 30px; padding: 4px 11px; margin-top: 2px; align-self: flex-start; }
   .pz-scorer { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10.5px;
     letter-spacing: .04em; color: var(--ink-400); background: var(--paper); border: 1px dashed var(--hair);
-    border-radius: 30px; padding: 5px 12px; align-self: flex-start; }
-  .pz-scorer::after { content: "Tools · in progress"; color: var(--accent-deep); }
+    border-radius: 30px; padding: 5px 12px; align-self: flex-start; text-decoration: none; }
+  .pz-scorer::after { content: "Tools"; color: var(--accent-deep); }
 
   /* pre-mortem ritual */
   .pz-mortem { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center;
@@ -79,7 +79,7 @@
   .pz-bucket--core { background: rgba(124,58,237,.1); }
   .pz-bucket--growth { background: rgba(124,58,237,.16); }
   .pz-bucket--bets { background: rgba(124,58,237,.24); }
-  .pz-bucket__k { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep); }
+  .pz-bucket__k { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #5b21b6; }
   .pz-bucket__t { font-family: var(--serif); font-size: 18px; color: var(--ink-800); }
   .pz-bucket__b { font-size: 12px; line-height: 1.4; color: var(--ink-600); }
 
@@ -123,7 +123,7 @@
     <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
     <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
     <div class="ps-search__results" data-search-results></div>
-    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
   </div>
 </div>
 
@@ -214,7 +214,7 @@
           <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">items interdependent, or strategic bets</span></div>
           <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">Confidence is an <b>honest discount</b>, not a fudge factor; Effort in the denominator quietly punishes big bets.</span></div>
           <span class="pz-kill">kill anything &lt;50% confidence — don't rank it</span>
-          <span class="pz-scorer">RICE scorer →&nbsp;</span>
+          <a class="pz-scorer" href="../../tools/index.html#rice">RICE scorer →&nbsp;</a>
         </article>
 
         <article class="pz-method">

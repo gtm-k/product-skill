@@ -173,7 +173,7 @@
     <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
     <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
     <div class="ps-search__results" data-search-results></div>
-    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
   </div>
 </div>
 
@@ -776,7 +776,7 @@
     if(live) live.textContent = '';
   }
   function flip(ok){
-    if(label) label.textContent = ok ? 'Copied' : 'Press to copy again';
+    if(label) label.textContent = ok ? 'Copied' : 'Copy failed · press to try again';
     btn.classList.toggle('is-copied', ok);
     if(live) live.textContent = ok ? 'Load PRO command copied to clipboard' : 'Copy failed — try again';
     clearTimeout(timer);
@@ -803,7 +803,7 @@
     });
   }
   btn.addEventListener('click', function(){
-    copy(btn.getAttribute('data-copy') || '').then(function(){ flip(true); }, function(){ flip(false); });
+    copy(btn.getAttribute('data-copy') || '').then(function(){ flip(true); }, function(err){ console.error("Copy failed:", err || "the browser refused the copy command"); flip(false); });
   });
 })();
 </script>
