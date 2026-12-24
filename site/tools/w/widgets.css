@@ -55,6 +55,16 @@
 .tl-preset--light { color: var(--ink-800); background: rgba(124,58,237,.06); border-color: var(--hair); }
 .tl-preset--light:hover { background: rgba(124,58,237,.12); border-color: var(--accent); }
 
+/* ---- Blank number field: hide every result and say why (mount.js) ---- */
+.tl-blank { font-family: var(--mono); font-size: 12.5px; line-height: 1.5; color: #e08a72; margin: 0; }
+.tl-blank:not(:empty) { margin-top: 14px; }
+.tl-input[aria-invalid="true"] { border-color: #e08a72; }
+.is-incomplete .tl-rice__score, .is-incomplete .tl-rice__verdict,
+.is-incomplete .tl-tbl__out, .is-incomplete .tl-tbl__verdict,
+.is-incomplete .tl-line__v, .is-incomplete .tl-evc-line__v, .is-incomplete .tl-tier__v,
+.is-incomplete .tl-bignum, .is-incomplete .tl-meter, .is-incomplete .tl-verdict,
+.is-incomplete .tl-bpb__verdict, .is-incomplete .tl-sublabel[aria-live] { visibility: hidden; }
+
 /* ---- Calibration-trap line inside a panel ---- */
 .tl-trap { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--hair-dark); font-size: 13.5px; line-height: 1.55; color: var(--on-dark-70); }
 .tl-trap b { color: var(--accent-on-dark); }

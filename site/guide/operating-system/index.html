@@ -50,7 +50,6 @@
     text-decoration: none; color: var(--accent-deep); background: rgba(124,58,237,.1);
     border: 1px solid rgba(124,58,237,.28); border-radius: 30px; padding: 4px 11px; }
   a.os-route__sec:hover { background: rgba(124,58,237,.18); }
-  .os-route__sec--soon { color: var(--ink-400); background: var(--paper); border-color: var(--hair); }
 
   /* Practitioner roster table */
   .os-tablewrap { overflow-x: auto; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--cream-card); }
@@ -151,7 +150,7 @@
     <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
     <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
     <div class="ps-search__results" data-search-results></div>
-    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
   </div>
 </div>
 
@@ -260,18 +259,18 @@
       <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Router · request-type → section</p>
       <div class="os-router" data-stagger>
         <div class="os-route"><span class="os-route__req">build-what-next / <b>prioritize</b></span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../prioritization/index.html">§Prioritization</a></div>
-        <div class="os-route"><span class="os-route__req"><b>metric</b> / North Star</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Metrics</span></div>
-        <div class="os-route"><span class="os-route__req"><b>PRD</b> / spec</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Templates</span></div>
-        <div class="os-route"><span class="os-route__req"><b>AI feature</b> / evals <span style="opacity:.7;">(any LLM-backed feature)</span></span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§AI-Native PM</span></div>
-        <div class="os-route"><span class="os-route__req"><b>positioning</b> / launch / GTM</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§GTM</span></div>
-        <div class="os-route"><span class="os-route__req"><b>sales-escalated</b> feature</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§GTM › Enterprise</span></div>
-        <div class="os-route"><span class="os-route__req"><b>pricing</b> / packaging</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Pricing</span></div>
+        <div class="os-route"><span class="os-route__req"><b>metric</b> / North Star</span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../metrics/index.html">§Metrics</a></div>
+        <div class="os-route"><span class="os-route__req"><b>PRD</b> / spec</span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../../templates/index.html">§Templates</a></div>
+        <div class="os-route"><span class="os-route__req"><b>AI feature</b> / evals <span style="opacity:.7;">(any LLM-backed feature)</span></span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../ai-native/index.html">§AI-Native PM</a></div>
+        <div class="os-route"><span class="os-route__req"><b>positioning</b> / launch / GTM</span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../gtm/index.html">§GTM</a></div>
+        <div class="os-route"><span class="os-route__req"><b>sales-escalated</b> feature</span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../gtm/index.html#enterprise">§GTM › Enterprise</a></div>
+        <div class="os-route"><span class="os-route__req"><b>pricing</b> / packaging</span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../pricing/index.html">§Pricing</a></div>
         <div class="os-route"><span class="os-route__req"><b>strategy</b> / vision / innovation / "not pulling ahead"</span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../strategy/index.html">§Strategy</a></div>
-        <div class="os-route"><span class="os-route__req"><b>roadmap</b></span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Org</span></div>
+        <div class="os-route"><span class="os-route__req"><b>roadmap</b></span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../org/index.html#roadmap">§Org</a></div>
         <div class="os-route"><span class="os-route__req"><b>discovery</b> / research</span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../discovery/index.html">§Discovery</a></div>
-        <div class="os-route"><span class="os-route__req"><b>growth</b> / PLG / experiment</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Growth</span></div>
-        <div class="os-route"><span class="os-route__req"><b>org</b> / team / process</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Org</span></div>
-        <div class="os-route"><span class="os-route__req"><b>career</b> / level-up</span><span class="os-route__arr" aria-hidden="true">→</span><span class="os-route__sec os-route__sec--soon">§Career</span></div>
+        <div class="os-route"><span class="os-route__req"><b>growth</b> / PLG / experiment</span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../growth/index.html">§Growth</a></div>
+        <div class="os-route"><span class="os-route__req"><b>org</b> / team / process</span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../org/index.html">§Org</a></div>
+        <div class="os-route"><span class="os-route__req"><b>career</b> / level-up</span><span class="os-route__arr" aria-hidden="true">→</span><a class="os-route__sec" href="../career/index.html">§Career</a></div>
       </div>
     </div>
   </section>

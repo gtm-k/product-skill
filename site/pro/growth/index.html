@@ -218,7 +218,7 @@
     <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
     <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
     <div class="ps-search__results" data-search-results></div>
-    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
   </div>
 </div>
 
@@ -521,14 +521,15 @@
             </div>
             <div class="pg-lrow pg-lrow--fail">
               <span class="pg-lrank">5</span>
-              <div class="pg-lbar"><span class="pg-lbar__p" style="width:100%;"></span><span class="pg-lbar__thr" style="left:100%;"></span></div>
+              <div class="pg-lbar"><span class="pg-lbar__p" style="width:100%;"></span><span class="pg-lbar__thr" style="left:calc(100% - 2px);"></span></div>
               <span class="pg-lval">p = <b>0.21</b> &gt; 0.050</span>
-              <span class="pg-lverdict">reject</span>
+              <span class="pg-lverdict">not signif.</span>
             </div>
           </div>
           <div class="pg-lkey">
             <span><i style="background:#7c3aed;opacity:.85;"></i>p-value (bar)</span>
             <span><i style="background:#f0ebe0;width:3px;"></i>threshold (i/m)·α</span>
+            <span>The bar scale ends at p = 0.05: test 5 (p = 0.21) runs past it</span>
             <span>Largest i with p₍ᵢ₎ ≤ threshold: <b style="color:var(--accent-on-dark);">i = 4</b> → declare first 4 significant</span>
           </div>
           <p style="margin-top:14px;">Bonferroni at 0.01 would pass only the first <b>2</b>. Choose <b>BH for exploration</b>, <b>Bonferroni for a go/no-go safety call</b>.</p>

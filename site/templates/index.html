@@ -47,6 +47,8 @@
 .ps-band--dark .tp-copy { color: var(--accent-on-dark); }
 .ps-band--dark .tp-copy:hover { color: var(--on-dark); }
 .tp-copy[data-copied="1"] { color: var(--fix); border-color: var(--fix); background: rgba(47,111,94,.1); }
+.tp-fallback { display: block; width: calc(100% - 44px); margin: 16px 22px 0; font-family: var(--mono); font-size: 12.5px; line-height: 1.5;
+  color: var(--ink-800); background: #fff; border: 1px solid var(--hair); border-radius: 6px; padding: 10px 12px; }
 .tp-card__body { padding: 18px 22px 22px; }
 .tp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: sec; }
 .tp-item { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--ink-600); }
@@ -91,7 +93,7 @@
     <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
     <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
     <div class="ps-search__results" data-search-results></div>
-    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+    <div class="ps-search__hint">Esc to close · <a href="../reference/index.html">full A–Z on Reference</a></div>
   </div>
 </div>
 
@@ -516,17 +518,31 @@ For each bet: "We believe [action] will result in [outcome], as measured by [met
     });
   }
   Array.prototype.slice.call(document.querySelectorAll("[data-copy]")).forEach(function (btn) {
+    var label = btn.textContent, timer, box = null;
+    function flip(msg, ok) {
+      btn.textContent = msg;
+      if (ok) btn.setAttribute("data-copied", "1"); else btn.removeAttribute("data-copied");
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.textContent = label; btn.removeAttribute("data-copied"); }, ok ? 1800 : 5000);
+    }
+    // Copy blocked by the browser: put the text on the page, selected, so the keys work.
+    function showText(text) {
+      if (!box) {
+        box = document.createElement("textarea");
+        box.className = "tp-fallback"; box.readOnly = true; box.rows = 12;
+        box.setAttribute("aria-label", "Template text, selected. Press Control or Command and C to copy.");
+        btn.parentNode.insertAdjacentElement("afterend", box);
+        box.value = text;
+      }
+      box.focus(); box.select();
+    }
     btn.addEventListener("click", function () {
       var src = document.getElementById(btn.getAttribute("data-copy"));
       if (!src) return;
-      var label = btn.textContent;
-      copyText(src.textContent.replace(/^\n/, "")).then(function () {
-        btn.textContent = "Copied ✓";
-        btn.setAttribute("data-copied", "1");
-        setTimeout(function () { btn.textContent = label; btn.removeAttribute("data-copied"); }, 1800);
-      }).catch(function () {
-        btn.textContent = "Press ⌘/Ctrl-C";
-        setTimeout(function () { btn.textContent = label; }, 1800);
+      var text = src.textContent.replace(/^\n/, "");
+      copyText(text).then(function () { flip("Copied ✓", true); }, function () {
+        showText(text);
+        flip("Press ⌘/Ctrl-C", false);
       });
     });
   });

@@ -287,33 +287,34 @@
 <script>
 (function () {
   "use strict";
-  function flash(btn) {
-    btn.classList.add("is-done");
+  function flash(btn, ok) {
     var t = btn.querySelector(".st-copy__t");
-    var prev = t ? t.textContent : null;
-    if (t) t.textContent = "Copied";
-    setTimeout(function () {
+    if (!t) return;
+    if (btn._label == null) btn._label = t.textContent;
+    clearTimeout(btn._timer);
+    btn.classList.toggle("is-done", ok);
+    t.textContent = ok ? "Copied" : "Copy failed · select the text";
+    btn._timer = setTimeout(function () {
       btn.classList.remove("is-done");
-      if (t && prev !== null) t.textContent = prev;
-    }, 1600);
+      t.textContent = btn._label;
+    }, ok ? 1600 : 5000);
   }
   function copyText(text, btn) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { flash(btn); }).catch(function () { legacy(text, btn); });
+      navigator.clipboard.writeText(text).then(function () { flash(btn, true); }, function () { legacy(text, btn); });
     } else {
       legacy(text, btn);
     }
   }
   function legacy(text, btn) {
-    try {
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.setAttribute("readonly", "");
-      ta.style.position = "absolute"; ta.style.left = "-9999px";
-      document.body.appendChild(ta); ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      flash(btn);
-    } catch (e) {}
+    var ok = false, ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "absolute"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); }
+    catch (e) { if (window.console) console.error("Copy failed:", e); }
+    document.body.removeChild(ta);
+    flash(btn, ok);
   }
   Array.prototype.forEach.call(document.querySelectorAll(".st-copy[data-copy], .st-copy[data-copy-text]"), function (btn) {
     btn.addEventListener("click", function () {

@@ -14,6 +14,8 @@
     return isNaN(v) ? 0 : Math.max(0, v);
   }
   function fmt2(n) { return String(Math.round(n * 100) / 100); }
+  // Never show "1" for a K below 1, or "0" for a K above 0: the verdict would disagree.
+  function fmtK(k) { var d = fmt2(k); return d === "1" && k < 1 ? "<1" : d === "0" && k > 0 ? "<0.01" : d; }
   function grp(n) { return (Math.round(n) || 0).toLocaleString(); }
 
   // Pure loop math. Two independent regimes with opposite failure modes.
@@ -22,13 +24,13 @@
     var k = s.invites * (s.conv / 100);
     var acq;
     if (k >= 1) {
-      acq = { k: k, kDisp: fmt2(k), runaway: true, amp: null, ampDisp: "—",
+      acq = { k: k, kDisp: fmtK(k), runaway: true, amp: null, ampDisp: "—",
               effective: null, effectiveDisp: "runaway",
               verdict: "K ≥ 1 · compounding — check instrumentation (audit for fraud)", cls: "accent" };
     } else {
       var amp = 1 / (1 - k);
       var eff = s.base * amp;
-      acq = { k: k, kDisp: fmt2(k), runaway: false, amp: amp, ampDisp: fmt2(amp),
+      acq = { k: k, kDisp: fmtK(k), runaway: false, amp: amp, ampDisp: fmt2(amp),
               effective: eff, effectiveDisp: grp(eff),
               verdict: k > 0 ? "amplifies your base acquisition" : "no loop — K = 0, a pure funnel",
               cls: k > 0 ? "good" : "warn" };
@@ -59,15 +61,16 @@
     });
     return node;
   }
-  function numField(labelText, value, step, onInput) {
+  function numField(labelText, value, step, onInput, max) {
     var row = el("label", "tl-fieldrow");
     row.appendChild(el("span", null, labelText));
     var input = document.createElement("input");
     input.type = "number"; input.className = "tl-input tl-input--num";
     input.value = String(value); input.min = "0"; input.step = step;
+    if (max != null) input.max = String(max);
     input.setAttribute("inputmode", "decimal");
     input.setAttribute("aria-label", labelText);
-    input.addEventListener("input", function () { onInput(clampNum(input.value)); });
+    input.addEventListener("input", function () { var v = clampNum(input.value); onInput(max != null ? Math.min(max, v) : v); });
     row.appendChild(input);
     row._input = input;
     return row;
@@ -102,7 +105,7 @@
     var refs = {};
     refs.base = numField("Base signups / wk", s.base, "1", function (v) { s.base = v; render(); }); gA.appendChild(refs.base);
     refs.invites = numField("Invites per user", s.invites, "1", function (v) { s.invites = v; render(); }); gA.appendChild(refs.invites);
-    refs.conv = numField("Invite → signup %", s.conv, "1", function (v) { s.conv = v; render(); }); gA.appendChild(refs.conv);
+    refs.conv = numField("Invite → signup %", s.conv, "1", function (v) { s.conv = v; render(); }, 100); gA.appendChild(refs.conv);
     var roA = el("div", "tl-readout");
     roA.setAttribute("aria-live", "polite");
     var kLine = line("Loop gain K"); roA.appendChild(kLine);
@@ -127,9 +130,9 @@
     var trap = el("p", "tl-trap");
     rich(trap, [
       ["b", "Calibration trap: "],
-      ["t", "loops over funnels — a loop that leaks ("],
-      ["em", "K ≪ 1"],
-      ["t", ") is a funnel wearing a costume. Pick the ONE loop that is your engine this stage; don't run three half-instrumented."]
+      ["t", "loops over funnels. If you can't name what the output "],
+      ["em", "re-feeds"],
+      ["t", ", you have a funnel pretending to be a loop. Pick the ONE loop that is your engine this stage; don't run three half-instrumented."]
     ]);
     container.appendChild(trap);
 

@@ -133,7 +133,7 @@
   .pe-rung--del { border-left:4px solid var(--fix); }
   .pe-rung__tier { font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
   .pe-rung--dns .pe-rung__tier { color:var(--tell); }
-  .pe-rung--acc .pe-rung__tier { color:#9a7420; }
+  .pe-rung--acc .pe-rung__tier { color:#7d5a0c; }
   .pe-rung--del .pe-rung__tier { color:var(--fix); }
   .pe-rung__def { font-size:13.5px; line-height:1.45; color:var(--ink-600); }
   .pe-rung__def b { color:var(--ink-800); }
@@ -193,7 +193,7 @@
     <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
     <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
     <div class="ps-search__results" data-search-results></div>
-    <div class="ps-search__hint">Esc to close · full index arrives with Reference</div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
   </div>
 </div>
 
@@ -577,27 +577,31 @@
   (function () {
     var btns = document.querySelectorAll("[data-copy]");
     Array.prototype.forEach.call(btns, function (b) {
+      var text = b.getAttribute("data-copy") || "";
+      var slot = b.querySelector("span:last-child");
+      var label = slot ? slot.innerHTML : "", timer;
+      function show(msg, ms) {
+        if (!slot) return;
+        slot.innerHTML = '<span class="pe-load__done"></span>';
+        slot.firstChild.textContent = msg;
+        clearTimeout(timer);
+        timer = setTimeout(function () { slot.innerHTML = label; }, ms);
+      }
+      function done() { show("Copied ✓", 1600); }
+      function fallback() {
+        var ok = false, ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "absolute"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); }
+        catch (e) { if (window.console) console.error("Copy failed:", e); }
+        document.body.removeChild(ta);
+        if (ok) done(); else show("Copy failed · type: " + text, 6000);
+      }
       b.addEventListener("click", function () {
-        var text = b.getAttribute("data-copy") || "";
-        function done() {
-          var slot = b.querySelector("span:last-child");
-          if (!slot) return;
-          var prev = slot.innerHTML;
-          slot.innerHTML = '<span class="pe-load__done">Copied ✓</span>';
-          setTimeout(function () { slot.innerHTML = prev; }, 1600);
-        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(fallback);
+          navigator.clipboard.writeText(text).then(done, fallback);
         } else { fallback(); }
-        function fallback() {
-          try {
-            var ta = document.createElement("textarea");
-            ta.value = text; ta.setAttribute("readonly", "");
-            ta.style.position = "absolute"; ta.style.left = "-9999px";
-            document.body.appendChild(ta); ta.select();
-            document.execCommand("copy"); document.body.removeChild(ta); done();
-          } catch (e) {}
-        }
       });
     });
   })();

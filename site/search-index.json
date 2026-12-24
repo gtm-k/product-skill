@@ -495,7 +495,7 @@
     "name": "Worked error analysis",
     "oneliner": "100 traces, open coding, axial coding to a counted failure taxonomy — the mortgage-doc worked pass.",
     "tags": "error analysis open coding axial taxonomy traces worked example",
-    "url": "pro/ai-evals/#error-analysis"
+    "url": "pro/ai-evals/#erroranalysis"
   },
   {
     "name": "PRO: Positioning — derivation to sales pitch",
@@ -667,7 +667,7 @@
   },
   {
     "name": "Growth-loop amplifier",
-    "oneliner": "Viral gain K and its 1/(1-K) steady state, plus the engagement loop's A/(1-r) sustained base — a loop that leaks is a funnel in costume.",
+    "oneliner": "Viral gain K and its 1/(1-K) steady state, plus the engagement loop's A/(1-r) sustained base. If you can't name what the output re-feeds, it is a funnel pretending to be a loop.",
     "tags": "growth loop viral k factor amplification engagement retention reforge plg",
     "url": "tools/#loop"
   },

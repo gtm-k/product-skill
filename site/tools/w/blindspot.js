@@ -19,7 +19,7 @@
     if (state.stakes === "high") {
       return checked === 5
         ? "✓ Full check passed · confidence " + state.conf + " — all five blind spots named, act with the stated conviction."
-        : "⚠ " + checked + "/5 named · confidence caps at MODERATE until all five are addressed, not gestured at.";
+        : "⚠ " + checked + "/5 named · the check passes only if all five are named, not gestured at.";
     }
     return "Blind spot: [most load-bearing assumption] · counter-take: [strongest opposing view] · confidence " + state.conf + ".";
   }

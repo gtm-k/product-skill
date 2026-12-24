@@ -18,6 +18,8 @@
     return isNaN(v) ? 0 : Math.max(0, v);
   }
   function fmt2(n) { return String(Math.round(n * 100) / 100); }
+  // Never show "1" for a ratio that only rounds to 1: the verdict would disagree.
+  function fmtRatio(r) { var d = fmt2(r); return (d === "1" && r !== 1) ? (r < 1 ? "<1" : ">1") : d; }
 
   // value < t1 -> weak; t1..t2 -> mid; >= t2 -> strong. Colors by tier.
   function band(value, t1, t2, labels) {
@@ -36,9 +38,9 @@
         : { defined: false, ratio: null, ratioDisp: "—", verdict: "no data yet", cls: "park" };
     } else {
       var r = numer / s.churned;
-      qr = { defined: true, ratio: r, ratioDisp: fmt2(r),
-             verdict: r < 1 ? "leaking · you lose faster than you fill" : "net-positive fill",
-             cls: r < 1 ? "warn" : "good" };
+      qr = { defined: true, ratio: r, ratioDisp: fmtRatio(r),
+             verdict: r < 1 ? "leaking · you lose faster than you fill" : r === 1 ? "flat · you fill exactly what you lose" : "net-positive fill",
+             cls: r < 1 ? "warn" : r === 1 ? "accent" : "good" };
     }
     return {
       qr: qr,
@@ -140,10 +142,10 @@
       row.appendChild(k);
       var input = document.createElement("input");
       input.type = "number"; input.className = "tl-input tl-input--num";
-      input.value = String(s[bd.k]); input.min = "0"; input.step = "1";
+      input.value = String(s[bd.k]); input.min = "0"; input.max = "100"; input.step = "1";
       input.setAttribute("inputmode", "decimal");
       input.setAttribute("aria-label", bd.label + " percent");
-      input.addEventListener("input", function () { s[bd.k] = clampNum(input.value); render(); });
+      input.addEventListener("input", function () { s[bd.k] = Math.min(100, clampNum(input.value)); render(); });
       row.appendChild(input);
       var verdict = el("span", "tl-verdict tl-bandrow__verdict");
       row.appendChild(verdict);

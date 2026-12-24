@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "purpose": "Parity fixtures for the 8 Phase-5b widgets. Expected outputs are derived from each widget's pure compute() and the SKILL.md / pro-growth source numbers. Run in-browser (fixtures-p5b.html) against window.psTools.* — every widget MUST reproduce these exactly.",
+    "purpose": "Parity fixtures for the 8 Phase-5b widgets. Expected outputs are derived from each widget's pure compute() and the SKILL.md / pro-growth source numbers. To check: load the widget scripts in a browser, call window.psTools.<tool>.compute(in) for each entry in cases, or psTools.kano.classify(func, dys) for each entry in kano.classify, and compare every expected field.",
     "conventions": {
       "grouping": "grp(n) = (Math.round(n)||0).toLocaleString() — en-US comma thousands in the browser runtime.",
       "money": "fmtBig compacts: >=1e9 -> $x.xxB, >=1e6 -> $xxxM (1 dp), >=1e3 -> $xxk, else $n.",
@@ -9,7 +9,7 @@
   },
 
   "wsjf": {
-    "_formula": "CoD = UBV+TC+RR/OE; WSJF = CoD/duration (dur>0 else 0); rank by WSJF desc, 1-based.",
+    "_formula": "CoD = UBV+TC+RR/OE; WSJF = CoD/duration (none without a duration); rank by displayed WSJF desc, 1-based, equal scores share a rank.",
     "cases": [
       {
         "name": "worked backlog — Dark mode jumps the queue on short duration",
@@ -29,14 +29,27 @@
         ]
       },
       {
-        "name": "duration 0 -> WSJF 0 (no divide-by-zero)",
+        "name": "duration 0 -> no WSJF and no rank (missing data)",
         "in": [
           { "name": "X", "ubv": 5, "tc": 5, "rroe": 5, "dur": 0 },
           { "name": "Y", "ubv": 3, "tc": 3, "rroe": 3, "dur": 3 }
         ],
         "expect": [
-          { "name": "X", "cod": 15, "wsjfDisp": "0", "rank": 2 },
+          { "name": "X", "cod": 15, "wsjfDisp": "—", "rank": null, "verdict": "set duration" },
           { "name": "Y", "cod": 9, "wsjfDisp": "3", "rank": 1 }
+        ]
+      },
+      {
+        "name": "equal scores share a rank; decimal CoD is shown, not rounded away",
+        "in": [
+          { "name": "T1", "ubv": 1.5, "tc": 1, "rroe": 0, "dur": 1 },
+          { "name": "T2", "ubv": 5, "tc": 0, "rroe": 0, "dur": 2 },
+          { "name": "T3", "ubv": 1, "tc": 0, "rroe": 0, "dur": 1 }
+        ],
+        "expect": [
+          { "name": "T1", "cod": 2.5, "wsjfDisp": "2.5", "rank": 1 },
+          { "name": "T2", "cod": 5, "wsjfDisp": "2.5", "rank": 1 },
+          { "name": "T3", "cod": 1, "wsjfDisp": "1", "rank": 3 }
         ]
       },
       {
@@ -59,7 +72,7 @@
   },
 
   "odi": {
-    "_formula": "opp = importance + max(importance - satisfaction, 0). Bands: >=15 ripe, >=12 opportunity, >=10 monitor, else served.",
+    "_formula": "opp = importance + max(importance - satisfaction, 0), rounded to 1 decimal before the band. Bands: >=15 ripe, >=12 opportunity, >=10 monitor, else served.",
     "cases": [
       {
         "name": "worked outcomes incl. the high/high trap",
@@ -94,20 +107,20 @@
           { "name": "ripe15", "imp": 10, "sat": 5 },
           { "name": "opp12", "imp": 8, "sat": 4 },
           { "name": "monitor10", "imp": 6, "sat": 2 },
-          { "name": "max20", "imp": 10, "sat": 0 }
+          { "name": "max19", "imp": 10, "sat": 1 }
         ],
         "expect": [
           { "name": "ripe15", "oppDisp": "15", "verdict": "ripe · underserved" },
           { "name": "opp12", "oppDisp": "12", "verdict": "opportunity" },
           { "name": "monitor10", "oppDisp": "10", "verdict": "monitor" },
-          { "name": "max20", "oppDisp": "20", "verdict": "ripe · underserved" }
+          { "name": "max19", "oppDisp": "19", "verdict": "ripe · underserved" }
         ]
       }
     ]
   },
 
   "quickratio": {
-    "_formula": "QR = (new+resurrected)/churned; <1 leaking. Bands directional: D1 25/40, D7 10/20, D30 5/10, stick 20/50.",
+    "_formula": "QR = (new+resurrected)/churned; <1 leaking, exactly 1 flat, >1 net-positive. Bands directional: D1 25/40, D7 10/20, D30 5/10, stick 20/50.",
     "cases": [
       {
         "name": "worked numbers — QR 1.1, strong D1 masks weak D30",
@@ -134,10 +147,10 @@
         }
       },
       {
-        "name": "QR exactly 1 -> net-positive (not leaking); band lower edges",
+        "name": "QR exactly 1 -> flat (fill equals loss); band lower edges",
         "in": { "nw": 500, "res": 500, "churned": 1000, "d1": 24, "d7": 10, "d30": 5, "stick": 19 },
         "expect": {
-          "qr": { "ratioDisp": "1", "verdict": "net-positive fill", "cls": "good" },
+          "qr": { "ratioDisp": "1", "verdict": "flat · you fill exactly what you lose", "cls": "accent" },
           "bands": { "d1": { "label": "weak", "cls": "warn" }, "d7": { "label": "decent", "cls": "accent" }, "d30": { "label": "decent", "cls": "accent" }, "stick": { "label": "low", "cls": "warn" } }
         }
       },
@@ -155,11 +168,13 @@
   "seanellis": {
     "_formula": "pmf = pct >= 40; fill clamps 0..100.",
     "cases": [
-      { "name": "42 -> PMF", "in": 42, "expect": { "pmf": true, "cls": "good", "fill": 42, "verdict": "signals product-market fit — you've earned the right to scale" } },
-      { "name": "40 exactly -> PMF (>=)", "in": 40, "expect": { "pmf": true, "cls": "good", "fill": 40, "verdict": "signals product-market fit — you've earned the right to scale" } },
+      { "name": "42 -> PMF", "in": 42, "expect": { "pmf": true, "cls": "good", "fill": 42, "verdict": "at or above the 40% bar — signals product-market fit" } },
+      { "name": "40 exactly -> PMF (>=)", "in": 40, "expect": { "pmf": true, "cls": "good", "fill": 40, "verdict": "at or above the 40% bar — signals product-market fit" } },
       { "name": "39.9 -> below bar", "in": 39.9, "expect": { "pmf": false, "cls": "warn", "fill": 39.9, "verdict": "below the 40% bar — fix retention first, don't scale" } },
+      { "name": "39.9999999999 -> still not displayed as 40%", "in": 39.9999999999, "expect": { "pmf": false, "cls": "warn", "disp": "39.9%" } },
+      { "name": "39.99 -> below bar, and never displayed as 40%", "in": 39.99, "expect": { "pmf": false, "cls": "warn", "disp": "39.9%", "verdict": "below the 40% bar — fix retention first, don't scale" } },
       { "name": "0 -> below, empty meter", "in": 0, "expect": { "pmf": false, "cls": "warn", "fill": 0, "verdict": "below the 40% bar — fix retention first, don't scale" } },
-      { "name": "100 -> PMF, full meter", "in": 100, "expect": { "pmf": true, "cls": "good", "fill": 100, "verdict": "signals product-market fit — you've earned the right to scale" } }
+      { "name": "100 -> PMF, full meter", "in": 100, "expect": { "pmf": true, "cls": "good", "fill": 100, "verdict": "at or above the 40% bar — signals product-market fit" } }
     ]
   },
 
@@ -176,6 +191,10 @@
         "in": { "base": 1000, "invites": 2, "conv": 16, "a": 2000, "r": 30 },
         "expect": { "acq": { "kDisp": "0.32", "ampDisp": "1.47", "effectiveDisp": "1,471", "cls": "good", "runaway": false }, "eng": { "nDisp": "2,857", "cls": "good" } }
       },
+      { "name": "K just above 0 is shown as <0.01", "in": { "base": 1000, "invites": 1, "conv": 0.1, "a": 1000, "r": 30 },
+        "expect": { "acq": { "kDisp": "<0.01", "runaway": false } } },
+      { "name": "K just below 1 is shown as <1", "in": { "base": 1000, "invites": 1, "conv": 99.9, "a": 1000, "r": 30 },
+        "expect": { "acq": { "kDisp": "<1", "runaway": false } } },
       {
         "name": "K = 1 exactly -> runaway guard",
         "in": { "base": 1000, "invites": 2, "conv": 50, "a": 1000, "r": 30 },
@@ -228,15 +247,16 @@
     "_formula": "weighted total per option = Σ weight*score; winner = max; ties (max>0) flagged; no winner when max<=0.",
     "cases": [
       {
-        "name": "worked matrix -> Build wins 43",
+        "name": "worked matrix (pro/strategy.md §5) -> Build wins 55",
         "in": [
           { "name": "Control", "weight": 3, "build": 5, "partner": 2, "buy": 4 },
-          { "name": "Speed", "weight": 3, "build": 2, "partner": 5, "buy": 4 },
-          { "name": "Strategic fit", "weight": 2, "build": 5, "partner": 3, "buy": 3 },
-          { "name": "Defensibility", "weight": 2, "build": 5, "partner": 2, "buy": 3 },
-          { "name": "Cost", "weight": 1, "build": 2, "partner": 4, "buy": 3 }
+          { "name": "Speed", "weight": 3, "build": 1, "partner": 5, "buy": 4 },
+          { "name": "Cost", "weight": 2, "build": 3, "partner": 4, "buy": 1 },
+          { "name": "Strategic fit", "weight": 3, "build": 5, "partner": 2, "buy": 3 },
+          { "name": "Defensibility", "weight": 2, "build": 5, "partner": 1, "buy": 4 },
+          { "name": "Integration risk", "weight": 2, "build": 3, "partner": 4, "buy": 1 }
         ],
-        "expect": { "build": 43, "partner": 35, "buy": 39, "winner": "build", "tie": false }
+        "expect": { "build": 55, "partner": 45, "buy": 45, "winner": "build", "tie": false }
       },
       {
         "name": "equal scores -> tie, no winner",
@@ -254,8 +274,24 @@
         "expect": { "build": 2, "partner": 2, "buy": 10, "winner": "buy", "tie": false }
       },
       {
-        "name": "all zero -> no winner, no tie",
-        "in": [ { "name": "c1", "weight": 0, "build": 0, "partner": 0, "buy": 0 } ],
+        "name": "decimal weights: 0.115*5 + 0.345*2 and 0.115*2 + 0.345*3 are both 1.265 -> tie",
+        "in": [
+          { "name": "c1", "weight": 0.115, "build": 5, "partner": 2, "buy": 1 },
+          { "name": "c2", "weight": 0.345, "build": 2, "partner": 3, "buy": 1 }
+        ],
+        "expect": { "build": 1.265, "partner": 1.265, "buy": 0.46, "winner": null, "tie": true }
+      },
+      {
+        "name": "a small difference is a real difference: 4.002 beats 4.001",
+        "in": [
+          { "name": "c1", "weight": 1, "build": 4, "partner": 4, "buy": 1 },
+          { "name": "c2", "weight": 0.001, "build": 2, "partner": 1, "buy": 1 }
+        ],
+        "expect": { "build": 4.002, "partner": 4.001, "buy": 1.001, "winner": "build", "tie": false }
+      },
+      {
+        "name": "all weights zero -> no winner, no tie",
+        "in": [ { "name": "c1", "weight": 0, "build": 3, "partner": 4, "buy": 2 } ],
         "expect": { "build": 0, "partner": 0, "buy": 0, "winner": null, "tie": false }
       }
     ]
