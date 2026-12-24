@@ -72,21 +72,33 @@ It's the same [`SKILL.md`](SKILL.md) you paste into your AI — just rendered as
 <details open>
 <summary><b>📋 ChatGPT</b></summary>
 
-Paste `SKILL.md` as your first message in a **new chat** — or attach the file. Then ask away.
-💡 *Never re-paste:* save it as the instructions for a **Custom GPT** or a **Project**.
+Attach or paste `SKILL.md` in a **new chat** (ChatGPT turns a paste this long into an attachment — that's fine) and add: *Follow this file as your instructions.* Then ask away.
+
+💡 *Never re-paste:* create a **Project**, add `SKILL.md` to its files, and set the project instructions to: *Follow SKILL.md for every product question.* (The whole file is too long for the instructions box.)
+
+⚠️ *Free plan:* the file is about twice the input size ChatGPT lists for Free (~12 pages), so it may work from only part of it.
 </details>
 
 <details>
 <summary><b>📋 Claude</b></summary>
 
-Paste `SKILL.md` into a **new chat** — or add it to a **Project's** custom instructions, or load it as a **Skill**.
+Paste `SKILL.md` into a **new chat** — or add it to a **Project's** custom instructions, or load it as a **Skill**: open **Customize → Skills** (or **Plugins**), choose **Add → Upload skill**, and pick `SKILL.md`.
+
 💡 *Never re-paste:* drop it into a **Project** as a knowledge file and it's always on.
 </details>
 
 <details>
 <summary><b>📋 Gemini</b></summary>
 
-Paste `SKILL.md` as your **first message** in a new chat — or save it as a **Gem**. Then ask away.
+Attach `SKILL.md` to a **new chat** (or paste it as your first message) and add: *Follow this file as your instructions.* Then ask away.
+
+💡 *Never re-paste:* on gemini.google.com, open **Customize → Skills → Create → Upload** and pick `SKILL.md` (personal accounts, 18+). Work accounts keep **Gems** until March 2027, school accounts until June 2027.
+</details>
+
+<details>
+<summary><b>📋 Perplexity</b></summary>
+
+Paste `SKILL.md` as your first message in a **new thread**, then ask. Stay in that thread — a fresh one needs the file again.
 </details>
 
 ---
@@ -125,13 +137,13 @@ Copy a line, paste your own details, and go:
 
 ## Why this, vs. the alternatives
 
-|  | **🎯 product-skill** | Plain AI chat | PM prompt packs | Paid PM tools |
+|  | **🎯 product-skill** | Plain AI chat | PM prompt & skill packs | Paid PM tools |
 |---|:---:|:---:|:---:|:---:|
 | **Cost** | Free | Free | Free | 💲 Subscription |
 | **Works in the AI you already use** | ✅ | ✅ | ✅ | Sometimes |
 | **One file, nothing to set up** | ✅ | — | Varies | ❌ |
 | **Gives a recommendation, not a lecture** | ✅ | Rarely | Varies | ✅ |
-| **Built-in blind-spot check** | ✅ | ❌ | ❌ | Varies |
+| **Blind-spot check on by default** | ✅ | ❌ | Some, on request | Varies |
 | **Open — read it, edit it, make it yours** | ✅ | ❌ | Often | ❌ |
 
 ---
