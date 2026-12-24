@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PRO: AI Products &amp; Evals — the executable eval playbook — product-skill</title>
-<meta name="description" content="Stand up evals for an LLM feature: fill-in eval plan, analyze→measure→improve loop, a worked error-analysis pass, LLM-judge validation with a TPR/TNR confusion matrix, offline-CI vs online EDDOps, golden set + promotion, MVQ bars + cost envelope, non-generative metrics, the Three Gulfs, and shadow-mode rollout with a kill-switch.">
+<meta name="description" content="Stand up evals for an LLM feature: fill-in eval plan, analyze→measure→improve loop, a worked error-analysis pass, LLM-judge validation with a TPR/TNR confusion matrix, offline-CI vs online EDDOps, golden set + promotion, MVQ bars + cost envelope, non-generative metrics, the Three Gulfs, shadow-mode rollout with a kill-switch, and agent + multi-turn evals.">
 <meta name="theme-color" content="#16130e">
 <meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
 <meta property="og:type" content="article">
@@ -207,6 +207,7 @@
   <a class="ps-rail__item" href="#operate" data-target="Operate"><span class="ps-rail__label">Operate it</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#bar" data-target="Bar"><span class="ps-rail__label">MVQ &amp; cost</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#rollout" data-target="Rollout"><span class="ps-rail__label">Rollout</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#agents" data-target="Agents"><span class="ps-rail__label">Agents</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
 </nav>
 
@@ -233,29 +234,29 @@
 
       <!-- Signature: the confusion matrix -->
       <div class="ps-stage" data-reveal>
-        <p class="ps-kicker" style="color:var(--accent-on-dark);margin-bottom:14px;">Validate the judge · "fail / bug found" = positive &nbsp;<span class="pe-illus">illustrative</span></p>
-        <div class="pe-matrix" role="img" aria-label="Confusion matrix. Judge equals fail: true positives 40, false positives 7. Judge equals pass: false negatives 5, true negatives 48. True positive rate 0.89, true negative rate 0.87.">
+        <p class="ps-kicker" style="color:var(--accent-on-dark);margin-bottom:14px;">Validate the judge · test split of 80 · "fail / bug found" = positive &nbsp;<span class="pe-illus">illustrative</span></p>
+        <div class="pe-matrix" role="img" aria-label="Confusion matrix, test split of 80. Judge equals fail: true positives 36, false positives 5. Judge equals pass: false negatives 4, true negatives 35. True positive rate 0.90, true negative rate 0.88.">
           <div class="pe-matrix__corner"></div>
           <div class="pe-matrix__colh">human = FAIL</div>
           <div class="pe-matrix__colh">human = PASS</div>
 
           <div class="pe-matrix__rowh">judge<br>= FAIL</div>
-          <div class="pe-cell pe-cell--tp"><span class="pe-cell__tag">TP</span><span class="pe-cell__v">40</span></div>
-          <div class="pe-cell pe-cell--fp"><span class="pe-cell__tag">FP</span><span class="pe-cell__v">7</span></div>
+          <div class="pe-cell pe-cell--tp"><span class="pe-cell__tag">TP</span><span class="pe-cell__v">36</span></div>
+          <div class="pe-cell pe-cell--fp"><span class="pe-cell__tag">FP</span><span class="pe-cell__v">5</span></div>
 
           <div class="pe-matrix__rowh">judge<br>= PASS</div>
-          <div class="pe-cell pe-cell--fn"><span class="pe-cell__tag">FN</span><span class="pe-cell__v">5</span></div>
-          <div class="pe-cell pe-cell--tn"><span class="pe-cell__tag">TN</span><span class="pe-cell__v">48</span></div>
+          <div class="pe-cell pe-cell--fn"><span class="pe-cell__tag">FN</span><span class="pe-cell__v">4</span></div>
+          <div class="pe-cell pe-cell--tn"><span class="pe-cell__tag">TN</span><span class="pe-cell__v">35</span></div>
         </div>
         <div class="pe-rates">
           <div class="pe-rate">
-            <div class="pe-rate__eq">TPR = TP / (TP+FN) = 40/45</div>
-            <div class="pe-rate__v">0.89</div>
+            <div class="pe-rate__eq">TPR = TP / (TP+FN) = 36/40</div>
+            <div class="pe-rate__v">0.90</div>
             <p class="pe-rate__d">catches real failures</p>
           </div>
           <div class="pe-rate">
-            <div class="pe-rate__eq">TNR = TN / (TN+FP) = 48/55</div>
-            <div class="pe-rate__v">0.87</div>
+            <div class="pe-rate__eq">TNR = TN / (TN+FP) = 35/40</div>
+            <div class="pe-rate__v">0.88</div>
             <p class="pe-rate__d">doesn't cry wolf on good outputs</p>
           </div>
         </div>
@@ -280,7 +281,7 @@
           <div class="pe-loop__node"><div class="pe-loop__t">Measure</div><div class="pe-loop__d">build the evaluator</div></div>
           <div class="pe-loop__arrow" aria-hidden="true">→</div>
           <div class="pe-loop__node"><div class="pe-loop__t">Improve</div><div class="pe-loop__d">fix, then re-run</div></div>
-          <p class="pe-loop__back">re-run every change — error analysis is ~60–80% of dev time, by hand (directional)</p>
+          <p class="pe-loop__back">re-run every change — error analysis + evals are ~60–80% of dev time (directional)</p>
         </div>
       </div>
 
@@ -291,9 +292,9 @@
           <p class="ps-take__b">"Evals are the new PRD" is useful folklore — but the spec is discovered from failures, not written upfront. A generic off-the-shelf "helpfulness" judge is vanity.</p>
         </div>
         <div class="ps-take">
-          <span class="ps-take__n">By hand</span>
+          <span class="ps-take__n">Look at data</span>
           <p class="ps-take__t">Error analysis is the work.</p>
-          <p class="ps-take__b">~60–80% of dev time is a human reading traces and coding the first thing that went wrong. 100% pass = the system isn't being challenged.</p>
+          <p class="ps-take__b">Error analysis + evals are ~60–80% of dev time (directional), most of it looking at data, not building checks. 100% pass on new cases = the system isn't being challenged.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">Validate the judge</span>
@@ -315,16 +316,16 @@
 
       <div class="pe-block" data-reveal>
         <div class="pe-code"><span class="k">FEATURE:</span> <span class="fill">____</span>   <span class="k">JOB-TO-BE-DONE</span> (Christensen): When I <span class="fill">__</span>, I want to <span class="fill">__</span>, so I can <span class="fill">__</span>.
-<span class="k">"GOOD" DEFINED FOR</span> (audience): <span class="fill">____</span>   (helpful differs per persona)
+<span class="k">"GOOD" DEFINED FOR</span> (audience): <span class="fill">____</span>   (helpful differs per persona — base §AI-Native)
 <span class="k">HARD CONSTRAINTS</span> (assert up front, no judge): valid JSON | never names competitor | no PII | <span class="fill">____</span>
-<span class="k">MVQ BAR:</span> do-not-ship = <span class="fill">___</span> | acceptable = <span class="fill">___</span> (+fallback) | delight = <span class="fill">___</span>
-<span class="k">COST ENVELOPE:</span> $<span class="fill">___</span> /successful task ceiling · p95 latency <span class="fill">___</span> ms
-<span class="k">DATASET:</span> ~100 representative traces from <span class="fill">____</span> (real ⟶ preferred; else synth via dims <span class="fill">____</span>)
-<span class="k">FAILURE TAXONOMY:</span> discovered from data — NOT authored upfront
-<span class="k">JUDGE:</span> binary pass/fail + critique; validated vs human labels; TPR/TNR reported
-<span class="k">OFFLINE (CI):</span> golden set N=<span class="fill">___</span>, deterministic asserts + judge, runs every change
-<span class="k">ONLINE (prod):</span> sample <span class="fill">___</span>% live traces, reference-free judge, CIs, weekly review
-<span class="k">ROLLOUT:</span> shadow → internal → cohort %; kill-switch = <span class="fill">___</span>
+<span class="k">MVQ BAR (§7):</span> do-not-ship = <span class="fill">___</span> | acceptable = <span class="fill">___</span> (+fallback) | delight = <span class="fill">___</span>
+<span class="k">COST ENVELOPE (§7):</span> $<span class="fill">___</span> /successful task ceiling · p95 latency <span class="fill">___</span> ms
+<span class="k">DATASET:</span> ~100+ diverse traces from <span class="fill">____</span> (real ⟶ preferred; else synth via dims <span class="fill">____</span>)
+<span class="k">FAILURE TAXONOMY:</span> discovered from data (§3) — NOT authored upfront
+<span class="k">JUDGE:</span> binary pass/fail + critique; validated vs human labels (§4); TPR/TNR reported
+<span class="k">OFFLINE (CI):</span> golden set N=<span class="fill">___</span>, deterministic asserts + judge, runs every change + on a schedule (§5)
+<span class="k">ONLINE (prod):</span> sample <span class="fill">___</span>% live traces, reference-free judge, CIs, weekly review (§5)
+<span class="k">ROLLOUT:</span> shadow → internal → cohort %; kill-switch = <span class="fill">___</span> (§10)
 <span class="k">OWNER:</span> PM owns taxonomy + "what good means" + golden labels; eng owns harness/CI.</div>
         <p style="font-size:14px;color:var(--ink-600);margin:0;">The <b>PM owns the taxonomy, "what good means," and the golden labels</b>; eng owns the harness and CI. That ownership line is the one people skip.</p>
       </div>
@@ -336,16 +337,16 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Section 3 · the worked pass</p>
-        <h2 class="ps-h2" data-reveal>Open-code 100 traces, then build evals only for the rows that hurt.</h2>
+        <h2 class="ps-h2" data-reveal>Open-code 100 traces, fix the prompt first, then build evals for the failures that still hurt.</h2>
         <p class="ps-lead ps-measure" data-reveal>Feature: an AI mortgage-doc summarizer for first-time homebuyers. A domain expert reads each trace, free-text note on the <b>first</b> thing that went wrong (upstream errors cause downstream symptoms — code the head). <span class="pe-illus" style="margin-left:6px;">illustrative</span></p>
       </div>
 
       <div class="pe-block" data-reveal style="margin-bottom:20px;">
-        <p style="margin:0;font-size:13.5px;color:var(--ink-600);"><b>Open-code</b> the first thing that went wrong on each trace, then <b>axial-code until saturation ≈ ~20 traces with no new bucket</b> (an LLM can propose groupings; you refine).</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink-600);"><b>Open-code</b> the first thing that went wrong on each trace (read ≥30 by hand before any AI suggests failures), then <b>axial-code until saturation: ≥100 reviewed, new traces add no bucket</b> (an LLM can propose groupings; you refine).</p>
         <details class="pe-more">
           <summary>Read the raw open-coding notes</summary>
           <p style="font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--ink-600);margin:6px 0 0;">
-            "invented an APR figure not in the source doc" · "refused — said 'consult a financial advisor' instead of summarizing" · "summary correct but 1100 words, user wanted the gist" · "missed the prepayment-penalty clause entirely" · "used 'amortization' with no plain-English gloss" · "JSON broke — trailing comma"
+            "invented an APR figure not in the source doc" · "refused — said 'consult a financial advisor' instead of summarizing" · "summary correct but 1100 words, user wanted the gist" · "missed the prepayment-penalty clause entirely" · "used 'amortization' with no plain-English gloss — wrong for first-timer" · "JSON broke — trailing comma"
           </p>
         </details>
       </div>
@@ -365,7 +366,7 @@
         </table>
       </div>
 
-      <p style="max-width:64ch;margin:16px auto 0;font-size:14.5px;line-height:1.6;color:var(--ink-600);" data-reveal>Build evals for the rows that <b>hurt</b>, not all of them. The <b>23 over-length</b> cases are cheap to fix (a deterministic assert, no judge). The <b>14 hallucinated numbers</b> are the real spec — that's the <b>MVQ do-not-ship line</b>. Then 10–20 fresh traces/week catch drift and new modes. <b>100% pass = system not challenged.</b></p>
+      <p style="max-width:64ch;margin:16px auto 0;font-size:14.5px;line-height:1.6;color:var(--ink-600);" data-reveal><b>Fix the prompt first</b> — if it never asked for brevity, the <b>23 over-length</b> cases are a spec gap, not an eval gap; keep a cheap word-count assert to hold the fix. Build evaluators for the failures that <b>hurt</b> and survive the prompt fix. The <b>14 hallucinated numbers</b> are the real spec — that's the <b>MVQ do-not-ship line</b>. Then 10–20 fresh traces/week catch drift and new modes. <b>100% pass on new cases = system not challenged</b>; regression checks should sit near 100%.</p>
     </div>
   </section>
 
@@ -379,21 +380,21 @@
 
       <div class="pe-blocks" data-stagger>
         <article class="pe-block">
-          <p class="pe-block__src">Shankar et al. arXiv:2404.12272 · Husain &amp; Shankar</p>
+          <p class="pe-block__src">Khan (LLM-judge validation, Arize/Lenny's) · Husain &amp; Shankar · criteria drift: Shankar et al. arXiv:2404.12272</p>
           <h3 class="pe-block__name">The protocol</h3>
           <ol style="margin:0;padding-left:20px;font-size:14.5px;line-height:1.7;color:var(--on-dark-70);">
-            <li><b>Binary pass/fail + written critique.</b> NOT a 1–5 Likert — adjacent points are noise; annotators camp the middle and criteria drift.</li>
-            <li>The PM hand-labels a held-out set (<b>~50–100 traces</b>) — the benevolent-dictator labeler. Multiple annotators = noise.</li>
-            <li>Run the judge on the same set. Build the confusion matrix (treat <b>"fail / bug found" as positive</b>) → the hero above: TP 40, FN 5, TN 48, FP 7 → <b>TPR 0.89, TNR 0.87</b>.</li>
-            <li>Report <b>both</b> — no single fixed % is canonical; iterate the judge prompt until both are high enough for the stakes.</li>
+            <li><b>Binary pass/fail + written critique.</b> NOT a 1–5 Likert — adjacent points are noise; annotators camp the middle (hamel.dev evals-faq). Expect <b>criteria drift</b>: grading outputs changes your criteria, so re-check your early labels (Shankar et al.).</li>
+            <li>The PM or a domain expert (one benevolent-dictator labeler — multiple annotators = noise) labels <b>~100–200 traces per failure mode</b>, one judge per mode. Split, for example: <b>train</b> 20% (judge-prompt examples) · <b>dev</b> 40% (tune here) · <b>test</b> 40% (run once, last). When possible, 30–50 Pass and 30–50 Fail in both dev and test (~150+ labels; seek rare Fails).</li>
+            <li>Run the judge on dev while you tune, then once on test. Build the confusion matrix (treat <b>"fail / bug found" as positive</b>) → the hero above: TP 36, FN 4, TN 35, FP 5 (test split of 80) → <b>TPR 0.90, TNR 0.88</b>.</li>
+            <li>Report <b>both</b> — no single fixed % is canonical; iterate the judge prompt on dev until both suit the stakes, then quote test numbers (far below dev → check sample size, case mix and overfitting; after you rework the judge, use a fresh test set).</li>
           </ol>
           <div class="pe-formula" style="margin-top:14px;">TPR = TP/(TP+FN) &nbsp;(catches real failures) &nbsp;·&nbsp; TNR = TN/(TN+FP) &nbsp;(doesn't cry wolf)</div>
         </article>
 
         <article class="pe-block">
           <h3 class="pe-block__name">Bias controls</h3>
-          <p><b>Position</b> — randomize A/B order in pairwise judging. <b>Verbosity</b> — the judge prefers longer answers; control length or instruct against it. <b>Self-preference</b> — models favor their own output; don't let the generator judge itself.</p>
-          <p>Prefer a <b>panel of judges</b> (e.g. 3 different models, majority / average) over one. <b>Re-validate</b> the judge whenever you change its prompt or swap the model behind it.</p>
+          <p><b>Position</b> — randomize A/B order in pairwise judging. <b>Verbosity</b> — the judge prefers longer answers; control length or instruct against it. <b>Self-preference</b> — models can favor their own output.</p>
+          <p>Check for each; if agreement with human labels is weak, switch the judge model or use a small <b>panel</b> (e.g. 3 models, majority). <b>Re-validate</b> the judge whenever you change its prompt or swap the model behind it — and on the golden-set schedule, because a vendor can swap it for you.</p>
         </article>
       </div>
     </div>
@@ -404,12 +405,12 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Sections 5, 6, 9 · run it in production</p>
-        <h2 class="ps-h2" data-reveal>Two lanes, a growing golden set, three gulfs to bridge.</h2>
+        <h2 class="ps-h2" data-reveal>Two lanes, a curated golden set, three gulfs to bridge.</h2>
       </div>
 
       <div class="pe-blocks" data-stagger>
         <article class="pe-block">
-          <p class="pe-block__src">Nika &amp; Granados (AIPDL) · EDDOps</p>
+          <p class="pe-block__src">EDDOps · deployment ≠ completion</p>
           <h3 class="pe-block__name">5 · Offline (CI) vs Online (prod)</h3>
           <div class="pe-tablewrap">
             <table class="pe-table">
@@ -417,19 +418,19 @@
               <tbody>
                 <tr><th>Dataset</th><td>small curated golden set</td><td>sampled live traces</td></tr>
                 <tr><th>Evaluators</th><td>deterministic asserts first, then validated judge</td><td>reference-free judges (no ground truth)</td></tr>
-                <tr><th>Cadence</th><td>every commit / prompt / model swap</td><td>continuous sample + weekly failure-mode review</td></tr>
+                <tr><th>Cadence</th><td>every commit / prompt / model swap + on a schedule (vendor reroutes)</td><td>continuous sample + weekly failure-mode review</td></tr>
                 <tr><th>Watch</th><td>pass-rate per failure mode, regression count</td><td>CIs, drift, new clusters → promote to golden set</td></tr>
               </tbody>
             </table>
           </div>
-          <p style="margin-top:12px;"><b>EDDOps</b> (eval-driven dev): the golden set is the regression suite; prod failures flow back into it. This is the AIPDL "deployment ≠ completion" stage made operational — monitoring is a <em>stage</em>, not an afterthought, because models drift and inputs shift.</p>
+          <p style="margin-top:12px;"><b>EDDOps</b> (eval-driven dev): the golden set is the regression suite; prod failures flow back into it. This is "deployment ≠ completion" (our addition to AIPDL) made operational — monitoring is a <em>stage</em>, not an afterthought, because models drift and inputs shift.</p>
         </article>
 
         <article class="pe-block">
           <h3 class="pe-block__name">6 · Golden set + regression promotion</h3>
           <p>Small, curated, labeled inputs + pass/fail — high-signal, not big. Seed one canonical example per failure mode + clear passes, balance across the synth dimensions, label personally.</p>
-          <div class="pe-formula">prod failure → minimal reproducing input → <b>permanent</b> golden case (dated, tagged with the mode it guards)</div>
-          <p><b>The set only grows; you never delete a regression case.</b></p>
+          <div class="pe-formula">prod failure → minimal reproducing input → <b>regression case</b> in the golden set (dated, tagged with the mode it guards)</div>
+          <p>Refresh stale cases. Cheap asserts stay; costly always-passing judges run less often where risk permits; retire only low-risk or redundant ones, <b>never a critical check</b>.</p>
         </article>
 
         <article class="pe-block">
@@ -457,14 +458,14 @@
         <article class="pe-block">
           <p class="pe-block__src">Nika · MVQ tiers + cost envelope</p>
           <h3 class="pe-block__name">7 · MVQ tier worksheet</h3>
-          <p>Set the bar per feature <b>before</b> building. (Numbers are a contextual rule of thumb, not a standard.)</p>
+          <p>Set the bar per feature <b>before</b> building. (The tiers show a high-stakes example, the section 3 mortgage-doc summarizer — not defaults; set yours by the cost of a miss.)</p>
           <div class="pe-ladder" style="margin:8px 0 14px;">
             <div class="pe-rung pe-rung--del"><span class="pe-rung__tier">Delight</span><span class="pe-rung__def"><b>≥9.5/10</b>, no material-clause misses — autonomous, near-perfect</span><span class="pe-rung__ship">raise threshold / version</span></div>
             <div class="pe-rung pe-rung--acc"><span class="pe-rung__tier">Acceptable</span><span class="pe-rung__def"><b>≥8/10</b> right, no-retry; misses caught by human review</span><span class="pe-rung__ship">ship w/ fallback</span></div>
             <div class="pe-rung pe-rung--dns"><span class="pe-rung__tier">Do-not-ship</span><span class="pe-rung__def">fails a hard constraint or erodes trust — <b>any hallucinated number</b></span><span class="pe-rung__ship">block</span></div>
           </div>
           <p>Rule of thumb (directional): <b>~8–9/10 right with no retry feels magical</b>; <b>~1-in-5 visible misses erodes trust.</b> The quality ceiling rises across versions — V1 launches with human-in-loop fallback and you set leadership / customer expectations on that ceiling up front (an optics deliverable, not just an eng note).</p>
-          <div class="pe-formula">cost-per-inference envelope: (tokens_in·$ + tokens_out·$ + infra) ÷ resolved jobs ≤ $<span style="color:var(--tell);">___</span></div>
+          <div class="pe-formula">cost-per-task envelope: (tokens_in·$ + tokens_out·$ + infra) ÷ resolved jobs ≤ $<span style="color:var(--tell);">___</span></div>
           <p><b>Delight that loses money per successful task doesn't ship.</b> Hold this envelope when pricing on outcomes — model cost is variable COGS.</p>
         </article>
 
@@ -494,13 +495,13 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Section 10 · shadow-mode rollout</p>
         <h2 class="ps-h2" data-reveal>Run it silently first, then widen behind a flag.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Run the AI alongside the human / incumbent to gather at-scale eval data at zero customer risk, THEN widen.</p>
+        <p class="ps-lead ps-measure" data-reveal>Run the AI alongside the human / incumbent to gather at-scale eval data, THEN widen. Hidden output is not zero risk: disable real side effects (payments, emails, writes) and protect the logged data.</p>
       </div>
 
       <div class="pe-stages" data-stagger style="margin-bottom:26px;">
         <div class="pe-stage">
           <span class="pe-stage__n">Stage 0 · SHADOW</span>
-          <p class="pe-stage__t">AI runs, output logged, NOT shown</p>
+          <p class="pe-stage__t">AI runs, output logged, NOT shown; no real actions</p>
           <p class="pe-stage__b">Compare vs human on live volume. <b>Gate:</b> offline pass-rate holds on real traffic; no new critical mode.</p>
         </div>
         <div class="pe-stage">
@@ -528,9 +529,38 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- ===== AGENTS + MULTI-TURN ===== -->
+  <section class="ps-band ps-band--cream" id="agents" data-screen-label="Agents">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Section 11 · agents + multi-turn</p>
+        <h2 class="ps-h2" data-reveal>Grade the end state first, then each tool call.</h2>
+      </div>
+      <div class="pe-blocks" data-stagger style="margin-bottom:20px;">
+        <article class="pe-block">
+          <h3 class="pe-block__name">End state, then tool calls</h3>
+          <p>Grade the end state first, then per tool call check <b>name, arguments, result, resulting state</b>. A valid call that skipped a needed approval or a required check is a <b>fail</b>.</p>
+        </article>
+        <article class="pe-block">
+          <h3 class="pe-block__name">Locate the break</h3>
+          <p>Use a <b>transition matrix</b> (last good state × first failure); start with the biggest cell.</p>
+        </article>
+        <article class="pe-block">
+          <h3 class="pe-block__name">Multi-turn</h3>
+          <p>Try to reproduce the failure in a single turn first. If it needs the context, <b>replay the first N-1 turns</b> of a real conversation and grade the next one; simulated users are more flexible but less realistic.</p>
+        </article>
+        <article class="pe-block">
+          <h3 class="pe-block__name">Balance the set, repeat each task</h3>
+          <p>Include tasks where the agent should act <b>and</b> where it should not. Run each task k times; report <b>pass^k</b> where users need it right every time (<a href="../../guide/ai-native/#mode-fork">Generative vs agentic</a>).</p>
+        </article>
+      </div>
+
       <div class="pe-block" data-reveal style="border-left:3px solid var(--tell);">
-        <h3 class="pe-block__name" style="color:var(--on-dark)!important;">Closing pitfalls</h3>
-        <p>A generic off-the-shelf <b>"helpfulness" judge = vanity</b>. And "evals are the new PRD" is useful folklore (Foody / Braintrust) — the spec is <b>discovered from data</b>, not authored upfront.</p>
+        <h3 class="pe-block__name">Closing pitfalls</h3>
+        <p>A generic off-the-shelf <b>"helpfulness" judge = vanity</b>. And "evals are the new PRD" is useful folklore (Braintrust; Mercor's Foody) — the spec is <b>discovered from data</b>, not authored upfront.</p>
       </div>
     </div>
   </section>
@@ -568,7 +598,7 @@
 </main>
 
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

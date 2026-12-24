@@ -72,7 +72,7 @@
     head.appendChild(el("span", "tl-panel__formula", "Reach × Impact × Confidence ÷ Effort"));
     container.appendChild(head);
     container.appendChild(el("p", "tl-panel__note",
-      "Edit the numbers — the ranking re-sorts live. Confidence is an honest discount (%), not a fudge factor."));
+      "Edit the numbers — the verdicts update live. Confidence is an honest discount (%), not a fudge factor."));
 
     var scroll = el("div", "tl-scroll");
     var table = el("div", "tl-rice");

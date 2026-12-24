@@ -265,7 +265,7 @@
       <!-- before / after -->
       <div class="hm-ba">
         <p class="hm-ba__label" data-reveal>See the difference — same AI, same question</p>
-        <div class="hm-ask" data-reveal><span class="hm-ask__tag">YOU ASK</span>“We have 5 features requested for next quarter but only room for 2. How do I decide?”</div>
+        <div class="hm-ask" data-reveal><span class="hm-ask__tag">YOU ASK</span>“We have 5 features requested for next quarter but only room for 2. D and E can't start until C ships. A is quick, and loses value every week it waits. B is big and unproven. How do I decide?”</div>
         <div class="hm-ba__grid" data-stagger>
           <div class="hm-panel hm-panel--plain">
             <p class="hm-panel__cap">Plain AI</p>
@@ -274,12 +274,12 @@
           </div>
           <div class="hm-panel hm-panel--skill">
             <p class="hm-panel__cap">AI + product-skill</p>
-            <p><b>Use RICE here</b> — you have rough reach and effort, so it gives a defensible ranking fast.</p>
-            <p><b>Ship A and C this quarter.</b> A is high-reach, low-effort. C is the enabler the rest depends on. <b>Defer B</b> (high effort, unproven), <b>park D + E.</b></p>
-            <p class="hm-flag">⚠ <b>Blind-spot check:</b> RICE rewards <em>this quarter's</em> reach — if B is your enterprise bet, it'll quietly under-rank it. Flag it as a strategic call, separate from the score.</p>
+            <p><b>Don't RICE this</b> — two of the five wait on C, and RICE scores every item as if it stood alone. Ask what waiting costs instead.</p>
+            <p><b>Ship A and C next quarter.</b> A because it is quick and every week without it costs you. C because D and E can't start until it ships. <b>Defer B</b> until you have evidence for it, and <b>re-rank D + E</b> once C is out. <em>Confidence: MODERATE — one comparison decides which goes first: does holding D and E back while you build A cost more than holding A back while you build C? If yes, C first. If no, A first.</em></p>
+            <p class="hm-flag">⚠ <b>Blind-spot check:</b> this assumes B can wait. If B is your enterprise bet, a one-quarter view will under-rank it every time. Flag it to leadership as a strategic call, separate from the ranking.</p>
           </div>
         </div>
-        <p class="hm-ba__note" data-reveal>The A–E features are a placeholder to show the format — not a real case.</p>
+        <p class="hm-ba__note" data-reveal>An illustration of the two answer styles, not a recorded transcript. The A–E features are made up.</p>
       </div>
 
       <span class="hm-cue" data-reveal><span class="hm-cue__chev" aria-hidden="true"></span>Scroll to learn the system</span>
@@ -297,7 +297,7 @@
 
       <div class="hm-loop">
         <div class="hm-loop__track" data-draw aria-hidden="true"></div>
-        <ol class="hm-loop__steps" data-stagger data-stagger="left">
+        <ol class="hm-loop__steps" data-stagger="left">
           <li class="hm-step">
             <span class="hm-step__n">01</span>
             <h3 class="hm-step__t">Clarify only if ambiguous</h3>
@@ -353,7 +353,7 @@
         <h2 class="ps-h2" data-reveal>The whole craft, in ten moves.</h2>
         <p class="ps-lead ps-measure" data-reveal>Each links to its page in the Field Guide — the frameworks, the traps, and the live tools for that discipline.</p>
       </div>
-      <div class="hm-discgrid" data-stagger data-stagger="scale">
+      <div class="hm-discgrid" data-stagger="scale">
 
         <a class="hm-disc" href="guide/strategy/index.html">
           <div class="hm-disc__head"><span class="hm-disc__glyph" aria-hidden="true" style="background:#3b5bdb;">STR</span><h3 class="hm-disc__name">Strategy</h3><span class="hm-disc__num">01</span></div>
@@ -447,7 +447,7 @@
 
         <a class="hm-canon__card" href="guide/discovery/index.html#jtbd">
           <div class="hm-canon__top"><span class="hm-canon__k">02</span><h3 class="hm-canon__name">JTBD job story</h3></div>
-          <p class="hm-canon__desc">“When I [situation], I want to [motivation], so I can [outcome].” Frame the struggle, not the feature.</p>
+          <p class="hm-canon__desc">“When I [situation], I want to [motivation], so I can [expected outcome].” Frame the struggle, not the feature.</p>
           <span class="hm-canon__go">Discovery →</span>
         </a>
 
@@ -477,7 +477,7 @@
 
         <a class="hm-canon__card" href="guide/gtm/index.html#positioning">
           <div class="hm-canon__top"><span class="hm-canon__k">07</span><h3 class="hm-canon__name">Dunford 5-step positioning</h3></div>
-          <p class="hm-canon__desc">Competitive alternatives → unique attributes → value → target market → market category, derived in order.</p>
+          <p class="hm-canon__desc">First decide what you position and for whom. Then derive in order: competitive alternatives → unique attributes → value → best-fit customers → market category.</p>
           <span class="hm-canon__go">GTM →</span>
         </a>
 
@@ -489,7 +489,7 @@
 
         <a class="hm-canon__card" href="guide/ai-native/index.html#evals">
           <div class="hm-canon__top"><span class="hm-canon__k">09</span><h3 class="hm-canon__name">Evals-as-QA loop</h3></div>
-          <p class="hm-canon__desc">For any LLM feature the eval suite is the spec. Analyze → measure → improve, and re-run every change.</p>
+          <p class="hm-canon__desc">For any LLM feature the eval suite is the spec. Analyze → measure → improve; re-run on every change and on a schedule.</p>
           <span class="hm-canon__go">AI-Native →</span>
         </a>
 
@@ -567,7 +567,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="sources/index.html">SKILL.md v4.2</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a> · a visual field guide by Gowtham Kethineedi</p>
+  <p class="ps-footer__stamp">Built from <a href="sources/index.html">SKILL.md v4.3</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a> · a visual field guide by Gowtham Kethineedi</p>
 </footer>
 
 <script src="assets/vendor/gsap.min.js"></script>

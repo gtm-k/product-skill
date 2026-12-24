@@ -273,7 +273,7 @@
           <p class="pm-block__src">Amplitude North Star Playbook</p>
           <h3 class="pm-block__name">The method — factor value into breadth × frequency × depth</h3>
           <p>ONE metric that captures delivered customer value + revenue, broken into 3–5 <em>movable</em> input metrics that ladder to it. Inputs must be (a) leading, (b) ownable by a team, (c) collectively ~explain the NSM. If an input can't be moved by a squad next quarter, it's a <b>context metric</b>, not an input.</p>
-          <p>Do it on a whiteboard: state the value moment in one sentence ("a user listens to music they like") → write the NSM as a <em>quantity of that value over time</em>, not a count of events → algebraically factor it into breadth × frequency × depth (× quality) → assign each input an owner + a guardrail → sanity-check: <b>if every input moves +10%, does the NSM move ~+33%?</b> If not, the tree leaks.</p>
+          <p>Do it on a whiteboard: state the value moment in one sentence ("a user listens to music they like") → write the NSM as a <em>quantity of that value over time</em>, not a count of events → algebraically factor it into breadth × frequency × depth (× quality) → assign each input an owner + a guardrail → sanity-check: <b>do the actual input values rebuild the reported NSM?</b> If the tree is an exact identity and they don't, you're missing a factor or double-counting; if it only approximates the NSM, track the size of the gap. +10% on every input gives ×1.1ⁿ if the tree multiplies (3 inputs → +33%, 4 → +46%, 5 → +61%), +10% if it adds, in between if it mixes. That checks the arithmetic, not the cause: prove each lever by experiment.</p>
           <div class="pm-work">
             <p class="pm-work__k">Worked — Spotify (illustrative)</p>
             <p><span class="m">Time Spent Listening (NSM) = WAU × sessions/WAU/week × minutes/session</span> · WAU <b>220M</b> · sessions/user/wk <b>11</b> · minutes/session <b>24</b> → NSM ≈ 220M × 11 × 24 = <b>~58.1B listener-minutes/wk</b>. A recommender that autoplays filler raises depth while <em>quality</em> (thumbs-down) degrades — Goodhart. That's why depth needs the satisfaction guardrail in the same row.</p>
@@ -291,7 +291,7 @@
       <div class="pm-blocks" data-stagger>
         <article class="pm-block">
           <p class="pm-block__src">§2 · guardrail taxonomy</p>
-          <h3 class="pm-block__name">Pair at least one guardrail per input — the classes that move against the user</h3>
+          <h3 class="pm-block__name">Pair at least one guardrail, ideally one per input — the classes that could move against the user</h3>
           <div class="pm-tablewrap">
             <table class="pm-table">
               <thead><tr><th scope="col">Class</th><th scope="col">Example guardrail</th><th scope="col">Catches</th></tr></thead>
@@ -326,7 +326,7 @@
           <p class="pm-formula">MAU(t) = Retained + New + Resurrected &nbsp;·&nbsp; ΔMAU = (New + Resurrected) − Churned &nbsp;·&nbsp; <b>Quick Ratio = (New + Resurrected) ÷ Churned</b></p>
           <div class="pm-work">
             <p class="pm-work__k">Worked (illustrative)</p>
-            <p>Last month MAU 100k. This month: New <b>+18k</b>, Resurrected <b>+6k</b>, Churned <b>−20k</b> → MAU = 80k retained + 18k + 6k = <b>104k</b>. <b>Quick Ratio = (18+6)/20 = 1.2.</b> Below 1 = leaking faster than filling; ~1.0 treading water; growth SaaS often targets ~1.5–2+ (directional). A QR of 1.2 off heavy acquisition is fragile — you're one acquisition dip from shrinking. Shrinking churn usually beats buying new users, because churn compounds against every future cohort.</p>
+            <p>Last month MAU 100k. This month: New <b>+18k</b>, Resurrected <b>+6k</b>, Churned <b>−20k</b> → MAU = 80k retained + 18k + 6k = <b>104k</b>. <b>Quick Ratio = (18+6)/20 = 1.2.</b> Below 1 = leaking faster than filling; most consumer apps sit just above 1 (Hsu); ~1–1.5 is decent, 2+ strong (directional). A QR of 1.2 off heavy acquisition is fragile — you're one acquisition dip from shrinking. These bands count users. The SaaS version counts revenue — (new + expansion MRR) ÷ (churned + contraction MRR) — and its classic investor bar is ~4 (Hamid, directional). Never grade one on the other's band. Shrinking churn usually beats buying new users, because churn compounds against every future cohort.</p>
           </div>
 
           <details class="pm-more">
@@ -374,7 +374,7 @@
         <article class="pm-block">
           <p class="pm-block__src">Croll &amp; Yoskovitz · Lean Analytics</p>
           <h3 class="pm-block__name">NRR vs OMTM-by-stage</h3>
-          <p>Default B2B NSM = <b>Net Revenue Retention</b> (expansion − contraction − churn on the existing base): &gt;100% healthy, ~120%+ best-in-class (directional). NRR proves land-and-expand works and survives a CFO. But NRR is a <b>lagging</b> outcome — pair it with a stage-specific <b>OMTM</b> (One Metric That Matters), the single metric for your <em>current</em> constraint:</p>
+          <p>Default B2B NSM = <b>Net Revenue Retention</b> (starting customers' recurring revenue now ÷ at the start: + expansion − contraction − churn, no new logos): &gt;100% healthy, ~120%+ best-in-class (directional; mid/high ACV — band by price point). NRR proves land-and-expand works and survives a CFO. But NRR is a <b>lagging</b> outcome — pair it with a stage-specific <b>OMTM</b> (One Metric That Matters), the single metric for your <em>current</em> constraint:</p>
           <div class="pm-tablewrap">
             <table class="pm-table">
               <thead><tr><th scope="col">Stage / constraint</th><th scope="col">OMTM to obsess this quarter</th></tr></thead>
@@ -454,13 +454,13 @@
             <table class="pm-table">
               <thead><tr><th scope="col">Metric</th><th scope="col">Weak</th><th scope="col">Decent</th><th scope="col">Strong</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Retention D1</th><td class="num weak">&lt;25%</td><td class="num">~30–40%</td><td class="num strong">40%+</td></tr>
-                <tr><th scope="row">Retention D7</th><td class="num weak">&lt;10%</td><td class="num">~10–20%</td><td class="num strong">20%+</td></tr>
-                <tr><th scope="row">Retention D30</th><td class="num weak">&lt;5%</td><td class="num">~5–10%</td><td class="num strong">10%+</td></tr>
+                <tr><th scope="row">Retention D1 (consumer app)</th><td class="num weak">&lt;25%</td><td class="num">~25–40%</td><td class="num strong">40%+</td></tr>
+                <tr><th scope="row">Retention D7 (consumer app)</th><td class="num weak">&lt;10%</td><td class="num">~10–20%</td><td class="num strong">20%+</td></tr>
+                <tr><th scope="row">Retention D30 (consumer app)</th><td class="num weak">&lt;5%</td><td class="num">~5–10%</td><td class="num strong">10%+</td></tr>
                 <tr><th scope="row">DAU/MAU stickiness</th><td class="num weak">&lt;10%</td><td class="num">~20%</td><td class="num strong">50%+ (daily habit)</td></tr>
-                <tr><th scope="row">Quick Ratio (growth co.)</th><td class="num weak">&lt;1 (shrinking)</td><td class="num">~1–1.5</td><td class="num strong">2+</td></tr>
-                <tr><th scope="row">NRR (B2B SaaS)</th><td class="num weak">&lt;90%</td><td class="num">100–110%</td><td class="num strong">120%+</td></tr>
-                <tr><th scope="row">Freemium free→paid</th><td class="num weak">&lt;2%</td><td class="num">~2–5%</td><td class="num strong">5%+</td></tr>
+                <tr><th scope="row">Quick Ratio (users, not MRR)</th><td class="num weak">&lt;1 (shrinking)</td><td class="num">~1–1.5</td><td class="num strong">2+</td></tr>
+                <tr><th scope="row">NRR (B2B SaaS, mid/high ACV)</th><td class="num weak">&lt;90%</td><td class="num">100–110%</td><td class="num strong">120%+</td></tr>
+                <tr><th scope="row">Standard freemium free→paid (6 mo, self-serve)</th><td class="num weak">&lt;2.5%</td><td class="num">3–5%</td><td class="num strong">8%+</td></tr>
               </tbody>
             </table>
           </div>
@@ -484,7 +484,7 @@
         <article class="pm-block">
           <p class="pm-block__src">L.E.K. · Identifying &amp; Managing Key Value Drivers (2017)</p>
           <h3 class="pm-block__name">The value-driver tornado — rank by ΔNPV, then filter by controllability</h3>
-          <p>Factor enterprise value (NPV / operating profit) into the operating drivers a team can move — <b>price · volume · mix · cost · capital · retention</b> — then rank by <b>leverage, not manageability</b>. Three steps: <b>Map</b> (disaggregate "until you reach the level where daily operating decisions reside") → <b>Sensitivity test</b> (perturb each ±10%, measure ΔNPV, rank by swing — the tornado) → <b>Controllability filter</b> (keep only what management can move).</p>
+          <p>Factor enterprise value (NPV / operating profit) into the operating drivers a team can move — <b>price · volume · mix · cost · capital · retention</b> — then rank by <b>leverage, not manageability</b>. Three steps: <b>Map</b> (disaggregate "until you reach the level where daily operating management decisions reside") → <b>Sensitivity test</b> (perturb each ±10%, measure ΔNPV, rank by swing — the tornado) → <b>Controllability filter</b> (keep only what management can move).</p>
 
           <p class="ps-kicker" style="margin:16px 0 10px;">Worked — L.E.K. petroleum case (all figures illustrative, ΔNPV swing)</p>
           <div class="pm-tornado" role="img" aria-label="Tornado chart of value-driver sensitivity: consumer/retail margin dwarfs all others at $485-681M but is uncontrollable; retail investment $385M, retail volume $321M, and rail cost $281M are the controllable KPIs; trucking cost and industrial volume are near-zero.">
@@ -497,7 +497,7 @@
               <div class="pm-trow__track"><div class="pm-trow__bar pm-trow__bar--kpi" style="width:57%;">$385M · KPI</div></div>
             </div>
             <div class="pm-trow">
-              <span class="pm-trow__lbl"><b>Retail volume</b> (discounting)</span>
+              <span class="pm-trow__lbl"><b>Retail volume</b></span>
               <div class="pm-trow__track"><div class="pm-trow__bar pm-trow__bar--kpi" style="width:47%;">$321M · KPI</div></div>
             </div>
             <div class="pm-trow">
@@ -610,7 +610,7 @@
 </main>
 
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

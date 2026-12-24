@@ -1,5 +1,5 @@
 ===== BEGIN PRO: DISCOVERY =====
-Load when: writing an interview guide, building or pruning an Opportunity Solution Tree, or designing the assumption test that decides a build/no-build call. Base §Discovery names the models; this is the worked depth — templates, scripts, and decision bars you paste and fill. Attributions: Teresa Torres (*Continuous Discovery Habits* — Trio, OST, story-based interviewing, AI-era cautions); Christensen (JTBD, Four Forces, Milkshake competition); Ulwick (ODI / opportunity scoring); Perri (Product Kata); the Udezues (*Building Rocketships* 2025 — sharp-problem test, Zone-of-Benefit); Klein (pre-mortem; Doshi in PM). Model-Capability assumption ties to §AI-Native.
+Load when: writing an interview guide, building or pruning an Opportunity Solution Tree, or designing the assumption test that decides a build/no-build call. Base §Discovery names the models; this is the worked depth — templates, scripts, and decision bars you paste and fill. Attributions: Teresa Torres (*Continuous Discovery Habits* — Trio, OST, story-based interviewing, AI-era cautions); Christensen (JTBD, Milkshake competition); Moesta & Spiek (Four Forces); Ulwick (ODI / opportunity scoring); Perri (Product Kata); the Udezues (*Building Rocketships* 2025 — sharp-problem test, Zone-of-Benefit); Klein (pre-mortem; Doshi in PM). Model-Capability assumption ties to §AI-Native.
 
 ## 1. Run discovery as a system, not a study — the weekly loop
 Discovery fails when it's a one-off "research phase" before a build. Make it a standing cadence the Trio owns:
@@ -25,7 +25,7 @@ THE STORY (the core — anchor to ONE recent real instance):
    - "What were you trying to get done right before that?"
    - "What did you do next? ...and then?"  (walk the timeline step by step)
    - "Show me / where were you / what else was open?"  (recreate the scene)
-   - "Last time that happened, what did you do instead?"  (the workaround = the demand signal)
+   - "Last time that happened, what did you do instead?"  (a PAINFUL workaround = the demand signal)
    - "What made you finally decide to [act]?"  (trigger / push)
    - "What almost stopped you?"  (anxiety / inertia — see §6 Four Forces)
 
@@ -45,12 +45,12 @@ The OST (Torres) is a living artifact, not a one-time diagram. Build it in this 
 **Step 1 — Anchor the single outcome at the root.** One *product* outcome (a behavior change you can move and measure), not a business metric and not a feature. "Increase weekly active teams" ✓; "ship collaboration" ✗ (that's a solution); "grow revenue" ✗ (business outcome — translate it down to the product behavior that drives it). A tree with two roots is two trees — split them.
 
 **Step 2 — Populate opportunities from interview snippets (evidence up).** An opportunity is a **need, pain, or desire stated in the customer's words**, extracted from a story — never a solution in disguise.
-- Test each candidate: phrase it as a solution-agnostic *need* (→ §6: direction + metric + goal). "A faster export" is a solution; "I lose the thread when I have to leave the app to share results" is the opportunity.
+- Test each candidate: phrase it as a solution-agnostic *need* (base §Discovery: direction + metric + goal). "A faster export" is a solution; "I lose the thread when I have to leave the app to share results" is the opportunity.
 - **De-dupe and structure into a hierarchy** — sibling opportunities should be roughly mutually exclusive; parent opportunities are broader phases of the experience. Map each to the moment in the customer's journey where it surfaced.
 - Keep the snippet→opportunity link traceable: each opportunity cites the interviews it came from, so you can re-read source when sizing.
 
 **Step 3 — Size opportunities, then pick ONE to work (don't boil the tree).** You attack one opportunity at a time. Rank by *importance × prevalence × your strategic fit*:
-- Lightweight: how visceral was it in interviews (frequency + emotion) × how many of the target segment hit it.
+- Lightweight: how much it costs them (time, money, workaround) × how often × how many of the target segment hit it. Emotion in the interview is a hint, not a score.
 - Heavier when stakes warrant — **Ulwick ODI opportunity score**: survey importance + current satisfaction on the underlying *desired outcomes*, score = `importance + max(importance − satisfaction, 0)`. High-importance / low-satisfaction outcomes are underserved → the real opportunities; high-importance / high-satisfaction = table stakes (don't over-invest); low-importance = ignore or *over*served (candidates to cut). Use ODI when you need a defensible, quantified ranking for a roadmap argument; use the lightweight read for week-to-week steering.
 
 **Step 4 — Branch 2–3 solutions under the chosen opportunity (diverge before you converge).** Generate *competing* solutions, not one obvious idea dressed three ways — a single-branch tree means you're committed, not discovering. Only now does solution thinking enter.
@@ -61,11 +61,11 @@ The OST (Torres) is a living artifact, not a one-time diagram. Build it in this 
 > **OUTCOME (root, one measurable product behavior):** lift week-1 activation — new accounts that complete a first successful data export — from **34% → 50%** *(illustrative)*. (Not "ship onboarding" = solution; not "grow revenue" = business outcome translated down to the behavior that drives it.)
 >
 > **OPPORTUNITIES (needs in customer words, mention-counts from ~20 interviews, illustrative):**
-> - **O1 "I couldn't tell if my import actually worked"** — 12/20 · highest prevalence + emotion → work this first
+> - **O1 "I couldn't tell if my import actually worked"** — 12/20 · can recur on any import; each failure costs a re-import or a support ticket → work this first
 > - **O2 "I didn't have my data file ready when I signed up"** — 7/20
 > - **O3 "The sample template didn't match my use case"** — 5/20
 >
-> *Sizing (lightweight read):* O1 = high prevalence × high frustration × directly blocks the outcome → chosen. O2/O3 parked, not deleted.
+> *Sizing (lightweight read):* O1 = most interviewees × can recur × a real cost each time, and it blocks the outcome → chosen. O2/O3 happen once per account → parked, not deleted.
 >
 > **SOLUTIONS branched under O1 (diverge — competing, not one idea ×3):**
 > - **S1** import progress bar + explicit success/failure confirmation screen
@@ -78,7 +78,7 @@ The OST (Torres) is a living artifact, not a one-time diagram. Build it in this 
 > - S3 riskiest = **Viability** (does white-glove margin survive at scale?) → margin model on time-per-import × volume.
 > - S1 riskiest = **Desirability/Usability** (does a confirmation screen actually move completion?) → 5-user prototype task.
 >
-> Then **pre-mortem (§5)** the winning branch and run **one end-to-end Wizard-of-Oz** of the whole import flow before full build — branch assumptions can each pass yet the integrated flow still fail.
+> Before any of these tests: harm-screen every branch and **pre-mortem (§5)** the risky ones (S4 can silently corrupt customer data → its validation preview is not optional). After them, run **one end-to-end Wizard-of-Oz** of the whole import flow before full build — branch assumptions can each pass yet the integrated flow still fail.
 
 ## 4. Assumption-test design — the riskiest-first engine
 A solution is a bundle of bets. Surface them, rank by risk, test the riskiest *cheaply* before building anything.
@@ -91,8 +91,9 @@ A solution is a bundle of bets. Surface them, rank by risk, test the riskiest *c
 | **Feasibility** | we can build it | eng can integrate/ship it in our constraints |
 | **Usability** | they can use it | users can find and operate it without help |
 | **Model-Capability** *(AI only)* | the model is good enough | the model does *this job* on *our* data at the bar — a BET distinct from feasibility (can we wire the API?) and desirability (do users want AI here?). Test on a **golden set** before any UI. → §AI-Native / PRO: ai-evals |
+| **Ethical** | it does no harm | it hurts no user or third party, data use included. Find harms by data audit + pre-mortem (§5), then test each |
 
-**Step 2 — Map each assumption on importance × evidence.** Plot how much the solution depends on the assumption (importance) against how much evidence you already have. **Test the high-importance / low-evidence corner first** — those are the leap-of-faith assumptions that sink the solution if wrong. Don't spend a cycle re-proving things you already have evidence for.
+**Step 2 — Screen for serious harm first, then map each assumption on importance × evidence.** An unresolved serious harm or legal bar is a blocker, not a ranking input. For the rest, plot how much the solution depends on the assumption (importance) against how much evidence you already have. **Test the high-importance / low-evidence corner first** — those are the leap-of-faith assumptions that sink the solution if wrong. Don't spend a cycle re-proving things you already have evidence for.
 
 **Step 3 — Pick the *cheapest test that can produce a NO*** for each risky assumption. Match the test to the bet:
 | Riskiest assumption | Cheap test | What a NO looks like |
@@ -102,6 +103,7 @@ A solution is a bundle of bets. Surface them, rank by risk, test the riskiest *c
 | Feasibility | eng spike / tech prototype on real constraints | can't hit latency/integration bar |
 | Viability | WTP probe, margin model, compliance review | unit economics or legal won't clear (→ PRO: pricing) |
 | Model-Capability | offline eval on a labeled golden set | accuracy/quality below the pre-set bar |
+| Ethical | depends on the harm: data audit, affected-user review, prototype session | a credible serious harm has no working mitigation |
 
 **Step 4 — Pre-commit the pass bar BEFORE running.** Write the threshold and the decision it triggers *first*, or you'll rationalize whatever number you get. Template:
 ```
@@ -114,10 +116,10 @@ Run by: [date].  Owner: [Trio member].
 
 **Step 5 — Guard the two traps:**
 - **Each assumption can pass alone yet the whole flow fails.** Riskiest-first is necessary, not sufficient. Before full build, run an **end-to-end concierge / Wizard-of-Oz** (you manually deliver the outcome behind a real-looking front end) to test the *integrated* experience and the value, not just the parts.
-- **Don't out-discover a reversible bet.** For a small, low-cost, Type-2 (reversible) change, *shipping behind a flag is the experiment* — discovery theater on a one-way-cheap decision is wasted weeks. Reserve the full test rigor for irreversible or expensive bets (→ §5).
+- **Don't out-discover a reversible bet.** For a small, low-cost, low-risk, Type-2 (reversible) change, *shipping behind a flag is the experiment* — discovery theater on a one-way-cheap decision is wasted weeks. Reserve the full test rigor for irreversible, harmful or expensive bets (→ §5).
 
-## 5. Pre-mortem the irreversible discovery bet (Klein; Doshi in PM)
-Before committing to a Type-1 / one-way-door solution coming off the tree, run a pre-mortem — *not* on every sprint, only when irreversibility is real (data model, pricing change, public API, regulated flow).
+## 5. Pre-mortem the irreversible or harmful discovery bet (Klein; Doshi in PM)
+Before committing to a Type-1 / one-way-door or potentially harmful solution coming off the tree, run a pre-mortem — *not* on every sprint, only when irreversibility or harm is real (data model, pricing change, public API, regulated flow).
 - Frame: "It's 6 months out. We shipped this and it **failed**. Write down why."
 - **Written-first, independently** — everyone writes before anyone speaks, which kills the groupthink that makes a confident team blind to its own riskiest assumption.
 - Cluster the failure modes → the top 2–3 become *new assumption tests* on the tree (this is how a pre-mortem feeds §4 rather than just generating anxiety).
@@ -126,14 +128,14 @@ Before committing to a Type-1 / one-way-door solution coming off the tree, run a
 ## 6. JTBD inside the interview — diagnose the "why" (Christensen)
 Layer JTBD onto the §2 story to get *causal* understanding, not just a pain list.
 - **Job statement** from the story: "When I [situation], I want [motivation], so I can [outcome]." Frame the job around the *circumstance*, not your product category — remember the Milkshake competes with a banana and boredom, so ask what they *actually* hired and *fired* to make progress.
-- **Four Forces timeline** — reconstruct the switch moment and tag each force: **push** of the old situation, **pull** of the new, **anxiety** about the new, **inertia/habit** of the current. For a *new* feature class, anxiety + inertia are usually the dominant blockers — so the discovery insight is "reduce friction/risk," not "add more pull." For churn, run the Four Forces *backwards*: what pushed them off you, what pulled them away.
+- **Four Forces timeline (Moesta & Spiek)** — reconstruct the switch moment and tag each force: **push** of the old situation, **pull** of the new, **anxiety** about the new, **inertia/habit** of the current. For a *new* feature class, anxiety + inertia are usually the dominant blockers — so the discovery insight is "reduce friction/risk," not "add more pull." For churn, run the Four Forces *backwards*: what pushed them off you, what pulled them away.
 - **Consumption job ≠ purchase job** — interview the *moment of use*, not just the buy decision; durable churn hides in the consumption job. Three job types (functional / emotional / social) — probe all three; the emotional and social jobs are the ones surveys miss.
 
 ## 7. The build gate — sharp-problem test + Zone-of-Benefit (the Udezues, *Building Rocketships* 2025)
 Before an opportunity earns build, it must clear a *sharpness* bar — this is the no-build filter that keeps the tree honest.
-- **Sharp problem, judged multi-signal:** (a) **workflow compression** — your solution collapses many painful steps into few; AND (b) a visceral, in-interview "**I need this now**" — not polite interest. Both signals, not one. A diffuse or merely-agreeable problem → keep discovering, don't build.
-- **Zone-of-Benefit bar:** aim to be **≥3x better** on the *one dimension the customer actually feels* (speed, effort, cost — whichever the stories centered on), not 3x on a spec they don't notice. The 3x is illustrative, not a law — the real test is "noticeably, switch-worthy better on the felt dimension."
-- Diffuse signal + weak differentiation is the single most common reason a well-built feature lands flat. This gate sits between OST Step 3 (opportunity chosen) and Step 4 (solutions branched).
+- **Sharp problem — pass all three:** (a) **Alternatives** — what do they do today, duct tape included? A trivial workaround (copy/paste, a working spreadsheet) → not sharp; "nothing" → probably not real. (b) **Prevalence** — how many, how often (a daily problem needs a fraction of a monthly one's market); shrinking → no. (c) **Value** — will they pay? Size by spend on alternatives now, or time saved × hourly cost. Evidence, not enthusiasm: draw the customer's workflow before and after; "I need this now" can be just noise. Any fail → keep discovering, don't build.
+- **Zone-of-Benefit bar:** aim to be **~3x better than the status quo** on the *one dimension the customer actually feels* (speed, effort, cost — whichever the stories centered on), not 3x on a spec they don't notice. The 3x is a B2B-software heuristic, not a law — the real test is "noticeably, switch-worthy better on the felt dimension."
+- A blunt problem + weak differentiation is a common reason a well-built feature lands flat. Run the sharp-problem test after OST Step 3 (opportunity chosen) and the ~3x bar after Step 4 (you need a solution to compare).
 
 ## 8. Synthesis & the interview snapshot — capture as you go
 Synthesize *continuously*, one snapshot per interview, against the transcript — not in a big-bang readout weeks later (by then the specifics have decayed into your bias).
@@ -143,17 +145,18 @@ WHO + CONTEXT: [role, segment, did-the-job-when]
 THE STORY: situation → step-by-step sequence → where it broke
 VERBATIM QUOTES: "[exact words — the friction + the emotion]"
 OPPORTUNITIES SURFACED: [needs in their words, solution-agnostic]
-EXISTING WORKAROUND / ALTERNATIVE: [what they hired instead = demand signal]
+EXISTING WORKAROUND / ALTERNATIVE: [what they hired instead = demand signal if it is painful]
 ```
 - **Roll-up onto the tree:** cluster snapshots into opportunities; track **mention counts** as a rough size signal (directional — small-n, not a survey; don't over-read a single mention). **Saturation** ≈ when new interviews stop adding new opportunities — that's your "enough for now," not a fixed N.
 - **Map, don't list.** The OST *is* the synthesis artifact; a flat "findings" list loses the outcome→opportunity→solution lineage and lets pet solutions sneak back in unattached.
 
 ## 9. AI-era discovery disciplines (Torres, 2024–26)
 AI accelerates synthesis but is a research *assistant*, not the researcher — used naively it manufactures false confidence.
-- **It misses ~20–40% of opportunities/insights** *(directional — not a measured constant)*: keep a human in the loop and treat AI synthesis as a first pass to verify, never the source of truth.
+- **It misses things, and finds things you missed** *(two transcripts Torres reported: a 2025 Claude missed 7 of her 15 opportunities and 7 of her 19, and added some she hadn't seen — a point-in-time check, not a rate)*: synthesize each interview yourself first, then run AI and compare. One interview per chat, then a fresh chat to synthesize across.
 - **Decompose the prompt.** A monolithic "do my user research / find the insights" prompt buries failures. Break it into narrow steps (extract verbatim pains → cluster → phrase as needs) you can inspect at each stage.
 - **Run the error-analysis loop** like eval traces: read AI outputs → code where it failed → fix the prompt → re-run (→ §AI-Native / PRO: ai-evals).
-- **Verify against raw transcripts, never the AI's summary.** The summary is where hallucinated or flattened insight enters; the transcript is the evidence. Same rule as §2 note-taking — interpretation is always checked against source.
+- **Verify against raw transcripts, never the AI's summary.** Text-search every AI-supplied quote before it enters a snapshot or deck — Torres found ~30% of ChatGPT's "direct quotes" from her own interviews were wrong or not in the source (one 2025 project, not a rate). The transcript is the evidence; same rule as §2 note-taking.
+- **Digital twins don't turn simulation into evidence:** built on 500+ of each person's own answers, twins' answers still correlated only ~0.20 with real ones across people (19 studies, 164 outcomes; Peng et al. 2026). They lean on demographic stereotypes — never size, rank, or segment on them; draft hypotheses, then test on people.
 
 ---
 

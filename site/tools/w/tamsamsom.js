@@ -130,7 +130,7 @@
       ["b", "Calibration trap: "],
       ["t", "bottom-up, "],
       ["em", "not"],
-      ["t", " a top-down % of a headline figure — “1% of a $10B market” is a wish, not a plan. Size TAM/SAM/SOM at each step of the entry sequence."]
+      ["t", " a top-down % of a headline figure — “1% of a $10B market” is a wish, not a plan. Size TAM/SAM/SOM in step 1 of the entry sequence."]
     ]);
     container.appendChild(trap);
 

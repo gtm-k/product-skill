@@ -315,19 +315,20 @@
     ]
   },
   "positioning": {
-    "_formula": "'For ' + (target||'[target]') + ' who ' + (need||'[need]') + ', we are a ' + (category||'[category]') + ' that ' + (benefit||'[benefit]') + '. Unlike ' + (alt||'[alternative]') + ', ' + (diff||'[differentiation]') + '.'",
+    "_formula": "'For ' + (target||'[target]') + ' who ' + (need||'[need]') + ', ' + (product||'[product]') + ' is a ' + (category||'[category]') + ' that ' + (benefit||'[benefit]') + '. Unlike ' + (alt||'[primary alternative]') + ', our product ' + (diff||'[differentiation]') + '.' (SKILL.md §GTM, Moore template)",
     "cases": [
       {
         "name": "book preset (default state)",
         "in": {
           "target": "mid-market RevOps teams",
-          "need": "trust their forecast",
+          "need": "can't trust their forecast",
+          "product": "[Product]",
           "category": "revenue-intelligence platform",
-          "benefit": "the board number is defensible every quarter",
+          "benefit": "makes the board number defensible every quarter",
           "alt": "spreadsheets and gut feel",
-          "diff": "we reconcile CRM and billing in real time"
+          "diff": "reconciles CRM and billing in real time"
         },
-        "out": "For mid-market RevOps teams who trust their forecast, we are a revenue-intelligence platform that the board number is defensible every quarter. Unlike spreadsheets and gut feel, we reconcile CRM and billing in real time."
+        "out": "For mid-market RevOps teams who can't trust their forecast, [Product] is a revenue-intelligence platform that makes the board number defensible every quarter. Unlike spreadsheets and gut feel, our product reconciles CRM and billing in real time."
       },
       {
         "name": "all empty -> all placeholders",
@@ -339,7 +340,7 @@
           "alt": "",
           "diff": ""
         },
-        "out": "For [target] who [need], we are a [category] that [benefit]. Unlike [alternative], [differentiation]."
+        "out": "For [target] who [need], [product] is a [category] that [benefit]. Unlike [primary alternative], our product [differentiation]."
       },
       {
         "name": "partial fill (target + diff only)",
@@ -349,9 +350,9 @@
           "category": "",
           "benefit": "",
           "alt": "",
-          "diff": "nobody else ships offline-first"
+          "diff": "works fully offline"
         },
-        "out": "For solo designers who [need], we are a [category] that [benefit]. Unlike [alternative], nobody else ships offline-first."
+        "out": "For solo designers who [need], [product] is a [category] that [benefit]. Unlike [primary alternative], our product works fully offline."
       }
     ]
   },

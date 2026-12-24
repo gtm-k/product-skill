@@ -4,12 +4,12 @@
 
 ---
 
-## 1. Strategy Blocks — full doc template (Janakiraman, Lenny's 2025; headline style traces to Lafley & Martin, *Playing to Win*)
+## 1. Strategy Blocks — full doc template (adapted from Janakiraman, Lenny's 2025; "winning aspiration" is Lafley & Martin's term, *Playing to Win*)
 
-Funnel discipline first: **50-150 raw inputs → cluster to 10-15 → ~3 pillars + explicit non-goals → ~3 HMW → 4-dim bet rubric → 5-phase timeline.** Keep small-s (this quarter) and big-S (multi-year) in ONE doc feeding ONE roadmap — never two disconnected plans. Cite as a named framework, not settled canon.
+Funnel discipline first (small-s, the ~2-year strategy): **50-150 problem statements → cluster to 10-15 → score each on 4 dims → top ~3 become pillars + explicit non-goals → ~3 HMW per pillar → one 2-year headline.** Big-S (3/5/10-year, design-led, future-backward) runs in parallel; both feed ONE roadmap — never two disconnected plans. Cite as a named framework, not settled canon.
 
 ```
-# [Product] Strategy — [Quarter/Year]   ·   Owner: __   ·   Confidence: __
+# [Product] 2-Year Strategy (small-s)   ·   Owner: __   ·   Confidence: __
 
 ## Winning aspiration (the headline — the ASSERTION, not the topic)
 "We will [win X for whom] by [the one unfair thing], so that [outcome] by [when]."
@@ -23,28 +23,28 @@ For each: "We believe [action] will result in [outcome], as measured by [metric]
   P3 ____  · DHM: ___
 (If a pillar has no Hard-to-copy leg, it's a feature, not a pillar — cut or merge it.)
 
-## Non-goals — "What we're NOT doing this quarter (and why)"  [MANDATORY]
+## Non-goals — "What we're NOT doing (and why)"  [MANDATORY]
   - NOT ___  because ___      (name excluded segments + the cheaper alt you considered)
   - NOT ___  because ___
 
-## How-Might-We (~3 — the open questions the pillars must answer)
-  HMW1 ____   HMW2 ____   HMW3 ____
+## How-Might-We (~3 per pillar — the open questions that pillar must answer)
+  P1: HMW1 ____   HMW2 ____   HMW3 ____   (repeat for P2, P3)
 
-## Bet rubric — score each pillar 1-5 on 4 dims (uniqueness is the one teams omit)
-| Pillar | Customer value | Business value | Feasibility/cost | Uniqueness/defensibility | Σ |
+## Opportunity rubric — score each of the 10-15 clusters (house 1-5 scale) BEFORE picking pillars; top ~3 by sum become pillars
+| Opportunity | Expected impact | Certainty of impact | Clarity of levers | Uniqueness of levers | Σ |
 |--------|:--:|:--:|:--:|:--:|:--:|
-| P1     |    |    |    |  ← do NOT skip this column  |   |
-Rule: a pillar that scores high on the first three but ≤2 on uniqueness is a
-commodity race — fund only if it's table-stakes parity, never as a growth bet.
+| O1     |    |    |    |  ← do NOT skip this column  |   |
+Rule (house, overrides the sum): an area ≤2 on uniqueness is a commodity race, not a
+pillar — fund it only as table-stakes parity, never as a growth bet.
 
-## 5-phase rollout timeline (phases, not hard dates)
+## Illustrative roadmap — house 5-phase shape, not Janakiraman's (phases, not hard dates)
   Phase 1 Foundation → 2 Prove → 3 Scale → 4 Expand → 5 Defend
   Each phase: entry condition · the one metric that graduates it · kill criteria.
 ```
 
 ---
 
-## 2. Aumayr Product Business Plan — full fill-in skeleton (Aumayr, *Product Management*, Springer 2023)
+## 2. Aumayr Product Business Plan — full fill-in skeleton (Aumayr, *Successful Product Management*, Springer 2023)
 
 Reach for this on **B2B-industrial / P&L-owning** work where the financial spine matters. Order is fixed: market → positioning → strategy → financials → roadmap → KPIs.
 
@@ -120,7 +120,7 @@ RICE = Reach × Impact × Confidence ÷ Effort (Intercom). It assumes items are 
 **The break:** naive RICE says build **E → D → B → A → C**. But E and D are *blocked on C* — that order is physically impossible, and the enabler everything depends on ranks DEAD LAST because its own direct reach is small and its effort large. RICE's Effort-in-denominator quietly punishes the big enabling bet; its independence assumption ignores the dependency edge entirely.
 
 **Fix (two moves):**
-1. **Respect the DAG as a hard constraint** — topologically sort, score only the *ready* set. C is the sole ready prerequisite → it goes first regardless of its score.
+1. **Respect the DAG as a hard constraint** — topologically sort, score only the *ready* set (A, B, C). That forces C ahead of D and E only; A and B are also ready and still out-score it on RICE, so move 2 decides whether C goes first.
 2. **Re-score the enabler with WSJF/CD3** (SAFe/Reinertsen), where **Opportunity-Enablement** is an explicit CoD term. CoD = User-Business Value + Time-Criticality + Risk-Reduction/Opportunity-Enablement; WSJF = CoD ÷ Duration. C inherits the value of unblocking D+E (illustrative OE=20 → CoD 33 ÷ dur 8 = **4.1**, lifting it above A=3.5 and B=3.2 instead of dead last). Then sequence: **C first**, then highest-WSJF unblocked item.
 
 Rule: the moment items are interdependent, strategic, or reach/effort are mostly noise → stop ranking with RICE, score with cost-of-delay and sequence on the dependency graph.
@@ -145,11 +145,11 @@ For a new capability needed to enter a market/segment. Score each option 1-5 per
 - **Partner** when speed > ownership and the capability is **non-core** — fastest, lowest capital, but you're renting; never rent your differentiator.
 - **Buy/Acquire** when **time-to-market is decisive AND a credible target exists** — fast + control, but price in integration risk as the #1 failure mode.
 
-Gate the winner with the §Strategy entry sequence: bottom-up TAM/SAM/SOM → Moore beachhead test → require **≥3× Zone-of-Benefit** (the Udezues) → first-90-day milestones + explicit **kill criteria** + ring-fenced resources so the core doesn't starve the bet.
+Gate the winner with the §Strategy entry sequence: bottom-up TAM/SAM/SOM → Moore beachhead test → require a switch-worthy **Zone-of-Benefit** (~3×, a B2B-software heuristic — the Udezues) → first-90-day milestones + explicit **kill criteria** + ring-fenced resources so the core doesn't starve the bet.
 
 **Partner-selection cascade:**
 
-**Once you choose 'Partner' — *select* the partner, don't just decide to.** The matrix above picks the *mode*; it's silent on *which* partner. For technology-push / open-innovation entry (Caetano & Amaral 2013, *Technology and Investment* 4(1) — extending Phaal's T-Plan, which says find partners but not *how*), cascade partner identification down the same three roadmap layers: **Market partners** (distribute/sell into the target segment, bring market intel) · **Technology partners** (co-develop the capability) · **Financial partners** (fund the tech project / provide enabling resources). Prioritise candidates on: confidence/trust · non-competing goals · capacity to pay · prior-collaboration experience · innovation expertise · reputation/honesty · motivation & interest · **cultural compatibility** (the integration-risk killer the weighted sum hides). Running tech development and product/service development at *different* partners in parallel compresses technology-transfer time — but every added partner is an integration-risk multiplier; gate each with explicit kill criteria. **MODERATE** (single research-group source; B2B / tech-push / open-innovation contexts).
+**Once you choose 'Partner' — *select* the partner, don't just decide to.** The matrix above picks the *mode*; it's silent on *which* partner. For technology-push / open-innovation entry (Caetano & Amaral 2013, *Technology and Investment* 4(1) — extending Phaal's T-Plan, which says find partners but not *how*), cascade partner identification through three partner types: **Market partners** (distribute/sell into the target segment, bring market intel) · **Technology partners** (co-develop the capability) · **Financial partners** (fund the tech project / provide enabling resources). Prioritise candidates on: confidence/trust · non-competing goals · capacity to pay · prior-collaboration experience · innovation expertise · reputation/honesty · motivation & interest · **cultural compatibility** (the integration-risk killer the weighted sum hides). Running tech development and product/service development at *different* partners in parallel compresses technology-transfer time — but every added partner is an integration-risk multiplier; gate each with explicit kill criteria. **MODERATE** (single research-group source; B2B / tech-push / open-innovation contexts).
 
 ---
 
@@ -165,6 +165,8 @@ Gate the winner with the §Strategy entry sequence: bottom-up TAM/SAM/SOM → Mo
 6. **Market-variant plan + volumes** — place each variant on the segment grid with a planned volume %.
 7. **Planning horizon + architectural stability** — how many years can you confidently plan? Split the STABLE core (slow refresh — plan long) from FAST-refresh modules (electronics/AI/UI — short clock); share against the stable core, vary the fast bits (Ulrich modularity / carry-over).
 8. **Sharing strategy** — at WHAT hierarchy level is sharing happening (whole product / major assembly / module / component / line-of-code), and which modules are **common / configurable / unique**?
+
+**Architecture levers:** *modular* (loosely coupled, swappable) buys variety, reuse, parallel teams, cheap upgrades; *integral* (tightly coupled) buys technical performance (latency/footprint). Size/weight limits favor integral; modularity is a *spectrum* (Hölttä-Otto & de Weck 2007).
 
 *Sources: Marc Meyer & Alvin Lehnerd, The Power of Product Platforms (1997) — market segmentation grid, platform leveraging; David Robertson & Karl Ulrich, "Planning for Product Platforms," Sloan Management Review 39(4), 1998 — commonality vs distinctiveness; synthesized for teaching in MIT Professional Education's Designing Product Families (Simpson & de Weck).*
 
@@ -253,7 +255,7 @@ All three → the industry tips to one platform (DVD makers pooled tech into a s
 
 **Envelopment — the threat DHM moat-decomposition misses.** You can nail pricing, win winner-take-all, and still be killed by an *adjacent* platform that shares your user base and **bundles your function into its own at no extra price**. Microsoft bundled streaming into Windows/NT Server and enveloped RealNetworks; mobile phones swallowed cameras, music players, PCs, wallets. The standalone can't respond — it can neither cut its money-side price nor assemble a comparable bundle. Three defenses (Eisenmann's HBR 2006 'threat of envelopment'): **switch your money side / change the model** (Real ceded free streaming, launched Rhapsody — now *charges* the consumers it used to subsidize); **find a 'bigger brother'** (ally with a platform that can counter-attack — Real + cable/cellular carriers); **sue** (platform antitrust is unsettled — Real extracted a **$761M settlement** from Microsoft in 2005; Sun and Time Warner/Netscape similarly reaped bounties). Vigilance is structural: when boundaries blur, attacks come from any direction — but a focused firm can beat a big diversified one precisely because envelopment needs cross-business-unit cooperation incumbents fumble (Sony had the pieces, couldn't coordinate them).
 
-**Openness is the governance lever (Gawer integrative framework).** Both meanings of 'platform' create value through **economies of scope**: the economics view (two-sided market) = scope in **demand** (cross-side network effects); the engineering view (modular **core + periphery** architecture) = scope in **supply/innovation** (re-use of components and complements). The reframe for PMs: **a complementor is an innovator/supplier, not a consumer** — so how open your interfaces/APIs are sets their incentive to build on you. Openness rises along a continuum: **internal** (closed) → **supply-chain** (interfaces shared with suppliers) → **industry/ecosystem** (open APIs; an unlimited pool of outside innovators who *self-identify* — Apple 'walled garden' vs more-open Android). More open = more external innovation — but an **inverted-U**: past a point, opening access *crowds out* complementor incentive as competition compresses their margin (Boudreau 2010, *Mgmt Science*). And openness invites **role-shift** — a complementor that grows can turn competitor (Netscape→Microsoft; Facebook Home on Android). Tune openness to maximize ecosystem innovation you can still *govern and capture*; it's the multi-sided analog of build-vs-partner-buy. [Boudreau inverted-U: MODERATE — single empirical stream.]
+**Openness is the governance lever (Gawer integrative framework).** Both meanings of 'platform' create value through **economies of scope**: the economics view (two-sided market) = scope in **demand** (cross-side network effects); the engineering view (modular **core + periphery** architecture) = scope in **supply/innovation** (re-use of components and complements). The reframe for PMs: **a complementor is an innovator/supplier, not a consumer** — so how open your interfaces/APIs are sets their incentive to build on you. Openness rises along a continuum: **internal** (closed) → **supply-chain** (interfaces shared with suppliers) → **industry/ecosystem** (open APIs; an unlimited pool of outside innovators who *self-identify* — Apple 'walled garden' vs more-open Android). More open = more external innovation — but an **inverted-U**: in handheld computing, new-device development peaked at intermediate licensing access (Boudreau 2010, *Mgmt Science*; cause unproven). Maybe *crowding out*: look-alike apps cut the incentive to innovate, differentiated ones can raise it (Boudreau 2012, *Org Science*). And openness invites **role-shift** — a complementor that grows can turn competitor (Netscape→Microsoft; Facebook Home on Android). Tune openness to maximize ecosystem innovation you can still *govern and capture*; it's the multi-sided analog of build-vs-partner-buy. [Boudreau inverted-U: MODERATE — single empirical stream.]
 
 ---
 
@@ -305,7 +307,7 @@ Staff three roles: **owner/customer** (owns content, budget, decisions), **facil
 
 ## 15. Ten Types of Innovation — the diagnostic beyond product features (Keeley, Pikkel, Quinn & Walters, *Ten Types of Innovation*, Wiley/Deloitte 2013; Doblin)
 
-**Use when** the roadmap has collapsed into a product-feature arms race, you're scoping *where* to spend innovation effort, or you want a defensible move rather than another copyable feature. Doblin's empirical taxonomy (program since 1980; ~2,000 innovations analyzed, refreshed 2011). It is **not a sequence, timeline, or maturity ladder** — no hierarchy among types, any combination is valid, start anywhere.
+**Use when** the roadmap has collapsed into a product-feature arms race, you're scoping *where* to spend innovation effort, or you want a defensible move rather than another copyable feature. Doblin's empirical taxonomy (discovered 1998; ~2,000 innovations analyzed, refreshed 2011). It is **not a sequence, timeline, or maturity ladder** — no hierarchy among types, any combination is valid, start anywhere.
 
 **The ten types in three categories** (left = backstage/internal → right = customer-facing):
 - **Configuration** (innermost workings): **Profit Model** (how you make money) · **Network** (how you connect with others to create value) · **Structure** (how you organize talent & assets) · **Process** (signature/superior methods).
@@ -373,7 +375,7 @@ Modularity (§6-§8) decides *what* to share; **postponement decides where & whe
 
 ---
 
-## 19. Design for changeability & flexible platforms — build optionality, price it as a real option (Fricke & Schulz, *Systems Engineering* 8(4), 2005; Suh, de Weck & Chang, *Res Eng Design* 18(1), 2007)
+## 19. Design for changeability & flexible platforms — build optionality, price it as a real option (Fricke & Schulz, *Systems Engineering* 8(4), 2005; Suh, de Weck & Chang, *Res Eng Design* 18(2), 2007)
 
 **Use when** an architecture has to *evolve* over a long life against an uncertain future — not just spin off predetermined variants. **Platforming (§6-§8) cost-optimizes *predetermined* variants; design-for-changeability architects for *foreseen AND unforeseen* change** across phase-to-phase, product-to-product, and platform-to-platform horizons. The old default — front-load to prevent change because each later phase makes it ~10× costlier ("Rule of Ten") — fails in fast markets; build the *right amount* of change-ability in on purpose.
 

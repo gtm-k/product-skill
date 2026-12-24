@@ -1,6 +1,7 @@
 /* Quick Ratio + retention bands — SKILL.md §Metrics growth accounting.
    Quick Ratio = (new + resurrected) ÷ churned MAU — below 1 you leak faster
-   than you fill. Retention/stickiness bands are directional, point-in-time:
+   than you fill. Counts users, not MRR. Bands are directional, point-in-time;
+   the retention bands are for consumer apps, not B2B SaaS:
    D1 ~25-40%+, D7 ~10-20%+, D30 ~5-10%+ (weak/decent/strong); DAU/MAU ~20%
    decent, 50%+ daily-habit. Preset numbers ILLUSTRATIVE.
    Exposes window.psTools.quickratio = { init, compute, clampNum, BOOK }. */
@@ -98,7 +99,7 @@
     head.appendChild(el("span", "tl-illus", "illustrative starting values"));
     container.appendChild(head);
     container.appendChild(el("p", "tl-panel__note",
-      "Growth accounting first: are you filling faster than you leak? Then read the retention curve against directional benchmark bands."));
+      "Growth accounting first (users, not MRR): are you filling faster than you leak? Then read the retention curve against directional consumer-app bands; don't apply them to B2B SaaS."));
 
     // ---- Part A: Quick Ratio ----
     var gA = el("div", "tl-group tl-group--first");

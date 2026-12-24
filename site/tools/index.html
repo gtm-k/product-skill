@@ -119,7 +119,7 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>GTM · Positioning</p>
         <h2 class="ps-h2" data-reveal>Positioning statement builder</h2>
-        <p class="ps-lead ps-measure" data-reveal>Fill the five Dunford components in order; the one-line statement assembles live. Then run the substitutability test — swap a rival's name in and see if it still reads true.</p>
+        <p class="ps-lead ps-measure" data-reveal>Derive the five Dunford components first; then fill in Moore's one-line statement, which assembles live — a compression check, not the method. Then swap-test it: put your closest rival's name in and see if it still reads true.</p>
       </div>
       <div class="tl-mount" data-tool="positioning" data-reveal>
         <p class="tl-nojs"><b>The positioning builder needs JavaScript to run.</b> The five-component derivation is in the <a href="../guide/gtm/index.html">GTM guide</a>.</p>
@@ -133,7 +133,7 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Pricing</p>
         <h2 class="ps-h2" data-reveal>Pricing &amp; EVC calculator</h2>
-        <p class="ps-lead ps-measure" data-reveal>Economic Value to Customer sets the ceiling: next-best alternative plus the value of your differentiation, minus switching cost. Capture a share of it, then lay out Good / Better / Best.</p>
+        <p class="ps-lead ps-measure" data-reveal>Economic Value to Customer sets the ceiling: next-best alternative plus the value of your differentiation, minus switching cost. Start by testing a premium of ~10–25% of that differentiation value over the alternative, not of total EVC; then lay out Good / Better / Best.</p>
       </div>
       <div class="tl-mount" data-tool="evc" data-reveal>
         <p class="tl-nojs"><b>The EVC calculator needs JavaScript to run.</b> The pricing logic and tiering ratios are in the <a href="../guide/pricing/index.html">Pricing guide</a>.</p>
@@ -145,12 +145,12 @@
   <section class="ps-band ps-band--cream2" id="blind-spot" data-screen-label="Blind-spot">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Calibration</p>
+        <p class="ps-eyebrow" data-reveal>Confidence</p>
         <h2 class="ps-h2" data-reveal>Blind-spot tagger</h2>
         <p class="ps-lead ps-measure" data-reveal>Match the ritual to the stakes: the full five-point check for high-stakes, irreversible calls; a one-line tag for routine ones. It writes the decision tag for you.</p>
       </div>
       <div class="tl-mount" data-tool="blindspot" data-reveal>
-        <p class="tl-nojs"><b>The blind-spot tagger needs JavaScript to run.</b> The confidence ladder and the check itself live in the <a href="../guide/heuristics/index.html">Decision heuristics guide</a>.</p>
+        <p class="tl-nojs"><b>The blind-spot tagger needs JavaScript to run.</b> The confidence ladder and the check itself live in the <a href="../guide/operating-system/index.html#confidence">Operating system guide</a>.</p>
       </div>
     </div>
   </section>
@@ -203,7 +203,7 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Metrics · growth accounting</p>
         <h2 class="ps-h2" data-reveal>Quick Ratio + retention bands</h2>
-        <p class="ps-lead ps-measure" data-reveal>(New + resurrected) ÷ churned MAU — below 1 you leak faster than you fill, no matter how strong acquisition looks. Then read D1/D7/D30 and DAU/MAU against directional benchmark bands.</p>
+        <p class="ps-lead ps-measure" data-reveal>(New + resurrected) ÷ churned MAU — below 1 you leak faster than you fill, no matter how strong acquisition looks. Then read D1/D7/D30 (consumer apps, not B2B SaaS) and DAU/MAU against directional benchmark bands.</p>
       </div>
       <div class="tl-mount" data-tool="quickratio" data-reveal>
         <p class="tl-nojs"><b>The Quick Ratio gauge needs JavaScript to run.</b> The growth-accounting identity and the benchmark bands are in the <a href="../guide/metrics/index.html">Metrics guide</a>.</p>
@@ -217,7 +217,7 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Metrics · product-market fit</p>
         <h2 class="ps-h2" data-reveal>Sean Ellis PMF meter</h2>
-        <p class="ps-lead ps-measure" data-reveal>≥ 40% of users answering “very disappointed” without the product signals product-market fit. Below the bar, more acquisition just fills a leaky bucket — fix retention first, don't scale.</p>
+        <p class="ps-lead ps-measure" data-reveal>≥ 40% of activated users answering “very disappointed” without the product signals product-market fit. Below the bar, more acquisition just fills a leaky bucket — fix retention first, don't scale.</p>
       </div>
       <div class="tl-mount" data-tool="seanellis" data-reveal>
         <p class="tl-nojs"><b>The PMF meter needs JavaScript to run.</b> The probe and its premature-scaling caveat are in the <a href="../guide/metrics/index.html">Metrics guide</a>.</p>
@@ -231,7 +231,7 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Growth · loops over funnels</p>
         <h2 class="ps-h2" data-reveal>Growth-loop amplifier</h2>
-        <p class="ps-lead ps-measure" data-reveal>A viral loop's gain K = invites × accept-rate; steady-state amplification is 1 ÷ (1 − K) for K &lt; 1. If you can't name what the output re-feeds, you have a funnel pretending to be a loop — the leverage is the accept step, not invite volume.</p>
+        <p class="ps-lead ps-measure" data-reveal>A viral loop's gain K = invites × accept-rate; steady-state amplification is 1 ÷ (1 − K) for K &lt; 1; K ≥ 1 is runaway (rare — audit for fraud). If you can't name what the output re-feeds, you have a funnel pretending to be a loop. The math is symmetric, but default to the accept step: more invites per user often lowers the accept rate.</p>
       </div>
       <div class="tl-mount" data-tool="loopamp" data-reveal>
         <p class="tl-nojs"><b>The growth-loop amplifier needs JavaScript to run.</b> The re-feed math is in the <a href="../guide/growth/index.html">Growth &amp; PLG guide</a>.</p>
@@ -321,7 +321,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../assets/vendor/gsap.min.js"></script>

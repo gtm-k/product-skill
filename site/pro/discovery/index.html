@@ -110,7 +110,7 @@
   .pd-node--root .pd-node__t { font-family: var(--serif); font-size: clamp(15px,1.9vw,18px); }
   .pd-node--opp { flex: 1 1 150px; max-width: 210px; }
   .pd-node--chosen { border-color: var(--accent-on-dark); background: rgba(124,58,237,.12); }
-  .pd-node--dim { opacity: .5; }
+  .pd-node--dim { border-style: dashed; }
   .pd-node__count { font-family: var(--mono); font-size: 11px; color: var(--accent-on-dark); margin-top: 4px; display: block; }
   .pd-node--sol { flex: 1 1 120px; max-width: 175px; font-size: 12px; }
   .pd-node--test { flex: 1 1 120px; max-width: 175px; background: rgba(47,111,94,.10); border-color: rgba(47,111,94,.4); }
@@ -255,7 +255,7 @@
           <div class="pd-ost__tier">
             <div class="pd-node pd-node--test"><span class="pd-node__k">S4 · Model-Capability</span><span class="pd-node__t">golden-set eval ≥90% correct maps on 50 files</span></div>
             <div class="pd-node pd-node--test"><span class="pd-node__k">S3 · Viability</span><span class="pd-node__t">margin model — time-per-import × volume</span></div>
-            <div class="pd-node pd-node--test"><span class="pd-node__k">S1 · Desirability</span><span class="pd-node__t">5-user prototype task</span></div>
+            <div class="pd-node pd-node--test"><span class="pd-node__k">S1 · Desirability / Usability</span><span class="pd-node__t">5-user prototype task</span></div>
           </div>
         </div>
         <p class="ps-stage__cap">Opportunity Solution Tree (Torres) — outcome down, evidence up. A tree with two roots is two trees.</p>
@@ -279,7 +279,7 @@
         <div class="ps-take">
           <span class="ps-take__n">02</span>
           <p class="ps-take__t">Mine stories, not opinions.</p>
-          <p class="ps-take__b">People can't predict future behavior or design your product; they can recount what they actually did. Every question anchors to one recent, specific instance. The workaround they hired is the demand signal.</p>
+          <p class="ps-take__b">People can't predict future behavior or design your product; they can recount what they actually did. Every question anchors to one recent, specific instance. A painful workaround they hired is the demand signal.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">03</span>
@@ -327,9 +327,9 @@
    - "What were you trying to get done right before that?"
    - "What did you do next? ...and then?"  (walk the timeline step by step)
    - "Show me / where were you / what else was open?"  (recreate the scene)
-   - "Last time that happened, what did you do instead?"  (workaround = demand signal)
+   - "Last time that happened, what did you do instead?"  (a PAINFUL workaround = the demand signal)
    - "What made you finally decide to [act]?"  (trigger / push)
-   - "What almost stopped you?"  (anxiety / inertia — see Four Forces)
+   - "What almost stopped you?"  (anxiety / inertia — see §6 Four Forces)
 
 <b>EXTRACT</b> (do NOT skip): before ending, name back the moments of friction you
   heard and confirm: <span class="cue">"So the painful part was [X] — is that right?"</span>
@@ -361,7 +361,7 @@
           <h3 class="pd-block__name">Five steps — and the ODI score for a defensible ranking</h3>
           <p><b>Step 1 — anchor the single outcome at the root.</b> One <em>product</em> outcome (a measurable behavior change), not a business metric and not a feature. "Increase weekly active teams" ✓; "ship collaboration" ✗ (a solution); "grow revenue" ✗ (translate it down to the product behavior that drives it).</p>
           <p><b>Step 2 — populate opportunities from interview snippets (evidence up).</b> An opportunity is a <b>need, pain or desire in the customer's words</b>, never a solution in disguise. "A faster export" is a solution; "I lose the thread when I have to leave the app to share results" is the opportunity. De-dupe into a hierarchy; keep each snippet→opportunity link traceable.</p>
-          <p><b>Step 3 — size, then pick ONE.</b> Rank by <em>importance × prevalence × strategic fit</em>. Lightweight for weekly steering; ODI when you need a defensible, quantified ranking for a roadmap argument:</p>
+          <p><b>Step 3 — size, then pick ONE.</b> Rank by <em>importance × prevalence × strategic fit</em>. Lightweight (how much it costs them × how often × how many of the target segment hit it; emotion is a hint, not a score) for weekly steering; ODI when you need a defensible, quantified ranking for a roadmap argument:</p>
           <p class="pd-formula">Ulwick opportunity score = <b>importance + max(importance − satisfaction, 0)</b></p>
           <p>High-importance / low-satisfaction outcomes are <b>underserved</b> → the real opportunities. High-importance / high-satisfaction = <b>table stakes</b> (don't over-invest). Low-importance = ignore, or <b>over</b>served (candidates to cut).</p>
           <p><b>Step 4 — branch 2–3 competing solutions</b> under the chosen opportunity (diverge before converge). A single-branch tree means you're committed, not discovering.</p>
@@ -370,9 +370,9 @@
           <div class="pd-work">
             <p class="pd-work__k">Worked — B2B SaaS activation (all numbers illustrative)</p>
             <p style="margin-bottom:8px;"><b>Outcome:</b> lift week-1 activation (new accounts that complete a first successful data export) from <b>34% → 50%</b>.</p>
-            <p style="margin-bottom:8px;"><b>Opportunities:</b> O1 "I couldn't tell if my import actually worked" — <b>12/20</b> (highest prevalence + emotion → work first); O2 "I didn't have my data file ready" — <b>7/20</b>; O3 "The sample template didn't match my use case" — <b>5/20</b>. O1 chosen; O2/O3 parked, not deleted.</p>
+            <p style="margin-bottom:8px;"><b>Opportunities:</b> O1 "I couldn't tell if my import actually worked" — <b>12/20</b> (can recur on any import; each failure costs a re-import or a support ticket → work first); O2 "I didn't have my data file ready when I signed up" — <b>7/20</b>; O3 "The sample template didn't match my use case" — <b>5/20</b>. O1 chosen: most interviewees × can recur × a real cost each time, and it blocks the outcome. O2/O3 happen once per account → parked, not deleted.</p>
             <p style="margin-bottom:8px;"><b>Solutions under O1:</b> S1 progress bar + success/failure confirmation · S2 inline validation preview ("row 14: invalid date") · S3 concierge white-glove · S4 (AI) LLM auto-maps columns to schema.</p>
-            <p><b>Tests (riskiest first):</b> S4 = Model-Capability → offline golden-set eval <em>before any UI</em>, bar ≥90% correct column maps on 50 real files · S3 = Viability → margin model · S1 = Desirability/Usability → 5-user prototype. Then <b>pre-mortem</b> the winning branch and run <b>one end-to-end Wizard-of-Oz</b> of the whole import flow before full build.</p>
+            <p><b>Tests (riskiest first):</b> S4 = Model-Capability → offline golden-set eval <em>before any UI</em>, bar ≥90% correct column maps on 50 real files · S3 = Viability → margin model · S1 = Desirability/Usability → 5-user prototype. Before any of these tests: harm-screen every branch and <b>pre-mortem</b> the risky ones (S4 can silently corrupt customer data → its validation preview is not optional). After them, run <b>one end-to-end Wizard-of-Oz</b> of the whole import flow before full build.</p>
           </div>
           <span class="pd-pro">Model-Capability leaf → pro §ai-evals · ODI ranking pairs with Kano → §Prioritization</span>
         </article>
@@ -402,10 +402,11 @@
                 <tr><th scope="row">Feasibility</th><td>we can build it</td><td>eng can integrate/ship it in our constraints</td></tr>
                 <tr><th scope="row">Usability</th><td>they can use it</td><td>users can find and operate it without help</td></tr>
                 <tr><th scope="row">Model-Capability <em>(AI)</em></th><td>the model is good enough</td><td>the model does <b>this job</b> on <b>our</b> data at the bar — test on a golden set before any UI</td></tr>
+                <tr><th scope="row">Ethical</th><td>it does no harm</td><td>it hurts no user or third party, data use included — find harms by data audit + pre-mortem, then test each</td></tr>
               </tbody>
             </table>
           </div>
-          <p style="margin-top:12px;"><b>Step 2 — map on importance × evidence.</b> Plot how much the solution depends on the assumption (importance) against how much evidence you already have. <b>Test the high-importance / low-evidence corner first</b> — the leap-of-faith assumptions that sink the solution if wrong. Don't re-prove what you already have evidence for.</p>
+          <p style="margin-top:12px;"><b>Step 2 — screen for serious harm first, then map on importance × evidence.</b> An unresolved serious harm or legal bar is a blocker, not a ranking input. For the rest, plot how much the solution depends on the assumption (importance) against how much evidence you already have. <b>Test the high-importance / low-evidence corner first</b> — the leap-of-faith assumptions that sink the solution if wrong. Don't re-prove what you already have evidence for.</p>
           <p><b>Step 3 — pick the cheapest test that can produce a NO:</b></p>
           <div class="pd-tablewrap">
             <table class="pd-table">
@@ -416,6 +417,7 @@
                 <tr><th scope="row">Feasibility</th><td>eng spike / tech prototype on real constraints</td><td>can't hit latency/integration bar</td></tr>
                 <tr><th scope="row">Viability</th><td>WTP probe, margin model, compliance review</td><td>unit economics or legal won't clear</td></tr>
                 <tr><th scope="row">Model-Capability</th><td>offline eval on a labeled golden set</td><td>accuracy/quality below the pre-set bar</td></tr>
+                <tr><th scope="row">Ethical</th><td>depends on the harm: data audit, affected-user review, prototype session</td><td>a credible serious harm has no working mitigation</td></tr>
               </tbody>
             </table>
           </div>
@@ -427,7 +429,7 @@
 <b>Run by:</b> [date].  <b>Owner:</b> [Trio member].</p>
           <p style="margin-bottom:6px;"><b>Step 5 — guard the two traps:</b></p>
           <p class="pd-note pd-note--tell"><b>(1) Each assumption can pass alone yet the whole flow fails.</b> Riskiest-first is necessary, not sufficient. Before full build, run an end-to-end <b>concierge / Wizard-of-Oz</b> (you manually deliver the outcome behind a real-looking front end) to test the integrated experience and the value, not just the parts.</p>
-          <p class="pd-note pd-note--fix"><b>(2) Don't out-discover a reversible bet.</b> For a small, low-cost, Type-2 change, <b>shipping behind a flag is the experiment</b> — discovery theater on a one-way-cheap decision is wasted weeks. Reserve full rigor for irreversible or expensive bets.</p>
+          <p class="pd-note pd-note--fix"><b>(2) Don't out-discover a reversible bet.</b> For a small, low-cost, low-risk, Type-2 change, <b>shipping behind a flag is the experiment</b> — discovery theater on a one-way-cheap decision is wasted weeks. Reserve full rigor for irreversible, harmful or expensive bets.</p>
           <span class="pd-pro">Desirability test = painted-door → pro §growth §4 · Model-Capability → pro §ai-evals</span>
         </article>
       </div>
@@ -435,8 +437,8 @@
       <div class="pd-blocks" data-stagger>
         <article class="pd-block">
           <p class="pd-block__src">Klein · Doshi in PM</p>
-          <h3 class="pd-block__name">Pre-mortem the irreversible bet — written-first, independently</h3>
-          <p>Before committing to a Type-1 / one-way-door solution off the tree, run a pre-mortem — <em>not</em> on every sprint, only when irreversibility is real (data model, pricing change, public API, regulated flow).</p>
+          <h3 class="pd-block__name">Pre-mortem the irreversible or harmful bet — written-first, independently</h3>
+          <p>Before committing to a Type-1 / one-way-door or potentially harmful solution off the tree, run a pre-mortem — <em>not</em> on every sprint, only when irreversibility or harm is real (data model, pricing change, public API, regulated flow).</p>
           <p><b>Frame:</b> "It's 6 months out. We shipped this and it <b>failed</b>. Write down why." <b>Written-first, independently</b> — everyone writes before anyone speaks, which kills the groupthink that makes a confident team blind to its own riskiest assumption.</p>
           <p>Cluster the failure modes → the top 2–3 become <b>new assumption tests</b> on the tree (this is how a pre-mortem feeds §4 rather than just generating anxiety). In regulated/fintech/health contexts, put <b>Compliance in the room</b> — consent, adverse-action and safety failure modes are gating, not advisory.</p>
         </article>
@@ -454,7 +456,7 @@
 
       <div class="pd-blocks" data-stagger style="margin-bottom:26px;">
         <article class="pd-block">
-          <p class="pd-block__src">Christensen · JTBD + Four Forces</p>
+          <p class="pd-block__src">Christensen (JTBD) · Moesta &amp; Spiek (Four Forces)</p>
           <h3 class="pd-block__name">Layer JTBD onto the story for causal "why," not a pain list</h3>
           <p><b>Job statement</b> from the story: "When I [situation], I want [motivation], so I can [outcome]." Frame the job around the <em>circumstance</em>, not your product category — the Milkshake competes with a banana and boredom, so ask what they <b>actually hired and fired</b> to make progress.</p>
           <p><b>Four Forces timeline</b> — reconstruct the switch moment and tag each force:</p>
@@ -473,10 +475,10 @@
         <article class="pd-block">
           <p class="pd-block__src">The Udezues · Building Rocketships (2025)</p>
           <h3 class="pd-block__name">The build gate — sharp-problem test + Zone-of-Benefit</h3>
-          <p>Before an opportunity earns build, it must clear a <em>sharpness</em> bar — the no-build filter that keeps the tree honest. It sits between OST Step 3 (opportunity chosen) and Step 4 (solutions branched).</p>
-          <p><b>Sharp problem, judged multi-signal:</b> (a) <b>workflow compression</b> — your solution collapses many painful steps into few; AND (b) a visceral, in-interview <b>"I need this now"</b> — not polite interest. <b>Both</b> signals, not one. A diffuse or merely-agreeable problem → keep discovering, don't build.</p>
-          <p><b>Zone-of-Benefit bar:</b> aim to be <b>≥3× better</b> on the <em>one dimension the customer actually feels</em> (speed, effort, cost — whichever the stories centered on), not 3× on a spec they don't notice. The 3× is illustrative — the real test is "noticeably, switch-worthy better on the felt dimension."</p>
-          <p class="pd-note pd-note--tell"><b>Diffuse signal + weak differentiation</b> is the single most common reason a well-built feature lands flat.</p>
+          <p>Before an opportunity earns build, it must clear a <em>sharpness</em> bar — the no-build filter that keeps the tree honest. Run the sharp-problem test after OST Step 3 (opportunity chosen) and the ~3× Zone-of-Benefit bar after Step 4 (you need a solution to compare).</p>
+          <p><b>Sharp problem — pass all three:</b> (a) <b>Alternatives</b> — what do they do today, duct tape included? A trivial workaround (copy/paste, a working spreadsheet) → not sharp; "nothing" → probably not real. (b) <b>Prevalence</b> — how many, how often (a daily problem needs a fraction of a monthly one's market); shrinking → no. (c) <b>Value</b> — will they pay? Size by spend on alternatives now, or time saved × hourly cost. Evidence, not enthusiasm: draw the customer's workflow before and after; "I need this now" can be just noise. Any fail → keep discovering, don't build.</p>
+          <p><b>Zone-of-Benefit bar:</b> aim to be <b>~3× better than the status quo</b> on the <em>one dimension the customer actually feels</em> (speed, effort, cost — whichever the stories centered on), not 3× on a spec they don't notice. The 3× is a B2B-software heuristic, not a law — the real test is "noticeably, switch-worthy better on the felt dimension."</p>
+          <p class="pd-note pd-note--tell"><b>A blunt problem + weak differentiation</b> is a common reason a well-built feature lands flat.</p>
         </article>
       </div>
     </div>
@@ -499,7 +501,7 @@
 <b>THE STORY:</b> situation → step-by-step sequence → where it broke
 <b>VERBATIM QUOTES:</b> "[exact words — the friction + the emotion]"
 <b>OPPORTUNITIES SURFACED:</b> [needs in their words, solution-agnostic]
-<b>EXISTING WORKAROUND / ALTERNATIVE:</b> [what they hired instead = demand signal]</p>
+<b>EXISTING WORKAROUND / ALTERNATIVE:</b> [what they hired instead = demand signal if it is painful]</p>
           <p><b>Roll-up onto the tree:</b> cluster snapshots into opportunities; track <b>mention counts</b> as a rough size signal (directional — small-n, not a survey; don't over-read a single mention). <b>Saturation</b> ≈ when new interviews stop adding new opportunities — that's your "enough for now," not a fixed N.</p>
           <p class="pd-note pd-note--fix"><b>Map, don't list.</b> The OST <em>is</em> the synthesis artifact; a flat "findings" list loses the outcome→opportunity→solution lineage and lets pet solutions sneak back in unattached.</p>
         </article>
@@ -508,10 +510,11 @@
           <p class="pd-block__src">Torres · AI-era discovery (2024–26)</p>
           <h3 class="pd-block__name">AI is a research assistant, not the researcher</h3>
           <p>AI accelerates synthesis but used naively it manufactures false confidence.</p>
-          <p>• <b>It misses ~20–40% of opportunities/insights</b> <em>(directional — not a measured constant)</em>: keep a human in the loop and treat AI synthesis as a first pass to verify, never the source of truth.</p>
+          <p>• <b>It misses things, and finds things you missed</b> <em>(two transcripts Torres reported: a 2025 Claude missed 7 of her 15 opportunities and 7 of her 19, and added some she hadn't seen — a point-in-time check, not a rate)</em>: synthesize each interview yourself first, then run AI and compare. One interview per chat, then a fresh chat to synthesize across.</p>
           <p>• <b>Decompose the prompt.</b> A monolithic "do my user research" prompt buries failures. Break it into narrow steps (extract verbatim pains → cluster → phrase as needs) you can inspect at each stage.</p>
           <p>• <b>Run the error-analysis loop</b> like eval traces: read AI outputs → code where it failed → fix the prompt → re-run.</p>
-          <p class="pd-note pd-note--tell"><b>Verify against raw transcripts, never the AI's summary.</b> The summary is where hallucinated or flattened insight enters; the transcript is the evidence.</p>
+          <p>• <b>Digital twins don't turn simulation into evidence:</b> built on 500+ of each person's own answers, twins' answers still correlated only ~0.20 with real ones across people (19 studies, 164 outcomes; Peng et al. 2026). They lean on demographic stereotypes — never size, rank, or segment on them; draft hypotheses, then test on people.</p>
+          <p class="pd-note pd-note--tell"><b>Verify against raw transcripts, never the AI's summary.</b> Text-search every AI-supplied quote before it enters a snapshot or deck — Torres found ~30% of ChatGPT's "direct quotes" from her own interviews were wrong or not in the source (one 2025 project, not a rate). The transcript is the evidence.</p>
           <span class="pd-pro">Error-analysis loop → pro §ai-evals</span>
         </article>
       </div>
@@ -539,7 +542,7 @@
           </div>
           <div class="pd-house__mid">
             <div class="pd-hroom pd-hroom--wall"><p class="pd-hroom__k">① Left wall</p><p class="pd-hroom__t"><b>Customer attributes</b> — needs in their own words ("easy to close"); preserve the clichés</p></div>
-            <div class="pd-hroom pd-hroom--body"><p class="pd-hroom__k">④ Body · relationship matrix</p><p class="pd-hroom__t">strength of each EC↔attribute link. EC linked to no attribute = redundant; attribute linked to no EC = whitespace</p></div>
+            <div class="pd-hroom pd-hroom--body"><p class="pd-hroom__k">④ Body · relationship matrix</p><p class="pd-hroom__t">strength of each EC↔attribute link. EC linked to no attribute = redundant (or you missed a need); attribute linked to no EC = whitespace</p></div>
             <div class="pd-hroom pd-hroom--wall"><p class="pd-hroom__k">② Right wall</p><p class="pd-hroom__t"><b>Importance + competitive benchmark</b> — this wall <em>is</em> a perceptual map</p></div>
           </div>
           <div class="pd-house__base">
@@ -602,7 +605,7 @@
 </main>
 
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

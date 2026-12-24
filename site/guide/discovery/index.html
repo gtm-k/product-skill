@@ -191,6 +191,7 @@
               <span class="dv-chip2">Viability</span>
               <span class="dv-chip2">Feasibility</span>
               <span class="dv-chip2">Usability</span>
+              <span class="dv-chip2">Ethical</span>
             </div>
           </div>
         </div>
@@ -220,7 +221,7 @@
         <div class="ps-take">
           <span class="ps-take__n">03</span>
           <p class="ps-take__t">Test the riskiest assumption first.</p>
-          <p class="ps-take__b">Split a solution into desirability / viability / feasibility / usability — and for AI, Model-Capability is a bet: golden-set eval before any UI.</p>
+          <p class="ps-take__b">Split a solution into desirability / viability / feasibility / usability / ethical — and for AI, Model-Capability is a bet: golden-set eval before any UI.</p>
         </div>
       </div>
     </div>
@@ -253,8 +254,8 @@
         <article class="dv-block">
           <p class="dv-block__src">Torres · assumption testing</p>
           <h3 class="dv-block__name">Split the solution, test the riskiest first</h3>
-          <p>Split a solution into <b>desirability / viability / feasibility / usability</b> assumptions; test the <b>riskiest first</b>. <b>+ Model-Capability</b> (AI only) — "the model is good enough for this job" is a <b>BET</b>; test it on a golden set before any UI. Distinct from feasibility (can we integrate?) and desirability (do users want AI here?).</p>
-          <p style="margin-bottom:10px;"><b>Default category ordering when evidence is unclear:</b></p>
+          <p>Split a solution into <b>desirability / viability / feasibility / usability / ethical</b> assumptions; test the <b>riskiest first</b>. <b>+ Model-Capability</b> (AI only) — "the model is good enough for this job" is a <b>BET</b>; test it on a golden set before any UI. Distinct from feasibility (can we integrate?) and desirability (do users want AI here?).</p>
+          <p style="margin-bottom:10px;"><b>Default order when evidence is unclear:</b> serious harm and legal bars first (unresolved = blocker), then:</p>
           <div class="dv-order" style="margin-bottom:16px;">
             <span class="dv-order__step">Desirability</span><span class="dv-order__arr" aria-hidden="true">→</span>
             <span class="dv-order__step hot">Model-Capability (AI)</span><span class="dv-order__arr" aria-hidden="true">→</span>
@@ -262,7 +263,7 @@
             <span class="dv-order__step">Usability</span><span class="dv-order__arr" aria-hidden="true">→</span>
             <span class="dv-order__step">Feasibility</span>
           </div>
-          <p>Before the riskiest-assumption gate, run a <b>written-first pre-mortem</b> (Doshi/Klein) to dodge groupthink and feed surfaced failure modes back into the assumption inventory.</p>
+          <p>For risky or irreversible bets, run a <b>written-first pre-mortem</b> (Klein; Doshi in PM) before ranking.</p>
         </article>
       </div>
 
@@ -276,6 +277,7 @@
             <tr><th scope="row">Feasibility</th><td>spike / POC</td></tr>
             <tr><th scope="row">Viability</th><td>WTP / unit-economics</td></tr>
             <tr><th scope="row">Model-Capability</th><td>offline golden-set eval</td></tr>
+            <tr><th scope="row">Ethical</th><td>data audit; test varies</td></tr>
           </tbody>
         </table>
       </div>
@@ -285,14 +287,15 @@
           <p class="dv-block__src">Context &amp; contrarian</p>
           <h3 class="dv-block__name">Adapt the ritual to the situation</h3>
           <p><em>Context-adapt:</em> enterprise B2B swaps weekly interviews for an advisory board / design partners; hardware/regulated raises feasibility &amp; compliance and makes tests slower.</p>
-          <p><em>Contrarian:</em> for small <em>reversible</em> features "shipping is the experiment" beats discovery theater (Type-2); and riskiest-first can pass each assumption individually yet fail as a whole — run an end-to-end <b>concierge / Wizard-of-Oz</b> before full build.</p>
+          <p><em>Contrarian:</em> for small, low-risk, <em>reversible</em> features "shipping is the experiment" beats discovery theater (Type-2); and riskiest-first can pass each assumption individually yet fail as a whole — run an end-to-end <b>concierge / Wizard-of-Oz</b> before full build.</p>
         </article>
 
         <article class="dv-block">
-          <p class="dv-block__src">2024-26 AI-era · Torres</p>
-          <h3 class="dv-block__name">AI speeds discovery — and misses ~20-40%</h3>
-          <p>AI speeds discovery but <b>misses ~20-40% of opportunities/insights</b> (directional) — keep a human in the loop.</p>
-          <p>Disciplines: decompose monolithic "do my research" prompts into narrow steps; run the <b>error-analysis loop</b> (read outputs → code failures → fix the prompt) like eval traces; <b>verify against raw transcripts, never the AI's summary.</b></p>
+          <p class="dv-block__src">AI synthesis · Torres</p>
+          <h3 class="dv-block__name">AI is a second perspective, not the researcher</h3>
+          <p><b>Synthesize each interview yourself first, then run AI and compare</b> — each catches what the other missed (in two transcripts Torres reported, a 2025 Claude missed 7 of her 15 and 7 of her 19 opportunities, and added some she'd missed).</p>
+          <p>Disciplines: one interview per chat, then a fresh chat across interviews; split "do my research" prompts into narrow steps; run the <b>error-analysis loop</b> like eval traces; <b>verify every quote and AI-only find against the raw transcript.</b></p>
+          <p><b>Synthetic users = hypotheses, never evidence</b> (NN/g) — including an AI role-playing the customer. Fine for desk research and piloting an interview guide; never a passed assumption test or an opportunity on the OST. Label the output as simulated.</p>
         </article>
       </div>
     </div>
@@ -316,7 +319,7 @@
         </article>
       </div>
 
-      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:14px;">Four Forces of Progress · the churn "why" diagnostic</p>
+      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:14px;">Four Forces of Progress · Moesta &amp; Spiek · the churn "why" diagnostic</p>
       <div class="dv-forces" data-stagger style="margin-bottom:16px;">
         <div class="dv-force dv-force--for">
           <p class="dv-force__k">Forces toward the switch</p>
@@ -366,8 +369,8 @@
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Sharp-problem test</h3><span class="ps-heur__src">the Udezues</span></div>
-          <p class="ps-heur__body">Build only for a <em>sharp</em> problem, judged <b>multi-signal</b> — workflow compression (collapses many painful steps into few) <b>and</b> a visceral "I need this now" in interviews.</p>
-          <p class="ps-heur__body">Pair with the <b>Zone-of-Benefit</b> bar — be <b>≥3× better</b> on the dimension the customer actually feels (illustrative, not a law). Diffuse/weak signal → don't build; keep discovering.</p>
+          <p class="ps-heur__body">Build only if the problem passes <em>all three</em>: <b>alternatives</b> (a trivial workaround → not sharp; none → probably not real), <b>prevalence</b> (how many, how often; shrinking → no), <b>value</b> (someone will pay).</p>
+          <p class="ps-heur__body">Once you have a solution, the <b>Zone-of-Benefit</b> bar — <b>~3× better</b> than the status quo on the dimension customers feel, to beat switching cost and inertia (a B2B-software heuristic). "I need this now" is a hint, not a pass. Any fail → keep discovering.</p>
           <span class="ps-chip ps-chip--directional" style="align-self:flex-start;margin-top:4px;">Directional</span>
         </article>
       </div>
@@ -406,7 +409,7 @@
         <a class="ps-rel" href="../heuristics/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
-          <p class="ps-rel__desc">The sharp-problem test and ≥3× Zone-of-Benefit live here too — beside the build-trap detector and the AI-era anti-patterns.</p>
+          <p class="ps-rel__desc">The build-trap detector, the value-exchange check and Minimum Lovable &gt; Minimum Viable — beside the AI-era anti-patterns.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="../strategy/index.html">
@@ -423,7 +426,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

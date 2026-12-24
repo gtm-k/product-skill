@@ -105,18 +105,18 @@
       <!-- Signature diagram: validity-gate pre-flight -->
       <div class="ps-stage" data-reveal>
         <p class="ps-kicker" style="color:var(--accent-on-dark);margin-bottom:14px;">Experiment pre-flight · clear every gate before you infer</p>
-        <div class="pg-growth-preflight" data-stagger data-stagger="left">
+        <div class="pg-growth-preflight" data-stagger="left">
           <div class="pg-growth-gate">
             <span class="pg-growth-gate__check" aria-hidden="true">✓</span>
             <div><p class="pg-growth-gate__t">OEC + guardrails set — before launch</p><p class="pg-growth-gate__s">One Overall Evaluation Criterion + guardrails that must not regress. Choose metrics first, never after peeking.</p></div>
           </div>
           <div class="pg-growth-gate">
             <span class="pg-growth-gate__check" aria-hidden="true">✓</span>
-            <div><p class="pg-growth-gate__t">SRM check — split matches design?</p><p class="pg-growth-gate__s">Twyman's Law: a deviating split or a too-good result is probably a bug. Debug, don't interpret.</p></div>
+            <div><p class="pg-growth-gate__t">SRM check — split matches design?</p><p class="pg-growth-gate__s">Twyman's Law: a significantly deviating split or a too-good result is probably a bug. Debug, don't interpret.</p></div>
           </div>
           <div class="pg-growth-gate">
             <span class="pg-growth-gate__check" aria-hidden="true">✓</span>
-            <div><p class="pg-growth-gate__t">Validity gate — balance, no confounds, decision rule locked</p><p class="pg-growth-gate__s">A/A or pre-period balance · no overlapping confounds · pre-commit win→X / flat→Y / loss→Z before unblinding.</p></div>
+            <div><p class="pg-growth-gate__t">Validity gate — balance, no confounds, decision rule locked</p><p class="pg-growth-gate__s">A/A or pre-period balance · no overlapping confounds · pre-commit win→X / flat→Y / loss→Z / unclear→redesign before unblinding.</p></div>
           </div>
           <div class="pg-growth-gate">
             <span class="pg-growth-gate__check" aria-hidden="true">✓</span>
@@ -153,7 +153,7 @@
         <div class="ps-take">
           <span class="ps-take__n">03</span>
           <p class="ps-take__t">Check SRM before you read a result.</p>
-          <p class="ps-take__b">A split that deviates from design is a broken test — debug, don't interpret. Any too-good result is probably an instrumentation bug (Twyman's Law).</p>
+          <p class="ps-take__b">A split that deviates significantly from design is a broken test — debug, don't interpret. Any too-good result is probably an instrumentation bug (Twyman's Law).</p>
         </div>
       </div>
     </div>
@@ -209,16 +209,16 @@
       </div>
       <div class="ps-stats" data-stagger>
         <div class="ps-stat">
-          <span class="ps-stat__fig">~2–5%</span>
-          <p class="ps-stat__label">freemium <b>free → paid</b> conversion &rarr; a small top-of-funnel slice pays.</p>
+          <span class="ps-stat__fig">3–5%</span>
+          <p class="ps-stat__label"><b>free → paid</b> within ~6 months, self-serve: standard freemium 3–5% good, <b>8–12%</b> great; no-card trial 4–6% / 10–15%; card-required trial 25–35% / 50–60%, but fewer signups.</p>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <span class="ps-stat__src">Freemium</span>
+            <span class="ps-stat__src">ChartMogul 2026</span>
             <span class="ps-chip ps-chip--directional">Directional · verify current</span>
           </div>
         </div>
         <div class="ps-stat">
           <span class="ps-stat__fig">&gt;100% / ~120%+</span>
-          <p class="ps-stat__label"><b>NRR</b> &gt;100% is healthy; <b>~120%+</b> is best-in-class expansion.</p>
+          <p class="ps-stat__label"><b>NRR</b> &gt;100% is healthy; <b>~120%+</b> best-in-class is a mid/high-ACV B2B bar. Band by price point first; cheap self-serve runs far lower.</p>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
             <span class="ps-stat__src">Net revenue retention</span>
             <span class="ps-chip ps-chip--directional">Directional · verify current</span>
@@ -226,9 +226,9 @@
         </div>
         <div class="ps-stat">
           <span class="ps-stat__fig">~80%</span>
-          <p class="ps-stat__label">of shipped features are <b>rarely used</b> &rarr; optimize adoption over features-shipped.</p>
+          <p class="ps-stat__label">of shipped features are <b>rarely used</b> &rarr; optimize adoption, not output count.</p>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <span class="ps-stat__src">Pendo</span>
+            <span class="ps-stat__src">Pendo, 2019</span>
             <span class="ps-chip ps-chip--directional">Directional · verify current</span>
           </div>
         </div>
@@ -252,7 +252,7 @@
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">SRM-first + Twyman's Law</h3><span class="ps-heur__src">triage</span></div>
-          <p class="ps-heur__body">Before reading any result, check <b>Sample Ratio Mismatch</b> — a split that deviates from design (e.g. 50/50) means a broken test; debug, don't interpret. Any too-good / surprising result is probably an instrumentation bug.</p>
+          <p class="ps-heur__body">Before reading any result, check <b>Sample Ratio Mismatch</b> — a split that deviates significantly from design (e.g. 50/50) means a broken test; debug, don't interpret. Any too-good / surprising result is probably an instrumentation bug (UI-change lifts are typically &lt;1%, rarely &gt;2–3%; at Microsoft 90% of lifts over 5% had a flaw — Kohavi). Debug, then replicate.</p>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Novelty vs primacy</h3><span class="ps-heur__src">steady state</span></div>
@@ -260,7 +260,7 @@
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Validity gate before inference</h3><span class="ps-heur__src">pre-commit</span></div>
-          <p class="ps-heur__body">A/A or <b>pre-period balance check</b> + no overlapping confounds (outage, holiday, price change, PR spike, campaign) + <b>pre-commit the decision rule before unblinding</b> (win→X / flat→Y / loss→Z) so you don't rationalize post-hoc.</p>
+          <p class="ps-heur__body">A/A or <b>pre-period balance check</b> + no overlapping confounds (outage, holiday, price change, PR spike, campaign) + <b>pre-commit the decision rule before unblinding</b> (win→X / flat→Y / loss→Z / unclear→redesign), read from the confidence interval against the smallest lift worth shipping, not the point estimate. A breached guardrail never ships.</p>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Static segments only</h3><span class="ps-heur__src">no fake wins</span></div>
@@ -272,7 +272,7 @@
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Practical vs statistical</h3><span class="ps-heur__src">effect size</span></div>
-          <p class="ps-heur__body">A statistically significant <em>tiny</em> lift may not be worth shipping once you price the opportunity cost (eng time, complexity, surface risk) — judge the effect size against the next-best use of the slot, not just the p-value.</p>
+          <p class="ps-heur__body">A statistically significant <em>tiny</em> lift may not be worth shipping — judge it against the next-best use of the slot. And p&lt;0.05 is not &ldquo;95% sure&rdquo;: where ~10% of ideas truly win and the rest do nothing, ~22% of significant wins are false (two-sided α=0.05, 80% power; Kohavi) — replicate before a costly ship, or set α=0.01.</p>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Multiple comparisons + SUTVA</h3><span class="ps-heur__src">networked</span></div>
@@ -284,7 +284,7 @@
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Don't test everything</h3><span class="ps-heur__src">Tal Raviv</span></div>
-          <p class="ps-heur__body">Skip low-traffic, strategic / irreversible, or un-instrumentable bets — use judgment plus qualitative. State a <b>hypothesis</b> (the causal <em>why</em>), not just a prediction (the <em>what</em>). STEDI names the org's experimentation maturity — a program capability, not a per-test step.</p>
+          <p class="ps-heur__body">Skip low-traffic, strategic / irreversible, or un-instrumentable bets — use judgment plus qualitative. State a <b>hypothesis</b> (the causal <em>why</em>), not just a prediction (the <em>what</em>).</p>
         </article>
       </div>
 
@@ -304,7 +304,7 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Try it</p>
         <h2 class="ps-h2" data-reveal>Model your own loop.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The growth-loop amplifier, live: a viral loop's gain K and its 1 ÷ (1 − K) steady state, plus the engagement loop's sustained active base. If you can't name what the output re-feeds, you have a funnel pretending to be a loop.</p>
+        <p class="ps-lead ps-measure" data-reveal>The growth-loop amplifier, live: a viral loop's gain K and its 1 ÷ (1 − K) steady state for K &lt; 1 (K ≥ 1 is runaway: audit for fraud), plus the engagement loop's sustained active base. If you can't name what the output re-feeds, you have a funnel pretending to be a loop.</p>
       </div>
       <div class="tl-mount" data-tool="loopamp" data-reveal>
         <p class="tl-nojs"><b>The growth-loop amplifier needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#loop">Tools page</a>.</p>
@@ -347,7 +347,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>
