@@ -130,8 +130,8 @@
   .hm-panel p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; }
   .hm-panel p:last-child { margin-bottom: 0; }
   .hm-panel--plain .hm-say { color: var(--on-dark-70); }
-  .hm-panel--plain { display: flex; flex-direction: column; }
-  .hm-panel--plain .hm-verdict { list-style: none; margin: auto 0 0; padding: 12px 0 0; border-top: 1px solid var(--hair-dark); font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.4; color: var(--on-dark-70); }
+  .hm-panel--plain { align-self: start; }
+  .hm-panel--plain .hm-verdict { list-style: none; margin: 18px 0 0; padding: 12px 0 0; border-top: 1px solid var(--hair-dark); font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.4; color: var(--on-dark-70); }
   .hm-verdict li { position: relative; padding: 3px 0 3px 22px; }
   .hm-verdict li::before { content: "×"; content: "×" / ""; position: absolute; left: 2px; font-family: var(--mono); font-style: normal; color: var(--on-dark-55); }
   .hm-panel--skill p { color: var(--on-dark); }
@@ -141,6 +141,7 @@
   .hm-panel--skill .hm-calls { margin: 0 0 12px; font-size: 15px; color: var(--on-dark); border-bottom: 0; }
   .hm-calls > div { grid-template-columns: 164px 1fr; gap: 2px 20px; padding: 7px 0; }
   .hm-calls dt { font-size: 18px; color: var(--accent-on-dark); }
+  .hm-calls dt::first-letter { text-transform: uppercase; }
   .hm-calls > .hm-calls__go { padding: 10px 0; }
   .hm-calls > .hm-calls__go dt { grid-row: span 2; align-self: start; font-size: 21px; font-weight: 600; line-height: 1.2; color: var(--on-dark); }
   .hm-k { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 4px; border: 1px solid var(--accent-on-dark); font-family: var(--mono); font-size: 12.5px; line-height: 1; color: var(--on-dark); vertical-align: 2px; }
@@ -291,7 +292,7 @@
           <div class="hm-panel hm-panel--plain">
             <p class="hm-panel__cap">Plain AI</p>
             <p class="hm-say">“It depends on impact and effort. You could try a framework like RICE or MoSCoW. Gather stakeholder input, weigh each feature against your goals, balance quick wins against strategic bets…”</p>
-            <ul class="hm-verdict">
+            <ul class="hm-verdict" role="list">
               <li>Lists options.</li>
               <li>Hands the work back to you.</li>
               <li>No recommendation, no opinion.</li>

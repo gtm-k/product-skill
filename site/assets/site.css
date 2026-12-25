@@ -370,6 +370,12 @@ html.anim [data-stagger] > *      { opacity: 0; }
   display: grid; gap: 18px;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
 }
+/* even columns: each card is as tall as its text; reads down the columns */
+@media (min-width: 760px) {
+  .ps-grid--even { display: block; columns: 2; column-gap: 18px; }
+  .ps-grid--even > * { break-inside: avoid; margin: 0 0 18px; }
+}
+@media (min-width: 1080px) { .ps-grid--even { columns: 3; } }
 .ps-sector {
   background: var(--cream-card); border: 1px solid var(--hair);
   border-radius: var(--radius); padding: 24px 22px;
@@ -738,3 +744,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .ps-time > li { border-top: 0; border-left: 2px solid var(--sh-line); margin: 0 0 0 7px; padding: 0 0 16px 22px; }
   .ps-time > li::before { left: -8px; top: 3px; }
 }
+
+/* ---- 24. Hint above a table that is wider than its box ---- */
+.ps-swipe { margin: 0 0 6px; font-family: var(--mono); font-size: 11.5px; line-height: 1.4; color: var(--ink-600); }
+.ps-band--dark .ps-swipe { color: var(--on-dark-70); }
+.ps-swipe[hidden] { display: none; }
+[class$="tablewrap"]:focus-visible, .pp-triwrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media print { .ps-swipe { display: none; } }

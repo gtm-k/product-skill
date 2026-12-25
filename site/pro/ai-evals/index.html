@@ -369,15 +369,15 @@
         </table>
       </div>
 
-      <ol class="ps-flow pe-next" data-reveal>
+      <ol class="ps-flow pe-next" role="list" data-reveal>
         <li><span class="ps-flow__t">Fix the prompt first</span>if it never asked for brevity, the <b>23 over-length</b> cases are a spec gap, not an eval gap; keep a cheap word-count assert to hold the fix.</li>
         <li><span class="ps-flow__t">Build evaluators</span>for the failures that <b>hurt</b> and survive the prompt fix. The <b>14 hallucinated numbers</b> are the real spec — that's the <b>MVQ do-not-ship line</b>.</li>
         <li><span class="ps-flow__t">Then 10–20 fresh traces/week</span>catch drift and new modes.</li>
       </ol>
-      <div class="ps-pair" data-reveal>
-        <div class="ps-pair__side ps-pair__side--no"><p class="ps-pair__t">100% pass on new cases</p><p>= system not challenged</p></div>
-        <div class="ps-pair__side ps-pair__side--yes"><p class="ps-pair__t">Regression checks</p><p>should sit near 100%.</p></div>
-      </div>
+      <dl class="ps-rows pe-pass" data-reveal>
+        <div><dt>100% pass on new cases</dt><dd>= system not challenged</dd></div>
+        <div><dt>Regression checks</dt><dd>should sit near 100%.</dd></div>
+      </dl>
     </div>
   </section>
 

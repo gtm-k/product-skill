@@ -618,7 +618,7 @@
   // lead and a list. All others stay one paragraph.
   function describe(text) {
     var cut = text.indexOf(": "), parts = cut > 0 ? text.slice(cut + 2).replace(/\.$/, "").split("; ") : [];
-    if (parts.length < 3 || text.split(/\s+/).length <= 45) return el("p", "rf-card__desc", text);
+    if (parts.length < 3 || !parts.every(function (p) { return p.trim(); }) || text.split(/\s+/).length <= 45) return el("p", "rf-card__desc", text);
     var box = el("div", "rf-card__parts"), list = el("ul", "rf-card__list");
     box.appendChild(el("p", "rf-card__desc", text.slice(0, cut + 1)));
     parts.forEach(function (p) { list.appendChild(el("li", "", p)); });

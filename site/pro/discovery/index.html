@@ -419,10 +419,10 @@
             <p class="pd-work__k">Worked — B2B SaaS activation (all numbers illustrative)</p>
             <p style="margin-bottom:8px;"><b>Outcome:</b> lift week-1 activation (new accounts that complete a first successful data export) from <b>34% → 50%</b>.</p>
             <p style="margin-bottom:6px;"><b>Opportunities:</b></p>
-            <ol class="pd-rank">
-              <li class="is-first"><span class="pd-rank__id">O1</span><span class="pd-rank__q">"I couldn't tell if my import actually worked"</span><span class="ps-bars__track" data-viz role="img" aria-label="O1: 12/20"><span class="ps-bars__fill" style="--v:60%"></span></span><b class="pd-rank__n">12/20</b><span class="pd-rank__why">can recur on any import; each failure costs a re-import or a support ticket → <b>work first</b></span></li>
-              <li><span class="pd-rank__id">O2</span><span class="pd-rank__q">"I didn't have my data file ready when I signed up"</span><span class="ps-bars__track" data-viz role="img" aria-label="O2: 7/20"><span class="ps-bars__fill" style="--v:35%"></span></span><b class="pd-rank__n">7/20</b></li>
-              <li><span class="pd-rank__id">O3</span><span class="pd-rank__q">"The sample template didn't match my use case"</span><span class="ps-bars__track" data-viz role="img" aria-label="O3: 5/20"><span class="ps-bars__fill" style="--v:25%"></span></span><b class="pd-rank__n">5/20</b></li>
+            <ol class="pd-rank" role="list">
+              <li class="is-first"><span class="pd-rank__id">O1</span><span class="pd-rank__q">"I couldn't tell if my import actually worked"</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:60%"></span></span><b class="pd-rank__n">12/20</b><span class="pd-rank__why">can recur on any import; each failure costs a re-import or a support ticket → <b>work first</b></span></li>
+              <li><span class="pd-rank__id">O2</span><span class="pd-rank__q">"I didn't have my data file ready when I signed up"</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:35%"></span></span><b class="pd-rank__n">7/20</b></li>
+              <li><span class="pd-rank__id">O3</span><span class="pd-rank__q">"The sample template didn't match my use case"</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:25%"></span></span><b class="pd-rank__n">5/20</b></li>
             </ol>
             <div class="ps-pair">
               <div class="ps-pair__side"><p class="ps-pair__t">O1 chosen</p><p>most interviewees × can recur × a real cost each time, and it blocks the outcome.</p></div>
@@ -430,7 +430,7 @@
             </div>
             <p style="margin-bottom:8px;"><b>Solutions under O1:</b> S1 progress bar + success/failure confirmation · S2 inline validation preview ("row 14: invalid date") · S3 concierge white-glove · S4 (AI) LLM auto-maps columns to schema.</p>
             <p><b>Tests (riskiest first):</b></p>
-            <ol class="ps-flow">
+            <ol class="ps-flow" role="list">
               <li><span class="ps-flow__t">S4 = Model-Capability</span>offline golden-set eval <em>before any UI</em>, bar ≥90% correct column maps on 50 real files</li>
               <li><span class="ps-flow__t">S3 = Viability</span>margin model</li>
               <li><span class="ps-flow__t">S1 = Desirability/Usability</span>5-user prototype</li>
@@ -480,7 +480,7 @@
               <div><dt>Test the high-importance / low-evidence corner first</dt><dd>the leap-of-faith assumptions that sink the solution if wrong.</dd></div>
               <div><dt>Don't re-prove</dt><dd>what you already have evidence for.</dd></div>
             </dl>
-            <figure class="pd-quad" data-viz role="img" aria-label="Map of importance against evidence. Test the high-importance, low-evidence corner first: the leap-of-faith assumptions. Don't re-prove what you already have evidence for.">
+            <figure class="pd-quad" data-viz role="img" aria-label="Map of importance (low to high) against evidence (low to high). Test the high-importance, low-evidence corner first: the leap-of-faith assumptions. Don't re-prove what you already have evidence for.">
               <div class="pd-quad__plot" aria-hidden="true">
                 <span class="pd-quad__y">high<br>importance</span>
                 <span class="pd-quad__cell pd-quad__cell--first"><b>Test first</b>leap-of-faith assumptions</span>

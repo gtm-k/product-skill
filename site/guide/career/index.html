@@ -55,9 +55,9 @@
 .pg-career-ladder__body { font-size: 13px; line-height: 1.45; color: var(--on-dark-70); margin: 0; }
 
 /* Three moves on the loop, under the ladder */
-.pg-career-moves { font-size: 15px; }
-.pg-career-moves dt { font-size: 18px; }
-@media (min-width: 681px) { .pg-career-moves > div { grid-template-columns: minmax(200px, 25%) 1fr; } }
+.pg-career-moves { max-width: 72ch; }
+.pg-career-moves li { font-size: 16px; color: var(--on-dark-70); }
+.pg-career-moves li b { color: var(--on-dark); }
 
 /* 8x5 skills matrix */
 .pg-career-matrix__wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--hair); border-radius: var(--radius); }
@@ -338,11 +338,11 @@
         </div>
       </div>
 
-      <dl class="ps-rows pg-career-moves" data-reveal>
-        <div><dt>At step 4 of the loop above</dt><dd>ask to help in a way that also grows you toward a goal <b>you name</b> — the goal-linked ask is what turns help into growth.</dd></div>
-        <div><dt>Do it</dt><dd>then usually <b>repeat from step 4</b>.</dd></div>
-        <div><dt>Skip step 3</dt><dd><b>only</b> with a manager who already invests in your growth.</dd></div>
-      </dl>
+      <ul class="ps-checklist pg-career-moves" data-reveal>
+        <li>At step 4 of the loop above, ask to help in a way that also grows you toward a goal <b>you name</b> — the goal-linked ask is what turns help into growth.</li>
+        <li>Do it, then usually <b>repeat from step 4</b>.</li>
+        <li>Skip step 3 <b>only</b> with a manager who already invests in your growth.</li>
+      </ul>
 
       <div class="ps-trap" style="margin-top:30px;" data-reveal>
         <span class="ps-trap__icon" aria-hidden="true">!</span>

@@ -366,11 +366,51 @@
     if (trigger) trigger.addEventListener("click", open);
   }
 
+  /* ---- Wide tables on small screens ----------------------- */
+  // Every wide table sits in its own scroll box. When a table is wider than its
+  // box, say so above it, and let the keyboard reach the box.
+  function initWideTables() {
+    var boxes = Array.prototype.slice.call(
+      document.querySelectorAll('[class$="tablewrap"], .pp-triwrap')
+    ).map(function (box) {
+      var scope = box.closest("article, section") || document;
+      var head = scope.querySelector("h3, h2");
+      var hint = document.createElement("div");
+      hint.className = "ps-swipe";
+      hint.setAttribute("aria-hidden", "true");
+      hint.textContent = "Scroll for the whole table \u2192";
+      hint.hidden = true;
+      box.parentNode.insertBefore(hint, box);
+      return { box: box, hint: hint, name: head ? head.textContent.trim() : "Table" };
+    });
+    if (!boxes.length) return;
+    function update() {
+      boxes.forEach(function (b) {
+        var wide = b.box.clientWidth > 0 && b.box.scrollWidth > b.box.clientWidth + 2;
+        b.hint.hidden = !wide;
+        if (wide) {
+          b.box.tabIndex = 0;
+          b.box.setAttribute("role", "region");
+          b.box.setAttribute("aria-label", b.name + ", scroll sideways");
+        } else {
+          b.box.removeAttribute("tabindex");
+          b.box.removeAttribute("role");
+          b.box.removeAttribute("aria-label");
+        }
+      });
+    }
+    update();
+    window.addEventListener("load", update);
+    window.addEventListener("resize", update);
+    document.addEventListener("toggle", update, true); // tables inside <details>
+  }
+
   function boot() {
     try { document.documentElement.lang = document.documentElement.lang || "en"; } catch (e) {}
     initRail();
     initReveal(0);
     initSearch();
+    initWideTables();
   }
 
   if (document.readyState === "loading") {

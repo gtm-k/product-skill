@@ -65,18 +65,16 @@
 .pg-growth-lifts { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; font-size: 13px; line-height: 1.4; }
 .pg-growth-lifts li { border: 0 solid var(--fix); border-left-width: 2px; padding-left: 14px; }
 .pg-growth-lifts li:nth-child(2) { border-style: dashed; border-color: var(--ink-400); }
-.pg-growth-lifts li:nth-child(3) { border-color: var(--tell); border-left-width: 5px; padding-left: 11px; }
 .pg-growth-lifts b, .pg-growth-odds b { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.1; letter-spacing: -.01em; }
 @media (min-width: 768px) {
-  .pg-growth-lifts { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto; gap: 0 18px; }
-  .pg-growth-lifts li { display: grid; grid-row: span 3; grid-template-rows: subgrid; border-width: 2px 0 0; padding: 8px 0 0; }
-  .pg-growth-lifts li:nth-child(3) { border-width: 5px 0 0; padding: 5px 0 0; }
+  .pg-growth-lifts { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto auto; gap: 0 18px; }
+  .pg-growth-lifts li { display: grid; grid-row: span 2; grid-template-rows: subgrid; border-width: 2px 0 0; padding: 8px 0 0; }
   .pg-growth-lifts li > :first-child { align-self: end; }
 }
 
 /* Odds behind p<0.05: each share on its own full-width track */
 .pg-growth-odds { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 14px 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); font-size: 13px; line-height: 1.4; }
-.pg-growth-odds li { display: flex; flex-direction: column; gap: 6px; }
+.pg-growth-odds li { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
 .pg-growth-odds .ps-bars__track { display: block; }
 
 /* Validity gate: every condition must hold, so a plus joins them */
@@ -107,9 +105,9 @@
 }
 
 /* Try it: what the tool below models */
-.pg-growth-live { max-width: 680px; font-size: 16px; }
-.pg-growth-live dt { font-size: 18px; }
-.pg-growth-live dt::first-letter { text-transform: uppercase; }
+.pg-growth-live { max-width: 680px; margin: 10px 0 18px; }
+.pg-growth-live li::first-letter { text-transform: uppercase; }
+.pg-growth-live li { font-size: 16px; }
 </style>
 </head>
 <body>
@@ -329,12 +327,11 @@
               <dt>Any too-good / surprising result</dt>
               <dd>
                 <p>is probably an <b>instrumentation bug</b></p>
-                <ul class="pg-growth-lifts">
+                <ul class="pg-growth-lifts" role="list">
                   <li><span>UI-change lifts are typically</span> <b>&lt;1%</b></li>
                   <li><span>rarely</span> <b>&gt;2–3%</b></li>
-                  <li><span>at Microsoft</span> <b>90%</b> <span>of lifts over 5% had a flaw — Kohavi</span></li>
                 </ul>
-                <p>Debug, then replicate.</p>
+                <p>At Microsoft, <b>90% of lifts over 5%</b> had a flaw — Kohavi. Debug, then replicate.</p>
               </dd>
             </div>
           </dl>
@@ -345,7 +342,7 @@
         </article>
         <article class="ps-heur is-wide">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Validity gate before inference</h3><span class="ps-heur__src">pre-commit</span></div>
-          <ul class="pg-growth-all">
+          <ul class="pg-growth-all" role="list">
             <li><p class="pg-growth-all__t">A/A or <b>pre-period balance check</b></p> <span class="pg-growth-all__and">+</span></li>
             <li><p class="pg-growth-all__t">no overlapping confounds</p> <p class="pg-growth-all__d">outage, holiday, price change, PR spike, campaign</p> <span class="pg-growth-all__and">+</span></li>
             <li>
@@ -376,9 +373,9 @@
             <div>
               <dt>And p&lt;0.05 is not &ldquo;95% sure&rdquo;</dt>
               <dd>
-                <ul class="pg-growth-odds">
-                  <li><span>where <b>~10%</b></span> <span class="ps-bars__track" data-viz role="img" aria-label="Bar filled to ~10%"><span class="ps-bars__fill ps-bars__fill--yes" style="--v:10%"></span></span> <span>of ideas truly win and the rest do nothing</span></li>
-                  <li><span><b>~22%</b></span> <span class="ps-bars__track" data-viz role="img" aria-label="Bar filled to ~22%"><span class="ps-bars__fill ps-bars__fill--no" style="--v:22%"></span></span> <span>of significant wins are false (two-sided α=0.05, 80% power; Kohavi)</span></li>
+                <ul class="pg-growth-odds" role="list">
+                  <li><span>where <b>~10%</b> of ideas truly win and the rest do nothing</span> <span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill ps-bars__fill--yes" style="--v:10%"></span></span></li>
+                  <li><span><b>~22%</b> of significant wins are false (two-sided α=0.05, 80% power; Kohavi)</span> <span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill ps-bars__fill--no" style="--v:22%"></span></span></li>
                 </ul>
                 <p class="pg-growth-cap"><b>replicate</b> before a costly ship, or set α=0.01.</p>
               </dd>
@@ -416,10 +413,10 @@
         <p class="ps-eyebrow" data-reveal>Try it</p>
         <h2 class="ps-h2" data-reveal>Model your own loop.</h2>
         <p class="ps-lead ps-measure" data-reveal>The growth-loop amplifier, live:</p>
-        <dl class="ps-rows pg-growth-live" data-reveal>
-          <div><dt>a viral loop's</dt><dd><b>gain K</b> and its <b>1 ÷ (1 − K)</b> steady state for K &lt; 1 (K ≥ 1 is runaway: audit for fraud)</dd></div>
-          <div><dt>plus the engagement loop's</dt><dd><b>sustained active base</b>.</dd></div>
-        </dl>
+        <ul class="ps-checklist pg-growth-live" data-reveal>
+          <li>a viral loop's <b>gain K</b> and its <b>1 ÷ (1 − K)</b> steady state for K &lt; 1 (K ≥ 1 is runaway: audit for fraud)</li>
+          <li>plus the engagement loop's <b>sustained active base</b>.</li>
+        </ul>
         <p class="ps-body ps-measure" data-reveal>If you can't name what the output re-feeds, you have <b style="color:var(--ink-800);">a funnel pretending to be a loop</b>.</p>
       </div>
       <div class="tl-mount" data-tool="loopamp" data-reveal>

@@ -201,7 +201,7 @@
   .pp-meter__opt p { margin:0; }
   .pp-conds { list-style:none; margin:10px 0 14px; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
   .pp-conds li { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--sh-line); border-radius:6px; background:var(--sh-face); padding:6px 12px; font-size:14.5px; color:var(--sh-strong); }
-  .pp-conds li::before { content:"✓" / ""; font-size:13px; color:var(--sh-yes); }
+  .pp-conds li::before { content:"✓"; content:"✓" / ""; font-size:13px; color:var(--sh-yes); }
   .pp-tenth { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; align-items:center; }
   .pp-tenth figure { margin:0; display:flex; gap:4px; }
   .pp-tenth i { width:12px; height:12px; border-radius:3px; border:1px solid rgba(167,139,250,.55); }
@@ -219,12 +219,13 @@
   .pp-before { margin:0 0 38px; gap:26px 40px; }
   .pp-todo { list-style:none; margin:0; padding:0; display:grid; gap:9px 20px; grid-template-columns:repeat(auto-fit, minmax(min(100%,200px),1fr)); font-size:15px; line-height:1.4; color:var(--on-dark-70); }
   .pp-todo li { display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; }
-  .pp-todo li::before { content:""; width:15px; height:15px; margin-top:3px; border:1.5px solid var(--accent-on-dark); border-radius:4px; }
+  .pp-todo li::before { content:""; width:7px; height:7px; margin-top:7px; border-radius:50%; background:var(--accent-on-dark); }
+  .pp-and { font-style:italic; color:var(--on-dark-70); }
   .pp-vs { margin:0; }
   .pp-vs span { display:grid; grid-template-columns:18px 1fr; gap:8px; }
-  .pp-vs span::before { content:"✓" / ""; color:var(--sh-yes); }
+  .pp-vs span::before { content:"✓"; content:"✓" / ""; color:var(--sh-yes); }
   .pp-vs span + span { color:var(--on-dark-70); }
-  .pp-vs span + span::before { content:"✕" / ""; color:var(--sh-no); }
+  .pp-vs span + span::before { content:"✕"; content:"✕" / ""; color:var(--sh-no); }
 
   /* Margin bars: one scale for both rows; the striped end marks the range */
   .pp-bars { margin:12px 0 4px; max-width:540px; }
@@ -254,7 +255,7 @@
     .pp-cohort__seg { grid-template-columns:1fr; gap:6px; }
     .pp-cohort__seg li { border-top-width:1px; border-left-width:4px; padding:7px 12px; }
     .pp-cohort__seg b { display:inline; font-size:16.5px; }
-    .pp-cohort__s { position:static; }
+    .pp-cohort__s { display:none; }
     .pp-block .pp-cohort__key { grid-template-columns:1fr; gap:6px; margin-top:12px; }
     .pp-cohort__key span, .pp-cohort__key span.is-in { grid-column:auto; position:relative; padding-left:32px; }
     .pp-cohort__key span::before { position:absolute; left:0; top:.7em; width:22px; height:0; margin:0; border:0; border-top:3px dashed var(--sh-no); }
@@ -670,10 +671,10 @@
             <p class="pp-meter__opt"><b class="pp-meter__u">consumption</b> (per run, output or token) <b>by default</b></p>
             <div class="pp-meter__opt">
               <p><b class="pp-meter__u">outcomes</b> (per resolved ticket, per successful match) <b>only if</b> the result is</p>
-              <ul class="pp-conds">
+              <ul class="pp-conds" role="list">
                 <li>observable</li>
                 <li>attributable to you</li>
-                <li>and contractible</li>
+                <li><span class="pp-and">and</span> contractible</li>
               </ul>
               <div class="pp-tenth">
                 <figure data-viz role="img" aria-label="Outcomes: used by ~10% of the vendors in Bain's hybrid-meter comparison"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></figure>
@@ -687,11 +688,11 @@
       <div class="pp-grid2 pp-before" data-reveal>
         <div>
           <p class="pp-cap">Before launch, write down</p>
-          <ul class="pp-todo">
+          <ul class="pp-todo" role="list">
             <li>what counts as "resolved"</li>
             <li>the baseline</li>
             <li>whose system measures it</li>
-            <li>and the dispute rule</li>
+            <li><span><span class="pp-and">and</span> the dispute rule</span></li>
           </ul>
         </div>
         <div>
@@ -744,7 +745,7 @@
           <h3 class="pp-block__name" style="color:var(--on-dark)!important;">The margin-inversion trap</h3>
           <p>Pure outcome pricing <b>inverts margin</b> the moment model cost &gt; price captured — a hard task that needs <b>6 retries</b>, or a model-price / usage spike, can make a "win" lose money.</p>
           <p class="pp-cap">Mitigations:</p>
-          <ul class="pp-parts">
+          <ul class="pp-parts" role="list">
             <li>a per-outcome <b>cost ceiling / circuit-breaker</b></li>
             <li>a <b>retry cap</b></li>
             <li>a <b>customer spending limit</b></li>
@@ -776,11 +777,11 @@
           <div class="pp-formula"><span class="var">Net-new revenue</span> = (net-new customers × tier price) + (upsell × Δprice) − (existing customers downgrading × Δprice) − (new buyers diverted from a higher tier × Δprice) − churn delta</div>
           <p><b>Cohort split:</b> tag every buyer of the new tier as</p>
           <div class="pp-cohort">
-            <ul class="pp-cohort__seg">
-              <li class="is-in"><b>net-new</b> <span class="pp-cohort__s">/</span></li>
-              <li class="is-in"><b>upsell</b> <span class="pp-cohort__s">/</span></li>
-              <li><b>lateral</b> <span class="pp-cohort__s">/</span></li>
-              <li><b>downgrade</b> <span class="pp-cohort__s">/</span></li>
+            <ul class="pp-cohort__seg" role="list">
+              <li class="is-in"><b>net-new</b> <span class="pp-cohort__s" aria-hidden="true">/</span></li>
+              <li class="is-in"><b>upsell</b> <span class="pp-cohort__s" aria-hidden="true">/</span></li>
+              <li><b>lateral</b> <span class="pp-cohort__s" aria-hidden="true">/</span></li>
+              <li><b>downgrade</b> <span class="pp-cohort__s" aria-hidden="true">/</span></li>
               <li><b>diverted</b> (would have bought a higher tier)</li>
             </ul>
             <p class="pp-cohort__key"><span class="is-in">Only <b>net-new + upsell are expansion</b></span> <span>the rest is <b>migration</b></span></p>

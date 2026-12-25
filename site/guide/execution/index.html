@@ -76,10 +76,11 @@
 .pg-exec-parallel { margin: 16px 0 0; border-bottom: 0; --sh-line: rgba(124,58,237,.24); }
 .pg-exec-parallel > div { padding: 14px 0; }
 .pg-exec-parallel > div:last-child { border-top: 0; padding: 4px 0 0; align-items: start; }
-.pg-exec-parallel > div:last-child dt { padding-top: 13px; }
+.pg-exec-parallel > div:last-child > dt { padding-top: 9px; }
 .pg-exec-parallel .ps-chip { margin-top: 8px; }
-.pg-exec-parallel .ps-flow { margin: 2px 0 0; }
-.pg-exec-parallel .ps-flow__t::first-letter { text-transform: uppercase; }
+.pg-exec-parallel .ps-rows { margin: 0; border-bottom: 0; }
+.pg-exec-parallel .ps-rows > div:first-child { border-top: 0; }
+.pg-exec-parallel .ps-rows dt::first-letter { text-transform: uppercase; }
 @media (min-width: 861px) { .pg-exec-parallel > div { grid-template-columns: 150px 1fr; } }
 .pg-exec-track__feed { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-400); text-align: center; margin: 0; }
 
@@ -252,11 +253,11 @@
             <div>
               <dt>Boundary</dt>
               <dd>
-                <ol class="ps-flow">
-                  <li><span class="ps-flow__t">a validated prototype</span>leads the spec</li>
-                  <li><span class="ps-flow__t">the PRD</span>adds use cases + non-functional requirements</li>
-                  <li><span class="ps-flow__t">production</span>needs a real build (Cagan/SVPG, 2026).</li>
-                </ol>
+                <dl class="ps-rows">
+                  <div><dt>a validated prototype</dt><dd>leads the spec</dd></div>
+                  <div><dt>the PRD</dt><dd>adds use cases + non-functional requirements</dd></div>
+                  <div><dt>production</dt><dd>needs a real build (Cagan/SVPG, 2026).</dd></div>
+                </dl>
               </dd>
             </div>
           </dl>
