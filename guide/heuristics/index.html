@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decision heuristics & anti-patterns — product-skill field guide</title>
-<meta name="description" content="Name-invocable decision rules — regret-minimization, Type-1/Type-2 reversibility, opportunity cost — plus five judgment-carrying detectors and the 13 anti-patterns (Classic 8 + AI-era 5) as tell-and-fix contrasts.">
+<meta name="description" content="Name-invocable decision rules — regret-minimization, Type-1/Type-2 reversibility, opportunity cost — plus three judgment-carrying detectors, Discovery's two-part build gate and the 13 anti-patterns (Classic 8 + AI-era 5) as tell-and-fix contrasts.">
 <meta name="theme-color" content="#16130e">
 <meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
 <meta property="og:type" content="article">
@@ -76,18 +76,18 @@
 
       <!-- Signature diagram: the two doors -->
       <div class="ps-stage" data-reveal>
-        <div class="ps-doors2" data-stagger data-stagger="scale">
+        <div class="ps-doors2" data-stagger="scale">
           <div class="ps-door2 ps-door2--t2">
             <div class="ps-door2__glyph"></div>
             <p class="ps-door2__type">Type-2 · reversible</p>
             <p class="ps-door2__name">Two-way door</p>
-            <p class="ps-door2__do"><b>Decide fast, iterate.</b> Most decisions are reversible — the cost of waiting exceeds the cost of a wrong turn you can undo.</p>
+            <p class="ps-door2__do"><b>Decide fast.</b> Most decisions are reversible — the cost of waiting exceeds the cost of a wrong turn you can undo.</p>
           </div>
           <div class="ps-door2 ps-door2--t1">
             <div class="ps-door2__glyph"></div>
             <p class="ps-door2__type">Type-1 · one-way</p>
             <p class="ps-door2__name">One-way door</p>
-            <p class="ps-door2__do"><b>Slow down.</b> Pre-mortem, gather diverse input, apply regret-minimization. Irreversible bets earn the extra rigor.</p>
+            <p class="ps-door2__do"><b>Slow down.</b> Run a pre-mortem; for a big bet, apply regret-minimization. Irreversible bets earn the extra rigor.</p>
           </div>
         </div>
         <p class="ps-stage__cap">Reversibility is the rigor dial — the first read on any decision.</p>
@@ -106,7 +106,7 @@
         <div class="ps-take">
           <span class="ps-take__n">01</span>
           <p class="ps-take__t">Classify the door first.</p>
-          <p class="ps-take__b">Type-2 (reversible): decide fast &amp; iterate. Type-1 (one-way door): slow down, pre-mortem, diverse input. The read sets the rigor.</p>
+          <p class="ps-take__b">Type-2 (reversible): decide fast. Type-1 (one-way door): slow down, pre-mortem. The read sets the rigor.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">02</span>
@@ -127,11 +127,11 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Decision heuristics</p>
-        <h2 class="ps-h2" data-reveal>Three to recall by name. Five to keep in full.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The dashed cards are apply-by-name pointers — canon you invoke, not re-teach. The solid cards carry the judgment and stay in full.</p>
+        <h2 class="ps-h2" data-reveal>Three to apply by name. Three to judge by. Two that gate the build.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The dashed cards are apply-by-name pointers. The first three solid cards carry the judgment; the last two are Discovery's build gate.</p>
       </div>
 
-      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Apply by name · canon</p>
+      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Apply by name</p>
       <div class="ps-grid" data-stagger style="margin-bottom:40px;">
         <article class="ps-heur ps-heur--pointer">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Regret-minimization</h3><span class="ps-heur__src">canon</span></div>
@@ -139,7 +139,7 @@
         </article>
         <article class="ps-heur ps-heur--pointer">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Reversibility</h3><span class="ps-heur__src">canon</span></div>
-          <p class="ps-heur__body"><b>Type-2</b> (reversible) &mdash; decide fast &amp; iterate. <b>Type-1</b> (one-way door) &mdash; slow down, pre-mortem, diverse input. The classification is the whole heuristic.</p>
+          <p class="ps-heur__body"><b>Type-2</b> (reversible) &mdash; decide fast. <b>Type-1</b> (one-way door) &mdash; slow down, pre-mortem. The classification is the whole heuristic.</p>
         </article>
         <article class="ps-heur ps-heur--pointer">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Opportunity cost</h3><span class="ps-heur__src">Doshi</span></div>
@@ -147,7 +147,7 @@
         </article>
       </div>
 
-      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Keep in full · these carry the judgment</p>
+      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">These carry the judgment · plus Discovery's build gate</p>
       <div class="ps-grid" data-stagger>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Build-trap detector</h3><span class="ps-heur__src">Perri</span></div>
@@ -165,16 +165,16 @@
           <p class="ps-heur__body">Every decision must <b>create customer value AND capture business value</b>. One-sided is not sustainable — a delight that never monetizes and a monetization that never delights both decay.</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Minimum Lovable &gt; Minimum Viable</h3><span class="ps-heur__src">Rachitsky</span></div>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Minimum Lovable &gt; Minimum Viable</h3><span class="ps-heur__src">term: de Haaff</span></div>
           <p class="ps-heur__body">Fully resolve a <b>subset</b> of the struggle. A narrow slice that delights beats a broad slice that doesn't.</p>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Sharp-problem test</h3><span class="ps-heur__src">the Udezues</span></div>
-          <p class="ps-heur__body">Does it compress a painful workflow and trigger a visceral <b>&ldquo;I need this now&rdquo;</b>? A multi-signal read, not a checklist — a weak reaction means the problem isn't sharp enough to fund.</p>
+          <p class="ps-heur__body">Build only if the problem passes all three: <b>alternatives</b> (a trivial workaround &rarr; not sharp; none &rarr; probably not real), <b>prevalence</b> (how many, how often; shrinking &rarr; no), <b>value</b> (someone will pay). &ldquo;I need this now&rdquo; is a hint, not a pass. Any fail &rarr; keep discovering.</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">&ge;3&times; Zone of Benefit</h3><span class="ps-heur__src">the Udezues</span></div>
-          <p class="ps-heur__body">To overcome switching cost and inertia, be <b>~3&times; better than the status quo</b> on the one dimension that matters. Incremental wins don't move people.</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">~3&times; Zone of Benefit</h3><span class="ps-heur__src">the Udezues</span></div>
+          <p class="ps-heur__body">Once you have a solution: to beat switching cost and inertia, be <b>~3&times; better than the status quo</b> on the dimension customers feel. A B2B-software heuristic, not a law.</p>
           <span class="ps-chip ps-chip--directional" style="align-self:flex-start;margin-top:4px;">Directional</span>
         </article>
       </div>
@@ -273,7 +273,7 @@
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Leadership drops AI features over the PM.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Surface the opportunity cost, re-anchor the decision on the problem. <span style="opacity:.7;">(Udezue)</span></p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Surface the opportunity cost, re-anchor the decision on the problem. (Udezue)</p></div>
           </div>
         </article>
         <article class="ps-tf">
@@ -310,7 +310,7 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Try it</p>
         <h2 class="ps-h2" data-reveal>Tag your own decision.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The blind-spot tagger, live: match the ritual to the stakes — the full five-point check for irreversible calls, a one-line tag for routine ones. It writes the decision tag for you.</p>
+        <p class="ps-lead ps-measure" data-reveal>The blind-spot tagger, live: match the ritual to the stakes — the full five-point check for high-stakes or irreversible calls, a one-line tag for the rest. It writes the decision tag for you.</p>
       </div>
       <div class="tl-mount" data-tool="blindspot" data-reveal>
         <p class="tl-nojs"><b>The blind-spot tagger needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#blind-spot">Tools page</a>.</p>
@@ -330,13 +330,13 @@
         <a class="ps-rel" href="../calibration/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Industry calibration &amp; base rates</p>
-          <p class="ps-rel__desc">Reversibility is the dial regulated sectors turn to max — fintech and healthcare are one-way doors by default. See how the rigor changes per industry.</p>
+          <p class="ps-rel__desc">Reversibility is the dial — in fintech and healthcare, irreversibility and harm are more often real. See how the rigor changes per industry.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="../operating-system/index.html#levels">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Three Levels of Product Work</p>
-          <p class="ps-rel__desc">Doshi's Impact / Execution / Optics — diagnose level-mismatch, since &ldquo;most execution problems are strategy problems in disguise.&rdquo;</p>
+          <p class="ps-rel__desc">Doshi's Impact / Execution / Optics — diagnose level-mismatch: &ldquo;Most Execution problems are really Strategy problems, Interpersonal problems, or Culture problems.&rdquo;</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="../prioritization/index.html">
@@ -353,7 +353,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

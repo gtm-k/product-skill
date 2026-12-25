@@ -64,6 +64,9 @@
   .rf-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: rgba(124,58,237,.5); }
   .rf-card__name { font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.2; margin: 0 0 5px; }
   .rf-card__desc { font-size: 13px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+  .rf-card__list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 5px; font-size: 13px; line-height: 1.5; color: var(--ink-600); }
+  .rf-card__list li { position: relative; padding-left: 15px; }
+  .rf-card__list li::before { content: ""; position: absolute; left: 1px; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
   .rf-empty { font-size: 15px; line-height: 1.6; color: var(--ink-600); margin: 30px 0; }
 
   /* ---- Static (no-JS) directory ---- */
@@ -229,7 +232,7 @@
         </div>
         <div class="gl-row" id="gl-aipdl">
           <dt class="gl-term">AIPDL</dt>
-          <dd class="gl-def"><span class="gl-full">AI Product Development Lifecycle</span><span class="gl-gloss">Nika and Granados' lifecycle for AI products.</span></dd>
+          <dd class="gl-def"><span class="gl-full">AI Product Development Lifecycle</span><span class="gl-gloss">Nika's six-stage lifecycle for AI products.</span></dd>
         </div>
         <div class="gl-row" id="gl-aml">
           <dt class="gl-term">AML</dt>
@@ -285,7 +288,7 @@
         </div>
         <div class="gl-row" id="gl-evc">
           <dt class="gl-term">EVC</dt>
-          <dd class="gl-def"><span class="gl-full">Economic Value to Customer</span><span class="gl-gloss">Next-best price plus the extra value delivered.</span></dd>
+          <dd class="gl-def"><span class="gl-full">Economic Value to Customer</span><span class="gl-gloss">Next-best price plus the extra value delivered, minus switching cost.</span></dd>
         </div>
         <div class="gl-row" id="gl-f1">
           <dt class="gl-term">F1</dt>
@@ -297,7 +300,7 @@
         </div>
         <div class="gl-row" id="gl-fomu">
           <dt class="gl-term">FOMU</dt>
-          <dd class="gl-def"><span class="gl-full">Fear Of Messing Up</span><span class="gl-gloss">Buyer indecision, the real enemy in sales.</span></dd>
+          <dd class="gl-def"><span class="gl-full">Fear Of Messing Up</span><span class="gl-gloss">Buyer indecision, a separate stall from status-quo preference.</span></dd>
         </div>
         <div class="gl-row" id="gl-g-b-b">
           <dt class="gl-term">G/B/B</dt>
@@ -363,6 +366,10 @@
           <dt class="gl-term">KR</dt>
           <dd class="gl-def"><span class="gl-full">Key Result</span><span class="gl-gloss">A measurable outcome under an objective.</span></dd>
         </div>
+        <div class="gl-row" id="gl-llm">
+          <dt class="gl-term">LLM</dt>
+          <dd class="gl-def"><span class="gl-full">Large Language Model</span><span class="gl-gloss">The kind of AI model behind chat assistants and AI features.</span></dd>
+        </div>
         <div class="gl-row" id="gl-lno">
           <dt class="gl-term">LNO</dt>
           <dd class="gl-def"><span class="gl-full">Leverage, Neutral, Overhead</span><span class="gl-gloss">Triage your own tasks by payoff (Doshi).</span></dd>
@@ -374,10 +381,6 @@
         <div class="gl-row" id="gl-mau">
           <dt class="gl-term">MAU</dt>
           <dd class="gl-def"><span class="gl-full">Monthly Active Users</span><span class="gl-gloss">Distinct users active in a month.</span></dd>
-        </div>
-        <div class="gl-row" id="gl-mde">
-          <dt class="gl-term">MDE</dt>
-          <dd class="gl-def"><span class="gl-full">Minimum Detectable Effect</span><span class="gl-gloss">Smallest effect an experiment can reliably detect.</span></dd>
         </div>
         <div class="gl-row" id="gl-moscow">
           <dt class="gl-term">MoSCoW</dt>
@@ -517,15 +520,11 @@
         </div>
         <div class="gl-row" id="gl-srm">
           <dt class="gl-term">SRM</dt>
-          <dd class="gl-def"><span class="gl-full">Sample Ratio Mismatch</span><span class="gl-gloss">Traffic split differs from the intended design.</span></dd>
+          <dd class="gl-def"><span class="gl-full">Sample Ratio Mismatch</span><span class="gl-gloss">Traffic split differs significantly from the intended design.</span></dd>
         </div>
         <div class="gl-row" id="gl-sso">
           <dt class="gl-term">SSO</dt>
           <dd class="gl-def"><span class="gl-full">Single Sign-On</span><span class="gl-gloss">One login across multiple applications.</span></dd>
-        </div>
-        <div class="gl-row" id="gl-stedi">
-          <dt class="gl-term">STEDI</dt>
-          <dd class="gl-def"><span class="gl-full">experimentation-maturity model</span><span class="gl-gloss">Rates how mature an org's experimentation program is.</span></dd>
         </div>
         <div class="gl-row" id="gl-sutva">
           <dt class="gl-term">SUTVA</dt>
@@ -560,7 +559,7 @@
           <dd class="gl-def"><span class="gl-full">Willingness To Pay</span><span class="gl-gloss">The most a customer would pay.</span></dd>
         </div>
       </dl>
-      <p class="gl-count">84 terms &middot; the acronyms this guide uses, A&ndash;Z</p>
+      <p class="gl-count">83 terms &middot; the acronyms this guide uses, A&ndash;Z</p>
     </div>
   </section>
 
@@ -568,7 +567,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../sources/index.html">SKILL.md v4.2</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a></p>
+  <p class="ps-footer__stamp">Built from <a href="../sources/index.html">SKILL.md v4.3</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a></p>
 </footer>
 
 <script src="../assets/vendor/gsap.min.js"></script>
@@ -615,6 +614,19 @@
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
+  // A one-liner of more than 45 words that is written "lead: a; b; c" shows as a
+  // lead and a list. All others stay one paragraph.
+  function describe(text) {
+    var cut = text.indexOf(": "), parts = cut > 0 ? text.slice(cut + 2).replace(/\.$/, "").split("; ") : [];
+    if (parts.length < 3 || !parts.every(function (p) { return p.trim(); }) || text.split(/\s+/).length <= 45) return el("p", "rf-card__desc", text);
+    var box = el("div", "rf-card__parts"), list = el("ul", "rf-card__list");
+    list.setAttribute("role", "list");
+    box.appendChild(el("p", "rf-card__desc", text.slice(0, cut + 1)));
+    parts.forEach(function (p) { list.appendChild(el("li", "", p)); });
+    box.appendChild(list);
+    return box;
+  }
+
   function present() {
     var t = term.trim().toLowerCase();
     var shown = DATA.filter(function (e) {
@@ -644,7 +656,7 @@
       inArea.forEach(function (e) {
         var card = el("a", "rf-card"); card.setAttribute("href", e.href);
         card.appendChild(el("p", "rf-card__name", e.name));
-        if (e.oneliner) card.appendChild(el("p", "rf-card__desc", e.oneliner));
+        if (e.oneliner) card.appendChild(describe(e.oneliner));
         grid.appendChild(card);
       });
       group.appendChild(grid);

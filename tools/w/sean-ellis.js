@@ -1,5 +1,5 @@
 /* Sean Ellis PMF meter — SKILL.md §Metrics benchmark.
-   ≥40% of users would be "very disappointed" without the product signals
+   ≥40% of activated users would be "very disappointed" without the product signals
    product-market fit. Below the bar: fix retention first, don't scale
    (the premature-scaling anti-pattern). Preset value is ILLUSTRATIVE.
    Exposes window.psTools.seanellis = { init, compute, clampPct, THRESHOLD }. */
@@ -61,7 +61,7 @@
     head.appendChild(el("span", "tl-illus", "illustrative starting value"));
     container.appendChild(head);
     container.appendChild(el("p", "tl-panel__note",
-      "Survey users: how would you feel if you could no longer use the product? The share answering “very disappointed” is the probe."));
+      "Survey activated users: how would you feel if you could no longer use the product? The share answering “very disappointed” is the probe."));
 
     var field = el("label", "tl-fieldrow");
     field.appendChild(el("span", null, "% “very disappointed”"));
@@ -69,7 +69,7 @@
     input.type = "number"; input.className = "tl-input tl-input--num";
     input.value = String(state.pct); input.min = "0"; input.max = "100"; input.step = "1";
     input.setAttribute("inputmode", "decimal");
-    input.setAttribute("aria-label", "Percent of users very disappointed (0 to 100)");
+    input.setAttribute("aria-label", "Percent of activated users very disappointed (0 to 100)");
     input.addEventListener("input", function () { state.pct = clampPct(input.value); render(); });
     field.appendChild(input);
     container.appendChild(field);

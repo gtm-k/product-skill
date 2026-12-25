@@ -14,7 +14,7 @@
       blurb: "A weekly habit, run by the trio. Every solution ladders to a real outcome; test the riskiest assumption first.",
       frameworks: ["Continuous Discovery", "Opportunity Solution Tree", "JTBD", "Product Kata"], url: "../guide/discovery/" },
     { key: "prioritization", num: "03", title: "Prioritization", tagline: "Match the method to the decision.",
-      blurb: "The selection is the judgment; the arithmetic is canon. Don't run them all.",
+      blurb: "The decision picks the method, not just the backlog size. Don't run them all.",
       frameworks: ["RICE", "ICE", "WSJF / CD3", "MoSCoW", "Kano", "LNO"], url: "../guide/prioritization/" },
     { key: "metrics", num: "04", title: "Metrics", tagline: "Pick one metric; ship its guardrail.",
       blurb: "Every metric is a bet that it tracks real value. Name how it could rise while value falls.",
@@ -35,11 +35,11 @@
       blurb: "Leaders own objectives, teams own key results. The roadmap is alignment, not a dated promise.",
       frameworks: ["Operating Model", "Team Topologies", "OKR anti-cascade", "Now/Next/Later"], url: "../guide/org/" },
     { key: "career", num: "10", title: "Career", tagline: "Bet on judgment, not headcount.",
-      blurb: "Coach to the gap, not the title. As AI collapses build cost, the durable premium is deciding what's worth building.",
+      blurb: "Coach to the gap, not the title. As AI cuts build cost, bet on problem selection, taste and eval ownership.",
       frameworks: ["Skills matrix", "Magic Loop", "Super-IC"], url: "../guide/career/" }
   ];
   var TEMPLATES = { key: "templates", num: "T", title: "Templates", tagline: "Pick one, fill it, lead with the decision.",
-    blurb: "10-section PRD (Yien / Rachitsky) for standard features; switch to the 6-section AI-codegen PRD the moment a feature is LLM-powered — specify WHAT, never HOW.",
+    blurb: "Route by reader: people who must agree → 10-section PRD first; a coding agent → 6-section AI-codegen PRD. If it's LLM-powered, attach golden set + eval rubric to either.",
     frameworks: ["10-section PRD", "AI-codegen PRD", "Strategy doc", "OKR fill-in"], url: "../templates/" };
 
   var TASKS = [

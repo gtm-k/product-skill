@@ -163,6 +163,45 @@
   .pn-mech p { font-size:13px; line-height:1.5; color:var(--ink-600); margin:0; }
   .pn-mech p b { color:var(--ink-800); }
 
+  /* hero: what to settle first, then the ladder */
+  .pn-start { max-width:760px; margin:28px 0 0; font-size:clamp(15.5px,1.5vw,17px); line-height:1.55; }
+  .pn-start > div { grid-template-columns:172px 1fr; padding:14px 0; }
+  .pn-start dt { font-size:19px; }
+  .pn-start__after { margin-top:22px; font-size:clamp(16px,1.6vw,18px); max-width:62ch; }
+  .pn-start__ex { margin-top:12px; font-size:15px; max-width:none; }
+  @media (max-width:680px){ .pn-start > div { grid-template-columns:1fr; } }
+
+  /* worked swap-test: two rivals side by side */
+  .pn-swap__lead { margin:26px 0 0; font-size:16px; color:var(--ink-600); }
+  .pn-swap__lead b, .pn-swap__cad b { color:var(--ink-800); }
+  .pn-swap { margin:12px 0 0; font-size:14px; }
+  .pn-swap .ps-pair__side { padding:18px 20px; }
+  .pn-swap .ps-pair__t { font-size:18px; line-height:1.28; margin-bottom:10px; }
+  .pn-branch { margin:0; font-size:14px; border-bottom:0; }
+  .pn-branch > div { grid-template-columns:58px 1fr; gap:4px 12px; padding:8px 0; }
+  .pn-branch--wide > div { grid-template-columns:82px 1fr; }
+  .pn-branch > div:last-child { padding-bottom:0; }
+  .pn-swap__cad { max-width:64ch; margin:18px 0 0; font-size:14px; color:var(--ink-600); }
+
+  /* two stalls: their share, then the play for each */
+  .pn-gaugebox__t p { margin:0; }
+  .pn-gaugebox__t .pn-gaugebox__lead { font-family:var(--serif); font-size:clamp(19px,2.2vw,23px); line-height:1.2; color:var(--ink-800); margin-bottom:6px; }
+  .pn-gaugebox__lead b { font-weight:600; }
+  .pn-gaugebox__t .pn-gaugebox__src { font-size:13px; margin-top:6px; }
+  .pn-stalls { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:18px 34px; align-items:start; margin:0 0 26px; }
+  .pn-stalls p { font-size:14px; line-height:1.5; color:var(--ink-600); margin:0; }
+  .pn-stalls .ps-pair { margin:0 0 12px; }
+  .pn-stalls .ps-pair .ps-pair__t { font-size:17.5px; line-height:1.2; color:var(--ink-800); margin:0 0 8px; }
+  .pn-stalls .ps-bars { margin:14px 0 0; font-size:14px; }
+  @media (min-width:681px){ .pn-stalls .ps-bars__row { grid-template-columns:142px 1fr auto; } }
+  .pn-fill--quiet { background:var(--ink-400); }
+  .pn-side--quiet { border-left-color:var(--ink-400); }
+  .pn-stalls .pn-dial { position:relative; padding-left:32px; min-height:22px; }
+  .pn-dial::before { position:absolute; left:0; top:0; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-family:var(--mono); font-size:13px; line-height:1; background:var(--accent); color:#fff; }
+  .pn-dial--up::before { content:"↑"; content:"↑" / ""; background:var(--ink-400); }
+  .pn-dial--down::before { content:"↓"; content:"↓" / ""; }
+  @media (max-width:860px){ .pn-stalls { grid-template-columns:1fr; } }
+
   .pn-illus { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase;
     color:var(--accent-deep); border:1px dashed rgba(124,58,237,.5); border-radius:30px; padding:3px 9px; }
   .ps-band--dark .pn-illus { color:var(--accent-on-dark); border-color:rgba(167,139,250,.5); }
@@ -224,7 +263,12 @@
       </div>
       <p class="ps-eyebrow" data-reveal>PRO · Positioning &amp; GTM</p>
       <h1 class="ps-hero__oneliner" data-reveal>Default positioning is an accident of history — the job is to <em>choose</em> the frame that makes your value obvious.</h1>
-      <p class="ps-hero__sub" data-reveal>Derive the five components in sequence, each feeding the next. Reversing it — starting from the category you wish you were in — is how teams end up positioned against a market that doesn't want them. Worked here on a metrics product default-positioned as "yet another BI dashboard tool." <span class="pn-illus" style="margin-left:4px;">illustrative</span></p>
+      <dl class="ps-rows pn-start" data-reveal>
+        <div><dt>Before component 1</dt><dd>decide <b>what you are positioning</b> (product, suite or company) and <b>for whom</b> — in B2B, the deal champion who builds the shortlist and recommends it to the economic buyer (Dunford, 2nd ed.).</dd></div>
+        <div><dt>Then</dt><dd>derive the <b>five components in sequence</b>, each feeding the next.</dd></div>
+      </dl>
+      <p class="ps-hero__sub pn-start__after" data-reveal>Reversing it — starting from the category you wish you were in — is how teams end up positioned against a market that doesn't want them.</p>
+      <p class="ps-hero__sub pn-start__ex" data-reveal>Worked here on a metrics product default-positioned as "yet another BI dashboard tool." <span class="pn-illus" style="margin-left:4px;">illustrative</span></p>
 
       <div style="margin-top:22px;" data-reveal>
         <button class="pn-load" type="button" data-copy="Load PRO: positioning" aria-label="Copy the command: Load PRO positioning">
@@ -246,7 +290,7 @@
             <span class="pn-rung__n">2</span>
             <div><span class="pn-rung__step">Unique attributes</span>
               <p class="pn-rung__t">Capabilities the alternatives lack</p>
-              <p class="pn-rung__w">Metric definitions are <b>git-versioned, code-reviewed, and compiled to one semantic layer</b> every tool queries. No BI tool does this. (A specific mechanism — "easier to use" is not unique.)</p></div>
+              <p class="pn-rung__w">Metric definitions are <b>git-versioned, code-reviewed, and compiled to one semantic layer</b> every tool queries. (A specific mechanism — "easier to use" is not unique.) Unique against workbook BI and ad-hoc SQL — maybe <em>not</em> against Looker or another governed semantic layer (LookML is Git-versioned and open to other tools over JDBC). Check the buyer's actual setup.</p></div>
           </div>
           <div class="pn-rung">
             <span class="pn-rung__n">3</span>
@@ -281,7 +325,7 @@
         <p class="ps-lead ps-measure" data-reveal>Misnaming positioning as "a tagline problem" sends you to copywriting when the frame itself is wrong. Three distinct jobs, three owners.</p>
       </div>
 
-      <div class="pn-owns" data-stagger data-stagger="scale" style="margin-bottom:32px;">
+      <div class="pn-owns" data-stagger="scale" style="margin-bottom:32px;">
         <div class="pn-own">
           <p class="pn-own__o">PM owns</p>
           <p class="pn-own__t">Positioning</p>
@@ -303,7 +347,7 @@
         <div class="ps-take">
           <span class="ps-take__n">Choose the frame</span>
           <p class="ps-take__t">Positioning is a choice, not a description.</p>
-          <p class="ps-take__b">You named the product against the alternatives that existed the week you started, and never revisited it. Pre-PMF, treat the statement as a living hypothesis you test in sales calls — not a monument you defend.</p>
+          <p class="ps-take__b">You named the product against the alternatives that existed the week you started, and never revisited it. Pre-PMF, treat positioning as a living hypothesis you test as a sales pitch on qualified prospects (§7) and revise — not a monument you defend.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">Derive in order</span>
@@ -313,7 +357,7 @@
         <div class="ps-take">
           <span class="ps-take__n">The real enemy</span>
           <p class="ps-take__t">Indecision, not a rival.</p>
-          <p class="ps-take__b">40–60% of B2B deals end in no-decision. A sharp frame reduces the buyer's fear of messing up — position against the <b>status quo</b>, not only competitors.</p>
+          <p class="ps-take__b">40–60% of B2B deals end in no-decision. A sharp frame reduces the buyer's fear of messing up — a <b>separate stall</b> from status-quo preference, and it needs the opposite play.</p>
         </div>
       </div>
     </div>
@@ -346,7 +390,7 @@
           <h3 class="pn-block__name">Stress-test the frame</h3>
           <p><b>DHM hard-to-copy test:</b> a differentiator a competitor can ship next quarter is a <b>feature, not positioning</b>. Ask: does it make customers <b>D</b>elighted, is it <b>H</b>ard to copy, is it <b>M</b>argin-enhancing? Position on attributes that survive a rival's roadmap.</p>
           <div class="pn-tmpl" style="font-size:16px;"><b style="font-family:var(--sans);">JTBD job-story:</b> When <span class="slot">[situation]</span>, I want to <span class="slot">[motivation]</span>, so I can <span class="slot">[outcome]</span>.</div>
-          <p><b>Sell what's on the truck:</b> position the product you <b>ship today</b>, not the roadmap. AI capability is increasingly <em>table stakes</em> — frame on shipped value; address roadmap on the roadmap, not in the pitch.</p>
+          <p><b>Sell what's on the truck:</b> position the product you <b>ship today</b>, not the roadmap. AI capability is increasingly <em>table stakes</em> — use rivals' future moves to test durability (§4), but pitch only shipped value; address roadmap on the roadmap, not in the pitch.</p>
         </article>
       </div>
     </div>
@@ -358,7 +402,7 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Section 4 · the validation battery</p>
         <h2 class="ps-h2" data-reveal>A frame that reads well to <em>you</em> is worthless.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Run all three falsification tests before you lock the frame (Dunford). Fail any → the component above it is wrong; go back, don't patch the words.</p>
+        <p class="ps-lead ps-measure" data-reveal>Run all three falsification tests before you lock the frame. (Dunford's own test is live: run the §7 pitch on qualified prospects.) Fail any → the component above it is wrong; go back, don't patch the words.</p>
       </div>
 
       <div class="pn-tablewrap" data-reveal>
@@ -372,18 +416,34 @@
             </tr>
             <tr>
               <th>Substitutability swap-test</th>
-              <td>Swap your product name for the top competitor's in the statement. Re-read.</td>
+              <td>Swap your product name for the closest competitor's in the statement. Re-read.</td>
               <td><span class="pn-pass">Pass:</span> it now reads <em>false</em> (the differentiator is yours alone). <span class="pn-fail">Fail:</span> still reads true → you described the category. <b>Most generic positioning dies here.</b></td>
             </tr>
             <tr>
               <th>Durability</th>
-              <td>War-game the next 2–3 competitor moves and the next model / tech shift. Does the frame survive them?</td>
+              <td>Could a rival copy the attribute in 2–3 moves, or the next model / tech shift absorb it?</td>
               <td><span class="pn-pass">Pass:</span> the differentiator is structural / hard-to-copy (DHM). <span class="pn-fail">Fail:</span> a rival or base-model upgrade neutralizes it next quarter → it's a feature; re-derive.</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p style="max-width:64ch;margin:16px 0 0;font-size:14px;color:var(--ink-600);" data-reveal><b>Worked swap-test:</b> "Tableau compiles every metric from one code-reviewed source" reads <span class="pn-fail">false</span> → the attribute is genuinely ours. <b>Cadence:</b> re-run customer-mirror every quarter and after any major competitor launch — positioning rots silently as the market moves around you.</p>
+      <p class="pn-swap__lead" data-reveal><b>Worked swap-test:</b> swap in the <em>closest</em> rival, not the easiest.</p>
+      <div class="ps-pair pn-swap" data-reveal>
+        <div class="ps-pair__side">
+          <p class="ps-pair__t">"Tableau workbooks compile every metric from one code-reviewed source"</p>
+          <dl class="ps-rows pn-branch pn-branch--wide">
+            <div><dt>reads <span class="pn-fail">false</span></dt><dd>for workbook-only deployments.</dd></div>
+          </dl>
+        </div>
+        <div class="ps-pair__side">
+          <p class="ps-pair__t">For Looker, check whether the buyer already compiles every metric from one code-reviewed source.</p>
+          <dl class="ps-rows pn-branch">
+            <div><dt>If yes,</dt><dd>differentiation fails for that buyer: go back to step 2.</dd></div>
+            <div><dt>If not,</dt><dd>keep testing the claim (see §6).</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="pn-swap__cad" data-reveal><b>Cadence:</b> re-run customer-mirror every quarter and after any major competitor launch — positioning rots silently as the market moves around you.</p>
     </div>
   </section>
 
@@ -439,8 +499,8 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Section 6 · the one-line statement</p>
-        <h2 class="ps-h2" data-reveal>The alignment artifact — not the pitch.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The single-sentence output of the derivation, in Moore's template.</p>
+        <h2 class="ps-h2" data-reveal>A compression check — not the method, not the pitch.</h2>
+        <p class="ps-lead ps-measure" data-reveal>A one-sentence check on the derivation, in Moore's template, not Dunford's (she rejects fill-in-the-blank statements). Never how you derive the position.</p>
       </div>
 
       <div class="pn-block" data-reveal style="margin-bottom:20px;">
@@ -501,16 +561,44 @@
 
       <div class="pn-gaugebox" data-reveal style="margin-bottom:20px;">
         <span class="pn-gaugebox__v">40–60%</span>
-        <p class="pn-gaugebox__t">of B2B deals end in <b>no-decision</b> — driven by the buyer's <b>FOMU (fear of messing up)</b>, not a competitor. <b>This is the JOLT Effect — Dixon &amp; McKenna, <em>The JOLT Effect</em> — NOT Dunford.</b> Position against the <b>status quo</b>, not only rivals.</p>
+        <div class="pn-gaugebox__t">
+          <p class="pn-gaugebox__lead">of B2B deals end in <b>no-decision</b>.</p>
+          <p>The bigger enemy is the buyer's <b>FOMU (fear of messing up)</b>, not a competitor.</p>
+          <p class="pn-gaugebox__src">This is the JOLT Effect — Dixon &amp; McKenna, <em>The JOLT Effect</em> — <b>NOT Dunford.</b></p>
+        </div>
+      </div>
+
+      <div class="pn-stalls" data-reveal>
+        <div class="pn-stalls__data">
+          <p>FOMU is a <em>separate</em> stall from status-quo preference (56% vs 44% of no-decision losses in their study).</p>
+          <figure class="ps-bars" data-viz>
+            <div class="ps-bars__row"><span>FOMU</span><span class="ps-bars__track" aria-hidden="true"><span class="ps-bars__fill" style="--v:56%"></span></span><span class="ps-bars__v">56%</span></div>
+            <div class="ps-bars__row"><span>status-quo preference</span><span class="ps-bars__track" aria-hidden="true"><span class="ps-bars__fill pn-fill--quiet" style="--v:44%"></span></span><span class="ps-bars__v">44%</span></div>
+            <figcaption>of no-decision losses in their study</figcaption>
+          </figure>
+        </div>
+        <div class="pn-stalls__play">
+          <div class="ps-pair">
+            <div class="ps-pair__side pn-side--quiet">
+              <p class="ps-pair__t">Status quo</p>
+              <p class="pn-dial pn-dial--up">dial <em>up</em> the cost of inaction.</p>
+            </div>
+            <div class="ps-pair__side">
+              <p class="ps-pair__t">Buyer agrees to change but won't commit</p>
+              <p class="pn-dial pn-dial--down">dial <em>down</em> the fear of buying.</p>
+            </div>
+          </div>
+          <p>The status-quo playbook backfires on that second buyer (their data).</p>
+        </div>
       </div>
 
       <div class="pn-jolt" data-stagger>
-        <div class="pn-jcard"><span class="pn-jcard__l">J</span><p class="pn-jcard__t">Judge the indecision</p><p>Is the buyer stuck on <em>valuation</em> (is it worth it?) or <em>outcome uncertainty</em> (will it work for us?)? Diagnose before you push.</p></div>
+        <div class="pn-jcard"><span class="pn-jcard__l">J</span><p class="pn-jcard__t">Judge the indecision</p><p>Qualify on <em>ability to decide</em>, not just ability to buy: moderate → forecast a later close, severe → disqualify. Then read the driver: <em>valuation</em> (which option or package?) → O; <em>lack of information</em> (enough homework done?) → L; <em>outcome uncertainty</em> (will it work for us?) → T.</p></div>
         <div class="pn-jcard"><span class="pn-jcard__l">O</span><p class="pn-jcard__t">Offer a recommendation</p><p>Don't lay out 12 options and "let them decide" — that <em>increases</em> FOMU. Tell them what you'd choose for their situation, and why.</p></div>
-        <div class="pn-jcard"><span class="pn-jcard__l">L</span><p class="pn-jcard__t">Limit the options</p><p>Narrow the configuration / tier choices; <b>choice overload kills more deals than price.</b></p></div>
+        <div class="pn-jcard"><span class="pn-jcard__l">L</span><p class="pn-jcard__t">Limit the exploration</p><p>Stop feeding endless information requests (their data: <b>~16% win rate</b> when reps keep indulging them). Instead show your own expertise, pre-empt unasked objections, say what <em>not</em> to buy (42%+).</p></div>
         <div class="pn-jcard"><span class="pn-jcard__l">T</span><p class="pn-jcard__t">Take risk off the table</p><p>Pilots, success guarantees, staged rollouts, opt-out clauses, proof-of-value periods — make "yes" feel safe.</p></div>
       </div>
-      <p style="max-width:64ch;margin:16px 0 0;font-size:14px;color:var(--ink-600);" data-reveal>A sharp frame <em>reduces</em> FOMU because the buyer can see this is built for <em>their</em> exact situation. Indecision is a positioning symptom as much as a sales one.</p>
+      <p style="max-width:64ch;margin:16px 0 0;font-size:14px;color:var(--ink-600);" data-reveal>A sharp frame <em>reduces</em> FOMU because the buyer can see this is built for <em>their</em> exact situation. Our view: some indecision is a positioning symptom, not only a sales one.</p>
     </div>
   </section>
 
@@ -531,8 +619,8 @@
       <p class="ps-body" data-reveal style="max-width:64ch;color:var(--on-dark-70);margin:0 0 26px;"><b style="color:var(--on-dark);">Mechanics:</b> feature-flag to a small cohort first → watch real failure modes → widen (no big-bang). Ship a <b style="color:var(--on-dark);">cohesive bundle</b> — related changes as one coherent narrative, not a dribble of half-features.</p>
 
       <div class="pn-time" data-stagger style="margin-bottom:26px;">
-        <div class="pn-phase"><span class="pn-phase__w">Pre · ~8–12 wk</span><p class="pn-phase__t">Prepare</p><p>Beta, sales/support enablement, <b>pricing + positioning locked</b>, success metrics + guardrails defined, launch tier/config narrowed.</p></div>
-        <div class="pn-phase"><span class="pn-phase__w">Launch</span><p class="pn-phase__t">Coordinate</p><p>Product / marketing / sales / support in sync; <b>internal comms before external</b>; the §6 statement(s) and §7 pitch are the source of truth for all messaging.</p></div>
+        <div class="pn-phase"><span class="pn-phase__w">Pre · ~8–12 wk</span><p class="pn-phase__t">Prepare</p><p>Beta, sales/support enablement, <b>pricing + positioning locked</b>, success metrics + guardrails defined, launch tier/config confirmed.</p></div>
+        <div class="pn-phase"><span class="pn-phase__w">Launch</span><p class="pn-phase__t">Coordinate</p><p>Product / marketing / sales / support in sync; <b>internal comms before external</b>; the five components and §7 pitch are the source of truth for all messaging.</p></div>
         <div class="pn-phase"><span class="pn-phase__w">Post · ~4–8 wk</span><p class="pn-phase__t">Measure</p><p>Adoption + retained-value metrics, iterate, retro.</p></div>
       </div>
 
@@ -541,7 +629,7 @@
         <div class="pn-check">Valuable: evidence the problem is real + painful = [<span class="fill">____</span>]
 Adoptable: activation path instrumented? discoverability tested? = [<span class="fill">Y/N</span>]
 Viable: support/ops/COGS sustainable at scale? = [<span class="fill">Y/N</span>]
-Positioning passed §4 battery + statement(s) LOCKED (no live edits during launch)? = [<span class="fill">Y/N</span>]
+Positioning passed §4 battery + components, pitch and statement(s) LOCKED (no live edits during launch)? = [<span class="fill">Y/N</span>]
 Buyer-statement + user-statement both armed (if buyer≠user)? = [<span class="fill">Y/N</span>]
 Enablement: sales/support trained on pitch + objections + JOLT de-risk? = [<span class="fill">Y/N</span>]
 Flagged rollout cohort + rollback plan? = [<span class="fill">____</span>]
@@ -552,7 +640,7 @@ Success metric (adoption/retained value, NOT ship-count) + guardrails = [<span c
         <span class="ps-trap__icon" aria-hidden="true">!</span>
         <div>
           <p class="ps-trap__label">Optics-velocity trap</p>
-          <p class="ps-trap__body">Ship-count and launch velocity are vanity. A launch nobody adopts moved no outcome — measure <b>adoption and retained value</b>, not the press hit. (For the launch spec itself, the <b>10-section PRD — Kevin Yien (Square), popularized by Lenny Rachitsky, NOT a "ChatPRD standard"</b> — carries the Non-Goals + Narrative sections a launch needs.)</p>
+          <p class="ps-trap__body">Ship-count and launch velocity are vanity. A launch nobody adopts moved no outcome — measure <b>adoption and retained value</b>, not the press hit. (For the launch spec itself, the <b>10-section PRD</b> carries the Non-Goals + Narrative sections a launch needs.)</p>
         </div>
       </div>
     </div>
@@ -628,7 +716,7 @@ Success metric (adoption/retained value, NOT ship-count) + guardrails = [<span c
 </main>
 
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

@@ -25,13 +25,13 @@
   },
   {
     "name": "AI/ML calibration",
-    "oneliner": "Evals-as-QA owns quality; test Model-Capability first; fairness is a guardrail metric.",
+    "oneliner": "Evals-as-QA owns quality; test Model-Capability on a golden set before any UI; fairness is a guardrail metric.",
     "tags": "ai ml evals fairness responsible",
     "url": "guide/calibration/#sectors"
   },
   {
     "name": "Base rates",
-    "oneliner": "~80% of shipped features rarely used; GenAI ~80% adopt / ~5% EBIT impact — directional anchors for realism.",
+    "oneliner": "~80% of shipped features rarely used; most orgs use AI, but only ~37% report any EBIT impact and ~6% a significant one (5%+ of EBIT) — directional anchors.",
     "tags": "base rates benchmarks pendo mckinsey",
     "url": "guide/calibration/#base-rates"
   },
@@ -43,7 +43,7 @@
   },
   {
     "name": "Reversibility (Type-1 / Type-2)",
-    "oneliner": "Type-2 (reversible) decide fast & iterate; Type-1 (one-way door) slow down, pre-mortem, diverse input.",
+    "oneliner": "Type-2 (reversible) decide fast; Type-1 (irreversible) slow down.",
     "tags": "reversibility one-way door two-way decision",
     "url": "guide/heuristics/#heuristics"
   },
@@ -55,15 +55,15 @@
   },
   {
     "name": "Sharp-problem test",
-    "oneliner": "Does it compress a painful workflow and trigger a visceral 'I need this now'?",
+    "oneliner": "Pass all three — alternatives, prevalence, value — or keep discovering; 'I need this now' is a hint, not a pass.",
     "tags": "sharp problem udezue discovery",
-    "url": "guide/heuristics/#heuristics"
+    "url": "guide/discovery/#pointers"
   },
   {
-    "name": "≥3× Zone of Benefit",
-    "oneliner": "Be ~3× better than the status quo on the one dimension that matters — incremental wins don't move people.",
-    "tags": "zone of benefit switching cost",
-    "url": "guide/heuristics/#heuristics"
+    "name": "Zone-of-Benefit (~3×)",
+    "oneliner": "Once you have a solution: ~3× better than the status quo on the dimension customers feel — a B2B-software heuristic.",
+    "tags": "zone of benefit switching cost inertia",
+    "url": "guide/discovery/#pointers"
   },
   {
     "name": "Anti-patterns: the tell and the fix",
@@ -79,19 +79,19 @@
   },
   {
     "name": "5-step operating protocol & router",
-    "oneliner": "Clarify, pick ONE framework, decision-first, tag confidence, blind-spot check — then route the request.",
+    "oneliner": "Clarify only if ambiguous, route the request, pick the ONE right framework, decision-first, tag confidence, blind-spot check.",
     "tags": "protocol router framework decision-first",
     "url": "guide/operating-system/#protocol"
   },
   {
     "name": "Confidence scale & inheritance",
-    "oneliner": "VERY HIGH → SPECULATIVE, and the weakest-link rule that caps a synthesis at MODERATE.",
-    "tags": "confidence inheritance weakest link tag",
+    "oneliner": "VERY HIGH → SPECULATIVE; any critical LOW or SPECULATIVE sub-recommendation caps a synthesis at MODERATE.",
+    "tags": "confidence inheritance synthesis cap tag",
     "url": "guide/operating-system/#confidence"
   },
   {
     "name": "Tiered bias check",
-    "oneliner": "Full 5-part check for irreversible calls; a one-line blind-spot tag otherwise.",
+    "oneliner": "Full 5-part check for high-stakes or irreversible calls; a one-line blind-spot tag otherwise.",
     "tags": "bias blind spot survivorship recency contrarian",
     "url": "guide/operating-system/#confidence"
   },
@@ -103,7 +103,7 @@
   },
   {
     "name": "Three levels of product work",
-    "oneliner": "Impact / Execution / Optics — most execution problems are strategy problems in disguise (Doshi).",
+    "oneliner": "Impact / Execution / Optics — most execution problems are really strategy, interpersonal or culture problems (Doshi).",
     "tags": "three levels impact execution optics doshi",
     "url": "guide/operating-system/#levels"
   },
@@ -114,8 +114,14 @@
     "url": "guide/strategy/"
   },
   {
+    "name": "GLEe — Get-big → Lead → Expand",
+    "oneliner": "Biddle's arc for a board-grade strategy memo: three phases in order over 10-15 years, sized bottom-up at each step.",
+    "tags": "glee biddle get-big lead expand exec strategy memo cpo dhm",
+    "url": "guide/strategy/#cascade"
+  },
+  {
     "name": "Strategy Blocks",
-    "oneliner": "Funnel 50-150 inputs → 10-15 → 3 pillars + non-goals; rubric must include uniqueness/defensibility.",
+    "oneliner": "Funnel 50-150 problem statements → 10-15 areas scored on 4 dims (incl. uniqueness) → top ~3 pillars + non-goals.",
     "tags": "strategy blocks janakiraman funnel pillars",
     "url": "guide/strategy/#foundations"
   },
@@ -133,7 +139,7 @@
   },
   {
     "name": "Platform share vs vary",
-    "oneliner": "Intent, variant grid, share-vs-vary by level, horizon — and divergence erodes commonality by default.",
+    "oneliner": "Intent, variant grid, horizon, share-vs-vary by level — and divergence erodes commonality by default.",
     "tags": "platform architecture share vary modular integral",
     "url": "guide/strategy/#architecture"
   },
@@ -158,12 +164,12 @@
   {
     "name": "JTBD & the Four Forces",
     "oneliner": "Frame the struggle not the feature; push/pull vs anxiety/inertia as the churn diagnostic.",
-    "tags": "jtbd christensen four forces job story milkshake",
+    "tags": "jtbd christensen moesta spiek four forces job story milkshake",
     "url": "guide/discovery/#jtbd"
   },
   {
     "name": "Prioritization — pick the method",
-    "oneliner": "The selection table is the judgment — match method to decision, not to backlog size.",
+    "oneliner": "Match the method to the decision, not just the backlog size — and don't run them all.",
     "tags": "prioritization RICE ICE WSJF MoSCoW Kano ODI LNO GEM",
     "url": "guide/prioritization/"
   },
@@ -181,14 +187,14 @@
   },
   {
     "name": "Org, ProdOps & roadmap",
-    "oneliner": "Org design is the fit between strategy, work, people and structure — cascade OKRs by rank and you break it.",
+    "oneliner": "Org design is the fit between work, people, formal structure and culture, given your strategy — cascade OKRs by rank and you break it.",
     "tags": "org prodops roadmap operating model topology okr congruence",
     "url": "guide/org/"
   },
   {
-    "name": "Product Operating Model (7 elements)",
+    "name": "Product Operating Model (5 concepts)",
     "oneliner": "Turn feature teams into empowered teams — and empowered teams need stronger managers, not fewer.",
-    "tags": "operating model cagan svpg empowered teams staffing topology",
+    "tags": "operating model cagan svpg empowered teams culture strategy discovery delivery",
     "url": "guide/org/#operating-model"
   },
   {
@@ -199,7 +205,7 @@
   },
   {
     "name": "OKRs — beating the cascade trap",
-    "oneliner": "Share the Objective verbatim; each squad authors a distinct KR. Sub-total KRs mean you've cascaded.",
+    "oneliner": "Share the Objective; each squad commits a distinct KR. Sub-total KRs mean you've cascaded.",
     "tags": "okr cutler cascade anti-cascade confidence scoring product kata",
     "url": "guide/org/#okrs"
   },
@@ -211,13 +217,13 @@
   },
   {
     "name": "Nadler-Tushman Congruence Model",
-    "oneliner": "Performance follows congruence among work, people, structure and culture — leverage is the biggest misfit.",
+    "oneliner": "Work, people, structure and culture must fit each other — leverage is the biggest misfit.",
     "tags": "congruence nadler tushman org fit reorg aumayr raci",
     "url": "guide/org/#congruence"
   },
   {
     "name": "Execution, lifecycle & sunsetting",
-    "oneliner": "Shipping starts a product's life, not the finish — the hardest PM call is deciding when to kill it.",
+    "oneliner": "Shipping starts a product's life, not the finish — then the call is reinvest, harvest, migrate or kill.",
     "tags": "execution lifecycle sunsetting dual-track plc deprecation stage-gate",
     "url": "guide/execution/"
   },
@@ -247,7 +253,7 @@
   },
   {
     "name": "Career",
-    "oneliner": "Coach to the gap not the title; the Magic Loop returns to step 4; bet your ladder on judgment.",
+    "oneliner": "Coach to the gap not the title; the Magic Loop usually repeats from step 4; bet your ladder on problem selection, taste and eval ownership.",
     "tags": "career skills matrix magic loop evans super-ic promotion",
     "url": "guide/career/"
   },
@@ -259,13 +265,13 @@
   },
   {
     "name": "Magic Loop (Ethan Evans)",
-    "oneliner": "Do the work, ask what's needed, deliver, ask again — the loop returns to step 4, and trust is with this manager.",
-    "tags": "magic loop ethan evans ask suggest just-do-it trust reciprocity",
+    "oneliner": "Do the job, ask how to help, do what's asked, then ask to help in a way that grows you toward a goal you name, do it — usually repeat from step 4; trust is with this manager.",
+    "tags": "magic loop ethan evans ask suggest just-do-it trust goal",
     "url": "guide/career/#magic-loop"
   },
   {
     "name": "Super-IC / the great flattening",
-    "oneliner": "As AI collapses build cost, bet your ladder on judgment and leverage over headcount managed (directional).",
+    "oneliner": "AI cuts build cost, but one person replacing a team stays rare — bet your ladder on problem selection, taste and eval ownership over headcount (directional).",
     "tags": "super-ic great flattening ai judgment eval ownership career",
     "url": "guide/career/#super-ic"
   },
@@ -289,14 +295,14 @@
   },
   {
     "name": "PLG benchmarks",
-    "oneliner": "Directional: freemium free→paid ~2–5%; NRR >100% healthy, ~120%+ best-in-class; ~80% features rarely used.",
-    "tags": "benchmarks plg free-to-paid nrr pendo directional",
+    "oneliner": "Directional: self-serve standard freemium free→paid within ~6 months 3–5% good, 8–12% great; NRR >100% healthy, ~120%+ best-in-class at mid/high ACV.",
+    "tags": "benchmarks plg free-to-paid nrr chartmogul directional",
     "url": "guide/growth/#benchmarks"
   },
   {
     "name": "Experimentation rigor",
     "oneliner": "OEC + guardrails, SRM-first, validity gate, static segments, invariant check — and when not to test.",
-    "tags": "experimentation kohavi srm twyman oec sutva bonferroni raviv stedi",
+    "tags": "experimentation kohavi srm twyman oec sutva bonferroni raviv",
     "url": "guide/growth/#experimentation"
   },
   {
@@ -331,13 +337,13 @@
   },
   {
     "name": "Error analysis + LLM-as-judge",
-    "oneliner": "~60-80% of dev time reading traces; binary+critique judges not Likert; report TPR and TNR.",
+    "oneliner": "~60-80% of dev time goes to error analysis and evals; binary+critique judges not Likert, one per failure mode; report TPR and TNR.",
     "tags": "error analysis open coding axial llm judge tpr tnr saturation",
     "url": "guide/ai-native/#evals"
   },
   {
     "name": "MVQ guardrails (Nika)",
-    "oneliner": "Minimum Viable Quality: do-not-ship / acceptable / delight, a cost-per-inference envelope, a weekly failure review.",
+    "oneliner": "Minimum Viable Quality: do-not-ship / acceptable / delight, a cost-per-task envelope, a weekly failure review.",
     "tags": "mvq minimum viable quality nika cost envelope",
     "url": "guide/ai-native/#mvq"
   },
@@ -348,20 +354,32 @@
     "url": "guide/ai-native/#mode-fork"
   },
   {
+    "name": "AI regulation — EU AI Act, California ADMT, Colorado",
+    "oneliner": "As of Dec 2026, not legal advice: EU Art. 50 and California's risk assessment already apply; US automated-decision duties start 1 Jan 2027; EU high-risk duties start 2 Dec 2027 (Annex III uses) and 2 Aug 2028 (AI that is, or is a safety component of, a product needing third-party assessment).",
+    "tags": "ai regulation eu ai act article 50 high risk annex iii california admt colorado sb 26-189 automated decisions compliance",
+    "url": "guide/ai-native/#regulation"
+  },
+  {
+    "name": "AI Product Development Lifecycle (AIPDL)",
+    "oneliner": "Nika's six stages, ideation to roll-out. Our addition: monitor & iterate as a stage, because deployment is not completion.",
+    "tags": "aipdl nika ai product development lifecycle stages drift monitor iterate roll-out",
+    "url": "guide/ai-native/#aipdl"
+  },
+  {
     "name": "GTM — Positioning, Launch & Enterprise Sales",
-    "oneliner": "Derive positioning in order; the enemy is indecision, not a rival; launch is risk reduction, not a date.",
+    "oneliner": "Derive positioning in order; no-decision has two stalls with opposite plays; launch is risk reduction, not a date.",
     "tags": "gtm positioning dunford launch perri enterprise moore jolt",
     "url": "guide/gtm/"
   },
   {
     "name": "Dunford 5-component positioning",
-    "oneliner": "Competitive alternatives (incl. do-nothing) → unique attributes → value → target market → market category.",
+    "oneliner": "Decide what and for whom, then competitive alternatives (incl. do-nothing) → unique attributes → value → best-fit customers → market category.",
     "tags": "positioning dunford so-what dhm validation battery obviously awesome",
     "url": "guide/gtm/#positioning"
   },
   {
-    "name": "JOLT Effect — the enemy is indecision",
-    "oneliner": "40-60% of B2B deals end in no-decision (Dixon & McKenna, not Dunford) — judge, offer, limit, take risk off.",
+    "name": "JOLT Effect — the two no-decision stalls",
+    "oneliner": "40-60% of B2B deals end in no-decision (Dixon & McKenna, not Dunford) — status quo: raise the cost of inaction; indecision: judge, offer, limit, take risk off.",
     "tags": "jolt indecision fomu no-decision dixon mckenna b2b",
     "url": "guide/gtm/#positioning"
   },
@@ -373,14 +391,14 @@
   },
   {
     "name": "Pricing & Monetization",
-    "oneliner": "Price is a product decision — no WTP evidence, no spec; value ceiling = EVC, capture ~10-25%.",
+    "oneliner": "Price is a product decision — no WTP evidence, no spec; value ceiling = EVC; test a premium of ~10-25% of the differentiation value.",
     "tags": "pricing monetization wtp evc good better best leaders fillers killers ramanujam",
     "url": "guide/pricing/"
   },
   {
     "name": "EVC — the value ceiling",
-    "oneliner": "EVC = next-best-alternative price + value of differentiation − switching cost; capture ~10-25%.",
-    "tags": "evc economic value customer ceiling capture switching cost",
+    "oneliner": "EVC = next-best-alternative price + value of differentiation − switching cost; test a premium of ~10-25% of the differentiation value, not of total EVC.",
+    "tags": "evc economic value customer ceiling premium switching cost",
     "url": "guide/pricing/#evc"
   },
   {
@@ -391,7 +409,7 @@
   },
   {
     "name": "Outcome & AI pricing",
-    "oneliner": "Seats break as agents replace them → outcome/consumption; hold a cost envelope so margin doesn't invert.",
+    "oneliner": "Agents weaken the seat: autonomous → consumption; outcome only if observable, attributable and contractible; hold a cost envelope per task.",
     "tags": "ai pricing outcome consumption margin inversion cost envelope nrr",
     "url": "guide/pricing/#ai-pricing"
   },
@@ -403,19 +421,19 @@
   },
   {
     "name": "10-section PRD",
-    "oneliner": "Yien/Rachitsky PRD with mandatory Non-Goals + confidence-tagged open questions + Dependencies. Not a ChatPRD standard.",
-    "tags": "prd 10-section non-goals dependencies scoping cost of delay yien rachitsky",
+    "oneliner": "After ChatPRD's 2023 GPT, with rules from Kevin Yien's template — mandatory, explained Non-Goals; confidence-tagged open questions; Dependencies in §9.",
+    "tags": "prd 10-section non-goals dependencies scoping cost of delay chatprd yien rachitsky",
     "url": "templates/#prd"
   },
   {
     "name": "AI-codegen PRD (6-block)",
-    "oneliner": "ChatPRD format — specify WHAT never HOW; the golden-prompt set + eval rubric IS the spec.",
-    "tags": "ai-codegen prd chatprd what not how golden prompt eval rubric",
+    "oneliner": "After ChatPRD — specify WHAT, not HOW, except the HOW already decided; for LLM features attach golden set + eval rubric: that IS the spec.",
+    "tags": "ai-codegen prd chatprd golden set eval rubric",
     "url": "templates/#ai-prd"
   },
   {
     "name": "OKR fill-in",
-    "oneliner": "KR1-3 baseline→target+confidence, a guardrail slot, Key Initiatives = the bets NOT the results.",
+    "oneliner": "KR1-3 each stretch or committed, baseline→target+confidence, a guardrail slot, Key Initiatives = the bets NOT the results.",
     "tags": "okr objective key results guardrail initiatives cutler",
     "url": "templates/#okr"
   },
@@ -433,19 +451,19 @@
   },
   {
     "name": "Positioning statement builder",
-    "oneliner": "Fill the five Dunford components in order; the one-line statement assembles live, then run the substitutability test.",
-    "tags": "positioning dunford gtm statement substitutability",
+    "oneliner": "Fill in Moore's positioning statement field by field — a compression check after Dunford's five components — then swap-test it.",
+    "tags": "positioning moore dunford gtm statement substitutability",
     "url": "tools/#positioning"
   },
   {
     "name": "Pricing & EVC calculator",
-    "oneliner": "Economic Value to Customer sets the ceiling; capture ~10-25% and lay out Good/Better/Best tiers.",
+    "oneliner": "Economic Value to Customer sets the ceiling; test a premium of ~10-25% of your differentiation value and lay out Good/Better/Best tiers.",
     "tags": "pricing evc economic value customer good better best willingness to pay tiering",
     "url": "tools/#evc"
   },
   {
     "name": "Blind-spot tagger",
-    "oneliner": "Match the ritual to the stakes — full five-point check for high-stakes calls, one-liner otherwise; writes the decision tag.",
+    "oneliner": "Match the ritual to the stakes — full five-point check for high-stakes or irreversible calls, one-liner otherwise; writes the decision tag.",
     "tags": "blind-spot calibration confidence decision tag stakes reversibility",
     "url": "tools/#blind-spot"
   },
@@ -458,18 +476,18 @@
   {
     "name": "PRO modules — load deeper depth on demand",
     "oneliner": "Seven paste-in modules with worked numbers; Load PRO: <module> — and never fake curated depth.",
-    "tags": "pro modules load pro paste core-3 never fake depth",
+    "tags": "pro modules load pro paste never fake depth",
     "url": "pro/"
   },
   {
-    "name": "PRO: Pricing — the $199 triangulation",
-    "oneliner": "EVC ceiling, Van Westendorp PSM, Gabor-Granger — three methods converge on one worked price.",
+    "name": "PRO: Pricing — the $199 worked example",
+    "oneliner": "EVC ceiling, Van Westendorp PSM, Gabor-Granger — PSM and G-G agree on ~$180–$200, value sits above; name the disagreement.",
     "tags": "pro pricing evc van westendorp psm gabor granger triangulation worked example",
     "url": "pro/pricing/"
   },
   {
     "name": "Van Westendorp PSM",
-    "oneliner": "Four price questions, four curve intersections — PMC, OPP, IPP, PME bound the acceptable band.",
+    "oneliner": "Four price questions, four curve intersections — PMC and PME bound the acceptable band; OPP and IPP sit inside it.",
     "tags": "van westendorp psm price sensitivity meter pmc opp ipp pme",
     "url": "pro/pricing/#psm"
   },
@@ -487,7 +505,7 @@
   },
   {
     "name": "LLM-judge validation (TPR/TNR)",
-    "oneliner": "A judge is a prompt with an error rate — align it to human labels; the worked confusion matrix: TPR 0.89, TNR 0.87.",
+    "oneliner": "A judge is a prompt with an error rate — align it to human labels; the worked confusion matrix: TPR 0.90, TNR 0.88.",
     "tags": "llm judge tpr tnr confusion matrix validation binary critique",
     "url": "pro/ai-evals/#judge"
   },
@@ -496,6 +514,12 @@
     "oneliner": "100 traces, open coding, axial coding to a counted failure taxonomy — the mortgage-doc worked pass.",
     "tags": "error analysis open coding axial taxonomy traces worked example",
     "url": "pro/ai-evals/#erroranalysis"
+  },
+  {
+    "name": "Agent + multi-turn evals",
+    "oneliner": "Grade the end state first, then each tool call; a transition matrix finds the break. Try to reproduce a failure in a single turn first; replay N-1 turns only if it needs the context. Report pass^k where users need it right every time.",
+    "tags": "agent evals agentic multi-turn tool call transition matrix pass^k trajectory end state",
+    "url": "pro/ai-evals/#agents"
   },
   {
     "name": "PRO: Positioning — derivation to sales pitch",
@@ -517,13 +541,13 @@
   },
   {
     "name": "Growth loops & gain math",
-    "oneliner": "Viral K to 1/(1-K), engagement A/(1-r), monetization payback — does the loop amplify or leak.",
+    "oneliner": "Viral K to 1/(1-K) for K<1 (K≥1 is runaway), engagement A/(1-r), monetization payback — does the loop amplify or leak.",
     "tags": "growth loops viral coefficient K factor retention rate LTV CAC payback",
     "url": "pro/growth/#loops"
   },
   {
     "name": "Hybrid-PLG motion & PQA routing",
-    "oneliner": "Sequence self-serve, product-led sales, sales-led; score Product-Qualified Accounts, not lone-user PQLs.",
+    "oneliner": "Sequence self-serve, then product-led sales, then marketing-led demand gen + sales-led outbound for segments PLG can't reach; score Product-Qualified Accounts, not lone-user PQLs.",
     "tags": "PLG product-led growth PQA PQL NRR sales motion",
     "url": "pro/growth/#motion"
   },
@@ -535,8 +559,8 @@
   },
   {
     "name": "OEC & experiment-design template",
-    "oneliner": "A short-term proxy that predicts the long-term goal; pre-commit OEC, guardrails, MDE and decision rule.",
-    "tags": "OEC experiment design ab test guardrail metrics MDE",
+    "oneliner": "A short-term proxy that predicts the long-term goal; pre-commit OEC, guardrails, smallest lift worth shipping and decision rule.",
+    "tags": "OEC experiment design ab test guardrail metrics smallest lift",
     "url": "pro/growth/#experiments"
   },
   {
@@ -559,8 +583,8 @@
   },
   {
     "name": "Assumption testing — riskiest bet first",
-    "oneliner": "A solution is a bundle of desirability/feasibility/viability bets; test the riskiest cheapest.",
-    "tags": "assumption testing riskiest assumption desirability feasibility viability pre-mortem",
+    "oneliner": "A solution is a bundle of bets; screen for serious harm first, then test the riskiest cheapest.",
+    "tags": "assumption testing riskiest assumption desirability feasibility viability usability ethical harm pre-mortem",
     "url": "pro/discovery/#tests"
   },
   {
@@ -571,7 +595,7 @@
   },
   {
     "name": "House of Quality (QFD)",
-    "oneliner": "Translate customer needs into engineering specs — arbitrate on the relationship matrix, do not average.",
+    "oneliner": "Translate customer needs into engineering specs — arbitrate on importance × competitive position × roof trade-off, don't average.",
     "tags": "house of quality QFD quality function deployment needs to spec",
     "url": "pro/discovery/#house"
   },
@@ -643,7 +667,7 @@
   },
   {
     "name": "WSJF / CD3 sequencer",
-    "oneliner": "Cost of Delay (User-Business Value + Time-Criticality + RR/OE) / duration, re-sorting live; halving duration doubles CD3.",
+    "oneliner": "Cost of Delay (User-Business Value + Time-Criticality + RR/OE) / duration, with ranks that update live; halving duration doubles CD3.",
     "tags": "wsjf cd3 cost of delay sequencing prioritization safe reinertsen duration",
     "url": "tools/#wsjf"
   },
@@ -655,19 +679,19 @@
   },
   {
     "name": "Quick Ratio + retention bands",
-    "oneliner": "(New + resurrected) / churned MAU — below 1 you leak faster than you fill; plus directional D1/D7/D30 and DAU/MAU bands.",
+    "oneliner": "(New + resurrected) / churned MAU, users not MRR — below 1 you leak faster than you fill; plus directional D1/D7/D30 (consumer apps, not B2B SaaS) and DAU/MAU bands.",
     "tags": "quick ratio growth accounting retention churn resurrected dau mau stickiness metrics",
     "url": "tools/#quick-ratio"
   },
   {
     "name": "Sean Ellis PMF meter",
-    "oneliner": ">=40% answering 'very disappointed' signals product-market fit; below the bar, fix retention first, don't scale.",
+    "oneliner": ">=40% of activated users answering 'very disappointed' signals product-market fit; below the bar, fix retention first, don't scale.",
     "tags": "pmf product market fit sean ellis very disappointed retention premature scaling metrics",
     "url": "tools/#pmf"
   },
   {
     "name": "Growth-loop amplifier",
-    "oneliner": "Viral gain K and its 1/(1-K) steady state, plus the engagement loop's A/(1-r) sustained base. If you can't name what the output re-feeds, it is a funnel pretending to be a loop.",
+    "oneliner": "Viral gain K and its 1/(1-K) steady state for K<1, plus the engagement loop's A/(1-r) sustained base. If you can't name what the output re-feeds, it is a funnel pretending to be a loop.",
     "tags": "growth loop viral k factor amplification engagement retention reforge plg",
     "url": "tools/#loop"
   },
@@ -709,7 +733,7 @@
   },
   {
     "name": "Sources & attribution",
-    "oneliner": "Every recommendation grounded in a named, published practitioner — sources by domain, plus license and DOI.",
+    "oneliner": "Primary sources by domain — specific claims name their source inline — plus license and DOI.",
     "tags": "sources attribution citation license references bibliography doi",
     "url": "sources/"
   },

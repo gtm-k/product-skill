@@ -18,8 +18,8 @@
   // Whole dollars when the amount is whole, cents when it is not.
   function fmt(n) {
     n = n || 0;
-    var cents = Math.round(clean(Math.abs(n) * 100)), sign = n < 0 && cents > 0 ? "−" : "";
-    return sign + (cents % 100 ? fmtCents(cents / 100) : "$" + (cents / 100).toLocaleString());
+    var c = Math.round(clean(n * 100)), cents = Math.abs(c);
+    return (c < 0 ? "−" : "") + (cents % 100 ? fmtCents(cents / 100) : "$" + (cents / 100).toLocaleString());
   }
   function fmtCents(n) {
     return "$" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -78,7 +78,7 @@
     head.appendChild(el("span", "tl-panel__formula", "alt + diff − switch"));
     container.appendChild(head);
     container.appendChild(el("p", "tl-panel__note",
-      "Capture ~10–25% of the value you quantify; capped at EVC. Tiers at ~1 : 2.5–3 : 5 (2.75 used here); a higher tier needs its own EVC check."));
+      "Test a premium of ~10–25% of your differentiation value over the alternative; capped at EVC. Tiers at ~1 : 2.5–3 : 5 (2.75 used here); a higher tier needs its own EVC check."));
 
     var fieldsWrap = el("div", "tl-evc-fields");
     FIELDS.forEach(function (spec) {
@@ -107,7 +107,7 @@
     var evcV = el("span", "tl-evc-line__v");
     evcRow.appendChild(evcV);
     var bandRow = el("div", "tl-evc-line");
-    bandRow.appendChild(el("span", "tl-evc-line__k", "Capture band"));
+    bandRow.appendChild(el("span", "tl-evc-line__k", "Price band to test"));
     var bandV = el("span", "tl-evc-line__v tl-evc-line__v--accent");
     bandRow.appendChild(bandV);
     readout.appendChild(evcRow);
@@ -130,7 +130,7 @@
     var b = el("b", null, "Calibration trap: ");
     trap.appendChild(b);
     trap.appendChild(document.createTextNode(
-      "capture ~10–25% of the value you quantify — a share of your differentiation, not the whole ceiling. " +
+      "the ~10–25% is a share of your differentiation value, not of total EVC — a starting range; WTP decides. " +
       "Never bundle a Leader with a Killer."));
     container.appendChild(trap);
 

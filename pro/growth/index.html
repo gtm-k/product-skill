@@ -67,7 +67,7 @@
   .ps-band--dark .pg-more > summary::before { border-color: rgba(167,139,250,.5); }
 
   /* formula display */
-  .pg-formula { font-family: var(--mono); font-size: clamp(13px, 1.7vw, 15.5px); line-height: 1.5;
+  .pg-formula { overflow-wrap: anywhere; font-family: var(--mono); font-size: clamp(13px, 1.7vw, 15.5px); line-height: 1.5;
     background: var(--paper); border: 1px solid var(--hair); border-left: 3px solid var(--accent);
     border-radius: 0 6px 6px 0; padding: 13px 16px; margin: 4px 0 14px; color: var(--ink-800); overflow-x: auto; }
   .ps-band--dark .pg-formula { background: rgba(124,58,237,.07); border-color: var(--hair-dark); border-left-color: var(--accent-on-dark); color: var(--on-dark); }
@@ -137,6 +137,50 @@
   .ps-band--dark .pg-step__b { color: var(--on-dark-70); }
   .pg-step__b b { color: var(--ink-800); }
   .ps-band--dark .pg-step__b b { color: var(--on-dark); }
+
+  /* OEC steps: the long step takes the tall side, the four short ones fill the 2x2 beside it */
+  .pg-flow--oec { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pg-flow--oec .pg-step:nth-child(3) { grid-column: 3; grid-row: 1 / span 2; }
+  @media (max-width: 860px) {
+    .pg-flow--oec { grid-template-columns: 1fr 1fr; }
+    .pg-flow--oec .pg-step:nth-child(3) { grid-column: 1 / -1; grid-row: auto; }
+  }
+  @media (max-width: 520px) { .pg-flow--oec { grid-template-columns: 1fr; } }
+
+  /* worked calculation: given numbers, then what they produce */
+  .pg-calc { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 0 18px; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto auto auto; }
+  .pg-calc > li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; border-top: 2px solid var(--hair); padding-top: 10px; font-size: 13px; line-height: 1.35; color: var(--ink-600); }
+  .pg-calc > li.is-result { border-top-color: var(--accent); }
+  .pg-calc__k { grid-row: 1; align-self: end; }
+  .pg-calc__v { grid-row: 2; font-family: var(--serif); font-size: 28px; line-height: 1.1; color: var(--ink-800); }
+  .pg-calc .is-result .pg-calc__v { color: var(--accent-deep); }
+  .pg-calc__u { grid-row: 3; }
+  .pg-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0 34px; align-items: center; margin-top: 8px; }
+  .pg-split .ps-rows { border-bottom: 0; margin: 14px 0 0; }
+  .pg-split .ps-rows > div:last-child { padding-bottom: 4px; }
+  .pg-split .ps-rows > div:first-child { border-top: 0; }
+  .pg-track--split { display: flex; }
+  .pg-key { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+  .pg-key i { width: 14px; height: 10px; border-radius: 2px; background: var(--accent); }
+  .pg-track--split .ps-bars__fill, .pg-key i { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.55) 0 2px, transparent 2px 6px); } /* stripes = viral loop, plain = base */
+  .pg-track--split .pg-fill--base, .pg-key .pg-fill--base { background: var(--ink-400); border-radius: 0; }
+  .pg-work .ps-bars__v { min-width: 4ch; text-align: right; } /* same track width on every row, so the bars compare */
+  @media (max-width: 980px) { .pg-calc { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; row-gap: 16px; } }
+  @media (max-width: 760px) { .pg-split { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .pg-calc { grid-template-columns: 1fr 1fr; } }
+
+  /* worked OEC: one row per part, verdict cards under the evidence */
+  .pg-oec > div { grid-template-columns: 116px minmax(0, 1fr); }
+  .pg-oec .ps-bars { margin: 2px 0 14px; }
+  .pg-oec .ps-pair { margin: 0 0 4px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pg-oec .ps-pair__t { text-wrap: balance; }
+  .pg-oec .ps-pair__side p + p + p { margin-top: 6px; }
+  .pg-work .ps-pair p:not(.ps-pair__t), .pg-work .pg-oec__result { font-size: 14.5px; line-height: 1.5; }
+  @media (max-width: 980px) {
+    .pg-oec .ps-pair { grid-template-columns: 1fr 1fr; }
+    .pg-oec .ps-pair__side:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 680px) { .pg-oec > div, .pg-oec .ps-pair { grid-template-columns: 1fr; } }
 
   /* BH signature ladder */
   .pg-ladder { display: flex; flex-direction: column; gap: 0; margin: 6px 0 4px; }
@@ -260,15 +304,15 @@
               <div class="pg-fbar">Acquisition</div>
               <div class="pg-fbar">Activation</div>
               <div class="pg-fbar">Retention</div>
-              <div class="pg-fbar">Referral</div>
               <div class="pg-fbar">Revenue</div>
+              <div class="pg-fbar">Referral</div>
             </div>
             <p class="pg-fleak">stalls the day you stop buying input</p>
           </div>
           <div class="pg-vs__mid" aria-hidden="true">vs</div>
           <div class="pg-vs__card">
             <p class="pg-vs__tag">Loop</p>
-            <p class="pg-vs__q">The output of one turn re-feeds the next. Asks <b>"what does a converted user produce that pulls in the next?"</b> — compounding, harder to copy.</p>
+            <p class="pg-vs__q">The output of one turn re-feeds the next. Asks <b>"what does a converted user produce that pulls in / re-activates the next user?"</b> — compounding, harder to copy.</p>
             <div class="pg-loop">
               <svg viewBox="0 0 200 150" role="img" aria-label="A circular growth loop: a new user creates output that pulls in the next user.">
                 <defs>
@@ -306,12 +350,12 @@
         <div class="ps-take">
           <span class="ps-take__n">01</span>
           <p class="ps-take__t">Pick ONE loop per stage.</p>
-          <p class="ps-take__b">Acquisition early, engagement mid, monetization at scale — they trade off. Don't run three half-instrumented loops. The gain math finds the real lever; it's almost never the obvious knob.</p>
+          <p class="ps-take__b">Acquisition early, engagement mid, monetization at scale — they trade off. Don't run three half-instrumented loops. The viral gain math is symmetric; default to conversion over invite volume.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">02</span>
           <p class="ps-take__t">Set the OEC before launch.</p>
-          <p class="ps-take__b">One short-term proxy chosen because it predicts the long-term goal, validated on history, with must-not-regress guardrails. Never pick metrics after peeking — that's how you ship a confusing UI that "raises sessions."</p>
+          <p class="ps-take__b">One short-term proxy chosen because it predicts the long-term goal, validated on past experiments or a long-run holdout, with must-not-regress guardrails. Never pick metrics after peeking — that's how you ship a confusing UI that "raises sessions."</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">03</span>
@@ -328,18 +372,36 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>§1–2 · model the right thing, then the re-feed math</p>
         <h2 class="ps-h2" data-reveal>The loop's gain decides amplify or leak.</h2>
-        <p class="ps-lead ps-measure" data-reveal>A generic loop: <span class="m">new_input(t+1) = output(t) × conversion</span>. The gain <b>K</b> tells you whether it compounds or just bleeds. Three loop types, opposite signs — keep them separate.</p>
+        <p class="ps-lead ps-measure" data-reveal>A generic loop: <span class="m">new_input(t+1) = output(t) × conversion</span>. The gain <b>K</b> tells you whether it compounds or just bleeds. Three loop types that trade off — pick one primary engine.</p>
       </div>
 
       <div class="pg-blocks" data-stagger>
 
         <article class="pg-block">
           <p class="pg-block__src">Reforge · acquisition / viral loop</p>
-          <h3 class="pg-block__name">Viral loop — the leverage is on <em>conversion</em>, not invite volume</h3>
+          <h3 class="pg-block__name">Viral loop — the math is symmetric; default to <em>conversion</em> anyway</h3>
           <p class="pg-formula"><b>K</b> = invites_per_user × invite→signup conversion &nbsp;·&nbsp; steady-state amplification = <b>1 / (1 − K)</b> for K&lt;1 &nbsp;·&nbsp; K≥1 = runaway (rare — audit for fraud)</p>
           <div class="pg-work">
             <p class="pg-work__k">Worked (illustrative)</p>
-            <p>Base = 1,000 organic signups/wk; each new user sends 2 invites; 8% convert → <b>K = 0.16</b>. Amplifier = 1/(1−0.16) = <b>1.19</b> → effective ~1,190 signups/wk. Double invite-conversion to 16% → K = 0.32 → amplifier <b>1.47</b>. Invites are cheap noise; the <b>accept step</b> is the constraint.</p>
+            <ol class="pg-calc" role="list">
+              <li><span class="pg-calc__k">Base =</span> <span class="pg-calc__v">1,000</span> <span class="pg-calc__u">organic signups/wk</span></li>
+              <li><span class="pg-calc__k">each new user sends</span> <span class="pg-calc__v">2</span> <span class="pg-calc__u">invites</span></li>
+              <li><span class="pg-calc__v">8%</span> <span class="pg-calc__u">convert</span></li>
+              <li class="is-result"><span class="pg-calc__k">→ K =</span> <span class="pg-calc__v">0.16</span></li>
+              <li class="is-result"><span class="pg-calc__k">Amplifier = 1/(1−0.16) =</span> <span class="pg-calc__v">1.19</span></li>
+              <li class="is-result"><span class="pg-calc__k">→ effective</span> <span class="pg-calc__v">~1,190</span> <span class="pg-calc__u">signups/wk</span></li>
+            </ol>
+            <div class="pg-split">
+              <dl class="ps-rows ps-rows--tight">
+                <div><dt>Doubling <em>either</em> factor</dt><dd>→ K = 0.32 → amplifier <b>1.47</b>; the math is symmetric.</dd></div>
+                <div><dt>Default to conversion anyway</dt><dd>more invites per user often lowers the accept rate, so volume rarely lifts K one-for-one.</dd></div>
+              </dl>
+              <figure class="ps-bars" data-viz>
+                <div class="ps-bars__row"><span>K = 0.16</span><span class="ps-bars__track pg-track--split"><span class="ps-bars__fill pg-fill--base" style="--v:68%"></span><span class="ps-bars__fill" style="--v:13%"></span></span><span class="ps-bars__v">1.19</span></div>
+                <div class="ps-bars__row"><span>K = 0.32</span><span class="ps-bars__track pg-track--split"><span class="ps-bars__fill pg-fill--base" style="--v:68%"></span><span class="ps-bars__fill" style="--v:32%"></span></span><span class="ps-bars__v">1.47</span></div>
+                <figcaption><span class="pg-key"><i class="pg-fill--base"></i>Base</span> <span class="pg-key"><i></i>Viral loop</span> <span class="pg-key">Amplifier = 1 / (1 − K)</span></figcaption>
+              </figure>
+            </div>
           </div>
         </article>
 
@@ -347,8 +409,8 @@
           <p class="pg-block__src">Reforge · engagement loop</p>
           <h3 class="pg-block__name">Engagement — model a weekly return rate <em>r</em>, and keep the two regimes apart</h3>
           <p>Output = the content / data / habit a user creates that pulls them (or others) back. <b>r</b> = the share of active users who come back the next period. The two regimes have opposite signs:</p>
-          <p class="pg-formula"><b>With</b> constant acquisition A: &nbsp; N → <b>A / (1 − r)</b> &nbsp;→&nbsp; A = 2k/wk, r = 0.3 → N ≈ 2,000 / 0.7 ≈ <b>2,857</b> sustained actives</p>
-          <p class="pg-note pg-note--tell"><b>Without</b> new acquisition the base decays geometrically by r each week toward zero — 10k → ~3k → ~900 → … There is <b>no positive floor</b>; only acquisition holds the base up.</p>
+          <p class="pg-formula"><b>With</b> constant acquisition A: &nbsp; N → <b>A / (1 − r)</b> (constant r) &nbsp;→&nbsp; A = 2k/wk, r = 0.3 → N ≈ 2,000 / 0.7 ≈ <b>2,857</b> sustained actives</p>
+          <p class="pg-note pg-note--tell"><b>Without</b> new acquisition (constant-r model) the base decays geometrically toward zero — 10k → ~3k → ~900 → … The missing floor is an <b>artifact of constant r</b>: real cohorts shed weak users first, so r rises and a healthy curve flattens above zero. Read that floor off the cohort curve (pro §metrics, Retention curve); no floor = fix retention before buying acquisition.</p>
           <p>The lever is r itself — measure it by <b>killing the loop output</b> (e.g. notifications off) in a holdout and watching the return rate drop.</p>
         </article>
 
@@ -401,7 +463,7 @@
           <details class="pg-more">
             <summary>Ring-fence PLS · the metrics · when PLG is only a feeder</summary>
             <p><b>Ring-fence PLS (critical).</b> Reps touch an account <b>only</b> past the usage threshold AND where self-conversion is unlikely (multi-team, security review pending). Do <b>not</b> let reps work accounts that would self-convert — that cannibalizes margin and inflates "sales-sourced" revenue. Measure PLS by <b>incremental</b> conversion over a self-serve holdout, not gross.</p>
-            <p><b>Metrics:</b> PQL/PQA, TTV, activation rate, free→paid (~2–5% directional), <b>NRR</b> — the PLG North Star (&gt;100% healthy, ~120%+ best-in-class; directional / point-in-time).</p>
+            <p><b>Metrics:</b> PQL/PQA, TTV, activation rate, free→paid (standard freemium 3–5% good, 8%+ great within ~6 months; directional), <b>NRR</b> — the PLG North Star (&gt;100% healthy, ~120%+ best-in-class at mid/high ACV, far lower for cheap self-serve; directional / point-in-time).</p>
             <p><b>Not</b> for high-touch, low-frequency, or compliance-gated buying — there, lead sales-led; PLG becomes a lead-gen feeder, not the engine.</p>
             <span class="pg-pro">PQA routing + NRR North Star ↔ §Growth · pro §metrics §5</span>
           </details>
@@ -437,21 +499,36 @@
           <p class="pg-block__src">Kohavi / Tang / Xu · OEC</p>
           <h3 class="pg-block__name">OEC design — worked (food-delivery)</h3>
           <p>The <b>Overall Evaluation Criterion</b> is the <b>one</b> metric an experiment optimizes — a short-term, in-window proxy chosen <em>because it predicts</em> the long-term goal you can't measure in two weeks. Set it and its guardrails <b>before</b> launch; never pick metrics after peeking.</p>
-          <div class="pg-flow" style="grid-template-columns: repeat(auto-fit, minmax(min(100%,150px),1fr));">
+          <div class="pg-flow pg-flow--oec">
             <div class="pg-step"><span class="pg-step__n">1</span><p class="pg-step__t">Name the goal</p><p class="pg-step__b">The long-term value you actually care about (6-mo retained revenue, LTV).</p></div>
             <div class="pg-step"><span class="pg-step__n">2</span><p class="pg-step__t">List proxies</p><p class="pg-step__b">Short-term metrics measurable inside the window.</p></div>
-            <div class="pg-step"><span class="pg-step__n">3</span><p class="pg-step__t">Validate</p><p class="pg-step__b">On history: does moving the proxy retain/monetize better? Check <b>sensitivity</b> + <b>directional alignment</b> (no proxy that rises while value falls — Goodhart).</p></div>
+            <div class="pg-step"><span class="pg-step__n">3</span><p class="pg-step__t">Validate</p><p class="pg-step__b">A cohort split only shortlists (engaged users self-select). Confirm on past experiments or a long-run holdout that <em>moving</em> the proxy moved the long-term outcome. Check <b>sensitivity</b> + <b>directional alignment</b> (no proxy that rises while value falls — Goodhart).</p></div>
             <div class="pg-step"><span class="pg-step__n">4</span><p class="pg-step__t">Compose</p><p class="pg-step__b">Into a single OEC — one primary metric or a normalized weighted combo.</p></div>
             <div class="pg-step"><span class="pg-step__n">5</span><p class="pg-step__t">Attach guardrails</p><p class="pg-step__b">Must-not-regress metrics that catch the proxy being gamed.</p></div>
           </div>
 
           <div class="pg-work" style="margin-top:16px;">
             <p class="pg-work__k">Worked — food-delivery app (illustrative)</p>
-            <p style="margin-bottom:8px;"><b>Goal:</b> 26-week retained gross profit per signup. <b>Window:</b> 14 days. <b>Candidates:</b> sessions/user, items browsed, completed orders/user (14d), push opt-in.</p>
-            <p style="margin-bottom:8px;"><b>Validation:</b> users with <b>≥3 completed orders in 14d</b> retained at <b>58%</b> to week 26 vs <b>19%</b> for &lt;3 → strong, sensitive, aligned. "Sessions" rose with a confusing UI (users lost, clicking around) → <b>rejected</b> (rises while value falls).</p>
-            <p><b>OEC = completed orders per user in first 14 days.</b></p>
+            <dl class="ps-rows pg-oec">
+              <div><dt>Goal</dt><dd>gross profit in week 26 per original signup (inactive signups count as zero).</dd></div>
+              <div><dt>Window</dt><dd>first 14 days.</dd></div>
+              <div><dt>Candidates</dt><dd>sessions/signup, items browsed, completed orders/signup (14d), push opt-in.</dd></div>
+              <div><dt>Validation</dt><dd>
+                <figure class="ps-bars" data-viz>
+                  <div class="ps-bars__row"><span>≥3 completed orders in 14d</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:58%"></span></span><span class="ps-bars__v">58%</span></div>
+                  <div class="ps-bars__row"><span>&lt;3</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:19%"></span></span><span class="ps-bars__v">19%</span></div>
+                  <figcaption>Users retained to week 26</figcaption>
+                </figure>
+                <div class="ps-pair">
+                  <div class="ps-pair__side"><p class="ps-pair__t">Users with ≥3 completed orders in 14d</p><p>retained at <b>58%</b> to week 26 vs <b>19%</b> for&nbsp;&lt;3</p><p>→ <b>shortlisted only</b> (correlational, and retention is not profit).</p></div>
+                  <div class="ps-pair__side ps-pair__side--yes"><p class="ps-pair__t">Adopt it</p><p>once past tests that raised 14-day orders — discount tests included — also raised week-26 gross profit per original signup.</p></div>
+                  <div class="ps-pair__side ps-pair__side--no"><p class="ps-pair__t">"Sessions"</p><p>rose with a confusing UI (users lost, clicking around)</p><p>→ <b>rejected</b> (rises while value falls).</p></div>
+                </div>
+              </dd></div>
+            </dl>
+            <p class="pg-oec__result"><b>OEC = completed orders per signup in first 14 days</b> (provisional until that check passes).</p>
           </div>
-          <p class="pg-note pg-note--tell"><b>Guardrails (ship-blocking if they regress):</b> median delivery-time SLA, refund/cancellation rate, support-contacts per order, app-crash rate, unsubscribe rate, and (regulated) any consent/disclosure metric. A treatment that lifts the OEC but blows a guardrail does <b>not</b> ship.</p>
+          <p class="pg-note pg-note--tell"><b>Guardrails (ship-blocking if they regress):</b> contribution margin per signup (promos lift orders and burn profit), median delivery-time SLA, refund/cancellation rate, support-contacts per order, app-crash rate, unsubscribe rate, and (regulated) any consent/disclosure metric. A treatment that lifts the OEC but blows a guardrail does <b>not</b> ship.</p>
           <p class="pg-note"><b>Effect-size rule:</b> a stat-sig <em>tiny</em> OEC lift may still not be worth shipping once you price the opportunity cost (eng, complexity, surface risk). Judge effect size vs the next-best use of the slot, not just p&lt;0.05.</p>
         </article>
       </div>
@@ -464,9 +541,14 @@
           <p class="pg-formula" style="white-space:pre-wrap;"><b>Hypothesis</b> (causal WHY): We believe [change] will [mechanism] → moving [OEC] because [reason].
 <b>OEC:</b> ____   <b>Guardrails</b> (must-not-regress): ____, ____, ____
 <b>Unit of randomization:</b> user / session / account / cluster / time-slice
-<b>MDE:</b> __%   <b>Power:</b> 80%   <b>α:</b> 0.05   <b>Required N / duration:</b> ____ (don't peek; fix the horizon)
-<b>Validity gates:</b> SRM check (split = design?) · pre-period / A-A balance · no overlapping confound (outage/holiday/price/PR/campaign) · invariant-metric check (a metric the change should NOT move)
-<b>Pre-committed decision rule:</b> win→__ / flat→__ / loss→__   (write before unblinding)
+<b>Smallest lift worth shipping (B):</b> __%   <b>Max harm accepted (H):</b> __%   <b>Expected true lift (T, must be &gt; B):</b> __%
+<b>Sample-size input</b> = T − B, not T: that powers the interval to clear B. Sizing on T only shows "above zero".
+<b>Power:</b> 80%   <b>α:</b> 0.05 two-sided (0.01 for costly or surprising ships)   <b>Required N / duration:</b> ____ (don't peek; fix the horizon)
+<b>Validity gates:</b> SRM check (does the split differ significantly from design?) · pre-period / A-A balance · no overlapping confound (outage/holiday/price/PR/campaign) · invariant-metric check (a metric the change should NOT move)
+<b>Pre-committed decision rule</b>, read from the confidence interval (write before unblinding):
+  invalid test → investigate, decide nothing.   breached guardrail → do not ship, whatever the OEC says.
+  win: interval wholly above B →__   loss: wholly below −H →__   flat: wholly inside −H…B →__
+  unclear: anything else → redesign or rerun bigger; never call it a win
 <b>Segments to read:</b> STATIC pre-treatment only (country, device, signup cohort)
 <b>Multiplicity plan:</b> # comparisons = __ ; correction = Bonferroni / BH
 <b>Interference risk:</b> none / networked / marketplace → design = __
@@ -601,7 +683,7 @@
         <div class="ps-rel" style="cursor:default;">
           <span class="ps-rel__kick">SRM / Twyman first</span>
           <p class="ps-rel__name">Debug before interpreting</p>
-          <p class="ps-rel__desc">A surprising, or 51/49-when-designed-50/50, result is probably an instrumentation bug. Twyman's law: any figure that looks interesting is usually wrong. Check the split before you read the effect.</p>
+          <p class="ps-rel__desc">Test the observed split against the planned one (against a planned 50/50, a 51/49 split is noise at 100 users and a broken test at 100,000). Debug a significant mismatch or a surprising result before interpreting. Twyman's law: any figure that looks interesting is usually wrong.</p>
         </div>
         <div class="ps-rel" style="cursor:default;">
           <span class="ps-rel__kick">Static segments only</span>
@@ -656,7 +738,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

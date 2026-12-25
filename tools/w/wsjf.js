@@ -34,12 +34,14 @@
   function compute(rows) {
     var scored = rows.map(function (r) {
       var cod = clean(r.ubv + r.tc + r.rroe);
+      var w = r.dur > 0 ? round2(cod / r.dur) : null;
+      // Shown as "<0.01": above an exact 0, below the smallest score of 0.01.
       return { name: r.name, ubv: r.ubv, tc: r.tc, rroe: r.rroe, dur: r.dur, cod: cod,
-               wsjf: r.dur > 0 ? round2(cod / r.dur) : null };
+               wsjf: w, order: w === 0 && cod > 0 ? 0.001 : w };
     });
     return scored.map(function (r, i) {
       var rank = r.wsjf === null ? null
-        : 1 + scored.filter(function (x) { return x.wsjf !== null && x.wsjf > r.wsjf; }).length;
+        : 1 + scored.filter(function (x) { return x.order !== null && x.order > r.order; }).length;
       var verdict, color;
       if (rank === null) { verdict = "set duration"; color = "#e08a72"; }
       else if (r.cod === 0) { verdict = "no cost of delay"; color = "rgba(240,235,224,.5)"; }

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Org, ProdOps & roadmap — product-skill field guide</title>
-<meta name="description" content="Product org design: the 7-element operating model, four team topologies, subtractive ProdOps, OKRs that beat the cascade trap (shared Objective, distinct squad KRs), audience-cut and layered roadmaps, and the Nadler-Tushman congruence diagnostic.">
+<meta name="description" content="Product org design: the five-concept operating model, four team topologies, subtractive ProdOps, OKRs that beat the cascade trap (shared Objective, distinct squad KRs), audience-cut and layered roadmaps, and the Nadler-Tushman congruence diagnostic.">
 <meta name="theme-color" content="#16130e">
 <meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Org, ProdOps & roadmap — product-skill">
-<meta property="og:description" content="Empowered teams need stronger managers, not fewer. Share the Objective verbatim; let squads author distinct KRs.">
+<meta property="og:description" content="Empowered teams need stronger managers, not fewer. Share the Objective; let squads author distinct KRs.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,7 @@
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
   color: var(--on-dark-55); text-align: center; margin: 14px 0 4px; position: relative;
 }
-.pg-org-okr__krs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+.pg-org-okr__krs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
 .pg-org-okr__kr {
   border: 1px solid var(--hair-dark); border-radius: 8px; padding: 16px 16px;
   background: rgba(240,235,224,.04); display: flex; flex-direction: column; gap: 6px;
@@ -58,7 +58,7 @@
 }
 .pg-org-okr__tell b { color: var(--on-dark); }
 
-/* Seven-element operating-model strip */
+/* Five-concept operating-model strip */
 .pg-org-seven { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none; }
 .pg-org-seven li {
   display: inline-flex; align-items: baseline; gap: 9px;
@@ -167,18 +167,18 @@
         <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#3f7d8c;"></span>Org &amp; Ops</span>
       </div>
       <p class="ps-eyebrow" data-reveal>Org, ProdOps &amp; Roadmap</p>
-      <h1 class="ps-hero__oneliner" data-reveal>Org design isn't the org chart — it's the <em>fit</em> between strategy, work, people and structure; cascade OKRs by rank and you quietly break it.</h1>
+      <h1 class="ps-hero__oneliner" data-reveal>Org design isn't the org chart — it's the <em>fit</em> between work, people, formal structure and culture, given your strategy; cascade OKRs by rank and you quietly break it.</h1>
       <p class="ps-hero__sub" data-reveal>Empowered teams, subtractive ops, and a roadmap that speaks three languages — held together by congruence, not the reporting line.</p>
 
       <!-- Signature diagram: two-layer OKR anti-cascade -->
       <div class="ps-stage" data-reveal>
         <div class="pg-org-okr">
           <div class="pg-org-okr__obj">
-            <p class="pg-org-okr__k">One shared Objective · inherited verbatim</p>
+            <p class="pg-org-okr__k">One shared Objective</p>
             <p class="pg-org-okr__objtext">&ldquo;New teams reach real value in their first session.&rdquo;</p>
           </div>
           <p class="pg-org-okr__branch" aria-hidden="true">↓ &nbsp;each squad authors a <b style="color:var(--on-dark);">distinct</b> KR &nbsp;↓</p>
-          <div class="pg-org-okr__krs" data-stagger data-stagger="scale">
+          <div class="pg-org-okr__krs" data-stagger="scale">
             <div class="pg-org-okr__kr">
               <span class="pg-org-okr__squad">Squad A</span>
               <span class="pg-org-okr__fig">28%<span class="to">→</span>42%</span>
@@ -189,15 +189,10 @@
               <span class="pg-org-okr__fig">9d<span class="to">→</span>3d</span>
               <p class="pg-org-okr__metric">Time-to-value</p>
             </div>
-            <div class="pg-org-okr__kr">
-              <span class="pg-org-okr__squad">Squad C</span>
-              <span class="pg-org-okr__fig">61%<span class="to">→</span>70%</span>
-              <p class="pg-org-okr__metric">Retention</p>
-            </div>
           </div>
-          <p class="pg-org-okr__tell"><b>The anti-cascade tell:</b> if squad KRs read like sub-totals of one area KR, you've cascaded by rank — not empowered. Distinct KRs under a shared Objective is where empowerment becomes real.</p>
+          <p class="pg-org-okr__tell"><b>The anti-cascade tell:</b> if squad KRs read like sub-totals of the area's KRs, you've cascaded by rank — not empowered. Teams owning their Key Results is where empowerment becomes real.</p>
         </div>
-        <p class="ps-stage__cap">Leaders own Objectives (what problems) · teams own Key Results (how measured)</p>
+        <p class="ps-stage__cap">Cagan's split: leaders own Objectives (which problems) · teams own Key Results (how measured)</p>
       </div>
     </div>
   </section>
@@ -217,13 +212,13 @@
         </div>
         <div class="ps-take">
           <span class="ps-take__n">02</span>
-          <p class="ps-take__t">Share the Objective verbatim; author distinct KRs.</p>
+          <p class="ps-take__t">Share the Objective; author distinct KRs.</p>
           <p class="ps-take__b">Leadership supplies stable inputs; squads set their own goals under a shared Objective. KRs that read like sub-totals mean you've cascaded down the org chart.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">03</span>
           <p class="ps-take__t">Diagnose the misfit before you reorg.</p>
-          <p class="ps-take__b">Performance follows congruence among work, people, structure and culture — not any one box. Leverage is the biggest misfit, not the loudest symptom.</p>
+          <p class="ps-take__b">Work, people, structure and culture must fit each other. Leverage is the biggest misfit, not the loudest symptom.</p>
         </div>
       </div>
     </div>
@@ -234,18 +229,16 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Product Operating Model · Cagan/SVPG, <em>Transformed</em></p>
-        <h2 class="ps-h2" data-reveal>Seven elements turn feature teams into empowered teams.</h2>
+        <h2 class="ps-h2" data-reveal>Five concepts turn feature teams into empowered teams.</h2>
         <p class="ps-lead ps-measure" data-reveal>Feature teams are told what to build; empowered teams are given problems to solve. Skip this and &ldquo;be product-led&rdquo; stays a platitude.</p>
       </div>
 
-      <ul class="pg-org-seven" data-stagger aria-label="The seven elements">
-        <li><span class="pg-org-seven__n">1</span> <b>Staffing</b></li>
-        <li><span class="pg-org-seven__n">2</span> <b>Vision</b></li>
-        <li><span class="pg-org-seven__n">3</span> <b>Team topology</b></li>
-        <li><span class="pg-org-seven__n">4</span> <b>Strategy</b></li>
-        <li><span class="pg-org-seven__n">5</span> <b>Team objectives</b> <span class="note">problems, not features</span></li>
-        <li><span class="pg-org-seven__n">6</span> <b>Discovery</b></li>
-        <li><span class="pg-org-seven__n">7</span> <b>Delivery</b></li>
+      <ul class="pg-org-seven" data-stagger aria-label="The five concepts">
+        <li><span class="pg-org-seven__n">1</span> <b>Culture</b></li>
+        <li><span class="pg-org-seven__n">2</span> <b>Strategy</b></li>
+        <li><span class="pg-org-seven__n">3</span> <b>Teams</b> <span class="note">staffed and coached</span></li>
+        <li><span class="pg-org-seven__n">4</span> <b>Discovery</b></li>
+        <li><span class="pg-org-seven__n">5</span> <b>Delivery</b></li>
       </ul>
 
       <!-- Empowerment trap -->
@@ -253,7 +246,7 @@
         <span class="ps-trap__icon" aria-hidden="true">!</span>
         <div>
           <p class="ps-trap__label">Calibration trap · empowered in name only</p>
-          <p class="ps-trap__body">A team called &ldquo;empowered&rdquo; but still handed features underperforms a well-run feature team. Empowerment needs <b>stronger</b> managers and coaches, not fewer — and standing up platform or enabling teams <b>before any stream team is starved for them</b> is the classic premature-structure error.</p>
+          <p class="ps-trap__body">Autonomy without coaching and strategic context is empowerment in name only. Empowerment needs <b>stronger</b> managers and coaches, not fewer — and standing up platform or enabling teams <b>before any stream team is starved for them</b> is the classic premature-structure error.</p>
         </div>
       </div>
 
@@ -262,7 +255,7 @@
         <p class="ps-eyebrow" data-reveal>Team topology · Skelton &amp; Pais, <em>Team Topologies</em></p>
         <h2 class="ps-h2" data-reveal>Four team types, chosen by what the team owns.</h2>
       </div>
-      <div class="ps-grid" data-stagger data-stagger="scale">
+      <div class="ps-grid" data-stagger="scale">
         <article class="ps-sector">
           <div class="ps-sector__head">
             <span class="ps-sector__glyph" aria-hidden="true" style="background:#3f7d8c;">SA</span>
@@ -337,21 +330,21 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>OKRs · beating the cascade trap (Cutler)</p>
         <h2 class="ps-h2" data-reveal>Don't cascade objectives down the org chart.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Leadership supplies <b style="color:var(--on-dark);">stable strategic inputs</b> — vision, a few bets, guardrails. Teams set their own goals against them. Under a shared Objective each squad commits a <b style="color:var(--on-dark);">distinct KR</b>; do not split one KR across squads.</p>
+        <p class="ps-lead ps-measure" data-reveal>Leadership supplies <b style="color:var(--on-dark);">stable strategic inputs</b> — vision, a few bets, guardrails. Teams set their own goals against them. Under a shared Objective each squad commits a <b style="color:var(--on-dark);">distinct KR</b>.</p>
       </div>
 
       <div class="ps-grid" data-stagger style="margin-bottom:34px;">
         <article class="ps-heur" style="background:#1c1913;border-color:var(--hair-dark);color:var(--on-dark);">
           <div class="ps-heur__top"><h3 class="ps-heur__name" style="color:var(--on-dark);">Planning loop = Product Kata</h3><span class="ps-heur__src" style="color:var(--accent-on-dark);">Perri</span></div>
-          <p class="ps-heur__body" style="color:var(--on-dark-70);">Direction → current state → next target condition → squads choose the problems → experiment.</p>
+          <p class="ps-heur__body" style="color:var(--on-dark-70);">Direction → current state → next target condition → obstacle → experiment.</p>
         </article>
         <article class="ps-heur" style="background:#1c1913;border-color:var(--hair-dark);color:var(--on-dark);">
           <div class="ps-heur__top"><h3 class="ps-heur__name" style="color:var(--on-dark);">Confidence scoring</h3><span class="ps-heur__src" style="color:var(--accent-on-dark);">decouple from comp</span></div>
-          <p class="ps-heur__body" style="color:var(--on-dark-70);"><b style="color:var(--on-dark);">5/10</b> baseline · <b style="color:var(--on-dark);">9–10</b> = sandbagging · <b style="color:var(--on-dark);">~70% hit</b> = success. Decouple grading from comp to kill sandbagging.</p>
+          <p class="ps-heur__body" style="color:var(--on-dark-70);"><b style="color:var(--on-dark);">Stretch</b> KRs: 5/10 at the start · 9–10 = sandbagging. Attainment is separate: stretch averages ~70%, <b style="color:var(--on-dark);">committed</b> KRs land in full (Google). Decouple grading from comp to kill sandbagging.</p>
         </article>
         <article class="ps-heur" style="background:#1c1913;border-color:var(--hair-dark);color:var(--on-dark);">
           <div class="ps-heur__top"><h3 class="ps-heur__name" style="color:var(--on-dark);">Before you lock</h3><span class="ps-heur__src" style="color:var(--accent-on-dark);">Doshi</span></div>
-          <p class="ps-heur__body" style="color:var(--on-dark-70);">Publish <b style="color:var(--on-dark);">&ldquo;What we're NOT doing this quarter&rdquo;</b>; pre-mortem the draft; gut-check candidate objectives against DHM.</p>
+          <p class="ps-heur__body" style="color:var(--on-dark-70);">Publish <b style="color:var(--on-dark);">&ldquo;What we're NOT doing this quarter&rdquo;</b>; pre-mortem the draft before lock.</p>
         </article>
       </div>
 
@@ -398,18 +391,18 @@
         <h2 class="ps-h2" data-reveal>Under Now/Next/Later sits a why / what / how canvas.</h2>
         <p class="ps-lead ps-measure" data-reveal>Now/Next/Later is the <em>communication</em> format; underneath, three perspectives link on <b style="color:var(--ink-800);">one timeline</b> (now → short → medium → long → vision). Most PM roadmaps draw only the product layer. <span class="ps-chip ps-chip--high" style="vertical-align:middle;"><span class="ps-chip__meter" aria-hidden="true"><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span><span class="ps-chip__seg on"></span></span>Very high</span></p>
       </div>
-      <div class="pg-org-layers" data-stagger data-stagger="left">
+      <div class="pg-org-layers" data-stagger="left">
         <div class="pg-org-layer pg-org-layer--why">
           <div class="pg-org-layer__lab"><span class="pg-org-layer__know">Know-WHY</span><span class="pg-org-layer__name">Market / business</span></div>
-          <p class="pg-org-layer__body">Drivers, strategy, needs — the demand / market-pull side. Reads top-down (pull).</p>
+          <p class="pg-org-layer__body">Drivers, needs — the market-pull side. Reads top-down (pull).</p>
         </div>
         <div class="pg-org-layer pg-org-layer--what">
           <div class="pg-org-layer__lab"><span class="pg-org-layer__know">Know-WHAT</span><span class="pg-org-layer__name">Product / service</span></div>
-          <p class="pg-org-layer__body">Form, function, performance — the bridge between why and how.</p>
+          <p class="pg-org-layer__body">Form, function, performance.</p>
         </div>
         <div class="pg-org-layer pg-org-layer--how">
           <div class="pg-org-layer__lab"><span class="pg-org-layer__know">Know-HOW</span><span class="pg-org-layer__name">Technology / resources</span></div>
-          <p class="pg-org-layer__body">Solutions, capabilities — the supply / technology-push side. Reads bottom-up (push).</p>
+          <p class="pg-org-layer__body">Solutions, capabilities — the technology-push side. Reads bottom-up (push).</p>
         </div>
       </div>
       <div class="pg-org-layers__axis" style="margin-top:8px;" aria-hidden="true"><span>Now</span><span>Short</span><span>Medium</span><span>Long</span><span>Vision</span></div>
@@ -423,7 +416,7 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Org-fit diagnostic · Nadler-Tushman Congruence Model (1980)</p>
         <h2 class="ps-h2" data-reveal>Diagnose the misfit before you reorg.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Strategy is the input, performance the output. Between them, four components must <b style="color:var(--ink-800);">fit each other</b> — performance follows from congruence among the four, not from any one box being &ldquo;good.&rdquo;</p>
+        <p class="ps-lead ps-measure" data-reveal>Strategy is the input, performance the output. Between them, four components must <b style="color:var(--ink-800);">fit each other</b>.</p>
       </div>
 
       <div class="ps-stage" style="background:var(--cream-card);border-color:var(--hair);" data-reveal>
@@ -434,9 +427,9 @@
             <div class="arrow" aria-hidden="true">→</div>
           </div>
           <div class="pg-org-cong__quad">
-            <div class="pg-org-cong__c"><b>Work</b><span>The actual tasks / JTBD</span></div>
+            <div class="pg-org-cong__c"><b>Work</b><span>The actual tasks</span></div>
             <div class="pg-org-cong__c"><b>People</b><span>Skills, motivation</span></div>
-            <div class="pg-org-cong__c"><b>Formal structure</b><span>Roles, topology, process, metrics, incentives</span></div>
+            <div class="pg-org-cong__c"><b>Formal structure</b><span>Roles, topology, process, incentives</span></div>
             <div class="pg-org-cong__c"><b>Informal org</b><span>Culture, norms, real power</span></div>
           </div>
           <div class="pg-org-cong__io">
@@ -452,7 +445,7 @@
         <span class="ps-trap__icon" aria-hidden="true">!</span>
         <div>
           <p class="ps-trap__label">Leverage = the biggest misfit, not the loudest symptom</p>
-          <p class="ps-trap__body">Re-tuning incentives while work and culture stay misaligned just relocates the dysfunction (systems-thinking). Classic tell: a strategy change with <b>no matching change</b> to the four → execution stalls.</p>
+          <p class="ps-trap__body">Re-tuning incentives while work and culture stay misaligned just relocates the dysfunction. Classic tell: a strategy change with <b>no matching change</b> to the four → execution stalls.</p>
         </div>
       </div>
 
@@ -477,13 +470,13 @@
         <a class="ps-rel" href="../calibration/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Industry calibration &amp; base rates</p>
-          <p class="ps-rel__desc">Only ~5% of large orgs hit target time-to-market at 40+ PMs — scale erodes speed, which is what org design fights.</p>
+          <p class="ps-rel__desc">Pick your sector's defaults and adapt them — don't apply startup advice to enterprise — then check the directional base rates.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="../heuristics/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
-          <p class="ps-rel__desc">Pre-mortem the OKR draft and gut-check with DHM — the reversibility and opportunity-cost rules feed org decisions too.</p>
+          <p class="ps-rel__desc">Pre-mortem the OKR draft — the reversibility and opportunity-cost rules feed org decisions too.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
       </div>
@@ -494,7 +487,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>
