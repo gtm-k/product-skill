@@ -367,27 +367,39 @@
   }
 
   /* ---- Wide tables on small screens ----------------------- */
-  // Every wide table sits in its own scroll box. When a table is wider than its
-  // box, say so above it, and let the keyboard reach the box.
+  // Every wide table or chart sits in its own scroll box. When the content is
+  // wider than the box, say so above it, and let the keyboard reach the box.
   function initWideTables() {
+    var seen = {};
     var boxes = Array.prototype.slice.call(
-      document.querySelectorAll('[class$="tablewrap"], .pp-triwrap')
+      document.querySelectorAll('[class$="tablewrap"], .pp-triwrap, .pg-career-matrix__wrap')
     ).map(function (box) {
-      var scope = box.closest("article, section") || document;
-      var head = scope.querySelector("h3, h2");
+      var what = box.querySelector("table") ? "table" : "chart";
       var hint = document.createElement("div");
       hint.className = "ps-swipe";
       hint.setAttribute("aria-hidden", "true");
-      hint.textContent = "Scroll for the whole table \u2192";
+      hint.textContent = "Scroll for the whole " + what + " \u2192";
       hint.hidden = true;
       box.parentNode.insertBefore(hint, box);
-      return { box: box, hint: hint, name: head ? head.textContent.trim() : "Table" };
+      // Name: the author's own, else the nearest heading before the box.
+      var name = box.getAttribute("data-scroll-name");
+      if (!name) {
+        var scope = box.closest("article, section") || document;
+        scope.querySelectorAll("h2, h3, h4").forEach(function (h) {
+          if (h.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING) name = h.textContent.trim();
+        });
+        name = name || "Wide " + what;
+      }
+      seen[name] = (seen[name] || 0) + 1;
+      if (seen[name] > 1) name += " (" + seen[name] + ")";
+      return { box: box, hint: hint, name: name, own: box.hasAttribute("aria-label") };
     });
     if (!boxes.length) return;
     function update() {
       boxes.forEach(function (b) {
-        var wide = b.box.clientWidth > 0 && b.box.scrollWidth > b.box.clientWidth + 2;
+        var wide = b.box.clientWidth > 0 && b.box.scrollWidth > b.box.clientWidth + 1; // 1: rounding
         b.hint.hidden = !wide;
+        if (b.own) return; // the page already names this box
         if (wide) {
           b.box.tabIndex = 0;
           b.box.setAttribute("role", "region");
