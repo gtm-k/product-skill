@@ -16,7 +16,7 @@
 
 ## See the difference
 
-**You ask:** *"We have 5 features requested for next quarter but only room for 2. How do I decide?"*
+**You ask:** *"We have 5 features requested for next quarter but only room for 2. D and E can't start until C ships. A is quick, and loses value every week it waits. B is big and unproven. How do I decide?"*
 
 <table>
 <tr>
@@ -35,11 +35,11 @@
 </td>
 <td valign="top">
 
-**Use RICE here** — you have rough reach and effort, so it gives a defensible ranking fast.
+**Don't RICE this** — two of the five wait on C, and RICE scores every item as if it stood alone. Ask what waiting costs instead.
 
-**Ship A and C this quarter.** A is high-reach, low-effort — the obvious win. C is the enabler the rest depends on. **Defer B** (high effort, unproven), **park D + E.**
+**Ship A and C next quarter.** A because it is quick and every week without it costs you. C because D and E can't start until it ships. **Defer B** until you have evidence for it, and **re-rank D + E** once C is out. *Confidence: MODERATE — one comparison decides which goes first: does holding D and E back while you build A cost more than holding A back while you build C? If yes, C first. If no, A first.*
 
-⚠️ **Blind-spot check:** RICE rewards *this quarter's* reach — if B is your enterprise bet, it'll quietly under-rank it every time. Flag it to leadership as a strategic call, separate from the score.
+⚠️ **Blind-spot check:** this assumes B can wait. If B is your enterprise bet, a one-quarter view will under-rank it every time. Flag it to leadership as a strategic call, separate from the ranking.
 
 </td>
 </tr>
@@ -48,7 +48,7 @@
 > [!NOTE]
 > Same AI. Same question. **One paste of difference** — a hedge-everything answer becomes a decision you can defend, plus a check on where it could bite you.
 >
-> *(The A–E features are a placeholder to show the format — not a real case.)*
+> *(An illustration of the two answer styles, not a recorded transcript. The A–E features are made up.)*
 
 ---
 
@@ -57,7 +57,7 @@
 **[Open the visual field guide →](https://gtm-k.github.io/product-skill/)** — the whole skill, made visual. Browse **30+ frameworks across 10 disciplines** (strategy, discovery, prioritization, metrics, AI-native PM, GTM, pricing, growth, org, and career) and try the thinking **live in your browser** — no install, no account:
 
 - 🎚️ **RICE scorer** — edit reach × impact × confidence ÷ effort and watch the ranking re-sort live
-- 🎯 **Positioning builder** — derive a Dunford-style positioning statement field by field
+- 🎯 **Positioning builder** — fill in Moore's positioning statement field by field, then swap-test it
 - 💰 **Pricing / EVC calculator** — compute a defensible value ceiling and Good / Better / Best tiers
 - 🛡️ **Blind-spot tagger** — match the bias-check ritual to your stakes and generate a decision tag
 
@@ -82,7 +82,7 @@ Attach or paste `SKILL.md` in a **new chat** (ChatGPT turns a paste this long in
 <details>
 <summary><b>📋 Claude</b></summary>
 
-Paste `SKILL.md` into a **new chat** and add: *Follow this file as your instructions.* Or load it as a **Skill**: open **Customize → Skills** (or **Plugins**), choose **Add → Upload skill** (or **Upload plugin**, if that is the option shown), pick `SKILL.md`, choose **Upload** if asked, then turn the skill on.
+Paste `SKILL.md` into a **new chat** and add: *Follow this file as your instructions.* Or load it as a **Skill**: open **Customize → Skills** (or **Plugins**), choose **Add → Upload skill** (or **Upload plugin**, if that is the option shown), pick `SKILL.md`, choose **Upload** if asked, then turn the skill on. If it accepts only a ZIP, put `SKILL.md` in a folder named `product-skill`, zip the folder, and upload that.
 
 💡 *Never re-paste:* use the Skill, or create a **Project**, add `SKILL.md` to its knowledge, and set the project instructions to: *Follow SKILL.md for every product question.*
 </details>
@@ -172,7 +172,7 @@ Copy a line, paste your own details, and go:
 
 **License:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — reuse and adapt with attribution; share alike.
 
-Every recommendation in the file is grounded in a named, published source cited inline. It synthesizes the work of practitioners and researchers including Marty Cagan, Teresa Torres, Melissa Perri, Shreyas Doshi, Clayton Christensen, April Dunford, Geoffrey Moore, Madhavan Ramanujam, Ronny Kohavi, Lenny Rachitsky, Marily Nika, Hamel Husain & Shreya Shankar, Lafley & Martin, Larry Keeley (Doblin), Wheelwright & Clark, Nicholas Carr, and many more.
+Specific claims in the file name their source inline. It synthesizes the work of practitioners and researchers including Marty Cagan, Teresa Torres, Melissa Perri, Shreyas Doshi, Clayton Christensen, April Dunford, Geoffrey Moore, Madhavan Ramanujam, Ronny Kohavi, Lenny Rachitsky, Marily Nika, Hamel Husain & Shreya Shankar, Lafley & Martin, Larry Keeley (Doblin), Wheelwright & Clark, Nicholas Carr, and many more.
 
 > 🛠️ **Building on it, or want to extend it?** See **[CONTRIBUTING.md](CONTRIBUTING.md)** — how it works, the PRO modules, and how to customize or contribute.
 

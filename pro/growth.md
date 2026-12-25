@@ -11,11 +11,11 @@ Generic loop: `new_input(t+1) = output(t) × conversion`. The loop's *gain* K de
 
 **Acquisition / viral loop.** K = invites_per_user × invite→signup conversion.
 - Steady-state amplification of any base acquisition = `1 / (1 − K)` for K<1; K≥1 = runaway (rare, audit for fraud).
-- *Worked (illustrative):* base = 1,000 organic signups/wk; each new user sends 2 invites; 8% convert → K = 0.16. Amplifier = 1/(1−0.16) = **1.19** → effective ~1,190 signups/wk. Doubling invite-conversion to 16% → K=0.32 → amplifier **1.47**. The leverage is on conversion, not invite *volume* — invites are cheap noise; the accept step is the constraint.
+- *Worked (illustrative):* base = 1,000 organic signups/wk; each new user sends 2 invites; 8% convert → K = 0.16. Amplifier = 1/(1−0.16) = **1.19** → effective ~1,190 signups/wk. Doubling *either* factor → K=0.32 → amplifier **1.47**; the math is symmetric. Default to conversion anyway: more invites per user often lowers the accept rate, so volume rarely lifts K one-for-one.
 
 **Engagement loop.** output = content/data/habit a user creates that pulls them (or others) back. Model as a **weekly return rate** r per active user (the share who come back the next period). Keep the two regimes separate — they have opposite signs:
-- *With constant acquisition A:* the active base trends to a steady state `N → A / (1 − r)`. *Worked (illustrative):* A = 2k new actives/wk, r = 0.3 → N ≈ 2,000 / 0.7 ≈ **2,857** sustained actives.
-- *Without new acquisition:* the base decays geometrically by the return rate each week, toward zero — 10k → ~3k → ~900 → … (each week retains only the r-fraction). There is no positive floor; only acquisition holds the base up.
+- *With constant acquisition A:* the active base trends to a steady state `N → A / (1 − r)` (constant r). *Worked (illustrative):* A = 2k new actives/wk, r = 0.3 → N ≈ 2,000 / 0.7 ≈ **2,857** sustained actives.
+- *Without new acquisition (constant-r model):* the base decays geometrically toward zero — 10k → ~3k → ~900 → … The missing floor is an artifact of constant r: real cohorts shed weak users first, so r rises and a healthy curve flattens above zero. Read that floor off the cohort curve (pro `metrics`, Retention curve); no floor = fix retention before buying acquisition.
 
 The lever is r itself, measured by **killing the loop output** (e.g. notifications off) in a holdout and watching the return rate drop.
 
@@ -40,7 +40,7 @@ Pure PLG is rare at scale — winners **layer** motions and sequence them (Elena
 | Cog | 5 | 3 | 12 | +40% | rising | watch; trigger at seat-threshold |
 
 **Ring-fence PLS (critical).** Reps touch an account **only** past the usage threshold AND where self-conversion is unlikely (e.g. multi-team, security review pending). Do **not** let reps work accounts that would self-convert — that cannibalizes margin and inflates "sales-sourced" revenue. Measure PLS by *incremental* conversion over a self-serve holdout, not gross.
-- Metrics: PQL/PQA, TTV, activation rate, free→paid (~2-5% directional), **NRR** (the PLG North Star; >100% healthy, ~120%+ best-in-class — directional/point-in-time).
+- Metrics: PQL/PQA, TTV, activation rate, free→paid (standard freemium 3-5% good, 8%+ great within ~6 months; directional), **NRR** (the PLG North Star; >100% healthy, ~120%+ best-in-class at mid/high ACV, far lower for cheap self-serve — directional/point-in-time).
 - **Not** for high-touch, low-frequency, or compliance-gated buying — there, lead sales-led; PLG becomes a lead-gen feeder, not the engine.
 
 ## 4. Painted-door / fake-door test (demand before build)
@@ -54,16 +54,16 @@ Ship the **entry point** (button, menu item, pricing tier) → count intent (cli
 Steps:
 1. **Name the long-term goal** you actually care about (6-mo retained revenue, LTV).
 2. **List candidate short-term proxies** measurable inside the experiment window.
-3. **Validate** each proxy against history: does the cohort that moves the proxy retain/monetize better? Check **sensitivity** (does it move on real changes?) and **directional alignment** (no proxy that rises while value falls — Goodhart).
+3. **Validate** each proxy: a cohort split only shortlists (engaged users self-select). Confirm on past experiments or a long-run holdout that *moving* the proxy moved the long-term outcome. Check **sensitivity** (does it move on real changes?) and **directional alignment** (no proxy that rises while value falls — Goodhart).
 4. **Compose** into a single OEC (a primary metric, or a normalized weighted combo).
 5. **Attach guardrails** — must-not-regress metrics that catch the proxy being gamed.
 
 *Worked (illustrative — food-delivery app):*
-- Long-term goal: 26-week retained gross profit per signup. Window: 14 days.
-- Candidates: sessions/user, items browsed, **completed orders/user (14d)**, push opt-in.
-- Validation on prior cohorts: users with **≥3 completed orders in 14d** retained at 58% to week 26 vs 19% for <3 → strong, sensitive, aligned. "Sessions" rose with a confusing UI (users lost, clicking around) → *rejected* (rises while value falls).
-- **OEC = completed orders per user in first 14 days.**
-- **Guardrails (ship-blocking if they regress):** median delivery-time SLA, refund/cancellation rate, support-contacts per order, app-crash rate, **unsubscribe rate**, and (regulated contexts) any consent/disclosure metric. A treatment that lifts the OEC but blows a guardrail does **not** ship.
+- Long-term goal: gross profit in week 26 per original signup (inactive signups count as zero). Window: first 14 days.
+- Candidates: sessions/signup, items browsed, **completed orders/signup (14d)**, push opt-in.
+- Validation on prior cohorts: users with **≥3 completed orders in 14d** retained at 58% to week 26 vs 19% for <3 → shortlisted only (correlational, and retention is not profit). Adopt it once past tests that raised 14-day orders — discount tests included — also raised week-26 gross profit per original signup. "Sessions" rose with a confusing UI (users lost, clicking around) → *rejected* (rises while value falls).
+- **OEC = completed orders per signup in first 14 days** (provisional until that check passes).
+- **Guardrails (ship-blocking if they regress):** contribution margin per signup (promos lift orders and burn profit), median delivery-time SLA, refund/cancellation rate, support-contacts per order, app-crash rate, **unsubscribe rate**, and (regulated contexts) any consent/disclosure metric. A treatment that lifts the OEC but blows a guardrail does **not** ship.
 - Rule: a stat-sig *tiny* OEC lift may still not be worth shipping once you price the opportunity cost (eng, complexity, surface risk) — judge effect size vs the next-best use of the slot, not just p<0.05.
 
 ## 6. Experiment-design template (fill-in, pre-commit before launch)
@@ -72,12 +72,17 @@ Hypothesis (causal WHY, not just WHAT): We believe [change] will [mechanism] →
   moving [OEC] because [reason]. (Raviv: state the why — that's the learning.)
 OEC: ____   Guardrails (must-not-regress): ____, ____, ____
 Unit of randomization: user / session / account / cluster / time-slice  (see §8)
-MDE (min effect worth shipping): __%   Power: 80%   α: 0.05
+Smallest lift worth shipping (B): __%   Max harm accepted (H): __%   Expected true lift (T, must be > B): __%
+Sample-size input = T − B, not T: that powers the interval to clear B. Sizing on T only shows "above zero".
+Power: 80%   α: 0.05 two-sided (0.01 for costly or surprising ships)
 Required N / expected duration: ____ (don't peek; fix the horizon)
-Validity gates: SRM check (split = design?) · pre-period/A-A balance ·
+Validity gates: SRM check (does the split differ significantly from design?) · pre-period/A-A balance ·
   no overlapping confound in window (outage/holiday/price/PR/campaign) ·
   invariant-metric check (a metric the change should NOT move)
-Pre-committed decision rule: win→__ / flat→__ / loss→__   (write before unblinding)
+Pre-committed decision rule, read from the confidence interval (write before unblinding):
+  invalid test → investigate, decide nothing.  breached guardrail → do not ship, whatever the OEC says.
+  win: interval wholly above B →__    loss: wholly below −H →__    flat: wholly inside −H…B →__
+  unclear: anything else → redesign or rerun bigger; never call it a win
 Segments to read: STATIC pre-treatment only (country, device, signup cohort)
 Multiplicity plan: # comparisons = __ ; correction = Bonferroni / BH (see §7)
 Interference risk: none / networked / marketplace → design = __ (see §8)
@@ -103,7 +108,7 @@ Week-1 lift is contaminated: **novelty** (curiosity spike that fades) or **prima
 - Extend the window past the decay/learning curve before committing; if you must decide early, decide on the **trend's asymptote**, not the integral.
 
 ## Pitfalls (fast scan)
-- SRM/Twyman first — a surprising or 51/49-when-designed-50/50 result is probably an instrumentation bug; debug before interpreting.
+- SRM/Twyman first — test the observed split against the planned one (against a planned 50/50, a 51/49 split is noise at 100 users and a broken test at 100,000); debug a significant mismatch or a surprising result before interpreting.
 - Segment only on **static pre-treatment** attributes — slicing on post-treatment behavior invents fake wins.
 - Don't A/B everything (Raviv) — low-traffic, strategic/irreversible, or un-instrumentable bets → use judgment + qualitative; state the hypothesis (why), not just the prediction (what).
 - Regulated (fintech/health): consent, adverse-action, clinical-safety guardrails **gate** the test — not optional metrics.

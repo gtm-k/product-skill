@@ -5,30 +5,32 @@
   "use strict";
 
   var FIELDS = [
-    { f: "target", label: "Target market", hint: "who cares most" },
-    { f: "need", label: "Their need", hint: "the job to be done" },
+    { f: "target", label: "Target", hint: "best-fit customers" },
+    { f: "need", label: "Their need", hint: "completes “who …”" },
+    { f: "product", label: "Product name", hint: "yours; swap in a rival to test" },
     { f: "category", label: "Market category", hint: "frame of reference" },
-    { f: "benefit", label: "Value / benefit", hint: "what it lets them do" },
+    { f: "benefit", label: "Value / benefit", hint: "starts with a verb" },
     { f: "alt", label: "Competitive alternative", hint: "incl. do-nothing" },
-    { f: "diff", label: "Differentiation", hint: "only-you capability" }
+    { f: "diff", label: "Differentiation", hint: "only-you capability; starts with a verb" }
   ];
   var BOOK = {
     target: "mid-market RevOps teams",
-    need: "trust their forecast",
+    need: "can't trust their forecast",
+    product: "[Product]",
     category: "revenue-intelligence platform",
-    benefit: "the board number is defensible every quarter",
+    benefit: "makes the board number defensible every quarter",
     alt: "spreadsheets and gut feel",
-    diff: "we reconcile CRM and billing in real time"
+    diff: "reconciles CRM and billing in real time"
   };
 
   // Exact string assembly from the source (empty field -> bracket placeholder).
   function compute(p) {
     return "For " + (p.target || "[target]") +
       " who " + (p.need || "[need]") +
-      ", we are a " + (p.category || "[category]") +
+      ", " + (p.product || "[product]") + " is a " + (p.category || "[category]") +
       " that " + (p.benefit || "[benefit]") +
-      ". Unlike " + (p.alt || "[alternative]") +
-      ", " + (p.diff || "[differentiation]") + ".";
+      ". Unlike " + (p.alt || "[primary alternative]") +
+      ", our product " + (p.diff || "[differentiation]") + ".";
   }
 
   function el(tag, cls, text) {
@@ -39,17 +41,17 @@
   }
 
   function init(container) {
-    var state = { target: BOOK.target, need: BOOK.need, category: BOOK.category,
+    var state = { target: BOOK.target, need: BOOK.need, product: BOOK.product, category: BOOK.category,
                   benefit: BOOK.benefit, alt: BOOK.alt, diff: BOOK.diff };
     container.textContent = "";
     container.classList.add("tl-panel", "tl-panel--light");
 
     var head = el("div", "tl-panel__head");
     head.appendChild(el("h3", "tl-panel__title", "Positioning statement builder"));
-    head.appendChild(el("span", "tl-panel__formula tl-panel__formula--light", "Dunford → Moore"));
+    head.appendChild(el("span", "tl-panel__formula tl-panel__formula--light", "Moore's statement"));
     container.appendChild(head);
     container.appendChild(el("p", "tl-panel__note tl-panel__note--light",
-      "Fill the five components in order; the one-line statement assembles live."));
+      "Derive Dunford's five components first. These seven fields fill Moore's statement: a compression check, not the method."));
 
     var grid = el("div", "tl-fields");
     var out; // statement node, updated on input

@@ -36,6 +36,10 @@
     "Outcome-Driven Innovation",
     "Scores unmet needs by importance and satisfaction."
   ],
+  "LLM": [
+    "Large Language Model",
+    "The kind of AI model behind chat assistants and AI features."
+  ],
   "LNO": [
     "Leverage, Neutral, Overhead",
     "Triage your own tasks by payoff (Doshi)."
@@ -180,17 +184,13 @@
     "Time To Value",
     "How long until a user first benefits."
   ],
-  "STEDI": [
-    "experimentation-maturity model",
-    "Rates how mature an org's experimentation program is."
-  ],
   "MVQ": [
     "Minimum Viable Quality",
     "A per-feature quality bar in three tiers (Nika)."
   ],
   "AIPDL": [
     "AI Product Development Lifecycle",
-    "Nika and Granados' lifecycle for AI products."
+    "Nika's six-stage lifecycle for AI products."
   ],
   "TPR": [
     "True Positive Rate",
@@ -210,19 +210,15 @@
   ],
   "SRM": [
     "Sample Ratio Mismatch",
-    "Traffic split differs from the intended design."
+    "Traffic split differs significantly from the intended design."
   ],
   "SUTVA": [
     "Stable Unit Treatment Value Assumption",
     "One unit's treatment doesn't affect another's outcome."
   ],
-  "MDE": [
-    "Minimum Detectable Effect",
-    "Smallest effect an experiment can reliably detect."
-  ],
   "EVC": [
     "Economic Value to Customer",
-    "Next-best price plus the extra value delivered."
+    "Next-best price plus the extra value delivered, minus switching cost."
   ],
   "WTP": [
     "Willingness To Pay",
@@ -254,7 +250,7 @@
   ],
   "FOMU": [
     "Fear Of Messing Up",
-    "Buyer indecision, the real enemy in sales."
+    "Buyer indecision, a separate stall from status-quo preference."
   ],
   "NPS": [
     "Net Promoter Score",

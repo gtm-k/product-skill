@@ -45,7 +45,7 @@
       eng = { n: null, nDisp: "—", verdict: "return rate ≥ 100% — check the math", cls: "warn" };
     } else {
       var n = s.a / (1 - rFrac);
-      eng = { n: n, nDisp: grp(n), verdict: "sustained active base at this return rate", cls: "good" };
+      eng = { n: n, nDisp: grp(n), verdict: "sustained active base if this return rate stays constant", cls: "good" };
     }
     return { acq: acq, eng: eng };
   }
@@ -98,7 +98,7 @@
     container.appendChild(head);
     var note = el("p", "tl-panel__note");
     note.appendChild(document.createTextNode(
-      "A loop's gain K decides whether it amplifies or just leaks. The leverage is the accept step, not invite volume."));
+      "A loop's gain K decides whether it amplifies or just leaks. The math is symmetric; default to conversion, because more invites per user often lowers the accept rate."));
     note.appendChild(el("span", "tl-illus", "worked example"));
     container.appendChild(note);
 

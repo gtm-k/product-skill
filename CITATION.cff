@@ -7,8 +7,8 @@ abstract: >-
   role-calibrated guidance (APM to CPO), confidence calibration, and built-in
   blind-spot checks, for use with ChatGPT, Claude, Gemini, and other assistants.
 type: software
-version: "1.0.0"
-date-released: "2026-07-02"
+version: "4.3.0"
+date-released: "2026-12-24"
 license: CC-BY-SA-4.0
 repository-code: "https://github.com/gtm-k/product-skill"
 authors:

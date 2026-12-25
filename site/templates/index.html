@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Templates — PRD, AI-codegen PRD, Strategy, OKR & Business Plan — product-skill</title>
-<meta name="description" content="Five fill-in skeletons you can copy as Markdown: the 10-section PRD with mandatory Non-Goals, the 6-block AI-codegen PRD (WHAT never HOW), the Strategy Blocks doc, the OKR template, and Aumayr's Product Business Plan spine. Pick one, fill it, lead with the decision.">
+<meta name="description" content="Five fill-in skeletons you can copy as Markdown: the 10-section PRD with mandatory Non-Goals, the 6-block AI-codegen PRD (WHAT, not HOW — except the HOW already decided), the Strategy Blocks doc, the OKR template, and Aumayr's Product Business Plan spine. Pick one, fill it, lead with the decision.">
 <meta name="theme-color" content="#16130e">
 <meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
 <meta property="og:type" content="article">
@@ -121,11 +121,11 @@
       </div>
       <p class="ps-eyebrow" data-reveal>PRD · AI-codegen PRD · Strategy · OKR · Business Plan</p>
       <h1 class="ps-hero__oneliner" data-reveal>Pick <em>one</em>, fill it, and lead with the decision — not the structure.</h1>
-      <p class="ps-hero__sub" data-reveal>Five fill-in skeletons, each copyable as Markdown. The moment a feature is LLM-powered, switch to the AI-codegen PRD. Non-Goals and open questions are mandatory, not optional.</p>
+      <p class="ps-hero__sub" data-reveal>Five fill-in skeletons, each copyable as Markdown. Route a PRD by its reader: people who must agree get the 10-section PRD first; a coding agent gets the AI-codegen PRD. Non-Goals and open questions are mandatory, not optional.</p>
 
       <!-- Signature: the PRD document skeleton -->
       <div class="ps-stage" data-reveal>
-        <div class="tp-doc" data-stagger data-stagger="left">
+        <div class="tp-doc" data-stagger="left">
           <p class="tp-doc__kick">Template · 10-section PRD</p>
           <p class="tp-doc__title">PRD — [Feature name]</p>
           <div class="tp-sec"><span class="tp-sec__n">1</span><span class="tp-sec__t">TL;DR + <b>decision requested</b></span><span></span></div>
@@ -136,11 +136,10 @@
           <div class="tp-sec"><span class="tp-sec__n">6</span><span class="tp-sec__t">UX <small>(flows, mocks)</small></span><span></span></div>
           <div class="tp-sec"><span class="tp-sec__n">7</span><span class="tp-sec__t">Narrative <small>(press-release)</small></span><span></span></div>
           <div class="tp-sec"><span class="tp-sec__n">8</span><span class="tp-sec__t">Success Metrics <small>(primary + guardrails)</small></span><span></span></div>
-          <div class="tp-sec"><span class="tp-sec__n">9</span><span class="tp-sec__t">Technical + open questions <small>(tag confidence)</small></span><span class="tp-badge">mandatory</span></div>
+          <div class="tp-sec"><span class="tp-sec__n">9</span><span class="tp-sec__t">Technical + <b>dependencies</b> + open questions <small>(tag confidence)</small></span><span class="tp-badge">mandatory</span></div>
           <div class="tp-sec"><span class="tp-sec__n">10</span><span class="tp-sec__t">Milestones <small>(phases, not dates)</small></span><span></span></div>
-          <div class="tp-sec"><span class="tp-sec__n">+</span><span class="tp-sec__t"><b>Dependencies</b> <small>(incl. instrumentation cost)</small></span><span></span></div>
         </div>
-        <p class="ps-stage__cap">Kevin Yien (Square), popularized via Lenny Rachitsky — not a "ChatPRD standard"</p>
+        <p class="ps-stage__cap">After ChatPRD's 2023 GPT — rules from Kevin Yien's template (Square, via Rachitsky)</p>
       </div>
     </div>
   </section>
@@ -161,12 +160,12 @@
         <div class="ps-take">
           <span class="ps-take__n">02</span>
           <p class="ps-take__t">Non-Goals are mandatory, not optional.</p>
-          <p class="ps-take__b">Non-Goals must name excluded segments AND the cheaper alternative you considered NOT building. The open-questions list, tagged with confidence, is mandatory too.</p>
+          <p class="ps-take__b">Explain every non-goal, and name excluded segments AND the cheaper alternative you considered NOT building. The open-questions list, tagged with confidence, is mandatory too.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">03</span>
-          <p class="ps-take__t">The moment it's LLM-powered, switch templates.</p>
-          <p class="ps-take__b">Move to the AI-codegen PRD: specify WHAT, never HOW. For LLM features the golden-prompt set + eval rubric IS the spec.</p>
+          <p class="ps-take__t">Route the PRD by its reader.</p>
+          <p class="ps-take__b">People who must agree: the 10-section PRD first. A coding agent: the AI-codegen PRD. For LLM-powered features, attach the golden set + eval rubric to either — that IS the spec.</p>
         </div>
       </div>
     </div>
@@ -183,7 +182,7 @@
         <div class="tp-card__head">
           <div class="tp-card__meta">
             <p class="tp-card__name">PRD — 10-section</p>
-            <p class="tp-card__src">Kevin Yien (Square) · popularized via Lenny Rachitsky</p>
+            <p class="tp-card__src">After ChatPRD's 2023 GPT · rules from Kevin Yien's template (Square, via Rachitsky)</p>
           </div>
           <button class="tp-copy" type="button" data-copy="md-prd" aria-label="Copy the 10-section PRD as Markdown">Copy as Markdown</button>
         </div>
@@ -197,12 +196,11 @@
             <li class="tp-item"><span class="tp-item__n">6</span><span>UX (flows, mocks)</span></li>
             <li class="tp-item"><span class="tp-item__n">7</span><span>Narrative (press-release / customer story)</span></li>
             <li class="tp-item"><span class="tp-item__n">8</span><span>Success Metrics (primary + guardrails)</span></li>
-            <li class="tp-item"><span class="tp-item__n">9</span><span>Technical considerations + open questions <b>tagged with confidence</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">9</span><span>Technical considerations + open questions <b>tagged with confidence</b> + <b>Dependencies</b> — incl. cross-team instrumentation cost (analytics another team must ship)</span></li>
             <li class="tp-item"><span class="tp-item__n">10</span><span>Milestones (phases, not hard dates)</span></li>
-            <li class="tp-item"><span class="tp-item__n">+</span><span><b>Dependencies</b> — incl. cross-team instrumentation cost (the analytics/events another team must ship for you to measure success)</span></li>
           </ul>
-          <p class="tp-note tp-note--mand"><b>§4 Non-Goals + the open-questions list are mandatory.</b> Non-Goals must name <b>excluded segments</b> (e.g. single-player/single-seat users are NOT the target) and the <b>cheaper alternative you considered NOT building</b> (e.g. improve existing email before building an in-app center).</p>
-          <p class="tp-note">For regulated/sensitive features, spec <b>regulated-content handling</b> — masking, audit logging, sensitive-data-on-shared-screen rules. <b>Multi-context calibration:</b> B2C leans habit-formation hooks; early-stage PRDs over-scope by default — and don't over-build v1 to match Slack/Linear's mature surface.</p>
+          <p class="tp-note tp-note--mand"><b>§4 Non-Goals + the open-questions list are mandatory.</b> Explain every non-goal, and name <b>excluded segments</b> (e.g. single-seat users) and the <b>cheaper alternative you considered NOT building</b>. Don't detail §5–10 until contributors agree on §2–4.</p>
+          <p class="tp-note">For regulated/sensitive features, spec <b>regulated-content handling</b> — masking, audit logging, sensitive-data-on-shared-screen rules. <b>Calibration:</b> early-stage PRDs over-scope by default — don't over-build v1 to match Slack/Linear's mature surface, and defer AI-prioritized variants until there is an engagement baseline and an eval set.</p>
         </div>
       </div>
 
@@ -220,28 +218,28 @@
   <section class="ps-band ps-band--cream2" id="ai-prd" data-screen-label="AI PRD">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Template 2 · when it's LLM-powered</p>
+        <p class="ps-eyebrow" data-reveal>Template 2 · when a coding agent reads it</p>
         <h2 class="ps-h2" data-reveal>PRD for AI codegen — 6-section.</h2>
-        <p class="ps-lead ps-measure" data-reveal>ChatPRD format. Specify <b>WHAT, never HOW</b>: describe behavior, inputs/outputs, constraints, and testable acceptance criteria; let the coding agent choose implementation.</p>
+        <p class="ps-lead ps-measure" data-reveal>After ChatPRD. Specify <b>WHAT, not HOW — except the HOW already decided</b>: name the fixed stack, architecture and interfaces (here or in the repo's agent-instructions file), then let the coding agent choose the rest.</p>
       </div>
       <div class="tp-card" data-reveal>
         <div class="tp-card__head">
           <div class="tp-card__meta">
             <p class="tp-card__name">AI-codegen PRD — 6-block</p>
-            <p class="tp-card__src">ChatPRD format</p>
+            <p class="tp-card__src">After ChatPRD</p>
           </div>
           <button class="tp-copy" type="button" data-copy="md-ai-prd" aria-label="Copy the AI-codegen PRD as Markdown">Copy as Markdown</button>
         </div>
         <div class="tp-card__body">
           <ul class="tp-list">
             <li class="tp-item"><span class="tp-item__n">1</span><span>Overview / goal</span></li>
-            <li class="tp-item"><span class="tp-item__n">2</span><span>User stories</span></li>
-            <li class="tp-item"><span class="tp-item__n">3</span><span>Functional requirements <b>(observable behavior)</b></span></li>
-            <li class="tp-item"><span class="tp-item__n">4</span><span>Non-functional constraints <b>(latency, cost, safety)</b></span></li>
-            <li class="tp-item"><span class="tp-item__n">5</span><span>Acceptance criteria</span></li>
+            <li class="tp-item"><span class="tp-item__n">2</span><span>Users + user stories</span></li>
+            <li class="tp-item"><span class="tp-item__n">3</span><span>Functional requirements <b>(observable behavior, inputs/outputs, testable acceptance criteria)</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">4</span><span>Technical constraints</span></li>
+            <li class="tp-item"><span class="tp-item__n">5</span><span>Non-functional constraints <b>(latency, cost, safety)</b></span></li>
             <li class="tp-item"><span class="tp-item__n">6</span><span>Out-of-scope</span></li>
           </ul>
-          <p class="tp-note"><b>Attach the golden-prompt set + eval rubric</b> (→ §AI-Native). For LLM features, that IS the spec.</p>
+          <p class="tp-note"><b>Carry over</b> dependencies, sensitive-data rules and open questions. For LLM-powered features, <b>attach the golden set + eval rubric</b>, grown from real traces (→ §AI-Native), to either PRD — that IS the spec.</p>
         </div>
       </div>
     </div>
@@ -251,7 +249,7 @@
   <section class="ps-band ps-band--cream" id="strategy" data-screen-label="Strategy">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Template 3 · direction + execution in one doc</p>
+        <p class="ps-eyebrow" data-reveal>Template 3 · the 2-year, small-s strategy</p>
         <h2 class="ps-h2" data-reveal>Strategy doc — "Strategy Blocks."</h2>
       </div>
       <div class="tp-card" data-reveal>
@@ -264,13 +262,13 @@
         </div>
         <div class="tp-card__body">
           <ul class="tp-list">
-            <li class="tp-item"><span class="tp-item__n">1</span><span><b>Winning-aspiration headline</b></span></li>
-            <li class="tp-item"><span class="tp-item__n">2</span><span>~3 pillars + <b>explicit non-goals</b></span></li>
-            <li class="tp-item"><span class="tp-item__n">3</span><span>~3 HMW questions</span></li>
-            <li class="tp-item"><span class="tp-item__n">4</span><span>4-dim bet rubric (incl. <b>uniqueness / defensibility</b>)</span></li>
-            <li class="tp-item"><span class="tp-item__n">5</span><span>5-phase timeline</span></li>
+            <li class="tp-item"><span class="tp-item__n">1</span><span>One 2-year <b>winning-aspiration headline</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">2</span><span>~3 pillars (why each was picked) + <b>explicit non-goals</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">3</span><span>~3 HMW questions per pillar</span></li>
+            <li class="tp-item"><span class="tp-item__n">4</span><span>The scored opportunity areas (4 dims, incl. <b>uniqueness</b>)</span></li>
+            <li class="tp-item"><span class="tp-item__n">5</span><span>An illustrative roadmap</span></li>
           </ul>
-          <p class="tp-note">Frame each bet as a hypothesis — <b>"We believe [action] will result in [outcome], as measured by [metric]"</b> — with an inline <b>DHM assessment</b> and an explicit <b>"What we're NOT doing (and why)"</b> block. Keep small-s execution and big-S direction in one doc; cite as a named framework, not settled canon.</p>
+          <p class="tp-note">Frame each bet as a hypothesis — <b>"We believe [action] will result in [outcome], as measured by [metric]"</b> — with an inline <b>DHM assessment</b> and an explicit <b>"What we're NOT doing (and why)"</b> block. Big-S runs in parallel; both tracks feed one roadmap. Cite as a named framework, not settled canon.</p>
         </div>
       </div>
     </div>
@@ -294,7 +292,7 @@
         <div class="tp-card__body">
           <ul class="tp-list">
             <li class="tp-item"><span class="tp-item__n">O</span><span><b>Objective</b> — qualitative, inspiring</span></li>
-            <li class="tp-item"><span class="tp-item__n">KR</span><span>KR1–3, each with <b>baseline → target + confidence</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">KR</span><span>KR1–3, each <b>stretch or committed</b>, with <b>baseline → target + confidence</b></span></li>
             <li class="tp-item"><span class="tp-item__n">G</span><span><b>Guardrail-metrics slot</b> — what must not regress</span></li>
             <li class="tp-item"><span class="tp-item__n">I</span><span><b>Key Initiatives = the bets, NOT the results</b></span></li>
           </ul>
@@ -346,7 +344,7 @@
         <a class="ps-rel" href="../guide/ai-native/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">AI-Native PM — Evals-as-QA</p>
-          <p class="ps-rel__desc">The golden-prompt set + eval rubric that IS the spec for the AI-codegen PRD. See how the eval loop discovers that spec from real traces.</p>
+          <p class="ps-rel__desc">The golden set + eval rubric that IS the spec for an LLM-powered feature, whichever PRD carries it. See how the eval loop grows it from real traces.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="../guide/metrics/index.html">
@@ -369,7 +367,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v4.2</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
 </footer>
 
 <!-- ===== Markdown sources for copy-as-markdown (raw text; not rendered) ===== -->
@@ -386,9 +384,11 @@
 [Business goals and user goals.]
 
 ## 4. Non-Goals   [MANDATORY]
-[What we're explicitly NOT building.]
-- Excluded segments (e.g. single-player / single-seat users are NOT the target)
-- The cheaper alternative you considered NOT building (e.g. improve existing email before an in-app center)
+[What we're explicitly NOT building. Explain every non-goal.]
+- Excluded segments (e.g. single-seat users)
+- The cheaper alternative you considered NOT building
+
+> Don't detail §5-10 until contributors agree on §2-4.
 
 ## 5. User Stories / JTBD
 [Stories or job statements.]
@@ -403,58 +403,60 @@
 [Primary metric + guardrails.]
 
 ## 9. Technical considerations + open questions   [MANDATORY — tag each with confidence]
-[Considerations. Open questions tagged (high / med / low confidence).]
+[Considerations. Tag each open question: VERY HIGH / HIGH / MODERATE / LOW / SPECULATIVE.]
+[Dependencies, incl. cross-team instrumentation cost — analytics another team must ship.]
 
 ## 10. Milestones (phases, not hard dates)
 [Phased plan.]
 
-## Dependencies
-[Cross-team dependencies incl. instrumentation cost — the analytics/events another team must ship for you to measure success.]
-
 > Regulated/sensitive features: spec regulated-content handling — masking, audit logging, sensitive-data-on-shared-screen rules.
-> Multi-context calibration: B2C leans habit-formation hooks; early-stage PRDs over-scope by default; don't over-build v1 to match Slack/Linear's mature surface.
+> Calibration: early-stage PRDs over-scope by default — don't over-build v1 to match Slack/Linear's mature surface, and defer AI-prioritized variants until there is an engagement baseline and an eval set.
+> LLM-powered features: attach the golden set + eval rubric, grown from real traces — that IS the spec.
 > Scoping (Milestones §10): dollarize Cost of Delay as $/month AND recurring LTV impact, then ship the narrowest slice first (one IdP before a SAML + OIDC + SCIM + directory-sync sprawl).
 </script>
 <script type="text/plain" id="md-ai-prd">
 # AI-Codegen PRD — [Feature name]
 
-Specify WHAT, never HOW. Describe behavior, inputs/outputs, constraints, and testable acceptance criteria; let the coding agent choose implementation.
+Specify WHAT, not HOW — except the HOW already decided: name the fixed stack, architecture and interfaces (here or in the repo's agent-instructions file), then let the coding agent choose the rest.
 
 ## 1. Overview / goal
 [...]
 
-## 2. User stories
+## 2. Users + user stories
 [...]
 
-## 3. Functional requirements (observable behavior)
+## 3. Functional requirements (observable behavior, inputs/outputs, testable acceptance criteria)
 [...]
 
-## 4. Non-functional constraints (latency, cost, safety)
+## 4. Technical constraints
 [...]
 
-## 5. Acceptance criteria
+## 5. Non-functional constraints (latency, cost, safety)
 [...]
 
 ## 6. Out-of-scope
 [...]
 
-## Attach: golden-prompt set + eval rubric
-[For LLM features, the golden-prompt set + eval rubric IS the spec.]
+## Carry over: dependencies, sensitive-data rules, open questions
+[...]
+
+## Attach: golden set + eval rubric
+[For LLM-powered features, the golden set + eval rubric, grown from real traces, IS the spec.]
 </script>
 <script type="text/plain" id="md-strategy">
-# Strategy — [Winning-aspiration headline]
+# 2-Year Strategy (small-s) — [Winning-aspiration headline]
 
 ## Pillars (~3) + explicit non-goals
-[~3 pillars, and what this strategy explicitly does NOT pursue.]
+[~3 pillars, why each was picked, and what this strategy explicitly does NOT pursue.]
 
-## How-Might-We questions (~3)
-[~3 HMW framings.]
+## How-Might-We questions (~3 per pillar)
+[~3 HMW framings for each pillar.]
 
-## Bet rubric (4 dimensions, incl. uniqueness / defensibility)
-[Score each bet across the 4 dimensions.]
+## Scored opportunity areas (4 dimensions, incl. uniqueness)
+[Score each area on expected impact, certainty, clarity of levers and uniqueness; the top ~3 become the pillars.]
 
-## Timeline (5-phase)
-[The 5 phases.]
+## Illustrative roadmap
+[Phases, not hard dates.]
 
 ## Bets — as hypotheses
 For each bet: "We believe [action] will result in [outcome], as measured by [metric]."
@@ -467,9 +469,9 @@ For each bet: "We believe [action] will result in [outcome], as measured by [met
 # OKR — [Objective: qualitative, inspiring]
 
 ## Key Results
-- KR1: [baseline] → [target]   (confidence: [ ])
-- KR2: [baseline] → [target]   (confidence: [ ])
-- KR3: [baseline] → [target]   (confidence: [ ])
+- KR1 [stretch / committed]: [baseline] → [target]   (confidence: [ ])
+- KR2 [stretch / committed]: [baseline] → [target]   (confidence: [ ])
+- KR3 [stretch / committed]: [baseline] → [target]   (confidence: [ ])
 
 ## Guardrail metrics
 [What must NOT regress.]

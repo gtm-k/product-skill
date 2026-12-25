@@ -9,7 +9,7 @@ Load when: designing a North Star + input tree, building a growth-accounting/ret
 2. Write the NSM as a *quantity of that value delivered over time* — not a count of events.
 3. Algebraically factor it into breadth x frequency x depth (x quality). Each factor = one input.
 4. Assign each input an owner + a guardrail it must not break.
-5. Sanity-check: if every input moves +10%, does the NSM move ~+33%? If not, the tree leaks — you're missing a factor or double-counting.
+5. Sanity-check: do the *actual* input values rebuild the reported NSM? If the tree is an exact identity and they don't, you're missing a factor or double-counting; if it only approximates the NSM, track the size of the gap. +10% on every input gives ×1.1ⁿ if the tree multiplies (3 inputs → +33%, 4 → +46%, 5 → +61%), +10% if it adds, in between if it mixes. That checks the arithmetic, not the cause: prove each lever by experiment.
 
 **Worked — Spotify (illustrative numbers):**
 `Time Spent Listening (NSM) = WAU x sessions/WAU/week x minutes/session`
@@ -18,6 +18,7 @@ Load when: designing a North Star + input tree, building a growth-accounting/ret
 | WAU (breadth) | 220M | Growth | new-user D7 retention not down |
 | sessions/user/wk (frequency) | 11 | Core/Home | skip-rate per session not up |
 | minutes/session (depth) | 24 | Discovery/ML | "thumbs-down"/session not up |
+
 NSM ≈ 220M x 11 x 24 = ~58.1B listener-minutes/wk (illustrative). A recommender that boosts minutes/session by autoplaying filler raises depth while *quality* (thumbs-down) degrades — Goodhart. That's why depth needs the satisfaction guardrail in the same row.
 
 **Templates (fill in your own):**
@@ -36,6 +37,7 @@ Pick the guardrails that could move *against* the user while the NSM rises:
 | Trust & safety | report rate, policy-violation exposure | growth via toxic/unsafe content |
 | Unit economics | gross margin, cost per active user, COGS/session | usage that loses money |
 | Retention / churn | logo + revenue churn, dormancy rate | a spike that doesn't stick |
+
 Counting-method drift (base §Metrics) applies here too: hold N-day vs rolling vs bracketed definitions fixed across the guardrail and the NSM.
 
 ## 3. AARRR growth accounting (Jonathan Hsu / Social Capital) — the WORKED math
@@ -49,7 +51,7 @@ Counting-method drift (base §Metrics) applies here too: hold N-day vs rolling v
 `MAU(t) = Retained + New + Resurrected` and `ΔMAU = (New + Resurrected) − Churned`.
 
 **Worked (illustrative):** last month MAU 100k. This month: New +18k, Resurrected +6k, Churned −20k → MAU = 80k retained + 18k + 6k = 104k.
-- **Quick Ratio = (New + Resurrected) ÷ Churned = (18+6)/20 = 1.2.** Below 1 = leaking faster than filling, regardless of how strong acquisition looks; ~1.0 treading water; growth SaaS often targets ~1.5-2+ (directional). A QR of 1.2 off heavy acquisition is fragile — you're one acquisition dip from shrinking.
+- **Quick Ratio = (New + Resurrected) ÷ Churned = (18+6)/20 = 1.2.** Below 1 = leaking faster than filling, regardless of how strong acquisition looks; most consumer apps sit just above 1 (Hsu); ~1-1.5 is decent, 2+ strong (directional). A QR of 1.2 off heavy acquisition is fragile — you're one acquisition dip from shrinking. ⚠️ These bands count *users*. The SaaS version counts *revenue* — (new + expansion MRR) ÷ (churned + contraction MRR) — and its classic investor bar is ~4 (Hamid, directional). Never grade one on the other's band.
 - Diagnose *which flow* is the lever: shrinking churn usually beats buying new users, because churn compounds against every future cohort.
 
 **L-day engagement histogram (Ln metric, Amplitude):** of the last 28 (or 30) days, on how many was each user active? Plot the distribution.
@@ -60,7 +62,7 @@ Counting-method drift (base §Metrics) applies here too: hold N-day vs rolling v
 1. Plot % of a signup cohort still active by day (D1, D7, D14, D30, D60, D90).
 2. The curve must **flatten to a non-zero asymptote** — that floor is your retained core; if it decays toward 0, you have no PMF, only churn-and-replace.
 3. Compare cohorts over time: a *rising floor* (curve flattening higher) is the single best leading sign of product-market fit — better than any acquisition number.
-4. Trace a retention problem **upstream** (base §AARRR): a low D1-D7 floor is almost always an **Activation / time-to-value** miss, not Acquisition. Fix the aha, not the ad spend.
+4. Trace a retention problem **upstream** (base §Metrics): a low D1-D7 floor is almost always an **Activation / time-to-value** miss, not Acquisition. Fix the aha, not the ad spend.
 
 **Vanity vs value gate:** Acquisition (signups, downloads, MAU level) is vanity; Activation/Retention/Revenue *flows* are value. Always pair a retention fix with a North-Star input + guardrail so you don't fix retention while degrading activation or monetization.
 
@@ -75,10 +77,11 @@ Feature/UX level, NOT company level. Pick the 1-2 rows the feature actually move
 | Adoption | new agents pick it up | % of active agents who used it in first week | ≥40% |
 | Retention | sticks past novelty | % of week-1 users still using it week-4 | ≥60% |
 | Task success | speeds resolution w/o errors | median handle-time + edited-before-send rate | −20% time, edit-rate <30% |
+
 Task-success here carries the guardrail (edit-rate up = the suggestions are wrong; speed bought by sending bad replies). Alt lens when the question is *habit loss* rather than UX regression → trigger/hook-decay analysis, not HEART.
 
 ## 5. B2B North Star — NRR vs OMTM-by-stage
-- **Default B2B NSM = Net Revenue Retention** (expansion − contraction − churn on the existing base): >100% healthy, ~120%+ best-in-class (directional). NRR is the one metric that proves land-and-expand works and survives a CFO. PLG variant: score Product-Qualified **Accounts**, not lone-user PQLs (base §Growth).
+- **Default B2B NSM = Net Revenue Retention** (starting customers' recurring revenue now ÷ at the start: + expansion − contraction − churn, no new logos): >100% healthy, ~120%+ best-in-class (directional; mid/high ACV — band by price point). NRR is the one metric that proves land-and-expand works and survives a CFO. PLG variant: score Product-Qualified **Accounts**, not lone-user PQLs (base §Growth).
 - But NRR is a **lagging** outcome — pair it with a stage-specific **OMTM (One Metric That Matters — Croll & Yoskovitz, *Lean Analytics*):** the single metric for your *current* constraint, which changes by stage:
 
 | Stage / constraint | OMTM to obsess this quarter |
@@ -87,6 +90,7 @@ Task-success here carries the guardrail (edit-rate up = the suggestions are wron
 | Early expansion | seats/account growth or feature-attach rate |
 | Scaling | NRR + gross logo retention |
 | Efficiency | CAC payback months, magic number |
+
 Run NRR as the durable scoreboard AND one OMTM as the focusing function — reporting only NRR lets a team coast on last year's expansions while the leading flow rots.
 
 ## 6. Agent / AI outcome metrics — count JOBS, not events
@@ -108,18 +112,20 @@ Tells, and the paired value metric that exposes each:
 | Revenue per user | price-gouging a captive base | NRR, voluntary churn, CSAT |
 | "Engagement" notifications | re-engagement spam | unsubscribe + uninstall rate |
 | GMV (marketplace) | subsidy-driven, unprofitable | take-rate, contribution margin, repeat rate |
+
 **Test:** for any NSM, write one sentence describing how it could rise *while the customer is worse off* (Goodhart). If you can't refuse that sentence with a paired guardrail already on the dashboard, the metric isn't safe to optimize. Count value the customer *received and would pay again for*, never value the business *captured this quarter*.
 
 ## 8. Benchmark bands (directional / point-in-time — verify current)
 | Metric | Weak | Decent | Strong |
 |---|---|---|---|
-| Retention D1 | <25% | ~30-40% | 40%+ |
-| Retention D7 | <10% | ~10-20% | 20%+ |
-| Retention D30 | <5% | ~5-10% | 10%+ |
+| Retention D1 (consumer app) | <25% | ~25-40% | 40%+ |
+| Retention D7 (consumer app) | <10% | ~10-20% | 20%+ |
+| Retention D30 (consumer app) | <5% | ~5-10% | 10%+ |
 | DAU/MAU stickiness | <10% | ~20% | 50%+ (daily habit) |
-| Quick Ratio (growth co.) | <1 (shrinking) | ~1-1.5 | 2+ |
-| NRR (B2B SaaS) | <90% | 100-110% | 120%+ |
-| Freemium free→paid | <2% | ~2-5% | 5%+ |
+| Quick Ratio (users, not MRR) | <1 (shrinking) | ~1-1.5 | 2+ |
+| NRR (B2B SaaS, mid/high ACV) | <90% | 100-110% | 120%+ |
+| Standard freemium free→paid (6 mo, self-serve) | <2.5% | 3-5% | 8%+ |
+
 **PMF probe (Sean Ellis test):** ≥40% of activated users would be "very disappointed" without the product → signal of product-market fit. Survey *activated* users only; an unactivated cohort answers about a product they never experienced.
 
 ## 9. Value-driver tree — the business-value twin of the North Star tree (L.E.K.)
