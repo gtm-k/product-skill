@@ -92,6 +92,43 @@
   .ai-fork__cell:nth-child(-n+3) { border-top: 1px solid var(--hair); }
   .ai-fork__cell:first-child { border-top: 0; }
 }
+
+/* label over text, in columns — a ps-rows list laid out across a wide block */
+.ps-rows.ai-cols { display: grid; gap: 16px 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 176px), 1fr)); border-bottom: 0; }
+.ps-rows.ai-cols > div { display: block; padding: 12px 0 0; }
+.ps-rows.ai-cols dt { margin-bottom: 5px; }
+.ps-heur > .ps-rows.ai-cols:last-child { margin-bottom: 0; }
+.ps-rows.ai-cols > .is-own { border-top: 2px solid var(--sh-accent); padding-top: 11px; }
+
+/* second line of a lead: larger rows, same measure family as the lead */
+.ps-rows.ai-notes { max-width: 780px; margin: 26px 0 0; font-size: 16px; }
+.ps-rows.ai-notes > div { padding: 14px 0; }
+.ps-rows.ai-notes dt { font-size: 18px; }
+.ai-notes__do { display: block; margin-top: 5px; }
+
+/* three AI-PM archetypes under the AIPDL lead */
+.ai-arch { margin: 30px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--sh-text); }
+.ai-arch b { color: var(--sh-strong); font-weight: 600; }
+
+/* one wide card with short cards beside it */
+.ps-grid.ai-grid3, .ps-grid.ai-grid2 { grid-template-columns: 1fr; }
+.ai-card--wide { grid-column: 1 / -1; }
+.ai-card--wide > .ps-heur__body, .ai-grid3 > .ps-heur > .ps-heur__body { max-width: 86ch; }
+@media (min-width: 480px) {
+  .ai-card--wide .ps-flow, .ps-rows.ai-cols--4 { grid-template-columns: repeat(2, 1fr); }
+  .ps-rows.ai-cols--4 > .is-wide { grid-column: span 2; }
+}
+@media (min-width: 820px) {
+  .ps-grid.ai-grid2 { grid-template-columns: repeat(2, 1fr); }
+  .ai-card--wide .ps-flow, .ps-rows.ai-cols--4 { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 920px) {
+  .ps-grid.ai-grid3 { grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; }
+}
+
+/* regulation dates */
+.ai-when { margin: 0 0 clamp(28px, 3.4vw, 40px); }
+.ai-when .ps-time { margin: 0; }
 </style>
 </head>
 <body>
@@ -207,7 +244,11 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Evals-as-QA · the AI-era QA discipline the PM owns</p>
         <h2 class="ps-h2" data-reveal>The eval suite IS the spec — vibe-checks don't survive production.</h2>
-        <p class="ps-lead ps-measure" data-reveal>"The model is good enough for this job" is a <b>bet</b>. Evals convert it to measured evidence and catch the day a prompt tweak or model swap silently breaks it. <b>Some swaps are the vendor's, not yours:</b> GA models get retired on notice from ~6 months down to none (point-in-time — check your vendor), and a retired ID may route to a successor with no error — so also run the golden set on a schedule, and roadmap the migration. Exception: hard known constraints (never names a competitor, valid JSON) you assert up front.</p>
+        <p class="ps-lead ps-measure" data-reveal>"The model is good enough for this job" is a <b>bet</b>. Evals convert it to measured evidence and catch the day a prompt tweak or model swap silently breaks it.</p>
+        <dl class="ps-rows ai-notes" data-reveal>
+          <div><dt>Some swaps are the vendor's, not yours</dt><dd>GA models get retired on notice from ~6 months down to none (point-in-time — check your vendor), and a retired ID may route to a successor with no error. <b class="ai-notes__do">So also run the golden set on a schedule, and roadmap the migration.</b></dd></div>
+          <div><dt>Exception</dt><dd>Hard known constraints (never names a competitor, valid JSON) you assert up front.</dd></div>
+        </dl>
       </div>
 
       <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Error analysis IS the job · ~60–80% of dev time goes to error analysis and evals (directional)</p>
@@ -234,14 +275,25 @@
         </div>
       </div>
 
-      <div class="ps-grid" data-stagger style="margin-top:34px;">
+      <div class="ps-grid ai-grid3" data-stagger style="margin-top:34px;">
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Golden set</h3><span class="ps-heur__src">canon</span></div>
           <p class="ps-heur__body">Small, curated, labeled inputs + pass/fail. <b>Add production failures as regression cases</b>; run costly never-failing ones less, unless critical.</p>
         </article>
-        <article class="ps-heur">
+        <article class="ps-heur ai-card--wide">
           <div class="ps-heur__top"><h3 class="ps-heur__name">LLM-as-judge — validate the judge</h3><span class="ps-heur__src">canon</span></div>
-          <p class="ps-heur__body"><b>Binary pass/fail + written critique, NOT 1–5 Likert</b> (adjacent points are noise). It has an error rate: build <b>one per failure mode</b>, hand-label 100–200 traces each (seek 30–50 passes and 30–50 failures in both dev and test), tune on dev, then report <b>TPR and TNR</b> once from an untouched test split. Set the pass bar by stakes before that run (no single fixed % is canonical); below it, rework it (prompt, model, small panel) and use a fresh test split, or keep humans on that check. Freeze its model version; re-validate when it or the prompt changes. Watch position / verbosity / self-preference bias.</p>
+          <p class="ps-heur__body"><b>Binary pass/fail + written critique, NOT 1–5 Likert</b> (adjacent points are noise). It has an error rate:</p>
+          <ol class="ps-flow">
+            <li><span class="ps-flow__t">Build one per failure mode</span></li>
+            <li><span class="ps-flow__t">Hand-label 100–200 traces each</span>Seek 30–50 passes and 30–50 failures in both dev and test.</li>
+            <li><span class="ps-flow__t">Tune on dev</span></li>
+            <li><span class="ps-flow__t">Then report TPR and TNR once</span>From an untouched test split.</li>
+          </ol>
+          <dl class="ps-rows ai-cols ai-cols--4">
+            <div class="is-wide"><dt>Set the pass bar by stakes before that run</dt><dd>No single fixed % is canonical. Below it, <b>rework it</b> (prompt, model, small panel) and use a fresh test split, or <b>keep humans on that check</b>.</dd></div>
+            <div><dt>Freeze its model version</dt><dd>Re-validate when it or the prompt changes.</dd></div>
+            <div><dt>Watch</dt><dd>position / verbosity / self-preference bias.</dd></div>
+          </dl>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Offline vs online</h3><span class="ps-heur__src">EDDOps</span></div>
@@ -313,7 +365,13 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>AIPDL · Nika (O'Reilly 2025)</p>
         <h2 class="ps-h2" data-reveal>A six-stage lifecycle, plus our addition: deployment ≠ completion.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Models drift, inputs shift, failures surface only in production — so run <b>monitor &amp; iterate as a stage, not an afterthought</b>. Three AI-PM archetypes (Nika &amp; Granados, Wiley 2025): <b>AI-Experiences</b> (user-facing AI features) · <b>AI-Builder</b> (the underlying models and systems) · <b>AI-Enhanced</b> (uses AI to do PM work, whatever the product).</p>
+        <p class="ps-lead ps-measure" data-reveal>Models drift, inputs shift, failures surface only in production — so run <b>monitor &amp; iterate as a stage, not an afterthought</b>.</p>
+        <p class="ai-arch" data-reveal><b>Three AI-PM archetypes</b> (Nika &amp; Granados, Wiley 2025):</p>
+        <dl class="ps-rows ai-cols" data-reveal>
+          <div><dt>AI-Experiences</dt><dd>User-facing AI features</dd></div>
+          <div><dt>AI-Builder</dt><dd>The underlying models and systems</dd></div>
+          <div><dt>AI-Enhanced</dt><dd>Uses AI to do PM work, whatever the product</dd></div>
+        </dl>
       </div>
 
       <div class="ai-timeline" data-stagger="left">
@@ -326,10 +384,16 @@
         <div class="ai-tl ai-tl--monitor"><span class="ai-tl__n">+ ours</span><p class="ai-tl__t">Monitor &amp; iterate</p></div>
       </div>
 
-      <div class="ps-grid" data-stagger style="margin-top:34px;">
-        <article class="ps-heur">
+      <div class="ps-grid ai-grid2" data-stagger style="margin-top:34px;">
+        <article class="ps-heur ai-card--wide">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Model-Capability is its own bet</h3><span class="ps-heur__src">D/V/F</span></div>
-          <p class="ps-heur__body">AI-adapted Desirability / Viability / Feasibility (base = IDEO / Tim Brown). Add <b>Model-Capability</b> as its own bet, not a part of Feasibility; test the riskiest first, and if unclear use the §Discovery order. <b>Desirability:</b> do users want AI <em>in this job</em> (not novelty)? <b>Model-Capability:</b> does the model clear the quality bar (set by the customer's Job to Be Done) on a golden set, <em>before</em> you commit design? <b>Viability:</b> does margin survive token cost at scale? <b>Feasibility:</b> can we integrate it?</p>
+          <p class="ps-heur__body">AI-adapted Desirability / Viability / Feasibility (base = IDEO / Tim Brown). Add <b>Model-Capability</b> as its own bet, not a part of Feasibility; test the riskiest first, and if unclear use the §Discovery order.</p>
+          <dl class="ps-rows ai-cols ai-cols--4">
+            <div><dt>Desirability</dt><dd>Do users want AI <em>in this job</em> (not novelty)?</dd></div>
+            <div class="is-own"><dt>Model-Capability</dt><dd>Does the model clear the quality bar (set by the customer's Job to Be Done) on a golden set, <em>before</em> you commit design?</dd></div>
+            <div><dt>Viability</dt><dd>Does margin survive token cost at scale?</dd></div>
+            <div><dt>Feasibility</dt><dd>Can we integrate it?</dd></div>
+          </dl>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Quality ceiling across versions</h3><span class="ps-heur__src">lifecycle</span></div>
@@ -351,6 +415,14 @@
         <h2 class="ps-h2" data-reveal>Classify the use case and your role at discovery.</h2>
         <p class="ps-lead ps-measure" data-reveal><b>Not legal advice;</b> check scope and exceptions with counsel. The two US laws cover automated decisions on lending, hiring, housing, education or health care, from <b>1 Jan 2027</b>.</p>
       </div>
+      <figure class="ai-when" data-viz data-reveal aria-label="Timeline of the AI rules: what already applies, then the duties that start on 1 Jan 2027, 2 Dec 2027 and 2 Aug 2028">
+        <ol class="ps-time">
+          <li class="is-now"><span class="ps-time__when">Already applies</span><p><b>EU:</b> Art. 50.<br><b>California:</b> risk assessment before new processing.</p></li>
+          <li><span class="ps-time__when">1 Jan 2027</span><p><b>California ADMT, Colorado SB 26-189:</b> automated decisions on lending, hiring, housing, education or health care.</p></li>
+          <li><span class="ps-time__when">2 Dec 2027</span><p><b>EU high-risk duties:</b> Annex III uses (hiring, credit scoring…).</p></li>
+          <li><span class="ps-time__when">2 Aug 2028</span><p><b>EU high-risk duties:</b> AI that is, or is a safety component of, a product needing third-party assessment.</p></li>
+        </ol>
+      </figure>
       <div class="ps-grid" data-stagger>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">EU AI Act</h3><span class="ps-heur__src">EU</span></div>

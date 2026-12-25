@@ -163,6 +163,9 @@
   .pe-stage__b b { color:var(--on-dark); }
   .pe-stage--widen { border-color:rgba(47,111,94,.5); background:rgba(47,111,94,.08); }
 
+  /* what to do with the table: three steps, then how to read 100% */
+  .pe-next { margin:30px 0 22px; }
+
   .pe-illus { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase;
     color:var(--accent-deep); border:1px dashed rgba(124,58,237,.5); border-radius:30px; padding:3px 9px; }
   .ps-band--dark .pe-illus { color:var(--accent-on-dark); border-color:rgba(167,139,250,.5); }
@@ -366,7 +369,15 @@
         </table>
       </div>
 
-      <p style="max-width:64ch;margin:16px auto 0;font-size:14.5px;line-height:1.6;color:var(--ink-600);" data-reveal><b>Fix the prompt first</b> — if it never asked for brevity, the <b>23 over-length</b> cases are a spec gap, not an eval gap; keep a cheap word-count assert to hold the fix. Build evaluators for the failures that <b>hurt</b> and survive the prompt fix. The <b>14 hallucinated numbers</b> are the real spec — that's the <b>MVQ do-not-ship line</b>. Then 10–20 fresh traces/week catch drift and new modes. <b>100% pass on new cases = system not challenged</b>; regression checks should sit near 100%.</p>
+      <ol class="ps-flow pe-next" data-reveal>
+        <li><span class="ps-flow__t">Fix the prompt first</span>if it never asked for brevity, the <b>23 over-length</b> cases are a spec gap, not an eval gap; keep a cheap word-count assert to hold the fix.</li>
+        <li><span class="ps-flow__t">Build evaluators</span>for the failures that <b>hurt</b> and survive the prompt fix. The <b>14 hallucinated numbers</b> are the real spec — that's the <b>MVQ do-not-ship line</b>.</li>
+        <li><span class="ps-flow__t">Then 10–20 fresh traces/week</span>catch drift and new modes.</li>
+      </ol>
+      <div class="ps-pair" data-reveal>
+        <div class="ps-pair__side ps-pair__side--no"><p class="ps-pair__t">100% pass on new cases</p><p>= system not challenged</p></div>
+        <div class="ps-pair__side ps-pair__side--yes"><p class="ps-pair__t">Regression checks</p><p>should sit near 100%.</p></div>
+      </div>
     </div>
   </section>
 

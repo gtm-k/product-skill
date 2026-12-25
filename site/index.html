@@ -112,15 +112,15 @@
   @media (prefers-reduced-motion: reduce) { .hm-cue__chev { animation: none; } }
 
   /* ---- Before / after ---- */
-  .hm-ba { margin-top: clamp(44px, 6vw, 72px); }
+  .hm-ba { margin-top: clamp(44px, 4.4vw, 56px); }
   .hm-ba__label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-55); margin: 0 0 16px; }
   .hm-ask {
     border: 1px solid var(--hair-dark); border-radius: 8px; padding: 18px 22px; margin: 0 0 20px;
     font-size: clamp(16px, 1.8vw, 18px); line-height: 1.5; color: var(--on-dark);
   }
   .hm-ask__tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--accent-on-dark); margin-right: 10px; }
-  .hm-ba__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  @media (max-width: 760px) { .hm-ba__grid { grid-template-columns: 1fr; gap: 16px; } }
+  .hm-ba__grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; }
+  @media (max-width: 860px) { .hm-ba__grid { grid-template-columns: 1fr; gap: 16px; } }
   .hm-panel { border-radius: 8px; padding: 24px 26px; }
   .hm-panel--plain { background: rgba(240,235,224,.04); border: 1px solid var(--hair-dark); }
   .hm-panel--skill { background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.5); }
@@ -130,10 +130,31 @@
   .hm-panel p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; }
   .hm-panel p:last-child { margin-bottom: 0; }
   .hm-panel--plain .hm-say { color: var(--on-dark-70); }
-  .hm-panel--plain .hm-verdict { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--on-dark-55); margin-top: 14px; }
+  .hm-panel--plain { display: flex; flex-direction: column; }
+  .hm-panel--plain .hm-verdict { list-style: none; margin: auto 0 0; padding: 12px 0 0; border-top: 1px solid var(--hair-dark); font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.4; color: var(--on-dark-70); }
+  .hm-verdict li { position: relative; padding: 3px 0 3px 22px; }
+  .hm-verdict li::before { content: "×"; content: "×" / ""; position: absolute; left: 2px; font-family: var(--mono); font-style: normal; color: var(--on-dark-55); }
   .hm-panel--skill p { color: var(--on-dark); }
   .hm-panel--skill b { color: var(--accent-on-dark); }
   .hm-panel--skill em { font-style: italic; color: var(--on-dark); }
+  /* the answer as three decisions: what to do, then why or until when */
+  .hm-panel--skill .hm-calls { margin: 0 0 12px; font-size: 15px; color: var(--on-dark); border-bottom: 0; }
+  .hm-calls > div { grid-template-columns: 164px 1fr; gap: 2px 20px; padding: 7px 0; }
+  .hm-calls dt { font-size: 18px; color: var(--accent-on-dark); }
+  .hm-calls > .hm-calls__go { padding: 10px 0; }
+  .hm-calls > .hm-calls__go dt { grid-row: span 2; align-self: start; font-size: 21px; font-weight: 600; line-height: 1.2; color: var(--on-dark); }
+  .hm-k { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 4px; border: 1px solid var(--accent-on-dark); font-family: var(--mono); font-size: 12.5px; line-height: 1; color: var(--on-dark); vertical-align: 2px; }
+  .hm-calls__go .hm-k { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hm-panel--skill .hm-conf { font-size: 14px; }
+  .hm-conf .hm-fork { white-space: nowrap; }
+  @media (max-width: 560px) {
+    .hm-panel { padding: 20px; }
+    .hm-panel--skill .hm-calls { font-size: 14.5px; }
+    .hm-calls > div { display: block; }
+    .hm-calls > div:not(.hm-calls__go) > * { display: inline; margin-right: 4px; }
+    .hm-calls > .hm-calls__go dt { margin-bottom: 3px; }
+    .hm-verdict li { padding-top: 1px; padding-bottom: 1px; }
+  }
   .hm-panel--skill .hm-flag { border-top: 1px solid var(--hair-dark); padding-top: 12px; font-size: 14px; color: var(--on-dark-70); }
   .hm-panel--skill .hm-flag b { color: var(--accent-on-dark); }
   .hm-ba__note { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--on-dark-55); margin: 16px 0 0; }
@@ -270,12 +291,31 @@
           <div class="hm-panel hm-panel--plain">
             <p class="hm-panel__cap">Plain AI</p>
             <p class="hm-say">“It depends on impact and effort. You could try a framework like RICE or MoSCoW. Gather stakeholder input, weigh each feature against your goals, balance quick wins against strategic bets…”</p>
-            <p class="hm-verdict">Lists options. Hands the work back to you. No recommendation, no opinion.</p>
+            <ul class="hm-verdict">
+              <li>Lists options.</li>
+              <li>Hands the work back to you.</li>
+              <li>No recommendation, no opinion.</li>
+            </ul>
           </div>
           <div class="hm-panel hm-panel--skill">
             <p class="hm-panel__cap">AI + product-skill</p>
             <p><b>Don't RICE this</b> — two of the five wait on C, and RICE scores every item as if it stood alone. Ask what waiting costs instead.</p>
-            <p><b>Ship A and C next quarter.</b> A because it is quick and every week without it costs you. C because D and E can't start until it ships. <b>Defer B</b> until you have evidence for it, and <b>re-rank D + E</b> once C is out. <em>Confidence: MODERATE — one comparison decides which goes first: does holding D and E back while you build A cost more than holding A back while you build C? If yes, C first. If no, A first.</em></p>
+            <dl class="ps-rows hm-calls">
+              <div class="hm-calls__go">
+                <dt>Ship <span class="hm-k">A</span> and <span class="hm-k">C</span> next quarter.</dt>
+                <dd><b>A</b> because it is quick and every week without it costs you.</dd>
+                <dd><b>C</b> because D and E can't start until it ships.</dd>
+              </div>
+              <div>
+                <dt>Defer <span class="hm-k">B</span></dt>
+                <dd>until you have evidence for it.</dd>
+              </div>
+              <div>
+                <dt>re-rank <span class="hm-k">D</span> + <span class="hm-k">E</span></dt>
+                <dd>once C is out.</dd>
+              </div>
+            </dl>
+            <p class="hm-conf"><b>Confidence: MODERATE</b> — one comparison decides which goes first: does holding D and E back while you build A cost more than holding A back while you build C? <span class="hm-fork">If yes, <b>C first.</b></span> <span class="hm-fork">If no, <b>A first.</b></span></p>
             <p class="hm-flag">⚠ <b>Blind-spot check:</b> this assumes B can wait. If B is your enterprise bet, a one-quarter view will under-rank it every time. Flag it to leadership as a strategic call, separate from the ranking.</p>
           </div>
         </div>

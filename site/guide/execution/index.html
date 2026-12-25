@@ -72,6 +72,15 @@
 .pg-exec-lane__name { font-family: var(--serif); font-size: 19px; color: var(--ink-800); }
 .pg-exec-lane__pct { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--accent); }
 .pg-exec-lane__body { font-size: 14px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+/* Dual-track callout: the AI-era parallel and its boundary, as two labelled rows */
+.pg-exec-parallel { margin: 16px 0 0; border-bottom: 0; --sh-line: rgba(124,58,237,.24); }
+.pg-exec-parallel > div { padding: 14px 0; }
+.pg-exec-parallel > div:last-child { border-top: 0; padding: 4px 0 0; align-items: start; }
+.pg-exec-parallel > div:last-child dt { padding-top: 13px; }
+.pg-exec-parallel .ps-chip { margin-top: 8px; }
+.pg-exec-parallel .ps-flow { margin: 2px 0 0; }
+.pg-exec-parallel .ps-flow__t::first-letter { text-transform: uppercase; }
+@media (min-width: 861px) { .pg-exec-parallel > div { grid-template-columns: 150px 1fr; } }
 .pg-exec-track__feed { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-400); text-align: center; margin: 0; }
 
 @media (max-width: 860px) {
@@ -234,7 +243,23 @@
         <span class="ps-trap__icon" aria-hidden="true">!</span>
         <div>
           <p class="ps-trap__label">If discovery keeps losing to delivery urgency</p>
-          <p class="ps-trap__body">That's a <b>leadership problem</b>, not time-management. <b>AI-era parallel:</b> the 5-day Proto-Cycle + Shipyard 6-function concurrency (the Udezues, <em>Building Rocketships</em> 2025) — prototype-as-requirements, ship-to-learn in days not sprints. <span class="ps-chip ps-chip--directional" style="vertical-align:middle;">Hedged 2025 · cadence illustrative</span> <b>Boundary:</b> a validated prototype leads the spec; the PRD adds use cases + non-functional requirements; production needs a real build (Cagan/SVPG, 2026).</p>
+          <p class="ps-trap__body">That's a <b>leadership problem</b>, not time-management.</p>
+          <dl class="ps-rows pg-exec-parallel">
+            <div>
+              <dt>AI-era parallel</dt>
+              <dd>the <b>5-day Proto-Cycle</b> + <b>Shipyard 6-function concurrency</b> (the Udezues, <em>Building Rocketships</em> 2025) — prototype-as-requirements, ship-to-learn in days not sprints.<br><span class="ps-chip ps-chip--directional">Hedged 2025 · cadence illustrative</span></dd>
+            </div>
+            <div>
+              <dt>Boundary</dt>
+              <dd>
+                <ol class="ps-flow">
+                  <li><span class="ps-flow__t">a validated prototype</span>leads the spec</li>
+                  <li><span class="ps-flow__t">the PRD</span>adds use cases + non-functional requirements</li>
+                  <li><span class="ps-flow__t">production</span>needs a real build (Cagan/SVPG, 2026).</li>
+                </ol>
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
     </div>

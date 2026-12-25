@@ -232,7 +232,13 @@
           </div>
           <p class="ps-sector__tag">DevEx · contract stability</p>
           <ul class="ps-checklist">
-            <li>DevEx and <b>API / contract stability</b> — breaking changes are forever. When agents are the caller, tool names, descriptions and error text are part of the contract: a copy edit can be a breaking change, so regression-test it on a golden prompt set, including prompts that should not trigger the tool</li>
+            <li>DevEx and <b>API / contract stability</b> — breaking changes are forever.
+              <div class="ps-reg" style="--disc-calibration:#7c3aed;background:rgba(124,58,237,.07);margin:10px 0 4px -22px;">
+                <p class="ps-reg__label" style="color:#5b23b8;">When agents are the caller</p>
+                <p><b>Tool names, descriptions and error text</b> are part of the contract:</p>
+                <p>A copy edit can be a breaking change, so <b>regression-test it</b> on a golden prompt set, including prompts that should not trigger the tool</p>
+              </div>
+            </li>
             <li>Ecosystem health; docs-as-product</li>
             <li>Partner economics</li>
           </ul>

@@ -64,6 +64,9 @@
   .rf-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: rgba(124,58,237,.5); }
   .rf-card__name { font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.2; margin: 0 0 5px; }
   .rf-card__desc { font-size: 13px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+  .rf-card__list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 5px; font-size: 13px; line-height: 1.5; color: var(--ink-600); }
+  .rf-card__list li { position: relative; padding-left: 15px; }
+  .rf-card__list li::before { content: ""; position: absolute; left: 1px; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
   .rf-empty { font-size: 15px; line-height: 1.6; color: var(--ink-600); margin: 30px 0; }
 
   /* ---- Static (no-JS) directory ---- */
@@ -611,6 +614,18 @@
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
+  // A one-liner of more than 45 words that is written "lead: a; b; c" shows as a
+  // lead and a list. All others stay one paragraph.
+  function describe(text) {
+    var cut = text.indexOf(": "), parts = cut > 0 ? text.slice(cut + 2).replace(/\.$/, "").split("; ") : [];
+    if (parts.length < 3 || text.split(/\s+/).length <= 45) return el("p", "rf-card__desc", text);
+    var box = el("div", "rf-card__parts"), list = el("ul", "rf-card__list");
+    box.appendChild(el("p", "rf-card__desc", text.slice(0, cut + 1)));
+    parts.forEach(function (p) { list.appendChild(el("li", "", p)); });
+    box.appendChild(list);
+    return box;
+  }
+
   function present() {
     var t = term.trim().toLowerCase();
     var shown = DATA.filter(function (e) {
@@ -640,7 +655,7 @@
       inArea.forEach(function (e) {
         var card = el("a", "rf-card"); card.setAttribute("href", e.href);
         card.appendChild(el("p", "rf-card__name", e.name));
-        if (e.oneliner) card.appendChild(el("p", "rf-card__desc", e.oneliner));
+        if (e.oneliner) card.appendChild(describe(e.oneliner));
         grid.appendChild(card);
       });
       group.appendChild(grid);

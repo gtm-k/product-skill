@@ -141,6 +141,27 @@
   .ps-band--dark .ps4-mini__t { color: var(--on-dark); }
   .ps4-mini p { font-size: 12px; line-height: 1.45; color: var(--ink-600); margin: 0; }
   .ps-band--dark .ps4-mini p { color: var(--on-dark-70); }
+  .ps4-mini dd { font-size: 12px; line-height: 1.45; color: var(--ink-600); margin: 0; }
+  .ps4-steps--4 { grid-template-columns: repeat(4, 1fr); margin: 4px 0 14px; }
+  @media (max-width: 760px) { .ps4-steps--4 { grid-template-columns: repeat(2, 1fr); } }
+
+  /* openness continuum: each stop is taller than the one before */
+  .ps4-scale { list-style: none; margin: 4px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .ps4-scale li { display: grid; grid-template-rows: 34px auto auto; align-content: start; justify-items: start; font-size: 12px; line-height: 1.35; color: var(--ink-600); }
+  .ps4-scale li::before { content: ""; align-self: end; width: 100%; height: 8px; margin-bottom: 8px; background: rgba(124,58,237,.32); border-radius: 3px 3px 0 0; }
+  .ps4-scale li:nth-child(2)::before { height: 17px; background: rgba(124,58,237,.6); }
+  .ps4-scale li:nth-child(3)::before { height: 26px; background: var(--accent); }
+  .ps4-scale b { font-family: var(--serif); font-weight: 500; font-size: 16.5px; line-height: 1.2; }
+
+  /* named principles as chips */
+  .ps4-block .ps-rows, .ps4-block .ps-pair { font-size: 14px; }
+  @media (min-width: 900px) { .ps4-block .ps-rows > div { grid-template-columns: 230px 1fr; } }
+  .ps4-chips { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ps4-chips li, .ps4-chip { font-size: 12.5px; line-height: 1.35; color: var(--ink-800); background: rgba(124,58,237,.07); border: 1px solid rgba(124,58,237,.28); border-radius: 5px; padding: 3px 8px; }
+  .ps4-chip { padding: 1px 7px; }
+  .ps4-clash { white-space: nowrap; }
+  .ps4-block .ps-pair__side { display: flex; flex-direction: column; }
+  .ps4-block .ps-pair__side > p:last-child { margin-top: auto; }
 
   @media (max-width: 640px) {
     .ps4-block { padding: 20px 18px; }
@@ -578,7 +599,20 @@
           <p class="ps4-block__src">Eisenmann/Parker/Van Alstyne SMJ 2011 + HBR 2006 · Gawer 2014</p>
           <h3 class="ps4-block__name">Envelopment &amp; openness — the threat DHM misses, and the governance lever</h3>
           <p><b>Envelopment.</b> You can nail pricing, win winner-take-all, and still be killed by an <em>adjacent</em> platform that shares your user base and <b>bundles your function into its own at no extra price</b>. Microsoft bundled streaming into Windows/NT and enveloped RealNetworks; mobile phones swallowed cameras, music players, wallets. Three defenses: <b>switch your money side / change the model</b> (Real launched Rhapsody — now <em>charges</em> the consumers it used to subsidize) · <b>find a "bigger brother"</b> (ally with a platform that can counter-attack) · <b>sue</b> (Real extracted a <b>$761M settlement</b> from Microsoft in 2005).</p>
-          <p class="ps4-note"><b>Openness is the governance lever (Gawer).</b> Openness rises along a continuum: <b>internal (closed) → supply-chain → industry/ecosystem (open APIs)</b>. A complementor is an innovator/supplier, not a consumer — so how open your interfaces are sets their incentive to build on you. More open = more external innovation — but an <b>inverted-U</b>: in handheld computing, new-device development peaked at intermediate licensing access (Boudreau 2010; cause unproven). Maybe <em>crowding out</em>: look-alike apps cut the incentive to innovate, differentiated ones can raise it (Boudreau 2012). And openness invites <b>role-shift</b> — a complementor that grows can turn competitor (Netscape→Microsoft). Tune openness to maximize ecosystem innovation you can still govern and capture. [Boudreau inverted-U: MODERATE] — see the hero curve.</p>
+          <div class="ps4-note">
+            <p><b>Openness is the governance lever (Gawer).</b> Openness rises along a continuum:</p>
+            <ol class="ps4-scale">
+              <li><b>internal</b> <span>(closed)</span></li>
+              <li><b>supply-chain</b></li>
+              <li><b>industry/<wbr>ecosystem</b> <span>(open APIs)</span></li>
+            </ol>
+            <p>A complementor is an innovator/supplier, not a consumer — so how open your interfaces are sets their incentive to build on you. <b>More open = more external innovation</b> — but:</p>
+            <dl class="ps-rows">
+              <div><dt>An inverted-U</dt><dd><p>in handheld computing, new-device development peaked at intermediate licensing access (Boudreau 2010; cause unproven).</p><p>Maybe <b>crowding out</b>: look-alike apps cut the incentive to innovate, differentiated ones can raise it (Boudreau 2012).</p></dd></div>
+              <div><dt>And openness invites role-shift</dt><dd>a complementor that grows can turn competitor (Netscape→Microsoft).</dd></div>
+            </dl>
+            <p><b>Tune openness</b> to maximize ecosystem innovation you can still govern and capture. [Boudreau inverted-U: MODERATE] — see the hero curve.</p>
+          </div>
         </article>
 
         <!-- §12 cold-start -->
@@ -715,7 +749,27 @@
           <p class="ps4-block__src">Fricke &amp; Schulz 2005 · Suh, de Weck &amp; Chang 2007</p>
           <h3 class="ps4-block__name">Design for changeability &amp; flexible platforms — price it as a real option</h3>
           <p>Platforming cost-optimizes <em>predetermined</em> variants; design-for-changeability architects for <b>foreseen AND unforeseen change</b>. The old default — front-load to prevent change because each later phase is ~<b>10× costlier ("Rule of Ten")</b> — fails in fast markets; build the <em>right amount</em> of change-ability in on purpose.</p>
-          <p><b>Name the aspect (Fricke &amp; Schulz)</b> — separated by who acts and how fast: <b>Robustness</b> (delivers unchanged — nobody acts) · <b>Adaptability</b> (self-adjusts) · <b>Flexibility</b> (changed easily by an external actor) · <b>Agility</b> (changed rapidly). Nine enabling principles: <b>3 basic</b> (ideality/simplicity, independence, modularity/encapsulation) serve all four; <b>6 extending</b> (integrability, autonomy, scalability, nonhierarchical integration, decentralization, redundancy) serve only some. They <b>conflict</b> — <em>independence ✗ redundancy</em> (Ariane 501: identical redundant controllers failed the same way at once) — so surface the harmful pairs up front.</p>
+          <p><b>Name the aspect (Fricke &amp; Schulz)</b> — separated by who acts and how fast:</p>
+          <dl class="ps4-steps ps4-steps--4">
+            <div class="ps4-mini"><dt class="ps4-mini__t">Robustness</dt><dd>delivers unchanged — nobody acts</dd></div>
+            <div class="ps4-mini"><dt class="ps4-mini__t">Adaptability</dt><dd>self-adjusts</dd></div>
+            <div class="ps4-mini"><dt class="ps4-mini__t">Flexibility</dt><dd>changed easily by an external actor</dd></div>
+            <div class="ps4-mini"><dt class="ps4-mini__t">Agility</dt><dd>changed rapidly</dd></div>
+          </dl>
+          <p><b>Nine enabling principles:</b></p>
+          <div class="ps-pair">
+            <div class="ps-pair__side">
+              <p class="ps-pair__t">3 basic</p>
+              <ul class="ps4-chips"><li>ideality/simplicity</li><li>independence</li><li>modularity/<wbr>encapsulation</li></ul>
+              <p>serve <b>all four</b></p>
+            </div>
+            <div class="ps-pair__side">
+              <p class="ps-pair__t">6 extending</p>
+              <ul class="ps4-chips"><li>integrability</li><li>autonomy</li><li>scalability</li><li>nonhierarchical integration</li><li>decentralization</li><li>redundancy</li></ul>
+              <p>serve <b>only some</b></p>
+            </div>
+          </div>
+          <p>They <b>conflict</b> — <span class="ps4-clash"><span class="ps4-chip">independence</span> ✗ <span class="ps4-chip">redundancy</span></span> (Ariane 501: identical redundant controllers failed the same way at once) — so surface the harmful pairs up front.</p>
           <p class="ps4-note"><b>Size the window — neither max nor min is optimal.</b> Upfront cost-of-changeability trades against lifecycle cost-of-changes; total is <b>U-shaped</b>, minimized in a "window of opportunity" set by market velocity and technology half-life. Skip changeability for short-life expedient systems, highly-precedented systems in slow markets, things insensitive to change over time, or ultra-high-performance markets with no performance-loss allowable.</p>
           <details class="ps4-more">
             <summary>Value flexibility as a real option (CPI) &amp; the body-in-white case</summary>

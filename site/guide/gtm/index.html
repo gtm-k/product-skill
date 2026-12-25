@@ -59,6 +59,25 @@
 .gt-phase__wk { font-family: var(--serif); font-size: 20px; color: var(--ink-800); margin: 0 0 8px; }
 .gt-phase__b { font-size: 13px; line-height: 1.5; color: var(--ink-600); margin: 0; }
 @media (max-width: 720px) { .gt-phases { grid-template-columns: 1fr; } }
+
+/* JOLT: two stalls, each stall -> its play */
+.gt-stalls { display: grid; gap: 12px; }
+.ps-trap p.gt-stalls__lead { font-family: var(--serif); font-size: 19px; line-height: 1.25; color: var(--ink-800); margin: 16px 0 10px; }
+.gt-stalls .ps-tf__split { grid-template-columns: minmax(0, 2fr) auto minmax(0, 3fr); }
+.gt-stalls .ps-tf__text { font-size: 14.5px; }
+.gt-stalls .ps-tf__text b { color: var(--ink-800); font-weight: 600; }
+.gt-share { display: block; height: 10px; max-width: 260px; margin: 10px 0 6px; }
+.gt-jolt { list-style: none; margin: 8px 0 10px; padding: 0; display: grid; gap: 4px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); font-size: 14.5px; line-height: 1.5; color: var(--ink-600); }
+.gt-jolt b { font-family: var(--serif); font-size: 21px; line-height: 1; font-weight: 600; text-transform: uppercase; color: var(--fix); }
+@media (max-width: 860px) { .gt-stalls .ps-tf__split { grid-template-columns: 1fr; } }
+
+/* SOC 2 card: the tall card stands beside the two short ones */
+.gt-ai { --disc-calibration: var(--accent); background: rgba(124,58,237,.07); margin-top: 6px; }
+.gt-ai p:not(.ps-reg__label) { font-size: 14px; }
+@media (min-width: 760px) {
+  .ps-grid.gt-grid--tall { grid-template-columns: 1fr 1fr; }
+  .gt-grid--tall > :nth-child(2) { grid-row: span 2; }
+}
 </style>
 </head>
 <body>
@@ -209,7 +228,7 @@
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Test</p><p class="ps-tf__text">Swap your name for a competitor's — does the statement still read true?</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fail</p><p class="ps-tf__text">If it still reads true, it <b>isn't differentiated</b> — go back and re-derive, don't patch the words.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Fail</p><p class="ps-tf__text">If it still reads true, it <b>isn't differentiated</b> — go back and re-derive, don't patch the words.</p></div>
           </div>
         </article>
         <article class="ps-tf">
@@ -226,7 +245,39 @@
         <span class="ps-trap__icon" aria-hidden="true" style="background:var(--tell);">!</span>
         <div>
           <p class="ps-trap__label" style="color:var(--tell);">Attribution warning · JOLT ≠ Dunford</p>
-          <p class="ps-trap__body">"40–60% of B2B deals end in no-decision" is the <b>JOLT Effect — Dixon &amp; McKenna, not Dunford.</b> Two stalls, opposite plays: <b>status-quo preference</b> (sees no need) → raise the cost of inaction; <b>indecision / FOMU</b> (wants it, fears messing up; ~56% of these losses in their study) → lower the fear of buying: <b>j</b>udge the indecision, <b>o</b>ffer a recommendation, <b>l</b>imit the exploration, <b>t</b>ake risk off the table; more urgency backfires.</p>
+          <p class="ps-trap__body">"40–60% of B2B deals end in no-decision" is the <b>JOLT Effect — Dixon &amp; McKenna, not Dunford.</b></p>
+          <p class="gt-stalls__lead">Two stalls, opposite plays:</p>
+          <div class="gt-stalls">
+            <div class="ps-tf">
+              <p class="ps-tf__name">Status-quo preference</p>
+              <div class="ps-tf__split">
+                <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__text">Sees no need</p></div>
+                <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
+                <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__text"><b>Raise the cost of inaction</b></p></div>
+              </div>
+            </div>
+            <div class="ps-tf">
+              <p class="ps-tf__name">Indecision / FOMU</p>
+              <div class="ps-tf__split">
+                <div class="ps-tf__cell ps-tf__cell--tell">
+                  <p class="ps-tf__text">Wants it, fears messing up</p>
+                  <span class="ps-bars__track gt-share" data-viz role="img" aria-label="Bar filled to ~56%"><span class="ps-bars__fill ps-bars__fill--no" style="--v:56%"></span></span>
+                  <p class="ps-tf__text"><b>~56%</b> of these losses in their study</p>
+                </div>
+                <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
+                <div class="ps-tf__cell ps-tf__cell--fix">
+                  <p class="ps-tf__text"><b>Lower the fear of buying:</b></p>
+                  <ul class="gt-jolt">
+                    <li><b>j</b>udge the indecision</li>
+                    <li><b>o</b>ffer a recommendation</li>
+                    <li><b>l</b>imit the exploration</li>
+                    <li><b>t</b>ake risk off the table</li>
+                  </ul>
+                  <p class="ps-tf__text">More urgency backfires.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -329,14 +380,20 @@
         For <span class="gt-slot">[target]</span> who <span class="gt-slot">[need]</span>, <span class="gt-slot">[product]</span> is a <span class="gt-slot">[category]</span> that <span class="gt-slot">[benefit]</span>. Unlike <span class="gt-slot">[primary alternative]</span>, our product <span class="gt-slot">[differentiation]</span>.
       </div>
 
-      <div class="ps-grid" data-stagger style="margin-top:34px;">
+      <div class="ps-grid gt-grid--tall" data-stagger style="margin-top:34px;">
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Customer-committed roadmap</h3><span class="ps-heur__src">gate</span></div>
           <p class="ps-heur__body">When sales promises a feature to close a deal, gate on <b>(1) strategy fit, (2) how many other customers need it, (3) true cost incl. maintenance</b> — separate "customer-funded" builds from the roadmap.</p>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">SOC 2 = Opportunity-Enablement</h3><span class="ps-heur__src">WSJF</span></div>
-          <p class="ps-heur__body">Enterprise-readiness / security posture isn't just for the deal on the table — it's an <b>Opportunity-Enablement lever</b> that unblocks a whole future cohort. Weight it as <b>future revenue unlocked</b>, not one-off cost. <b>Shipping AI? SOC 2 doesn't answer the AI review</b> (data leakage, what an agent may access) — ask target buyers what they gate on (a questionnaire such as CSA AI-CAIQ, or ISO/IEC 42001) before paying for a certificate.</p>
+          <p class="ps-heur__body">Enterprise-readiness / security posture isn't just for the deal on the table — it's an <b>Opportunity-Enablement lever</b> that unblocks a whole future cohort.</p>
+          <p class="ps-heur__body">Weight it as <b>future revenue unlocked</b>, not one-off cost.</p>
+          <div class="ps-reg gt-ai">
+            <p class="ps-reg__label">Shipping AI?</p>
+            <p><b>SOC 2 doesn't answer the AI review</b> (data leakage, what an agent may access)</p>
+            <p><b>Ask target buyers what they gate on</b> (a questionnaire such as CSA AI-CAIQ, or ISO/IEC 42001) before paying for a certificate.</p>
+          </div>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Deal-breaker escalation</h3><span class="ps-heur__src">script</span></div>

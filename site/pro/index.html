@@ -123,6 +123,14 @@
     font-family: var(--mono); font-size: .92em; color: var(--accent-on-dark);
     background: rgba(124,58,237,.16); padding: 1px 6px; border-radius: 4px;
   }
+  .pi-rule__body > p { margin: 0; }
+  .pi-rule .ps-pair { margin: 14px 0 16px; font-size: 15.5px; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); color: var(--on-dark); }
+  .pi-rule .ps-pair__t { font-size: 18px; }
+  .pi-rule .ps-pair__t code { font-size: 14px; }
+  .pi-rule__do { margin: 0; padding: 0 0 0 18px; display: grid; gap: 8px; }
+  .pi-rule__do li::marker { color: var(--accent-on-dark); }
+  .pi-rule__do code { display: inline-block; font-size: 12.5px; margin-top: 4px; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .pi-rule .ps-pair { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .pi-rule, .pi-paste__cap { } .pi-rule { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -363,7 +371,23 @@
         <span class="pi-rule__mark" aria-hidden="true">!</span>
         <div>
           <p class="pi-rule__label">Rule (actor-observability — never fake depth)</p>
-          <p class="pi-rule__body">if a requested <code>Load PRO</code> block is <b>not</b> already in context, read <code>pro/&lt;module&gt;.md</code> only if you really have it as a bundled file. Otherwise do <b>NOT</b> improvise curated depth: reply with the link to copy it from — <code>https://github.com/gtm-k/product-skill/blob/<wbr>main/pro/&lt;module&gt;.md</code> — <b>and</b> offer a clearly <em>flagged lower-fidelity</em> answer from the base file. State which you're giving.</p>
+          <div class="pi-rule__body">
+            <p>if a requested <code>Load PRO</code> block is <b>not</b> already in context,</p>
+            <div class="ps-pair">
+              <div class="ps-pair__side ps-pair__side--yes">
+                <p class="ps-pair__t">read <code>pro/&lt;module&gt;.md</code></p>
+                <p>only if you really have it as a bundled file.</p>
+              </div>
+              <div class="ps-pair__side ps-pair__side--no">
+                <p class="ps-pair__t">Otherwise do <b>NOT</b> improvise curated depth:</p>
+                <ul class="pi-rule__do">
+                  <li>reply with the link to copy it from <code>https://github.com/gtm-k/product-skill/blob/<wbr>main/pro/&lt;module&gt;.md</code></li>
+                  <li><b>and</b> offer a clearly <em>flagged lower-fidelity</em> answer from the base file.</li>
+                </ul>
+              </div>
+            </div>
+            <p>State which you're giving.</p>
+          </div>
         </div>
       </div>
     </div>

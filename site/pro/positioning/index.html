@@ -163,6 +163,45 @@
   .pn-mech p { font-size:13px; line-height:1.5; color:var(--ink-600); margin:0; }
   .pn-mech p b { color:var(--ink-800); }
 
+  /* hero: what to settle first, then the ladder */
+  .pn-start { max-width:760px; margin:28px 0 0; font-size:clamp(15.5px,1.5vw,17px); line-height:1.55; }
+  .pn-start > div { grid-template-columns:172px 1fr; padding:14px 0; }
+  .pn-start dt { font-size:19px; }
+  .pn-start__after { margin-top:22px; font-size:clamp(16px,1.6vw,18px); max-width:62ch; }
+  .pn-start__ex { margin-top:12px; font-size:15px; max-width:none; }
+  @media (max-width:680px){ .pn-start > div { grid-template-columns:1fr; } }
+
+  /* worked swap-test: two rivals side by side */
+  .pn-swap__lead { margin:26px 0 0; font-size:16px; color:var(--ink-600); }
+  .pn-swap__lead b, .pn-swap__cad b { color:var(--ink-800); }
+  .pn-swap { margin:12px 0 0; font-size:14px; }
+  .pn-swap .ps-pair__side { padding:18px 20px; }
+  .pn-swap .ps-pair__t { font-size:18px; line-height:1.28; margin-bottom:10px; }
+  .pn-branch { margin:0; font-size:14px; border-bottom:0; }
+  .pn-branch > div { grid-template-columns:58px 1fr; gap:4px 12px; padding:8px 0; }
+  .pn-branch--wide > div { grid-template-columns:82px 1fr; }
+  .pn-branch > div:last-child { padding-bottom:0; }
+  .pn-swap__cad { max-width:64ch; margin:18px 0 0; font-size:14px; color:var(--ink-600); }
+
+  /* two stalls: their share, then the play for each */
+  .pn-gaugebox__t p { margin:0; }
+  .pn-gaugebox__t .pn-gaugebox__lead { font-family:var(--serif); font-size:clamp(19px,2.2vw,23px); line-height:1.2; color:var(--ink-800); margin-bottom:6px; }
+  .pn-gaugebox__lead b { font-weight:600; }
+  .pn-gaugebox__t .pn-gaugebox__src { font-size:13px; margin-top:6px; }
+  .pn-stalls { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:18px 34px; align-items:start; margin:0 0 26px; }
+  .pn-stalls p { font-size:14px; line-height:1.5; color:var(--ink-600); margin:0; }
+  .pn-stalls .ps-pair { margin:0 0 12px; }
+  .pn-stalls .ps-pair .ps-pair__t { font-size:17.5px; line-height:1.2; color:var(--ink-800); margin:0 0 8px; }
+  .pn-stalls .ps-bars { margin:14px 0 0; font-size:14px; }
+  @media (min-width:681px){ .pn-stalls .ps-bars__row { grid-template-columns:142px 1fr auto; } }
+  .pn-fill--quiet { background:var(--ink-400); }
+  .pn-side--quiet { border-left-color:var(--ink-400); }
+  .pn-stalls .pn-dial { position:relative; padding-left:32px; min-height:22px; }
+  .pn-dial::before { position:absolute; left:0; top:0; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-family:var(--mono); font-size:13px; line-height:1; background:var(--accent); color:#fff; }
+  .pn-dial--up::before { content:"↑"; content:"↑" / ""; background:var(--ink-400); }
+  .pn-dial--down::before { content:"↓"; content:"↓" / ""; }
+  @media (max-width:860px){ .pn-stalls { grid-template-columns:1fr; } }
+
   .pn-illus { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase;
     color:var(--accent-deep); border:1px dashed rgba(124,58,237,.5); border-radius:30px; padding:3px 9px; }
   .ps-band--dark .pn-illus { color:var(--accent-on-dark); border-color:rgba(167,139,250,.5); }
@@ -224,7 +263,12 @@
       </div>
       <p class="ps-eyebrow" data-reveal>PRO · Positioning &amp; GTM</p>
       <h1 class="ps-hero__oneliner" data-reveal>Default positioning is an accident of history — the job is to <em>choose</em> the frame that makes your value obvious.</h1>
-      <p class="ps-hero__sub" data-reveal>Before component 1, decide what you are positioning (product, suite or company) and for whom — in B2B, the deal champion who builds the shortlist and recommends it to the economic buyer (Dunford, 2nd ed.). Then derive the five components in sequence, each feeding the next. Reversing it — starting from the category you wish you were in — is how teams end up positioned against a market that doesn't want them. Worked here on a metrics product default-positioned as "yet another BI dashboard tool." <span class="pn-illus" style="margin-left:4px;">illustrative</span></p>
+      <dl class="ps-rows pn-start" data-reveal>
+        <div><dt>Before component 1</dt><dd>decide <b>what you are positioning</b> (product, suite or company) and <b>for whom</b> — in B2B, the deal champion who builds the shortlist and recommends it to the economic buyer (Dunford, 2nd ed.).</dd></div>
+        <div><dt>Then</dt><dd>derive the <b>five components in sequence</b>, each feeding the next.</dd></div>
+      </dl>
+      <p class="ps-hero__sub pn-start__after" data-reveal>Reversing it — starting from the category you wish you were in — is how teams end up positioned against a market that doesn't want them.</p>
+      <p class="ps-hero__sub pn-start__ex" data-reveal>Worked here on a metrics product default-positioned as "yet another BI dashboard tool." <span class="pn-illus" style="margin-left:4px;">illustrative</span></p>
 
       <div style="margin-top:22px;" data-reveal>
         <button class="pn-load" type="button" data-copy="Load PRO: positioning" aria-label="Copy the command: Load PRO positioning">
@@ -383,7 +427,23 @@
           </tbody>
         </table>
       </div>
-      <p style="max-width:64ch;margin:16px 0 0;font-size:14px;color:var(--ink-600);" data-reveal><b>Worked swap-test:</b> swap in the <em>closest</em> rival, not the easiest. "Tableau workbooks compile every metric from one code-reviewed source" reads <span class="pn-fail">false</span> for workbook-only deployments. For Looker, check whether the buyer already compiles every metric from one code-reviewed source. If yes, differentiation fails for that buyer: go back to step 2. If not, keep testing the claim (see §6). <b>Cadence:</b> re-run customer-mirror every quarter and after any major competitor launch — positioning rots silently as the market moves around you.</p>
+      <p class="pn-swap__lead" data-reveal><b>Worked swap-test:</b> swap in the <em>closest</em> rival, not the easiest.</p>
+      <div class="ps-pair pn-swap" data-reveal>
+        <div class="ps-pair__side">
+          <p class="ps-pair__t">"Tableau workbooks compile every metric from one code-reviewed source"</p>
+          <dl class="ps-rows pn-branch pn-branch--wide">
+            <div><dt>reads <span class="pn-fail">false</span></dt><dd>for workbook-only deployments.</dd></div>
+          </dl>
+        </div>
+        <div class="ps-pair__side">
+          <p class="ps-pair__t">For Looker, check whether the buyer already compiles every metric from one code-reviewed source.</p>
+          <dl class="ps-rows pn-branch">
+            <div><dt>If yes,</dt><dd>differentiation fails for that buyer: go back to step 2.</dd></div>
+            <div><dt>If not,</dt><dd>keep testing the claim (see §6).</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="pn-swap__cad" data-reveal><b>Cadence:</b> re-run customer-mirror every quarter and after any major competitor launch — positioning rots silently as the market moves around you.</p>
     </div>
   </section>
 
@@ -501,7 +561,35 @@
 
       <div class="pn-gaugebox" data-reveal style="margin-bottom:20px;">
         <span class="pn-gaugebox__v">40–60%</span>
-        <p class="pn-gaugebox__t">of B2B deals end in <b>no-decision</b>. The bigger enemy is the buyer's <b>FOMU (fear of messing up)</b>, not a competitor. <b>This is the JOLT Effect — Dixon &amp; McKenna, <em>The JOLT Effect</em> — NOT Dunford.</b> FOMU is a <em>separate</em> stall from status-quo preference (56% vs 44% of no-decision losses in their study). <b>Status quo</b> → dial <em>up</em> the cost of inaction. <b>Buyer agrees to change but won't commit</b> → dial <em>down</em> the fear of buying. The status-quo playbook backfires on that second buyer (their data).</p>
+        <div class="pn-gaugebox__t">
+          <p class="pn-gaugebox__lead">of B2B deals end in <b>no-decision</b>.</p>
+          <p>The bigger enemy is the buyer's <b>FOMU (fear of messing up)</b>, not a competitor.</p>
+          <p class="pn-gaugebox__src">This is the JOLT Effect — Dixon &amp; McKenna, <em>The JOLT Effect</em> — <b>NOT Dunford.</b></p>
+        </div>
+      </div>
+
+      <div class="pn-stalls" data-reveal>
+        <div class="pn-stalls__data">
+          <p>FOMU is a <em>separate</em> stall from status-quo preference (56% vs 44% of no-decision losses in their study).</p>
+          <figure class="ps-bars" data-viz>
+            <div class="ps-bars__row"><span>FOMU</span><span class="ps-bars__track" aria-hidden="true"><span class="ps-bars__fill" style="--v:56%"></span></span><span class="ps-bars__v">56%</span></div>
+            <div class="ps-bars__row"><span>status-quo preference</span><span class="ps-bars__track" aria-hidden="true"><span class="ps-bars__fill pn-fill--quiet" style="--v:44%"></span></span><span class="ps-bars__v">44%</span></div>
+            <figcaption>of no-decision losses in their study</figcaption>
+          </figure>
+        </div>
+        <div class="pn-stalls__play">
+          <div class="ps-pair">
+            <div class="ps-pair__side pn-side--quiet">
+              <p class="ps-pair__t">Status quo</p>
+              <p class="pn-dial pn-dial--up">dial <em>up</em> the cost of inaction.</p>
+            </div>
+            <div class="ps-pair__side">
+              <p class="ps-pair__t">Buyer agrees to change but won't commit</p>
+              <p class="pn-dial pn-dial--down">dial <em>down</em> the fear of buying.</p>
+            </div>
+          </div>
+          <p>The status-quo playbook backfires on that second buyer (their data).</p>
+        </div>
       </div>
 
       <div class="pn-jolt" data-stagger>

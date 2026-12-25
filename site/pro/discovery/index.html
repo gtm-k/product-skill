@@ -154,6 +154,54 @@
     .pd-house__roofcell { grid-column: 1; clip-path: none; height: auto; padding: 10px; }
     .pd-forces { grid-template-columns: 1fr; }
   }
+
+  /* worked example: ranked opportunities (count bar repeats the count), then tests in order */
+  .pd-rank { list-style: none; margin: 0 0 12px; padding: 0; border-bottom: 1px solid var(--hair); }
+  .pd-rank > li { display: grid; grid-template-columns: 34px minmax(0,1fr) 150px 46px; gap: 3px 14px; align-items: center;
+    padding: 9px 0; border-top: 1px solid var(--hair); font-size: 13.5px; line-height: 1.5; color: var(--ink-600); }
+  .pd-rank__id { font-family: var(--mono); font-size: 12.5px; color: var(--accent-deep); }
+  .pd-rank__q { font-family: var(--serif); font-size: 17px; line-height: 1.25; color: var(--ink-800); }
+  .pd-rank__n { grid-column: 4; grid-row: 1; font-family: var(--mono); font-size: 13px; text-align: right; }
+  .pd-rank .ps-bars__track { grid-column: 3; grid-row: 1; height: 10px; }
+  .pd-rank .ps-bars__fill { background: rgba(26,23,18,.5); }
+  .pd-rank > li.is-first .ps-bars__fill { background: var(--accent); }
+  .pd-rank__why { grid-column: 2 / -1; }
+  .pd-work .ps-rows, .pd-work .ps-pair, .pd-work .ps-flow { font-size: 13.5px; margin: 10px 0 14px; }
+  .pd-work .ps-rows dt { font-size: 15.5px; }
+  .pd-work .ps-rows:last-child { margin-bottom: 0; border-bottom: 0; }
+  .pd-work .ps-pair__t, .pd-work .ps-flow__t { font-size: 16.5px; }
+  .pd-work .ps-pair { gap: 12px; margin-bottom: 16px; }
+  .pd-work .ps-pair__side { padding: 11px 15px; }
+  .pd-parked { background: transparent; border: 1px dashed rgba(26,23,18,.38); border-radius: var(--radius); }
+
+  /* importance x evidence map: the one corner to test first */
+  .pd-map { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,400px); gap: 8px 34px; align-items: center; margin: 0 0 18px; }
+  .pd-map .ps-rows { margin: 4px 0 0; }
+  .pd-quad { margin: 0; }
+  .pd-quad__plot { display: grid; grid-template-columns: auto minmax(0,1fr) minmax(0,1fr); grid-template-rows: minmax(104px,auto) minmax(74px,auto) auto; gap: 4px; }
+  .pd-quad__y, .pd-quad__x { font-family: var(--mono); font-size: 11px; line-height: 1.3; color: var(--on-dark-70); }
+  .pd-quad__y { align-self: center; text-align: right; padding-right: 8px; }
+  .pd-quad__x { text-align: center; padding-top: 4px; }
+  .pd-quad__cell { border: 1px solid var(--hair-dark); border-radius: 4px; background: rgba(240,235,224,.03); padding: 12px 13px;
+    font-size: 12.5px; line-height: 1.4; color: var(--on-dark-70); }
+  .pd-quad__cell b { display: block; hyphens: none; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.2; margin-bottom: 4px; }
+  .pd-quad__cell--first { border: 2px solid var(--accent-on-dark); background: rgba(124,58,237,.30); color: var(--on-dark); }
+  .pd-quad__cell--rest { border-color: rgba(240,235,224,.08); background: none; }
+  .pd-quad__cell--known { grid-row: span 2; border-style: dashed; }
+  @media (max-width: 860px) {
+    .pd-map { grid-template-columns: minmax(0,1fr); gap: 18px; }
+    .pd-quad { max-width: 440px; }
+  }
+  @media (max-width: 640px) {
+    .pd-rank > li { grid-template-columns: 30px minmax(0,1fr) 46px; gap: 5px 10px; }
+    .pd-rank .ps-bars__track { grid-column: 2; grid-row: 2; }
+    .pd-rank__n { grid-column: 3; grid-row: 2; }
+    .pd-rank__id { align-self: start; padding-top: 2px; }
+    .pd-quad__cell { padding: 10px; font-size: 12px; }
+    .pd-quad__y, .pd-quad__x { font-size: 10.5px; }
+    .pd-quad__y { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; padding: 0 0 0 6px; }
+    .pd-quad__cell b { font-size: 16.5px; }
+  }
 </style>
 </head>
 <body>
@@ -370,9 +418,27 @@
           <div class="pd-work">
             <p class="pd-work__k">Worked — B2B SaaS activation (all numbers illustrative)</p>
             <p style="margin-bottom:8px;"><b>Outcome:</b> lift week-1 activation (new accounts that complete a first successful data export) from <b>34% → 50%</b>.</p>
-            <p style="margin-bottom:8px;"><b>Opportunities:</b> O1 "I couldn't tell if my import actually worked" — <b>12/20</b> (can recur on any import; each failure costs a re-import or a support ticket → work first); O2 "I didn't have my data file ready when I signed up" — <b>7/20</b>; O3 "The sample template didn't match my use case" — <b>5/20</b>. O1 chosen: most interviewees × can recur × a real cost each time, and it blocks the outcome. O2/O3 happen once per account → parked, not deleted.</p>
+            <p style="margin-bottom:6px;"><b>Opportunities:</b></p>
+            <ol class="pd-rank">
+              <li class="is-first"><span class="pd-rank__id">O1</span><span class="pd-rank__q">"I couldn't tell if my import actually worked"</span><span class="ps-bars__track" data-viz role="img" aria-label="O1: 12/20"><span class="ps-bars__fill" style="--v:60%"></span></span><b class="pd-rank__n">12/20</b><span class="pd-rank__why">can recur on any import; each failure costs a re-import or a support ticket → <b>work first</b></span></li>
+              <li><span class="pd-rank__id">O2</span><span class="pd-rank__q">"I didn't have my data file ready when I signed up"</span><span class="ps-bars__track" data-viz role="img" aria-label="O2: 7/20"><span class="ps-bars__fill" style="--v:35%"></span></span><b class="pd-rank__n">7/20</b></li>
+              <li><span class="pd-rank__id">O3</span><span class="pd-rank__q">"The sample template didn't match my use case"</span><span class="ps-bars__track" data-viz role="img" aria-label="O3: 5/20"><span class="ps-bars__fill" style="--v:25%"></span></span><b class="pd-rank__n">5/20</b></li>
+            </ol>
+            <div class="ps-pair">
+              <div class="ps-pair__side"><p class="ps-pair__t">O1 chosen</p><p>most interviewees × can recur × a real cost each time, and it blocks the outcome.</p></div>
+              <div class="ps-pair__side pd-parked"><p class="ps-pair__t">O2/O3</p><p>happen once per account → parked, not deleted.</p></div>
+            </div>
             <p style="margin-bottom:8px;"><b>Solutions under O1:</b> S1 progress bar + success/failure confirmation · S2 inline validation preview ("row 14: invalid date") · S3 concierge white-glove · S4 (AI) LLM auto-maps columns to schema.</p>
-            <p><b>Tests (riskiest first):</b> S4 = Model-Capability → offline golden-set eval <em>before any UI</em>, bar ≥90% correct column maps on 50 real files · S3 = Viability → margin model · S1 = Desirability/Usability → 5-user prototype. Before any of these tests: harm-screen every branch and <b>pre-mortem</b> the risky ones (S4 can silently corrupt customer data → its validation preview is not optional). After them, run <b>one end-to-end Wizard-of-Oz</b> of the whole import flow before full build.</p>
+            <p><b>Tests (riskiest first):</b></p>
+            <ol class="ps-flow">
+              <li><span class="ps-flow__t">S4 = Model-Capability</span>offline golden-set eval <em>before any UI</em>, bar ≥90% correct column maps on 50 real files</li>
+              <li><span class="ps-flow__t">S3 = Viability</span>margin model</li>
+              <li><span class="ps-flow__t">S1 = Desirability/Usability</span>5-user prototype</li>
+            </ol>
+            <dl class="ps-rows">
+              <div><dt>Before any of these tests</dt><dd>harm-screen every branch and <b>pre-mortem</b> the risky ones (S4 can silently corrupt customer data → its validation preview is not optional).</dd></div>
+              <div><dt>After them</dt><dd>run <b>one end-to-end Wizard-of-Oz</b> of the whole import flow before full build.</dd></div>
+            </dl>
           </div>
           <span class="pd-pro">Model-Capability leaf → pro §ai-evals · ODI ranking pairs with Kano → §Prioritization</span>
         </article>
@@ -406,7 +472,25 @@
               </tbody>
             </table>
           </div>
-          <p style="margin-top:12px;"><b>Step 2 — screen for serious harm first, then map on importance × evidence.</b> An unresolved serious harm or legal bar is a blocker, not a ranking input. For the rest, plot how much the solution depends on the assumption (importance) against how much evidence you already have. <b>Test the high-importance / low-evidence corner first</b> — the leap-of-faith assumptions that sink the solution if wrong. Don't re-prove what you already have evidence for.</p>
+          <p style="margin-top:12px;"><b>Step 2 — screen for serious harm first, then map on importance × evidence.</b></p>
+          <p class="pd-note pd-note--tell">An unresolved serious harm or legal bar is <b>a blocker, not a ranking input</b>.</p>
+          <div class="pd-map">
+            <dl class="ps-rows ps-rows--tight">
+              <div><dt>For the rest</dt><dd>plot how much the solution depends on the assumption (importance) against how much evidence you already have.</dd></div>
+              <div><dt>Test the high-importance / low-evidence corner first</dt><dd>the leap-of-faith assumptions that sink the solution if wrong.</dd></div>
+              <div><dt>Don't re-prove</dt><dd>what you already have evidence for.</dd></div>
+            </dl>
+            <figure class="pd-quad" data-viz role="img" aria-label="Map of importance against evidence. Test the high-importance, low-evidence corner first: the leap-of-faith assumptions. Don't re-prove what you already have evidence for.">
+              <div class="pd-quad__plot" aria-hidden="true">
+                <span class="pd-quad__y">high<br>importance</span>
+                <span class="pd-quad__cell pd-quad__cell--first"><b>Test first</b>leap-of-faith assumptions</span>
+                <span class="pd-quad__cell pd-quad__cell--known"><b>Don't <span style="white-space:nowrap">re-prove</span></b>you already have evidence</span>
+                <span class="pd-quad__y">low<br>importance</span>
+                <span class="pd-quad__cell pd-quad__cell--rest"></span>
+                <span></span><span class="pd-quad__x">low evidence</span><span class="pd-quad__x">high evidence</span>
+              </div>
+            </figure>
+          </div>
           <p><b>Step 3 — pick the cheapest test that can produce a NO:</b></p>
           <div class="pd-tablewrap">
             <table class="pd-table">

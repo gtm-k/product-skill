@@ -17,6 +17,29 @@
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/glossary.css">
 <link rel="stylesheet" href="w/widgets.css">
+<style>
+/* ===== Page-local: /tools — prefixed .pg-tools-* only ===== */
+
+/* Growth loop: the two regimes of K, in words and as a curve */
+.pg-tools-loop { display: grid; gap: 28px 56px; margin-top: 22px; }
+.pg-tools-loop .ps-lead { margin: 0; }
+.pg-tools-loop .ps-lead b { color: var(--ink-800); font-weight: 600; }
+.pg-tools-loop .ps-pair { margin: 22px 0; }
+.pg-tools-loop .ps-body { margin: 12px 0 0; max-width: 62ch; }
+.pg-tools-loop .ps-body b { color: var(--ink-800); }
+.pg-tools-curve { margin: 0; max-width: 420px; }
+.pg-tools-curve svg { display: block; width: 100%; height: auto; }
+.pg-tools-curve text { font-family: var(--mono); font-size: 12px; fill: var(--ink-600); }
+.pg-tools-curve .is-strong { fill: var(--ink-800); paint-order: stroke; stroke: var(--cream-2); stroke-width: 5px; stroke-linejoin: round; }
+.pg-tools-loop .ps-pair__t::first-letter, .pg-tools-curve figcaption::first-letter { text-transform: uppercase; }
+.pg-tools-curve figcaption { margin-top: 8px; padding-left: 11%; font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+@media (min-width: 960px) {
+  .pg-tools-loop { grid-template-columns: minmax(0, 1fr) 380px; align-items: center; }
+}
+@media (min-width: 960px) and (max-width: 1240px) {
+  .pg-tools-curve { padding-right: 28px; } /* clear of the scroll-spy rail */
+}
+</style>
 </head>
 <body>
 
@@ -231,7 +254,33 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Growth · loops over funnels</p>
         <h2 class="ps-h2" data-reveal>Growth-loop amplifier</h2>
-        <p class="ps-lead ps-measure" data-reveal>A viral loop's gain K = invites × accept-rate; steady-state amplification is 1 ÷ (1 − K) for K &lt; 1; K ≥ 1 is runaway (rare — audit for fraud). If you can't name what the output re-feeds, you have a funnel pretending to be a loop. The math is symmetric, but default to the accept step: more invites per user often lowers the accept rate.</p>
+        <div class="pg-tools-loop" data-reveal>
+          <div>
+            <p class="ps-lead ps-measure">A viral loop's gain <b>K = invites × accept-rate</b></p>
+            <div class="ps-pair">
+              <div class="ps-pair__side ps-pair__side--yes"><p class="ps-pair__t">steady-state amplification</p><p>is <b>1 ÷ (1 − K)</b> for <b>K &lt; 1</b></p></div>
+              <div class="ps-pair__side ps-pair__side--no"><p class="ps-pair__t">K ≥ 1 is runaway</p><p>rare — audit for fraud</p></div>
+            </div>
+            <p class="ps-body">If you can't name what the output re-feeds, you have <b>a funnel pretending to be a loop</b>.</p>
+            <p class="ps-body">The math is symmetric, but <b>default to the accept step</b>: more invites per user often lowers the accept rate.</p>
+          </div>
+          <figure class="pg-tools-curve" data-viz>
+            <svg viewBox="0 0 360 212" role="img" aria-label="Curve of steady-state amplification, 1 ÷ (1 − K): it starts at 1, rises slowly, then climbs steeply as K gets close to 1. From K ≥ 1 it is runaway.">
+              <defs><pattern id="pg-tools-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="rgba(168,68,44,.07)"/><path d="M0 0V8" stroke="rgba(168,68,44,.35)" stroke-width="1.5"/></pattern></defs>
+              <rect x="280" y="16" width="72" height="156" fill="url(#pg-tools-hatch)"/>
+              <path d="M280 16V172" stroke="var(--tell)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path d="M40 172H352" stroke="var(--ink-400)" stroke-width="1"/>
+              <path d="M40.0 172.0L43.0 171.8L46.0 171.5L49.0 171.3L52.0 171.0L55.0 170.7L58.0 170.5L61.0 170.2L64.0 169.9L67.0 169.6L70.0 169.3L73.0 169.0L76.0 168.6L79.0 168.3L82.0 168.0L85.0 167.6L88.0 167.3L91.0 166.9L94.0 166.5L97.0 166.1L100.0 165.7L103.0 165.2L106.0 164.8L109.0 164.3L112.0 163.9L115.0 163.4L118.0 162.9L121.0 162.3L124.0 161.8L127.0 161.2L130.0 160.6L133.0 160.0L136.0 159.3L139.0 158.7L142.0 158.0L145.0 157.2L148.0 156.5L151.0 155.7L154.0 154.8L157.0 153.9L160.0 153.0L163.0 152.0L166.0 151.0L169.0 149.9L172.0 148.8L175.0 147.6L178.0 146.3L181.0 144.9L184.0 143.5L187.0 142.0L190.0 140.3L193.0 138.6L196.0 136.7L199.0 134.7L202.0 132.5L205.0 130.2L208.0 127.7L211.0 124.9L214.0 121.9L217.0 118.6L220.0 115.0L223.0 111.0L226.0 106.6L229.0 101.6L232.0 96.0L235.0 89.7L238.0 82.4L241.0 74.1L244.0 64.3L247.0 52.8L250.0 39.0L253.0 22.1" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="40" cy="172" r="4.5" fill="var(--accent)"/>
+              <text x="26" y="176" text-anchor="end">1</text>
+              <text x="40" y="26" class="is-strong">1 ÷ (1 − K)</text>
+              <text x="160" y="194" text-anchor="middle">K &lt; 1</text>
+              <text x="316" y="194" text-anchor="middle">K ≥ 1</text>
+              <text x="316" y="98" text-anchor="middle" class="is-strong">runaway</text>
+            </svg>
+            <figcaption>steady-state amplification for K &lt; 1</figcaption>
+          </figure>
+        </div>
       </div>
       <div class="tl-mount" data-tool="loopamp" data-reveal>
         <p class="tl-nojs"><b>The growth-loop amplifier needs JavaScript to run.</b> The re-feed math is in the <a href="../guide/growth/index.html">Growth &amp; PLG guide</a>.</p>

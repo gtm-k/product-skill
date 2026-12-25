@@ -43,6 +43,73 @@
   background: var(--paper); border: 1px solid var(--hair); border-radius: 40px; padding: 7px 13px;
 }
 .pg-growth-metrics li.north { border-color: var(--accent); color: var(--accent-deep); background: rgba(124,58,237,.08); }
+
+/* Ten checks: the three checks that carry numbers or conditions get a wide card */
+@media (min-width: 768px) {
+  .pg-growth-checks { grid-template-columns: repeat(6, 1fr); }
+  .pg-growth-checks > * { grid-column: span 6; }
+  .pg-growth-checks > .is-half { grid-column: span 3; }
+  .pg-growth-checks > .is-wide .ps-rows > div { grid-template-columns: 178px 1fr; }
+}
+@media (min-width: 1000px) {
+  .pg-growth-checks > * { grid-column: span 2; }
+  .pg-growth-checks > .is-wide { grid-column: span 4; }
+}
+.pg-growth-checks .ps-rows { margin: 0; border-bottom: 0; }
+.pg-growth-checks .ps-rows > div { padding: 12px 0; }
+.pg-growth-checks .ps-rows > div:last-child { padding-bottom: 0; }
+.pg-growth-checks dd > p { margin: 0; }
+.pg-growth-cap::first-letter { text-transform: uppercase; }
+
+/* Lift sizes, usual to suspect: one line per size on a phone, three columns beside the label */
+.pg-growth-lifts { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; font-size: 13px; line-height: 1.4; }
+.pg-growth-lifts li { border: 0 solid var(--fix); border-left-width: 2px; padding-left: 14px; }
+.pg-growth-lifts li:nth-child(2) { border-style: dashed; border-color: var(--ink-400); }
+.pg-growth-lifts li:nth-child(3) { border-color: var(--tell); border-left-width: 5px; padding-left: 11px; }
+.pg-growth-lifts b, .pg-growth-odds b { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.1; letter-spacing: -.01em; }
+@media (min-width: 768px) {
+  .pg-growth-lifts { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto; gap: 0 18px; }
+  .pg-growth-lifts li { display: grid; grid-row: span 3; grid-template-rows: subgrid; border-width: 2px 0 0; padding: 8px 0 0; }
+  .pg-growth-lifts li:nth-child(3) { border-width: 5px 0 0; padding: 5px 0 0; }
+  .pg-growth-lifts li > :first-child { align-self: end; }
+}
+
+/* Odds behind p<0.05: each share on its own full-width track */
+.pg-growth-odds { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 14px 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); font-size: 13px; line-height: 1.4; }
+.pg-growth-odds li { display: flex; flex-direction: column; gap: 6px; }
+.pg-growth-odds .ps-bars__track { display: block; }
+
+/* Validity gate: every condition must hold, so a plus joins them */
+.pg-growth-all { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 24px; font-size: 14.5px; line-height: 1.5; color: var(--ink-600); }
+.pg-growth-all li { position: relative; display: grid; grid-template-columns: 24px 1fr; gap: 4px 14px; align-items: start; }
+.pg-growth-all li::before, .pg-growth-stop::before {
+  content: "✓"; content: "✓" / ""; width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid var(--fix); color: var(--fix);
+  display: grid; place-items: center; font-size: 13px; line-height: 1;
+}
+.pg-growth-all p { margin: 0; }
+.pg-growth-all li > * { grid-column: 2; }
+.pg-growth-all__t { font-family: var(--serif); font-size: 16.5px; line-height: 1.4; color: var(--ink-800); }
+.pg-growth-all__t::first-letter { text-transform: uppercase; }
+.pg-growth-all__t b { font-weight: inherit; }
+.pg-growth-all .pg-growth-all__and {
+  grid-column: 1; position: absolute; left: 0; bottom: -24px; width: 24px; text-align: center;
+  font-family: var(--mono); font-size: 14px; line-height: 24px; color: var(--accent-deep);
+}
+.pg-growth-all .pg-growth-rule { margin: 0 0 5px; font-family: var(--mono); font-size: 12px; line-height: 2.6; color: var(--ink-400); }
+.pg-growth-rule span { white-space: nowrap; color: var(--ink-800); background: rgba(124,58,237,.08); border-radius: 4px; padding: 4px 8px; }
+.pg-growth-stop { margin: 6px 0 0; padding-top: 14px; border-top: 1px solid var(--hair); display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: center; font-family: var(--serif); font-size: 16.5px; line-height: 1.25; color: var(--ink-800); }
+.pg-growth-stop::before { content: "✕"; content: "✕" / ""; border-color: var(--tell); color: var(--tell); }
+@media (min-width: 768px) {
+  .pg-growth-all li { grid-template-columns: 24px 204px 1fr; }
+  .pg-growth-all .pg-growth-rule { margin-top: -4px; }
+  .pg-growth-all li:first-child > .pg-growth-all__t { grid-column: 2 / -1; }
+  .pg-growth-all li > .pg-growth-all__d { grid-column: 3; }
+}
+
+/* Try it: what the tool below models */
+.pg-growth-live { max-width: 680px; font-size: 16px; }
+.pg-growth-live dt { font-size: 18px; }
+.pg-growth-live dt::first-letter { text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -245,44 +312,88 @@
         <p class="ps-lead ps-measure" data-reveal>The hero's pre-flight in full. Choose metrics first, gate before you infer, and know when a bet shouldn't be an A/B test at all.</p>
       </div>
 
-      <div class="ps-grid" data-stagger>
+      <div class="ps-grid pg-growth-checks" data-stagger>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">OEC + guardrails</h3><span class="ps-heur__src">before launch</span></div>
           <p class="ps-heur__body">One <b>Overall Evaluation Criterion</b> (a short-term proxy that predicts long-term value) plus guardrail metrics that must not regress (latency, crashes, unsubs). Choose metrics first — never after peeking.</p>
         </article>
-        <article class="ps-heur">
+        <article class="ps-heur is-wide">
           <div class="ps-heur__top"><h3 class="ps-heur__name">SRM-first + Twyman's Law</h3><span class="ps-heur__src">triage</span></div>
-          <p class="ps-heur__body">Before reading any result, check <b>Sample Ratio Mismatch</b> — a split that deviates significantly from design (e.g. 50/50) means a broken test; debug, don't interpret. Any too-good / surprising result is probably an instrumentation bug (UI-change lifts are typically &lt;1%, rarely &gt;2–3%; at Microsoft 90% of lifts over 5% had a flaw — Kohavi). Debug, then replicate.</p>
+          <p class="ps-heur__body">Before reading any result, check</p>
+          <dl class="ps-rows">
+            <div>
+              <dt>Sample Ratio Mismatch</dt>
+              <dd>a split that deviates significantly from design (e.g. 50/50) means a <b>broken test</b>; debug, don't interpret.</dd>
+            </div>
+            <div>
+              <dt>Any too-good / surprising result</dt>
+              <dd>
+                <p>is probably an <b>instrumentation bug</b></p>
+                <ul class="pg-growth-lifts">
+                  <li><span>UI-change lifts are typically</span> <b>&lt;1%</b></li>
+                  <li><span>rarely</span> <b>&gt;2–3%</b></li>
+                  <li><span>at Microsoft</span> <b>90%</b> <span>of lifts over 5% had a flaw — Kohavi</span></li>
+                </ul>
+                <p>Debug, then replicate.</p>
+              </dd>
+            </div>
+          </dl>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Novelty vs primacy</h3><span class="ps-heur__src">steady state</span></div>
           <p class="ps-heur__body">Week-1 lift can be curiosity (fades) or learning (grows) — <b>date-segment</b> and trust the steady state, not the launch spike.</p>
         </article>
-        <article class="ps-heur">
+        <article class="ps-heur is-wide">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Validity gate before inference</h3><span class="ps-heur__src">pre-commit</span></div>
-          <p class="ps-heur__body">A/A or <b>pre-period balance check</b> + no overlapping confounds (outage, holiday, price change, PR spike, campaign) + <b>pre-commit the decision rule before unblinding</b> (win→X / flat→Y / loss→Z / unclear→redesign), read from the confidence interval against the smallest lift worth shipping, not the point estimate. A breached guardrail never ships.</p>
+          <ul class="pg-growth-all">
+            <li><p class="pg-growth-all__t">A/A or <b>pre-period balance check</b></p> <span class="pg-growth-all__and">+</span></li>
+            <li><p class="pg-growth-all__t">no overlapping confounds</p> <p class="pg-growth-all__d">outage, holiday, price change, PR spike, campaign</p> <span class="pg-growth-all__and">+</span></li>
+            <li>
+              <p class="pg-growth-all__t"><b>pre-commit the decision rule before unblinding</b></p>
+              <div class="pg-growth-all__d">
+                <p class="pg-growth-rule"><span>win→X</span> / <span>flat→Y</span> / <span>loss→Z</span> / <span>unclear→redesign</span></p>
+                <p class="pg-growth-cap">read from the confidence interval against the smallest lift worth shipping, not the point estimate.</p>
+              </div>
+            </li>
+          </ul>
+          <p class="pg-growth-stop">A breached guardrail never ships.</p>
         </article>
-        <article class="ps-heur">
+        <article class="ps-heur is-half">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Static segments only</h3><span class="ps-heur__src">no fake wins</span></div>
           <p class="ps-heur__body">Segment only on <b>static pre-treatment attributes</b> (country, device, signup cohort); slicing on post-treatment behavior re-introduces selection bias and invents fake wins.</p>
         </article>
-        <article class="ps-heur">
+        <article class="ps-heur is-half">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Invariant-metric check</h3><span class="ps-heur__src">should not move</span></div>
           <p class="ps-heur__body">Watch a metric the change should <b>NOT</b> move (an upstream count, a control-surface event) — if it shifts, you have an instrumentation / randomization bug, not a real effect.</p>
         </article>
-        <article class="ps-heur">
+        <article class="ps-heur is-wide">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Practical vs statistical</h3><span class="ps-heur__src">effect size</span></div>
-          <p class="ps-heur__body">A statistically significant <em>tiny</em> lift may not be worth shipping — judge it against the next-best use of the slot. And p&lt;0.05 is not &ldquo;95% sure&rdquo;: where ~10% of ideas truly win and the rest do nothing, ~22% of significant wins are false (two-sided α=0.05, 80% power; Kohavi) — replicate before a costly ship, or set α=0.01.</p>
+          <dl class="ps-rows">
+            <div>
+              <dt>A statistically significant <em>tiny</em> lift</dt>
+              <dd>may not be worth shipping — judge it against the <b>next-best use of the slot</b>.</dd>
+            </div>
+            <div>
+              <dt>And p&lt;0.05 is not &ldquo;95% sure&rdquo;</dt>
+              <dd>
+                <ul class="pg-growth-odds">
+                  <li><span>where <b>~10%</b></span> <span class="ps-bars__track" data-viz role="img" aria-label="Bar filled to ~10%"><span class="ps-bars__fill ps-bars__fill--yes" style="--v:10%"></span></span> <span>of ideas truly win and the rest do nothing</span></li>
+                  <li><span><b>~22%</b></span> <span class="ps-bars__track" data-viz role="img" aria-label="Bar filled to ~22%"><span class="ps-bars__fill ps-bars__fill--no" style="--v:22%"></span></span> <span>of significant wins are false (two-sided α=0.05, 80% power; Kohavi)</span></li>
+                </ul>
+                <p class="pg-growth-cap"><b>replicate</b> before a costly ship, or set α=0.01.</p>
+              </dd>
+            </div>
+          </dl>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Multiple comparisons + SUTVA</h3><span class="ps-heur__src">networked</span></div>
           <p class="ps-heur__body">Apply a <b>multiple-comparison correction</b> (Bonferroni / Benjamini-Hochberg) across many metrics, variants, or segments; in networked or marketplace products account for <b>interference / SUTVA</b> via cluster or switchback randomization.</p>
         </article>
-        <article class="ps-heur">
+        <article class="ps-heur is-half">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Regulatory guardrails gate the test</h3><span class="ps-heur__src">mandatory</span></div>
           <p class="ps-heur__body">In fintech / healthcare experiments, compliance guardrails (consent, adverse-action, clinical-safety) are <b>not optional guardrail metrics — they gate the test</b>.</p>
         </article>
-        <article class="ps-heur">
+        <article class="ps-heur is-half">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Don't test everything</h3><span class="ps-heur__src">Tal Raviv</span></div>
           <p class="ps-heur__body">Skip low-traffic, strategic / irreversible, or un-instrumentable bets — use judgment plus qualitative. State a <b>hypothesis</b> (the causal <em>why</em>), not just a prediction (the <em>what</em>).</p>
         </article>
@@ -304,7 +415,12 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Try it</p>
         <h2 class="ps-h2" data-reveal>Model your own loop.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The growth-loop amplifier, live: a viral loop's gain K and its 1 ÷ (1 − K) steady state for K &lt; 1 (K ≥ 1 is runaway: audit for fraud), plus the engagement loop's sustained active base. If you can't name what the output re-feeds, you have a funnel pretending to be a loop.</p>
+        <p class="ps-lead ps-measure" data-reveal>The growth-loop amplifier, live:</p>
+        <dl class="ps-rows pg-growth-live" data-reveal>
+          <div><dt>a viral loop's</dt><dd><b>gain K</b> and its <b>1 ÷ (1 − K)</b> steady state for K &lt; 1 (K ≥ 1 is runaway: audit for fraud)</dd></div>
+          <div><dt>plus the engagement loop's</dt><dd><b>sustained active base</b>.</dd></div>
+        </dl>
+        <p class="ps-body ps-measure" data-reveal>If you can't name what the output re-feeds, you have <b style="color:var(--ink-800);">a funnel pretending to be a loop</b>.</p>
       </div>
       <div class="tl-mount" data-tool="loopamp" data-reveal>
         <p class="tl-nojs"><b>The growth-loop amplifier needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#loop">Tools page</a>.</p>

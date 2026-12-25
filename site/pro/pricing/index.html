@@ -189,6 +189,77 @@
   .pp-illus { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase;
     color:var(--accent-deep); border:1px dashed rgba(124,58,237,.5); border-radius:30px; padding:3px 9px; }
   .ps-band--dark .pp-illus { color:var(--accent-on-dark); border-color:rgba(167,139,250,.5); }
+  /* Meter choice: who does the work, then what you meter */
+  .pp-meter { margin:0 0 30px; }
+  .pp-meter > div { padding:18px 0; grid-template-columns:minmax(150px,22%) 1fr; }
+  .pp-meter dt { font-size:21px; }
+  .pp-meter dd { font-size:15.5px; line-height:1.55; }
+  .pp-meter__u { font-family:var(--serif); font-weight:500; font-size:21px; line-height:1.2; color:var(--accent-on-dark); }
+  .pp-meter .pp-meter__u { color:var(--accent-on-dark); font-weight:500; }
+  .pp-meter__opt { margin:0; }
+  .pp-meter__opt + .pp-meter__opt { margin-top:16px; padding-top:16px; border-top:1px dashed var(--hair-dark); }
+  .pp-meter__opt p { margin:0; }
+  .pp-conds { list-style:none; margin:10px 0 14px; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .pp-conds li { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--sh-line); border-radius:6px; background:var(--sh-face); padding:6px 12px; font-size:14.5px; color:var(--sh-strong); }
+  .pp-conds li::before { content:"✓" / ""; font-size:13px; color:var(--sh-yes); }
+  .pp-tenth { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; align-items:center; }
+  .pp-tenth figure { margin:0; display:flex; gap:4px; }
+  .pp-tenth i { width:12px; height:12px; border-radius:3px; border:1px solid rgba(167,139,250,.55); }
+  .pp-tenth i:first-child { background:var(--accent-on-dark); border-color:var(--accent-on-dark); }
+  .pp-tenth p { font-size:14px; line-height:1.5; }
+  @media (max-width:680px){ .pp-meter > div, .pp-tenth { grid-template-columns:1fr; } }
+
+  /* Small label over a list or a formula */
+  .pp-cap, .pp-block .pp-cap { font-family:var(--serif); font-size:18px; line-height:1.25; color:var(--ink-800); margin:0 0 10px; }
+  .ps-band--dark .pp-cap, .ps-band--dark .pp-block .pp-cap { color:var(--on-dark); }
+  .pp-block p + .pp-cap { margin-top:22px; }
+  .pp-block > .ps-rows:last-child { border-bottom:0; margin-bottom:0; }
+
+  /* Write-it-down list + the formula beside it */
+  .pp-before { margin:0 0 38px; gap:26px 40px; }
+  .pp-todo { list-style:none; margin:0; padding:0; display:grid; gap:9px 20px; grid-template-columns:repeat(auto-fit, minmax(min(100%,200px),1fr)); font-size:15px; line-height:1.4; color:var(--on-dark-70); }
+  .pp-todo li { display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; }
+  .pp-todo li::before { content:""; width:15px; height:15px; margin-top:3px; border:1.5px solid var(--accent-on-dark); border-radius:4px; }
+  .pp-vs { margin:0; }
+  .pp-vs span { display:grid; grid-template-columns:18px 1fr; gap:8px; }
+  .pp-vs span::before { content:"✓" / ""; color:var(--sh-yes); }
+  .pp-vs span + span { color:var(--on-dark-70); }
+  .pp-vs span + span::before { content:"✕" / ""; color:var(--sh-no); }
+
+  /* Margin bars: one scale for both rows; the striped end marks the range */
+  .pp-bars { margin:12px 0 4px; max-width:540px; }
+  .pp-bars .ps-bars__row { grid-template-columns:minmax(80px,24%) 1fr 66px; }
+  .pp-bars .ps-bars__fill--range { background:
+    linear-gradient(var(--on-dark-55), var(--on-dark-55)) left / 87.5% 100% no-repeat,
+    repeating-linear-gradient(135deg, var(--on-dark-70) 0 2px, transparent 2px 5px) right / 12.5% 100% no-repeat; }
+
+  /* Parallel parts (no order): five mitigations */
+  .pp-parts { list-style:none; margin:0 0 20px; padding:0; display:grid; gap:18px 22px; grid-template-columns:repeat(6,1fr); font-size:14.5px; line-height:1.5; color:var(--sh-text); }
+  .pp-parts li { grid-column:span 2; border-top:2px solid var(--sh-accent); padding-top:10px; }
+  .pp-parts li:nth-child(4) { grid-column:span 4; }
+  @media (max-width:760px){ .pp-parts{grid-template-columns:1fr; gap:0;} .pp-parts li, .pp-parts li:nth-child(4){grid-column:auto; border-top:1px solid var(--sh-line); padding:10px 0;} .pp-parts li:first-child{border-top:2px solid var(--sh-accent);} }
+
+  /* Cohort strip: five tags, two brackets */
+  .pp-cohort { margin:0 0 18px; }
+  .pp-cohort__seg, .pp-block .pp-cohort__key { display:grid; grid-template-columns:repeat(4,1fr) 1.55fr; gap:0 24px; margin:0; padding:0; list-style:none; }
+  .pp-cohort__seg li { position:relative; border:1px solid var(--sh-no); border-top-width:4px; border-radius:6px; background:rgba(168,68,44,.05); padding:10px 12px 12px; font-size:13px; line-height:1.4; color:var(--ink-600); }
+  .pp-cohort__seg li.is-in { border-color:var(--sh-yes); background:rgba(47,111,94,.08); }
+  .pp-cohort__seg b { display:block; font-family:var(--serif); font-weight:500; font-size:18px; line-height:1.2; }
+  .pp-cohort__s { position:absolute; right:-17px; top:9px; font-family:var(--mono); font-size:15px; color:var(--ink-400); }
+  .pp-cohort__key span { grid-column:span 3; }
+  .pp-cohort__key span.is-in { grid-column:span 2; }
+  .pp-cohort__key span::before { content:""; display:block; height:9px; margin:8px 0 7px; border:2px dashed var(--sh-no); border-top:0; }
+  .pp-cohort__key span.is-in::before { border-color:var(--sh-yes); border-style:solid; border-top:0; }
+  @media (max-width:760px){
+    .pp-cohort__seg { grid-template-columns:1fr; gap:6px; }
+    .pp-cohort__seg li { border-top-width:1px; border-left-width:4px; padding:7px 12px; }
+    .pp-cohort__seg b { display:inline; font-size:16.5px; }
+    .pp-cohort__s { position:static; }
+    .pp-block .pp-cohort__key { grid-template-columns:1fr; gap:6px; margin-top:12px; }
+    .pp-cohort__key span, .pp-cohort__key span.is-in { grid-column:auto; position:relative; padding-left:32px; }
+    .pp-cohort__key span::before { position:absolute; left:0; top:.7em; width:22px; height:0; margin:0; border:0; border-top:3px dashed var(--sh-no); }
+    .pp-cohort__key span.is-in::before { border:0; border-top:3px solid var(--sh-yes); }
+  }
 </style>
 </head>
 <body>
@@ -585,14 +656,55 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Step 8 · outcome &amp; AI pricing</p>
         <h2 class="ps-h2" data-reveal>Cost-per-task envelope + the margin-inversion trap.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Seats erode where agents do the work, not wherever AI appears. Human-in-loop → seat, or seat + metered usage. Autonomous → <b>consumption</b> (per run, output or token) by default; <b>outcomes</b> (per resolved ticket, per successful match) only if the result is observable, attributable to you, and contractible — used by ~10% of the vendors in Bain's hybrid-meter comparison, with solid evidence only in customer support (Bain, 2026). Before launch, write down what counts as "resolved", the baseline, whose system measures it, and the dispute rule. Inference is variable COGS — model <span class="m">P × accept × margin%</span>, not <span class="m">P × accept</span>.</p>
+        <p class="ps-lead ps-measure" data-reveal>Seats erode where agents do the work, not wherever AI appears.</p>
+      </div>
+
+      <dl class="ps-rows pp-meter" data-reveal>
+        <div>
+          <dt>Human-in-loop</dt>
+          <dd><b class="pp-meter__u">seat</b>, or seat + metered usage.</dd>
+        </div>
+        <div>
+          <dt>Autonomous</dt>
+          <dd>
+            <p class="pp-meter__opt"><b class="pp-meter__u">consumption</b> (per run, output or token) <b>by default</b></p>
+            <div class="pp-meter__opt">
+              <p><b class="pp-meter__u">outcomes</b> (per resolved ticket, per successful match) <b>only if</b> the result is</p>
+              <ul class="pp-conds">
+                <li>observable</li>
+                <li>attributable to you</li>
+                <li>and contractible</li>
+              </ul>
+              <div class="pp-tenth">
+                <figure data-viz role="img" aria-label="Outcomes: used by ~10% of the vendors in Bain's hybrid-meter comparison"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></figure>
+                <p>used by <b>~10%</b> of the vendors in Bain's hybrid-meter comparison, with solid evidence only in customer support (Bain, 2026).</p>
+              </div>
+            </div>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="pp-grid2 pp-before" data-reveal>
+        <div>
+          <p class="pp-cap">Before launch, write down</p>
+          <ul class="pp-todo">
+            <li>what counts as "resolved"</li>
+            <li>the baseline</li>
+            <li>whose system measures it</li>
+            <li>and the dispute rule</li>
+          </ul>
+        </div>
+        <div>
+          <p class="pp-cap">Inference is variable COGS</p>
+          <p class="pp-formula pp-vs"><span>model P × accept × margin%</span> <span>not P × accept</span></p>
+        </div>
       </div>
 
       <div class="pp-blocks" data-stagger>
         <article class="pp-block">
           <h3 class="pp-block__name">The cost-per-task envelope</h3>
           <div class="pp-formula">cost per successful outcome = (tokens/attempt × $/token + infra/attempt) × attempts per success</div>
-          <div class="pp-gauge" style="margin:16px 0;">
+          <div class="pp-gauge" style="margin:36px 0 16px;">
             <div>
               <span class="pp-gauge__val">~86%</span>
               <p style="font-family:var(--mono);font-size:11px;color:var(--on-dark-55);margin:2px 0 0;">margin on tokens + infra</p>
@@ -606,13 +718,43 @@
               <p style="font-family:var(--mono);font-size:11px;color:var(--on-dark-70);margin:10px 0 0;">$0.04/attempt × 1.8 attempts = <b style="color:var(--on-dark);">$0.072 COGS</b> per resolved ticket · price $0.50 → margin on tokens + infra ~86%</p>
             </div>
           </div>
-          <p>Cheaper tokens ≠ cheaper outcome: a model upgrade or wider agent scope can eat the drop — re-run this envelope on each. Set a <b>margin floor</b> (e.g. ≥70%) as a guardrail metric — on this tokens + infra basis only. Don't hold full gross margin to it: the median <em>target</em> AI margin in a 2026 survey was ~50% vs SaaS's 70–80%+.</p>
+          <dl class="ps-rows">
+            <div>
+              <dt>Cheaper tokens ≠ cheaper outcome</dt>
+              <dd>a model upgrade or wider agent scope can eat the drop — <b>re-run this envelope</b> on each.</dd>
+            </div>
+            <div>
+              <dt>Set a margin floor (e.g. ≥70%)</dt>
+              <dd>as a guardrail metric — on this <b>tokens + infra basis only</b>.</dd>
+            </div>
+            <div>
+              <dt>Don't hold full gross margin to it</dt>
+              <dd>the median <em>target</em> AI margin in a 2026 survey was <b>~50%</b> vs SaaS's <b>70–80%+</b>.
+                <figure class="ps-bars pp-bars" data-viz>
+                  <div class="ps-bars__row"><span>target AI margin</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:50%"></span></span><span class="ps-bars__v">~50%</span></div>
+                  <div class="ps-bars__row"><span>SaaS</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--range" style="--v:80%"></span></span><span class="ps-bars__v">70–80%+</span></div>
+                  <figcaption>full gross margin, not the tokens + infra basis</figcaption>
+                </figure>
+              </dd>
+            </div>
+          </dl>
         </article>
 
         <article class="pp-block" style="border-left:3px solid var(--tell);">
           <h3 class="pp-block__name" style="color:var(--on-dark)!important;">The margin-inversion trap</h3>
           <p>Pure outcome pricing <b>inverts margin</b> the moment model cost &gt; price captured — a hard task that needs <b>6 retries</b>, or a model-price / usage spike, can make a "win" lose money.</p>
-          <p><b>Mitigations:</b> a per-outcome <b>cost ceiling / circuit-breaker</b>, a retry cap, a customer spending limit, a <b>hybrid floor</b> (committed allowance + overage — floors revenue <em>and</em> makes the buyer's base bill forecastable), and <b>re-pricing rights</b> on model-cost change. <b>Credits</b> hedge margin but aren't a value metric — publish what one unit of work burns. Hold the envelope as a <em>live guardrail</em>, not a launch-day assumption.</p>
+          <p class="pp-cap">Mitigations:</p>
+          <ul class="pp-parts">
+            <li>a per-outcome <b>cost ceiling / circuit-breaker</b></li>
+            <li>a <b>retry cap</b></li>
+            <li>a <b>customer spending limit</b></li>
+            <li>a <b>hybrid floor</b> (committed allowance + overage — floors revenue <em>and</em> makes the buyer's base bill forecastable)</li>
+            <li>and <b>re-pricing rights</b> on model-cost change</li>
+          </ul>
+          <dl class="ps-rows">
+            <div><dt>Credits</dt><dd>hedge margin but aren't a value metric — <b>publish what one unit of work burns</b>.</dd></div>
+            <div><dt>Hold the envelope</dt><dd>as a <b>live guardrail</b>, not a launch-day assumption.</dd></div>
+          </dl>
           <div class="pp-formula" style="border-left-color:var(--accent-on-dark);">Metric stack: quality (eval pass-rate) → experience (resolved-without-handoff) → <b>unit economics (cost per <em>successful</em> task, margin envelope)</b>. Delight that loses money per successful task doesn't ship.</div>
         </article>
       </div>
@@ -632,7 +774,22 @@
           <h3 class="pp-block__name">9 · Cannibalization / cohort-migration model</h3>
           <p>A new tier that just relocates revenue you already had is a loss dressed as a win. Decompose monthly, counting each buyer once (net-new = no purchase otherwise):</p>
           <div class="pp-formula"><span class="var">Net-new revenue</span> = (net-new customers × tier price) + (upsell × Δprice) − (existing customers downgrading × Δprice) − (new buyers diverted from a higher tier × Δprice) − churn delta</div>
-          <p><b>Cohort split:</b> tag every buyer of the new tier as <b>net-new / upsell / lateral / downgrade / diverted</b> (would have bought a higher tier). Only <b>net-new + upsell are expansion</b>; the rest is migration. Measure churn delta separately, in the same monthly dollars. Track ≥2–3 cohorts before declaring success. With material COGS, run the formula on contribution (price − cost to serve), and then include lateral moves: same price, but a different cost to serve can turn the total negative.</p>
+          <p><b>Cohort split:</b> tag every buyer of the new tier as</p>
+          <div class="pp-cohort">
+            <ul class="pp-cohort__seg">
+              <li class="is-in"><b>net-new</b> <span class="pp-cohort__s">/</span></li>
+              <li class="is-in"><b>upsell</b> <span class="pp-cohort__s">/</span></li>
+              <li><b>lateral</b> <span class="pp-cohort__s">/</span></li>
+              <li><b>downgrade</b> <span class="pp-cohort__s">/</span></li>
+              <li><b>diverted</b> (would have bought a higher tier)</li>
+            </ul>
+            <p class="pp-cohort__key"><span class="is-in">Only <b>net-new + upsell are expansion</b></span> <span>the rest is <b>migration</b></span></p>
+          </div>
+          <dl class="ps-rows">
+            <div><dt>Measure churn delta</dt><dd>separately, in the same monthly dollars.</dd></div>
+            <div><dt>Track ≥2–3 cohorts</dt><dd>before declaring success.</dd></div>
+            <div><dt>With material COGS</dt><dd>run the formula on <b>contribution (price − cost to serve)</b>, and then include lateral moves: same price, but a different cost to serve can turn the total negative.</dd></div>
+          </dl>
           <p style="padding-left:16px;border-left:2px solid var(--fix);"><b>Decision rule:</b> ship / keep the tier only if the <b>net-new line above is positive</b> (expansion − migration − churn delta, on contribution margin where COGS is material) AND the guardrails below hold; otherwise re-test.</p>
           <details class="pp-more">
             <summary>Post-launch instrumentation</summary>

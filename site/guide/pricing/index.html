@@ -56,6 +56,13 @@
 .pr-cell__b { font-size: 13.5px; line-height: 1.5; color: var(--ink-600); margin: 0; }
 .pr-cell__b b { color: var(--ink-800); }
 
+/* The SSO debate: full-width card, two positions side by side */
+.pr-debate { margin: 6px 0; }
+@media (min-width: 760px) {
+  .ps-grid.pr-grid--debate { grid-template-columns: 1fr 1fr; }
+  .pr-grid--debate > :last-child { grid-column: 1 / -1; }
+}
+
 /* WTP x breadth axis-labeled matrix */
 .pr-matrix { display: grid; grid-template-columns: 30px 1fr; gap: 10px; }
 .pr-matrix__yl { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-400); text-align: center; }
@@ -274,7 +281,7 @@
         <div class="pr-cell"><p class="pr-cell__t">Undead</p><p class="pr-cell__b">Launched but <b>nobody wanted it</b>.</p></div>
       </div>
 
-      <div class="ps-grid" data-stagger style="margin-bottom:38px;">
+      <div class="ps-grid pr-grid--debate" data-stagger style="margin-bottom:38px;">
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Value metric</h3><span class="ps-heur__src">Campbell</span></div>
           <p class="ps-heur__body">Price on the unit that scales with delivered value — <b>seats, contacts, GB, transactions</b> — so the bill grows as value grows. Pick the metric the customer <em>already</em> equates with getting more.</p>
@@ -285,7 +292,12 @@
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">The "SSO tax" debate</h3><span class="ps-heur__src">survivorship</span></div>
-          <p class="ps-heur__body">Gating SSO / enterprise security behind a premium tier is legitimate <b>only moving up-market</b>. Our view: for SMB products "SSO is table-stakes" is mostly <b>survivorship bias</b>. NSA/CISA guidance (not law; see <em>Secure by Demand</em>) disagrees: include SSO in every plan sold to businesses, at no extra cost — for government or security-led buyers, put it in the base tier.</p>
+          <p class="ps-heur__body">Gating SSO / enterprise security behind a premium tier is legitimate <b>only moving up-market</b>.</p>
+          <div class="ps-pair pr-debate">
+            <div class="ps-pair__side"><p class="ps-pair__t">Our view</p><p>For SMB products "SSO is table-stakes" is mostly <b>survivorship bias</b>.</p></div>
+            <div class="ps-pair__side"><p class="ps-pair__t">NSA/CISA guidance</p><p>(not law; see <em>Secure by Demand</em>) disagrees: <b>include SSO in every plan</b> sold to businesses, at no extra cost.</p></div>
+          </div>
+          <p class="ps-heur__body">For government or security-led buyers, <b>put it in the base tier</b>.</p>
         </article>
       </div>
 
