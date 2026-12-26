@@ -46,7 +46,7 @@ Does one customer (the unit) earn you more (LTV, lifetime value) than they cost 
 |Test |Levels |Based on |
 |---|---|---|
 |CAC payback, months |consumer: great <1, good 6, OK 12 · small business: great <6, good 12, OK 18 · enterprise: great <12, good 18, OK 24 |opinion of 16 growth experts on startups, Rachitsky, 2021 |
-|Burn multiple: net burn (cash lost) ÷ net new ARR |<1 amazing · 1–1.5 great · 1.5–2 good · 2–3 suspect · >3 bad |rule of thumb for venture-stage (investor-funded) startups, David Sacks, 2020; seed-stage (first funding) startups may have 3; for startups whose salespeople sell to businesses, investor First Round accepts up to 5× at $500K–5M ARR but tells founders to aim near 1 (→ Zero to one, turnaround, public sector) |
+|Burn multiple: net burn (cash lost) ÷ net new ARR (above zero only) |<1 amazing · 1–1.5 great · 1.5–2 good · 2–3 suspect · >3 bad |rule of thumb for venture-stage (investor-funded) startups, David Sacks, 2020; seed-stage (first funding) startups may have 3; for startups whose salespeople sell to businesses, investor First Round accepts up to 5× at $500K–5M ARR but tells founders to aim near 1 (→ Zero to one, turnaround, public sector) |
 |Rule of 40: growth + EBITDA margin ≥ 40% (EBITDA: profit before interest, taxes, depreciation, amortization) |40% of 124 firms beat it in 2017; 16% of 86 every year, 2013–2017 |public software firms, Bain, 2018 |
 
 ⚠️ Neither of the last two judges a feature.
@@ -61,7 +61,7 @@ Headcount means people on your team. Before you ask for more, agree on the work 
 
 Compare past forecasts with what happened: it corrects the next one and shows if you improve.
 
-**Forecast error log** (Green Book, 2026): adjust each new case by average past forecast error on similar proposals, yours or a peer's. In our view: for every approved case, even if canceled, log actual ÷ forecast (1 = right) for cost, duration and benefit at the promised payback date. The median (middle value), which resists extreme values, is your next correction; if it stays off 1, forecasts are not improving.
+**Forecast error log** (Green Book, 2026): adjust each new case by average past forecast error on similar proposals, yours or a peer's. In our view: for every approved case, even if canceled, log actual ÷ forecast (1 = right) for cost, duration and benefit at the promised payback date. The median (middle value), which resists extreme values, is your next correction. Track the average distance from 1 too: errors in both directions can hide in a median of 1.
 
 ### From practice
 

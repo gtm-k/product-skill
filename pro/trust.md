@@ -62,7 +62,7 @@ Moderation means checking posts and users against your rules and acting on those
 
 What people who do this work say about it, in their own words.
 
-- Read the block rate and confirmed fraud together. If refused orders and confirmed fraud both jump, it is an attack: keep the limit. If only refusals jump, adjust it to spare good customers. Farde describes an earlier employer's system; confirmed fraud can arrive late (our note). “If the block rate jumped but fraud outcomes stayed flat, something else had shifted, and we needed to adjust” Amey Farde, staff product manager for risk platforms, Intuit, Mind the Product, October 2026.
+- Read the block rate and confirmed fraud together. If refused orders and confirmed fraud both jump, an attack is likely: keep the limit. If only refusals jump, wait for late fraud reports, then adjust the limit to spare good customers. Compare rates, not counts (our note). Farde describes an earlier employer's system. “If the block rate jumped but fraud outcomes stayed flat, something else had shifted, and we needed to adjust” Amey Farde, staff product manager for risk platforms, Intuit, Mind the Product, October 2026.
 
 - A high accuracy score can hide outdated rules. If moderation scores look excellent but complaints continue, check that the rules are current. On one platform, Hunsberger says, moderators saw new patterns but had no set way to report them. The QA team checks the moderators' decisions. “the QA team and the moderation team were both working from a slightly out-of-date version of the spam and scam guidelines” Alice Hunsberger, Trust & Safety Insider author; works at Musubi (AI moderation services), Everything in Moderation, May 2026.
 
@@ -100,7 +100,7 @@ A law can apply because of where your customers are, not only your office.
 |**Cyber Resilience Act, CRA** (EU, product security)| supply connected software or hardware there commercially, even free| Its remote processing counts; browser-only web apps usually do not (non-binding guidance)| Reporting 11 September 2026; main duties 11 December 2027|
 |**Product Liability Directive** (EU directive, defective products)| supply software or AI, hosted software (SaaS) included| Protects people, not companies| Placed on the market after 8 December 2026|
 
-**CCPA’s 100,000 line** (Civil Code §1798.140): “share” means passing data to a third party for cross-site ad targeting, paid or not. Sharing data of 274 new Californian visitors a day makes 100,000 a year (our arithmetic). ⚠️ Ask counsel: does our ad pixel (tracking code) “share”?
+**CCPA’s 100,000 line** (Civil Code §1798.140): “share” means passing data to a third party for ads targeted by behavior across other companies’ sites, apps and services, paid or not. Sharing data of 274 new Californian visitors a day makes 100,000 a year (our arithmetic). ⚠️ Ask counsel: does our ad pixel (tracking code) “share”?
 
 ### Settle it before you build
 
@@ -120,7 +120,7 @@ Each legal question can change your design, costs or code.
 
 “Tests prove it works” and “everyone can use our site” are claims: collect proof first.
 
-**Claim proof** (US Federal Trade Commission: substantiation policy, 1984; 16 CFR 465, 2024): hold a reasonable basis (evidence) before an objective claim runs, implied readings included; “tests prove” needs those tests. Review rewards may not require a positive or negative view. ⚠️ US only; rewards can need disclosure. EU comparative claims → Rivals, win/loss and deals. (→ PRO: positioning §10)
+**Claim proof** (US Federal Trade Commission: substantiation policy, 1984; 16 CFR 465, 2024): hold a reasonable basis (evidence) before an objective claim runs, implied readings included; “tests prove” needs those tests. Review rewards may not require a positive or negative view. ⚠️ US only; rewards can need disclosure. EU comparative claims → Rivals, win/loss and deals.
 
 **Accessibility failure rate** (WebAIM Million, 2026): 95.9% of the top million home pages had detectable WCAG (web accessibility guideline) failures (2025: 94.8%). Fix first the six types behind 96% of errors found: low contrast, missing alt text (picture descriptions) and form labels, empty links and buttons, no page language. ⚠️ A clean scan does not prove conformance.
 
