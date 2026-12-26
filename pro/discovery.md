@@ -58,7 +58,7 @@ The OST (Torres) is a living artifact, not a one-time diagram. Build it in this 
 **Step 5 — Drop assumption tests under each solution (§4).** The leaves of the tree are *tests*, not features. This is where Product Kata (Perri) plugs in: outcome (root) → current state → **target condition** → obstacle (the chosen opportunity) → experiment (the leaf). Skipping the target condition and jumping root→solution is the classic kata failure.
 
 ### Worked example — B2B SaaS activation (all numbers illustrative)
-> **OUTCOME (root, one measurable product behavior):** lift week-1 activation — new accounts that complete a first successful data export — from **34% → 50%** *(illustrative)*. (Not "ship onboarding" = solution; not "grow revenue" = business outcome translated down to the behavior that drives it.)
+> **OUTCOME (root, one measurable product behavior):** lift week-1 activation — new accounts that complete a first successful data export — from **34% → 50%** *(illustrative)*. A team must import its data before it can export it, so a failed import blocks this goal. (Not "ship onboarding" = solution; not "grow revenue" = business outcome translated down to the behavior that drives it.)
 >
 > **OPPORTUNITIES (needs in customer words, mention-counts from ~20 interviews, illustrative):**
 > - **O1 "I couldn't tell if my import actually worked"** — 12/20 · can recur on any import; each failure costs a re-import or a support ticket → work this first
@@ -116,7 +116,7 @@ Run by: [date].  Owner: [Trio member].
 
 **Step 5 — Guard the two traps:**
 - **Each assumption can pass alone yet the whole flow fails.** Riskiest-first is necessary, not sufficient. Before full build, run an **end-to-end concierge / Wizard-of-Oz** (you manually deliver the outcome behind a real-looking front end) to test the *integrated* experience and the value, not just the parts.
-- **Don't out-discover a reversible bet.** For a small, low-cost, low-risk, Type-2 (reversible) change, *shipping behind a flag is the experiment* — discovery theater on a one-way-cheap decision is wasted weeks. Reserve the full test rigor for irreversible, harmful or expensive bets (→ §5).
+- **Don't out-discover a reversible bet.** For a small, low-cost, low-risk, Type-2 (reversible) change, *shipping behind a flag is the experiment* — weeks of discovery on a decision that is cheap to undo are wasted. Reserve the full test rigor for irreversible, harmful or expensive bets (→ §5).
 
 ## 5. Pre-mortem the irreversible or harmful discovery bet (Klein; Doshi in PM)
 Before committing to a Type-1 / one-way-door or potentially harmful solution coming off the tree, run a pre-mortem — *not* on every sprint, only when irreversibility or harm is real (data model, pricing change, public API, regulated flow).
