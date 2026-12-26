@@ -100,7 +100,7 @@ A law can apply because of where your customers are, not only your office.
 |**Cyber Resilience Act, CRA** (EU, product security)| supply connected software or hardware there commercially, even free| Its remote processing counts; browser-only web apps usually do not (non-binding guidance)| Reporting 11 September 2026; main duties 11 December 2027|
 |**Product Liability Directive** (EU directive, defective products)| supply software or AI, hosted software (SaaS) included| Protects people, not companies| Placed on the market after 8 December 2026|
 
-**CCPA’s 100,000 line** (Civil Code §1798.140): “share” means passing data to a third party for ads targeted by behavior across other companies’ sites, apps and services, paid or not. Sharing data of 274 new Californian visitors a day makes 100,000 a year (our arithmetic). ⚠️ Ask counsel: does our ad pixel (tracking code) “share”?
+**CCPA’s 100,000 line** (Civil Code §1798.140): “share” means passing data to a third party for ads targeted by behavior across businesses or differently branded sites, apps and services, paid or not. Sharing data of 274 new Californian visitors a day makes 100,000 a year (our arithmetic). ⚠️ Ask counsel: does our ad pixel (tracking code) “share”?
 
 ### Settle it before you build
 
