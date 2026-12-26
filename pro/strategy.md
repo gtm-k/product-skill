@@ -117,7 +117,7 @@ RICE = Reach × Impact × Confidence ÷ Effort (Intercom). It assumes items are 
 | D Instant payout | **C** | 30 | 2.0 | .70 | 3 | **14.0** | 2 |
 | E Trust badges | **C** | 50 | 1.0 | .60 | 2 | **15.0** | 1 |
 
-**The break:** naive RICE says build **E → D → B → A → C**. But E and D are *blocked on C* — that order is physically impossible, and the enabler everything depends on ranks DEAD LAST because its own direct reach is small and its effort large. RICE's Effort-in-denominator quietly punishes the big enabling bet; its independence assumption ignores the dependency edge entirely.
+**The break:** naive RICE says build **E → D → B → A → C**. But E and D are *blocked on C* — that order is physically impossible, and the enabler that D and E depend on ranks DEAD LAST because its own direct reach is small and its effort large. RICE's Effort-in-denominator quietly punishes the big enabling bet; its independence assumption ignores the dependency edge entirely.
 
 **Fix (two moves):**
 1. **Respect the DAG as a hard constraint** — topologically sort, score only the *ready* set (A, B, C). That forces C ahead of D and E only; A and B are also ready and still out-score it on RICE, so move 2 decides whether C goes first.
@@ -324,7 +324,7 @@ Staff three roles: **owner/customer** (owns content, budget, decisions), **facil
 
 ## 16. Aggregate Project Plan — project-type mix, capacity & multi-year sequencing (Wheelwright & Clark, "Creating Project Plans to Focus Product Development," HBR 1992; *Revolutionizing Product Development*)
 
-**Use when** you own a *portfolio* of development projects and the symptom is over-commitment, cascading delays, quality corner-cutting, or a project set drifted off strategy (the opening case: PreQuip's budget rose while completed projects fell — 30 projects against ~2-3× the capacity to deliver them). The reframe: stop micromanaging individual projects — "no single project defines a company's future; the *set* of projects does." Manage the set, the mix, and the sequence. This is the canonical origin of the **platform/derivative/breakthrough** vocabulary the other entries assume.
+**Use when** you own a *portfolio* of development projects and the symptom is over-commitment, cascading delays, quality corner-cutting, or a project set drifted off strategy (the opening case: PreQuip's budget rose while completed projects fell — 30 projects under way, ~2-3× the work it had the capacity to deliver). The reframe: stop micromanaging individual projects — "no single project defines a company's future; the *set* of projects does." Manage the set, the mix, and the sequence. This is the canonical origin of the **platform/derivative/breakthrough** vocabulary the other entries assume.
 
 **Classify every project on two axes — degree of product change × degree of process change — into five types:**
 

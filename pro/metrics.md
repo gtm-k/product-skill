@@ -43,7 +43,7 @@ Pick the guardrails that could move *against* the user while the NSM rises:
 Counting-method drift (base §Metrics) applies here too: hold N-day vs rolling vs bracketed definitions fixed across the guardrail and the NSM.
 
 ## 3. AARRR growth accounting (Jonathan Hsu / Social Capital) — the WORKED math
-**MAU decomposition** — every active user this month is one of five states vs last month. The point is the *flows*, not the level:
+**MAU decomposition** — everyone who ever used the product is in one of five states this month; the first three make up this month's MAU. The point is the *flows*, not the level:
 - **New** — first-ever active this month
 - **Retained** — active last month AND this month
 - **Resurrected** — active before, dormant last month, active again now
@@ -115,7 +115,7 @@ Tells, and the paired value metric that exposes each:
 | "Engagement" notifications | re-engagement spam | unsubscribe + uninstall rate |
 | GMV (marketplace) | subsidy-driven, unprofitable | take-rate, contribution margin, repeat rate |
 
-**Test:** for any NSM, write one sentence describing how it could rise *while the customer is worse off* (Goodhart). If you can't refuse that sentence with a paired guardrail already on the dashboard, the metric isn't safe to optimize. Count value the customer *received and would pay again for*, never value the business *captured this quarter*.
+**Test:** for any NSM, write one sentence describing how it could rise *while the customer is worse off* (Goodhart). If no paired guardrail already on the dashboard would catch that rise, the metric isn't safe to optimize. Count value the customer *received and would pay again for*, never value the business *captured this quarter*.
 
 ## 8. Benchmark bands (directional / point-in-time — verify current)
 | Metric | Weak | Decent | Strong |
