@@ -143,7 +143,7 @@ For a new capability needed to enter a market/segment. Score each option 1-5 per
 **Decision heuristics (from the rubric, not just the sum):**
 - **Build** when the capability is **core/differentiating** and control > speed — you're buying a moat, accept the slow clock.
 - **Partner** when speed > ownership and the capability is **non-core** — fastest, lowest capital, but you're renting; never rent your differentiator.
-- **Buy/Acquire** when **time-to-market is decisive AND a credible target exists** — fast + control, but price in integration risk as the #1 failure mode.
+- **Buy/Acquire** when **time-to-market is decisive AND a credible target exists** — fast + control, but price in integration risk.
 
 Gate the winner with the §Strategy entry sequence: bottom-up TAM/SAM/SOM → Moore beachhead test → require a switch-worthy **Zone-of-Benefit** (~3×, a B2B-software heuristic — the Udezues) → first-90-day milestones + explicit **kill criteria** + ring-fenced resources so the core doesn't starve the bet.
 
@@ -387,4 +387,27 @@ Modularity (§6-§8) decides *what* to share; **postponement decides where & whe
 
 **Software translation:** robustness = absorbs input/load/dependency variance with no redeploy (graceful degradation, config over code); flexibility = clean modules/feature-flags make change easy; agility = CI/CD + decoupled deploy ship it fast; adaptability = autoscaling/adaptive ranking/self-healing. The "multiplier" is the high-fan-out module (a core schema, a shared contract, an identity/payments layer); paying upfront for an adapter/abstraction/versioned interface *there* is the real option — justified only when the *expected* avoided rework across plausible futures beats the cost; under low uncertainty, don't pre-abstract. The harmful pairs survive the translation (replication adds coupling that fights independence; a mesh that lets anything call anything erodes encapsulation). **Confidence: HIGH** (both peer-reviewed; the FPDP case GM-funded). **Blind spot:** flexibility only insures against the uncertainties you *named* — no protection against wholly unknown futures; principle-level implementation is engineering's job, the PM call is *which* aspect, *how much*, *where*, and *whether* it pays at all.
 
+
+---
+
+## From practice: the everyday subjects
+
+What people who do this work say about subjects of the base file, in their own words.
+
+### Strategy
+
+- Ask if buyers find it natural that you make this. This page asks where to play; he adds two checks from Box and Cisco: do buyers expect this from you, and can your sales route carry it to large scale? His rule of thumb, not a study. “Is it going to be logical for people that Box built it versus another company building it?” Jeetu Patel, President and Chief Product Officer, Cisco, Lenny's Podcast, February 2026.
+- Check the fit before you build on your fastest-growing feature. Around 2019 the first Reels (short videos) sat inside Stories; most were never seen, because people lack time for all Stories. He thinks TikTok would be smaller had the 2020 version come then. One case, in hindsight. “we were trying to build in the thing that was growing the fastest. But it was not a strong foundation.” Adam Mosseri, Head of Instagram (Meta), Lenny's Podcast, July 2026.
+- Design vision may shrink to months when technology moves fast. This page sets product vision at 2-5 years. At an AI lab, she sees design vision shrink, because nobody knows the technology in two years; a prototype can replace the deck. She still calls such direction important. “it usually becomes a vision that's three to six months out” Jenny Wen, design lead, Claude Cowork, Anthropic, Lenny's Podcast, March 2026.
+
+### Prioritization
+
+- As a leader, keep some hands-on product work yourself. This page warns against over-polishing low-payoff (low-leverage) tasks. Wen adds that leaders she respects choose some anyway: they test the product and reproduce bugs, so they know it better and show care. One design leader's opinion. “they choose low leverage tasks that they take on themselves, and that actually ends up being actually a very high leverage thing” Jenny Wen, design lead for Claude Cowork, Anthropic, Lenny's Podcast, March 2026.
+
+### Operating principles
+
+- A truly new product needs named people for judgment calls. This page puts evidence over opinion. For a truly new product, Fadell says data is thin: tests of the iPhone keyboard did not settle the choice, so Steve Jobs decided. Explain such decisions to the team. “you have to have one or two or a very, very small set of people who are charged with making the opinion-based decisions” Tony Fadell, co-creator of the iPod and iPhone, Lenny's Podcast, June 2026.
+- Sometimes an open tool shows which problem to solve. This page puts the problem first; Mansour also sees cases where a solution comes first. Atlassian gave customers open AI chat, then built common uses, such as grouping notes, into features. He still values asking about the problem. “if you give people a canvas, it's sometimes the fastest way to discover what the main problems are and productize some of those problems.” Sherif Mansour, Head of AI and product craft at Atlassian, Lenny's Podcast, November 2026.
+
+In “From practice”, “this page” means the section on that subject. The quotes belong to the people quoted and to their publishers; the CC BY-SA license does not cover them.
 ===== END PRO: STRATEGY =====

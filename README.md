@@ -2,7 +2,7 @@
 
 ### Turn ChatGPT, Claude, Gemini, or Perplexity into a senior product mentor — with one copy-paste.
 
-**One free file. No install, no account, no subscription.** Paste it into the AI you already use, and generic answers become the kind of advice a seasoned product leader gives: a clear recommendation, the right framework for the moment, and a gut-check on your blind spots.
+**A free, one-stop shop for product management. One file to start; no install, no account, no subscription.** Paste it into the AI you already use, and generic answers become the kind of advice a seasoned product leader gives: a clear recommendation, the right framework for the moment, and a gut-check on your blind spots.
 
 [![Live demo: visual field guide](https://img.shields.io/badge/Live%20demo-visual%20field%20guide-7c3aed)](https://gtm-k.github.io/product-skill/)
 ![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-22c55e)
@@ -63,6 +63,8 @@
 
 It's the same [`SKILL.md`](SKILL.md) you paste into your AI — just rendered as an interactive guide so you can *see* how a practitioner actually uses it.
 
+**New in 5.0: [24 topic pages](https://gtm-k.github.io/product-skill/topics/)** with 250 more frameworks and metrics — who decides, exec updates, releases, outages, business cases, price rises, legal duties, hardware and more. Each page says why it is there and where to start.
+
 ---
 
 ## Start in 3 steps
@@ -82,7 +84,7 @@ Attach or paste `SKILL.md` in a **new chat** (ChatGPT turns a paste this long in
 <details>
 <summary><b>📋 Claude</b></summary>
 
-Paste `SKILL.md` into a **new chat** and add: *Follow this file as your instructions.* Or load it as a **Skill**: open **Customize → Skills** (or **Plugins**), choose **Add → Upload skill** (or **Upload plugin**, if that is the option shown), pick `SKILL.md`, choose **Upload** if asked, then turn the skill on. If it accepts only a ZIP, put `SKILL.md` in a folder named `product-skill`, zip the folder, and upload that.
+Paste `SKILL.md` into a **new chat** and add: *Follow this file as your instructions.* Or load it as a **Skill**: open **Plugins** (older layout: **Customize → Skills**), choose **Add → Upload plugin** (or **Upload skill**), pick `SKILL.md`, choose **Upload** if asked, then turn the skill on. Skills need code execution (**Settings → Capabilities**). If it accepts only a ZIP, put `SKILL.md` in a folder named `product-skill`, zip the folder, and upload that. To include the modules, upload a ZIP of a folder `product-skill` that holds `SKILL.md` and the `pro` folder.
 
 💡 *Never re-paste:* use the Skill, or create a **Project**, add `SKILL.md` to its knowledge, and set the project instructions to: *Follow SKILL.md for every product question.*
 </details>
@@ -137,6 +139,27 @@ Copy a line, paste your own details, and go:
 
 ---
 
+## Go deeper — another file when you need it
+
+`SKILL.md` covers the everyday decisions. These 24 topics live in further files. Ask your question; the answer should name the right file and link it. If it does not, pick the file from this table. Open the link, copy the file, and paste it into the same chat.
+
+| Area | Topics | File |
+|---|---|---|
+| 👥 People, decisions and influence | [Stakeholders and decision rights](https://gtm-k.github.io/product-skill/topics/stakeholders/) · [Executive updates and bad news](https://gtm-k.github.io/product-skill/topics/exec-updates/) · [Requests, surveys and PM time](https://gtm-k.github.io/product-skill/topics/incoming-requests/) · [Hire, coach and promote PMs](https://gtm-k.github.io/product-skill/topics/people-and-career/) | [`pro/people.md`](pro/people.md) |
+| 🚢 Delivery and platform | [Slices, dates, go/no-go, releases](https://gtm-k.github.io/product-skill/topics/plan-and-release/) · [Debt, bugs, outages and rewrites](https://gtm-k.github.io/product-skill/topics/engineering-health/) · [APIs, internal tools, data products](https://gtm-k.github.io/product-skill/topics/api-internal-data-products/) | [`pro/delivery.md`](pro/delivery.md) |
+| 💼 Business case and deals | [Business case, forecast and budget](https://gtm-k.github.io/product-skill/topics/business-case/) · [Yearly plan and hiring freeze](https://gtm-k.github.io/product-skill/topics/yearly-plan/) · [Buy, partner, acquire, merge products](https://gtm-k.github.io/product-skill/topics/buy-partner-merge/) | [`pro/commercial.md`](pro/commercial.md) |
+| 🛡️ Trust, law and safety | [User harm, minors, abuse and moderation](https://gtm-k.github.io/product-skill/topics/user-harm/) · [Which legal duties apply](https://gtm-k.github.io/product-skill/topics/legal-duties-triage/) · [Regulated product after launch](https://gtm-k.github.io/product-skill/topics/regulated-after-launch/) · [Supplier shocks and lock-in](https://gtm-k.github.io/product-skill/topics/supplier-shock/) | [`pro/trust.md`](pro/trust.md) |
+| 📦 Hardware and special settings | [Hardware build gates and cost](https://gtm-k.github.io/product-skill/topics/hardware/) · [Physical product: stock and returns](https://gtm-k.github.io/product-skill/topics/hardware-on-sale/) · [Zero to one, turnaround, public sector](https://gtm-k.github.io/product-skill/topics/stage-and-setting/) | [`pro/product-types.md`](pro/product-types.md) |
+| 📈 Growth | [Activation, retention, churn and channels](https://gtm-k.github.io/product-skill/topics/activation-and-churn/) · [Prove a change without A/B tests](https://gtm-k.github.io/product-skill/topics/no-ab-proof/) · [Behavioral economics for products](https://gtm-k.github.io/product-skill/topics/behavioral-economics/) | [`pro/growth.md`](pro/growth.md) |
+| 📊 Metrics | [Tracking plans and metric drops](https://gtm-k.github.io/product-skill/topics/tracking-and-diagnosis/) | [`pro/metrics.md`](pro/metrics.md) |
+| 💰 Pricing | [Price rises, discounts and billing](https://gtm-k.github.io/product-skill/topics/price-changes/) | [`pro/pricing.md`](pro/pricing.md) |
+| 🎯 Positioning | [Rivals, win/loss and deals](https://gtm-k.github.io/product-skill/topics/rivals-and-deals/) | [`pro/positioning.md`](pro/positioning.md) |
+| 🤖 AI products | [AI feature design and own use](https://gtm-k.github.io/product-skill/topics/ai-design-and-own-use/) | [`pro/ai-evals.md`](pro/ai-evals.md) |
+
+*Want them all in one go?* Download this repository as a ZIP (green **Code** button → **Download ZIP**) and keep `SKILL.md` and the `pro` folder.
+
+---
+
 ## Why this, vs. the alternatives
 
 |  | **🎯 product-skill** | Plain AI chat | PM prompt & skill packs | Paid PM tools |
@@ -170,9 +193,9 @@ Copy a line, paste your own details, and go:
 
 ## License & credits
 
-**License:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — reuse and adapt with attribution; share alike.
+**License:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — reuse and adapt with attribution; share alike. The short quotes in the “From practice” parts belong to the people quoted and to their publishers; the license does not cover them.
 
-Specific claims in the file name their source inline. It synthesizes the work of practitioners and researchers including Marty Cagan, Teresa Torres, Melissa Perri, Shreyas Doshi, Clayton Christensen, April Dunford, Geoffrey Moore, Madhavan Ramanujam, Ronny Kohavi, Lenny Rachitsky, Marily Nika, Hamel Husain & Shreya Shankar, Lafley & Martin, Larry Keeley (Doblin), Wheelwright & Clark, Nicholas Carr, and many more.
+Specific claims in the files name their source inline; the full list is in [SOURCES.md](SOURCES.md). It synthesizes the work of practitioners and researchers including Marty Cagan, Teresa Torres, Melissa Perri, Shreyas Doshi, Clayton Christensen, April Dunford, Geoffrey Moore, Madhavan Ramanujam, Ronny Kohavi, Lenny Rachitsky, Marily Nika, Hamel Husain & Shreya Shankar, Lafley & Martin, Larry Keeley (Doblin), Wheelwright & Clark, Nicholas Carr, and many more.
 
 > 🛠️ **Building on it, or want to extend it?** See **[CONTRIBUTING.md](CONTRIBUTING.md)** — how it works, the PRO modules, and how to customize or contribute.
 

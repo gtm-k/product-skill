@@ -6,7 +6,7 @@ Thank you for your interest in improving this product management skill file. Con
 
 ## How it's built
 
-product-skill is deliberately **one lean file** (`SKILL.md`). It opens by telling the AI to do five things on every product question: ask only the clarifying questions that genuinely matter, pick the *single* right framework instead of dumping a menu, lead with a recommendation, tag its confidence, and run a blind-spot check sized to the stakes. A short routing section sends each kind of request (prioritization, pricing, metrics, discovery, and so on) to the matching part of the file. Keeping it to one portable file is a design choice: it loads fast, stays readable, and the same plain-text file runs on every platform — no bundle, no scripts, nothing to break when a tool updates.
+product-skill is a one-stop shop for product management that starts with **one lean file** (`SKILL.md`). It opens by telling the AI to do six things on every product question: ask only the clarifying questions that genuinely matter, pick the *single* right framework instead of dumping a menu, lead with a recommendation, tag its confidence, run a blind-spot check sized to the stakes, and use the right module or name it. A short routing section sends each kind of request (prioritization, pricing, metrics, discovery, and so on) to the matching part of the file. Keeping it to one portable file is a design choice: it loads fast, stays readable, and the same plain-text file runs on every platform — no bundle, no scripts, nothing to break when a tool updates.
 
 ## Go deeper — PRO modules
 
@@ -14,15 +14,20 @@ The base file handles the everyday job on its own. For a task that needs deep, w
 
 | `Load PRO:` | Use when you're… | Paste from |
 |---|---|---|
-| `pricing` | running a willingness-to-pay study, tiering, or AI/outcome pricing | `pro/pricing.md` |
-| `ai-evals` | building a full eval plan, validating an AI judge, testing an agent, or monitoring quality | `pro/ai-evals.md` |
-| `positioning` | doing an end-to-end positioning build, sales pitch, or launch plan | `pro/positioning.md` |
-| `growth` | designing experiments, growth loops, or a PLG motion | `pro/growth.md` |
+| `pricing` | running a willingness-to-pay study, tiering, or AI/outcome pricing; also raising prices, giving discounts or fixing billing | `pro/pricing.md` |
+| `ai-evals` | building a full eval plan, validating an AI judge, testing an agent, or monitoring quality; also designing an AI feature or using AI in your own work | `pro/ai-evals.md` |
+| `positioning` | doing an end-to-end positioning build, sales pitch, or launch plan; also answering a rival, studying lost deals or answering a formal bid request | `pro/positioning.md` |
+| `growth` | designing experiments, growth loops, or a PLG motion; also fixing activation and churn, proving a change without an A/B test, or finding out why people do not act | `pro/growth.md` |
 | `discovery` | writing interview guides, designing assumption tests, or translating needs to a spec (House of Quality) | `pro/discovery.md` |
-| `metrics` | building a North Star + input-metric tree, value-driver tree, or platform-renewal metrics | `pro/metrics.md` |
+| `metrics` | building a North Star + input-metric tree, value-driver tree, or platform-renewal metrics; also writing a tracking plan or finding out why a metric dropped | `pro/metrics.md` |
+| `people` | deciding who decides, telling executives good or bad news, sorting requests, or hiring and coaching PMs | `pro/people.md` |
+| `delivery` | slicing and dating a release, handling debt and outages, or running an API or internal tool | `pro/delivery.md` |
+| `commercial` | building a business case, planning the year, or buying, partnering and merging | `pro/commercial.md` |
+| `trust` | dealing with user harm, legal duties, regulated products or supplier shocks | `pro/trust.md` |
+| `product-types` | working on hardware, zero to one, a turnaround or the public sector | `pro/product-types.md` |
 | `strategy` | writing a strategy doc, business plan, portfolio/project-mix plan, or platform/innovation strategy | `pro/strategy.md` |
 
-If a module isn't loaded, the file tells the AI to hand over the link and offer a clearly-flagged lighter answer from the base file — never to fake the curated depth.
+If a module isn't loaded, the file tells the AI to hand over the link and offer a clearly-flagged lighter answer from the base file — never to fake the curated depth. 24 topics stand only in a module; the table at the top of `SKILL.md` lists them. The sources are in [SOURCES.md](SOURCES.md).
 
 ## Customizing it for yourself
 

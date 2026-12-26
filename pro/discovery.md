@@ -76,7 +76,7 @@ The OST (Torres) is a living artifact, not a one-time diagram. Build it in this 
 > **ASSUMPTION TESTS (leaves — riskiest first, §4):**
 > - S4 riskiest = **Model-Capability** ("LLM maps arbitrary columns at the bar") → offline golden-set eval *before any UI*; pre-set bar e.g. ≥90% correct column maps on 50 real files *(illustrative)*.
 > - S3 riskiest = **Viability** (does white-glove margin survive at scale?) → margin model on time-per-import × volume.
-> - S1 riskiest = **Desirability/Usability** (does a confirmation screen actually move completion?) → 5-user prototype task.
+> - S1 riskiest = **Desirability/Usability** (do users notice and understand the confirmation screen?) → 5-user prototype task; it can't show that completion rises.
 >
 > Before any of these tests: harm-screen every branch and **pre-mortem (§5)** the risky ones (S4 can silently corrupt customer data → its validation preview is not optional). After them, run **one end-to-end Wizard-of-Oz** of the whole import flow before full build — branch assumptions can each pass yet the integrated flow still fail.
 
@@ -176,4 +176,18 @@ AI accelerates synthesis but is a research *assistant*, not the researcher — u
 **Software translation:** customer attributes = the ranked opportunities off the OST (§3); ECs = measurable system behaviors (p95 latency, time-to-first-value, error rate); the roof = architecture trade-offs (cache freshness vs write cost; recall vs precision). The discipline that ports: **set targets as satisfaction values, not ranges, and surface the roof trade-off *before* committing the spec** — most "the feature shipped but something else got worse" misses are unmapped roof effects.
 
 **When NOT to draw the full house:** it's heavy — reserve the full grid for multi-team, high-coordination, expensive-to-change builds (hardware, regulated, platform); for a small reversible software bet, borrow the relationship-matrix *thinking* (which spec serves which ranked need, what it trades against) without drawing the chart. **Confidence: HIGH** (canonical HBR; figures verbatim from the article).
+
+---
+
+## From practice: the everyday subjects
+
+What people who do this work say about subjects of the base file, in their own words.
+
+### Discovery
+
+- Build for the unplanned use you already see. Look for people who use your product for a job it was not designed for. Cherny saw data scientists analyze data in Claude Code, a coding tool. Our note: it tells you nothing about non-users. “it's just such a strong indicator that you should just build a product and people are going to like that.” Boris Cherny, Head of Claude Code, Anthropic, Lenny's Podcast, February 2026.
+- Look for a project the buyer cannot postpone. Ask which project on the buyer's list cannot wait, and why present tools fall short. In the quote, Snyder speaks as a buyer. His startup had daily test users but, he says, struggled for two years to sell. “it's great that your product solves our pain points, problems, offers a ton of value, but I'm not going to drop my priorities to buy it.” Rob Snyder, author of The Power of Pull, Lenny's Podcast, October 2026.
+- Check if you can predict problems before support tickets show them. Like this page, Patton asks for at least weekly talks with users. His added test of enough: you see problems coming before support tickets report them. It is his rule of thumb, not a measured threshold. “the other test for enough is when you can predict problems before they show up in support tickets.” Jeff Patton, product coach, author of User Story Mapping, Lenny's Podcast, December 2026.
+
+In “From practice”, “this page” means the section on that subject. The quotes belong to the people quoted and to their publishers; the CC BY-SA license does not cover them.
 ===== END PRO: DISCOVERY =====

@@ -1,6 +1,8 @@
 ===== BEGIN PRO: METRICS =====
 Load when: designing a North Star + input tree, building a growth-accounting/retention model, defining guardrails, picking a B2B or agent/AI outcome metric, building a value-driver tree (impact × controllability), or auditing a metric that "looks up" while value isn't. Base §Metrics routes here for the worked depth. All `~`/band numbers are directional / point-in-time — verify against your own data.
 
+**Also in this module, and only here:** Tracking plans and metric drops.
+
 ## 1. North Star + 3-5 input tree — the WORKED decomposition
 **Rule (Amplitude North Star Playbook):** ONE metric that captures delivered customer value + revenue, broken into **3-5 *movable* input metrics** that ladder to it multiplicatively or additively. Inputs must be (a) leading, (b) ownable by a team, (c) collectively ~explain the NSM. If an input can't be moved by a squad next quarter, it's a context metric, not an input.
 
@@ -34,7 +36,7 @@ Pick the guardrails that could move *against* the user while the NSM rises:
 |---|---|---|
 | Quality / health | error rate, p95 latency, crash-free % | "engagement" that's actually rage-clicking |
 | Customer sentiment | CSAT, thumbs-down rate, support-ticket rate | depth bought by annoyance |
-| Trust & safety | report rate, policy-violation exposure | growth via toxic/unsafe content |
+| Trust & safety | violation prevalence (violating views ÷ total views); report rate only as a side signal (it undercounts harm) | growth via toxic/unsafe content |
 | Unit economics | gross margin, cost per active user, COGS/session | usage that loses money |
 | Retention / churn | logo + revenue churn, dormancy rate | a spike that doesn't stick |
 
@@ -126,7 +128,7 @@ Tells, and the paired value metric that exposes each:
 | NRR (B2B SaaS, mid/high ACV) | <90% | 100-110% | 120%+ |
 | Standard freemium free→paid (6 mo, self-serve) | <2.5% | 3-5% | 8%+ |
 
-**PMF probe (Sean Ellis test):** ≥40% of activated users would be "very disappointed" without the product → signal of product-market fit. Survey *activated* users only; an unactivated cohort answers about a product they never experienced.
+**PMF probe (Sean Ellis test):** ≥40% of activated users would be "very disappointed" without the product → signal of product-market fit. Survey *activated, recently active* users only (Superhuman: 2+ uses in the last two weeks); an unactivated cohort answers about a product they never experienced. State the segment and the number of answers: 16 of 40 (40%) fits a true 26-55% (95% interval, our calculation), and narrowing the segment alone moved Superhuman from 22% to 33% (Vohra, 2018).
 
 ## 9. Value-driver tree — the business-value twin of the North Star tree (L.E.K.)
 The §1 North Star tree factors *customer* value into movable product inputs. The **value-driver tree** factors *enterprise/shareholder* value (NPV / operating profit) into the operating drivers a team can move — **price · volume · mix · cost · capital · retention** — then ranks them by **leverage, not by how aggressively you can manage them.** Use it to connect a product metric to dollars (business case, exec memo) and to catch the trap L.E.K. names directly: *companies "unintentionally reward managers for attaining performance measures which have little impact on value."* (L.E.K. Consulting, *Identifying & Managing Key Value Drivers*, Exec Insights XIX-36, © 2017.)
@@ -161,4 +163,91 @@ Two tests, **both required: significant value impact AND controllable.** Most op
 **Worked (the paper's measurement-systems firm, Family B):** five derivatives off one platform ran ~**0.11** efficiency until the fourth spiked to **0.42** (architecture at its limit); the third product returned **$259 in sales per R&D dollar** before leverage fell — management should have *started* renewal at that peak, not after a crash.
 
 **Where it sits:** the §1 North-Star tree factors *customer* value; the §9 value-driver tree factors *enterprise* value; this factors *R&D-portfolio* health — the engineering-investment twin. Read E and L *with* product-change, quality, and market context (a fast-growing market flatters L; a supplier/component breakthrough can flatter E), and note they exclude manufacturing-engineering and market-introduction cost. Pair the renewal call with §Strategy share-vs-vary platform decisions. **Confidence: HIGH** (peer-tier MIT working paper; 20+yr dataset across five families).
+
+---
+
+## Tracking plans and metric drops
+
+In short: Sign-ups fell, and your boss asks why. This page helps you check the number, find where and why it fell, and choose which user actions (events) to record.
+
+Start here: Take one metric, such as weekly sign-ups. Write down what you measure, how, and what counts (see Operational definition below).
+
+Use when: Why do two dashboards disagree? · Is this drop real? · Where did the drop happen? · What caused the drop? · Which events should we log? · How do we name events?
+
+Order of checks (ours): definition, complete data, lost events, real change or noise, place, cause. Stop when one step explains the move.
+
+### Trust the number first
+
+Late data or a changed definition can look like a drop: check before you explain.
+
+**Operational definition** (three-part form: W. Edwards Deming; via Cedric Chin, 2023): one exact counting rule per metric, in three parts: criterion (what you measure), test procedure (how), decision rule (what counts). Dashboards disagree? Compare these parts before the numbers. A new counting method starts a new series, not a movement in the old one. ⚠️ Makes numbers comparable, not true.
+
+| Why two correct numbers differ | Google Analytics 4 (tracking tool; help pages, December 2026) | Do this (ours) |
+|---|---|---|
+| Unfinished day | processing 24–48 hours; some data up to 7 days late | wait 2 days; recheck after 7 |
+| Channel credit moves | which ad or site gets the credit can change, up to 12 days after the key event (such as a purchase) | report no channel drop earlier |
+| Device offline | stored events are ignored after 2 calendar days plus today | expect totals below those of your own system (server) |
+| Counts are estimates | mostly under 1% off, sometimes more: 1,463 sessions (visits) in reports, 1,501 in BigQuery (database) (Google's example) | read a trend in one tool |
+
+**Client event-loss rate** (Dmitriev et al., Microsoft, 2017): the share of app or browser (client) events that never arrive. 1 − (client events received ÷ matching server events). Example (ours): 950 client events ÷ 1,000 server events = 95%, so 5% lost. No server event? Number the events, count the gaps. Loss is not random: in a Skype test, the new version kept the app awake longer and lost fewer events than the old one, so no client-event metric could be compared. ⚠️ The paper gives no acceptable level. Prefer server events for decisions.
+
+### Decide if the drop is real
+
+Some drops are normal ups and downs (noise), some are real (signal). This chart helps separate them.
+
+**XmR chart** (Walter Shewhart, 1931; this form W. J. Jennett, 1942; via Donald Wheeler): a line chart with limits above and below (±) the mean (average). Limits = mean ± 2.66 × average gap (moving range, mR) between neighboring points (X). Example (ours): mean 100, average gap 10: limits 73.4 and 126.6. Signals: a week at 70, or one gap above 32.7. Investigate only: (1) a point outside the limits; (2) one gap above 3.27 × average gap; (3) three of four successive points nearer the same limit than the mean; (4) eight in a row on one side of the mean. About 3% false alarms for most real data; needs 6 points; limits settle at 10–15 (Chin). Fewer than 6? Go to the next step, the place, and say that noise is not ruled out (ours). Set the limits from earlier weeks, then check the new week (ours). ⚠️ Limits from ordinary standard deviation (spread) are too wide when something changed. Chart weekly values (ours); weekday cycles break daily charts.
+
+### Find where it fell
+
+A total hides which part fell, such as one browser.
+
+**Split the ratio** (Dmitriev et al., 2017): beside every rate, such as clicks ÷ displays (times shown), show its top (numerator) and bottom (denominator). An MSN.com test moved a content block up the page: click rate per user fell 40%, but clicks rose 74%, displays 200%, and revenue rose too. ⚠️ Once the denominator moves, the rate no longer measures quality.
+**Rate effect and mix effect** (Evelyn Kitagawa, 1955; via Das Gupta, US Census Bureau, 1993): a total rate can fall because segments (groups) got worse or weaker ones grew. Add up all segments: rate effect = (new rate − old rate) × average share; mix effect = (new share − old share) × average rate. Example (ours): phones: share 40%, then 60%; rate 6%, then 4%. (4% − 6%) × 50% = −1 percentage point. Example (ours): phones as before; computers: share 60%, then 40%, rate 15%. 20% × 5% − 20% × 15% = −2 points. Together: the full change. In our view, a mix effect points to acquisition (winning users), a rate effect to the product. ⚠️ Not proof of cause. Choose segments before you look.
+**Adtributor** (Bhagwan et al., Microsoft, 2014): compares each segment's total with its forecast. Explanatory power = segment's change ÷ total change, both against forecast (totals, not rates). Example (ours): orders 100 below forecast, one browser 80 below: 80 ÷ 100 = 80%. Per dimension (browser, device), keep the smallest set of segments that together explain 67% of the change, each over 10% of the change. Suspect the dimension whose segment shares (parts of the total) moved most against forecast, not the biggest segment; compare the largest move in each dimension (our shortcut). ⚠️ One ad system, 128 unusual moves, 2013, checked against manual diagnosis: 95% right within its top three, 20% without the share test. Finds the place, not the cause.
+
+### Name the cause
+
+First rule out the guesses that do not fit the facts.
+
+**IS / IS NOT** (Charles Kepner and Benjamin Tregoe, *The Rational Manager*, 1965): a table to rule out causes. Write what, where, when and how much is affected, and what could be but is not. List what differs and what changed. Test the cause that explains both columns with the fewest assumptions. A cause that hit everyone cannot alone explain one segment's drop. ⚠️ Until tested, report the cause as unknown. Asking why five times (“five whys”) tends to favor a timeline over the wider system (Peerally et al., health care, 2017).
+
+### Decide what to track
+
+A tracking plan lists the events you record. Collect no more than your questions need.
+
+**Intent, success, failure events** (Crystal Widjaja, Reforge, 2020): per journey (such as sign-up), record the step before (intent, such as pressing “Sign up”), the completed action (success) and the failure between. Some failures send no event: count intent with no success and no recorded failure inside a set time (article: 5 minutes). Before you add an event, ask: if 99% of users did this, what would we do? No answer: leave it out. ⚠️ Practitioner advice. Add an owner (ours).
+**Object + Action names, about 30 events** (Segment docs; Timo Dechau, 2023): how to name an event: Blog Post + Read; dates and values go in properties (details). Problems start above 30 unique event names, such as several names for one action. ⚠️ One consultant's experience; 40–50 may still work.
+**Data collection review with an end date** (Mozilla, Firefox request form): no new event without a form: its question, why current data cannot answer it, how sensitive it is, how users opt out, and for how long (fixed date, 6 months renewable, or permanent with a named person). Check URLs, page titles and search boxes for personal data (Google). ⚠️ Not a legal check. Ask a lawyer: purpose, consent, storage time.
+
+### Measure it
+
+Two numbers show if you get better and faster at explaining drops.
+
+Monthly (ours): % of investigations that end in a tested cause; median (middle) time from alert to place. By hand, Microsoft's ad team averaged 73 minutes to find the place (2014).
+
+### From practice
+
+What people who do this work say about it, in their own words.
+
+- Look at the spread before you cut a weak channel. At DoorDash, referral looked below average, but it held two groups: great customers who referred others like them, and people in it only for free credit. The team recommended better fraud checks and caps. One company's account. “referral as a channel was a bit misleading when you would look at the average in terms of payback” Jessica Lachs, VP of analytics and data science, DoorDash, Lenny's Podcast, July 2024.
+
+- Check the translated words before you blame the idea. A new feature fails? Look at what users enter, market by market. Translation was one cause of several: Instagram's first Close Friends version also confused people; the repair took two or three years, as he recalls it. “we looked at the data and people were only adding one close friend to their list because it was mistranslated as best friend in many markets” Robby Stein, VP of Product, Google Search; earlier a product leader at Instagram, Lenny's Podcast, October 2025.
+
+- Check events against the tracking plan before release. Let the automatic checks on each code change (CI) test the tracking code against the plan's agreed format (schema). Snyk did this because its data was hard to trust; Williams claims “absolute confidence” since then, without figures. “now we test conformance to schema of the instrumented code in our CI processes” Ben Williams, VP of Product at Snyk at the time, Lenny's Podcast, November 2022.
+
+### Where to go next
+
+You must report the drop: → Executive updates and bad news. Your fix needs proof: → Prove a change without A/B tests.
+
+---
+
+## From practice: the everyday subjects
+
+What people who do this work say about subjects of the base file, in their own words.
+
+### Metrics
+
+- Say your core value in words and in metrics. Write one line that says why people return every day, then give each part a metric shown to drive retention; he calls this proof hard. Snap and Discord, both consumer apps, used it to judge roadmap ideas. “If it's just metrics, it's kind of meaningless to people. If it's just a phrase, it doesn't get actioned day to day” Peter Sellis, former Head of Product at Discord, Lenny's Podcast, September 2026.
+
+In “From practice”, “this page” means the section on that subject. The quotes belong to the people quoted and to their publishers; the CC BY-SA license does not cover them.
 ===== END PRO: METRICS =====

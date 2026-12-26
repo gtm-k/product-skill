@@ -2,7 +2,7 @@
 
 Stack: hand-built static site in `site/` — plain HTML/CSS/JS, no framework, no build step. Vendored GSAP in `site/assets/vendor/` (enhancement only; every page renders without JS).
 
-Canonical content: `SKILL.md` (v4.3) + `pro/*.md`. Transcribe faithfully — never paraphrase numbers; each page footer stamps `Built from SKILL.md v4.3`.
+Canonical content: `SKILL.md` (v5.0) + `pro/*.md`. Transcribe faithfully — never paraphrase numbers; each page footer stamps `Built from SKILL.md v5.0`.
 
 Design system: `site/assets/site.css` + `site/assets/site.js` (tokens/primitives ported from the live landing page).
 
