@@ -83,7 +83,7 @@ You go on sale: → Physical product: stock and returns. The plan needs money: �
 
 In short: The factory needs your order, and nobody knows yet how many will sell. This page helps you choose a number, see what buyers want, stay in stock and learn why units come back.
 
-Start here: Ask one reseller, such as a shop, how many units it received and sold last month. Sold divided by received is sell-through (second part): it shows if units sell or only ship.
+Start here: Ask one reseller, such as a shop, how many units it received and sold last month. Sold divided by received is sell-through (second part): it shows if new units sell or only ship. Ask for the stock left, too.
 
 Use when: How many units to buy? · Did it sell, or only ship? · How much safety stock? · Why do units come back? · Should we tighten the return policy? · What did a wrong buy cost? For warranty and spare parts → Hardware build gates and cost.
 
@@ -101,7 +101,7 @@ Buy too few units and you run out (a stockout). Buy too many and you pay for the
 
 Demand is what people want to buy. Your figures can hide it: units lie unsold in a shop, or buyers find an empty shelf.
 
-**Sell-through against sell-in** (retail practice): sell-through = units sold to end buyers ÷ units received, same period. Example (ours): 60 sold ÷ 100 received = 60%. Sell-in is what you shipped; unsold units become reseller stock. Write sell-through data into reseller contracts, as IBM, HP and Apple did (Lee and others, 1997). ⚠️ Shopify’s “good” 70–80% has no sample.
+**Sell-through against sell-in** (retail practice): sell-through = units sold to end buyers ÷ units received, same period. Example (ours): 60 sold ÷ 100 received = 60%. It leaves out older stock, so read it beside the units still on the shelf. Nothing received: no ratio, look at the stock. Sell-in is what you shipped; unsold units become reseller stock. Write sell-through data into reseller contracts, as IBM, HP and Apple did (Lee and others, 1997). ⚠️ Shopify’s “good” 70–80% has no sample.
 
 **Censored demand** (definition: Mersereau, 2015; estimate: Fisher and others, 1994): sales leave out buyers who found an empty shelf, so a stocked-out week shows a floor, not demand: the rest stays hidden (censored). Log unfilled orders, or scale up: a steady seller out of stock after week 8 of 10 could have sold 25% more. ⚠️ Assumes even sales, no switch to other items.
 
@@ -168,7 +168,7 @@ New products and troubled ones need different work. Name yours, then check if yo
 
 **STARS** (Michael Watkins, *The First 90 Days*; HBR, 2009): five business situations, by first letter: start-up (new), turnaround (in crisis), accelerated growth (growing fast), realignment (drifting into trouble), sustaining success (doing well). In our view, label each product, not the company. Turnaround: people see the crisis, so act fast. Realignment: people may deny the trouble, so show evidence first. ⚠️ Advice, no outcome data.
 
-**Default alive or default dead** (Paul Graham, 2015): with flat costs and recent revenue growth, do you reach profit before cash runs out? Months to profit: n = ln(costs ÷ revenue) ÷ ln(1 + growth), all monthly, 10% = 0.1; round up. Alive if your cash covers the sum of the monthly losses (costs − revenue) until revenue reaches costs (ours). In spreadsheets, ln is LN. Example (ours): costs $121K, revenue $100K, growth 10%: n = 2; losses $21K, then $11K: you need $32K. With a loss and no growth, you are default dead. Write down plan B and its switch date. Slow growth usually means a weak product; hiring rarely helps. ⚠️ Too hopeful: cloud firms' growth usually slows (→ Business case, forecast and budget).
+**Default alive or default dead** (Paul Graham, 2015): with flat costs and recent revenue growth, do you reach profit before cash runs out? Months to profit: n = ln(costs ÷ revenue) ÷ ln(1 + growth), all monthly, 10% = 0.1; round up. Alive if your cash covers the sum of the monthly losses (costs − revenue) until revenue reaches costs (ours). In spreadsheets, ln is LN. Example (ours): costs $121K, revenue $100K, growth 10%: n = 2; losses $21K, then $11K: you need $32K. The formula needs a loss, some revenue and growth above zero. With a loss and no growth, or falling revenue, you are default dead; with a profit, you are already alive. Write down plan B and its switch date. Slow growth usually means a weak product; hiring rarely helps. ⚠️ Too hopeful: cloud firms' growth usually slows (→ Business case, forecast and budget).
 
 ### Zero to one: find fit, or stop
 

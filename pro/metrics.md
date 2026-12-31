@@ -193,7 +193,7 @@ Late data or a changed definition can look like a drop: check before you explain
 | Device offline | stored events are ignored after 2 calendar days plus today | expect totals below those of your own system (server) |
 | Counts are estimates | mostly under 1% off, sometimes more: 1,463 sessions (visits) in reports, 1,501 in BigQuery (database) (Google's example) | read a trend in one tool |
 
-**Client event-loss rate** (Dmitriev et al., Microsoft, 2017): the share of app or browser (client) events that never arrive. 1 − (client events received ÷ matching server events). Example (ours): 950 client events ÷ 1,000 server events = 95%, so 5% lost. No server event? Number the events, count the gaps. Loss is not random: in a Skype test, the new version kept the app awake longer and lost fewer events than the old one, so no client-event metric could be compared. ⚠️ The paper gives no acceptable level. Prefer server events for decisions.
+**Client event-loss rate** (Dmitriev et al., Microsoft, 2017): the share of app or browser (client) events that never arrive. 1 − (client events received ÷ matching server events). Example (ours): 950 client events ÷ 1,000 server events = 95%, so 5% lost. No server event? Number the events, count the gaps (events lost at the very end leave no gap). Loss is not random: in a Skype test, the new version kept the app awake longer and lost fewer events than the old one, so no client-event metric could be compared. ⚠️ The paper gives no acceptable level. Prefer server events for decisions.
 
 ### Decide if the drop is real
 

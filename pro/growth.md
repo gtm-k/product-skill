@@ -147,7 +147,7 @@ Churn mixes customers who decide to leave with customers whose payment failed. A
 
 **Retention futility** (Eva Ascarza, Journal of Marketing Research, 2018): the customers most likely to leave may not be the best to target with an offer. Give the offer to a random half, no offer to the rest (control group). Per segment (customer type), `uplift = renewal rate with offer − without`; send it only where uplift is clearly above zero. Example (ours): 70% renew with it, 60% without: uplift 10 points. In two field experiments, targeting by response to offers beat targeting by risk. ⚠️ In a small B2B base (selling to companies), noise (chance) hides the effect. A red health score says who may leave, not who can be saved.
 
-**Cancel-flow save offers** (Churnkey, 2025, 3M cancel sessions): when a customer cancels, ask the reason, match one offer: discount for budget, pause for low use. Keep “cancel now” visible; a hidden exit traps people (our view; → User harm, minors, abuse and moderation). Already left? Test the offer on a random half first (our view). Top stated reason: budget (33%). Accepted offers: 54% discounts, 19% pauses. ⚠️ Vendor data, no control group. Judge a save on net revenue after the discount ends, against a random no-offer group.
+**Cancel-flow save offers** (Churnkey, 2025, 3M cancel sessions): when a customer cancels, ask the reason, match one offer: discount for budget, pause for low use. Keep “cancel now” visible; a hidden exit traps people (our view; → User harm, minors, abuse and moderation). Already left? Test the offer on a random half first (our view). Top stated reason: budget (33%). Accepted offers: 54% discounts, 19% pauses. ⚠️ Vendor data, no control group. Judge a save on total net revenue from the day of the offer, discount months included, against a random no-offer group.
 
 ### Channels
 
@@ -223,7 +223,7 @@ A design is a way to estimate what would have happened without the change. Take 
 
 A false win looks like success, but your change did not cause it. Check both traps before you report.
 
-**Regression to the mean** (Francis Galton; formula via William Trochim; remedies: Linden, 2013): with no action, a group picked for extreme scores drifts toward the average (mean). It closes about 100×(1−r)% of its gap (r: correlation between periods, all accounts; 1 is a perfect link). At r 0.5, half closes: a useless rescue plan for your worst accounts looks good. Pick on the average of several periods and hold some accounts back by lot. ⚠️ Small for units near the average.
+**Regression to the mean** (Francis Galton; formula via William Trochim; remedies: Linden, 2013): with no action, a group picked for extreme scores drifts toward the average (mean). If average and spread stay the same between periods, it closes about 100×(1−r)% of its gap (r: correlation between periods, all accounts; 1 is a perfect link). At r 0.5, half closes: a useless rescue plan for your worst accounts looks good. Pick on the average of several periods and hold some accounts back by lot. ⚠️ Small for units near the average.
 
 **Intention-to-treat comparison** (lesson: Coronary Drug Project, 1980): group people by your offer, not their use. Do not compare users of the change with non-users: they already differ, and adjusting for user data may not fix that. Compare everyone offered the change, used or not, with everyone not offered it. No random offer? Use a design above. ⚠️ Low use dilutes the effect.
 

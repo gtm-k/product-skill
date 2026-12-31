@@ -196,7 +196,7 @@ Other teams build reports and decisions on your data. As a product, it has an ow
 
 **Data contract** (Andrew Jones, 2021): the producing team publishes a versioned schema (fields and types) designed for consumers, not a copy of its database tables, and guards it like a customer API (avoids breaking changes). ⚠️ The producer does the work, others benefit; agree on capacity first (in our view).
 
-**Data downtime** (Barr Moses, Monte Carlo, about 2019): how long your data is wrong or missing. Incidents per period × (average time to detect + average time to resolve). Example (ours): 4 incidents in a month, found after 3 hours, fixed 5 hours later: 4 × (3 + 5) = 32 bad hours; resolution takes longer: speed it up first. In our view: many incidents → prevent; slow detection → monitor; slow resolution → name owners, write runbooks (repair guides). ⚠️ Vendor metric; detecting more incidents raises it (in our view); average time to resolve varies a lot by chance (→ Debt, bugs, outages and rewrites).
+**Data downtime** (Barr Moses, Monte Carlo, about 2019): how long your data is wrong or missing. Incidents per period × (average time to detect + average time to resolve). Example (ours): 4 incidents in a month, found after 3 hours, fixed 5 hours later: 4 × (3 + 5) = 32 bad hours; resolution takes longer: speed it up first. Two incidents on the same data at the same time: count those hours once. In our view: many incidents → prevent; slow detection → monitor; slow resolution → name owners, write runbooks (repair guides). ⚠️ Vendor metric; detecting more incidents raises it (in our view); average time to resolve varies a lot by chance (→ Debt, bugs, outages and rewrites).
 
 ### Check that it worked (in our view)
 

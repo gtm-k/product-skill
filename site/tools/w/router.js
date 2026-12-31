@@ -39,7 +39,7 @@
       frameworks: ["Skills matrix", "Magic Loop", "Super-IC"], url: "../guide/career/" }
   ];
   var TEMPLATES = { key: "templates", num: "T", title: "Templates", tagline: "Pick one, fill it, lead with the decision.",
-    blurb: "Route by reader: people who must agree → 10-section PRD first; a coding agent → 6-section AI-codegen PRD. If it uses AI, add the quality bar and the hard limits. The test cases come after launch, from real failures.",
+    blurb: "Route by reader: people who must agree → 10-section PRD first; a coding agent → 6-section AI-codegen PRD. If it uses AI, add the quality bar and the hard limits. Before you design, check on a small test set that the AI can do the job. After launch, add test cases from real failures.",
     frameworks: ["10-section PRD", "AI-codegen PRD", "Strategy doc", "OKR fill-in", "Business plan"], url: "../templates/" };
 
   var TASKS = [

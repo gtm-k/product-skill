@@ -116,7 +116,7 @@ Use it often? The installed skill holds the base file and all 12 modules. Your A
 | App | How to install |
 |---|---|
 | **Claude** (every plan) | Turn on code execution (**Settings → Capabilities**). Then **Plugins → Add → Upload plugin**, and choose the ZIP. Older layout: **Customize → Skills → + → Create skill → Upload a skill**. |
-| **Gemini** (personal account, 18+, on a computer) | On gemini.google.com: **Customize → Skills → Create → Upload**, choose the ZIP, then **Create**. |
+| **Gemini** (personal account, 18+, on a computer) | On gemini.google.com: unpack the ZIP, open **Customize → Skills → Create → Upload**, choose the folder `product-skill`, then **Create**. |
 | **ChatGPT** (Business, Enterprise, Healthcare, Edu) | **Plugins → Skills → Add → Upload from your computer**, and choose the ZIP. OpenAI does not list personal plans: use a Project there. |
 | **Claude Code, Codex, Cursor, Copilot and more** | With Node.js, run `npx skills add https://gtm-k.github.io/product-skill/download/product-skill.zip` |
 | **Perplexity Computer** | **Plugins → Add custom → Upload plugin or skill**, and choose `SKILL.md`. It wants that file at the top level, so this ZIP does not fit. |

@@ -138,7 +138,7 @@ The leak is the gap between list price and what customers pay. If it grows, a hi
 
 Customers can also leave for other reasons. See which losses the rise caused, and if it paid off.
 
-Our view: raise prices in random, dated batches of customers (app stores: by country; → Prove a change without A/B tests). After one renewal cycle, compare raised batches with those still waiting. The rise worked if raised batches lose a smaller extra share of units than the break-even for the realized rise. Extra share = (raised loss − waiting loss) ÷ (100% − waiting loss). Example (ours): raised batches lose 8% of units, waiting ones 5%: 3 ÷ 95 = 3.2% extra. Break-even (realized 5% rise, 80% margin): 5 ÷ (80 + 5) = 5.9%, so the rise worked. Count downgrades.
+Our view: raise prices in random, dated batches of customers (app stores: by country; → Prove a change without A/B tests). After one renewal cycle, compare raised batches with those still waiting. The rise worked if raised batches lose a smaller extra share of units than the break-even for the realized rise. Extra share = (raised loss − waiting loss) ÷ (100% − waiting loss). Example (ours): raised batches lose 8% of units, waiting ones 5%: 3 ÷ 95 = 3.2% extra. Break-even (realized 5% rise, 80% margin): 5 ÷ (80 + 5) = 5.9%, so the rise worked. Count downgrades. The test needs units of about the same price and margin. If they differ, compare contribution (revenue − variable costs) per starting customer, raised against waiting: a few lost large customers can cost more than the rise brings.
 
 ### From practice
 

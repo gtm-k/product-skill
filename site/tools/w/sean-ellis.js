@@ -45,7 +45,11 @@
   function fmtRange(r, pct) {
     var lo = Math.round(r.lo), hi = Math.round(r.hi);
     var whole = lo <= pct && hi >= pct && (lo < THRESHOLD) === (r.lo < THRESHOLD) && (hi < THRESHOLD) === (r.hi < THRESHOLD);
-    return whole ? lo + "%–" + hi + "%" : fmtPct(r.lo) + "–" + fmtPct(r.hi);
+    if (whole) return lo + "%–" + hi + "%";
+    var a = fmtPct(r.lo), b = fmtPct(r.hi);
+    // very small shares: more decimals, so that the entered percentage stays inside
+    if (parseFloat(a) > pct || parseFloat(b) < pct) { a = Math.floor(clean(r.lo * 1e4)) / 1e4 + "%"; b = Math.ceil(clean(r.hi * 1e4)) / 1e4 + "%"; }
+    return a + "–" + b;
   }
 
   // Pure: PMF read against the 40% bar. s = { pct, n }; a bare number is a percentage without a number of answers.

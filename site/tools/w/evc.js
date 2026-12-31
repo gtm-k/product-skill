@@ -64,7 +64,7 @@
       evc: evc, capLow: capLow, capHigh: capHigh, good: good, better: better, best: best,
       over: { good: good > evc, better: better > evc, best: best > evc },
       evcF: fmt(evc), capBand: show(capLow) + " – " + show(capHigh),
-      goodF: showT(good), betterF: showT(better), bestF: showT(best)
+      goodF: showT(good), betterF: show(better), bestF: showT(best)
     };
   }
 
