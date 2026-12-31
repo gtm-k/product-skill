@@ -63,6 +63,15 @@
 
 /* Dual-track two-lane */
 .pg-exec-track { display: flex; flex-direction: column; gap: 12px; }
+.pg-exec-week__t { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.2; color: var(--ink-800); margin: 40px 0 16px; }
+.pg-exec-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.pg-exec-day { display: grid; grid-template-rows: auto 1fr 1fr; gap: 8px; }
+.pg-exec-day h4 { font-family: var(--serif); font-weight: 500; font-size: 18px; margin: 0; color: var(--ink-800); }
+.pg-exec-day p { margin: 0; padding: 11px 13px 13px; background: var(--cream-card); border: 1px solid var(--hair); border-radius: 0 var(--radius) var(--radius) 0; font-size: 14px; line-height: 1.45; color: var(--ink-600); }
+.pg-exec-day b { display: block; font-size: 13px; color: var(--ink-800); margin-bottom: 2px; }
+.pg-exec-day__l { border-left: 3px solid var(--accent) !important; }
+.pg-exec-day__b { border-left: 3px solid var(--disc-decision) !important; }
+@media (max-width: 900px) { .pg-exec-week { grid-template-columns: 1fr; gap: 18px; } .pg-exec-day { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; } .pg-exec-day h4 { grid-column: 1 / -1; } }
 .pg-exec-lane {
   display: grid; grid-template-columns: minmax(120px, 180px) 1fr; gap: 16px; align-items: center;
   border: 1px solid var(--hair); border-radius: var(--radius); padding: 16px 18px; background: var(--cream-card);
@@ -287,6 +296,16 @@
           <p class="pg-exec-lane__body">Builds what discovery has already de-risked.</p>
         </div>
       </div>
+
+      <h3 class="pg-exec-week__t" id="week" data-reveal>What that looks like from Monday to Friday</h3>
+      <div class="pg-exec-week" data-stagger>
+        <div class="pg-exec-day"><h4>Monday</h4><p class="pg-exec-day__l"><b>Learn</b>Look at your opportunity tree. Plan this week’s tests.</p><p class="pg-exec-day__b"><b>Build</b>Sprint planning. Clean up the backlog.</p></div>
+        <div class="pg-exec-day"><h4>Tuesday</h4><p class="pg-exec-day__l"><b>Learn</b>Customer interview, 30–60 minutes.</p><p class="pg-exec-day__b"><b>Build</b>Design review. Talk with the engineers.</p></div>
+        <div class="pg-exec-day"><h4>Wednesday</h4><p class="pg-exec-day__l"><b>Learn</b>Read the test results. Update what you assume.</p><p class="pg-exec-day__b"><b>Build</b>Daily standup. Clear what blocks the team.</p></div>
+        <div class="pg-exec-day"><h4>Thursday</h4><p class="pg-exec-day__l"><b>Learn</b>Test a prototype or one assumption.</p><p class="pg-exec-day__b"><b>Build</b>Update stakeholders. Show a demo.</p></div>
+        <div class="pg-exec-day"><h4>Friday</h4><p class="pg-exec-day__l"><b>Learn</b>Write down what you learned. Update the roadmap.</p><p class="pg-exec-day__b"><b>Build</b>Sprint review and retrospective.</p></div>
+      </div>
+      <p class="ps-body ps-measure" style="margin-top:14px;">An example week (ours). Move the days as you like, but keep the interview: if a meeting clashes, move the meeting. With two-week sprints, planning and review come every second week.</p>
 
       <div class="ps-trap" style="margin-top:30px;" data-reveal>
         <span class="ps-trap__icon" aria-hidden="true">!</span>

@@ -107,7 +107,7 @@ Above the backlog you **allocate**, you don't rank (Perri). Set %-capacity **bef
 
 ## 4. RICE-inversion — WORKED example (where naive RICE breaks on interdependence)
 
-RICE = Reach × Impact × Confidence ÷ Effort (Intercom). It assumes items are **independent**. Marketplace backlog, 5 items; **C is shared identity/payments infra that D and E depend on.** [all numbers illustrative]
+RICE = Reach × Impact × Confidence ÷ Effort (Intercom). Its scale: Reach = people per time span; Impact = 3 massive, 2 high, 1 medium, 0.5 low, 0.25 minimal; Confidence = 100% high, 80% medium, 50% low; Effort = person-months for the whole team. It assumes items are **independent**. Marketplace backlog, 5 items; **C is shared identity/payments infra that D and E depend on.** [all numbers illustrative]
 
 | Item | Depends on | Reach (k/qtr) | Impact | Conf | Effort (pm) | **RICE** | Naive rank |
 |---|---|---|---|---|---|---|---|

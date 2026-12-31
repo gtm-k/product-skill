@@ -57,6 +57,10 @@
 .mx-stage__k { font-family: var(--mono); font-size: 13px; font-weight: 700; color: #fff; width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; flex-shrink: 0; }
 .mx-stage__name { font-family: var(--serif); font-size: 18px; color: var(--ink-800); min-width: 118px; }
 .mx-stage__desc { font-size: 13.5px; color: var(--ink-600); line-height: 1.45; }
+.mx-stage__track { flex: 0 0 100%; padding-left: 44px; margin-top: -6px; font-size: 13.5px; line-height: 1.45; color: var(--ink-600); }
+.mx-stage__track b { color: var(--ink-800); }
+.mx-stage { flex-wrap: wrap; }
+@media (max-width: 560px) { .mx-stage__track { padding-left: 0; margin-top: 0; } }
 .mx-stage--resurrect { border-style: dashed; border-color: rgba(124,58,237,.5); background: rgba(124,58,237,.05); }
 
 /* benchmark bars: one scale, 0 to 50%; darker to lighter = weak to strong */
@@ -333,12 +337,12 @@
       </div>
 
       <div class="mx-funnel" data-stagger="left">
-        <div class="mx-stage"><span class="mx-stage__k" style="background:#d97757;color:#16130e;">A</span><span class="mx-stage__name">Acquisition</span><span class="mx-stage__desc">Signups / downloads / MAU — <b>vanity</b> without what follows.</span></div>
-        <div class="mx-stage"><span class="mx-stage__k" style="background:#c99a3a;color:#16130e;">A</span><span class="mx-stage__name">Activation</span><span class="mx-stage__desc">The "aha" within ~7 days — the real gate. <b>Value</b>, not vanity.</span></div>
-        <div class="mx-stage"><span class="mx-stage__k" style="background:#2f6f5e;">R</span><span class="mx-stage__name">Retention</span><span class="mx-stage__desc">Week-4 cohort retention — trace a leak here back <b>upstream</b>.</span></div>
-        <div class="mx-stage"><span class="mx-stage__k" style="background:#3b5bdb;">R</span><span class="mx-stage__name">Revenue</span><span class="mx-stage__desc">Where value gets captured — still <b>value</b>, not a headline.</span></div>
-        <div class="mx-stage"><span class="mx-stage__k" style="background:#7c3aed;">R</span><span class="mx-stage__name">Referral</span><span class="mx-stage__desc">Users bringing users — compounding, if the loop is real.</span></div>
-        <div class="mx-stage mx-stage--resurrect"><span class="mx-stage__k" style="background:#6d28d9;">+</span><span class="mx-stage__name">Resurrection</span><span class="mx-stage__desc">An extra stage, not one of the five letters: <b>win people back</b>. Users who left are not gone forever.</span></div>
+        <div class="mx-stage"><span class="mx-stage__k" style="background:#d97757;color:#16130e;">A</span><span class="mx-stage__name">Acquisition</span><span class="mx-stage__desc">Signups / downloads / MAU — <b>vanity</b> without what follows.</span><span class="mx-stage__track"><b>Track:</b> signups by channel, cost to win a customer (CAC)</span></div>
+        <div class="mx-stage"><span class="mx-stage__k" style="background:#c99a3a;color:#16130e;">A</span><span class="mx-stage__name">Activation</span><span class="mx-stage__desc">The "aha" within ~7 days — the real gate. <b>Value</b>, not vanity.</span><span class="mx-stage__track"><b>Track:</b> share who finish onboarding, time to first value</span></div>
+        <div class="mx-stage"><span class="mx-stage__k" style="background:#2f6f5e;">R</span><span class="mx-stage__name">Retention</span><span class="mx-stage__desc">Week-4 cohort retention — trace a leak here back <b>upstream</b>.</span><span class="mx-stage__track"><b>Track:</b> retention curve by signup month, churn rate, DAU ÷ MAU</span></div>
+        <div class="mx-stage"><span class="mx-stage__k" style="background:#3b5bdb;">R</span><span class="mx-stage__name">Revenue</span><span class="mx-stage__desc">Where value gets captured — still <b>value</b>, not a headline.</span><span class="mx-stage__track"><b>Track:</b> free-to-paid conversion, revenue per user, lifetime value (LTV)</span></div>
+        <div class="mx-stage"><span class="mx-stage__k" style="background:#7c3aed;">R</span><span class="mx-stage__name">Referral</span><span class="mx-stage__desc">Users bringing users — compounding, if the loop is real.</span><span class="mx-stage__track"><b>Track:</b> invites sent per user, share of invites accepted</span></div>
+        <div class="mx-stage mx-stage--resurrect"><span class="mx-stage__k" style="background:#6d28d9;">+</span><span class="mx-stage__name">Resurrection</span><span class="mx-stage__desc">An extra stage, not one of the five letters: <b>win people back</b>. Users who left are not gone forever.</span><span class="mx-stage__track"><b>Track:</b> users back after a month away</span></div>
       </div>
 
       <div class="mx-formula" data-reveal>

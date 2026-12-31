@@ -36,6 +36,13 @@
 .tl-panel__formula--light { color: var(--accent-deep); }
 .tl-panel__note { font-size: 14.5px; line-height: 1.55; color: var(--on-dark-70); margin: 0 0 22px; max-width: 72ch; }
 .tl-panel__note--light { color: var(--ink-600); }
+.tl-scale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0; background: var(--hair-dark); border: 1px solid var(--hair-dark); border-radius: 8px; overflow: hidden; }
+.tl-scale > div { background: #1c1913; padding: 12px 14px 13px; }
+.tl-scale dt { font-size: 13.5px; font-weight: 600; color: var(--accent-on-dark); margin: 0 0 3px; }
+.tl-scale dd { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--on-dark-70); }
+.tl-scale__src { margin: 8px 0 22px; font-size: 13px; color: var(--on-dark-55); }
+.tl-scale__src a { color: var(--accent-on-dark); }
+@media (max-width: 760px) { .tl-scale { grid-template-columns: 1fr 1fr; } }
 
 /* ---- Inputs & controls ---- */
 .tl-input { font-family: var(--mono); border-radius: 4px; }

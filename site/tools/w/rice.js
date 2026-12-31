@@ -75,6 +75,26 @@
       "Type your own names and numbers. Use one time span for Reach and one unit for Effort in all rows."));
     container.lastChild.appendChild(el("span", "tl-illus", "illustrative example"));
 
+    // What to type in: the scale of Intercom, who published RICE.
+    var scale = el("dl", "tl-scale");
+    [["Reach", "People in one time span, for example customers per quarter"],
+     ["Impact", "3 massive, 2 high, 1 medium, 0.5 low, 0.25 minimal"],
+     ["Confidence", "100% high, 80% medium, 50% low"],
+     ["Effort", "Person-months for the whole team"]].forEach(function (s) {
+      var d = el("div");
+      d.appendChild(el("dt", null, s[0]));
+      d.appendChild(el("dd", null, s[1]));
+      scale.appendChild(d);
+    });
+    container.appendChild(scale);
+    var src = el("p", "tl-scale__src", "Scale: ");
+    var a = el("a", null, "Intercom");
+    a.href = "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/";
+    a.target = "_blank"; a.rel = "noopener";
+    src.appendChild(a);
+    src.appendChild(document.createTextNode(". You can type values in between, as this example does."));
+    container.appendChild(src);
+
     var scroll = el("div", "tl-scroll");
     var table = el("div", "tl-rice");
     table.setAttribute("aria-live", "polite");

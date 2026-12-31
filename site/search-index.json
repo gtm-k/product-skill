@@ -66,9 +66,9 @@
     "url": "guide/discovery/#pointers"
   },
   {
-    "name": "Anti-patterns: the tell and the fix",
+    "name": "Common traps (anti-patterns): the tell and the fix",
     "oneliner": "Eight classic mistakes and five from the AI era: how you notice each one, and how you get out.",
-    "tags": "anti-patterns feature factory hippo demo-theater failure ai-era",
+    "tags": "anti-patterns feature factory hippo demo-theater failure ai-era common pitfalls mistakes traps vanity metrics metric vanity ivory tower ivory-tower pm analysis paralysis solution-first stakeholder appeasement premature scaling shiny object build every idea",
     "url": "guide/heuristics/#anti-patterns"
   },
   {
@@ -230,7 +230,7 @@
   {
     "name": "Dual-track agile",
     "oneliner": "Keep learning while the team builds: ~20–30% of a PM's time each week goes to discovery, 1–2 sprints ahead.",
-    "tags": "dual-track agile discovery delivery torres cagan proto-cycle parallel weekly feeding backlog",
+    "tags": "dual-track agile discovery delivery torres cagan proto-cycle parallel weekly feeding backlog weekly schedule monday friday calendar my week",
     "url": "guide/execution/#build"
   },
   {
@@ -458,7 +458,7 @@
   {
     "name": "RICE scorer",
     "oneliner": "Rank ideas by reach, impact, confidence and effort. Ideas with less than 50% confidence drop out.",
-    "tags": "rice prioritization scoring reach impact confidence effort kill rule backlog",
+    "tags": "rice prioritization scoring reach impact confidence effort kill rule backlog impact scale confidence scale",
     "url": "tools/#rice"
   },
   {

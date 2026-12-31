@@ -112,6 +112,22 @@
   @keyframes hm-cue { 0% { transform: rotate(45deg) translate(0,0); opacity:.3 } 50% { opacity:1 } 100% { transform: rotate(45deg) translate(4px,4px); opacity:.3 } }
   @media (prefers-reduced-motion: reduce) { .hm-cue__chev { animation: none; } }
 
+  /* ---- Common traps: sign and way out ---- */
+  .hm-traps { display: grid; gap: 1px; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--hair); border: 1px solid var(--hair); border-radius: var(--radius); overflow: hidden; }
+  .hm-trap { background: var(--cream-card); padding: 20px 20px 22px; }
+  .hm-trap__n { font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.15; color: var(--ink-800); margin: 0 0 14px; }
+  .hm-trap__n small { display: block; font-family: var(--sans); font-size: 13px; color: var(--ink-600); margin-top: 3px; }
+  .hm-trap__r { margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; color: var(--ink-600); }
+  .hm-trap__r:last-child { margin-bottom: 0; color: var(--ink-800); }
+  .hm-trap__r b { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
+  .hm-trap__r--tell b { color: var(--tell); }
+  .hm-trap__r--fix b { color: var(--fix); }
+  .hm-trap__r--tell b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .hm-trap__r--fix b::before { content: ""; width: 5px; height: 9px; margin: 0 2px 2px 1px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .hm-traps__more { margin: 22px 0 0; }
+  @media (max-width: 1000px) { .hm-traps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .hm-traps { grid-template-columns: 1fr; } .hm-trap { padding: 16px 18px 18px; } .hm-trap__n { margin-bottom: 10px; } .hm-trap__r b { display: inline-flex; width: 50px; } }
+
   /* ---- Before / after ---- */
   .hm-ba { margin-top: clamp(44px, 4.4vw, 56px); }
   .hm-ba__label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-55); margin: 0 0 16px; }
@@ -546,6 +562,60 @@
         <a class="tp-mini" href="topics/index.html#people"><b>People and special settings</b><span>Build the team, start from zero, turn around</span><i>2 topics</i></a>
         <a class="tp-mini tp-mini--all" href="topics/index.html"><b>All 24 topics on one map &rarr;</b><span>See how they connect</span></a>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== COMMON TRAPS ===== -->
+  <section class="ps-band ps-band--cream" id="traps" data-screen-label="Common traps">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Common traps</p>
+        <h2 class="ps-h2" data-reveal>The tell, and the fix.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Eight classic ways product work goes wrong. The tell is the sign that you are in the trap; the fix gets you out. Which one do you see at work?</p>
+      </div>
+      <div class="hm-traps" data-stagger>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Feature Factory</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>Success is the count of features shipped.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Give each item a problem and an outcome metric.</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">HiPPO<small>highest-paid person's opinion</small></h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>The highest rank decides, not the evidence.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Compare the options with a framework, then run an experiment.</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Analysis paralysis</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>Endless research, no decision.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Set an end date for discovery, and say how sure is sure enough.</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Solution-first</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>The spec is written before the problem is clear.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Write the customer's problem as a job to be done (JTBD) first.</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Stakeholder appeasement</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>Every request gets a yes.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Show how you prioritize, and publish a “not doing” list.</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Metric vanity</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>Signups or downloads are the headline.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Report the North Star, activation and retention instead.</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Premature scaling</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>You scale before product-market fit.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>First make sure that customers stay (retention).</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Ivory-tower PM</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>The PM sees only data and never talks to customers.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Talk to customers every week.</span></p>
+        </article>
+      </div>
+      <p class="hm-traps__more"><a class="ps-rel__arrow" href="guide/heuristics/index.html#anti-patterns">Five more traps from the AI era &rarr;</a></p>
     </div>
   </section>
 

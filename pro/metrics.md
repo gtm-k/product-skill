@@ -50,6 +50,8 @@ Counting-method drift (base §Metrics) applies here too: hold N-day vs rolling v
 - **Churned** — active last month, NOT this month (a negative flow)
 - **Dormant** — churned and still gone (the silent reservoir resurrection draws from)
 
+**What to track at each AARRR stage (examples, ours):** Acquisition: signups by channel, CAC · Activation: share who finish onboarding, time to first value · Retention: retention curve by signup month, churn rate, DAU/MAU · Revenue: free-to-paid conversion, revenue per user, LTV · Referral: invites sent per user, share accepted · Resurrection: users back after a month away.
+
 `MAU(t) = Retained + New + Resurrected` and `ΔMAU = (New + Resurrected) − Churned`.
 
 **Worked (illustrative):** last month MAU 100k. This month: New +18k, Resurrected +6k, Churned −20k → MAU = 80k retained + 18k + 6k = 104k.
