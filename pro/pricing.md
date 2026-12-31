@@ -5,6 +5,8 @@ Load when: you must set or defend an actual *number* — run a Van Westendorp or
 
 Spine (don't skip the order): **EVC sets the ceiling → Van Westendorp finds the acceptable band → Gabor-Granger finds the revenue-max point inside that band → tier architecture + fences capture it → cohort model confirms it's incremental.** Value-based, never cost-plus (Ramanujam, *Monetizing Innovation* 2016; Campbell, ProfitWell/Paddle). Price is discovered from the customer, not derived from your costs.
 
+**Contents:** 1. EVC · 2. Van Westendorp PSM · 3. Gabor-Granger · 4. Conjoint / MaxDiff · 5. WORKED EXAMPLE · 6. Tier architecture · 7. Price fences · 8. Outcome & AI pricing · 9. Cannibalization / cohort-migration model · Price rises, discounts and billing · From practice.
+
 ## 1. EVC — the value ceiling (Nagle & Holden, *Strategy & Tactics of Pricing*)
 `EVC = price of next-best alternative + monetized value of your differentiation − switching cost.` This is the ceiling WTP *can* reach; it is not the price. Start by testing a premium of ~10–25% of the *quantified differentiation value* (directional; Ramanujam: 10–20% of value is great for classic SaaS, while the best autonomous, attributable AI charges 25–50%) — leave the rest as the customer's surplus or you kill adoption.
 - **Fill-in:** alternative $____ + differentiation $____ (quantify in the customer's unit: hours saved × loaded rate, error cost avoided, revenue unlocked) − switching $____ = **EVC $____/period.**

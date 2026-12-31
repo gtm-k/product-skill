@@ -3,6 +3,8 @@ Load when: deriving positioning end-to-end (the full Dunford 5 components), vali
 
 **Also in this module, and only here:** Rivals, win/loss and deals.
 
+**Contents:** 1. Positioning is deliberate, not inherited · 2. The Dunford 5-component derivation · 3. The "so what?" ladder + frame stress-tests · 4. Validation battery · 5. Pick the category · 6. The one-line statement + buyer ≠ user · 7. The sales pitch build · 8. The real B2B enemy is indecision · 9. Launch = risk reduction, not a date · 10. Keep positioning alive in the org · Rivals, win/loss and deals · From practice.
+
 ## 1. Positioning is deliberate, not inherited
 - **Default positioning is an accident of history** (Dunford): you named the product against the alternatives that existed the week you started, and never revisited it. The job is to *choose* the frame that makes your value obvious — not to describe the product.
 - Positioning ≠ messaging ≠ narrative. **Positioning** = what it IS and for whom (PM owns). **Messaging** = how to say it (Marketing owns). **Narrative** = how to tell it in context (Sales owns). Misnaming positioning as "a tagline problem" sends you to copywriting when the frame itself is wrong.

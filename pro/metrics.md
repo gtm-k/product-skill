@@ -3,6 +3,8 @@ Load when: designing a North Star + input tree, building a growth-accounting/ret
 
 **Also in this module, and only here:** Tracking plans and metric drops.
 
+**Contents:** 1. North Star + 3-5 input tree · 2. Guardrail taxonomy · 3. AARRR growth accounting · 4. HEART · 5. B2B North Star · 6. Agent / AI outcome metrics · 7. Failure mode · 8. Benchmark bands · 9. Value-driver tree · 10. R&D-portfolio meta-metrics · Tracking plans and metric drops · From practice.
+
 ## 1. North Star + 3-5 input tree — the WORKED decomposition
 **Rule (Amplitude North Star Playbook):** ONE metric that captures delivered customer value + revenue, broken into **3-5 *movable* input metrics** that ladder to it multiplicatively or additively. Inputs must be (a) leading, (b) ownable by a team, (c) collectively ~explain the NSM. If an input can't be moved by a squad next quarter, it's a context metric, not an input.
 

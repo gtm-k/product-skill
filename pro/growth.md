@@ -3,6 +3,8 @@ Load when: designing an OEC, modeling a growth loop, sequencing a PLG/hybrid mot
 
 **Also in this module, and only here:** Activation, retention, churn and channels · Prove a change without A/B tests · Behavioral economics for products.
 
+**Contents:** 1. Funnel vs loop · 2. Growth-loop modeling · 3. PLG motion sequencing + hybrid-PLG · 4. Painted-door / fake-door test · 5. OEC design · 6. Experiment-design template · 7. Multiple-comparison correction · 8. Interference / SUTVA · 9. Novelty / primacy · Pitfalls · Activation, retention, churn and channels · Prove a change without A/B tests · Behavioral economics for products · From practice.
+
 ## 1. Funnel vs loop — model the right thing
 - **Funnel** = one-shot, top-to-bottom (AARRR, McClure). Useful for diagnosing a *stage* leak. Fatal flaw: it has no engine — every cohort starts from paid input.
 - **Loop** = the output of one turn re-feeds the input of the next (Reforge). Compounding, defensible, harder to copy. A funnel asks "where do users drop?"; a loop asks "what does a converted user *produce* that pulls in / re-activates the next user?"

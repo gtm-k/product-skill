@@ -1,6 +1,8 @@
 ===== BEGIN PRO: DISCOVERY =====
 Load when: writing an interview guide, building or pruning an Opportunity Solution Tree, or designing the assumption test that decides a build/no-build call. Base §Discovery names the models; this is the worked depth — templates, scripts, and decision bars you paste and fill. Attributions: Teresa Torres (*Continuous Discovery Habits* — Trio, OST, story-based interviewing, AI-era cautions); Christensen (JTBD, Milkshake competition); Moesta & Spiek (Four Forces); Ulwick (ODI / opportunity scoring); Perri (Product Kata); the Udezues (*Building Rocketships* 2025 — sharp-problem test, Zone-of-Benefit); Klein (pre-mortem; Doshi in PM). Model-Capability assumption ties to §AI-Native.
 
+**Contents:** 1. Run discovery as a system, not a study · 2. The story-based interview guide · 3. Building the Opportunity Solution Tree · 4. Assumption-test design · 5. Pre-mortem the irreversible or harmful discovery bet · 6. JTBD inside the interview · 7. The build gate · 8. Synthesis & the interview snapshot · 9. AI-era discovery disciplines · 10. Quality Function Deployment · From practice.
+
 ## 1. Run discovery as a system, not a study — the weekly loop
 Discovery fails when it's a one-off "research phase" before a build. Make it a standing cadence the Trio owns:
 - **Every week:** ≥1 customer touch (interview, observed session, or support-ticket read) → ≥1 opportunity added/updated on the tree → ≥1 assumption test in flight. If a week passes with zero customer contact, that's the bug — fix the cadence before fixing any feature.

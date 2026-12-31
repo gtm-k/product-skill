@@ -103,6 +103,30 @@
   /* commands in the module table are not links */
   .st-pro__cmd { color: var(--on-dark); }
   .st-pro__use { font-size: 14.5px; }
+/* ---- install once ---- */
+  .st-inst { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; align-items: stretch; margin-bottom: 26px; }
+  @media (max-width: 860px) { .st-inst { grid-template-columns: 1fr; } }
+  .st-zip, .st-vs { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 24px; color: var(--ink-800); }
+  .st-zip .st-open { margin: 18px 0 8px; }
+  .st-zip__s { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-600); }
+  .st-tree { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.4; }
+  .st-tree ul { list-style: none; margin: 8px 0 0 11px; padding: 0 0 0 20px; border-left: 2px solid var(--hair); }
+  .st-tree li { padding: 5px 0; } .st-tree b { font-family: var(--mono); font-size: 13.5px; font-weight: 700; }
+  .st-tree span { color: var(--ink-600); }
+  .st-mods { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .st-mods i { font-style: normal; font-size: 13px; line-height: 1.3; padding: 4px 9px; border-radius: 6px; background: rgba(124,58,237,.09); color: var(--ink-800); }
+  .st-vs table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+  .st-vs th, .st-vs td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--hair); }
+  .st-vs tr:last-child th, .st-vs tr:last-child td { border-bottom: 0; }
+  .st-vs thead th { font-family: var(--serif); font-weight: 500; font-size: 19px; padding-top: 0; }
+  .st-vs tbody th { font-weight: 600; width: 27%; } .st-vs td { color: var(--ink-600); }
+  .st-app__for { margin: 0 0 12px; font-size: 14px; line-height: 1.45; color: var(--ink-600); }
+  .st-app ol { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--ink-600); }
+  .st-app li { margin-bottom: 7px; } .st-app li::marker { color: var(--accent-deep); font-weight: 700; } .st-app b { color: var(--ink-800); }
+  .st-app__n { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-600); }
+  .st-cmd { width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 12px 14px; border-radius: 8px; background: var(--ink-900); color: var(--on-dark); font-family: var(--mono); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+  .st-use { margin: 26px 0 0; padding-left: 16px; border-left: 3px solid var(--accent); max-width: 76ch; font-size: 16px; line-height: 1.55; color: var(--ink-600); }
+  .st-use b { color: var(--ink-800); }
 </style>
 </head>
 <body>
@@ -194,7 +218,7 @@
         </div>
       </div>
 
-      <p class="st-read" data-reveal><b>You would rather read?</b> The file is for your AI. The <a href="../guide/index.html">Field Guide</a> shows the same content as web pages for people. New to the job? Read these <a href="../index.html#first-five">five topics</a> first.</p>
+      <p class="st-read" data-reveal><b>You will use it often?</b> <a href="#install">Install it once</a>, and you never paste again. <b>You would rather read?</b> The file is for your AI. The <a href="../guide/index.html">Field Guide</a> shows the same content as web pages for people. New to the job? Read these <a href="../index.html#first-five">five topics</a> first.</p>
     </div>
   </section>
 
@@ -224,8 +248,7 @@
           <details class="st-keep">
             <summary>Save it for every chat</summary>
             <p><b>As a Project:</b> add the file to the project's knowledge and set the project instructions to “Follow SKILL.md for every product question.”</p>
-            <p><b>As a Skill:</b> Open <b>Plugins</b> (older layout: Customize → Skills), choose Add → Upload plugin (or Upload skill) and pick the file. Then turn the skill on. Skills need code execution (Settings → Capabilities).</p>
-            <p>If it accepts only a ZIP, put <b>SKILL.md</b> in a folder named <b>product-skill</b>, zip the folder, and upload that.</p>
+            <p><b>As a Skill:</b> <a href="#install">install the ZIP</a>. It brings the modules too.</p>
           </details>
         </article>
 
@@ -234,7 +257,7 @@
           <p class="st-plat__b">Attach <b>SKILL.md</b> to a new chat, or paste it as your first message, and add the line.</p>
           <details class="st-keep">
             <summary>Save it for every chat</summary>
-            <p>On gemini.google.com: Customize → Skills → Create → Upload. Pick the file, choose Upload, then Create (personal accounts, 18+).</p>
+            <p>Personal accounts: <a href="#install">install the ZIP</a> as a Skill. It brings the modules too.</p>
             <p>Work accounts keep <b>Gems</b> (custom versions of Gemini) until March 2027, school accounts until June 2027.</p>
           </details>
         </article>
@@ -294,13 +317,85 @@
     </div>
   </section>
 
+  <!-- ===== INSTALL ONCE ===== -->
+  <section class="ps-band ps-band--cream" id="install" data-screen-label="Install once">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Use it often?</p>
+        <h2 class="ps-h2" data-reveal>Install it once, and stop pasting.</h2>
+        <p class="ps-lead ps-measure" data-reveal>An installed skill waits in your AI. Ask a product question, and your AI opens the skill and reads the module that fits.</p>
+      </div>
+
+      <div class="st-inst" data-reveal>
+        <div class="st-zip">
+          <ul class="st-tree">
+            <li><b>product-skill.zip</b>
+              <ul>
+                <li><b>SKILL.md</b> <span>the base file, the same one you paste</span></li>
+                <li><b>pro/</b> <span>all 12 modules</span>
+                  <div class="st-mods"><i>people</i><i>delivery</i><i>commercial</i><i>trust</i><i>product-types</i><i>growth</i><i>metrics</i><i>pricing</i><i>positioning</i><i>ai-evals</i><i>discovery</i><i>strategy</i></div></li>
+                <li><b>LICENSE.md</b> <span>free to use and share, with credit</span></li>
+              </ul>
+            </li>
+          </ul>
+          <a class="st-open" href="../download/product-skill.zip" download>Download product-skill.zip</a>
+          <p class="st-zip__s">213 KB. Only text files, no code. Do not unpack it.</p>
+        </div>
+        <div class="st-vs">
+          <table>
+            <thead><tr><td></td><th scope="col">Paste</th><th scope="col">Install</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Works in</th><td data-th="Paste">Every assistant</td><td data-th="Install">The apps below</td></tr>
+              <tr><th scope="row">New chat</th><td data-th="Paste">Paste it again</td><td data-th="Install">Already there</td></tr>
+              <tr><th scope="row">Modules</th><td data-th="Paste">You find and paste one</td><td data-th="Install">Your AI opens the right one</td></tr>
+              <tr><th scope="row">New version</th><td data-th="Paste">Copy the new file</td><td data-th="Install">Download and upload again</td></tr>
+              <tr><th scope="row">Best for</th><td data-th="Paste">A first try</td><td data-th="Install">Every week</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="st-platforms" data-stagger="scale">
+        <article class="st-plat st-app">
+          <h3 class="st-plat__name">Claude</h3>
+          <p class="st-app__for">Every plan, also Free.</p>
+          <ol><li>Open <b>Settings → Capabilities</b> and turn on code execution.</li><li>Open <b>Plugins</b>, then <b>Add → Upload plugin</b>.</li><li>Choose the ZIP. The skill now stands under “Your plugins”.</li></ol>
+          <p class="st-app__n">You see Customize, not Plugins? Go to Customize → Skills → + → Create skill → Upload a skill.</p>
+        </article>
+
+        <article class="st-plat st-app">
+          <h3 class="st-plat__name">Gemini</h3>
+          <p class="st-app__for">Personal accounts, 18+, on a computer.</p>
+          <ol><li>On gemini.google.com, open <b>Customize → Skills</b>.</li><li>Choose <b>Create → Upload</b>, then the ZIP.</li><li>Check the text, then press <b>Create</b>.</li></ol>
+        </article>
+
+        <article class="st-plat st-app">
+          <h3 class="st-plat__name">ChatGPT</h3>
+          <p class="st-app__for">Business, Enterprise, Healthcare and Edu.</p>
+          <ol><li>Open <b>Plugins</b>, then the <b>Skills</b> tab.</li><li>Choose <b>Add → Upload from your computer</b>, then the ZIP.</li><li>ChatGPT scans the skill first. Then it is ready.</li></ol>
+          <p class="st-app__n">OpenAI does not list personal plans. There, <a href="#platforms">save the file in a Project</a>.</p>
+        </article>
+
+        <article class="st-plat st-app">
+          <h3 class="st-plat__name">Claude Code, Codex, Cursor, Copilot</h3>
+          <p class="st-app__for">And other coding tools. You need Node.js.</p>
+          <p class="st-cmd" id="st-npx">npx skills add https://gtm-k.github.io/product-skill/download/product-skill.zip</p>
+          <button class="st-copy" type="button" data-copy="#st-npx" style="margin-bottom:14px;"><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy</span></button>
+          <ol><li>Copy the line into your terminal.</li><li>Choose your tools from the list.</li></ol>
+        </article>
+      </div>
+
+      <p class="st-use" data-reveal><b>Make sure that it is used:</b> start with its name, for example “Use product-skill: which of these five features do we build first?” Small, fast models may need this. <b>Perplexity</b> wants SKILL.md alone: see <a href="#platforms">its card above</a>. <b>Safari on a Mac</b> may unpack the ZIP by itself: then right-click the folder and choose Compress.</p>
+    </div>
+  </section>
+
   <!-- ===== LOAD PRO ===== -->
   <section class="ps-band ps-band--dark" id="pro" data-screen-label="Load PRO">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>PRO · optional and free</p>
         <h2 class="ps-h2" data-reveal>More detail for one job? Add a PRO file.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The base file works on its own, so you can skip this step at first. A PRO module is one more text file: worked detail on one discipline, or on everyday topics that are not in the base file. When a job needs it, type <b style="color:var(--on-dark);">Load PRO: &lt;module&gt;</b> and paste the text of that module's file from the <a href="https://github.com/gtm-k/product-skill/tree/main/pro" target="_blank" rel="noopener" style="color:var(--accent-on-dark);">pro folder on GitHub</a>. If your AI cannot read the file, it says so, gives you the link, and marks its answer as less detailed.</p>
+        <p class="ps-lead ps-measure" data-reveal>The base file works on its own, so you can skip this step at first. A PRO module is one more text file: worked detail on one discipline, or on everyday topics that are not in the base file. <b style="color:var(--on-dark);">Did you <a href="#install" style="color:var(--accent-on-dark);">install the skill</a>? Then you have all of them, and you can skip this part.</b> If not: when a job needs one, type <b style="color:var(--on-dark);">Load PRO: &lt;module&gt;</b> and paste the text of that module's file from the <a href="https://github.com/gtm-k/product-skill/tree/main/pro" target="_blank" rel="noopener" style="color:var(--accent-on-dark);">pro folder on GitHub</a>. If your AI cannot read the file, it says so, gives you the link, and marks its answer as less detailed.</p>
       </div>
 
       <div class="st-block" data-reveal style="margin-bottom:26px;">

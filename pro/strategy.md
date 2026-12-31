@@ -2,6 +2,8 @@
 
 **Load when:** writing a Strategy Blocks doc, a full Aumayr Product Business Plan, allocating portfolio capacity (Cooper Strategic Buckets), pricing a build-vs-partner-vs-buy market-entry call, deciding platform / product-family strategy, pricing a multi-sided platform, assessing envelopment & openness, igniting a cold-start / chicken-and-egg launch, running a roadmapping workshop, or you hit RICE breaking on interdependent items. All numbers below are **illustrative / point-in-time** unless a source is named.
 
+**Contents:** 1. Strategy Blocks · 2. Aumayr Product Business Plan · 3. Portfolio allocation · 4. RICE-inversion · 5. Build–Partner–Buy · 6. Platform strategy · 7. Commonality vs distinctiveness · 8. Design for Variety · 9. Multi-sided platform pricing · 10. Winner-take-all & the fight-vs-share decision · 11. Platform envelopment & openness · 12. Chicken-and-egg / cold-start · 13. Fast-start roadmapping workshops · 14. Overshoot-driven integrate-vs-modularize & value migration (Christensen, Verlinden & Westerman, *Industrial and Corporate Change* 11(5), 2002) · 15. Ten Types of Innovation · 16. Aggregate Project Plan · 17. Infrastructural-technology commoditization · 18. Postponement / delayed differentiation · 19. Design for changeability & flexible platforms · From practice.
+
 ---
 
 ## 1. Strategy Blocks — full doc template (adapted from Janakiraman, Lenny's 2025; "winning aspiration" is Lafley & Martin's term, *Playing to Win*)

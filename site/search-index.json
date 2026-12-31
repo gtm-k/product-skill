@@ -1,5 +1,11 @@
 [
   {
+    "name": "Install product-skill",
+    "oneliner": "One ZIP with the base file and all 12 modules, and the steps for Claude, Gemini, ChatGPT and coding tools.",
+    "tags": "install download zip skill directory agent skill plugin upload claude chatgpt gemini codex cursor copilot setup",
+    "url": "start/index.html#install"
+  },
+  {
     "name": "Industry calibration & base rates",
     "oneliner": "What to put first in your industry, and which checks can stop a launch.",
     "tags": "calibration industry sector defaults regulated per-industry change",

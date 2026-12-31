@@ -3,6 +3,8 @@ Load when: you're standing up evals for an LLM/AI feature — eval plan, error a
 
 **Also in this module, and only here:** AI feature design and own use.
 
+**Contents:** 1. End-to-end eval plan · 2. Loop · 3. WORKED error-analysis pass · 4. LLM-as-judge validation protocol · 5. Offline vs Online · 6. Golden set + regression promotion · 7. MVQ tier worksheet + cost envelope · 8. Non-generative ML · 9. Three Gulfs · 10. Shadow-mode rollout + kill-switch · 11. Agents + multi-turn · AI feature design and own use · From practice.
+
 ## 1. End-to-end eval plan (fill-in)
 Copy this, fill every slot. If a slot is blank you don't have a spec, you have a vibe.
 ```

@@ -84,7 +84,7 @@ Attach or paste `SKILL.md` in a **new chat** (ChatGPT turns a paste this long in
 <details>
 <summary><b>📋 Claude</b></summary>
 
-Paste `SKILL.md` into a **new chat** and add: *Follow this file as your instructions.* Or load it as a **Skill**: open **Plugins** (older layout: **Customize → Skills**), choose **Add → Upload plugin** (or **Upload skill**), pick `SKILL.md`, choose **Upload** if asked, then turn the skill on. Skills need code execution (**Settings → Capabilities**). If it accepts only a ZIP, put `SKILL.md` in a folder named `product-skill`, zip the folder, and upload that. To include the modules, upload a ZIP of a folder `product-skill` that holds `SKILL.md` and the `pro` folder.
+Paste `SKILL.md` into a **new chat** and add: *Follow this file as your instructions.* To keep it, install it as a **Skill** ([see below](#or-install-it-once)).
 
 💡 *Never re-paste:* use the Skill, or create a **Project**, add `SKILL.md` to its knowledge, and set the project instructions to: *Follow SKILL.md for every product question.*
 </details>
@@ -104,6 +104,24 @@ Paste `SKILL.md` in a **new thread** and add: *Follow this file as your instruct
 
 💡 *Never re-paste:* if your plan includes **Computer**, open **Plugins → Add custom → Upload plugin or skill**, pick `SKILL.md`, and ask your product questions in Computer.
 </details>
+
+---
+
+## Or install it once
+
+Use it often? The installed skill holds the base file and all 12 modules. Your AI opens it for product questions and reads the module it needs. You paste nothing.
+
+**[Download product-skill.zip](https://gtm-k.github.io/product-skill/download/product-skill.zip)**: 14 text files, no code.
+
+| App | How to install |
+|---|---|
+| **Claude** (every plan) | Turn on code execution (**Settings → Capabilities**). Then **Plugins → Add → Upload plugin**, and choose the ZIP. Older layout: **Customize → Skills → + → Create skill → Upload a skill**. |
+| **Gemini** (personal account, 18+, on a computer) | On gemini.google.com: **Customize → Skills → Create → Upload**, choose the ZIP, then **Create**. |
+| **ChatGPT** (Business, Enterprise, Healthcare, Edu) | **Plugins → Skills → Add → Upload from your computer**, and choose the ZIP. OpenAI does not list personal plans: use a Project there. |
+| **Claude Code, Codex, Cursor, Copilot and more** | With Node.js, run `npx skills add https://gtm-k.github.io/product-skill/download/product-skill.zip` |
+| **Perplexity Computer** | **Plugins → Add custom → Upload plugin or skill**, and choose `SKILL.md`. It wants that file at the top level, so this ZIP does not fit. |
+
+Start a question with *Use product-skill:* to be sure that your AI uses it. For a new version, download and upload again.
 
 ---
 
@@ -177,7 +195,7 @@ Copy a line, paste your own details, and go:
 
 **Is it really free?** Yes. No account, no subscription. Open source (CC BY-SA 4.0).
 
-**Do I need to install anything?** No. It's one file you paste into a chat.
+**Do I need to install anything?** No. It's one file you paste into a chat. If you use it often, you can [install it once](#or-install-it-once).
 
 **Does it send my data anywhere?** No. It's just text instructions for the AI you're already using — your conversation stays wherever you're working.
 
