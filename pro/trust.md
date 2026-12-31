@@ -54,7 +54,7 @@ Moderation means checking posts and users against your rules and acting on those
 
 **Violation prevalence** (Meta, since 2018; YouTube: Violative View Rate): how much rule-breaking content people see: estimated violating views ÷ estimated total views. Example (ours): 50 of 10,000 sampled views showed rule-breaking content: 0.5%, likely range about 0.4–0.6%. Sample views, not posts; report the likely range (95%). Removals can rise while people see more abuse: make this, not report rate, the trust guardrail, which must not get worse (our view; → PRO: metrics §2). ⚠️ Meta omits private messages; rare harms give only an upper limit.
 
-**VAMP ratio** (Visa Acquirer Monitoring Program, 2025): how Visa measures fraud and contested payments (disputes): (fraud reports + disputes) ÷ settled Visa card-not-present transactions (e.g. online), by count. Example (ours): 2,000 fraud reports and disputes ÷ 100,000 online Visa payments a month = 2%: “excessive”. Merchants are “excessive” from 1.5% with 1,500 cases a month (US, Canada, EU, Asia-Pacific, since April 2026); acquirers (card-payment banks) are flagged at 0.5% across all their merchants. First step (ours): answer or refund customers before they go to their bank. Cases resolved before a dispute might not count. A payment with both a fraud report and a dispute counts twice. Over the limit, Visa can charge fees. Your bank may act before 1.5% (our view). ⚠️ A ceiling, not a target.
+**VAMP ratio** (Visa Acquirer Monitoring Program, 2025): how Visa measures fraud and contested payments (disputes): (fraud reports + disputes) ÷ settled Visa card-not-present transactions (e.g. online), by count. Example (ours): 2,000 fraud reports and disputes ÷ 100,000 online Visa payments a month = 2%: “excessive”. Merchants are “excessive” from 1.5% with 1,500 cases a month (US, Canada, EU, Asia-Pacific, since April 2026); acquirers (card-payment banks) are flagged at 0.5% across all their merchants, also from 1,500 cases a month. Visa applies the merchant limit when the acquirer is below its own. First step (ours): answer or refund customers before they go to their bank. Cases resolved before a dispute might not count. A payment with both a fraud report and a dispute counts twice. Over the limit, Visa can charge fees. Your bank may act before 1.5% (our view). ⚠️ A ceiling, not a target.
 
 **Report-to-help rate** (our label; data: Béjar et al., 2025): how many harmed people get help: % of harmed users who report × % of reporters helped. Cited Meta estimate (Instagram): under 1% × 2%, at most 2 in 10,000. Reports undercount harm: survey for the first %. Over 90% of content reported to Meta for bullying broke no rule: support first, verdict later. Your fix worked if this rate rises and surveyed harm falls (our test). ⚠️ Undated, second-hand, one platform.
 
@@ -174,7 +174,7 @@ Some updates need a new approval first. Repairing a product already sold can be 
 ### Start the right clock
 A clock is a legal deadline: the days you have to report possible serious harm to the authority. Find every row that fits your product.
 
-**Incident reporting clocks** (EU MDR text of 9 November 2026): days run from when you know, not when you know why, as outer limits. EU days are calendar days. MDR and AI Act say “immediately” once the maker reasonably suspects that the product caused the incident, and accept an incomplete first report. US: any employee’s awareness, even by support ticket, starts the 30 days. ⚠️ Security, privacy → Which legal duties apply.
+**Incident reporting clocks** (EU MDR text of 9 November 2026): days run from when you know, not when you know why, as outer limits. EU days are calendar days. MDR and AI Act say “immediately” once the maker reasonably suspects that the product caused the incident, and accept an incomplete first report. Do not wait for this link in the 2-day cases: there, report immediately when you learn of the event. US: any employee’s awareness, even by support ticket, starts the 30 days. ⚠️ Security, privacy → Which legal duties apply.
 
 | Rules | Standard | Faster | Ask counsel |
 |---|---|---|---|
@@ -198,7 +198,7 @@ To close the loop is to repair the cause of a complaint, check that it does not 
 
 **Consumer Duty board report** (UK Financial Conduct Authority, retail finance; review of 180 firms, 2024): UK firms that sell finance to the public, such as lenders, must work for good customer outcomes. At least yearly the board reviews and approves an outcomes report. Give each indicator a justified threshold (past levels, say) and results per customer group. ⚠️ June 2026 proposal, not final: yearly reporting stays, the stand-alone report becomes optional.
 
-**Measure it** (in our view): median hours from first signal to recorded reporting decision, against the shortest deadline in your table row above (EU devices: 2 days, so aim for under 48 hours); the report must also go out by its deadline; % of closed CAPAs with no repeat.
+**Measure it** (in our view): median hours from first signal to recorded reporting decision, against the shortest deadline in your table row above (EU devices: 2 days is the outer limit, so decide on the same day); the report must also go out by its deadline; % of closed CAPAs with no repeat.
 
 ### From practice
 
