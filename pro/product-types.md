@@ -83,7 +83,7 @@ You go on sale: → Physical product: stock and returns. The plan needs money: �
 
 In short: The factory needs your order, and nobody knows yet how many will sell. This page helps you choose a number, see what buyers want, stay in stock and learn why units come back.
 
-Start here: Ask one reseller, such as a shop, how many units it received and sold last month. Sold divided by received is sell-through (second part): it shows if new units sell or only ship. Ask for the stock left, too.
+Start here: Ask one reseller, such as a shop, how many units it received and sold last month. Sold divided by received is sell-through (second part): it hints if units sell or only ship. Ask for the stock left, too.
 
 Use when: How many units to buy? · Did it sell, or only ship? · How much safety stock? · Why do units come back? · Should we tighten the return policy? · What did a wrong buy cost? For warranty and spare parts → Hardware build gates and cost.
 
@@ -101,7 +101,7 @@ Buy too few units and you run out (a stockout). Buy too many and you pay for the
 
 Demand is what people want to buy. Your figures can hide it: units lie unsold in a shop, or buyers find an empty shelf.
 
-**Sell-through against sell-in** (retail practice): sell-through = units sold to end buyers ÷ units received, same period. Example (ours): 60 sold ÷ 100 received = 60%. It leaves out older stock, so read it beside the units still on the shelf. Nothing received: no ratio, look at the stock. Sell-in is what you shipped; unsold units become reseller stock. Write sell-through data into reseller contracts, as IBM, HP and Apple did (Lee and others, 1997). ⚠️ Shopify’s “good” 70–80% has no sample.
+**Sell-through against sell-in** (retail practice): sell-through = units sold to end buyers ÷ units received, same period. Example (ours): 60 sold ÷ 100 received = 60%. Sales of older stock count, too, so read it beside the units still on the shelf. Nothing received: no ratio, look at the stock. Sell-in is what you shipped; unsold units become reseller stock. Write sell-through data into reseller contracts, as IBM, HP and Apple did (Lee and others, 1997). ⚠️ Shopify’s “good” 70–80% has no sample.
 
 **Censored demand** (definition: Mersereau, 2015; estimate: Fisher and others, 1994): sales leave out buyers who found an empty shelf, so a stocked-out week shows a floor, not demand: the rest stays hidden (censored). Log unfilled orders, or scale up: a steady seller out of stock after week 8 of 10 could have sold 25% more. ⚠️ Assumes even sales, no switch to other items.
 

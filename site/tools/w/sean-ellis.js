@@ -58,6 +58,9 @@
     var pmf = s.pct >= THRESHOLD;
     var r = s.n > 0 ? wilson(s.pct, s.n) : null;
     var range = r ? fmtRange(r, s.pct) : null;
+    var disp = fmtPct(s.pct);
+    // the percentage must not stand outside its own range
+    if (range && (parseFloat(disp) < parseFloat(range) || parseFloat(disp) > parseFloat(range.split("–")[1]))) disp = Math.floor(clean(s.pct * 1e4)) / 1e4 + "%";
     var verdict, cls;
     if (!r) {
       verdict = "add the number of answers — the percentage alone gives no verdict"; cls = "park";
@@ -72,7 +75,7 @@
     return {
       pct: s.pct,
       n: s.n,
-      disp: fmtPct(s.pct),
+      disp: disp,
       pmf: pmf,
       fill: Math.max(0, Math.min(100, s.pct)),
       lo: r ? r.lo : null,
