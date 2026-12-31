@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stakeholders and decision rights — product-skill</title>
+<meta name="description" content="You need a decision, but your stakeholders (everyone with an interest in it, such as sales or legal) want different things. This page helps you settle who has the right to decide, handle disagreement, and talk early to the people who can stop you.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stakeholders and decision rights — product-skill">
+<meta property="og:description" content="You need a decision, but your stakeholders (everyone with an interest in it, such as sales or legal) want different things. This page helps you settle who has the right to decide, handle disagreement, and talk early to the people who can stop you.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#stakeholders .ps-h1 { text-wrap: balance; }
+#stakeholders .fw-card > p, #stakeholders .fw-cols > p, #stakeholders .fw-cols > div > p { text-wrap: pretty; }
+/* who decides: the filled role is the one that decides; first letters spell the name */
+#stakeholders .fw-tablewrap { margin-bottom: 4px; }
+#stakeholders .st-table { margin: 0; }
+#stakeholders .st-table tbody th { font-size: 22px; line-height: 1.2; }
+#stakeholders .st-table td, #stakeholders .st-table tbody th { padding-top: 18px; padding-bottom: 18px; }
+#stakeholders .st-table tbody tr:last-child > * { border-bottom: 0; padding-bottom: 4px; }
+#stakeholders .st-table td p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; }
+#stakeholders .st-warn::before { content: "\26A0"; content: "\26A0" / "Limit:"; color: var(--tell); font-size: 15px; }
+#stakeholders .st-roles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+#stakeholders .st-roles li { position: relative; display: block; border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); padding: 5px 11px; font-size: 14px; line-height: 1.45; color: var(--ink-600); }
+#stakeholders .st-roles li::first-letter { font-weight: 700; color: var(--accent-deep); }
+#stakeholders .st-roles li.is-d { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; font-weight: 600; }
+#stakeholders .st-roles li.is-d::first-letter { color: #fff; }
+#stakeholders .st-roles--steps { gap: 6px 20px; }
+#stakeholders .st-roles--steps li { padding-left: 9px; padding-right: 9px; }
+#stakeholders .st-roles--steps li:not(:last-child)::after { content: "\2192"; content: "\2192" / ""; position: absolute; right: -21px; width: 20px; text-align: center; top: 5px; font-weight: 400; color: var(--ink-400); }
+@media (max-width: 680px) {
+  #stakeholders .st-table { min-width: 0; display: block; }
+  #stakeholders .st-table tbody, #stakeholders .st-table tbody tr, #stakeholders .st-table tbody th, #stakeholders .st-table tbody td { display: block; }
+  #stakeholders .st-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #stakeholders .st-table tbody tr { border-top: 2px solid var(--ink-800); padding: 14px 0 20px; }
+  #stakeholders .st-table tbody tr:last-child { padding-bottom: 0; }
+  #stakeholders .st-table tbody tr:first-child { border-top: 0; padding-top: 0; }
+  #stakeholders .st-table tbody tr > *, #stakeholders .st-table tbody tr:last-child > * { border: 0; padding: 0 0 12px; }
+  #stakeholders .st-table tbody tr > .st-lim, #stakeholders .st-table tbody tr:last-child > .st-lim { padding-bottom: 0; }
+  #stakeholders .st-table td[data-l]::before { content: attr(data-l); content: attr(data-l) / ""; display: block; font-size: 13px; font-weight: 600; color: var(--ink-400); margin-bottom: 4px; }
+  #stakeholders .st-table td.st-lim { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 13.5px; }
+  #stakeholders .st-table td.st-lim::before { content: "\26A0"; content: "\26A0" / ""; color: var(--tell); }
+}
+#stakeholders .st-mid { align-items: center; }
+#stakeholders .st-line > * { margin-bottom: 4px; }
+@media (min-width: 860px) { #stakeholders .st-line { grid-template-columns: auto 1fr; align-items: baseline; } }
+/* information scale, 0 to all of it */
+#stakeholders .st-scale { position: relative; padding: 30px 0 28px; margin: 0 0 18px; font-size: 13.5px; line-height: 1.3; color: var(--ink-600); }
+#stakeholders .st-scale__bar { position: relative; height: 18px; background: var(--sh-track); border-radius: 4px; overflow: hidden; }
+#stakeholders .st-scale__bar i { position: absolute; top: 0; bottom: 0; }
+#stakeholders .st-scale__go { left: 0; width: 70%; background: var(--accent); }
+#stakeholders .st-scale__wait { left: 70%; width: 20%; background: repeating-linear-gradient(135deg, var(--tell) 0 3px, transparent 3px 7px); }
+#stakeholders .st-scale__m { position: absolute; white-space: nowrap; }
+#stakeholders .st-scale__m b { font-family: var(--mono); font-weight: 400; }
+#stakeholders .st-scale__m--go { right: 30%; top: 0; padding: 0 7px 14px 0; border-right: 2px solid var(--ink-800); }
+#stakeholders .st-scale__m--wait { right: 10%; bottom: 0; padding: 14px 7px 0 0; border-right: 2px solid var(--ink-800); }
+#stakeholders .st-scale__x { position: absolute; left: 0; bottom: 0; }
+/* what may reopen a decision */
+#stakeholders .st-reopen { display: grid; grid-template-columns: 1fr 1.5fr 1fr; margin: 4px 0 18px; font-size: 13.5px; line-height: 1.35; color: var(--ink-600); text-align: center; }
+#stakeholders .st-reopen__b { grid-column: 2 / 4; border: 1px solid var(--ink-400); border-bottom: 0; height: 9px; margin: 5px 20% 6px 12%; }
+#stakeholders .st-reopen__l { grid-column: 2 / 4; margin: 0 20% 0 12%; color: var(--ink-800); font-weight: 600; }
+#stakeholders .st-reopen__p { position: relative; padding: 24px 6px 0; text-wrap: balance; }
+#stakeholders .st-reopen__p::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; border-top: 2px solid var(--ink-400); }
+#stakeholders .st-reopen__p:first-of-type::before { left: 50%; }
+#stakeholders .st-reopen__p.is-end::before { right: 50%; }
+#stakeholders .st-reopen__p::after { content: ""; box-sizing: border-box; position: absolute; left: calc(50% - 8px); top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+#stakeholders .st-reopen__p i { box-sizing: border-box; position: absolute; left: calc(20% - 8px); top: 0; width: 16px; height: 16px; }
+#stakeholders .st-reopen__p i + i { left: calc(80% - 8px); }
+#stakeholders .st-reopen__p i, #stakeholders .st-reopen__p.is-any::after { border-radius: 2px; transform: rotate(45deg) scale(.86); background: var(--cream-card); border: 3px solid var(--accent); }
+#stakeholders .st-reopen__p.is-end::after { border-radius: 2px; background: var(--cream-card); border: 3px solid var(--accent); }
+/* a sentence to fill in */
+#stakeholders .fw-card p.st-fill { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 14px; align-items: center; font-family: var(--serif); font-size: 20px; line-height: 1.3; color: var(--ink-800); margin: 4px 0 18px; }
+#stakeholders .st-fill > span { grid-column: 1; text-align: right; }
+#stakeholders .st-fill > .st-slot { grid-column: 2; text-align: left; }
+#stakeholders .st-fill > .st-slot + .st-end { grid-column: 3; margin-left: -8px; }
+#stakeholders .st-slot { padding: 12px 16px; border-radius: 4px; border: 2px solid var(--accent); background: rgba(124,58,237,.08); }
+@media (max-width: 420px) { #stakeholders .st-roles--steps { padding-right: 20px; } #stakeholders .fw-card p.st-fill { font-size: 18px; column-gap: 10px; } #stakeholders .st-slot { padding: 12px 10px; } }
+#stakeholders .st-slot--b { border-style: dashed; background: none; }
+#stakeholders .ps-pair__t { text-wrap: balance; }
+#stakeholders .ps-pair__side p:not(.ps-pair__t) { text-wrap: pretty; }
+#stakeholders .st-quiet { border-left-color: var(--ink-400); }
+/* agreement x trust */
+#stakeholders .st-map { display: grid; grid-template-columns: 62px repeat(6, minmax(0, 1fr)); gap: 6px; margin: 4px 0 16px; }
+#stakeholders .st-map__c { grid-column: span 2; border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); padding: 14px 16px 16px; }
+#stakeholders .st-map__c.is-wide { grid-column: span 3; }
+#stakeholders .st-map__c.is-hot { border: 2px solid var(--accent); background: rgba(124,58,237,.08); padding: 13px 15px 15px; }
+#stakeholders .st-map__c.is-open { border: 2px dashed var(--ink-400); background: none; padding: 13px 15px 15px; }
+#stakeholders .st-map__c p { text-wrap: balance; margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--ink-800); }
+#stakeholders .st-map__c .st-map__n { font-family: var(--serif); font-size: 20px; line-height: 1.2; margin: 0 0 6px; }
+#stakeholders .st-map__n span { display: block; font-family: var(--sans); font-size: 13px; line-height: 1.4; color: var(--ink-400); margin-top: 1px; }
+#stakeholders .st-map__y { align-self: center; font-size: 13px; line-height: 1.3; color: var(--ink-400); }
+#stakeholders .st-map__x { grid-column: 2 / -1; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; font-size: 13px; color: var(--ink-400); padding-top: 2px; }
+#stakeholders .st-map__x i { height: 0; border-top: 1px solid var(--ink-400); }
+@media (max-width: 640px) {
+  #stakeholders .st-map { grid-template-columns: 1fr 1fr; }
+  #stakeholders .st-map__y, #stakeholders .st-map__x, #stakeholders .st-map__c.is-open { grid-column: 1 / -1; }
+  #stakeholders .st-map__c, #stakeholders .st-map__c.is-wide { grid-column: span 1; padding: 11px 12px 13px; }
+  #stakeholders .st-map__c.is-open { order: 1; }
+  #stakeholders .st-map__x { order: 2; }
+  #stakeholders .st-map__y { margin-top: 4px; }
+}
+/* who knows what: one row is one person, one mark is one fact */
+#stakeholders .st-know { display: grid; grid-template-columns: 26px 5fr 6fr; gap: 0 14px; margin: 2px 0 16px; font-size: 13.5px; line-height: 1.35; color: var(--ink-600); }
+#stakeholders .st-know__h { padding: 0 0 8px; text-wrap: balance; align-self: end; color: var(--ink-800); font-weight: 600; }
+#stakeholders .st-know__g { display: grid; gap: 6px 0; padding: 10px 10px; background: var(--paper); border: 1px solid var(--hair); border-radius: 4px; }
+#stakeholders .st-know__g.is-hot { border: 2px solid var(--accent); padding: 9px 9px; background: rgba(124,58,237,.08); }
+#stakeholders .st-know__g.is-who { background: none; border-color: transparent; padding-left: 0; padding-right: 0; }
+#stakeholders .st-know__r { display: grid; grid-template-columns: repeat(var(--n), 1fr); justify-items: center; align-items: center; height: 24px; }
+#stakeholders .st-know__r i { width: 15px; height: 15px; border-radius: 50%; background: var(--ink-400); }
+#stakeholders .st-know__r i.is-own { border-radius: 2px; transform: rotate(45deg); background: var(--accent); grid-column: var(--c); }
+#stakeholders .st-know svg { width: 24px; height: 24px; }
+#stakeholders .st-know figcaption { grid-column: 2 / -1; font-size: 13px; color: var(--ink-400); margin-top: 8px; }
+/* four parts, three numbers */
+#stakeholders .st-four { list-style: none; margin: 4px 0 20px; padding: 0; display: grid; gap: 14px 20px; grid-template-columns: repeat(4, 1fr); }
+#stakeholders .st-four li { border-top: 2px solid var(--accent); padding-top: 9px; font-size: 14px; line-height: 1.4; }
+#stakeholders .st-four b { display: block; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.2; margin-bottom: 2px; }
+#stakeholders .st-three { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px 20px; grid-template-columns: repeat(3, 1fr); font-size: 14px; line-height: 1.45; }
+#stakeholders .st-three svg { width: 176px; max-width: 100%; height: auto; margin-bottom: 8px; overflow: visible; }
+#stakeholders .st-three text { font-family: var(--sans); font-size: 12.5px; fill: var(--ink-400); }
+@media (max-width: 640px) { #stakeholders .st-four { grid-template-columns: 1fr 1fr; } #stakeholders .st-three { grid-template-columns: 1fr; } #stakeholders .st-three li:nth-child(odd) svg { margin-top: -14px; } }
+/* rule of 7 */
+#stakeholders .st-seven { display: grid; gap: 9px; margin: 4px 0 16px; }
+#stakeholders .st-seven__r { display: grid; grid-template-columns: 126px 1fr; gap: 12px; align-items: center; }
+#stakeholders .st-seven__p { display: flex; gap: 3px; }
+#stakeholders .st-seven__p i:not(.is-x) + .is-x { margin-left: 5px; }
+#stakeholders .st-seven__k { display: grid; grid-template-columns: 89px 1fr; }
+#stakeholders .st-seven__p i { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-800); }
+#stakeholders .st-seven__p i.is-x { background: none; border: 2px solid var(--tell); }
+#stakeholders .st-seven figcaption, #stakeholders .st-seven__h { font-size: 13px; line-height: 1.4; color: var(--ink-400); }
+@media (min-width: 760px) and (max-width: 1039px) { #stakeholders .fw-grid > .is-third { grid-column: span 12; } }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stakeholders-decide" data-target="Who decides"><span class="ps-rail__label">Who decides</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stakeholders-disagree" data-target="Commit or escalate"><span class="ps-rail__label">Commit or escalate</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stakeholders-block" data-target="Who can block you"><span class="ps-rail__label">Who can block you</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stakeholders-stuck" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stakeholders-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stakeholders-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="stakeholders">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#decide">Decide and plan</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Stakeholders and decision rights</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> You need a decision, but your stakeholders (everyone with an interest in it, such as sales or legal) want different things. This page helps you settle who has the right to decide, handle disagreement, and talk early to the people who can stop you.</p></div>
+  <p class="fw-start"><b>Start here:</b> Take one open decision and write down the one person who decides (the Approver in DACI, first row of the table). Two names mean no decision: ask the boss of both to name one (<span class="fw-ours">our view</span>).</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#stakeholders-decide"><b>Who decides</b><span>one name for each decision</span></a></li><li><a href="#stakeholders-disagree"><b>Commit or escalate</b><span>support it, or ask higher up</span></a></li><li><a href="#stakeholders-block"><b>Who can block you</b><span>who they are, what they know</span></a></li><li><a href="#stakeholders-stuck"><b>Measure it</b><span>where your decisions get stuck</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#stakeholders-decide">Who has the final say on this?</a></li><li><a href="#stakeholders-commit">Do I commit or escalate this disagreement?</a></li><li><a href="#stakeholders-reopen">Why does this decision keep coming back?</a></li><li><a href="#stakeholders-veto">Who can block my launch?</a></li><li><a href="#stakeholders-map">Who should I talk to first?</a></li><li><a href="#stakeholders-measure">How well do we make decisions?</a></li></ul></div>
+  <p class="fw-use__note">A decision that is easy to undo (Type-2) needs no framework; one person decides today. For a deal that sales escalates, use the script in the go-to-market section (<a class="fw-ref" href="../../guide/gtm/index.html">GTM guide</a>&nbsp;›&nbsp;Enterprise).</p>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="stakeholders-decide" data-screen-label="Who decides"><div class="ps-inner">
+  <h2 class="ps-h2">Who decides</h2>
+  <p class="fw-why">If two people both think a decision is theirs, nobody decides. Each framework, named by the first letters of its parts, shows whose decision it is.</p>
+  <div class="fw-grid">
+    <article class="fw-card">
+      <div class="fw-tablewrap"><table class="fw-table st-table" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" style="width:17%">Framework</th><th scope="col" role="columnheader" style="width:43%">Roles</th><th scope="col" role="columnheader" style="width:18%">Use it when</th><th scope="col" role="columnheader" class="st-warn"></th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">DACI <small><a href="https://www.atlassian.com/team-playbook/plays/daci" target="_blank" rel="noopener">Atlassian play</a></small></th>
+            <td role="cell" data-l="Roles"><ul class="st-roles" role="list"><li>Driver runs it</li><li class="is-d">Approver, one person, decides</li><li>Contributors have “a voice, but not a vote”</li><li>Informed people hear the result</li></ul></td>
+            <td role="cell" data-l="Use it when">Default for one product decision.</td><td role="cell" class="st-lim"><span>Two Approvers = no decision.</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">RAPID <small><a href="https://www.bain.com/insights/who-has-the-d/" target="_blank" rel="noopener">Rogers &amp; Blenko, 2006</a>; <a href="https://www.bain.com/insights/rapid-decision-making/" target="_blank" rel="noopener">Bain</a></small></th>
+            <td role="cell" data-l="Roles"><ul class="st-roles" role="list"><li>Recommend proposes</li><li>Agree says yes or no</li><li>Perform carries it out</li><li>Input gives facts, no veto</li><li class="is-d">Decide</li></ul></td>
+            <td role="cell" data-l="Use it when">High-value or frequent decisions across functions (departments).</td><td role="cell" class="st-lim"><span>Agree must approve the proposal; keep this role for mandatory needs such as legal. If Agree and Recommend deadlock, Decide makes the call, but nobody can waive an approval that the law requires.</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">SPADE <small><a href="https://review.firstround.com/square-defangs-difficult-decisions-with-this-system-heres-how/" target="_blank" rel="noopener">Rajaram &amp; Kolovson, Square, First Round</a></small></th>
+            <td role="cell" data-l="Roles"><ol class="st-roles st-roles--steps" role="list"><li>Setting</li><li>People</li><li>Alternatives</li><li class="is-d">Decide</li><li>Explain</li></ol><p>Consultants (people asked for input) vote privately, <b>one Responsible person decides</b>, one Approver can veto a poor process.</p></td>
+            <td role="cell" data-l="Use it when">High stakes, hard to reverse, no easy option.</td><td role="cell" class="st-lim"><span>Skip it if a quick experiment can settle the question (<a href="https://www.danielscrivner.com/notes/angel-investor-speed-small-teams-product-management-decision-making-gokul-rajaram-spotlight-transcript" target="_blank" rel="noopener">Rajaram</a>).</span></td></tr>
+        </tbody></table></div>
+    </article>
+    <article class="fw-card" data-entry="RACI is a different tool.">
+      <div class="fw-cols st-line">
+        <h3 class="fw-card__name">RACI is a different tool.</h3>
+        <p>RACI (Responsible, Accountable, Consulted, Informed; <a class="fw-ref" href="../../guide/org/index.html">Org guide</a>) maps <b>ongoing work</b> between functions; these three name roles for <b>one decision</b>. <b>Use both.</b></p>
+      </div>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="stakeholders-disagree" data-screen-label="Commit or escalate"><div class="ps-inner">
+  <h2 class="ps-h2">Commit or escalate</h2>
+  <p class="fw-why">To commit is to support a decision you argued against; to escalate is to ask a senior person to decide. These cards help you choose, and keep decisions settled.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="stakeholders-commit" data-entry="Disagree-and-commit vs true misalignment">
+      <h3 class="fw-card__name">Disagree-and-commit vs true misalignment</h3>
+      <p class="fw-src"><a href="https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders" target="_blank" rel="noopener">Jeff Bezos, 2016 letter</a>; the phrase is older and is <a href="https://en.wikipedia.org/wiki/Disagree_and_commit" target="_blank" rel="noopener">attributed to Scott McNealy at Sun and to Andy Grove at Intel</a></p>
+      <div class="ps-pair">
+        <div class="ps-pair__side"><p class="ps-pair__t">Same goal, different view</p><p>→&nbsp; <b>Disagree and commit;</b> leaders do it for their teams’ decisions too.</p></div>
+        <div class="ps-pair__side"><p class="ps-pair__t">Different goals</p><p>→&nbsp; <b>Escalate at once,</b> because without escalation the side with more stamina wins.</p></div>
+      </div>
+      <div class="fw-cols st-mid">
+        <p>Decide at about <b>70% of the information</b> you want; waiting for 90% is usually slow.</p>
+        <div class="st-scale" data-viz aria-hidden="true"><span class="st-scale__m st-scale__m--go"><b>70%</b> decide</span><div class="st-scale__bar"><i class="st-scale__go"></i><i class="st-scale__wait"></i></div><span class="st-scale__x">information</span><span class="st-scale__m st-scale__m--wait"><b>90%</b> usually slow</span></div>
+      </div>
+      <p class="fw-limit"><span>70% is a rule of thumb, not for one-way doors (decisions that are hard to undo). Never use “commit” to close a debate about law or ethics.</span></p>
+    </article>
+    <article class="fw-card is-half" id="stakeholders-reopen" data-entry="Reopening criteria">
+      <h3 class="fw-card__name">Reopening criteria</h3>
+      <p class="fw-src"><a href="https://lethain.com/navigating-ambiguity/" target="_blank" rel="noopener">Will Larson, 2024</a></p>
+      <p><b>At the moment you decide,</b> agree what may reopen it: “material, new information or six months from now”.</p>
+      <div class="st-reopen" data-viz aria-hidden="true"><span class="st-reopen__l">may reopen it</span><span class="st-reopen__b"></span><div class="st-reopen__p">decide</div><div class="st-reopen__p is-any"><i></i><i></i>material, new information</div><div class="st-reopen__p is-end">six months from now</div></div>
+      <p>If it still does not stay decided, you are probably <b>deciding too early</b>, or <b>no executive</b> stands behind it.</p>
+    </article>
+    <article class="fw-card is-half" data-entry="Even-over statement">
+      <h3 class="fw-card__name">Even-over statement</h3>
+      <p class="fw-src"><a href="https://www.holacracy.org/blog/holacracy-basics-understanding-strategies/" target="_blank" rel="noopener">Holacracy</a>, a company system with roles instead of bosses; template after <a href="https://larahogan.me/blog/even-over-statements/" target="_blank" rel="noopener">Lara Hogan</a></p>
+      <p class="fw-plain">One sentence that says which good thing wins when two compete:</p>
+      <p class="st-fill"><span>“we choose</span> <span class="st-slot">[good thing A]</span> <span>even over</span> <span class="st-slot st-slot--b">[good thing B]</span> <span class="st-end">”</span></p>
+      <p class="fw-plain">Example (ours): “we choose easy setup even over more features”, so a feature that slows setup gets a “no”.</p>
+      <p><b>Both sides must be good,</b> or you made no trade. A later “no” then <b>applies a rule</b> and does not start a fight. Set a date to review it.</p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="stakeholders-block" data-screen-label="Who can block you"><div class="ps-inner">
+  <h2 class="ps-h2">Who can block you</h2>
+  <p class="fw-why">Some people can stop your launch. Find out who they are, what they think and what they know while the plan can still change.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third" id="stakeholders-veto" data-entry="Veto test">
+      <h3 class="fw-card__name">Veto test</h3>
+      <p class="fw-src"><a href="https://www.svpg.com/stakeholder-management/" target="_blank" rel="noopener">Marty Cagan, SVPG</a></p>
+      <p class="fw-plain">Ask of each person: can they <b>veto your work or otherwise stop the launch</b>?</p>
+      <div class="ps-pair">
+        <div class="ps-pair__side"><p class="ps-pair__t">Yes: a stakeholder</p><p>Cagan calls only these people stakeholders. See each one <b>alone</b>, about half an hour a week (3–4 hours in total), and <b>preview the solution before it is built</b>.</p></div>
+        <div class="ps-pair__side st-quiet"><p class="ps-pair__t">No: one more source of input</p><p>Hear them, but give them <b>no weekly slot</b> (<span class="fw-ours">our view</span>).</p></div>
+      </div>
+      <p class="fw-limit"><span>Large stakeholder meetings turn into design by committee.</span></p>
+    </article>
+    <article class="fw-card is-two" id="stakeholders-map" data-entry="Agreement × trust map">
+      <h3 class="fw-card__name">Agreement × trust map</h3>
+      <p class="fw-src"><a href="https://books.google.com/books?id=Fd_tAAAAMAAJ" target="_blank" rel="noopener">Peter Block, The Empowered Manager, 1987</a>; free summary: <a href="https://bigthink.com/guest-thinkers/agreement-and-trust/" target="_blank" rel="noopener">Big Think, 2011</a>; <a href="https://store.hbr.org/product/building-coalitions/497055?sku=497055-PDF-ENG" target="_blank" rel="noopener">Harvard Business School note, Building Coalitions</a></p>
+      <p class="fw-plain"><b>Agreement:</b> ask whether they support your plan. <b>Trust:</b> have they kept their word so far? (<span class="fw-ours">our questions</span>)</p>
+      <div class="st-map">
+        <span class="st-map__y" data-viz>trusted</span>
+        <div class="st-map__c is-wide is-hot"><p class="st-map__n">Opponent <span>(disagrees, trusted)</span></p><p><b>Meet first;</b> that talk finds the real flaws.</p></div>
+        <div class="st-map__c is-wide"><p class="st-map__n">Ally <span>(agrees, trusted)</span></p><p>Ask them to look for weak points in your plan.</p></div>
+        <span class="st-map__y" data-viz>low trust</span>
+        <div class="st-map__c"><p class="st-map__n">Adversary <span>(disagrees, low trust)</span></p><p>State your position and use the escalation path.</p></div>
+        <div class="st-map__c is-open"><p class="st-map__n">Fence-sitter <span>(position unknown, low trust)</span></p><p>Ask for a position by a date.</p></div>
+        <div class="st-map__c"><p class="st-map__n">Bedfellow <span>(agrees, low trust)</span></p><p>Put the agreement in writing.</p></div>
+        <span class="st-map__x" data-viz><span>disagrees</span><i></i><span>agrees</span></span>
+      </div>
+      <p>The groups are Block’s; <span class="fw-ours">the actions are ours</span>.</p>
+      <p class="fw-limit"><span>Do not guess a position, ask.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Hidden-profile effect">
+      <h3 class="fw-card__name">Hidden-profile effect</h3>
+      <p class="fw-src"><a href="https://www.ovid.com/journals/jpspy/abstract/00005205-198506000-00010~pooling-of-unshared-information-in-group-decision-making" target="_blank" rel="noopener">Stasser &amp; Titus, 1985</a>; meta-analysis, 65 studies combined: <a href="https://pubmed.ncbi.nlm.nih.gov/21896790/" target="_blank" rel="noopener">Lu, Yuan &amp; McLeod, 2012</a></p>
+      <div class="fw-cols">
+        <div>
+          <p>Groups talk about what everyone already knows.</p>
+          <p>When the key facts were spread over people (a hidden profile), groups were <b>eight times less likely to find the solution</b> than groups with full information.</p>
+          <p>So talk to each person before the group meets (a pre-meeting): ask <b>what only that person knows</b>, note it, and open the meeting with the full list.</p>
+        </div>
+        <figure class="st-know" data-viz role="img" aria-label="Schematic with one row for each person: people already know the same facts, and each person also has one fact that only that person knows.">
+          <span></span><span class="st-know__h">what everyone already knows</span><span class="st-know__h">what only that person knows</span>
+          <span class="st-know__g is-who"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5" fill="#6b6456"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z" fill="#6b6456"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5" fill="#6b6456"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z" fill="#6b6456"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5" fill="#6b6456"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z" fill="#6b6456"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5" fill="#6b6456"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z" fill="#6b6456"/></svg></span>
+          <span class="st-know__g"><span class="st-know__r" style="--n:3"><i></i><i></i><i></i></span><span class="st-know__r" style="--n:3"><i></i><i></i><i></i></span><span class="st-know__r" style="--n:3"><i></i><i></i><i></i></span><span class="st-know__r" style="--n:3"><i></i><i></i><i></i></span></span>
+          <span class="st-know__g is-hot"><span class="st-know__r" style="--n:4"><i class="is-own" style="--c:1"></i></span><span class="st-know__r" style="--n:4"><i class="is-own" style="--c:2"></i></span><span class="st-know__r" style="--n:4"><i class="is-own" style="--c:3"></i></span><span class="st-know__r" style="--n:4"><i class="is-own" style="--c:4"></i></span></span>
+          <figcaption>Schematic</figcaption>
+        </figure>
+      </div>
+      <p class="fw-limit"><span>The size of the effect changes with the group size and the task. The studies did not test pre-meetings; that step is <span class="fw-ours">our inference</span>.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="stakeholders-stuck" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">A survey and three monthly numbers show where your team’s decisions get stuck, so that you do not have to guess.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-two" id="stakeholders-measure" data-entry="Decision effectiveness">
+      <h3 class="fw-card__name">Decision effectiveness</h3>
+      <p class="fw-src"><a href="https://www.bain.com/insights/decision-insights-1-score-your-organization/" target="_blank" rel="noopener">Blenko, Mankins &amp; Rogers, Bain, 2010</a></p>
+      <p><b>Survey a cross-section of people,</b> also close to the frontline, on four parts:</p>
+      <ul class="st-four" role="list"><li><b>Quality</b> (right in hindsight?)</li><li><b>Speed</b> (against competitors)</li><li><b>Yield</b> (how many turned into action?)</li><li><b>Effort</b> (too much, too little?)</li></ul>
+      <p><span class="fw-ours">Our monthly numbers</span> beside it:</p>
+      <ul class="st-three" role="list">
+        <li><svg viewBox="6 0 176 58" data-viz aria-hidden="true"><path d="M20 32H168" stroke="#7c3aed" stroke-width="4"/><circle cx="14" cy="32" r="7" fill="#56503f"/><rect x="165" y="25" width="14" height="14" rx="2" fill="#7c3aed"/><text x="7" y="56">question</text><text x="179" y="56" text-anchor="end">decision</text></svg>Median <b>days from question to decision</b> (half take longer)</li>
+        <li><svg viewBox="6 0 176 58" data-viz aria-hidden="true"><path d="M20 32H168" stroke="#6b6456" stroke-width="1.5"/><path d="M172 22C150 -2 50 -2 22 17" fill="none" stroke="#a8442c" stroke-width="3" stroke-dasharray="7 4"/><path d="M14 23l5-13 8 10z" fill="#a8442c"/><circle cx="14" cy="32" r="7" fill="#56503f"/><rect x="165" y="25" width="14" height="14" rx="2" fill="#7c3aed"/><text x="7" y="56">question</text><text x="179" y="56" text-anchor="end">decision</text></svg>% of decisions <b>reopened with no new facts</b></li>
+        <li><svg viewBox="6 0 176 58" data-viz aria-hidden="true"><path d="M20 32H180" stroke="#7c3aed" stroke-width="4" stroke-dasharray="10 5"/><circle cx="14" cy="32" r="7" fill="#56503f"/><text x="7" y="56">escalation</text><text x="179" y="56" text-anchor="end">open</text></svg><b>Age of the oldest</b> open escalation</li>
+      </ul>
+    </article>
+    <article class="fw-card is-third" data-entry="Rule of 7">
+      <h3 class="fw-card__name">Rule of 7</h3>
+      <p class="fw-src"><a href="https://www.bain.com/insights/effective-decision-making-and-the-rule-of-7/" target="_blank" rel="noopener">Bain, 2010</a></p>
+      <p>Above 7 people in the decision group (<span class="fw-ours">our reading</span>: all who take part in the meeting that decides), <b>each extra person cuts effectiveness by 10%</b>.</p>
+      <p class="fw-plain">Example (ours): 9 people are 2 over 7, so 2&nbsp;×&nbsp;10% = 20% less effective.</p>
+      <figure class="st-seven" data-viz role="img" aria-label="Schematic: effectiveness is full with 7 people and is cut by 10% of the full bar for each extra person.">
+        <div class="st-seven__r st-seven__h"><span class="st-seven__k"><span>7 people</span><span>extra</span></span><span>effectiveness</span></div>
+        <div class="st-seven__r"><span class="st-seven__p"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:100%"></span></span></div><div class="st-seven__r"><span class="st-seven__p"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-x"></i></span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:90%"></span></span></div><div class="st-seven__r"><span class="st-seven__p"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-x"></i><i class="is-x"></i></span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:80%"></span></span></div><div class="st-seven__r"><span class="st-seven__p"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-x"></i><i class="is-x"></i><i class="is-x"></i></span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:70%"></span></span></div>
+        <figcaption>Schematic</figcaption>
+      </figure>
+      <p class="fw-limit"><span>Bain shows no data for it: a rule of thumb.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="stakeholders-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Let an unhappy stakeholder hear the happy ones</p><p>This page says to see each stakeholder alone; in Fournier's experience with many internal stakeholders, that can become a weakness. The unhappy person has only your word about the others, so add a small joint session (our step).</p><blockquote>“when your stakeholders just tell you in a one-on-one that they're happy or unhappy with things, your unhappy stakeholders aren't hearing that.”</blockquote><figcaption><b>Camille Fournier, author of The Manager's Path, former CTO of Rent the Runway</b> <a href="https://www.youtube.com/watch?v=hZSh0rs20uI" target="_blank" rel="noopener">Lenny's Podcast, September 2024</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Repair the handoffs instead of drawing a RACI chart</p><p>This page uses RACI for ongoing work between functions; Wanger says not to use it there: it points to weak team structure or a handoff mentality. She keeps RACI for short projects with people outside the team.</p><blockquote>“A chart outlining what product marketing is responsible for versus what product management is responsible for signals deeper issues.”</blockquote><figcaption><b>Jenny Wanger, product operations consultant</b> <a href="https://jennywanger.com/articles/raci-charts-are-stifling-collaboration/" target="_blank" rel="noopener">Jenny Wanger, April 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Ask how urgent a leader's idea is before you replan</p><p>When a leader suggests something, name the current work and ask if the idea should come first. Often it is only a backlog idea, Fain says. If the leader says yes, do it. Do not ignore the rest.</p><blockquote>“Do you think that that's more important than these three other studies or three other projects that we're working on now?”</blockquote><figcaption><b>Jessica Fain, product leader at Webflow, earlier Slack</b> <a href="https://www.lennysnewsletter.com/p/the-art-of-influence-jessica-fain" target="_blank" rel="noopener">Lenny's Podcast, March 2026</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="stakeholders-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../exec-updates/index.html"><span>You escalate to executives:</span><b><span aria-hidden="true">→ </span>Executive updates and bad news.</b></a></li><li><a href="../plan-and-release/index.html"><span>The decision is about a release:</span><b><span aria-hidden="true">→ </span>Slices, dates, go/no-go, releases.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Decide and plan”</p>
+    <ul class="fw-chips" role="list"><li><a href="../yearly-plan/index.html">Yearly plan and hiring freeze</a></li><li><a href="../business-case/index.html">Business case, forecast and budget</a></li><li><a href="../plan-and-release/index.html">Slices, dates, go/no-go, releases</a></li><li><a href="../incoming-requests/index.html">Requests, surveys and PM time</a></li><li><a href="../exec-updates/index.html">Executive updates and bad news</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: people</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/people.md">pro/people.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"DACI": ["Driver, Approver, Contributors, Informed", "Four roles for one decision: one person runs it, one decides, some give advice, the rest hear the result."], "RAPID": ["Recommend, Agree, Perform, Input, Decide", "Five roles for one decision. Agree can stop the proposal; Input only gives facts; Decide has the last word."], "SPADE": ["Setting, People, Alternatives, Decide, Explain", "Five steps for one hard decision: describe it, name the people, list the options, choose, tell everyone why."], "RACI": ["Responsible, Accountable, Consulted, Informed", "For each regular task: who does it, who answers for it, who gives advice and who is told."], "Type-2": ["A decision that is easy to undo", "For example, the color of a button. Type-1 is the opposite: hard or impossible to undo, such as deleting customer data."], "framework": ["A ready-made way to think", "Fixed steps or roles that you fill in for your own case, like a form."], "escalates": ["Asks a senior person to decide", "For example, a sales lead asks your boss for a feature that would win a customer."], "deadlock": ["Nobody gives way", "Both sides say no and work stops, like two cars that meet on a narrow bridge."], "veto": ["The right to stop something", "One person can say no and block the work, even when everyone else agrees."], "Disagree-and-commit": ["Object first, then help fully", "You say why you disagree. Once the decision is made, you help it succeed as if it were yours."], "true misalignment": ["Different goals", "The two sides want different results: one wants more new customers, the other wants fewer support calls."], "rule of thumb": ["A rough guide", "Advice from experience. It is often right, but it is not an exact, measured number."], "one-way doors": ["Decisions that are hard to undo", "Once you are through, there is no easy way back, for example when you sell a product line."], "material": ["Big enough to matter", "It could change the choice. A doubled cost is material; a cost that is $5 higher is not."], "Even-over statement": ["A rule for two good things", "Take two good things your team keeps arguing about. Write down which one wins, so nobody argues again at each request."], "vote privately": ["Each one tells only the decider", "For example by text message. So people say what they think, not what the group or a senior person wants to hear."], "design by committee": ["Everyone adds a wish", "Each person puts in one more change, until the result has no clear idea and pleases nobody."], "Fence-sitter": ["Someone who has not chosen a side", "This person gives no clear yes or no, for example: “Interesting, let us see.”"], "Bedfellow": ["A partner for now", "Someone who supports this plan, but whose promises you cannot be sure of."], "escalation path": ["The agreed way to ask higher up", "It names the senior person who decides when two sides cannot agree."], "Hidden-profile effect": ["Key facts stay unshared", "Each person knows one piece and nobody says it, so the group misses the best answer."], "meta-analysis": ["A study of studies", "It adds up the results of many studies on one question, so that one odd result counts less."], "inference": ["A conclusion, not a test result", "We reason from the studies to this step; nobody tested the step itself."], "cross-section": ["A mix that stands for everyone", "Some people from each team and level, not only managers."], "frontline": ["The people who do the daily work", "For example, support staff who talk to customers every day."], "Yield": ["Decisions that became action", "Example: the team made 10 decisions and carried out 6 of them, so the yield is 6 of 10."], "Median": ["The middle value", "Put the days in order: 2, 5, 30. The middle one, 5, is the median."], "effectiveness": ["How well the group decides", "Are its decisions right, fast and carried out, without too much effort? The 10% is a rough warning, not a measurement."], "Decision effectiveness": ["How well a team decides", "Good decisions, made fast, carried out, without too much effort: the four parts of the survey."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Templates — PRD, AI-codegen PRD, Strategy, OKR & Business Plan — product-skill</title>
-<meta name="description" content="Five fill-in skeletons you can copy as Markdown: the 10-section PRD with mandatory Non-Goals, the 6-block AI-codegen PRD (WHAT, not HOW — except the HOW already decided), the Strategy Blocks doc, the OKR template, and Aumayr's Product Business Plan spine. Pick one, fill it, lead with the decision.">
+<meta name="description" content="Five fill-in templates you can copy as Markdown: the 10-section PRD with mandatory Non-Goals, the 6-block AI-codegen PRD (WHAT, not HOW — except the HOW already decided), the Strategy Blocks doc, the OKR template, and Aumayr's Product Business Plan. Pick one, fill it, lead with the decision.">
 <meta name="theme-color" content="#16130e">
 <meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Templates — PRD, AI-codegen PRD, Strategy, OKR & Business Plan">
-<meta property="og:description" content="Pick ONE, fill it, lead with the decision — not the structure. Copy any skeleton as Markdown.">
+<meta property="og:description" content="Pick ONE, fill it, lead with the decision — not the structure. Copy any template as Markdown.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,15 +18,49 @@
 <link rel="stylesheet" href="../assets/glossary.css">
 <style>
 /* ===== page-local: templates (tp- prefix) ===== */
-/* hero PRD document skeleton — a paper sheet on the dark band */
-.tp-doc { background: var(--paper); border-radius: 8px; box-shadow: 0 18px 50px rgba(20,16,10,.4); padding: clamp(20px,3vw,32px); max-width: 640px; margin: 0 auto; }
-.tp-doc__kick { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 4px; }
-.tp-doc__title { font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--ink-900); margin: 0 0 8px; }
-.tp-sec { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--hair-soft); }
-.tp-sec__n { font-family: var(--mono); font-size: 11px; color: var(--accent); }
-.tp-sec__t { font-size: 14px; color: var(--ink-800); }
-.tp-sec__t small { color: var(--ink-400); }
-.tp-badge { font-family: var(--mono); font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--tell); border-radius: 20px; padding: 2px 8px; white-space: nowrap; }
+/* hero: which template do you need */
+.tp-pick__h { margin: 0 0 18px; font-size: 18px; line-height: 1.45; color: var(--on-dark); }
+.tp-pick__h b { display: block; font-size: 14px; font-weight: 600; color: var(--accent-on-dark); }
+.tp-pick ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--hair-dark); }
+.tp-pick a { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding: 16px 8px; border-top: 1px solid var(--hair-dark); color: var(--on-dark); text-decoration: none; }
+.tp-pick__n { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1; color: var(--accent-on-dark); }
+.tp-pick__q { font-size: 17px; line-height: 1.4; color: var(--on-dark-70); }
+.tp-pick__a { grid-column: 2; font-family: var(--serif); font-size: 21px; line-height: 1.25; }
+.tp-pick__a i { font-style: normal; color: var(--accent-on-dark); }
+.tp-pick a:hover { background: rgba(124,58,237,.16); }
+.tp-pick a:hover .tp-pick__a { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 760px) {
+  .tp-pick a { grid-template-columns: 40px minmax(0, 1.3fr) minmax(0, 1fr); }
+  .tp-pick__a { grid-column: 3; }
+}
+
+/* two columns: the template and a filled example */
+.tp-cols { display: grid; gap: 28px 40px; }
+@media (min-width: 900px) { .tp-cols { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } }
+.tp-item__t { margin: 0; font-size: 16px; line-height: 1.4; }
+.tp-item__p { margin: 2px 0 0; font-size: 15px; line-height: 1.45; color: var(--accent-deep); }
+.ps-band--dark .tp-item__p { color: var(--accent-on-dark); }
+.tp-ex { padding: 20px 22px; border: 1px solid var(--hair); border-radius: 8px; background: var(--paper); }
+.ps-band--dark .tp-ex { border-color: var(--hair-dark); background: rgba(240,235,224,.04); }
+.tp-ex__k { margin: 0; font-family: var(--serif); font-size: 20px; line-height: 1.25; color: var(--ink-800); }
+.tp-ex__s { margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-400); }
+.ps-band--dark .tp-ex__k { color: var(--on-dark); }
+.ps-band--dark .tp-ex__s, .ps-band--dark .tp-ex__f { color: var(--on-dark-70); }
+.tp-ex dl { margin: 14px 0 0; }
+.tp-ex dl > div { padding: 11px 0; border-top: 1px solid var(--hair); }
+.tp-ex dl > div:last-child { padding-bottom: 0; }
+.tp-ex dt { font-size: 14px; font-weight: 600; color: var(--ink-800); }
+.tp-ex dd { margin: 2px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--ink-600); }
+.tp-ex__f { margin: 16px 0 0; font-size: 14px; line-height: 1.45; }
+/* what is left of 100: bars from one base line */
+.tp-cm { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; font-size: 15px; color: var(--on-dark-70); }
+.tp-cm li { display: grid; grid-template-columns: minmax(0, 1fr) 30px; gap: 3px 10px; align-items: center; }
+.tp-cm li > span { grid-column: 1 / -1; }
+.tp-cm i { height: 14px; border-radius: 0 4px 4px 0; background: #7f56d9; }
+.tp-cm i.is-end { background: #c8b6ff; }
+.tp-cm b { font-weight: 600; text-align: right; color: var(--on-dark); }
+.tp-badge { display: inline-block; margin-left: 4px; font-family: var(--sans); font-size: 12.5px; font-weight: 600; line-height: 1.4; color: #fff; background: var(--tell); border-radius: 20px; padding: 1px 9px; white-space: nowrap; }
+@media (max-width: 620px) { .tp-badge { margin-left: 0; } }
 
 /* template skeleton cards */
 .tp-card { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); overflow: hidden; }
@@ -63,6 +97,12 @@
 .tp-note b { color: var(--ink-800); }
 .ps-band--dark .tp-note b { color: var(--on-dark); }
 .tp-note--mand { border-left-color: var(--tell); background: rgba(168,68,44,.06); }
+.tp-nb { white-space: nowrap; }
+.tp-note a { color: var(--accent-deep); }
+.ps-band--dark .tp-note a { color: var(--accent-on-dark); }
+@media (max-width: 480px) { .tp-card__head { flex-wrap: wrap; } .tp-card__meta { flex: 1 1 100%; } }
+.ps-rel { display: flex; flex-direction: column; align-items: flex-start; }
+.ps-rel .ps-rel__arrow { margin-top: auto; padding-top: 12px; }
 </style>
 </head>
 <body>
@@ -77,11 +117,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="../start/index.html">Start</a>
       <a class="ps-door" href="../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../topics/index.html">Topics</a>
       <a class="ps-door" href="../pro/index.html">PRO</a>
       <a class="ps-door" href="../templates/index.html" aria-current="page">Templates</a>
       <a class="ps-door" href="../tools/index.html">Tools</a>
       <a class="ps-door" href="../reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -100,7 +141,7 @@
 <!-- ===== Right-side scroll-spy rail ===== -->
 <nav class="ps-rail" aria-label="On this page">
   <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Three rules"><span class="ps-rail__label">Three rules</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#prd" data-target="PRD"><span class="ps-rail__label">10-section PRD</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#ai-prd" data-target="AI PRD"><span class="ps-rail__label">AI-codegen PRD</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#strategy" data-target="Strategy"><span class="ps-rail__label">Strategy doc</span><span class="ps-rail__dot"></span></a>
@@ -117,55 +158,48 @@
       <div class="ps-crumb">
         <a href="../index.html">product-skill</a><span class="ps-crumb__sep" aria-hidden="true">/</span>
         <span>Templates</span>
-        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#56503f;"></span>Fill-in skeletons</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#56503f;"></span>5 templates</span>
       </div>
-      <p class="ps-eyebrow" data-reveal>PRD · AI-codegen PRD · Strategy · OKR · Business Plan</p>
-      <h1 class="ps-hero__oneliner" data-reveal>Pick <em>one</em>, fill it, and lead with the decision — not the structure.</h1>
-      <p class="ps-hero__sub" data-reveal>Five fill-in skeletons, each copyable as Markdown. Route a PRD by its reader: people who must agree get the 10-section PRD first; a coding agent gets the AI-codegen PRD. Non-Goals and open questions are mandatory, not optional.</p>
+      <p class="ps-eyebrow" data-reveal>Templates</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Pick <em>one</em> template, fill it in, and start with the decision you need.</h1>
+      <p class="ps-hero__sub" data-reveal>Five fill-in templates, so you never start a product document from a blank page.</p>
 
-      <!-- Signature: the PRD document skeleton -->
-      <div class="ps-stage" data-reveal>
-        <div class="tp-doc" data-stagger="left">
-          <p class="tp-doc__kick">Template · 10-section PRD</p>
-          <p class="tp-doc__title">PRD — [Feature name]</p>
-          <div class="tp-sec"><span class="tp-sec__n">1</span><span class="tp-sec__t">TL;DR + <b>decision requested</b></span><span></span></div>
-          <div class="tp-sec"><span class="tp-sec__n">2</span><span class="tp-sec__t">Problem <small>(+ evidence)</small></span><span></span></div>
-          <div class="tp-sec"><span class="tp-sec__n">3</span><span class="tp-sec__t">Goals — business &amp; user</span><span></span></div>
-          <div class="tp-sec"><span class="tp-sec__n">4</span><span class="tp-sec__t"><b>Non-Goals</b></span><span class="tp-badge">mandatory</span></div>
-          <div class="tp-sec"><span class="tp-sec__n">5</span><span class="tp-sec__t">User Stories / JTBD</span><span></span></div>
-          <div class="tp-sec"><span class="tp-sec__n">6</span><span class="tp-sec__t">UX <small>(flows, mocks)</small></span><span></span></div>
-          <div class="tp-sec"><span class="tp-sec__n">7</span><span class="tp-sec__t">Narrative <small>(press-release)</small></span><span></span></div>
-          <div class="tp-sec"><span class="tp-sec__n">8</span><span class="tp-sec__t">Success Metrics <small>(primary + guardrails)</small></span><span></span></div>
-          <div class="tp-sec"><span class="tp-sec__n">9</span><span class="tp-sec__t">Technical + <b>dependencies</b> + open questions <small>(tag confidence)</small></span><span class="tp-badge">mandatory</span></div>
-          <div class="tp-sec"><span class="tp-sec__n">10</span><span class="tp-sec__t">Milestones <small>(phases, not dates)</small></span><span></span></div>
-        </div>
-        <p class="ps-stage__cap">After ChatPRD's 2023 GPT — rules from Kevin Yien's template (Square, via Rachitsky)</p>
+      <!-- Signature: which template do you need -->
+      <div class="ps-stage tp-pick" data-reveal>
+        <p class="tp-pick__h"><b>First step</b> Choose the line that fits you, then press “Copy as Markdown” (plain text) on that template.</p>
+        <ul>
+          <li><a href="#prd"><span class="tp-pick__n">1</span><span class="tp-pick__q">People must agree on what to build</span><span class="tp-pick__a">PRD, 10 sections <i aria-hidden="true">&darr;</i></span></a></li>
+          <li><a href="#ai-prd"><span class="tp-pick__n">2</span><span class="tp-pick__q">A coding agent (an AI) will write the code</span><span class="tp-pick__a">PRD for AI codegen <i aria-hidden="true">&darr;</i></span></a></li>
+          <li><a href="#strategy"><span class="tp-pick__n">3</span><span class="tp-pick__q">You must say where to focus for two years</span><span class="tp-pick__a">Strategy doc <i aria-hidden="true">&darr;</i></span></a></li>
+          <li><a href="#okr"><span class="tp-pick__n">4</span><span class="tp-pick__q">A team needs one goal and a way to measure it</span><span class="tp-pick__a">OKR <i aria-hidden="true">&darr;</i></span></a></li>
+          <li><a href="#business-plan"><span class="tp-pick__n">5</span><span class="tp-pick__q">You are responsible for the profit of a product</span><span class="tp-pick__a">Business plan <i aria-hidden="true">&darr;</i></span></a></li>
+        </ul>
       </div>
     </div>
   </section>
 
   <!-- ===== CORE-3 ===== -->
-  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Three rules">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Above the fold</p>
-        <h2 class="ps-h2" data-reveal>The three moves that carry a good template.</h2>
+        <p class="ps-eyebrow" data-reveal>Before you write</p>
+        <h2 class="ps-h2" data-reveal>Three rules to keep in mind.</h2>
       </div>
       <div class="ps-takeaways" data-stagger>
         <div class="ps-take">
           <span class="ps-take__n">01</span>
-          <p class="ps-take__t">Pick ONE, fill it, lead with the decision.</p>
-          <p class="ps-take__b">Don't lead with the structure. A template earns its place by making the decision requested obvious on the first line — everything else supports it.</p>
+          <p class="ps-take__t">Put the decision first.</p>
+          <p class="ps-take__b">Say on the first line what you need decided, and from whom. Everything else supports that line.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">02</span>
-          <p class="ps-take__t">Non-Goals are mandatory, not optional.</p>
-          <p class="ps-take__b">Explain every non-goal, and name excluded segments AND the cheaper alternative you considered NOT building. The open-questions list, tagged with confidence, is mandatory too.</p>
+          <p class="ps-take__t">Say what you will not build.</p>
+          <p class="ps-take__b">A non-goal is something you leave out on purpose. Explain each one. Name the users you leave out and the cheaper option you did not choose.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">03</span>
-          <p class="ps-take__t">Route the PRD by its reader.</p>
-          <p class="ps-take__b">People who must agree: the 10-section PRD first. A coding agent: the AI-codegen PRD. For LLM-powered features, attach the golden set + eval rubric to either — that IS the spec.</p>
+          <p class="ps-take__t">List what you do not know yet.</p>
+          <p class="ps-take__b">Keep a list of open questions, and write how sure you are about each one. In the 10-section PRD, this list and the non-goals are mandatory.</p>
         </div>
       </div>
     </div>
@@ -175,40 +209,55 @@
   <section class="ps-band ps-band--cream" id="prd" data-screen-label="PRD">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Template 1 · the workhorse</p>
-        <h2 class="ps-h2" data-reveal>PRD — 10-section.</h2>
+        <p class="ps-eyebrow" data-reveal>Template 1 · for agreement</p>
+        <h2 class="ps-h2" data-reveal>PRD — <span class="tp-nb">10-section.</span></h2>
+        <p class="ps-lead ps-measure" data-reveal>A PRD (product requirements document) is the spec of what to build and why.</p>
       </div>
       <div class="tp-card" data-reveal>
         <div class="tp-card__head">
           <div class="tp-card__meta">
-            <p class="tp-card__name">PRD — 10-section</p>
+            <p class="tp-card__name">PRD, 10 sections</p>
             <p class="tp-card__src">After ChatPRD's 2023 GPT · rules from Kevin Yien's template (Square, via Rachitsky)</p>
           </div>
           <button class="tp-copy" type="button" data-copy="md-prd" aria-label="Copy the 10-section PRD as Markdown">Copy as Markdown</button>
         </div>
         <div class="tp-card__body">
+          <div class="tp-cols">
           <ul class="tp-list">
-            <li class="tp-item"><span class="tp-item__n">1</span><span><b>TL;DR + decision requested</b></span></li>
-            <li class="tp-item"><span class="tp-item__n">2</span><span>Problem (+ evidence)</span></li>
-            <li class="tp-item"><span class="tp-item__n">3</span><span>Goals — business &amp; user</span></li>
-            <li class="tp-item"><span class="tp-item__n">4</span><span><b>Non-Goals</b> — what we're explicitly NOT building</span></li>
-            <li class="tp-item"><span class="tp-item__n">5</span><span>User Stories / JTBD</span></li>
-            <li class="tp-item"><span class="tp-item__n">6</span><span>UX (flows, mocks)</span></li>
-            <li class="tp-item"><span class="tp-item__n">7</span><span>Narrative (press-release / customer story)</span></li>
-            <li class="tp-item"><span class="tp-item__n">8</span><span>Success Metrics (primary + guardrails)</span></li>
-            <li class="tp-item"><span class="tp-item__n">9</span><span>Technical considerations + open questions <b>tagged with confidence</b> + <b>Dependencies</b> — incl. cross-team instrumentation cost (analytics another team must ship)</span></li>
-            <li class="tp-item"><span class="tp-item__n">10</span><span>Milestones (phases, not hard dates)</span></li>
+            <li class="tp-item"><span class="tp-item__n">1</span><div><p class="tp-item__t"><b>Summary (TL;DR) and the decision you need</b></p><p class="tp-item__p">[What do you need decided, and from whom?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">2</span><div><p class="tp-item__t"><b>Problem</b>, with evidence</p><p class="tp-item__p">[Who has the problem, and how do you know?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">3</span><div><p class="tp-item__t"><b>Goals</b>, for the business and for the user</p><p class="tp-item__p">[What gets better for each of them?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">4</span><div><p class="tp-item__t"><b>Non-goals</b> <span class="tp-badge">mandatory</span></p><p class="tp-item__p">[What do you not build, and why? Which users do you leave out? Which cheaper option did you not choose?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">5</span><div><p class="tp-item__t"><b>User stories</b> or JTBD</p><p class="tp-item__p">[As a …, I want …, so that …]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">6</span><div><p class="tp-item__t"><b>UX</b>: flows and mocks</p><p class="tp-item__p">[Show the main path, screen by screen.]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">7</span><div><p class="tp-item__t"><b>Narrative</b>: a press release or a customer story</p><p class="tp-item__p">[Tell the news as a customer will read it.]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">8</span><div><p class="tp-item__t"><b>Success metrics</b></p><p class="tp-item__p">[One main number, and the guardrails: numbers that must not get worse.]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">9</span><div><p class="tp-item__t"><b>Technical considerations and dependencies</b></p><p class="tp-item__p">[What do you need from other teams? Include the tracking that another team must build.]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n"></span><div><p class="tp-item__t"><b>Open questions</b>, also in section 9 <span class="tp-badge">mandatory</span></p><p class="tp-item__p">[What do you not know yet? How sure are you about each point?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">10</span><div><p class="tp-item__t"><b>Milestones</b>: phases, not hard dates</p><p class="tp-item__p">[What ships first? What comes next?]</p></div></li>
           </ul>
-          <p class="tp-note tp-note--mand"><b>§4 Non-Goals + the open-questions list are mandatory.</b> Explain every non-goal, and name <b>excluded segments</b> (e.g. single-seat users) and the <b>cheaper alternative you considered NOT building</b>. Don't detail §5–10 until contributors agree on §2–4.</p>
-          <p class="tp-note">For regulated/sensitive features, spec <b>regulated-content handling</b> — masking, audit logging, sensitive-data-on-shared-screen rules. <b>Calibration:</b> early-stage PRDs over-scope by default — don't over-build v1 to match Slack/Linear's mature surface, and defer AI-prioritized variants until there is an engagement baseline and an eval set.</p>
+          <aside class="tp-ex" aria-label="A filled example">
+            <p class="tp-ex__k">What good looks like</p>
+            <p class="tp-ex__s">Illustrative example: company login</p>
+            <dl>
+              <div><dt>Decision</dt><dd>Approve company login for the next release. We need the decision from the head of product.</dd></div>
+              <div><dt>Problem</dt><dd>Large customers cannot buy. Their security teams do not allow separate passwords. Evidence: notes from lost deals.</dd></div>
+              <div><dt>Non-goal</dt><dd>We do not support every login provider, because one provider is enough for the first customers. Single-seat users get no change.</dd></div>
+              <div><dt>Success metrics</dt><dd>Main: waiting customers who turn company login on. Guardrail: failed logins do not go up.</dd></div>
+              <div><dt>Open question</dt><dd>Who helps the customer with the setup? Confidence: LOW.</dd></div>
+            </dl>
+          </aside>
+          </div>
+          <p class="tp-note"><b>Agree on sections 2–4 first.</b> Write sections <span style="white-space:nowrap">5–10</span> only when the people involved agree on them.</p>
+          <p class="tp-note"><b>Sensitive data?</b> Also write how you handle it: masking, audit logs, and rules for shared screens. <b>First version?</b> Early PRDs are usually too big. Do not copy the full feature set of Slack or Linear, and leave AI-prioritized variants until you have an engagement baseline and an eval set.</p>
         </div>
       </div>
 
       <div class="ps-trap" style="margin-top:26px;" data-reveal>
-        <span class="ps-trap__icon" aria-hidden="true">$</span>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
         <div>
-          <p class="ps-trap__label">Scoping discipline · Milestones §10</p>
-          <p class="ps-trap__body">Dollarize <b>Cost of Delay</b> as <b>$/month</b> <em>and</em> recurring <b>LTV</b> impact (not a one-time number) so the bet ranks on the right magnitude — then <b>ship the narrowest slice first</b> (one IdP before a SAML + OIDC + SCIM + directory-sync sprawl). A narrow slice that ships beats a broad slice that slips.</p>
+          <p class="ps-trap__label">Section 10 · start small</p>
+          <p class="ps-trap__body">Write what waiting costs: <b>Cost of Delay</b>, in $ per month, and the effect on the total profit from a customer (<b>LTV</b>). Then <b>ship the smallest useful part first</b>. For company login, that is one login provider, not all of them. A small part that ships beats a big part that slips.</p>
         </div>
       </div>
     </div>
@@ -218,28 +267,41 @@
   <section class="ps-band ps-band--cream2" id="ai-prd" data-screen-label="AI PRD">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Template 2 · when a coding agent reads it</p>
-        <h2 class="ps-h2" data-reveal>PRD for AI codegen — 6-section.</h2>
-        <p class="ps-lead ps-measure" data-reveal>After ChatPRD. Specify <b>WHAT, not HOW — except the HOW already decided</b>: name the fixed stack, architecture and interfaces (here or in the repo's agent-instructions file), then let the coding agent choose the rest.</p>
+        <p class="ps-eyebrow" data-reveal>Template 2 · for a coding agent</p>
+        <h2 class="ps-h2" data-reveal>PRD for AI codegen — <span class="tp-nb">6-section.</span></h2>
+        <p class="ps-lead ps-measure" data-reveal>Say <b>what</b> to build, not how. The exception is what is already decided: name the fixed stack, architecture and interfaces. The coding agent chooses the rest.</p>
       </div>
       <div class="tp-card" data-reveal>
         <div class="tp-card__head">
           <div class="tp-card__meta">
-            <p class="tp-card__name">AI-codegen PRD — 6-block</p>
+            <p class="tp-card__name">PRD for AI codegen, 6 sections</p>
             <p class="tp-card__src">After ChatPRD</p>
           </div>
           <button class="tp-copy" type="button" data-copy="md-ai-prd" aria-label="Copy the AI-codegen PRD as Markdown">Copy as Markdown</button>
         </div>
         <div class="tp-card__body">
+          <div class="tp-cols">
           <ul class="tp-list">
-            <li class="tp-item"><span class="tp-item__n">1</span><span>Overview / goal</span></li>
-            <li class="tp-item"><span class="tp-item__n">2</span><span>Users + user stories</span></li>
-            <li class="tp-item"><span class="tp-item__n">3</span><span>Functional requirements <b>(observable behavior, inputs/outputs, testable acceptance criteria)</b></span></li>
-            <li class="tp-item"><span class="tp-item__n">4</span><span>Technical constraints</span></li>
-            <li class="tp-item"><span class="tp-item__n">5</span><span>Non-functional constraints <b>(latency, cost, safety)</b></span></li>
-            <li class="tp-item"><span class="tp-item__n">6</span><span>Out-of-scope</span></li>
+            <li class="tp-item"><span class="tp-item__n">1</span><div><p class="tp-item__t"><b>Overview and goal</b></p><p class="tp-item__p">[What exists when this is done?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">2</span><div><p class="tp-item__t"><b>Users and user stories</b></p><p class="tp-item__p">[Who uses it, and for what?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">3</span><div><p class="tp-item__t"><b>Functional requirements</b></p><p class="tp-item__p">[What goes in, what comes out, and a test that shows it works.]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">4</span><div><p class="tp-item__t"><b>Technical constraints</b></p><p class="tp-item__p">[The stack, architecture and interfaces that are already fixed.]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">5</span><div><p class="tp-item__t"><b>Non-functional constraints</b></p><p class="tp-item__p">[Limits for speed (latency), cost and safety.]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">6</span><div><p class="tp-item__t"><b>Out of scope</b> (your non-goals)</p><p class="tp-item__p">[What the agent must not build or change.]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">+</span><div><p class="tp-item__t"><b>Carry over</b> from the 10-section PRD</p><p class="tp-item__p">[Open questions, dependencies, and rules for sensitive data.]</p></div></li>
           </ul>
-          <p class="tp-note"><b>Carry over</b> dependencies, sensitive-data rules and open questions. For LLM-powered features, <b>attach the golden set + eval rubric</b>, grown from real traces (→ §AI-Native), to either PRD — that IS the spec.</p>
+          <aside class="tp-ex" aria-label="A filled example">
+            <p class="tp-ex__k">What good looks like</p>
+            <p class="tp-ex__s">Illustrative example: company login</p>
+            <dl>
+              <div><dt>Requirement</dt><dd>A user types a company email. The page sends the user to that company's login provider. Test: this user never sees the password field.</dd></div>
+              <div><dt>Already fixed</dt><dd>Use the login service that we have.</dd></div>
+              <div><dt>Out of scope</dt><dd>No change for users without a company.</dd></div>
+              <div><dt>Open question</dt><dd>What happens when a person leaves the company? Ask the security lead first.</dd></div>
+            </dl>
+          </aside>
+          </div>
+          <p class="tp-note"><b>Is it an AI feature?</b> Before launch, set the quality bar and the hard limits. Ship a thin version, read real answers (traces), and sort the failures. Then turn those failures into test cases (the golden set) and pass/fail rules (the eval rubric). They are part of the spec. More in <a href="../guide/ai-native/index.html">AI-Native</a>.</p>
         </div>
       </div>
     </div>
@@ -249,8 +311,9 @@
   <section class="ps-band ps-band--cream" id="strategy" data-screen-label="Strategy">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Template 3 · the 2-year, small-s strategy</p>
+        <p class="ps-eyebrow" data-reveal>Template 3 · for direction</p>
         <h2 class="ps-h2" data-reveal>Strategy doc — "Strategy Blocks."</h2>
+        <p class="ps-lead ps-measure" data-reveal>A strategy doc says where to focus for the next two years. It covers problems in the current product (Janakiraman calls this “small-s” strategy).</p>
       </div>
       <div class="tp-card" data-reveal>
         <div class="tp-card__head">
@@ -261,14 +324,27 @@
           <button class="tp-copy" type="button" data-copy="md-strategy" aria-label="Copy the Strategy Blocks doc as Markdown">Copy as Markdown</button>
         </div>
         <div class="tp-card__body">
+          <div class="tp-cols">
           <ul class="tp-list">
-            <li class="tp-item"><span class="tp-item__n">1</span><span>One 2-year <b>winning-aspiration headline</b></span></li>
-            <li class="tp-item"><span class="tp-item__n">2</span><span>~3 pillars (why each was picked) + <b>explicit non-goals</b></span></li>
-            <li class="tp-item"><span class="tp-item__n">3</span><span>~3 HMW questions per pillar</span></li>
-            <li class="tp-item"><span class="tp-item__n">4</span><span>The scored opportunity areas (4 dims, incl. <b>uniqueness</b>)</span></li>
-            <li class="tp-item"><span class="tp-item__n">5</span><span>An illustrative roadmap</span></li>
+            <li class="tp-item"><span class="tp-item__n">1</span><div><p class="tp-item__t"><b>One headline for two years</b> (the winning aspiration)</p><p class="tp-item__p">[We will win … for … by …, so that …]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">2</span><div><p class="tp-item__t"><b>About 3 pillars</b>, and why you picked each one</p><p class="tp-item__p">[We believe (action) will result in (outcome), as measured by (metric).]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">3</span><div><p class="tp-item__t"><b>What we're NOT doing</b>, and why <span class="tp-badge">mandatory</span></p><p class="tp-item__p">[We do not … because …]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">4</span><div><p class="tp-item__t"><b>About 3 “How might we…?” questions</b> (HMW) for each pillar</p><p class="tp-item__p">[How might we … ?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">5</span><div><p class="tp-item__t"><b>Opportunity areas</b>, scored</p><p class="tp-item__p">[Score each area on expected impact, certainty, clarity of levers and uniqueness. The best ones become the pillars.]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">6</span><div><p class="tp-item__t"><b>An illustrative roadmap</b></p><p class="tp-item__p">[Phases, not hard dates.]</p></div></li>
           </ul>
-          <p class="tp-note">Frame each bet as a hypothesis — <b>"We believe [action] will result in [outcome], as measured by [metric]"</b> — with an inline <b>DHM assessment</b> and an explicit <b>"What we're NOT doing (and why)"</b> block. Big-S runs in parallel; both tracks feed one roadmap. Cite as a named framework, not settled canon.</p>
+          <aside class="tp-ex" aria-label="A filled example">
+            <p class="tp-ex__k">What good looks like</p>
+            <p class="tp-ex__s">Illustrative example: an invoice product</p>
+            <dl>
+              <div><dt>Headline</dt><dd>“Become the fastest path to first invoice for solo founders — live in &lt;1 day vs the category's 1 week.”</dd></div>
+              <div><dt>Not a headline</dt><dd>“Improve onboarding”. This is only a topic. It does not say what you want to win.</dd></div>
+              <div><dt>Pillar</dt><dd>We believe a ready-made first invoice will result in a faster start, as measured by the time to the first invoice.</dd></div>
+              <div><dt>Not doing</dt><dd>We do not build for large finance teams, because they need approval steps that solo founders do not want.</dd></div>
+            </dl>
+          </aside>
+          </div>
+          <p class="tp-note"><b>Check each pillar with DHM</b> (Biddle): does it <b>d</b>elight customers, is it <b>h</b>ard to copy, and does it leave a <b>m</b>argin? A longer view (3 to 10 years, “Big-S”) runs next to this one. Both feed one roadmap. Strategy Blocks is one named method, not a standard.</p>
         </div>
       </div>
     </div>
@@ -278,25 +354,38 @@
   <section class="ps-band ps-band--cream2" id="okr" data-screen-label="OKR">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Template 4 · the fill-in</p>
+        <p class="ps-eyebrow" data-reveal>Template 4 · for one goal</p>
         <h2 class="ps-h2" data-reveal>OKR — objective, key results, guardrails.</h2>
+        <p class="ps-lead ps-measure" data-reveal>An OKR (objectives and key results) is one goal plus a few measurable results. Use it to agree on an outcome before you plan the work.</p>
       </div>
       <div class="tp-card" data-reveal>
         <div class="tp-card__head">
           <div class="tp-card__meta">
-            <p class="tp-card__name">OKR fill-in</p>
-            <p class="tp-card__src">baseline → target + confidence</p>
+            <p class="tp-card__name">OKR</p>
+            <p class="tp-card__src">Objective and key results</p>
           </div>
           <button class="tp-copy" type="button" data-copy="md-okr" aria-label="Copy the OKR template as Markdown">Copy as Markdown</button>
         </div>
         <div class="tp-card__body">
+          <div class="tp-cols">
           <ul class="tp-list">
-            <li class="tp-item"><span class="tp-item__n">O</span><span><b>Objective</b> — qualitative, inspiring</span></li>
-            <li class="tp-item"><span class="tp-item__n">KR</span><span>KR1–3, each <b>stretch or committed</b>, with <b>baseline → target + confidence</b></span></li>
-            <li class="tp-item"><span class="tp-item__n">G</span><span><b>Guardrail-metrics slot</b> — what must not regress</span></li>
-            <li class="tp-item"><span class="tp-item__n">I</span><span><b>Key Initiatives = the bets, NOT the results</b></span></li>
+            <li class="tp-item"><span class="tp-item__n">O</span><div><p class="tp-item__t"><b>Objective</b></p><p class="tp-item__p">[What should be true at the end? Use words that people remember.]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">KR</span><div><p class="tp-item__t"><b>Key results</b>, 1 to 3</p><p class="tp-item__p">[From (start value) to (target). Stretch or committed? How sure are you?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">G</span><div><p class="tp-item__t"><b>Guardrail metrics</b></p><p class="tp-item__p">[What must not get worse?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">I</span><div><p class="tp-item__t"><b>Key initiatives</b></p><p class="tp-item__p">[What will you try? These are the bets, not the results.]</p></div></li>
           </ul>
-          <p class="tp-note tp-note--mand">The most common OKR error is listing initiatives as key results. <b>Key Initiatives are the bets; Key Results are the outcomes those bets aim to move.</b></p>
+          <aside class="tp-ex" aria-label="A filled example">
+            <p class="tp-ex__k">What good looks like</p>
+            <p class="tp-ex__s">Illustrative example: an invoice product</p>
+            <dl>
+              <div><dt>Objective</dt><dd>New founders get value on their first day.</dd></div>
+              <div><dt>Key result</dt><dd>New founders who send an invoice on day one: from 20% to 35% this quarter. Committed.</dd></div>
+              <div><dt>Guardrail</dt><dd>Support questions per new founder do not go up.</dd></div>
+              <div><dt>Initiative</dt><dd>A ready-made first invoice.</dd></div>
+            </dl>
+          </aside>
+          </div>
+          <p class="tp-note"><b>The most common mistake</b> is to write initiatives as key results. An initiative is what you do. A key result is what changes because of it.</p>
         </div>
       </div>
     </div>
@@ -306,28 +395,42 @@
   <section class="ps-band ps-band--dark" id="business-plan" data-screen-label="Business plan">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Template 5 · when the financial spine matters</p>
-        <h2 class="ps-h2" data-reveal>Product Business Plan — the Aumayr spine.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Reach for it on B2B-industrial / P&amp;L-owning PM work. The full fill-in skeleton lives in PRO — this is the spine to copy and expand.</p>
+        <p class="ps-eyebrow" data-reveal>Template 5 · for the P&amp;L</p>
+        <h2 class="ps-h2" data-reveal>Product business plan.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Use it for industrial B2B products, or when you own the P&amp;L (profit and loss).</p>
       </div>
       <div class="tp-card" data-reveal>
         <div class="tp-card__head">
           <div class="tp-card__meta">
-            <p class="tp-card__name">Product Business Plan</p>
-            <p class="tp-card__src">Aumayr</p>
+            <p class="tp-card__name">Product business plan</p>
+            <p class="tp-card__src">Aumayr, Successful Product Management (Springer 2023)</p>
           </div>
-          <button class="tp-copy" type="button" data-copy="md-bizplan" aria-label="Copy the Product Business Plan spine as Markdown">Copy as Markdown</button>
+          <button class="tp-copy" type="button" data-copy="md-bizplan" aria-label="Copy the Product Business Plan as Markdown">Copy as Markdown</button>
         </div>
         <div class="tp-card__body">
+          <div class="tp-cols">
           <ul class="tp-list">
-            <li class="tp-item"><span class="tp-item__n">1</span><span>Market</span></li>
-            <li class="tp-item"><span class="tp-item__n">2</span><span>Positioning</span></li>
-            <li class="tp-item"><span class="tp-item__n">3</span><span>Strategy</span></li>
-            <li class="tp-item"><span class="tp-item__n">4</span><span>Financials <b>(contribution margin, break-even point)</b></span></li>
-            <li class="tp-item"><span class="tp-item__n">5</span><span>Roadmap</span></li>
-            <li class="tp-item"><span class="tp-item__n">6</span><span>KPIs</span></li>
+            <li class="tp-item"><span class="tp-item__n">1</span><div><p class="tp-item__t"><b>Market</b></p><p class="tp-item__p">[Which segments? How big, counted from the bottom up (TAM / SAM / SOM)? Which trends and which rivals matter to us?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">2</span><div><p class="tp-item__t"><b>Positioning</b></p><p class="tp-item__p">[What would customers use instead? What do only we have? Who cares most? Which category?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">3</span><div><p class="tp-item__t"><b>Strategy</b></p><p class="tp-item__p">[At most 3 bets: where to play and how to win. When do we stop each one?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">4</span><div><p class="tp-item__t"><b>Financials</b></p><p class="tp-item__p">[What is left after each level of cost? How many units until break-even?]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">5</span><div><p class="tp-item__t"><b>Roadmap</b></p><p class="tp-item__p">[Now, next, later. Write outcomes, not dates.]</p></div></li>
+            <li class="tp-item"><span class="tp-item__n">6</span><div><p class="tp-item__t"><b>KPIs</b></p><p class="tp-item__p">[Each growth number with a guardrail.]</p></div></li>
           </ul>
-          <p class="tp-note">Full fill-in skeleton lives in <b>PRO MODULES → Strategy &amp; Roadmap</b> . Reach for it where the financial spine matters.</p>
+          <aside class="tp-ex" aria-label="A filled example">
+            <p class="tp-ex__k">What good looks like</p>
+            <p class="tp-ex__s">Illustrative example for section 4: what is left of 100</p>
+            <ol class="tp-cm">
+              <li><span>Net revenue</span><i style="width:100%"></i><b>100</b></li>
+              <li><span>after the costs of each unit (CM I)</span><i style="width:65%"></i><b>65</b></li>
+              <li><span>after the fixed costs of the product (CM II)</span><i style="width:50%"></i><b>50</b></li>
+              <li><span>after marketing and support (CM III)</span><i style="width:30%"></i><b>30</b></li>
+              <li><span>after overhead (operating result)</span><i style="width:18%" class="is-end"></i><b>18</b></li>
+            </ol>
+            <p class="tp-ex__f">CM = contribution margin. Break-even point = fixed costs ÷ margin per unit.</p>
+          </aside>
+          </div>
+          <p class="tp-note">The same template with more notes is in <a href="../pro/strategy/index.html#documents">PRO, Strategy &amp; Roadmap</a>.</p>
         </div>
       </div>
     </div>
@@ -344,19 +447,19 @@
         <a class="ps-rel" href="../guide/ai-native/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">AI-Native PM — Evals-as-QA</p>
-          <p class="ps-rel__desc">The golden set + eval rubric that IS the spec for an LLM-powered feature, whichever PRD carries it. See how the eval loop grows it from real traces.</p>
+          <p class="ps-rel__desc">How test cases for an AI feature grow from real answers.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="../guide/metrics/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Metrics — North Star &amp; guardrails</p>
-          <p class="ps-rel__desc">§8 Success Metrics and the OKR guardrail slot both come from here: a primary metric paired with the guardrail that must not degrade.</p>
+          <p class="ps-rel__desc">How to choose the main number for a PRD or an OKR, and the guardrail that must not get worse.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="../pro/strategy/index.html">
           <span class="ps-rel__kick">PRO</span>
-          <p class="ps-rel__name">Strategy &amp; roadmap — full skeletons</p>
-          <p class="ps-rel__desc">The full Aumayr Product Business Plan fill-in, Strategy Blocks worked end-to-end, and the roadmap architecture.</p>
+          <p class="ps-rel__name">Strategy &amp; roadmap</p>
+          <p class="ps-rel__desc">The business plan and Strategy Blocks in more depth, with worked examples.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
       </div>
@@ -367,7 +470,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
 </footer>
 
 <!-- ===== Markdown sources for copy-as-markdown (raw text; not rendered) ===== -->
@@ -375,13 +478,13 @@
 # PRD — [Feature name]
 
 ## 1. TL;DR + decision requested
-[One-paragraph summary. State the decision you need, and from whom.]
+[One-paragraph summary. What do you need decided, and from whom?]
 
 ## 2. Problem (+ evidence)
-[The problem, with evidence.]
+[Who has the problem, and how do you know?]
 
 ## 3. Goals — business & user
-[Business goals and user goals.]
+[What gets better for the business, and for the user?]
 
 ## 4. Non-Goals   [MANDATORY]
 [What we're explicitly NOT building. Explain every non-goal.]
@@ -391,27 +494,29 @@
 > Don't detail §5-10 until contributors agree on §2-4.
 
 ## 5. User Stories / JTBD
-[Stories or job statements.]
+[As a ..., I want ..., so that ...]
 
 ## 6. UX (flows, mocks)
-[Flows and mocks.]
+[Show the main path, screen by screen.]
 
 ## 7. Narrative (press-release / customer story)
-[The customer-facing story.]
+[Tell the news as a customer will read it.]
 
 ## 8. Success Metrics (primary + guardrails)
-[Primary metric + guardrails.]
+[One main number, and the guardrails: numbers that must not get worse.]
 
-## 9. Technical considerations + open questions   [MANDATORY — tag each with confidence]
-[Considerations. Tag each open question: VERY HIGH / HIGH / MODERATE / LOW / SPECULATIVE.]
-[Dependencies, incl. cross-team instrumentation cost — analytics another team must ship.]
+## 9. Technical considerations + dependencies
+[Considerations. Dependencies, incl. cross-team instrumentation cost — analytics another team must ship.]
+
+### Open questions   [MANDATORY — tag each with confidence]
+- [What do you not know yet?]   (confidence: VERY HIGH / HIGH / MODERATE / LOW / SPECULATIVE)
 
 ## 10. Milestones (phases, not hard dates)
-[Phased plan.]
+[What ships first? What comes next?]
 
 > Regulated/sensitive features: spec regulated-content handling — masking, audit logging, sensitive-data-on-shared-screen rules.
 > Calibration: early-stage PRDs over-scope by default — don't over-build v1 to match Slack/Linear's mature surface, and defer AI-prioritized variants until there is an engagement baseline and an eval set.
-> LLM-powered features: attach the golden set + eval rubric, grown from real traces — that IS the spec.
+> LLM-powered features: before launch, set the quality bar and the hard limits. After a thin version ships, grow the golden set + eval rubric from real traces. They are part of the spec.
 > Scoping (Milestones §10): dollarize Cost of Delay as $/month AND recurring LTV impact, then ship the narrowest slice first (one IdP before a SAML + OIDC + SCIM + directory-sync sprawl).
 </script>
 <script type="text/plain" id="md-ai-prd">
@@ -420,53 +525,53 @@
 Specify WHAT, not HOW — except the HOW already decided: name the fixed stack, architecture and interfaces (here or in the repo's agent-instructions file), then let the coding agent choose the rest.
 
 ## 1. Overview / goal
-[...]
+[What exists when this is done?]
 
 ## 2. Users + user stories
-[...]
+[Who uses it, and for what?]
 
 ## 3. Functional requirements (observable behavior, inputs/outputs, testable acceptance criteria)
-[...]
+- [What goes in, what comes out, and a test that shows it works.]
 
 ## 4. Technical constraints
-[...]
+[The stack, architecture and interfaces that are already fixed.]
 
 ## 5. Non-functional constraints (latency, cost, safety)
-[...]
+[Limits for speed, cost and safety.]
 
 ## 6. Out-of-scope
-[...]
+[What the agent must not build or change.]
 
-## Carry over: dependencies, sensitive-data rules, open questions
-[...]
+## Carry over from the 10-section PRD
+- Open questions: [...]
+- Dependencies: [...]
+- Sensitive-data rules: [...]
 
-## Attach: golden set + eval rubric
-[For LLM-powered features, the golden set + eval rubric, grown from real traces, IS the spec.]
+## For LLM-powered features: golden set + eval rubric
+[Before launch, set the quality bar and the hard limits. After a thin version ships, turn the failures you see in real traces into test cases and pass/fail rules.]
 </script>
 <script type="text/plain" id="md-strategy">
 # 2-Year Strategy (small-s) — [Winning-aspiration headline]
+[We will win ... for ... by ..., so that ...]
 
-## Pillars (~3) + explicit non-goals
-[~3 pillars, why each was picked, and what this strategy explicitly does NOT pursue.]
+## Pillars (~3), and why each was picked
+For each: "We believe [action] will result in [outcome], as measured by [metric]."
+DHM: Delight [ ] / Hard to copy [ ] / Margin [ ]
+
+## What we're NOT doing (and why)   [MANDATORY]
+- We do not ... because ...
 
 ## How-Might-We questions (~3 per pillar)
-[~3 HMW framings for each pillar.]
+- How might we ...?
 
 ## Scored opportunity areas (4 dimensions, incl. uniqueness)
 [Score each area on expected impact, certainty, clarity of levers and uniqueness; the top ~3 become the pillars.]
 
 ## Illustrative roadmap
 [Phases, not hard dates.]
-
-## Bets — as hypotheses
-For each bet: "We believe [action] will result in [outcome], as measured by [metric]."
-+ inline DHM assessment.
-
-## What we're NOT doing (and why)
-[Explicit non-goals block.]
 </script>
 <script type="text/plain" id="md-okr">
-# OKR — [Objective: qualitative, inspiring]
+# OKR — [Objective: what should be true at the end, in words people remember]
 
 ## Key Results
 - KR1 [stretch / committed]: [baseline] → [target]   (confidence: [ ])
@@ -480,16 +585,44 @@ For each bet: "We believe [action] will result in [outcome], as measured by [met
 [The bets, NOT the results.]
 </script>
 <script type="text/plain" id="md-bizplan">
-# Product Business Plan — [Product]
+# Product Business Plan — [Product]   ·   Horizon: [3 years]   ·   Owner: [ ]
 
-1. Market
-2. Positioning
-3. Strategy
-4. Financials (contribution margin, break-even point)
-5. Roadmap
-6. KPIs
+## 1. Market
+- Segments (geography, demographics, psychographics, behavior, NEEDS, firmographics): [ ]
+- Size, bottom-up, not a top-down %: TAM [ ] / SAM [ ] / SOM [ ]
+- Trends (PESTEL), and what they mean for us: [ ]
+- Competitive intensity (Porter, applied to entry): [ ]
 
-> Full fill-in skeleton lives in PRO MODULES → Strategy & Roadmap. Reach for it on B2B-industrial / P&L-owning PM work where the financial spine matters.
+## 2. Positioning
+- Competitive alternatives ("do nothing" is usually number 1): [ ]
+- Unique attributes: [ ]
+- Value ("so what?" test): [ ]
+- Target segment (cares most): [ ]
+- Category: [ ]
+- One line: For [target] who [need], [product] is a [category] that [benefit]. Unlike [alternative], we [differentiation].
+
+## 3. Strategy
+- Where-to-play / how-to-win bets (3 at most): [ ]
+- Kill criteria for each bet: [ ]
+- Life-cycle stage and age of the portfolio: [ ]
+
+## 4. Financials (contribution margin by level)
+- Net revenue: [ ]
+- minus variable product costs = CM I (unit margin): [ ]
+- minus direct fixed product costs = CM II (product margin): [ ]
+- minus line and segment fixed costs (marketing, support) = CM III (line margin): [ ]
+- minus allocated overhead = operating result: [ ]
+- Break-even point = fixed costs ÷ contribution margin per unit: [ ] units
+- ROS / ROI / payback: [ ]
+
+## 5. Roadmap (outcomes, not dated promises)
+- Now: [ ]
+- Next: [ ]
+- Later: [ ]
+
+## 6. KPIs (pair every growth metric with a guardrail)
+- Market share by volume and by value: [ ]
+- [growth metric] + [guardrail]
 </script>
 
 <!-- ===== page-local: copy-as-markdown (does NOT touch site.js) ===== -->

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reference — the A–Z of every framework · product-skill</title>
-<meta name="description" content="The A–Z index of every framework, tool, template and PRO module in product-skill — filterable by area and searchable by name, one line each, each linking to where it lives.">
+<title>Reference — look up any method, topic, template or tool · product-skill</title>
+<meta name="description" content="Look up any method, topic, template, tool or PRO module in product-skill. Search by word or filter by area. Each card says in plain words what you find on its page.">
 <meta name="theme-color" content="#16130e">
 <meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Reference — the A–Z of every framework">
-<meta property="og:description" content="Every framework, one line each, filterable and searchable.">
+<meta property="og:title" content="Reference — look up any method, topic, template or tool">
+<meta property="og:description" content="Search by word or filter by area. Each card links to its page.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,10 @@
   /* rf- : page-local reference styling. Tokens only. */
 
   /* ---- Controls ---- */
-  .rf-controls { margin-top: clamp(30px, 4vw, 44px); }
+  #overview { padding-bottom: clamp(28px, 3.4vw, 44px); }
+  #overview .ps-hero__sub a { color: var(--accent-on-dark); }
+  #index { padding-top: clamp(26px, 3vw, 38px); }
+  .rf-controls { margin-top: 0; }
   .rf-controls[hidden] { display: none; }
   .rf-search { position: relative; margin-bottom: 18px; }
   .rf-search__input {
@@ -62,11 +65,12 @@
     padding: 16px 18px; color: var(--ink-800); transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
   }
   .rf-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: rgba(124,58,237,.5); }
-  .rf-card__name { font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.2; margin: 0 0 5px; }
-  .rf-card__desc { font-size: 13px; line-height: 1.5; color: var(--ink-600); margin: 0; }
-  .rf-card__list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 5px; font-size: 13px; line-height: 1.5; color: var(--ink-600); }
-  .rf-card__list li { position: relative; padding-left: 15px; }
-  .rf-card__list li::before { content: ""; position: absolute; left: 1px; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .rf-card__name { font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.2; margin: 0 0 5px; }
+  .rf-card__desc { font-size: 14px; line-height: 1.5; color: var(--ink-600); margin: 0; }
+  .rf-card__name::after { content: " →"; font-family: var(--sans); font-size: 15px; color: var(--accent); }
+  .rf-sub { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink-600); margin: 26px 0 12px; }
+  .rf-sub:first-of-type { margin-top: 0; }
+  .rf-more { margin-top: 14px; }
   .rf-empty { font-size: 15px; line-height: 1.6; color: var(--ink-600); margin: 30px 0; }
 
   /* ---- Static (no-JS) directory ---- */
@@ -84,11 +88,11 @@
   /* ---- Glossary (static A–Z) ---- */
   .gl-list {
     display: grid; gap: 1px; margin: 0;
-    background: var(--hair); border: 1px solid var(--hair);
+    background: var(--cream-card); border: 1px solid var(--hair);
     border-radius: var(--radius); overflow: hidden;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
   }
-  .gl-row { background: var(--cream-card); padding: 15px 18px; display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 84px; }
+  .gl-row { background: var(--cream-card); box-shadow: 0 0 0 1px var(--hair); padding: 15px 18px; display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 84px; }
   .gl-term { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--accent-deep); }
   .gl-def { display: flex; flex-direction: column; gap: 3px; margin: 0; }
   .gl-full { font-family: var(--serif); font-size: 16px; line-height: 1.25; color: var(--ink-800); }
@@ -108,11 +112,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="../start/index.html">Start</a>
       <a class="ps-door" href="../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../topics/index.html">Topics</a>
       <a class="ps-door" href="../pro/index.html">PRO</a>
       <a class="ps-door" href="../templates/index.html">Templates</a>
       <a class="ps-door" href="../tools/index.html">Tools</a>
       <a class="ps-door" href="index.html" aria-current="page">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -137,9 +142,9 @@
         <a href="../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
         <span>Reference</span>
       </div>
-      <p class="ps-eyebrow" data-reveal>The A–Z</p>
-      <h1 class="ps-hero__oneliner" data-reveal>Every framework, one line each — filter it, or just search.</h1>
-      <p class="ps-hero__sub" data-reveal>The whole index in one place: disciplines, PRO modules, templates and tools. Filter by area, type to narrow, and follow any card to where it's explained. Press <b style="color:var(--on-dark);">⌘K</b> from any page to search from wherever you are.</p>
+      <p class="ps-eyebrow" data-reveal>Reference</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Look up any method, topic, template or tool.</h1>
+      <p class="ps-hero__sub" data-reveal><b style="color:var(--on-dark);">First, type a word</b> in the box below, such as “price” or “roadmap”. Each card opens the page that explains it. New to the job? Read <a href="../index.html#first-five">the five first topics</a> instead. For a short form you don't know, go to <a href="#glossary">the glossary</a>.</p>
     </div>
   </section>
 
@@ -152,7 +157,7 @@
         <div class="rf-search">
           <span class="rf-search__ico" aria-hidden="true"></span>
           <label class="ps-visually-hidden" for="rf-q">Filter the index</label>
-          <input class="rf-search__input" id="rf-q" type="text" placeholder="Filter by name, tag or one-liner…" autocomplete="off">
+          <input class="rf-search__input" id="rf-q" type="text" placeholder="Type a word: price, roadmap, churn…" autocomplete="off">
         </div>
         <div class="rf-chips" id="rf-chips" role="group" aria-label="Filter by area"></div>
         <p class="rf-count" id="rf-count" aria-live="polite"></p>
@@ -181,6 +186,36 @@
               <li><a href="../guide/calibration/index.html">Industry calibration</a></li>
               <li><a href="../guide/heuristics/index.html">Decision heuristics</a></li>
               <li><a href="../guide/execution/index.html">Execution &amp; delivery</a></li>
+            </ul>
+          </div>
+          <div class="rf-dir__group">
+            <p class="rf-dir__h">Topics</p>
+            <ul class="rf-dir__list">
+              <li><a href="../topics/index.html">All topics</a></li>
+              <li><a href="../topics/stakeholders/index.html">Stakeholders and decision rights</a></li>
+              <li><a href="../topics/yearly-plan/index.html">Yearly plan and hiring freeze</a></li>
+              <li><a href="../topics/business-case/index.html">Business case, forecast and budget</a></li>
+              <li><a href="../topics/plan-and-release/index.html">Slices, dates, go/no-go, releases</a></li>
+              <li><a href="../topics/incoming-requests/index.html">Requests, surveys and PM time</a></li>
+              <li><a href="../topics/exec-updates/index.html">Executive updates and bad news</a></li>
+              <li><a href="../topics/engineering-health/index.html">Debt, bugs, outages and rewrites</a></li>
+              <li><a href="../topics/api-internal-data-products/index.html">APIs, internal tools, data products</a></li>
+              <li><a href="../topics/ai-design-and-own-use/index.html">AI feature design and own use</a></li>
+              <li><a href="../topics/supplier-shock/index.html">Supplier shocks and lock-in</a></li>
+              <li><a href="../topics/buy-partner-merge/index.html">Buy, partner, acquire, merge products</a></li>
+              <li><a href="../topics/behavioral-economics/index.html">Behavioral economics for products</a></li>
+              <li><a href="../topics/activation-and-churn/index.html">Activation, retention, churn and channels</a></li>
+              <li><a href="../topics/price-changes/index.html">Price rises, discounts and billing</a></li>
+              <li><a href="../topics/rivals-and-deals/index.html">Rivals, win/loss and deals</a></li>
+              <li><a href="../topics/tracking-and-diagnosis/index.html">Tracking plans and metric drops</a></li>
+              <li><a href="../topics/no-ab-proof/index.html">Prove a change without A/B tests</a></li>
+              <li><a href="../topics/user-harm/index.html">User harm, minors, abuse and moderation</a></li>
+              <li><a href="../topics/legal-duties-triage/index.html">Which legal duties apply</a></li>
+              <li><a href="../topics/regulated-after-launch/index.html">Regulated product after launch</a></li>
+              <li><a href="../topics/hardware/index.html">Hardware build gates and cost</a></li>
+              <li><a href="../topics/hardware-on-sale/index.html">Physical product: stock and returns</a></li>
+              <li><a href="../topics/people-and-career/index.html">Hire, coach and promote PMs</a></li>
+              <li><a href="../topics/stage-and-setting/index.html">Zero to one, turnaround, public sector</a></li>
             </ul>
           </div>
           <div class="rf-dir__group">
@@ -222,8 +257,8 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>The glossary</p>
-        <h2 class="ps-h2" data-reveal>Every acronym on the site, decoded.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The jargon this field guide leans on, spelled out in plain language. On any page, the first time one of these appears it becomes a dotted link you can tap for the same definition in context.</p>
+        <h2 class="ps-h2" data-reveal>Short forms, spelled out.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The short forms you meet most often. On any page, tap a word with a dotted line to see the same explanation.</p>
       </div>
       <dl class="gl-list">
         <div class="gl-row" id="gl-aarrr">
@@ -304,7 +339,7 @@
         </div>
         <div class="gl-row" id="gl-g-b-b">
           <dt class="gl-term">G/B/B</dt>
-          <dd class="gl-def"><span class="gl-full">Good, Better, Best</span><span class="gl-gloss">Three-tier packaging using anchoring and decoy psychology.</span></dd>
+          <dd class="gl-def"><span class="gl-full">Good, Better, Best</span><span class="gl-gloss">Three-tier packaging using anchoring and center-stage psychology; a decoy tier only sparingly, never deceptively.</span></dd>
         </div>
         <div class="gl-row" id="gl-gem">
           <dt class="gl-term">GEM</dt>
@@ -559,7 +594,7 @@
           <dd class="gl-def"><span class="gl-full">Willingness To Pay</span><span class="gl-gloss">The most a customer would pay.</span></dd>
         </div>
       </dl>
-      <p class="gl-count">83 terms &middot; the acronyms this guide uses, A&ndash;Z</p>
+      <p class="gl-count">83 short forms, A&ndash;Z</p>
     </div>
   </section>
 
@@ -567,7 +602,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../sources/index.html">SKILL.md v4.3</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a></p>
+  <p class="ps-footer__stamp">Built from <a href="../sources/index.html">SKILL.md v5.0</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a></p>
 </footer>
 
 <script src="../assets/vendor/gsap.min.js"></script>
@@ -584,9 +619,10 @@
   var AREAS = [
     { key: "guide",     label: "Field Guide", dot: "#7c3aed", test: function (u) { return u.indexOf("guide/") === 0; } },
     { key: "pro",       label: "PRO",         dot: "#3b5bdb", test: function (u) { return u.indexOf("pro/") === 0; } },
-    { key: "templates", label: "Templates",   dot: "#c99a3a", test: function (u) { return u.indexOf("templates") === 0; } },
-    { key: "tools",     label: "Tools",       dot: "#2f6f5e", test: function (u) { return u.indexOf("tools") === 0; } },
-    { key: "other",     label: "Elsewhere",   dot: "#56503f", test: function ()  { return true; } }
+    { key: "templates", label: "Templates",   dot: "#c99a3a", test: function (u) { return u.indexOf("templates/#") === 0; } },
+    { key: "tools",     label: "Tools",       dot: "#2f6f5e", test: function (u) { return u.indexOf("tools/#") === 0; } },
+    { key: "topics",    label: "Topics",      dot: "#b4552d", test: function (u) { return u.indexOf("topics/") === 0; } },
+    { key: "other",     label: "Site pages",  dot: "#56503f", test: function ()  { return true; } }
   ];
   function areaOf(url) {
     var u = String(url || "");
@@ -614,19 +650,17 @@
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 
-  // A one-liner of more than 45 words that is written "lead: a; b; c" shows as a
-  // lead and a list. All others stay one paragraph.
-  function describe(text) {
-    var cut = text.indexOf(": "), parts = cut > 0 ? text.slice(cut + 2).replace(/\.$/, "").split("; ") : [];
-    if (parts.length < 3 || !parts.every(function (p) { return p.trim(); }) || text.split(/\s+/).length <= 45) return el("p", "rf-card__desc", text);
-    var box = el("div", "rf-card__parts"), list = el("ul", "rf-card__list");
-    list.setAttribute("role", "list");
-    box.appendChild(el("p", "rf-card__desc", text.slice(0, cut + 1)));
-    parts.forEach(function (p) { list.appendChild(el("li", "", p)); });
-    box.appendChild(list);
-    return box;
+  // Whole pages come first, then the single methods on them. The "All" view without a
+  // search word shows the first pages of each area; areas without pages show all cards.
+  var CAP = 12, MAXPAGES = 24;
+  function isPage(e) { return e.href.indexOf("#") < 0; }
+  function cardOf(e) {
+    var card = el("a", "rf-card"); card.setAttribute("href", e.href);
+    card.appendChild(el("p", "rf-card__name", e.name));
+    if (e.oneliner) card.appendChild(el("p", "rf-card__desc", e.oneliner));
+    return card;
   }
-
+  function gridOf(list) { var g = el("div", "rf-grid"); list.forEach(function (e) { g.appendChild(cardOf(e)); }); return g; }
   function present() {
     var t = term.trim().toLowerCase();
     var shown = DATA.filter(function (e) {
@@ -636,7 +670,8 @@
     });
     results.textContent = "";
     countEl.textContent = shown.length + (shown.length === 1 ? " entry" : " entries") +
-      (activeArea === "all" ? "" : " in " + areaLabel(activeArea)) + (t ? " matching “" + term.trim() + "”" : "");
+      (activeArea === "all" ? "" : " in " + areaLabel(activeArea)) + (t ? " matching “" + term.trim() + "”" : "") +
+      (activeArea === "all" && !t ? " · long areas show their whole pages first" : "");
     if (!shown.length) {
       results.appendChild(el("p", "rf-empty", "No match. Try a different word, or clear the filter."));
       return;
@@ -652,14 +687,22 @@
       head.appendChild(el("h2", "rf-group__name", a.label));
       head.appendChild(el("span", "rf-group__ct", inArea.length + ""));
       group.appendChild(head);
-      var grid = el("div", "rf-grid");
-      inArea.forEach(function (e) {
-        var card = el("a", "rf-card"); card.setAttribute("href", e.href);
-        card.appendChild(el("p", "rf-card__name", e.name));
-        if (e.oneliner) card.appendChild(describe(e.oneliner));
-        grid.appendChild(card);
-      });
-      group.appendChild(grid);
+      var pages = inArea.filter(isPage), single = inArea.filter(function (e) { return !isPage(e); });
+      var cut = activeArea === "all" && !t && pages.length > 0 && inArea.length > CAP;
+      if (cut) group.appendChild(gridOf(pages.slice(0, MAXPAGES)));
+      else if (activeArea !== "all" && !t && pages.length && single.length) {
+        group.appendChild(el("h3", "rf-sub", "Whole pages")); group.appendChild(gridOf(pages));
+        group.appendChild(el("h3", "rf-sub", "Single methods on these pages")); group.appendChild(gridOf(single));
+      } else group.appendChild(gridOf(inArea));
+      if (cut) {
+        var more = el("button", "rf-chip rf-more", "Show all " + inArea.length + " in " + a.label);
+        more.type = "button";
+        more.addEventListener("click", function () {
+          var chip = chipsBox.querySelector('[data-area="' + a.key + '"]');
+          chip.click(); chip.focus();
+        });
+        group.appendChild(more);
+      }
       results.appendChild(group);
     });
   }
@@ -670,7 +713,7 @@
     var defs = [{ key: "all", label: "All", dot: null }].concat(AREAS.filter(function (a) { return counts[a.key]; }));
     defs.forEach(function (d) {
       var btn = el("button", "rf-chip" + (d.key === "all" ? " is-on" : ""));
-      btn.type = "button"; btn.setAttribute("aria-pressed", d.key === "all" ? "true" : "false");
+      btn.type = "button"; btn.setAttribute("data-area", d.key); btn.setAttribute("aria-pressed", d.key === "all" ? "true" : "false");
       if (d.dot) { var dot = el("span", "rf-chip__dot"); dot.style.background = d.dot; dot.setAttribute("aria-hidden", "true"); btn.appendChild(dot); }
       btn.appendChild(document.createTextNode(d.label));
       btn.appendChild(el("span", "rf-chip__ct", d.key === "all" ? DATA.length + "" : counts[d.key] + ""));
@@ -692,10 +735,11 @@
       var all = Array.isArray(data) ? data : [], usable = [];
       all.forEach(function (e) {
         var name = str(e && e.name), url = str(e && e.url), href = safeUrl(url);
+        if (url === "reference/") return; // this page does not list itself
         if (name && href) usable.push({ name: name, href: href, oneliner: str(e.oneliner), tags: str(e.tags), _area: areaOf(url) });
       });
       if (!usable.length) throw new Error("the index has no usable entries");
-      if (usable.length < all.length && window.console) console.error("Reference index: skipped " + (all.length - usable.length) + " malformed entries");
+      if (usable.length < all.length - 1 && window.console) console.error("Reference index: skipped " + (all.length - 1 - usable.length) + " malformed entries");
       DATA = usable.sort(function (a, b) { return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1; });
       buildChips();
       present();

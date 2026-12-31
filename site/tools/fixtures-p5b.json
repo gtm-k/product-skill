@@ -205,15 +205,24 @@
   },
 
   "seanellis": {
-    "_formula": "pmf = pct >= 40; fill clamps 0..100.",
+    "_formula": "pmf = pct >= 40; fill clamps 0..100. range = 95% Wilson interval (z = 1.96) for n answers, in whole percents, or one decimal where rounding would move an end across the bar or leave the percentage outside. cls: good = whole range at or above 40, accent = pct at or above 40 but the range reaches below, warn = pct below 40, park = no answers.",
     "cases": [
-      { "name": "42 -> PMF", "in": 42, "expect": { "pmf": true, "cls": "good", "fill": 42, "verdict": "at or above the 40% bar — signals product-market fit" } },
-      { "name": "40 exactly -> PMF (>=)", "in": 40, "expect": { "pmf": true, "cls": "good", "fill": 40, "verdict": "at or above the 40% bar — signals product-market fit" } },
-      { "name": "39.9 -> below bar", "in": 39.9, "expect": { "pmf": false, "cls": "warn", "fill": 39.9, "verdict": "below the 40% bar — fix retention first, don't scale" } },
-      { "name": "39.9999999999 -> still not displayed as 40%", "in": 39.9999999999, "expect": { "pmf": false, "cls": "warn", "disp": "39.9%" } },
-      { "name": "39.99 -> below bar, and never displayed as 40%", "in": 39.99, "expect": { "pmf": false, "cls": "warn", "disp": "39.9%", "verdict": "below the 40% bar — fix retention first, don't scale" } },
-      { "name": "0 -> below, empty meter", "in": 0, "expect": { "pmf": false, "cls": "warn", "fill": 0, "verdict": "below the 40% bar — fix retention first, don't scale" } },
-      { "name": "100 -> PMF, full meter", "in": 100, "expect": { "pmf": true, "cls": "good", "fill": 100, "verdict": "at or above the 40% bar — signals product-market fit" } }
+      { "name": "16 of 40 -> on the bar, but the range is 26-55%", "in": { "pct": 40, "n": 40 }, "expect": { "pmf": true, "cls": "accent", "disp": "40%", "fill": 40, "range": "26%–55%", "verdict": "at or above the 40% bar — a signal of product-market fit, but not a firm one: the 95% range (26%–55%) still reaches below 40%" } },
+      { "name": "42% of 100 -> above the bar, range still reaches below it", "in": { "pct": 42, "n": 100 }, "expect": { "pmf": true, "cls": "accent", "fill": 42, "range": "33%–52%", "verdict": "at or above the 40% bar — a signal of product-market fit, but not a firm one: the 95% range (33%–52%) still reaches below 40%" } },
+      { "name": "42% of 2000 -> lower end 39.85 is never shown as 40%", "in": { "pct": 42, "n": 2000 }, "expect": { "pmf": true, "cls": "accent", "range": "39.8%–44.2%", "verdict": "at or above the 40% bar — a signal of product-market fit, but not a firm one: the 95% range (39.8%–44.2%) still reaches below 40%" } },
+      { "name": "42% of 3000 -> the whole range is at or above the bar", "in": { "pct": 42, "n": 3000 }, "expect": { "pmf": true, "cls": "good", "range": "40%–44%", "verdict": "at or above the 40% bar, and so is the whole 95% range (40%–44%) — signals product-market fit" } },
+      { "name": "50% of 200 -> PMF, whole range above", "in": { "pct": 50, "n": 200 }, "expect": { "pmf": true, "cls": "good", "fill": 50, "range": "43%–57%", "verdict": "at or above the 40% bar, and so is the whole 95% range (43%–57%) — signals product-market fit" } },
+      { "name": "40 exactly, a million answers -> the range still starts below the bar", "in": { "pct": 40, "n": 1000000 }, "expect": { "pmf": true, "cls": "accent", "fill": 40, "range": "39.9%–40.1%", "verdict": "at or above the 40% bar — a signal of product-market fit, but not a firm one: the 95% range (39.9%–40.1%) still reaches below 40%" } },
+      { "name": "42.4% of a million -> one decimal, so the range holds the percentage", "in": { "pct": 42.4, "n": 1000000 }, "expect": { "pmf": true, "cls": "good", "disp": "42.4%", "range": "42.3%–42.5%" } },
+      { "name": "39.9 -> below bar, range reaches it", "in": { "pct": 39.9, "n": 1000 }, "expect": { "pmf": false, "cls": "warn", "fill": 39.9, "range": "37%–43%", "verdict": "below the 40% bar — fix retention first, don't scale; the 95% range (37%–43%) still reaches the bar" } },
+      { "name": "39.9999999999 -> still not displayed as 40%", "in": { "pct": 39.9999999999, "n": 1000 }, "expect": { "pmf": false, "cls": "warn", "disp": "39.9%" } },
+      { "name": "39.99 -> below bar, and never displayed as 40%", "in": { "pct": 39.99, "n": 1000 }, "expect": { "pmf": false, "cls": "warn", "disp": "39.9%", "verdict": "below the 40% bar — fix retention first, don't scale; the 95% range (37%–43%) still reaches the bar" } },
+      { "name": "39% of 10000 -> upper end 39.96 is never shown as 40%", "in": { "pct": 39, "n": 10000 }, "expect": { "pmf": false, "cls": "warn", "range": "38%–39.9%", "verdict": "below the 40% bar — fix retention first, don't scale" } },
+      { "name": "20% of 200 -> below, whole range below", "in": { "pct": 20, "n": 200 }, "expect": { "pmf": false, "cls": "warn", "range": "15%–26%", "verdict": "below the 40% bar — fix retention first, don't scale" } },
+      { "name": "0 -> below, empty meter", "in": { "pct": 0, "n": 100 }, "expect": { "pmf": false, "cls": "warn", "fill": 0, "range": "0%–4%", "verdict": "below the 40% bar — fix retention first, don't scale" } },
+      { "name": "100 -> PMF, full meter", "in": { "pct": 100, "n": 100 }, "expect": { "pmf": true, "cls": "good", "fill": 100, "range": "96%–100%", "verdict": "at or above the 40% bar, and so is the whole 95% range (96%–100%) — signals product-market fit" } },
+      { "name": "1 answer -> 100%, but the range starts at 21%", "in": { "pct": 100, "n": 1 }, "expect": { "pmf": true, "cls": "accent", "fill": 100, "range": "21%–100%", "verdict": "at or above the 40% bar — a signal of product-market fit, but not a firm one: the 95% range (21%–100%) still reaches below 40%" } },
+      { "name": "no answers -> no range and no verdict on the bar", "in": { "pct": 42, "n": 0 }, "expect": { "pmf": true, "cls": "park", "lo": null, "hi": null, "range": null, "verdict": "add the number of answers — the percentage alone gives no verdict" } }
     ]
   },
 

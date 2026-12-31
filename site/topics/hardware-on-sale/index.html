@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical product: stock and returns — product-skill</title>
+<meta name="description" content="The factory needs your order, and nobody knows yet how many will sell. This page helps you choose a number, see what buyers want, stay in stock and learn why units come back.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Physical product: stock and returns — product-skill">
+<meta property="og:description" content="The factory needs your order, and nobody knows yet how many will sell. This page helps you choose a number, see what buyers want, stay in stock and learn why units come back.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#hardware-on-sale .hs-two { display: grid; gap: 12px 40px; }
+#hardware-on-sale .hs-two > * { min-width: 0; }
+@media (min-width: 1040px) { #hardware-on-sale .hs-two { grid-template-columns: 1fr 1fr; } #hardware-on-sale .hs-two--r { grid-template-columns: 5fr 7fr; } #hardware-on-sale .hs-two--l { grid-template-columns: 7fr 5fr; }
+  /* text, figure, text: the figure stands beside both on a wide screen and between them on a phone */
+  #hardware-on-sale .hs-two--f { grid-template-rows: auto 1fr; row-gap: 0; } #hardware-on-sale .hs-two--f > .fw-fig { grid-column: 2; grid-row: 1 / span 2; } }
+#hardware-on-sale .fw-fig figcaption { margin-top: 6px; }
+/* two types of product */
+#hardware-on-sale .fw-tablewrap .hs-types { min-width: 0; table-layout: fixed; }
+#hardware-on-sale .hs-types th:first-child { width: 24%; }
+#hardware-on-sale .hs-types thead th { font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.2; color: var(--ink-800); padding-bottom: 12px; }
+#hardware-on-sale .hs-types thead b { display: block; width: fit-content; font-family: var(--sans); font-size: 14.5px; line-height: 1.35; margin-top: 4px; color: var(--accent-deep); }
+#hardware-on-sale .hs-types tbody th { font-size: 17px; }
+#hardware-on-sale .hs-types td { padding-right: 34px; }
+#hardware-on-sale .hs-types thead th { vertical-align: top; }
+#hardware-on-sale .hs-types thead td { border-bottom: 2px solid var(--ink-800); }
+#hardware-on-sale .hs-types tbody tr > * { vertical-align: baseline; }
+#hardware-on-sale .hs-rng { position: relative; display: block; height: 9px; margin-top: 7px; border-radius: 4px; background: var(--sh-track); }
+#hardware-on-sale .hs-rng i { position: absolute; left: var(--l); width: var(--v); top: 0; bottom: 0; min-width: 9px; border-radius: 4px; background: var(--accent); }
+#hardware-on-sale .hs-types td:nth-child(2) .hs-rng i { background: var(--ink-400); }
+#hardware-on-sale .hs-rng i.is-pt { width: 9px; transform: translateX(-50%); }
+#hardware-on-sale .hs-cap { display: block; font-size: 13px; line-height: 1.45; color: var(--ink-400); margin: -6px 0 16px; }
+/* svg charts */
+#hardware-on-sale .fw-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+#hardware-on-sale .fw-fig { container-type: inline-size; }
+#hardware-on-sale .fw-fig svg.hs-svg-s { display: none; max-width: 400px; }
+#hardware-on-sale .hs-two > .fw-fig svg.hs-svg-l { max-width: 640px; }
+@container (max-width: 420px) { #hardware-on-sale .fw-fig svg.hs-svg-l { display: none; } #hardware-on-sale .fw-fig svg.hs-svg-s { display: block; } }
+@container (max-width: 510px) { #hardware-on-sale .hs-two > .fw-fig svg.hs-svg-l { display: none; } #hardware-on-sale .hs-two > .fw-fig svg.hs-svg-s { display: block; } }
+#hardware-on-sale .fw-fig text { font-family: var(--sans); font-size: var(--fs); fill: var(--ink-600); }
+#hardware-on-sale .fw-fig text.s { fill: var(--ink-800); font-weight: 600; }
+#hardware-on-sale .fw-fig text.a { fill: var(--accent-deep); font-weight: 600; }
+#hardware-on-sale .fw-fig text.w { fill: #fff; font-weight: 600; }
+#hardware-on-sale .on { fill: var(--accent); }
+#hardware-on-sale .hp-b { fill: rgba(124,58,237,.08); }
+#hardware-on-sale .hp-l { fill: #cbbdeb; }
+#hardware-on-sale .cv { fill: none; stroke: var(--ink-800); stroke-width: 1.5; }
+#hardware-on-sale .ax { stroke: var(--ink-800); stroke-width: 1.5; }
+#hardware-on-sale .gr { stroke: var(--ink-400); stroke-width: 1; stroke-dasharray: 3 5; opacity: .7; }
+#hardware-on-sale .cut { stroke: var(--ink-800); stroke-width: 2.5; }
+#hardware-on-sale .lh { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+#hardware-on-sale .lb { fill: none; stroke: var(--ink-800); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+/* what Cu and Co mean, with the pattern of the chart */
+#hardware-on-sale .hs-cost { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; }
+#hardware-on-sale .hs-cost li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; align-items: baseline; }
+#hardware-on-sale .hs-cost li::before { content: ""; width: 14px; height: 14px; border-radius: 3px; background: var(--accent); position: relative; top: 2px; }
+#hardware-on-sale .hs-cost li + li::before { background: repeating-linear-gradient(135deg, #cbbdeb 0 2px, rgba(124,58,237,.08) 2px 6px); }
+#hardware-on-sale .fw-card p.hs-lead { font-family: var(--serif); font-size: 22px; line-height: 1.3; color: var(--ink-800); margin: 2px 0 14px; }
+#hardware-on-sale .hs-lead b { font-weight: 600; }
+/* forecasters: one dot each */
+#hardware-on-sale .hs-dots { position: relative; display: block; height: 14px; margin: 4px 6px 12px; }
+#hardware-on-sale .hs-dots::before { content: ""; position: absolute; left: -6px; right: -6px; top: 6px; height: 2px; background: var(--sh-line); }
+#hardware-on-sale .hs-dots i { position: absolute; left: calc(var(--l) - 7px); top: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
+#hardware-on-sale .fw-card .hs-fc { margin-bottom: 6px; }
+/* sell-in and sell-through */
+#hardware-on-sale .hs-path { display: grid; grid-template-columns: auto 1fr auto 1fr auto; gap: 0 8px; align-items: center; font-size: 14px; line-height: 1.3; color: var(--ink-600); text-align: center; }
+#hardware-on-sale .hs-node { border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); padding: 10px 12px; color: var(--ink-800); min-height: 84px; display: grid; align-content: center; justify-items: center; gap: 7px; }
+#hardware-on-sale .hs-arr { position: relative; padding: 0 0 2px; display: grid; justify-items: center; gap: 7px; }
+#hardware-on-sale .hs-arr b { white-space: nowrap; font-size: 14px; }
+#hardware-on-sale .hs-arr::after { content: ""; width: 100%; height: 10px; background: var(--ink-800); clip-path: polygon(0 4px, calc(100% - 10px) 4px, calc(100% - 10px) 0, 100% 5px, calc(100% - 10px) 10px, calc(100% - 10px) 6px, 0 6px); }
+#hardware-on-sale .hs-u { display: grid; grid-template-columns: repeat(5, 9px); gap: 3px; justify-content: center; min-height: 21px; align-content: end; }
+#hardware-on-sale .hs-u i { width: 9px; height: 9px; border-radius: 2px; background: var(--accent); }
+#hardware-on-sale .hs-u.is-left { grid-template-columns: repeat(4, 9px); min-height: 0; }
+#hardware-on-sale .hs-u.is-left i { background: repeating-linear-gradient(135deg, var(--tell) 0 2px, transparent 2px 4px); outline: 1px solid var(--tell); outline-offset: -1px; }
+/* ten weeks, stock for eight */
+#hardware-on-sale .hs-wk { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0 5px; font-size: 13.5px; line-height: 1.3; color: var(--ink-600); }
+#hardware-on-sale .hs-wk span { grid-row: 1; padding-bottom: 6px; align-self: end; border-bottom: 1.5px solid var(--ink-400); margin-bottom: 7px; color: var(--ink-800); font-weight: 600; }
+#hardware-on-sale .hs-wk span.is-s { grid-column: 1 / 9; }
+#hardware-on-sale .hs-wk span.is-m { grid-column: 9 / 11; text-align: center; border-color: var(--tell); color: var(--tell); white-space: nowrap; }
+#hardware-on-sale .hs-wk__b { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: subgrid; border-bottom: 2px solid var(--ink-800); }
+#hardware-on-sale .hs-wk i { height: 104px; background: var(--accent); border-radius: 3px 3px 0 0; }
+#hardware-on-sale .hs-wk i.is-x { background: repeating-linear-gradient(135deg, rgba(168,68,44,.4) 0 2px, transparent 2px 8px); border: 1.5px dashed var(--tell); border-bottom: 0; }
+#hardware-on-sale .hs-wk em { font-style: normal; grid-row: 3; padding-top: 5px; white-space: nowrap; justify-self: end; }
+/* a short list as chips */
+#hardware-on-sale .hs-chips { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+#hardware-on-sale .hs-chips li { border: 1px solid var(--hair); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; background: var(--paper); padding: 6px 12px; font-size: 14.5px; line-height: 1.4; color: var(--ink-800); }
+#hardware-on-sale .fw-card p.hs-tight { margin-bottom: 7px; }
+/* safety stock */
+#hardware-on-sale .fw-card p.hs-big { font-size: 17px; }
+#hardware-on-sale .hs-sym { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 34px; font-size: 14.5px; line-height: 1.5; }
+#hardware-on-sale .hs-sym li:first-child { flex-basis: 100%; }
+#hardware-on-sale .hs-z { display: grid; gap: 9px; margin: 4px 0 16px; font-size: 14.5px; }
+#hardware-on-sale .hs-z__r { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; }
+#hardware-on-sale .hs-z__b { display: flex; height: 34px; }
+#hardware-on-sale .hs-z__b span { display: grid; align-items: center; width: var(--v); padding: 0 10px; font-family: var(--mono); font-size: 13.5px; color: #fff; background: var(--accent); }
+#hardware-on-sale .hs-z__b span:last-child { border-radius: 0 4px 4px 0; }
+#hardware-on-sale .hs-z__b .is-more { font-family: var(--sans); font-weight: 600; color: var(--ink-800); background: repeating-linear-gradient(135deg, #cbbdeb 0 2px, rgba(124,58,237,.08) 2px 8px); justify-content: center; padding: 0 4px; white-space: nowrap; border-left: 2px solid var(--cream-card); }
+#hardware-on-sale .hs-z figcaption, #hardware-on-sale .hs-cy figcaption, #hardware-on-sale .hs-tg figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#hardware-on-sale .hs-cy { display: grid; gap: 5px; margin: 4px 0 16px; font-size: 13.5px; line-height: 1.35; color: var(--ink-800); }
+#hardware-on-sale .hs-cy__r { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; margin-bottom: 7px; }
+#hardware-on-sale .hs-cy__r i { height: 24px; border-radius: 2px; background: var(--accent); }
+#hardware-on-sale .hs-cy__r i.is-x { background: repeating-linear-gradient(135deg, var(--tell) 0 2px, transparent 2px 5px); outline: 1.5px solid var(--tell); outline-offset: -1.5px; }
+#hardware-on-sale .hs-cy__f { display: flex; gap: 2px; }
+#hardware-on-sale .hs-cy__f i { height: 24px; width: var(--v); border-radius: 2px; background: var(--accent); }
+#hardware-on-sale .hs-cy__f i.is-x { background: var(--tell); }
+/* returned units: reason, then owner */
+#hardware-on-sale .hs-own { list-style: none; margin: 2px 0 16px; padding: 0; border-top: 1px solid var(--hair); }
+#hardware-on-sale .hs-own li { display: grid; grid-template-columns: minmax(0, 1.2fr) 26px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--hair); padding: 9px 0; font-size: 15px; line-height: 1.4; }
+#hardware-on-sale .hs-own li::before { content: "\2192"; content: "\2192" / ""; grid-column: 2; grid-row: 1; color: var(--ink-400); }
+#hardware-on-sale .hs-own span { grid-column: 1; grid-row: 1; }
+#hardware-on-sale .hs-own b { grid-column: 3; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.25; }
+#hardware-on-sale .hs-tg { margin: 4px 0 16px; font-size: 13.5px; line-height: 1.35; color: var(--ink-800); }
+#hardware-on-sale .hs-tg__t { display: flex; justify-content: space-between; margin-bottom: 5px; }
+#hardware-on-sale .hs-tg__b { display: flex; gap: 2px; border-right: 3px solid var(--ink-800); padding: 5px 0; margin-bottom: 6px; }
+#hardware-on-sale .hs-tg__b i { width: 62%; height: 34px; background: var(--ink-400); border-radius: 2px 0 0 2px; }
+#hardware-on-sale .hs-tg__b span { flex: 1; display: grid; place-items: center; font-weight: 600; background: repeating-linear-gradient(135deg, rgba(47,111,94,.28) 0 2px, transparent 2px 8px); border: 1.5px dashed var(--fix); border-right: 0; }
+#hardware-on-sale .hs-tg__b span em { font-style: normal; background: var(--cream-card); padding: 1px 7px; border-radius: 3px; }
+/* reasons for returns, one bar per source */
+#hardware-on-sale .hs-why thead th { font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.2; color: var(--ink-800); padding: 0 30px 12px 0; }
+#hardware-on-sale .hs-why th:nth-child(1) { width: 27%; }
+#hardware-on-sale .hs-why th:nth-child(3) { width: 25%; }
+#hardware-on-sale .hs-why td, #hardware-on-sale .hs-why tbody th { padding: 18px 30px 18px 0; }
+#hardware-on-sale .hs-why tr > :last-child { padding-right: 0; }
+#hardware-on-sale .hs-why tbody th { font-size: 18px; }
+#hardware-on-sale .hs-why tbody th small { font-size: 14.5px; line-height: 1.45; color: var(--ink-600); }
+#hardware-on-sale .hs-why .fw-split { height: 34px; margin: 0 0 8px; border-radius: 3px; }
+#hardware-on-sale .hs-why .fw-split span { font-size: 12.5px; }
+#hardware-on-sale .hs-why .fw-split .is-def { background: repeating-linear-gradient(135deg, rgba(255,255,255,.13) 0 2px, transparent 2px 8px), var(--tell); }
+#hardware-on-sale .hs-why .fw-split .is-none { background: none; border: 1.5px dashed var(--ink-400); border-radius: 3px; width: 100%; font-family: var(--sans); font-size: 14px; color: var(--ink-600); }
+#hardware-on-sale .hs-why .fw-key { display: flex; flex-wrap: wrap; gap: 3px 18px; margin: 0; font-size: 14px; }
+#hardware-on-sale .hs-why .fw-key .is-def::before { background: repeating-linear-gradient(135deg, rgba(255,255,255,.35) 0 2px, transparent 2px 5px), var(--tell); }
+#hardware-on-sale .hs-why .fw-key li { gap: 7px; }
+#hardware-on-sale .hs-why .fw-key .is-lab { display: block; }
+#hardware-on-sale .hs-why .fw-key .is-lab::before { content: none; }
+#hardware-on-sale .hs-why .fw-key .is-def span { color: var(--ink-800); font-weight: 600; }
+/* five levers, sorted by what they move */
+#hardware-on-sale .hs-lev { container-type: inline-size; display: grid; gap: 30px; margin: 4px 0 26px; }
+#hardware-on-sale .hs-lev > div { border-top: 2px solid var(--ink-800); padding-top: 14px; display: grid; gap: 0 22px; grid-template-columns: 1fr; }
+@container (min-width: 400px) { #hardware-on-sale .hs-lev > div { grid-template-columns: 5fr 6fr; } #hardware-on-sale .hs-lev__t { grid-column: 1 / -1; } }
+#hardware-on-sale .hs-lev__t { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.25; color: var(--ink-800); margin-bottom: 12px; }
+#hardware-on-sale .hs-lev ul { list-style: none; margin: 0; align-content: start; padding: 0; display: grid; gap: 13px; }
+#hardware-on-sale .hs-lev li { display: grid; grid-template-columns: 24px 1fr; gap: 9px; align-items: center; font-size: 15px; line-height: 1.3; font-weight: 600; color: var(--ink-800); }
+#hardware-on-sale .hs-lev li::before { content: "\2191"; content: "\2191" / "raises"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; font-family: var(--sans); font-size: 15px; line-height: 1; color: #fff; background: var(--fix); }
+#hardware-on-sale .hs-lev li.is-bad::before { background: var(--tell); }
+#hardware-on-sale .hs-lev li.is-down::before { content: "\2193"; content: "\2193" / "lowers"; }
+#hardware-on-sale .hs-lev li small { font-weight: 400; font-size: 13px; color: var(--ink-400); white-space: nowrap; }
+#hardware-on-sale .hs-lev p { font-size: 14.5px; line-height: 1.5; margin: 0; }
+/* mismatch cost as a fraction */
+#hardware-on-sale .fw-card p.hs-frac { display: grid; justify-items: center; font-family: var(--mono); font-size: 15px; line-height: 1.4; color: var(--ink-800); margin: 4px 0 18px; }
+#hardware-on-sale .hs-frac__t { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; width: 100%; border-bottom: 2px solid var(--ink-800); padding-bottom: 12px; }
+#hardware-on-sale .hs-frac__t > span { height: 100%; display: grid; place-items: center; text-align: center; padding: 12px 10px; border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); }
+#hardware-on-sale .hs-frac__b { padding-top: 11px; text-align: center; }
+@media (max-width: 420px) { #hardware-on-sale .hs-frac__t { gap: 6px; } #hardware-on-sale .hs-frac__t > span { padding: 11px 3px; } #hardware-on-sale .fw-card p.hs-frac { font-size: 13.5px; } }
+/* the same path from top to bottom where the card is narrow */
+@container (max-width: 400px) {
+  #hardware-on-sale .hs-path { grid-template-columns: 1fr; gap: 6px; }
+  #hardware-on-sale .hs-node { min-height: 0; padding: 8px 14px; grid-auto-flow: column; justify-content: center; align-items: center; gap: 14px; }
+  #hardware-on-sale .hs-node br { display: none; }
+  #hardware-on-sale .hs-arr { grid-template-columns: 1fr 10px 1fr; align-items: center; justify-items: start; gap: 12px; padding: 0; }
+  #hardware-on-sale .hs-arr b { justify-self: end; }
+  #hardware-on-sale .hs-arr::after { grid-column: 2; grid-row: 1; width: 10px; height: 34px; clip-path: polygon(4px 0, 6px 0, 6px calc(100% - 10px), 10px calc(100% - 10px), 5px 100%, 0 calc(100% - 10px), 4px calc(100% - 10px)); }
+  #hardware-on-sale .hs-arr .hs-u { grid-column: 3; grid-row: 1; align-content: center; justify-content: start; }
+}
+@media (max-width: 680px) {
+  /* the row name goes above its two values, so the bars stay long enough to compare */
+  #hardware-on-sale .hs-types, #hardware-on-sale .hs-types :is(thead, tbody) { display: block; }
+  #hardware-on-sale .hs-types tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; border-bottom: 1px solid var(--hair); padding: 11px 0 13px; }
+  #hardware-on-sale .hs-types thead tr { border-bottom: 2px solid var(--ink-800); padding: 0 0 12px; }
+  #hardware-on-sale .hs-types :is(th, td, thead td) { border: 0; padding: 0; }
+  #hardware-on-sale .hs-types thead td { display: none; }
+  #hardware-on-sale .hs-types th:first-child { width: auto; }
+  #hardware-on-sale .hs-types tbody th { grid-column: 1 / -1; font-size: 16.5px; padding-bottom: 3px; }
+  #hardware-on-sale .hs-why small[data-th]::before { content: attr(data-th); display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-400); margin: 3px 0 1px; }
+  #hardware-on-sale .hs-why th:nth-child(n) { width: auto; }
+  #hardware-on-sale .hs-why td, #hardware-on-sale .hs-why tbody th { padding: 0 0 10px; }
+  #hardware-on-sale .hs-why tr:first-child { border-top: 0; padding-top: 0; }
+}
+@container (max-width: 399px) { #hardware-on-sale .hs-lev ul { margin-bottom: 11px; } }
+@media (max-width: 1039px) { #hardware-on-sale .hs-why .fw-split .is-nar { font-size: 0; } }
+@container (max-width: 400px) { #hardware-on-sale .hs-wk span.is-m { display: flex; justify-content: flex-end; } }
+@media (max-width: 420px) { #hardware-on-sale .hs-z__r { grid-template-columns: 34px 1fr; gap: 8px; } #hardware-on-sale .hs-own li { grid-template-columns: 7.6em 24px 1fr; } #hardware-on-sale .hs-tg__b i { width: 58%; } #hardware-on-sale .hs-tg__b span em { white-space: nowrap; padding: 1px 4px; } }
+@media (max-width: 345px) { #hardware-on-sale .hs-z__b .is-more { font-size: 12px; } #hardware-on-sale .hs-frac__t { grid-template-columns: 1fr; justify-items: center; } #hardware-on-sale .hs-frac__t > span { width: 100%; box-sizing: border-box; } }
+@container (max-width: 260px) { #hardware-on-sale .fw-fig svg.hs-svg-s text { font-size: 16px; } }
+#hardware-on-sale .hs-nb { white-space: nowrap; }
+/* fast and slow carry the line colors of the chart below */
+#hardware-on-sale .hs-speed .ps-pair__side { border-left-color: var(--accent); }
+#hardware-on-sale .hs-speed .ps-pair__side + .ps-pair__side { border-left-color: var(--ink-800); }
+#hardware-on-sale .hs-two > .fw-fig figcaption { padding-left: 4px; }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-on-sale-buy" data-target="Decide how many to buy"><span class="ps-rail__label">Decide how many to buy</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-on-sale-demand" data-target="Read real demand"><span class="ps-rail__label">Read real demand</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-on-sale-stock" data-target="Keep it in stock"><span class="ps-rail__label">Keep it in stock</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-on-sale-returns" data-target="Manage returns"><span class="ps-rail__label">Manage returns</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-on-sale-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-on-sale-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-on-sale-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="hardware-on-sale">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#physical">Physical products</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Physical product: stock and returns</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> The factory needs your order, and nobody knows yet how many will sell. This page helps you choose a number, see what buyers want, stay in stock and learn why units come back.</p></div>
+  <p class="fw-start"><b>Start here:</b> Ask one reseller, such as a shop, how many units it received and sold last month. Sold divided by received is sell-through (second part): it shows if units sell or only ship.</p></div>
+  <ol class="fw-path" role="list" data-viz aria-label="The parts of this page, in order"><li><a href="#hardware-on-sale-buy"><b>Decide how many to buy</b><span>too few or too many</span></a></li><li><a href="#hardware-on-sale-demand"><b>Read real demand</b><span>what buyers really want</span></a></li><li><a href="#hardware-on-sale-stock"><b>Keep it in stock</b><span>the extra units to hold</span></a></li><li><a href="#hardware-on-sale-returns"><b>Manage returns</b><span>why units come back</span></a></li><li><a href="#hardware-on-sale-measure"><b>Measure it</b><span>what a wrong buy cost</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#hardware-on-sale-buy">How many units to buy?</a></li><li><a href="#hardware-on-sale-sell-through">Did it sell, or only ship?</a></li><li><a href="#hardware-on-sale-safety-stock">How much safety stock?</a></li><li><a href="#hardware-on-sale-reasons">Why do units come back?</a></li><li><a href="#hardware-on-sale-levers">Should we tighten the return policy?</a></li><li><a href="#hardware-on-sale-mismatch">What did a wrong buy cost?</a></li></ul></div>
+  <p class="fw-use__note">For warranty and spare parts → <a class="fw-ref" href="../hardware/index.html">Hardware build gates and cost</a>.</p>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="hardware-on-sale-buy" data-screen-label="Decide how many to buy"><div class="ps-inner">
+  <h2 class="ps-h2">Decide how many to buy</h2>
+  <p class="fw-why">Buy too few units and you run out (a stockout). Buy too many and you pay for the leftovers. Find your type of product first; then size one buy, or split it.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="Functional or innovative product">
+      <h3 class="fw-card__name">Functional or innovative product</h3>
+      <p class="fw-src"><a href="https://hbr.org/1997/03/what-is-the-right-supply-chain-for-your-product" target="_blank" rel="noopener">Marshall Fisher, Harvard Business Review (HBR), 1997</a></p>
+      <p class="fw-plain">Steady goods and short-lived goods need different supply.</p>
+      <div class="fw-tablewrap"><table class="fw-table hs-types" role="table">
+        <thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader">Functional <b>run for low cost</b></th><th scope="col" role="columnheader">Innovative <b>pay for speed</b></th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Life cycle</th><td role="cell">over 2 years</td><td role="cell">3–12 months</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Contribution margin <small>(price minus the cost of one more unit, as % of price)</small></th><td role="cell">5–20%<span class="hs-rng" data-viz aria-hidden="true"><i style="--l:5%;--v:15%"></i></span></td><td role="cell">20–60% margin<span class="hs-rng" data-viz aria-hidden="true"><i style="--l:20%;--v:40%"></i></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Forecast error</th><td role="cell">10%<span class="hs-rng" data-viz aria-hidden="true"><i class="is-pt" style="--l:10%"></i></span></td><td role="cell">40–100% error<span class="hs-rng" data-viz aria-hidden="true"><i style="--l:40%;--v:60%"></i></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Stockouts</th><td role="cell">1–2%<span class="hs-rng" data-viz aria-hidden="true"><i style="--l:1%;--v:1%"></i></span></td><td role="cell">10–40% stockouts<span class="hs-rng" data-viz aria-hidden="true"><i style="--l:10%;--v:30%"></i></span></td></tr>
+        </tbody></table></div>
+      <span class="hs-cap" data-viz aria-hidden="true">Every bar runs from 0% to 100%</span>
+      <p><b>Your type is the one that fits most numbers</b> <span class="fw-ours">(our view)</span>.</p>
+      <p class="fw-formula">Lost margin = margin × stockout rate (share of demand you cannot serve): 40% × 25% loses <b>10% of the sales you could have made</b>.</p>
+      <p class="fw-limit"><span>No sample given.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Newsvendor critical ratio">
+      <h3 class="fw-card__name">Newsvendor critical ratio</h3>
+      <p class="fw-src">Edgeworth, 1888; ratio: Arrow, Harris and Marschak, 1951; via <a href="https://www.columbia.edu/~gmg2/4000/pdf/lect_07.pdf" target="_blank" rel="noopener">Columbia notes</a></p>
+      <div class="hs-two hs-two--r hs-two--f"><div>
+        <p class="fw-plain">Like a newspaper seller, you buy once, before you know demand.</p>
+        <p class="fw-formula">Cu ÷ (Cu + Co)</p>
+        <ul class="hs-cost" role="list"><li><span><b>Cu</b> = profit lost per unit short (price minus cost)</span></li><li><span><b>Co</b> = loss per unit left over</span></li></ul>
+        <p class="hs-lead"><b>Buy to that percentile of demand</b> (enough units in that share of cases).</p>
+        <p>A parka that earned $14.50 or, unsold, lost $5.00 gave 14.50 ÷ 19.50, <b>about 74%</b>: average forecast 1,200, standard deviation 130 (usual distance from average), <b>make 1,285</b> (<a href="https://hbr.org/1994/05/making-supply-meet-demand-in-an-uncertain-world" target="_blank" rel="noopener">HBR, 1994</a>).</p>
+      </div>
+      <figure class="fw-fig" data-viz><svg class="hs-svg-l" viewBox="0 0 620 330" role="img" aria-label="Two pictures of the same share. On top, a bar: earned $14.50 is about 74% of the two costs, lost $5.00 is the rest. Below, the demand curve around the average forecast 1,200: the line that leaves about 74% of demand on its left stands at 1,285, so make 1,285." style="--fs:14.5px">
+        <defs><pattern id="hs-hl" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hp-b" width="8" height="8"/><rect class="hp-l" width="2" height="8"/></pattern></defs>
+        <text class="s" x="4" y="18">Cu: earned $14.50</text><text class="s" x="463.1" y="18">Co: lost $5.00</text>
+        <rect class="on" x="4" y="26" width="453.6" height="34"/><rect x="460.6" y="26" width="155.4" height="34" fill="url(#hs-hl)"/>
+        <text class="w" x="231.5" y="48.1" text-anchor="middle">about 74%</text>
+        <path class="on" d="M4 298L10.8 298L17.6 298L24.4 298L31.2 298L38 297.9L44.8 297.9L51.6 297.9L58.4 297.9L65.2 297.8L72 297.8L78.8 297.7L85.6 297.6L92.4 297.5L99.2 297.3L106 297.1L112.8 296.9L119.6 296.6L126.4 296.2L133.2 295.8L140 295.2L146.8 294.5L153.6 293.6L160.4 292.6L167.2 291.4L174 290L180.8 288.3L187.6 286.3L194.4 283.9L201.2 281.3L208 278.2L214.8 274.7L221.6 270.7L228.4 266.3L235.2 261.3L242 255.8L248.8 249.8L255.6 243.2L262.4 236.1L269.2 228.5L276 220.4L282.8 211.8L289.6 202.9L296.4 193.7L303.2 184.2L310 174.6L316.8 165L323.6 155.4L330.4 146.1L337.2 137L344 128.5L350.8 120.5L357.6 113.2L364.4 106.8L371.2 101.3L378 96.8L384.8 93.4L391.6 91.1L398.4 90.1L405.2 90.2L412 91.6L418.8 94.2L425.6 97.9L432.4 102.6L439.2 108.4L446 115.1L452.8 122.5L459.1 130L459.1 298L4 298Z"/>
+        <path d="M459.1 298L459.1 130L459.6 130.7L466.4 139.4L473.2 148.5L480 157.9L486.8 167.5L493.6 177.1L500.4 186.7L507.2 196.1L514 205.3L520.8 214.1L527.6 222.5L534.4 230.5L541.2 238L548 245L554.8 251.4L561.6 257.3L568.4 262.7L575.2 267.5L582 271.8L588.8 275.6L595.6 279L602.4 282L609.2 284.6L616 286.8L616 298Z" fill="url(#hs-hl)"/>
+        <path class="cv" d="M4 298L10.8 298L17.6 298L24.4 298L31.2 298L38 297.9L44.8 297.9L51.6 297.9L58.4 297.9L65.2 297.8L72 297.8L78.8 297.7L85.6 297.6L92.4 297.5L99.2 297.3L106 297.1L112.8 296.9L119.6 296.6L126.4 296.2L133.2 295.8L140 295.2L146.8 294.5L153.6 293.6L160.4 292.6L167.2 291.4L174 290L180.8 288.3L187.6 286.3L194.4 283.9L201.2 281.3L208 278.2L214.8 274.7L221.6 270.7L228.4 266.3L235.2 261.3L242 255.8L248.8 249.8L255.6 243.2L262.4 236.1L269.2 228.5L276 220.4L282.8 211.8L289.6 202.9L296.4 193.7L303.2 184.2L310 174.6L316.8 165L323.6 155.4L330.4 146.1L337.2 137L344 128.5L350.8 120.5L357.6 113.2L364.4 106.8L371.2 101.3L378 96.8L384.8 93.4L391.6 91.1L398.4 90.1L405.2 90.2L412 91.6L418.8 94.2L425.6 97.9L432.4 102.6L439.2 108.4L446 115.1L452.8 122.5L459.6 130.7L466.4 139.4L473.2 148.5L480 157.9L486.8 167.5L493.6 177.1L500.4 186.7L507.2 196.1L514 205.3L520.8 214.1L527.6 222.5L534.4 230.5L541.2 238L548 245L554.8 251.4L561.6 257.3L568.4 262.7L575.2 267.5L582 271.8L588.8 275.6L595.6 279L602.4 282L609.2 284.6L616 286.8"/>
+        <line class="ax" x1="4" y1="298" x2="616" y2="298"/>
+        <line class="ax" x1="400.9" y1="298" x2="400.9" y2="305"/>
+        <line class="cut" x1="459.1" y1="26" x2="459.1" y2="305"/>
+        <text class="w" x="394.1" y="235.5" text-anchor="middle">about 74%</text><text class="w" x="394.1" y="254" text-anchor="middle">of demand</text>
+        <text x="404.9" y="320.5" text-anchor="end">average forecast 1,200</text>
+        <text class="a" x="455.1" y="320.5">make 1,285</text>
+      </svg><svg class="hs-svg-s" viewBox="0 0 300 290" role="img" aria-label="Two pictures of the same share. On top, a bar: earned $14.50 is about 74% of the two costs, lost $5.00 is the rest. Below, the demand curve around the average forecast 1,200: the line that leaves about 74% of demand on its left stands at 1,285, so make 1,285." style="--fs:14px">
+        <defs><pattern id="hs-hs" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hp-b" width="8" height="8"/><rect class="hp-l" width="2" height="8"/></pattern></defs>
+        <text class="s" x="4" y="16">Cu: earned $14.50</text><text class="s" x="296" y="16" text-anchor="end">Co: lost $5.00</text>
+        <rect class="on" x="4" y="24" width="215.6" height="32"/><rect x="222.6" y="24" width="73.4" height="32" fill="url(#hs-hs)"/>
+        <text class="w" x="112.6" y="44.9" text-anchor="middle">about 74%</text>
+        <path class="on" d="M4 258L7.2 258L10.5 258L13.7 258L17 258L20.2 258L23.5 257.9L26.7 257.9L30 257.9L33.2 257.9L36.4 257.8L39.7 257.8L42.9 257.7L46.2 257.6L49.4 257.4L52.7 257.3L55.9 257.1L59.2 256.8L62.4 256.5L65.6 256.1L68.9 255.6L72.1 255.1L75.4 254.3L78.6 253.5L81.9 252.5L85.1 251.3L88.4 249.8L91.6 248.2L94.8 246.2L98.1 244L101.3 241.4L104.6 238.5L107.8 235.2L111.1 231.5L114.3 227.3L117.6 222.7L120.8 217.7L124 212.2L127.3 206.2L130.5 199.8L133.8 193.1L137 185.9L140.3 178.5L143.5 170.7L146.8 162.8L150 154.8L153.2 146.7L156.5 138.7L159.7 130.9L163 123.4L166.2 116.2L169.5 109.5L172.7 103.4L176 98.1L179.2 93.4L182.4 89.7L185.7 86.8L188.9 85L192.2 84.1L195.4 84.2L198.7 85.3L201.9 87.5L205.2 90.6L208.4 94.6L211.6 99.4L214.9 105L218.1 111.2L221.1 117.5L221.1 258L4 258Z"/>
+        <path d="M221.1 258L221.1 117.5L221.4 118L224.6 125.3L227.9 132.9L231.1 140.8L234.4 148.8L237.6 156.9L240.8 164.9L244.1 172.8L247.3 180.4L250.6 187.8L253.8 194.9L257.1 201.6L260.3 207.8L263.6 213.6L266.8 219L270 224L273.3 228.4L276.5 232.5L279.8 236.1L283 239.3L286.3 242.1L289.5 244.6L292.8 246.8L296 248.6L296 258Z" fill="url(#hs-hs)"/>
+        <path class="cv" d="M4 258L7.2 258L10.5 258L13.7 258L17 258L20.2 258L23.5 257.9L26.7 257.9L30 257.9L33.2 257.9L36.4 257.8L39.7 257.8L42.9 257.7L46.2 257.6L49.4 257.4L52.7 257.3L55.9 257.1L59.2 256.8L62.4 256.5L65.6 256.1L68.9 255.6L72.1 255.1L75.4 254.3L78.6 253.5L81.9 252.5L85.1 251.3L88.4 249.8L91.6 248.2L94.8 246.2L98.1 244L101.3 241.4L104.6 238.5L107.8 235.2L111.1 231.5L114.3 227.3L117.6 222.7L120.8 217.7L124 212.2L127.3 206.2L130.5 199.8L133.8 193.1L137 185.9L140.3 178.5L143.5 170.7L146.8 162.8L150 154.8L153.2 146.7L156.5 138.7L159.7 130.9L163 123.4L166.2 116.2L169.5 109.5L172.7 103.4L176 98.1L179.2 93.4L182.4 89.7L185.7 86.8L188.9 85L192.2 84.1L195.4 84.2L198.7 85.3L201.9 87.5L205.2 90.6L208.4 94.6L211.6 99.4L214.9 105L218.1 111.2L221.4 118L224.6 125.3L227.9 132.9L231.1 140.8L234.4 148.8L237.6 156.9L240.8 164.9L244.1 172.8L247.3 180.4L250.6 187.8L253.8 194.9L257.1 201.6L260.3 207.8L263.6 213.6L266.8 219L270 224L273.3 228.4L276.5 232.5L279.8 236.1L283 239.3L286.3 242.1L289.5 244.6L292.8 246.8L296 248.6"/>
+        <line class="ax" x1="4" y1="258" x2="296" y2="258"/>
+        <line class="ax" x1="193.4" y1="258" x2="193.4" y2="265"/>
+        <line class="cut" x1="221.1" y1="24" x2="221.1" y2="265"/>
+        <text class="w" x="179" y="206" text-anchor="middle">about 74%</text><text class="w" x="179" y="224" text-anchor="middle">of demand</text>
+        <text x="197.4" y="280" text-anchor="end">average forecast 1,200</text>
+        <text class="a" x="213.1" y="280">make 1,285</text>
+      </svg><figcaption>The parka: cost on top, demand below (normal curve)</figcaption></figure>
+      <div><p>People under-order high-margin, over-order low-margin items (experiments, <a href="https://ideas.repec.org/a/inm/ormnsc/v46y2000i3p404-420.html" target="_blank" rel="noopener">Schweitzer and Cachon, 2000</a>).</p></div></div>
+      <p class="fw-limit"><span>One buy, known demand spread.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Accurate response">
+      <h3 class="fw-card__name">Accurate response</h3>
+      <p class="fw-src"><a href="https://hbr.org/1994/05/making-supply-meet-demand-in-an-uncertain-world" target="_blank" rel="noopener">Fisher, Hammond, Obermeyer and Raman, HBR, 1994</a></p>
+      <div class="hs-two"><div>
+        <p class="fw-plain">Split the buy by how sure you are. <b>Ask each forecaster alone.</b></p>
+        <div class="ps-pair hs-fc">
+          <div class="ps-pair__side"><span class="hs-dots" data-viz aria-hidden="true"><i style="--l:37%"></i><i style="--l:43%"></i><i style="--l:48%"></i><i style="--l:53%"></i><i style="--l:59%"></i><i style="--l:64%"></i></span><p><b>Commit early</b> where the numbers agree.</p></div>
+          <div class="ps-pair__side"><span class="hs-dots" data-viz aria-hidden="true"><i style="--l:2%"></i><i style="--l:20%"></i><i style="--l:41%"></i><i style="--l:55%"></i><i style="--l:81%"></i><i style="--l:98%"></i></span><p><b>Hold factory capacity</b>, buy the rest after first orders.</p></div>
+        </div>
+        <p class="hs-cap" data-viz aria-hidden="true" style="margin:0 0 14px">Schematic: one dot, one forecaster</p>
+        <p>Choose variants (such as color) late too → <a class="fw-ref" href="../../pro/strategy/index.html#portfolio">Strategy PRO guide: late variants</a>.</p>
+      </div><div>
+        <p>One firm’s women’s parkas (1992–93 sales, modeled): stockouts and markdowns (price cuts) cost <b>10.2% of sales</b> with no late buy, <b>1.8%</b> with all late; 30% late gave nearly half the saving.</p>
+        <figure class="ps-bars" data-viz aria-hidden="true"><div class="ps-bars__row"><span>no late buy</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:100%"></span></span><span class="ps-bars__v">10.2%</span></div><div class="ps-bars__row"><span>all late</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:17.6%"></span></span><span class="ps-bars__v">1.8%</span></div><figcaption>Stockouts and markdowns, % of sales</figcaption></figure>
+      </div></div>
+      <p class="fw-limit"><span>Fashion, not hardware; the second run must land in season.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="hardware-on-sale-demand" data-screen-label="Read real demand"><div class="ps-inner">
+  <h2 class="ps-h2">Read real demand</h2>
+  <p class="fw-why">Demand is what people want to buy. Your figures can hide it: units lie unsold in a shop, or buyers find an empty shelf.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" id="hardware-on-sale-sell-through" data-entry="Sell-through against sell-in">
+      <h3 class="fw-card__name">Sell-through against sell-in</h3>
+      <p class="fw-src">retail practice</p>
+      <p class="fw-formula">sell-through = units sold to end buyers ÷ units received, same period.</p>
+      <p class="fw-plain">Example (ours): 60 sold ÷ 100 received = 60%.</p>
+      <figure class="fw-fig" data-viz aria-hidden="true"><div class="hs-path"><span class="hs-node">you</span><span class="hs-arr"><b>sell-in</b><span class="hs-u"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="hs-node">reseller<span class="hs-u is-left"><i></i><i></i><i></i><i></i></span></span><span class="hs-arr"><b>sell-through</b><span class="hs-u"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class="hs-node">end <br>buyers</span></div><figcaption>Schematic: one square, one unit</figcaption></figure>
+      <p><b>Sell-in is what you shipped;</b> unsold units become reseller stock.</p>
+      <p><b>Write sell-through data into reseller contracts</b>, as IBM, HP and Apple did (<a href="https://sloanreview.mit.edu/article/the-bullwhip-effect-in-supply-chains/" target="_blank" rel="noopener">Lee and others, 1997</a>).</p>
+      <p class="fw-limit"><span><a href="https://www.shopify.com/retail/sell-through-rate" target="_blank" rel="noopener">Shopify’s “good” 70–80%</a> has no sample.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Censored demand">
+      <h3 class="fw-card__name">Censored demand</h3>
+      <p class="fw-src">definition: <a href="https://doi.org/10.1287/msom.2015.0520" target="_blank" rel="noopener">Mersereau, 2015</a>; estimate: <a href="https://hbr.org/1994/05/making-supply-meet-demand-in-an-uncertain-world" target="_blank" rel="noopener">Fisher and others, 1994</a></p>
+      <p class="hs-lead">Sales leave out buyers who found an empty shelf, so a stocked-out week shows <b>a floor, not demand</b>: the rest stays hidden (censored).</p>
+      <figure class="fw-fig" data-viz aria-hidden="true"><div class="hs-wk"><span class="is-s">sales</span><span class="is-m">25% more</span><div class="hs-wk__b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-x"></i><i class="is-x"></i></div><em style="grid-column:6/9">week 8</em><em style="grid-column:9/11">10</em></div><figcaption>Steady seller: 10 weeks ÷ 8 weeks, so 25% more</figcaption></figure>
+      <p><b>Log unfilled orders, or scale up:</b> a steady seller out of stock after week 8 of 10 could have sold <b>25% more</b>.</p>
+      <p class="fw-limit"><span>Assumes even sales, no switch to other items.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Bullwhip effect">
+      <h3 class="fw-card__name">Bullwhip effect</h3>
+      <p class="fw-src">causes: <a href="https://sloanreview.mit.edu/article/the-bullwhip-effect-in-supply-chains/" target="_blank" rel="noopener">Lee, Padmanabhan and Whang, 1997</a></p>
+      <div class="hs-two hs-two--r hs-two--f"><div>
+        <p class="hs-lead"><b>Orders swing more than sales.</b></p>
+      </div>
+      <figure class="fw-fig" data-viz><svg class="hs-svg-l" viewBox="0 12 600 250" role="img" aria-label="Schematic: over time the sales line makes small waves, the orders line makes much larger ones." style="--fs:14.5px">
+        <line class="gr" x1="2" y1="130" x2="598" y2="130"/><line class="ax" x1="2" y1="239.5" x2="598" y2="239.5"/>
+        <path class="lh" d="M2 37.1L7 40.4L11.9 46L16.9 53.7L21.9 63L26.8 73.6L31.8 85L36.8 96.8L41.7 108.4L46.7 119.3L51.7 129.1L56.6 137.5L61.6 144.1L66.6 148.8L71.5 151.3L76.5 151.8L81.5 150.2L86.4 146.7L91.4 141.7L96.4 135.3L101.3 128.1L106.3 120.4L111.3 112.8L116.2 105.6L121.2 99.3L126.2 94.4L131.1 91.2L136.1 89.8L141.1 90.7L146 93.8L151 99L156 106.5L160.9 115.8L165.9 126.8L170.9 139L175.8 152.1L180.8 165.5L185.8 178.7L190.7 191.4L195.7 202.9L200.7 212.8L205.6 220.7L210.6 226.4L215.6 229.5L220.5 230L225.5 227.8L230.5 223L235.4 215.7L240.4 206.3L245.4 195L250.3 182.3L255.3 168.7L260.3 154.6L265.2 140.6L270.2 127.2L275.2 114.8L280.1 103.8L285.1 94.6L290.1 87.5L295 82.6L300 80.1L305 79.8L309.9 81.7L314.9 85.5L319.9 91L324.8 97.7L329.8 105.3L334.8 113.3L339.7 121.3L344.7 128.7L349.7 135.2L354.6 140.3L359.6 143.8L364.6 145.4L369.5 145L374.5 142.5L379.5 138L384.4 131.6L389.4 123.6L394.4 114.2L399.3 103.9L404.3 93.1L409.3 82.3L414.2 71.9L419.2 62.5L424.2 54.5L429.1 48.2L434.1 44.1L439.1 42.4L444 43.2L449 46.5L454 52.5L458.9 60.8L463.9 71.3L468.9 83.6L473.8 97.3L478.8 112L483.8 127.2L488.7 142.4L493.7 157L498.7 170.5L503.6 182.5L508.6 192.7L513.6 200.7L518.5 206.3L523.5 209.4L528.5 209.9L533.4 208.1L538.4 203.9L543.4 197.8L548.3 190.1L553.3 181.1L558.3 171.4L563.2 161.4L568.2 151.5L573.2 142.4L578.1 134.3L583.1 127.6L588.1 122.6L593 119.6L598 118.6"/><path class="lb" d="M2 125.6L7 124.3L11.9 123.2L16.9 122.4L21.9 121.8L26.8 121.4L31.8 121.2L36.8 121.3L41.7 121.5L46.7 121.9L51.7 122.4L56.6 122.9L61.6 123.5L66.6 124.1L71.5 124.6L76.5 125L81.5 125.3L86.4 125.5L91.4 125.5L96.4 125.3L101.3 125L106.3 124.6L111.3 124.1L116.2 123.5L121.2 122.8L126.2 122.2L131.1 121.6L136.1 121L141.1 120.6L146 120.4L151 120.3L156 120.4L160.9 120.8L165.9 121.5L170.9 122.4L175.8 123.5L180.8 124.8L185.8 126.4L190.7 128L195.7 129.8L200.7 131.7L205.6 133.5L210.6 135.4L215.6 137.1L220.5 138.7L225.5 140.1L230.5 141.3L235.4 142.2L240.4 142.9L245.4 143.3L250.3 143.4L255.3 143.3L260.3 142.9L265.2 142.3L270.2 141.5L275.2 140.5L280.1 139.5L285.1 138.3L290.1 137.2L295 136.1L300 135.1L305 134.2L309.9 133.4L314.9 132.8L319.9 132.3L324.8 132L329.8 131.9L334.8 131.9L339.7 132L344.7 132.2L349.7 132.5L354.6 132.8L359.6 133L364.6 133.2L369.5 133.3L374.5 133.3L379.5 133.1L384.4 132.7L389.4 132.2L394.4 131.4L399.3 130.4L404.3 129.3L409.3 127.9L414.2 126.5L419.2 125L424.2 123.5L429.1 121.9L434.1 120.4L439.1 119L444 117.8L449 116.8L454 116L458.9 115.4L463.9 115.1L468.9 115.2L473.8 115.5L478.8 116.1L483.8 116.9L488.7 118L493.7 119.3L498.7 120.7L503.6 122.3L508.6 123.9L513.6 125.6L518.5 127.1L523.5 128.7L528.5 130.1L533.4 131.3L538.4 132.3L543.4 133.2L548.3 133.8L553.3 134.3L558.3 134.5L563.2 134.6L568.2 134.5L573.2 134.3L578.1 134L583.1 133.7L588.1 133.4L593 133.1L598 132.9"/>
+        <text class="a" x="439.1" y="33.4" text-anchor="middle">orders</text><text class="s" x="528" y="114.9" text-anchor="middle">sales</text>
+        <text x="598" y="259" text-anchor="end">time</text>
+      </svg><svg class="hs-svg-s" viewBox="0 22 300 200" role="img" aria-label="Schematic: over time the sales line makes small waves, the orders line makes much larger ones." style="--fs:14px">
+        <line class="gr" x1="2" y1="109.2" x2="298" y2="109.2"/><line class="ax" x1="2" y1="200" x2="298" y2="200"/>
+        <path class="lh" d="M2 31.2L4.5 32.7L6.9 34.9L9.4 37.9L11.9 41.5L14.3 45.8L16.8 50.6L19.3 55.8L21.7 61.4L24.2 67.3L26.7 73.3L29.1 79.4L31.6 85.5L34.1 91.5L36.5 97.2L39 102.7L41.5 107.7L43.9 112.3L46.4 116.4L48.9 119.9L51.3 122.8L53.8 125L56.3 126.5L58.7 127.4L61.2 127.6L63.7 127.1L66.1 126L68.6 124.2L71.1 122L73.5 119.2L76 116.1L78.5 112.6L80.9 108.8L83.4 104.9L85.9 100.8L88.3 96.8L90.8 93L93.3 89.3L95.7 85.8L98.2 82.8L100.7 80.2L103.1 78.1L105.6 76.6L108.1 75.7L110.5 75.5L113 76L115.5 77.2L117.9 79.1L120.4 81.8L122.9 85.1L125.3 89.1L127.8 93.7L130.3 98.9L132.7 104.6L135.2 110.8L137.7 117.3L140.1 124L142.6 130.9L145.1 137.9L147.5 144.9L150 151.7L152.5 158.3L154.9 164.5L157.4 170.4L159.9 175.7L162.3 180.5L164.8 184.5L167.3 187.9L169.7 190.5L172.2 192.2L174.7 193.1L177.1 193.2L179.6 192.4L182.1 190.7L184.5 188.2L187 184.9L189.5 180.8L191.9 176.1L194.4 170.7L196.9 164.7L199.3 158.3L201.8 151.5L204.3 144.5L206.7 137.2L209.2 129.9L211.7 122.6L214.1 115.4L216.6 108.4L219.1 101.7L221.5 95.5L224 89.7L226.5 84.5L228.9 79.8L231.4 75.9L233.9 72.6L236.3 70.1L238.8 68.3L241.3 67.2L243.7 66.9L246.2 67.3L248.7 68.4L251.1 70.1L253.6 72.4L256.1 75.2L258.5 78.5L261 82.1L263.5 86L265.9 90L268.4 94.2L270.9 98.4L273.3 102.5L275.8 106.4L278.3 110L280.7 113.3L283.2 116.2L285.7 118.5L288.1 120.3L290.6 121.6L293.1 122.2L295.5 122.1L298 121.4"/><path class="lb" d="M2 105.5L4.5 104.8L6.9 104.2L9.4 103.6L11.9 103.2L14.3 102.7L16.8 102.4L19.3 102.2L21.7 102L24.2 101.9L26.7 101.8L29.1 101.9L31.6 101.9L34.1 102.1L36.5 102.3L39 102.5L41.5 102.8L43.9 103L46.4 103.3L48.9 103.6L51.3 103.9L53.8 104.2L56.3 104.5L58.7 104.7L61.2 105L63.7 105.1L66.1 105.3L68.6 105.4L71.1 105.4L73.5 105.4L76 105.3L78.5 105.2L80.9 105.1L83.4 104.9L85.9 104.7L88.3 104.4L90.8 104.1L93.3 103.8L95.7 103.4L98.2 103.1L100.7 102.8L103.1 102.4L105.6 102.1L108.1 101.8L110.5 101.6L113 101.4L115.5 101.2L117.9 101.1L120.4 101L122.9 101.1L125.3 101.2L127.8 101.3L130.3 101.6L132.7 101.9L135.2 102.3L137.7 102.8L140.1 103.4L142.6 104L145.1 104.7L147.5 105.5L150 106.3L152.5 107.2L154.9 108.1L157.4 109.1L159.9 110L162.3 111L164.8 111.9L167.3 112.9L169.7 113.8L172.2 114.7L174.7 115.6L177.1 116.4L179.6 117.2L182.1 117.9L184.5 118.5L187 119L189.5 119.5L191.9 119.9L194.4 120.2L196.9 120.4L199.3 120.5L201.8 120.5L204.3 120.4L206.7 120.2L209.2 120L211.7 119.7L214.1 119.4L216.6 118.9L219.1 118.5L221.5 117.9L224 117.4L226.5 116.8L228.9 116.2L231.4 115.7L233.9 115.1L236.3 114.5L238.8 114L241.3 113.4L243.7 112.9L246.2 112.5L248.7 112.1L251.1 111.8L253.6 111.5L256.1 111.2L258.5 111L261 110.9L263.5 110.8L265.9 110.8L268.4 110.8L270.9 110.8L273.3 110.9L275.8 111L278.3 111.1L280.7 111.3L283.2 111.4L285.7 111.6L288.1 111.7L290.6 111.8L293.1 111.9L295.5 112L298 112"/>
+        <text class="a" x="243.7" y="57.9" text-anchor="middle">orders</text><text class="s" x="181" y="101" text-anchor="middle">sales</text>
+        <text x="298" y="219" text-anchor="end">time</text>
+      </svg><figcaption>Schematic</figcaption></figure>
+      <div>
+        <p class="hs-tight">Causes:</p>
+        <ul class="hs-chips" role="list"><li>re-forecasting from orders</li><li>batching (few, large orders)</li><li>promotions</li><li>shortage gaming</li></ul>
+        <p>In a shortage, <b>share units out by past sales</b> (<span class="fw-ours">ours</span>: what each reseller sold to buyers before the shortage), <b>not order size</b>, or resellers over-order, then cancel.</p>
+      </div></div>
+      <p class="fw-limit"><span>Not everywhere: in US data, wholesale shows it; retail and most manufacturing generally do not (<a href="https://doi.org/10.1287/msom.1060.0149" target="_blank" rel="noopener">Cachon, Randall and Schmidt, 2007</a>). In a shortage, <b>keep the sharing rule anyway</b> <span class="fw-ours">(our view)</span>.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="hardware-on-sale-stock" data-screen-label="Keep it in stock"><div class="ps-inner">
+  <h2 class="ps-h2">Keep it in stock</h2>
+  <p class="fw-why">Safety stock is the extra units you hold in case demand jumps or a delivery is late.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="hardware-on-sale-safety-stock" data-entry="Safety stock: cycles versus fill rate">
+      <h3 class="fw-card__name">Safety stock: cycles versus fill rate</h3>
+      <p class="fw-src">form: <a href="https://web.mit.edu/2.810/www/files/readings/King_SafetyStock.pdf" target="_blank" rel="noopener">Peter L. King, APICS, 2011</a></p>
+      <p class="fw-formula hs-big">Safety stock = <span class="hs-nb">Z × √(LT × σD²</span> <span class="hs-nb">+ (σLT × Davg)²)</span></p>
+      <ul class="hs-sym" role="list"><li><b>LT</b> = lead time (order to delivery) plus review time (between stock checks), in weeks if demand is weekly</li><li><b>σD</b> = standard deviation of demand</li><li><b>σLT</b> = the same for LT</li><li><b>Davg</b> = average demand</li></ul>
+      <p class="fw-plain">Example (ours): Z 1.65, LT 4 weeks (3 delivery + 1 between checks), σD 15, σLT 1, Davg 40: <span class="hs-nb">1.65 × √(4 × 15² + (1 × 40)²)</span> = 1.65 × 50, so 83 units.</p>
+      <div class="hs-two"><div>
+        <p>Z (a multiplier) rises with your target: 1.65 for 95%, 2.33 for 99% (<b>41% more safety stock</b>).</p>
+        <figure class="hs-z" data-viz aria-hidden="true"><div class="hs-z__r"><b>95%</b><div class="hs-z__b"><span style="--v:70.8%;border-radius:0 4px 4px 0">Z 1.65</span></div></div><div class="hs-z__r"><b>99%</b><div class="hs-z__b"><span style="--v:70.8%">Z 2.33</span><span class="is-more" style="--v:29.2%">41% more</span></div></div><figcaption>Safety stock for 95% and 99%</figcaption></figure>
+      </div><div>
+        <p>The percentage counts <b>reorder cycles without a stockout, not units filled</b> (fill rate); ask which a target means.</p>
+        <figure class="hs-cy" data-viz aria-hidden="true"><span>reorder cycles without a stockout: 95%</span><div class="hs-cy__r"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-x"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>units filled (fill rate)</span><div class="hs-cy__f"><i style="--v:67.5%"></i><i class="is-x" style="--v:1.4%"></i><i style="--v:31.1%"></i></div><figcaption>Schematic, one possible case: the same stockout in both bars</figcaption></figure>
+      </div></div>
+      <p class="fw-limit"><span>Needs demand history and independent, roughly normal (bell-curve) variation; <span class="fw-ours">in our view</span> poor for launches, end of life and rare orders.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="hardware-on-sale-returns" data-screen-label="Manage returns"><div class="ps-inner">
+  <h2 class="ps-h2">Manage returns</h2>
+  <p class="fw-why">Returned units cost money, and often nothing is broken. Learn why they come back.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="No trouble found">
+      <h3 class="fw-card__name">No trouble found</h3>
+      <p class="fw-src">“false failure returns”: <a href="https://repository.gatech.edu/server/api/core/bitstreams/69f03e86-5b17-4d5e-92ed-ba7271a9dd47/content" target="_blank" rel="noopener">Ferguson, Guide and Souza, 2006</a></p>
+      <p class="fw-plain">The unit works; the buyer had another reason.</p>
+      <div class="hs-two"><div>
+        <p><span class="fw-ours">In our view</span>, test every returned unit, <b>log one reason, name its owner</b>:</p>
+        <ul class="hs-own" role="list"><li><b>quality</b> <span>defective</span></li><li><b>setup</b> <span>works, could not install</span></li><li><b>pre-sale information</b> <span>works, not what the buyer expected</span></li><li><b>other</b> <span>works, no clear reason</span></li></ul>
+      </div><div>
+        <p>The maker carries most of the cost, but mainly the retailer can act. So, as the maker, <b>pay the retailer</b> for each unit by which no-trouble-found returns stay below an agreed target.</p>
+        <figure class="hs-tg" data-viz aria-hidden="true"><div class="hs-tg__t"><span>no-trouble-found returns</span><span>target</span></div><div class="hs-tg__b"><i></i><span><em>pay per unit</em></span></div><figcaption>Schematic</figcaption></figure>
+      </div></div>
+      <p class="fw-limit"><span>HP tried this; the gain is modeled.</span></p>
+    </article>
+    <div class="fw-card" id="hardware-on-sale-reasons" data-entry="No trouble found">
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack hs-why" role="table" aria-label="Return rate, reasons, who was measured">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Return rate</th><th scope="col" role="columnheader">Reasons, % of returns</th><th scope="col" role="columnheader">Who was measured</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">US retail <small data-th="Return rate"><span class="n">15.8%</span> of sales, online <span class="n">19.3%</span></small></th><td role="cell" data-th="Reasons, % of returns"><div class="fw-split"><span class="is-none">not split</span></div></td><td role="cell" data-th="Who was measured">large merchants’ 2025 estimate, <a href="https://nrf.com/media-center/press-releases/consumers-expected-to-return-nearly-850-billion-in-merchandise-in-2025" target="_blank" rel="noopener">National Retail Federation with a returns vendor</a></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Consumer electronics <small data-th="Return rate"><span class="n">11–20%</span>, base not stated</small></th><td role="cell" data-th="Reasons, % of returns"><div class="fw-split" data-viz aria-hidden="true"><span class="is-def is-nar" style="--v:5%">5%</span><span style="--v:68%">68%</span><span class="is-3" style="--v:27%">27%</span></div><ul class="fw-key" role="list"><li class="is-def"><span>5% defective</span></li><li><span>68% no trouble found</span></li><li class="is-3"><span>27% remorse</span></li></ul></td><td role="cell" data-th="Who was measured">about 100 executives, <a href="https://intechchennai.com/micro-site/omron-solutions/pharmaceutical/pdf/accenture-reducing-the-quantity-and-cost-of-customerreturns.pdf" target="_blank" rel="noopener">Accenture, 2011</a> (copy)</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">HP inkjet printers <small data-th="Return rate"><span class="n">5%</span> of net sales</small></th><td role="cell" data-th="Reasons, % of returns"><div class="fw-split" data-viz aria-hidden="true"><span class="is-def" style="--v:20%">20%</span><span style="--v:40%">40%</span><span class="is-2" style="--v:27.5%">27.5%</span><span class="is-3 is-nar" style="--v:12.5%">12.5%</span></div><ul class="fw-key" role="list"><li class="is-def"><span>20% defective</span></li><li><span>40% did not fit the need</span></li><li class="is-2"><span>27.5% could not install</span></li><li class="is-3"><span>12.5% convenience</span></li></ul></td><td role="cell" data-th="Who was measured">one firm, <a href="https://cdn.vanderbilt.edu/vu-web/owen/files/publications/Time_Value_of_Commercial_ReturnsManagementScience.pdf" target="_blank" rel="noopener">2006 paper</a></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Bosch power tools <small data-th="Return rate"><span class="n">2.6%</span> of net sales</small></th><td role="cell" data-th="Reasons, % of returns"><div class="fw-split" data-viz aria-hidden="true"><span class="is-def" style="--v:60%">60%</span><span class="is-rest" style="--v:40%">40%</span></div><ul class="fw-key" role="list"><li class="is-lab"><span>consumer tools:</span></li><li class="is-def"><span>60% defective</span></li><li class="is-rest"><span>40% other</span></li></ul></td><td role="cell" data-th="Who was measured"><a href="https://cdn.vanderbilt.edu/vu-web/owen/files/publications/Time_Value_of_Commercial_ReturnsManagementScience.pdf" target="_blank" rel="noopener">same paper</a></td></tr>
+        </tbody></table></div>
+      <p><b>Zero is not the goal:</b> one apparel catalog’s simulated profit <b>peaked at 13% returns</b>, against 16% actual (<a href="https://sloanreview.mit.edu/article/can-product-returns-make-you-money/" target="_blank" rel="noopener">Petersen and Kumar, 2010</a>).</p>
+      <p class="fw-limit"><span>Old or broad; <b>measure yours per channel</b>.</span></p>
+    </div>
+    <article class="fw-card is-half" data-entry="Responsive or efficient returns chain">
+      <h3 class="fw-card__name">Responsive or efficient returns chain</h3>
+      <p class="fw-src"><a href="https://cmr.berkeley.edu/2004/02/46-2-reverse-supply-chains-for-commercial-returns/" target="_blank" rel="noopener">Blackburn, Guide, Souza and Van Wassenhove, 2004</a></p>
+      <p class="fw-plain">Once a unit is back, should handling be quick or cheap? Ask <b>how fast a returned unit loses value</b>.</p>
+      <div class="ps-pair hs-speed">
+        <div class="ps-pair__side"><p class="ps-pair__t">Fast (HP printers: 1% loss a week):</p><p>pay for speed, sort unused units at the store.</p></div>
+        <div class="ps-pair__side"><p class="ps-pair__t">Slow (Bosch tools: 1% a month):</p><p>cut handling cost.</p></div>
+      </div>
+      <p>Rates: their <a href="https://cdn.vanderbilt.edu/vu-web/owen/files/publications/Time_Value_of_Commercial_ReturnsManagementScience.pdf" target="_blank" rel="noopener">2006 model</a>.</p>
+      <figure class="fw-fig" data-viz><svg class="hs-svg-l" viewBox="0 0 500 172" role="img" aria-label="Value of a returned unit over one year. HP printers, 1% loss a week: the line falls much faster. Bosch tools, 1% a month: the line falls slowly." style="--fs:14.5px">
+        <line class="gr" x1="42" y1="34.5" x2="496" y2="34.5"/><line class="ax" x1="42" y1="147.5" x2="496" y2="147.5"/>
+        <path class="lb" d="M42 34.5L59.5 35L76.9 35.5L94.4 36.1L111.8 36.6L129.3 37.1L146.8 37.6L164.2 38.1L181.7 38.6L199.2 39.1L216.6 39.6L234.1 40.1L251.5 40.6L269 41.1L286.5 41.6L303.9 42.1L321.4 42.6L338.8 43.1L356.3 43.6L373.8 44L391.2 44.5L408.7 45L426.2 45.5L443.6 45.9L461.1 46.4L478.5 46.9L496 47.3"/><path class="lh" d="M42 34.5L59.5 36.7L76.9 39L94.4 41.1L111.8 43.2L129.3 45.3L146.8 47.3L164.2 49.3L181.7 51.3L199.2 53.2L216.6 55.1L234.1 56.9L251.5 58.7L269 60.5L286.5 62.2L303.9 63.9L321.4 65.6L338.8 67.2L356.3 68.8L373.8 70.4L391.2 71.9L408.7 73.4L426.2 74.9L443.6 76.3L461.1 77.7L478.5 79.1L496 80.5"/>
+        <text x="35" y="39.6" text-anchor="end">100%</text><text x="35" y="149" text-anchor="end">0%</text>
+        <text class="s" x="496" y="25.5" text-anchor="end">Bosch tools: 1% a month</text>
+        <text class="a" x="277.7" y="88.9" text-anchor="end">HP printers: 1% a week</text>
+        <text x="0" y="14.5">value</text><text x="496" y="169" text-anchor="end">one year</text>
+      </svg><svg class="hs-svg-s" viewBox="0 0 300 180" role="img" aria-label="Value of a returned unit over one year. HP printers, 1% loss a week: the line falls much faster. Bosch tools, 1% a month: the line falls slowly." style="--fs:14px">
+        <line class="gr" x1="42" y1="34" x2="296" y2="34"/><line class="ax" x1="42" y1="156" x2="296" y2="156"/>
+        <path class="lb" d="M42 34L51.8 34.6L61.5 35.1L71.3 35.7L81.1 36.2L90.8 36.8L100.6 37.3L110.4 37.9L120.2 38.4L129.9 39L139.7 39.5L149.5 40.1L159.2 40.6L169 41.1L178.8 41.7L188.5 42.2L198.3 42.7L208.1 43.3L217.8 43.8L227.6 44.3L237.4 44.8L247.2 45.3L256.9 45.8L266.7 46.3L276.5 46.9L286.2 47.4L296 47.9"/><path class="lh" d="M42 34L51.8 36.4L61.5 38.8L71.3 41.1L81.1 43.4L90.8 45.7L100.6 47.9L110.4 50L120.2 52.1L129.9 54.2L139.7 56.2L149.5 58.2L159.2 60.1L169 62.1L178.8 63.9L188.5 65.8L198.3 67.6L208.1 69.3L217.8 71L227.6 72.7L237.4 74.4L247.2 76L256.9 77.6L266.7 79.2L276.5 80.7L286.2 82.2L296 83.7"/>
+        <text x="35" y="38.9" text-anchor="end">100%</text><text x="35" y="157.4" text-anchor="end">0%</text>
+        <text class="s" x="296" y="25" text-anchor="end">Bosch tools: 1% a month</text>
+        <text class="a" x="213" y="97.2" text-anchor="end">HP printers: 1% a week</text>
+        <text x="0" y="14">value</text><text x="296" y="177" text-anchor="end">one year</text>
+      </svg><figcaption>Calculated from the 2006 model</figcaption></figure>
+      <p class="fw-limit"><span>Two firms only.</span></p>
+    </article>
+    <article class="fw-card is-half" id="hardware-on-sale-levers" data-entry="Five levers of return policy">
+      <h3 class="fw-card__name">Five levers of return policy</h3>
+      <p class="fw-src"><a href="https://ideas.repec.org/a/eee/jouret/v92y2016i2p226-235.html" target="_blank" rel="noopener">Janakiraman, Syrdal and Freling, 21 papers, 2016</a></p>
+      <div class="hs-lev">
+        <div><span class="hs-lev__t" data-viz>Purchases</span><ul role="list" data-viz aria-hidden="true"><li><span>money <small>full refund</small></span></li><li><span>effort <small>less hassle</small></span></li></ul><p>Easier money terms (full refund) and effort terms (less hassle) <b>raise purchases</b>.</p></div>
+        <div><span class="hs-lev__t" data-viz>Returns</span><ul role="list" data-viz aria-hidden="true"><li class="is-bad"><span>scope <small>more returnable items</small></span></li><li class="is-down"><span>time <small>longer window</small></span></li><li class="is-down"><span>exchange <small>cash refunds</small></span></li></ul><p>Wider scope (more returnable items) raises returns; a longer time window (the days a buyer has to send a unit back) and cash refunds (exchange) lower returns, so <b>do not cut the window first</b>.</p></div>
+      </div>
+      <p><b>Ask counsel</b> (a lawyer): which return rights apply per country, such as the <a href="https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm" target="_blank" rel="noopener">EU’s 14 days after delivery</a> to cancel most consumer purchases online, then 14 more to send them back (read December 2026)?</p>
+      <p class="fw-limit"><span>Directions only (<a href="https://ideas.repec.org/a/eee/jouret/v92y2016i2p226-235.html" target="_blank" rel="noopener">abstract</a> and <a href="https://news.utdallas.edu/business-management/researchers-examine-effect-of-return-policies-on-c/" target="_blank" rel="noopener">university summary</a>).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="hardware-on-sale-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">The gap between units bought and units wanted costs money. This number shows how much.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="hardware-on-sale-mismatch" data-entry="Mismatch cost">
+      <h3 class="fw-card__name">Mismatch cost</h3>
+      <p class="fw-src"><a href="https://hbr.org/1994/05/making-supply-meet-demand-in-an-uncertain-world" target="_blank" rel="noopener">Fisher and others, 1994</a>; <span class="fw-ours">formula ours</span></p>
+      <div class="hs-two hs-two--l"><p class="hs-frac"><span class="hs-frac__t"><span>units short × lost margin</span> + <span>units left × write-down (value lost)</span></span><span class="ps-visually-hidden">÷</span><span class="hs-frac__b">sales, per product.</span></p>
+      <div><p class="hs-lead"><b>Compare seasons: lower is better.</b></p><p>The parkas above: 1.8% to 10.2% (modeled). Sell-through alone rewards buying too little.</p></div></div>
+      <p class="fw-plain">Example (ours): (20 short × $30 + 50 left × $8) ÷ $20,000 sales = 5%.</p>
+      <p class="fw-limit"><span>Units short are an estimate.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="hardware-on-sale-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Test whether you survive if growth misses the forecast</p><p>Before a big order, work out the cash left if sales fall short (our step). Ring ordered for $480 million in 2017 sales and got there; by Siminoff's report, merely doubling 2016 sales would probably have ended it.</p><blockquote>“if we did $340 million, we probably would’ve gone out of business, because we would’ve had an extra $100 million of inventory just sitting there.”</blockquote><figcaption><b>Jamie Siminoff, founder of Ring, leads it at Amazon</b> <a href="https://www.thespl.it/p/from-nearly-bankrupt-to-5b-arr-with" target="_blank" rel="noopener">The Peel Podcast, October 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Take small deposits before you pay for production</p><p>Berens did this before crowdfunding and manufacturing his lamp, to know that sales could carry the project. He gives no count of deposits. Our note: $10 proves less than a sale at list price (MSRP).</p><blockquote>“setting up a simple website where people could pay $10 to get a steep discount off the MSRP”</blockquote><figcaption><b>Simon Berens, founder of Brighter</b> <a href="https://www.simonberens.com/p/lessons-learned-shipping-500-units" target="_blank" rel="noopener">Simon's Newsletter, February 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">In a shortage, protect current customers before new ones</p><p>Compare how fast stock falls with how fast you can refill it, and stop sales to new customers in time. Modi reports this kept 70,000 subscribers supplied; infant formula is a product people cannot go without.</p><blockquote>“six months, we kept our website off and we didn't grow the business last year and we continued to serve our current subscribers”</blockquote><figcaption><b>Laura Modi, co-founder and CEO, Bobbie</b> <a href="https://www.lennysnewsletter.com/p/from-growth-to-slowth-the-making" target="_blank" rel="noopener">Lenny's Podcast, April 2023</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream fw-group" id="hardware-on-sale-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../hardware/index.html"><span>Units come back broken:</span><b><span aria-hidden="true">→ </span>Hardware build gates and cost.</b></a></li><li><a href="../business-case/index.html"><span>Your buy needs a budget:</span><b><span aria-hidden="true">→ </span>Business case, forecast and budget.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Physical products”</p>
+    <ul class="fw-chips" role="list"><li><a href="../hardware/index.html">Hardware build gates and cost</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: product-types</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/product-types.md">pro/product-types.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"Functional": ["Steady product", "It sells for years with few changes, so past sales predict well. Example: a phone charger."], "Innovative": ["New or fashionable product", "It sells for a season or so, and past sales say little. Example: this year’s phone case."], "Forecast error": ["How wrong the forecast was", "You expected 110 units and sold 100: an error of 10%."], "stockout rate": ["How often the shelf is empty", "If 25 of 100 buyers find none left, the rate is 25%."], "sample": ["Who or what was measured", "A number with no sample does not say how many products or firms it comes from. Treat it as rough."], "Newsvendor critical ratio": ["How sure you want to be of having enough", "If missing a sale hurts more than a leftover, the share is high and you buy more."], "percentile of demand": ["Enough in that share of cases", "The 74th percentile covers demand in 74 of 100 cases. In a spreadsheet, NORM.INV(0.7436, 1200, 130) gives 1,285."], "standard deviation": ["How much a number usually varies", "Sales of 90, 100 and 110 a week vary little. Sales of 20, 100 and 180 vary a lot."], "known demand spread": ["You know how much demand varies", "From past sales or several forecasts; without them you guess. The parka firm doubled its forecasters’ spread, because real sales differed more."], "factory capacity": ["Booked factory time", "You book time now and decide later which color or size the factory makes in it."], "unfilled orders": ["Orders you could not deliver", "Write down each one, even “customer asked, none left”. They show the demand that sales hide."], "Bullwhip effect": ["Small waves become big ones", "Like a whip: a small hand move, a big swing at the tip. Sales vary a little, factory orders a lot."], "re-forecasting from orders": ["Reading orders as demand", "A shop orders 20 extra to be safe. You take that for growth and order 40 extra."], "batching": ["Ordering rarely, but a lot", "A shop sells 10 a week but orders 40 every four weeks. You see 40, then nothing."], "promotions": ["Short price cuts", "Shops stock up while the price is low, then order nothing for weeks."], "shortage gaming": ["Asking for more than you need", "A shop needs 50, expects to get half, and so orders 100. Later it cancels the rest."], "fill rate": ["Share of ordered units you can deliver", "Customers order 100 units and you have 97 in stock: the fill rate is 97%."], "reorder cycles": ["Time from one order to the next", "If you order once a month, you have 12 cycles a year. One stockout: 11 of 12 were fine."], "end of life": ["Last months on sale", "A newer product will replace this one, so its past sales no longer tell you what comes next."], "No trouble found": ["Returned, but it works", "The buyer says it does not work or suit; your test finds no fault. Remorse: the buyer simply changed their mind."], "below an agreed target": ["Pay for good results", "Target 100 returns, actual 80, $5 a unit: you pay the retailer 20 × $5 = $100."], "base not stated": ["Percent of what?", "The report does not say if it means units or sales. So do not compare it with the other rows."], "remorse": ["The buyer changed their mind", "The buyer names no fault, for example “too expensive after all”. Ask for the reason at the return desk."], "convenience": ["No fault in the product", "The buyer changed their mind, needed it only for a short time or found a better price."], "per channel": ["For each way you sell", "For example one number for your web shop and one for each retail chain."], "returns chain": ["What happens to a returned unit", "It goes from the buyer back to the shop, then to testing, repair, resale or scrap."], "independent, roughly normal": ["No pattern, mostly near the average", "One week does not push the next, and most weeks are close to the average. Very high or low weeks are rare."], "modeled": ["Calculated, not measured", "The number comes from a calculation, not from a real trial in shops."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

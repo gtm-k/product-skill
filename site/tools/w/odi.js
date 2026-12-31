@@ -1,7 +1,7 @@
 /* ODI opportunity score — Ulwick Outcome-Driven Innovation.
    SKILL.md §Prioritization: Opportunity = Importance + max(Importance − Satisfaction, 0).
    The ADDITIVE formula (never Importance × gap): a satisfied need contributes no gap,
-   so high-importance + high-satisfaction lands LOW — the trap, not a target.
+   so high-importance + high-satisfaction scores its importance only — the trap, not a target.
    Importance & Satisfaction are 1-10. Preset numbers are ILLUSTRATIVE.
    Exposes window.psTools.odi = { init, compute, clamp10, BOOK }. */
 (function () {
@@ -66,8 +66,8 @@
     container.appendChild(head);
     var note = el("p", "tl-panel__note");
     note.appendChild(document.createTextNode(
-      "Rate each outcome on importance and current satisfaction (1-10). The gap is added, not multiplied — a well-satisfied need scores low no matter how important it is."));
-    note.appendChild(el("span", "tl-illus", "illustrative outcomes"));
+      "Rate each outcome on importance and current satisfaction (1–10). When satisfaction is as high as importance, the score is only the importance; the extra points come from the gap. Type your own names and numbers."));
+    note.appendChild(el("span", "tl-illus", "illustrative example"));
     container.appendChild(note);
 
     var scroll = el("div", "tl-scroll");
@@ -79,9 +79,15 @@
     table.appendChild(headr);
 
     var cells = [];
-    rows.forEach(function (r) {
+    rows.forEach(function (r, idx) {
       var row = el("div", "tl-tbl__row");
-      row.appendChild(el("span", "tl-tbl__name", r.name));
+      var nameIn = document.createElement("input");
+      nameIn.type = "text";
+      nameIn.className = "tl-input tl-input--name";
+      nameIn.value = r.name;
+      nameIn.setAttribute("aria-label", "Name of row " + (idx + 1));
+      nameIn.addEventListener("input", function () { r.name = nameIn.value; render(); });
+      row.appendChild(nameIn);
       FIELDS.forEach(function (f) {
         var input = document.createElement("input");
         input.type = "number";
@@ -89,9 +95,12 @@
         input.value = String(r[f]);
         input.step = "1"; input.min = "1"; input.max = "10";
         input.setAttribute("inputmode", "decimal");
-        input.setAttribute("aria-label", (f === "imp" ? "Importance" : "Satisfaction") + " for " + r.name + " (1 to 10)");
+        input.setAttribute("aria-label", (f === "imp" ? "Importance" : "Satisfaction") + " for row " + (idx + 1) + " (1 to 10)");
         input.addEventListener("input", function () { r[f] = clamp10(input.value); render(); });
-        row.appendChild(input);
+        var cell = el("label", "tl-num");
+        cell.appendChild(el("span", "tl-num__l", f === "imp" ? "Importance" : "Satisfaction"));
+        cell.appendChild(input);
+        row.appendChild(cell);
       });
       var opp = el("span", "tl-tbl__out tl-tbl__out--accent");
       var verdict = el("span", "tl-tbl__verdict");
@@ -116,13 +125,14 @@
     ]);
     container.appendChild(trap);
 
-    var preset = el("button", "tl-preset", "Try the worked outcomes");
+    var preset = el("button", "tl-preset", "Reset to the example");
     preset.type = "button";
     preset.addEventListener("click", function () {
-      rows.forEach(function (r, idx) { var b = BOOK[idx]; r.imp = b.imp; r.sat = b.sat; });
+      rows.forEach(function (r, idx) { var b = BOOK[idx]; r.name = b.name; r.imp = b.imp; r.sat = b.sat; });
       var rowEls = container.querySelectorAll(".tl-tbl__row:not(.tl-tbl__row--head)");
       Array.prototype.forEach.call(rowEls, function (rowEl, idx) {
-        var ins = rowEl.querySelectorAll("input");
+        rowEl.querySelector(".tl-input--name").value = rows[idx].name;
+        var ins = rowEl.querySelectorAll('input[type="number"]');
         FIELDS.forEach(function (f, fi) { ins[fi].value = String(rows[idx][f]); });
       });
       render();
@@ -136,8 +146,9 @@
         cells[idx].opp.textContent = o.oppDisp;
         cells[idx].verdict.textContent = o.verdict;
         cells[idx].verdict.style.color = o.color;
-        if (o.opp > topScore) { topScore = o.opp; top = [o.name]; }
-        else if (o.opp === topScore) top.push(o.name);
+        var name = o.name || "row " + (idx + 1);
+        if (o.opp > topScore) { topScore = o.opp; top = [name]; }
+        else if (o.opp === topScore) top.push(name);
       });
       live.textContent = (top.length > 1 ? "Tied for highest opportunity: " : "Highest opportunity: ") + top.join(", ") + " (" + fmt(topScore) + ")";
     }

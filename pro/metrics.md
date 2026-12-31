@@ -46,7 +46,7 @@ Counting-method drift (base §Metrics) applies here too: hold N-day vs rolling v
 **MAU decomposition** — everyone who ever used the product is in one of five states this month; the first three make up this month's MAU. The point is the *flows*, not the level:
 - **New** — first-ever active this month
 - **Retained** — active last month AND this month
-- **Resurrected** — active before, dormant last month, active again now
+- **Resurrected** — active before, not active last month, active again now
 - **Churned** — active last month, NOT this month (a negative flow)
 - **Dormant** — churned and still gone (the silent reservoir resurrection draws from)
 
@@ -115,7 +115,7 @@ Tells, and the paired value metric that exposes each:
 | "Engagement" notifications | re-engagement spam | unsubscribe + uninstall rate |
 | GMV (marketplace) | subsidy-driven, unprofitable | take-rate, contribution margin, repeat rate |
 
-**Test:** for any NSM, write one sentence describing how it could rise *while the customer is worse off* (Goodhart). If no paired guardrail already on the dashboard would catch that rise, the metric isn't safe to optimize. Count value the customer *received and would pay again for*, never value the business *captured this quarter*.
+**Test:** for any NSM, write one sentence describing how it could rise *while the customer is worse off* (Goodhart). If no paired guardrail already on the dashboard would show that harm, the metric isn't safe to optimize. Count value the customer *received and would pay again for*, never value the business *captured this quarter*.
 
 ## 8. Benchmark bands (directional / point-in-time — verify current)
 | Metric | Weak | Decent | Strong |

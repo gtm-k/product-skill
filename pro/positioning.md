@@ -119,7 +119,7 @@ Success metric (adoption/retained value, NOT ship-count) + guardrails = [____]
 - **Deal-breaker escalation:** when the CRO escalates, make opportunity cost visible — *"Here's what we'd deprioritize to do this; want that trade?"* Score one-off-vs-generalizable × deal value vs. maintenance/opp-cost × reversibility → build / yes-with-conditions / no-with-alternative.
 - **Aumayr split (mature orgs):** **Strategic PM** owns market strategy, pricing, positioning; **Operational PM** owns backlog and delivery — don't let positioning become an afterthought squeezed between sprints.
 
-Regulatory note: in the US, every objective ad claim needs a reasonable basis before it runs, in most sectors (FTC; banks, federal credit unions and some carriers answer to other regulators). In fintech/healthcare, claims in positioning and launch copy are also **compliance-gated** (substantiation and fair-balance rules) — legal review is a mandatory launch gate, and an unsubstantiated benefit claim can block the launch outright.
+Regulatory note: in the US, every objective ad claim needs a reasonable basis before it runs, in most sectors (FTC; banks, federal credit unions and some carriers answer to other regulators). In fintech/healthcare, claims in positioning and launch copy are also **compliance-gated** (substantiation and fair-balance rules) — find out which approvals the rules ask for, plan a legal review before launch, and an unsubstantiated benefit claim can block the launch outright.
 
 ---
 

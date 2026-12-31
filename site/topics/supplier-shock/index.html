@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier shocks and lock-in — product-skill</title>
+<meta name="description" content="An email arrives: a supplier raises its price, or switches off something your product needs. This page helps you see how much time you have, what leaving would cost you (your lock-in), and how to leave safely.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Supplier shocks and lock-in — product-skill">
+<meta property="og:description" content="An email arrives: a supplier raises its price, or switches off something your product needs. This page helps you see how much time you have, what leaving would cost you (your lock-in), and how to leave safely.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#supplier-shock .ss-lead { text-wrap: balance; font-family: var(--serif); font-size: 22px; line-height: 1.32; color: var(--ink-800); margin: 2px 0 14px; }
+#supplier-shock .ss-lead b { font-weight: 600; }
+@media (min-width: 1040px) { #supplier-shock .ss-lead.is-wide { font-size: 24px; margin-bottom: 18px; } }
+#supplier-shock .ss-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; line-height: 1.45; color: var(--ink-600); }
+#supplier-shock .ss-key span { display: inline-flex; align-items: center; gap: 7px; }
+#supplier-shock .ss-key i { width: 18px; height: 11px; border-radius: 2px; background: var(--accent); }
+#supplier-shock .ss-key i.is-tell { background: var(--tell); }
+#supplier-shock .ss-key i.is-gap { background: repeating-linear-gradient(135deg, var(--tell) 0 3px, transparent 3px 6px); }
+#supplier-shock .ss-key i.is-marg { background: none; border: 1.5px dashed var(--ink-600); }
+#supplier-shock .ss-key .is-note { margin-left: auto; color: var(--ink-400); }
+/* notice clocks: every track in the table runs from 0 to 12 months */
+#supplier-shock .ss-clock { table-layout: fixed; }
+#supplier-shock .ss-clock th:first-child { width: 17%; }
+#supplier-shock .ss-clock thead th { padding-bottom: 7px; }
+#supplier-shock .ss-ax { display: flex; justify-content: space-between; font-weight: 400; font-size: 12px; line-height: 1.2; margin-top: 7px; color: var(--ink-400); position: relative; }
+#supplier-shock .ss-ax i { font-style: normal; }
+#supplier-shock .ss-ax i:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%); }
+#supplier-shock .ss-clock td, #supplier-shock .ss-clock tbody th { padding-top: 14px; padding-bottom: 15px; }
+#supplier-shock .ss-clock tbody tr:last-child > * { border-bottom: 0; padding-bottom: 4px; }
+#supplier-shock .ss-n { display: block; line-height: 1.4; }
+#supplier-shock .ss-n + .ss-n { margin-top: 11px; }
+#supplier-shock .ss-b { position: relative; display: block; height: 12px; margin-top: 5px; border-radius: 3px; background: linear-gradient(var(--ink-400), var(--ink-400)) 50% 0 / 1px 100% no-repeat, var(--sh-track); }
+#supplier-shock .ss-b::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); background: var(--accent); border-radius: 0 3px 3px 0; }
+#supplier-shock .ss-b.is-s::before { background: var(--tell); }
+#supplier-shock .ss-b.is-0::before { width: 3px; top: -3px; bottom: -3px; border-radius: 0; background: var(--tell); }
+#supplier-shock .ss-legend { margin: 2px 0 14px; }
+#supplier-shock .ss-legend .ss-phone { display: none; }
+/* EU notice windows, one day scale */
+#supplier-shock .ss-win { display: grid; gap: 14px; }
+#supplier-shock .ss-win__h { font-size: 14px; line-height: 1.4; margin-bottom: 5px; }
+#supplier-shock .ss-win__t b { position: absolute; top: 0; left: calc(50% + 10px); line-height: 22px; font-family: var(--mono); font-weight: 400; font-size: 14px; }
+#supplier-shock .ss-win__t b.is-in { left: auto; right: 10px; color: #fff; }
+#supplier-shock .ss-win__t { position: relative; height: 22px; border-radius: 4px; background: var(--sh-track); }
+#supplier-shock .ss-win__t i { position: absolute; top: 0; bottom: 0; left: var(--l, 0%); width: var(--v); background: var(--accent); border-radius: 0 4px 4px 0; }
+#supplier-shock .ss-win__t i.is-void { background: repeating-linear-gradient(135deg, rgba(124,58,237,.42) 0 2px, transparent 2px 7px); outline: 1px dashed var(--accent); outline-offset: -1px; }
+#supplier-shock .ss-win__t em { position: absolute; left: calc(20% - 9px); top: 2px; width: 18px; height: 18px; transform: rotate(45deg) scale(.86); background: var(--cream-card); border: 3px solid var(--tell); border-radius: 2px; }
+#supplier-shock .ss-win__m { font-size: 13px; line-height: 1.4; color: var(--ink-600); margin: 5px 0 0 calc(20% - 9px); }
+/* time you have against time you need */
+#supplier-shock .ss-race { display: grid; gap: 14px; }
+#supplier-shock .ss-race__h { font-family: var(--serif); font-size: 17.5px; line-height: 1.2; color: var(--ink-800); margin-bottom: 6px; }
+#supplier-shock .ss-race__g { position: relative; display: grid; gap: 5px; }
+#supplier-shock .ss-race__r { display: grid; grid-template-columns: 58px 1fr; gap: 10px; align-items: center; font-size: 13.5px; line-height: 1.3; color: var(--ink-600); }
+#supplier-shock .ss-race__t { position: relative; height: 22px; background: var(--sh-track); border-radius: 3px; }
+#supplier-shock .ss-race__t i { position: absolute; top: 0; bottom: 0; left: var(--l, 0%); width: var(--v); background: var(--accent); }
+#supplier-shock .ss-race__t i.is-need { background: var(--ink-600); }
+#supplier-shock .ss-race__t i.is-gap { background: repeating-linear-gradient(135deg, var(--tell) 0 4px, transparent 4px 8px); outline: 1.5px solid var(--tell); outline-offset: -1.5px; }
+#supplier-shock .ss-race__t i.is-marg { background: none; border: 1.5px dashed var(--ink-600); border-left: 0; }
+#supplier-shock .ss-race__t u { position: absolute; left: var(--l); top: -31px; height: 58px; border-left: 2px solid var(--ink-900); }
+#supplier-shock .ss-share { margin: 0 0 16px; font-size: 13px; line-height: 1.4; color: var(--ink-600); }
+#supplier-shock .ss-share__t { display: block; height: 18px; border-radius: 3px; background: var(--sh-track); }
+#supplier-shock .ss-share__t i { display: block; height: 100%; width: var(--v); background: var(--tell); border-radius: 3px 0 0 3px; }
+#supplier-shock .ss-share__l { display: flex; justify-content: space-between; margin-top: 5px; }
+#supplier-shock .ss-share b { font-family: var(--mono); font-weight: 400; }
+/* Kraljic matrix */
+#supplier-shock .ss-kr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 2px 0 14px; flex: 1; grid-template-rows: auto 1fr auto 1fr auto; }
+#supplier-shock .ss-kr__c { border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); padding: 11px 12px 12px; }
+#supplier-shock .ss-kr__c.is-hot { border: 2px solid var(--accent); background: rgba(124,58,237,.08); padding: 10px 11px 11px; }
+#supplier-shock .ss-kr__c.is-risk { border: 2px dashed var(--accent); padding: 10px 11px 11px; }
+#supplier-shock .fw-card .ss-kr__c p { margin: 0; font-size: 14.5px; line-height: 1.45; }
+#supplier-shock .fw-card .ss-kr__c .ss-kr__n { font-family: var(--serif); font-size: 20px; line-height: 1.2; color: var(--ink-800); margin: 0 0 6px; }
+#supplier-shock .ss-kr__n span { display: block; font-family: var(--sans); font-size: 13px; line-height: 1.4; color: var(--ink-400); margin-top: 1px; }
+#supplier-shock .ss-kr__y { grid-column: 1 / -1; font-size: 13px; line-height: 1.3; color: var(--ink-400); }
+#supplier-shock .ss-kr__x { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; font-size: 13px; color: var(--ink-400); }
+#supplier-shock .ss-kr__x span:last-child { text-align: right; }
+/* switching liability: the hatched area is cost times likelihood; the strip is the example, to scale */
+#supplier-shock .ss-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin-top: 2px; }
+#supplier-shock .ss-duo > .ss-key { grid-column: 1 / -1; margin-bottom: 4px; }
+#supplier-shock .ss-duo__y { font-size: 12.5px; line-height: 1.4; color: var(--ink-600); }
+#supplier-shock .ss-duo__p { position: relative; height: 196px; margin: 4px 0 5px; border: solid var(--ink-800); border-width: 0 0 2px 2px; background: var(--paper); }
+#supplier-shock .ss-duo__p i { position: absolute; left: 0; bottom: 0; width: var(--v); height: var(--h); background: repeating-linear-gradient(135deg, rgba(168,68,44,.5) 0 2px, transparent 2px 7px), rgba(168,68,44,.08); outline: 2px solid var(--tell); outline-offset: -2px; }
+#supplier-shock .ss-duo .ss-key i.is-gap { background: repeating-linear-gradient(135deg, rgba(168,68,44,.5) 0 2px, transparent 2px 7px), rgba(168,68,44,.08); outline: 1.5px solid var(--tell); outline-offset: -1.5px; }
+@media (min-width: 760px) { #supplier-shock .ss-duo__p { height: 254px; } }
+#supplier-shock .ss-duo__p span { position: absolute; left: calc(5% + 10px); top: 50%; transform: translateY(-50%); font-family: var(--serif); font-size: 22px; line-height: 1.1; color: var(--ink-800); }
+#supplier-shock .ss-duo__x { display: flex; justify-content: space-between; font-size: 12.5px; line-height: 1.4; color: var(--ink-600); margin-bottom: 10px; }
+/* bargain, then ripoff */
+#supplier-shock .ss-bar { position: relative; height: 236px; border: solid var(--ink-800); border-width: 0 0 2px 2px; margin-top: 24px; }
+#supplier-shock .ss-bar > * { position: absolute; }
+#supplier-shock .ss-bar__band { left: 40%; right: 0; top: 20%; height: 42%; background: repeating-linear-gradient(135deg, rgba(168,68,44,.26) 0 2px, transparent 2px 8px); }
+#supplier-shock .ss-bar__h { left: 0; right: 0; border-top: 1.5px dashed var(--ink-600); }
+#supplier-shock .ss-bar__p1 { left: 0; width: 40%; top: 80%; border-top: 4px solid var(--accent); }
+#supplier-shock .ss-bar__p2 { left: 40%; right: 0; top: 23%; border-top: 4px solid var(--accent); }
+#supplier-shock .ss-bar__pv { left: calc(40% - 2px); top: 23%; height: calc(57% + 4px); border-left: 4px solid var(--accent); }
+#supplier-shock .ss-bar span { font-size: 13px; line-height: 1.3; color: var(--ink-600); }
+#supplier-shock .ss-bar span b { font-weight: 600; }
+#supplier-shock .ss-bar .is-q { top: -24px; left: -2px; color: var(--ink-400); }
+#supplier-shock .ss-bar .is-c { right: 0; bottom: calc(80% + 5px); text-align: right; }
+#supplier-shock .ss-bar .is-r { right: 0; top: calc(62% + 5px); text-align: right; }
+#supplier-shock .ss-bar .is-s { right: 18px; left: 46%; top: 41%; transform: translateY(-50%); text-align: center; }
+#supplier-shock .ss-bar .is-s b { background: var(--cream-card); padding: 2px 8px; border-radius: 3px; color: var(--tell); }
+#supplier-shock .ss-bar .is-d { left: 12px; top: calc(80% - 24px); color: var(--ink-800); }
+#supplier-shock .ss-bar__x { display: grid; grid-template-columns: 40% 60%; font-size: 13px; line-height: 1.4; color: var(--ink-800); margin-top: 6px; }
+#supplier-shock .ss-bar__x span { padding-left: 12px; }
+/* platform cycle */
+#supplier-shock .ss-cyc { margin: 4px 0 16px; }
+#supplier-shock .ss-cyc__p { position: relative; height: 180px; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 2px solid var(--ink-800); }
+#supplier-shock .ss-cyc__z.is-open { background: rgba(124,58,237,.08); border: 2px solid var(--accent); border-bottom: 0; padding: 11px 8px 0 14px; font-size: 14px; line-height: 1.3; }
+#supplier-shock .ss-cyc__p span { position: absolute; font-size: 13px; line-height: 1.3; color: var(--ink-600); }
+#supplier-shock .ss-cyc__p .ss-cyc__s { right: 0; top: 0; color: var(--ink-400); }
+#supplier-shock .ss-cyc__p .ss-cyc__q { left: 0; bottom: 30px; }
+#supplier-shock .ss-cyc__p .ss-cyc__c { left: 77%; bottom: 74px; color: var(--tell); font-weight: 600; }
+#supplier-shock .ss-cyc__x { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 9px; }
+#supplier-shock .ss-cyc__x strong { font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.2; color: var(--ink-800); padding-right: 10px; }
+#supplier-shock .ss-cyc__p svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#supplier-shock .ss-cyc__p path { fill: none; stroke: var(--ink-800); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+/* vendor cost, one dollar scale */
+#supplier-shock .ss-usd { display: grid; gap: 14px; }
+#supplier-shock .ss-usd figcaption, #supplier-shock .ss-win figcaption { margin-top: 0; }
+#supplier-shock .ss-usd__h { font-size: 14px; line-height: 1.4; margin-bottom: 5px; }
+#supplier-shock .ss-usd__h b { font-family: var(--mono); font-weight: 400; white-space: nowrap; }
+#supplier-shock .ss-usd__t { position: relative; height: 18px; border-radius: 3px; background: var(--sh-track); }
+#supplier-shock .ss-usd__t i { position: absolute; top: 0; bottom: 0; left: var(--l, 0%); width: var(--v); background: var(--ink-600); }
+#supplier-shock .ss-usd__t i.is-z { background: var(--accent); }
+#supplier-shock .ss-usd__t i.is-up { background: repeating-linear-gradient(135deg, rgba(124,58,237,.36) 0 2px, transparent 2px 8px); }
+/* two exits */
+#supplier-shock .ss-rt { display: grid; gap: 8px; }
+#supplier-shock .ss-rt figcaption { margin-top: 0; }
+#supplier-shock .ss-rt__r { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center; }
+#supplier-shock .ss-rt__n { font-family: var(--serif); font-size: 17.5px; line-height: 1.2; color: var(--ink-800); }
+#supplier-shock .ss-rt__l { position: relative; height: 84px; }
+#supplier-shock .ss-rt__l svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#supplier-shock .ss-rt__l path { fill: none; stroke: var(--accent); stroke-width: 4px; vector-effect: non-scaling-stroke; }
+#supplier-shock .ss-rt__l path.is-br { stroke-dasharray: 7 5; }
+#supplier-shock .ss-rt__l i { position: absolute; top: 41px; width: 16px; height: 16px; margin: 0 0 0 -8px; background: var(--accent); left: var(--l); }
+#supplier-shock .ss-rt__l i.is-a { border-radius: 50%; background: var(--ink-600); margin-left: 0; }
+#supplier-shock .ss-rt__l i.is-z { border-radius: 2px; margin-left: -16px; }
+#supplier-shock .ss-rt__l em { position: absolute; left: var(--l); top: 41px; width: 16px; height: 16px; margin-left: -8px; background: linear-gradient(45deg, transparent 42%, var(--tell) 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, var(--tell) 42% 58%, transparent 58%); }
+#supplier-shock .ss-rt__l span { position: absolute; top: 63px; font-size: 13px; line-height: 1.3; color: var(--ink-600); white-space: nowrap; }
+#supplier-shock .ss-rt__l.is-flat { height: 50px; }
+#supplier-shock .ss-rt__l.is-flat i { top: 6px; }
+#supplier-shock .ss-rt__l.is-flat span { top: 28px; }
+/* code layer */
+#supplier-shock .ss-ly { display: grid; grid-template-columns: 96px 1fr 84px 1fr 104px; grid-template-rows: auto repeat(4, 34px); gap: 8px 0; font-size: 13.5px; line-height: 1.25; margin-top: 8px; }
+#supplier-shock .ss-ly > * { display: grid; place-items: center; text-align: center; }
+#supplier-shock .ss-ly__h { font-size: 13px; color: var(--ink-600); grid-row: 1; }
+#supplier-shock .ss-ly__c { grid-column: 1; border: 1px solid var(--ink-400); border-radius: 4px; background: var(--paper); color: var(--ink-800); }
+#supplier-shock .ss-ly__m { grid-column: 3; grid-row: 2 / 6; background: var(--accent-deep); color: #fff; font-weight: 600; border-radius: 4px; }
+#supplier-shock .ss-ly__w { height: 0; align-self: center; border-top: 3px solid var(--accent); }
+#supplier-shock .ss-ly__w.is-old { border-top: 3px dashed var(--ink-400); }
+#supplier-shock .ss-ly__d { grid-column: 5; grid-row: 2 / 5; border: 2px solid var(--accent); background: rgba(124,58,237,.08); border-radius: 4px; color: var(--ink-800); font-weight: 600; }
+#supplier-shock .ss-ly__o { grid-column: 5; grid-row: 5; border: 2px dashed var(--ink-400); border-radius: 4px; color: var(--ink-600); }
+/* notice gap */
+#supplier-shock .ss-gap { position: relative; height: 200px; display: grid; grid-template-columns: repeat(8, 1fr); margin-top: 26px; }
+#supplier-shock .ss-gap::after { content: ""; position: absolute; left: 0; right: 0; top: calc(56% - 1px); border-top: 2px solid var(--ink-900); }
+#supplier-shock .ss-gap i { position: relative; }
+#supplier-shock .ss-gap i::before { content: ""; position: absolute; left: 18%; right: 18%; height: var(--v); background: var(--accent); top: 56%; min-height: 5px; border-radius: 0 0 3px 3px; }
+#supplier-shock .ss-gap i.is-up::before { top: auto; bottom: 44%; border-radius: 3px 3px 0 0; background: repeating-linear-gradient(135deg, var(--tell) 0 4px, transparent 4px 8px); outline: 1.5px solid var(--tell); outline-offset: -1.5px; }
+#supplier-shock .ss-gap span { position: absolute; font-size: 13.5px; line-height: 1.35; color: var(--ink-800); }
+#supplier-shock .ss-gap .is-q { left: 0; top: -26px; font-size: 13px; color: var(--ink-400); }
+#supplier-shock .ss-gap .is-t { left: 40%; top: 14%; font-weight: 600; color: var(--tell); }
+#supplier-shock .ss-gap .is-0 { right: 0; bottom: calc(44% + 5px); font-size: 13px; color: var(--ink-400); }
+#supplier-shock .ss-gap__s { margin-left: 37.5%; border: solid var(--ink-600); border-width: 0 1.5px 1.5px; height: 9px; }
+#supplier-shock .ss-gap__sl { margin: 5px 0 0 37.5%; text-align: center; font-size: 13.5px; font-weight: 600; color: var(--ink-800); }
+#supplier-shock .ss-floor .ss-race__r { grid-template-columns: 128px 1fr; }
+#supplier-shock .ss-floor .ss-race__t { background: none; height: 18px; }
+#supplier-shock .ss-tall { align-items: start; }
+#supplier-shock .ss-nw { white-space: nowrap; }
+#supplier-shock .fw-group > .ps-inner > .ps-h2 { text-wrap: balance; }
+@media (max-width: 680px) {
+#supplier-shock .ss-legend .ss-phone { display: block; }
+#supplier-shock .ss-ly { grid-template-columns: 72px 1fr 62px 1fr 92px; }
+#supplier-shock .ss-rt__r { grid-template-columns: 1fr; gap: 2px; }
+#supplier-shock .ss-clock.fw-table--stack tbody tr > th:first-child { width: auto; font-size: 20px; padding: 0 0 10px; }
+#supplier-shock .ss-clock.fw-table--stack tbody tr > td { padding: 0 0 14px; }
+#supplier-shock .ss-clock.fw-table--stack tbody tr:last-child { padding-bottom: 0; }
+#supplier-shock .ss-cyc__z.is-open { padding: 9px 4px 0 8px; font-size: 13px; }
+#supplier-shock .ss-cyc__x strong { font-size: 16px; }
+#supplier-shock .ss-duo { column-gap: 18px; }
+#supplier-shock .ss-cyc__p .ss-cyc__c { bottom: 86px; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#supplier-shock-notice" data-target="Read the clock"><span class="ps-rail__label">Read the clock</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#supplier-shock-exposed" data-target="Find the supplier that can stop you"><span class="ps-rail__label">Find the supplier that can stop you</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#supplier-shock-value" data-target="Decide what a way out is worth"><span class="ps-rail__label">Decide what a way out is worth</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#supplier-shock-leave" data-target="Negotiate and leave"><span class="ps-rail__label">Negotiate and leave</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#supplier-shock-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#supplier-shock-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#supplier-shock-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="supplier-shock">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#build">Build, run and connect</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Supplier shocks and lock-in</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> An email arrives: a supplier raises its price, or switches off something your product needs. This page helps you see how much time you have, what leaving would cost you (your lock-in), and how to leave safely.</p></div>
+  <p class="fw-start"><b>Start here:</b> List the suppliers your product cannot run without. Find the notice each owes you before a price rise, a retired (switched-off) feature or contract end (first card).</p></div>
+  <ol class="fw-path" role="list" data-viz aria-label="The parts of this page, in order"><li><a href="#supplier-shock-notice"><b>Read the clock</b><span>how much time you have</span></a></li><li><a href="#supplier-shock-exposed"><b>Find the supplier that can stop you</b><span>which one to plan for first</span></a></li><li><a href="#supplier-shock-value"><b>Decide what a way out is worth</b><span>the cost of lock-in</span></a></li><li><a href="#supplier-shock-leave"><b>Negotiate and leave</b><span>a better deal or an exit</span></a></li><li><a href="#supplier-shock-measure"><b>Measure it</b><span>if you can leave in time</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#supplier-shock-notice">How much notice do we get?</a></li><li><a href="#supplier-shock-exposed">Which supplier can stop us?</a></li><li><a href="#supplier-shock-worth">Is lock-in worth avoiding?</a></li><li><a href="#supplier-shock-price">Price went up: stay or leave?</a></li><li><a href="#supplier-shock-exit">How to leave safely?</a></li><li><a href="#supplier-shock-gap">Can we leave in time?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="supplier-shock-notice" data-screen-label="Read the clock"><div class="ps-inner">
+  <h2 class="ps-h2">Read the clock</h2>
+  <p class="fw-why">The clock is the notice a supplier owes you: the time you have to react.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="Notice floors by clause">
+      <h3 class="fw-card__name">Notice floors by clause</h3>
+      <p class="fw-src">standard terms and model-retirement pages, read December 2026</p>
+      <p class="fw-plain">Each clause (contract rule) has its own floor: the least notice promised.</p>
+      <p>AWS (Amazon) and Google Cloud give <b>12 months before a material (important) feature goes</b>; <b>nobody here promises over 30 days on price</b>. Fix price in your signed order; keep previews (test versions) out of critical&nbsp;parts.</p>
+      <div class="ss-key ss-legend" data-viz aria-hidden="true"><span><i class="is-tell"></i>30 days or sooner</span><span><i></i>over 30 days</span><span class="ss-phone">bars: 0 to 12 months</span></div>
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack ss-clock" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Supplier</th><th scope="col" role="columnheader">Price rise<span class="ss-ax" data-viz aria-hidden="true"><i>0</i><i>6</i><i>12 months</i></span></th><th scope="col" role="columnheader">Feature or model retired<span class="ss-ax" data-viz aria-hidden="true"><i>0</i><i>6</i><i>12 months</i></span></th><th scope="col" role="columnheader">Contract ended without cause<span class="ss-ax" data-viz aria-hidden="true"><i>0</i><i>6</i><i>12 months</i></span></th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://aws.amazon.com/agreement/" target="_blank" rel="noopener">AWS</a></th><td role="cell" data-th="Price rise"><span class="ss-n"><span class="n">30 days</span><i class="ss-b is-s" style="--v:8.2%" data-viz aria-hidden="true"></i></span></td><td role="cell" data-th="Feature or model retired"><span class="ss-n"><span class="n">12 months</span><i class="ss-b" style="--v:100%" data-viz aria-hidden="true"></i></span><span class="ss-n"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html" target="_blank" rel="noopener">most AI models (Bedrock)</a> <span class="n">6 months</span><i class="ss-b" style="--v:50%" data-viz aria-hidden="true"></i></span><span class="ss-n">others <span class="n">45 days</span><i class="ss-b" style="--v:12.3%" data-viz aria-hidden="true"></i></span><span class="ss-n">worse service promise <span class="ss-nw">(SLA)</span> <span class="n">90 days</span><i class="ss-b" style="--v:24.7%" data-viz aria-hidden="true"></i></span></td><td role="cell" data-th="Contract ended without cause"><span class="ss-n"><span class="n">30 days</span><i class="ss-b is-s" style="--v:8.2%" data-viz aria-hidden="true"></i></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://cloud.google.com/terms" target="_blank" rel="noopener">Google Cloud Platform</a></th><td role="cell" data-th="Price rise"><span class="ss-n"><span class="n">“at any time”</span> unless agreed otherwise<i class="ss-b is-0" style="--v:0%" data-viz aria-hidden="true"></i></span></td><td role="cell" data-th="Feature or model retired"><span class="ss-n"><span class="n">12 months</span>, also API changes that break your code<i class="ss-b" style="--v:100%" data-viz aria-hidden="true"></i></span><span class="ss-n"><a href="https://docs.cloud.google.com/gemini/platform/models/model-versions" target="_blank" rel="noopener">some models</a> <span class="n">45 days</span><i class="ss-b" style="--v:12.3%" data-viz aria-hidden="true"></i></span></td><td role="cell" data-th="Contract ended without cause"><span class="ss-n"><span class="n">30 days</span><i class="ss-b is-s" style="--v:8.2%" data-viz aria-hidden="true"></i></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://aistudio.google.com/docs/terms" target="_blank" rel="noopener">Gemini API</a> (Google’s AI models)</th><td role="cell" data-th="Price rise"><span class="ss-n"><span class="n">30 days</span> by default<i class="ss-b is-s" style="--v:8.2%" data-viz aria-hidden="true"></i></span></td><td role="cell" data-th="Feature or model retired"><span class="ss-n"><a href="https://aistudio.google.com/docs/deprecations" target="_blank" rel="noopener">stable models</a> <span class="n">“advance notice”</span>, no minimum<i class="ss-b is-0" style="--v:0%" data-viz aria-hidden="true"></i></span><span class="ss-n"><a href="https://aistudio.google.com/docs/models#preview" target="_blank" rel="noopener">previews</a> <span class="n">2 weeks</span><i class="ss-b is-s" style="--v:3.8%" data-viz aria-hidden="true"></i></span></td><td role="cell" data-th="Contract ended without cause"><span class="ss-n"><a href="https://developers.google.com/terms" target="_blank" rel="noopener"><span class="n">“at any time”</span></a><i class="ss-b is-0" style="--v:0%" data-viz aria-hidden="true"></i></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://openai.com/policies/services-agreement/" target="_blank" rel="noopener">OpenAI API</a></th><td role="cell" data-th="Price rise"><span class="ss-n"><span class="n">14 days</span><i class="ss-b is-s" style="--v:3.8%" data-viz aria-hidden="true"></i></span></td><td role="cell" data-th="Feature or model retired"><span class="ss-n"><a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">general models</a> <span class="n">6 months</span><i class="ss-b" style="--v:50%" data-viz aria-hidden="true"></i></span><span class="ss-n">specialized or image <span class="n">3 months</span><i class="ss-b" style="--v:25%" data-viz aria-hidden="true"></i></span><span class="ss-n">previews <span class="n">“such as 2 weeks”</span><i class="ss-b is-s" style="--v:3.8%" data-viz aria-hidden="true"></i></span></td><td role="cell" data-th="Contract ended without cause"><span class="ss-n">none stated</span><span class="ss-n">order not renewed <span class="n">30 days</span><i class="ss-b is-s" style="--v:8.2%" data-viz aria-hidden="true"></i></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://www.anthropic.com/legal/commercial-terms" target="_blank" rel="noopener">Anthropic API</a></th><td role="cell" data-th="Price rise"><span class="ss-n"><span class="n">30 days</span>, arguably sooner on notice<i class="ss-b is-s" style="--v:8.2%" data-viz aria-hidden="true"></i></span></td><td role="cell" data-th="Feature or model retired"><span class="ss-n"><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">public models</a> <span class="n">60 days</span><i class="ss-b" style="--v:16.4%" data-viz aria-hidden="true"></i></span></td><td role="cell" data-th="Contract ended without cause"><span class="ss-n"><span class="n">30 days</span><i class="ss-b is-s" style="--v:8.2%" data-viz aria-hidden="true"></i></span></td></tr>
+        </tbody></table></div>
+      <p class="fw-limit"><span>Law, intellectual property claims, emergencies or safety can shorten retirement clocks. Google Cloud owes no notice for a similar replacement, or to avoid substantial economic burden. Clouds reselling a model can set other dates.</span></p>
+    </article>
+    <article class="fw-card" data-entry="EU platform notice rights">
+      <h3 class="fw-card__name">EU platform notice rights</h3>
+      <p class="fw-src"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32019R1150" target="_blank" rel="noopener">Regulation (EU) 2019/1150, Articles 3–4</a>, <a href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32019R1150" target="_blank" rel="noopener">in force December 2026</a></p>
+      <div class="fw-cols">
+        <div>
+          <p>App stores and marketplaces owe EU businesses selling to EU consumers <b>at least 15 days’ notice of changed terms</b>, and <b>30 days with reasons</b> before they end the whole service.</p>
+          <p>A change that breaks the notice rule is void, but <b>if you submit a new app or listing during the notice, you usually give it up</b>.</p>
+          <p><b>Ask a lawyer:</b> is this supplier an <span class="ss-nw">“online intermediation service”?</span> Do we hold back submissions?</p>
+        </div>
+        <figure class="fw-fig ss-win" data-viz role="img" aria-label="Notice windows on one scale of days: 15 days for changed terms, 30 days before the end of the whole service. A new app or listing submitted during the first window usually gives up the rest of the notice.">
+          <div><div class="ss-win__h"><span>changed terms</span></div><div class="ss-win__t"><b>15 days</b><i style="--v:20%;border-radius:0"></i><i class="is-void" style="--l:20%;--v:30%"></i><em></em></div><p class="ss-win__m">a new app or listing usually gives up the notice</p></div>
+          <div><div class="ss-win__h"><span>end the whole service, with reasons</span></div><div class="ss-win__t"><i style="--v:100%"></i><b class="is-in">30 days</b></div></div>
+          <figcaption>Bars: days of notice. Diamond: schematic.</figcaption>
+        </figure>
+      </div>
+      <p class="fw-limit"><span>Exceptions exist. Pending reform: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0837" target="_blank" rel="noopener">the European Commission (2025)</a> would drop the 15-day rule and, by end-2032, the 30-day rule; <a href="https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf" target="_blank" rel="noopener">the Council (October 2026)</a> would keep both.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="supplier-shock-exposed" data-screen-label="Find the supplier that can stop you"><div class="ps-inner">
+  <h2 class="ps-h2">Find the supplier that can stop you</h2>
+  <p class="fw-why">Which supplier’s failure would stop your product? Plan for that one first; it may not be your biggest bill.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-two" data-entry="Time to recover against time to survive">
+      <h3 class="fw-card__name">Time to recover against time to survive</h3>
+      <p class="fw-src"><a href="https://hbr.org/2014/01/from-superstorms-to-factory-fires-managing-unpredictable-supply-chain-disruptions" target="_blank" rel="noopener">Simchi-Levi et al., 2012–14</a>; <a href="https://pdfs.semanticscholar.org/4318/e42dbd16217cdefbf6d1bd647defe0ef1de4.pdf" target="_blank" rel="noopener">MIT–Ford study, 2015</a>; recovery measure older</p>
+      <p>For each supplier, compare its time to full recovery after a failure with how long you run without loss. <b>If recovery takes longer, you are exposed.</b></p>
+      <p class="fw-plain">Example (ours): it needs 10 days to recover, you survive 4: exposed for 6 days.</p>
+      <figure class="fw-fig ss-race" data-viz role="img" aria-label="Schematic, two suppliers. In the first, the time to recover runs past the time you survive: exposed. In the second, you survive for longer than the supplier takes to recover, also with a margin.">
+        <div><p class="ss-race__h">Exposed</p><div class="ss-race__g"><div class="ss-race__r"><span>survive</span><span class="ss-race__t"><i style="--v:32%"></i></span></div><div class="ss-race__r"><span>recover</span><span class="ss-race__t"><i class="is-need" style="--v:32%"></i><i class="is-gap" style="--l:32%;--v:48%"></i><i class="is-marg" style="--l:80%;--v:14%"></i><u style="--l:32%"></u></span></div></div></div>
+        <div><p class="ss-race__h">Not exposed</p><div class="ss-race__g"><div class="ss-race__r"><span>survive</span><span class="ss-race__t"><i style="--v:84%"></i></span></div><div class="ss-race__r"><span>recover</span><span class="ss-race__t"><i class="is-need" style="--v:44%"></i><i class="is-marg" style="--l:44%;--v:14%"></i></span></div></div></div>
+        <div class="ss-key"><span><i class="is-gap"></i>loss</span><span><i class="is-marg"></i>margin</span><span class="is-note">schematic</span></div>
+      </figure>
+        <p><b>Measure survival first;</b> if it is short, ask the supplier for its recovery time; failure odds can wait.</p>
+        <p>In Ford’s North American supply model, 408 of 4,534 sites (supplier and Ford locations) had a very high impact on lost sales if they failed, and <b>lost profit was not linked to spend</b>.</p>
+        <div class="ss-share" data-viz aria-hidden="true"><span class="ss-share__t"><i style="--v:9%"></i></span><div class="ss-share__l"><span><b>408</b> very high impact</span><span><b>4,534</b> sites</span></div></div>
+      <p class="fw-limit"><span>One carmaker; suppliers can underestimate recovery, so add a margin: ask how long their last real failure lasted and plan with the longer time (<span class="fw-ours">our view</span>).</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Kraljic matrix">
+      <h3 class="fw-card__name">Kraljic matrix</h3>
+      <p class="fw-src"><a href="https://hbr.org/1983/09/purchasing-must-become-supply-management" target="_blank" rel="noopener">Peter Kraljic, Harvard Business Review, 1983</a></p>
+      <p>Sort purchases by <b>profit impact</b> (effect on your profit) and <b>supply risk</b> (how hard to replace) to pick a plan.</p>
+      <div class="ss-kr"><span class="ss-kr__y" data-viz>high profit impact</span><div class="ss-kr__c"><p class="ss-kr__n">Leverage <span>(impact only)</span></p><p>Full buying power.</p></div><div class="ss-kr__c is-hot"><p class="ss-kr__n">Strategic <span>(both high)</span></p><p>Long-term relationship, contingency plan.</p></div><span class="ss-kr__y" data-viz>low profit impact</span><div class="ss-kr__c"><p class="ss-kr__n">Noncritical <span>(neither)</span></p><p>Standardize.</p></div><div class="ss-kr__c is-risk"><p class="ss-kr__n">Bottleneck <span>(risk only)</span></p><p>Guaranteed volume, backup plan.</p></div><div class="ss-kr__x" data-viz aria-hidden="true"><span>low</span><span>supply risk</span><span>high</span></div></div>
+      <p class="fw-limit"><span>Purchases change boxes; re-sort regularly.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="supplier-shock-value" data-screen-label="Decide what a way out is worth"><div class="ps-inner">
+  <h2 class="ps-h2">Decide what a way out is worth</h2>
+  <p class="fw-why">A way out lets you leave, for example a second supplier. Compare its price with the cost of lock-in.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" id="supplier-shock-worth" data-entry="Switching liability">
+      <h3 class="fw-card__name">Switching liability</h3>
+      <p class="fw-src"><a href="https://martinfowler.com/articles/oss-lockin.html" target="_blank" rel="noopener">Gregor Hohpe, 2019</a></p>
+      <p class="fw-plain">Puts a price on lock-in:</p>
+      <p class="fw-formula">switching cost × switch likelihood.</p>
+      <p class="ss-lead">His example: <b class="ss-nw">$50,000 × 5% = $2,500</b> <span class="ss-nw">expected saving;</span> do not pay more than that to remove it.</p>
+      <div class="ss-duo">
+        <div class="ss-key" data-viz aria-hidden="true"><span><i class="is-gap"></i>switching cost × likelihood</span></div>
+        <div>
+          <div data-viz role="img" aria-label="His example, to scale: a strip $50,000 high and 5% wide. Its area is $2,500."><div class="ss-duo__y">cost $50,000</div><div class="ss-duo__p"><i style="--v:5%;--h:100%"></i><span>$2,500</span></div><div class="ss-duo__x"><span>5%</span><span>likelihood</span><span>100%</span></div></div>
+          <p>High cost, low likelihood: <b>keep the switch small</b> (few parts of your product touch the supplier), <b>reserve budget or accept the risk</b>.</p>
+        </div>
+        <div>
+          <div data-viz role="img" aria-label="Schematic: with a high cost and a high likelihood the area is large."><div class="ss-duo__y">cost (schematic)</div><div class="ss-duo__p"><i style="--v:84%;--h:90%"></i></div><div class="ss-duo__x"><span>0%</span><span>likelihood</span><span>100%</span></div></div>
+          <p><b>Both high: fix.</b></p>
+        </div>
+      </div>
+      <p class="fw-limit"><span>Likelihood is a guess; after notice, switch time matters more (<span class="fw-ours">our view</span>).</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Bargain-then-ripoff">
+      <h3 class="fw-card__name">Bargain-then-ripoff</h3>
+      <p class="fw-src"><a href="https://www.nuff.ox.ac.uk/users/klemperer/Farrell_KlempererWP.pdf" target="_blank" rel="noopener">Farrell &amp; Klemperer, survey, 2007</a></p>
+      <p>A supplier that promises no future price can start with a discount, then <b>charge locked-in buyers up to the rival’s cost + switching cost</b>; above that, leaving is cheaper.</p>
+      <p class="fw-plain">Example (ours), over one year: rival’s cost $100 + one-time switching cost $30: your supplier can charge up to $130 in that year.</p>
+      <figure class="fw-fig" data-viz role="img" aria-label="Schematic price over time. At the start the price sits at a discount, under the rival’s cost. Once the buyer is locked in, it goes up to the rival’s cost plus the switching cost.">
+        <div class="ss-bar"><i class="ss-bar__band"></i><i class="ss-bar__h" style="top:20%"></i><i class="ss-bar__h" style="top:62%"></i><i class="ss-bar__p1"></i><i class="ss-bar__pv"></i><i class="ss-bar__p2"></i><span class="is-q">price</span><span class="is-c">rival’s cost + switching cost</span><span class="is-r">rival’s cost</span><span class="is-s"><b>switching cost</b></span><span class="is-d"><b>discount</b></span></div>
+        <div class="ss-bar__x"><span>start</span><span>locked-in</span></div>
+        <figcaption>Schematic</figcaption>
+      </figure>
+      <p>With negotiated prices, <b>a switch can pay without a saving</b> if it creates a second supplier.</p>
+      <p>A contract that fixes price but not quality may be worse than none (Farrell &amp; Shapiro, 1989, cited there); so <b>fix usage limits and support too</b> (<span class="fw-ours">our view</span>).</p>
+      <p class="fw-limit"><span>Theory, not a measured markup.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Platform distribution cycle">
+      <h3 class="fw-card__name">Platform distribution cycle</h3>
+      <p class="fw-src"><a href="https://blog.brianbalfour.com/p/the-next-great-distribution-shift" target="_blank" rel="noopener">Brian Balfour, 2025</a></p>
+      <p class="fw-plain">A platform that sends you users is a supplier too.</p>
+      <p>It finds its moat (edge over rivals), opens the gates, then closes: copies top apps, takes a share of revenue, cuts organic (free) reach. <b>Use the open phase to build direct user relationships.</b></p>
+      <figure class="ss-cyc" data-viz role="img" aria-label="Schematic of organic reach over the cycle: low while the platform finds its moat, high after it opens the gates, low again when it closes and cuts organic reach. The open phase is the time to build direct user relationships.">
+        <div class="ss-cyc__p"><div></div><div class="ss-cyc__z is-open"><b>build direct user relationships</b></div><div></div><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 88 C50 88 78 87 100 81 C130 72 148 44 180 44 C216 44 220 91 300 91"/></svg><span class="ss-cyc__q">organic reach</span><span class="ss-cyc__c">cuts organic reach</span><span class="ss-cyc__s">schematic</span></div>
+        <div class="ss-cyc__x"><strong>finds its moat</strong><strong>opens the gates</strong><strong>closes</strong></div>
+      </figure>
+      <p class="fw-limit"><span>A few platforms, not a rule; the time from open to closed is unpredictable but getting shorter: Google took about 20 years, Apple 4 (Balfour). (→&nbsp;<a class="fw-ref" href="../../pro/strategy/index.html#networks">Strategy PRO guide: platform envelopment</a>)</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="supplier-shock-leave" data-screen-label="Negotiate and leave"><div class="ps-inner">
+  <h2 class="ps-h2">Negotiate and leave</h2>
+  <p class="fw-why">After a price rise, ask for a better deal or leave. Both take time: prepare early.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="supplier-shock-price" data-entry="BATNA">
+      <h3 class="fw-card__name">BATNA</h3>
+      <p class="fw-src"><a href="https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/" target="_blank" rel="noopener">Fisher &amp; Ury, <cite>Getting to Yes</cite></a>, <a href="https://en.wikipedia.org/wiki/Getting_to_Yes" target="_blank" rel="noopener">1981</a></p>
+      <p class="ss-lead is-wide">Your plan if talks fail: the best alternative to a negotiated agreement. <b>Judge offers against it, not last year’s invoice.</b></p>
+      <div class="fw-cols">
+        <div>
+          <p><b>Running the service in-house wins if infrastructure + team cost &lt; vendor cost</b>; usually considered above <span class="ss-nw">$2–5M</span> a year (rule of thumb, monitoring tools, <a href="https://newsletter.pragmaticengineer.com/p/the-scoop-47" target="_blank" rel="noopener">Orosz, 2023</a>).</p>
+          <p>Coinbase, billed <b>$65M</b> for 2021 by its monitoring supplier Datadog, ran its own tools in parallel, then <b>stayed for a deal</b> it “could not refuse”.</p>
+        </div>
+        <figure class="fw-fig ss-usd" data-viz role="img" aria-label="Vendor cost a year on one scale: in-house is usually considered above $2–5M; Coinbase was billed $65M for 2021.">
+          <div><div class="ss-usd__h">in-house usually considered above <b>$2–5M</b></div><div class="ss-usd__t"><i class="is-z" style="--l:3.1%;--v:4.6%"></i><i class="is-up" style="--l:7.7%;--v:92.3%"></i></div></div>
+          <div><div class="ss-usd__h">Coinbase, 2021: <b>$65M</b></div><div class="ss-usd__t"><i style="--v:100%"></i></div></div>
+          <figcaption>Vendor cost a year</figcaption>
+        </figure>
+      </div>
+      <p class="fw-limit"><span>One reported case; Datadog’s CEO ties the deal to the customer’s lower revenue.</span></p>
+    </article>
+    <article class="fw-card" id="supplier-shock-exit" data-entry="Stressed and planned exit">
+      <h3 class="fw-card__name">Stressed and planned exit</h3>
+      <p class="fw-src">UK regulator PRA, <a href="https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2024/ss221-november-2024-update.pdf" target="_blank" rel="noopener">SS2/21, 2021</a>, <a href="https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/supervisory-statement/2026/ss221-march-2026-update.pdf" target="_blank" rel="noopener">revised from March 2027</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2554" target="_blank" rel="noopener">EU Digital Operational Resilience Act (DORA), Article 28</a>, since 2025; not the DORA delivery metrics</p>
+      <div class="fw-cols ss-tall">
+        <div>
+          <p>For each supplier behind a critical function, <b>plan one exit for its failure (stressed) and one by choice (planned)</b>. Each names destination, cost, time, test and the KPI (tracked number) that triggers the exit; the failure plan adds a <b>temporary bridge</b>.</p>
+          <p class="fw-plain">Example (ours): if 1% of emails fail, move to supplier B in 10 days for $5,000; test this yearly.</p>
+          <figure class="fw-fig ss-rt" data-viz role="img" aria-label="Schematic of two exits from a supplier to a destination. After its failure the way is broken and a temporary bridge carries you over. By choice the way is direct.">
+            <div class="ss-rt__r"><span class="ss-rt__n">exit for its failure</span><div class="ss-rt__l"><svg viewBox="0 0 100 86" preserveAspectRatio="none" aria-hidden="true"><path d="M2 49H22M60 49H99"/><path class="is-br" d="M22 49C30 4 52 4 60 49"/></svg><i class="is-a" style="--l:0%"></i><em style="--l:25%"></em><i class="is-z" style="--l:100%"></i><span style="left:41%;transform:translateX(-50%)">temporary bridge</span><span style="left:0">supplier</span><span style="right:0">destination</span></div></div>
+            <div class="ss-rt__r"><span class="ss-rt__n">exit by choice</span><div class="ss-rt__l is-flat"><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14H99"/></svg><i class="is-a" style="--l:0%"></i><i class="is-z" style="--l:100%"></i><span style="left:0">supplier</span><span style="right:0">destination</span></div></div>
+            <figcaption>Schematic</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p>To leave, <b>put a code layer in front of the supplier, then switch your code by section</b> (<a href="https://martinfowler.com/bliki/BranchByAbstraction.html" target="_blank" rel="noopener">Branch by Abstraction</a>, named by <a href="https://trunkbaseddevelopment.com/branch-by-abstraction/" target="_blank" rel="noopener">Stacy Curl</a>).</p>
+          <figure class="fw-fig" data-viz role="img" aria-label="Schematic: four sections of your code go through one code layer. Three sections are switched to the destination, one still goes to the supplier.">
+            <div class="ss-ly"><span class="ss-ly__h" style="grid-column:1">your code</span><span class="ss-ly__c" style="grid-row:2">section</span><span class="ss-ly__w" style="grid-column:2;grid-row:2"></span><span class="ss-ly__w" style="grid-column:4;grid-row:2"></span><span class="ss-ly__c" style="grid-row:3">section</span><span class="ss-ly__w" style="grid-column:2;grid-row:3"></span><span class="ss-ly__w" style="grid-column:4;grid-row:3"></span><span class="ss-ly__c" style="grid-row:4">section</span><span class="ss-ly__w" style="grid-column:2;grid-row:4"></span><span class="ss-ly__w" style="grid-column:4;grid-row:4"></span><span class="ss-ly__c" style="grid-row:5">section</span><span class="ss-ly__w is-old" style="grid-column:2;grid-row:5"></span><span class="ss-ly__w is-old" style="grid-column:4;grid-row:5"></span><span class="ss-ly__m">code layer</span><span class="ss-ly__d">destination</span><span class="ss-ly__o">supplier</span></div>
+            <figcaption>Schematic</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="fw-limit"><span>Written for UK banks, insurers and EU financial firms; elsewhere a template. Not proof of compliance.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="supplier-shock-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">Check this before the next email arrives: could you leave each critical supplier before its notice ends?</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="supplier-shock-gap" data-entry="Notice gap">
+      <h3 class="fw-card__name">Notice gap</h3>
+      <p class="fw-src"><span class="fw-ours">ours</span></p>
+      <div class="fw-cols">
+        <div>
+          <p class="fw-formula">tested switch time − notice floor, per critical supplier and clock (retirement, contract end).</p>
+          <p class="fw-plain">Example (ours): 90 days to switch − 60 days’ notice = 30 days too late.</p>
+          <p><b>Above zero, you leave too late:</b> shorten the switch, negotiate longer notice or build a bridge.</p>
+          <p>Report <b>the share of critical suppliers with every clock at or below zero</b>: those you can leave in time.</p>
+          <p><b>Anthropic’s 60-day floor</b> cannot back a <b>six-month promise</b> to customers (→&nbsp;<a class="fw-ref" href="../../guide/execution/index.html">Execution guide</a>).</p>
+          <figure class="fw-fig ss-race ss-floor" data-viz aria-hidden="true"><div class="ss-race__g"><div class="ss-race__r"><span>60-day floor</span><span class="ss-race__t"><i style="--v:33%"></i></span></div><div class="ss-race__r"><span>six-month promise</span><span class="ss-race__t"><i class="is-need" style="--v:33%"></i><i class="is-gap" style="--l:33%;--v:67%"></i></span></div></div></figure>
+        </div>
+        <figure class="fw-fig" data-viz role="img" aria-label="Schematic, one bar per critical supplier: the largest notice gap of its clocks. Three bars are above zero: you leave too late. Five are at or below zero; their share is the number to report.">
+          <div class="ss-gap"><i class="is-up" style="--v:50%"></i><i class="is-up" style="--v:31%"></i><i class="is-up" style="--v:13%"></i><i style="--v:0%"></i><i style="--v:9%"></i><i style="--v:18%"></i><i style="--v:27%"></i><i style="--v:38%"></i><span class="is-q">notice gap</span><span class="is-t">you leave too late</span><span class="is-0">zero</span></div>
+          <div class="ss-gap__s"></div><p class="ss-gap__sl">the share at or below zero</p>
+          <figcaption>Schematic: one bar per critical supplier, its largest notice gap</figcaption>
+        </figure>
+      </div>
+      <p class="fw-limit"><span>Test with some real traffic after your evals (AI tests) pass (→&nbsp;<a class="fw-ref" href="../../guide/ai-native/index.html">AI-native guide</a>).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="supplier-shock-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Have a second vendor ready for each AI model</p><p>If one vendor fails, Fin (Intercom's AI agent) sends requests to another; if all fail, to a similar model. Some new models have only one vendor, and one fault can still hit several vendors, the article warns.</p><blockquote>“We maintain vendor redundancy for all models. For example, Anthropic models can be served by AWS Bedrock, GCP Vertex, or Anthropic’s own infrastructure”</blockquote><figcaption><b>Ketan Bhatt, author, Fin research blog (Intercom)</b> <a href="https://fin.ai/research/fin-running-a-reliable-service-over-unreliable-parts/" target="_blank" rel="noopener">Fin research blog, August 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Put a price per day on a late exit</p><p>Plan back from the contract end and count data transfer: 37signals expected at least three weeks to move almost six petabytes out of S3 (Amazon's file storage). His figure for one company, if all files are still there.</p><blockquote>“If we don't get this done in time, we'll be paying a cool five thousand dollars a day to continue to use S3”</blockquote><figcaption><b>David Heinemeier Hansson, co-owner and CTO, 37signals</b> <a href="https://world.hey.com/dhh/it-s-five-grand-a-day-to-miss-our-s3-exit-b8293563" target="_blank" rel="noopener">HEY World, March 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">A supplier's generation change can empty the stock you need</p><p>“You” is Oxide's supplier: it moved to a new generation of a small chip in a quiet period, then AI demand drained the old stock. Our advice: ask suppliers early about such changes. One buyer's account.</p><blockquote>“you're not entirely, but largely gonna live on inventory until you are all the way up and operational with that new part.”</blockquote><figcaption><b>Steve Tuck, CEO, Oxide Computer Company</b> <a href="https://oxide-and-friends.transistor.fm/episodes/for-want-of-a-resistor/transcript" target="_blank" rel="noopener">Oxide and Friends, September 2026</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream fw-group" id="supplier-shock-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../buy-partner-merge/index.html"><span>You need another supplier:</span><b><span aria-hidden="true">→ </span>Buy, partner, acquire, merge products.</b></a></li><li><a href="../price-changes/index.html"><span>Your own price must rise:</span><b><span aria-hidden="true">→ </span>Price rises, discounts and billing.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Build, run and connect”</p>
+    <ul class="fw-chips" role="list"><li><a href="../engineering-health/index.html">Debt, bugs, outages and rewrites</a></li><li><a href="../api-internal-data-products/index.html">APIs, internal tools, data products</a></li><li><a href="../ai-design-and-own-use/index.html">AI feature design and own use</a></li><li><a href="../buy-partner-merge/index.html">Buy, partner, acquire, merge products</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: trust</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/trust.md">pro/trust.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"lock-in": ["Being tied to a supplier", "Leaving would cost so much money, time or work that you stay, even when the price rises."], "Notice floors by clause": ["Shortest notice for each event", "One contract can promise 30 days before a price rise and 12 months before a feature goes: two clauses, two floors."], "SLA": ["Service Level Agreement", "The supplier’s promise about how well the service works, for example that it is up 99.9% of the time."], "API": ["Application Programming Interface", "A way for your code to use another company’s service, for example to send a text message."], "intellectual property claims": ["A dispute about who owns an idea", "For example, another company says that the supplier used its patent or its texts without permission."], "online intermediation service": ["A go-between for sellers and buyers", "EU law’s term for a site where businesses offer goods or services to consumers, such as an app store."], "Time to recover against time to survive": ["Two lengths of time", "Recover: how long until the supplier works again. Survive: how long you keep going without it, for example from stock."], "spend": ["What you pay the supplier", "A small bill can still hide a supplier that stops you, like a cheap screw in a car."], "Kraljic matrix": ["Four boxes for what you buy", "Example: only one firm makes the cheap label on your box. Low profit impact, high supply risk: a bottleneck."], "Leverage": ["A strong position to bargain", "Many suppliers can do the job and your order is big, so you can ask for a lower price."], "contingency plan": ["A plan for when things go wrong", "Written before the trouble: who does what, and which supplier takes over."], "Bottleneck": ["Cheap, but hard to get", "Only one maker and no quick replacement, like a rare screw. The work waits when it is missing."], "Switching liability": ["The hidden cost of being tied", "The cost of leaving, counted only in part, because you may never have to leave."], "switching cost": ["What it costs to leave", "New contracts, changed code, moved data, training and days of work, all in money."], "switch likelihood": ["The chance that you must leave", "Your own estimate, from 0% to 100%. For example, you left 1 of 20 suppliers so far: start at 5%."], "expected saving": ["An average over many cases", "A 5% chance of a $50,000 cost happens 1 time in 20, so it counts as $2,500."], "Bargain-then-ripoff": ["Cheap first, expensive later", "The supplier wins you with a low price and raises it once leaving costs you too much."], "rival’s cost": ["What another supplier must at least charge", "It is the best price you can hope for elsewhere. Your supplier can go above it, because leaving costs you too."], "usage limits": ["How much you may use", "For example, 1,000 requests a minute. A supplier can lower the limit while the price stays the same."], "worse than none": ["The price stays, the service does not", "The supplier keeps the price but can still gain by giving worse service. That can hurt you more than a higher price."], "markup": ["The part of a price above cost", "A price of $130 on a cost of $100 has a markup of $30."], "moat": ["A lasting advantage", "Something that rivals cannot easily copy, like water around a castle. For a platform it is often its many users."], "opens the gates": ["Lets other companies in", "Their apps may reach the platform’s users free or cheaply, which makes the platform grow."], "BATNA": ["Best Alternative To a Negotiated Agreement", "What you do if talks fail, for example move to supplier B for $900 a month. Accept only a better offer."], "infrastructure": ["Servers and tools that you pay for", "Example: $1M servers + $2M team = $3M. If the vendor costs $4M, your own service wins."], "PRA": ["Prudential Regulation Authority", "The UK office that supervises banks and insurers. SS2/21 tells them what it expects when they depend on outside suppliers."], "Stressed and planned exit": ["Two ways out", "Stressed: the supplier fails, you leave fast. Planned: you choose when. Written for financial firms; others can copy the idea."], "critical function": ["Work that must not stop", "For a shop, taking payments is critical; the office chat tool is not."], "temporary bridge": ["A stopgap", "It keeps you going until the new supplier works, for example a person who sends the emails by hand."], "code layer": ["One place in your code that talks to the supplier", "All other code asks this place, so a new supplier means one change and not a hundred."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

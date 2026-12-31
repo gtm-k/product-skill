@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price rises, discounts and billing — product-skill</title>
+<meta name="description" content="Your company wants to raise prices, and someone asks how many customers you can lose. This page helps you answer, plan a fair rise, tell customers in time, and stop discounts that undo it.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Price rises, discounts and billing — product-skill">
+<meta property="og:description" content="Your company wants to raise prices, and someone asks how many customers you can lose. This page helps you answer, plan a fair rise, tell customers in time, and stop discounts that undo it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+@media (min-width: 760px) and (max-width: 1039px) { #price-changes .fw-grid > .is-third { grid-column: span 12; } }
+#price-changes .ps-h1 { text-wrap: balance; }
+/* break-even chart */
+#price-changes .pc-be { display: grid; gap: 10px 40px; }
+@media (min-width: 1040px) { #price-changes .pc-be { grid-template-columns: 5fr 7fr; } }
+#price-changes .pc-be > * { min-width: 0; }
+#price-changes .pc-lead { font-family: var(--serif); font-size: 22px; line-height: 1.32; color: var(--ink-800); margin: 4px 0 14px; text-wrap: balance; }
+@media (min-width: 1040px) { #price-changes .pc-lead { font-size: 25px; line-height: 1.3; margin: 18px 0 16px; } }
+#price-changes .pc-be svg { width: 100%; height: auto; }
+#price-changes .pc-svg-s { display: none; }
+#price-changes .pc-be text { font-family: var(--sans); font-size: var(--fs); fill: var(--ink-600); }
+#price-changes .pc-be .s { fill: var(--ink-800); font-weight: 600; }
+#price-changes .pc-be .a { fill: var(--accent-deep); font-weight: 600; }
+#price-changes .pc-be .b { fill: var(--tell); font-weight: 600; }
+#price-changes .pc-be .v { font-size: calc(var(--fs) * 1.16); }
+#price-changes .pc-be .bg { paint-order: stroke; stroke: var(--cream-card); stroke-width: 7px; stroke-linejoin: round; }
+#price-changes .pc-be .q { fill: var(--ink-400); }
+#price-changes .pc-be .no { stroke: none; }
+#price-changes .pc-be .ok { fill: rgba(124,58,237,.1); }
+#price-changes .pc-be .h { stroke: rgba(168,68,44,.34); stroke-width: 2.4; }
+#price-changes .pc-be .ax { stroke: var(--ink-800); stroke-width: 1.5; }
+#price-changes .pc-be .ld { fill: none; stroke: var(--ink-400); stroke-width: 1.3; stroke-dasharray: 4 4; }
+#price-changes .pc-be .cv { fill: none; stroke-width: 3; stroke-linecap: round; }
+#price-changes .pc-be .cv-a { stroke: var(--accent); }
+#price-changes .pc-be .cv-b { stroke: var(--tell); stroke-dasharray: 9 6; }
+#price-changes .pc-be .pt-a { fill: var(--accent); stroke: var(--cream-card); stroke-width: 2; }
+#price-changes .pc-be .pt-b { fill: var(--tell); stroke: var(--cream-card); stroke-width: 2; }
+#price-changes .pc-lines span { display: block; }
+#price-changes .pc-lines span + span { margin-top: 4px; }
+/* small bars without a track */
+#price-changes .pc-notrack .ps-bars__track { background: none; }
+#price-changes .pc-yours { border: 1.5px dashed var(--ink-400); }
+#price-changes .pc-uplift .ps-bars__row { grid-template-columns: 84px 1fr auto; }
+#price-changes .pc-uplift .ps-bars__v { min-width: 5ch; }
+#price-changes .pc-ord .ps-bars__row { grid-template-columns: 56px 1fr auto; }
+#price-changes .pc-ord .ps-bars__v { min-width: 11ch; }
+/* achieved as a part of announced */
+#price-changes .pc-two.pc-real { gap: 10px 34px; }
+#price-changes .pc-ratio { margin: 4px 0 14px; font-size: 13.5px; line-height: 1.35; }
+#price-changes .pc-ratio__a { display: flex; align-items: center; gap: 10px; height: 18px; margin-bottom: 5px; border: 1.5px solid var(--ink-400); border-width: 0 1.5px; color: var(--ink-800); }
+#price-changes .pc-ratio__a::before, #price-changes .pc-ratio__a::after { content: ""; flex: 1; border-top: 1.5px solid var(--ink-400); }
+#price-changes .pc-ratio__t { height: 34px; border-radius: 4px; overflow: hidden; background: repeating-linear-gradient(135deg, rgba(26,23,18,.13) 0 2px, transparent 2px 8px); border: 1px solid var(--hair); }
+#price-changes .pc-ratio__t i { display: grid; place-items: center; box-sizing: border-box; width: 50%; height: 100%; font-style: normal; font-weight: 600; color: #fff; background: var(--accent-deep); }
+/* acceptable from the left, unfair from the right */
+#price-changes .pc-fair p { margin: 0 0 6px; }
+#price-changes .pc-fair__t + p { margin-top: 26px; }
+@media (min-width: 860px) { #price-changes .pc-fair > .pc-fair__t { height: 28px; } }
+#price-changes .pc-fair__x { display: flex; justify-content: space-between; margin-top: 5px; font-size: 13px; line-height: 1.4; color: var(--ink-400); }
+#price-changes .pc-fair__l { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+#price-changes .pc-fair__l b { font-weight: 600; white-space: nowrap; }
+#price-changes .pc-fair__t { display: flex; height: 22px; border-radius: 4px; background: var(--sh-track); overflow: hidden; }
+#price-changes .pc-fair__t i { width: var(--v); background: var(--accent); }
+#price-changes .pc-fair__t i.is-un { margin-left: auto; background: repeating-linear-gradient(135deg, var(--tell) 0 4px, rgba(168,68,44,.5) 4px 8px); }
+/* the same 200 dollars, below and above the list price */
+#price-changes .pc-car { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; margin: 4px 0 14px; font-size: 14px; line-height: 1.4; }
+#price-changes .pc-car__s { position: relative; height: 92px; }
+#price-changes .pc-car::before { content: ""; position: absolute; left: 0; right: 0; top: 45px; border-top: 2px dashed var(--ink-400); }
+#price-changes .pc-car__s em { position: absolute; right: 0; top: calc(50% + 4px); font-style: normal; font-size: 13px; color: var(--ink-400); }
+#price-changes .pc-car__s i { position: absolute; left: 12px; width: 14px; height: 40px; background: var(--accent); clip-path: polygon(50% 0, 100% 14px, 68% 14px, 68% 100%, 32% 100%, 32% 14px, 0 14px); }
+#price-changes .pc-car__s.is-under i { top: 50%; }
+#price-changes .pc-car__s.is-over i { bottom: 50%; background: var(--tell); }
+#price-changes .pc-car__s span { position: absolute; left: 34px; white-space: nowrap; font-size: 13.5px; color: var(--ink-800); }
+#price-changes .pc-car__s.is-under span { top: calc(50% + 16px); }
+#price-changes .pc-car__s.is-over span { bottom: calc(50% + 14px); }
+#price-changes .fw-card p.pc-small { font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#price-changes .fw-card p.pc-do { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin: 6px 0 18px; font-family: var(--serif); font-size: 19px; line-height: 1.35; color: var(--ink-800); }
+/* store rules */
+#price-changes .pc-table td, #price-changes .pc-table tbody th { padding: 18px 26px 18px 0; }
+#price-changes .pc-table tr > :last-child { padding-right: 0; }
+#price-changes .pc-table tbody th { font-size: 19px; }
+#price-changes .pc-table td p { font-size: 14.5px; line-height: 1.5; margin: 0; }
+#price-changes .pc-table td p + p, #price-changes .pc-table td ul + p { margin-top: 7px; }
+#price-changes .pc-table p + ul { margin-top: 3px; }
+#price-changes .pc-table ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#price-changes .pc-table ul li { position: relative; padding-left: 16px; }
+#price-changes .pc-table ul li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+#price-changes .pc-warn::before { content: "\26A0"; content: "\26A0" / "Limit:"; color: var(--tell); font-size: 15px; }
+#price-changes .pc-table .pc-out { background: var(--paper); border: 1px solid var(--hair); border-left: 3px solid var(--sh-yes); border-radius: 0 4px 4px 0; padding: 8px 12px; }
+#price-changes .pc-table .pc-out.is-lost { border-left: 7px double var(--tell); }
+/* notice on one scale of days */
+#price-changes .pc-days { margin: 14px 0 22px; font-size: 13.5px; line-height: 1.35; }
+#price-changes .pc-days__r { display: grid; grid-template-columns: 190px 1fr; gap: 0 20px; align-items: end; }
+#price-changes .pc-days__n { color: var(--ink-800); padding-bottom: 7px; }
+#price-changes .pc-days__t { position: relative; height: 54px; background: linear-gradient(var(--hair), var(--hair)) 50% 0 / 1px 100% no-repeat; border-left: 1px solid var(--hair); border-right: 2px solid var(--ink-800); }
+#price-changes .pc-days__t::after { content: ""; position: absolute; right: 0; left: var(--l); bottom: 13px; height: 4px; background: var(--ln, #cbbdeb); }
+#price-changes .pc-days__t i { position: absolute; z-index: 1; left: calc(var(--x) - 8px); bottom: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-deep); }
+#price-changes .pc-days__t i.is-you { border-radius: 2px; transform: rotate(45deg) scale(.8); background: var(--cream-card); border: 3px solid var(--accent-deep); }
+#price-changes .pc-days__t span { position: absolute; bottom: 29px; padding: 0 3px 0 1px; background: var(--cream-card); white-space: nowrap; }
+#price-changes .pc-days__t b { font-family: var(--mono); font-weight: 400; }
+#price-changes .pc-days figcaption { font-size: 13px; color: var(--ink-400); margin-bottom: 4px; }
+#price-changes .pc-days__x { position: relative; display: flex; justify-content: space-between; color: var(--ink-400); font-size: 13px; padding-top: 7px; }
+#price-changes .pc-days__x span:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%); }
+#price-changes .fw-card p.pc-rule { font-family: var(--serif); font-size: 19px; line-height: 1.38; color: var(--ink-800); margin: 2px 0 14px; }
+/* questions for counsel */
+#price-changes .pc-check { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px 16px; font-size: 15px; line-height: 1.45; }
+#price-changes .pc-check li { display: grid; grid-template-columns: 17px 1fr; gap: 9px; align-items: start; color: var(--ink-800); }
+#price-changes .pc-check li::before { content: ""; width: 16px; height: 16px; margin-top: 3px; border: 2px solid var(--accent-deep); border-radius: 3px; box-sizing: border-box; }
+/* when the money moves */
+#price-changes .pc-pro { margin: 4px 0 18px; font-size: 13.5px; line-height: 1.35; display: grid; gap: 12px; }
+#price-changes .pc-pro__l { display: flex; justify-content: space-between; gap: 10px; }
+#price-changes .pc-pro__l b { font-weight: 600; }
+#price-changes .pc-pro__t { position: relative; height: 18px; margin-top: 3px; }
+#price-changes .pc-pro__t::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; border-top: 2px solid var(--ink-400); }
+#price-changes .pc-pro__t::after { content: ""; position: absolute; left: 0; top: 2px; height: 14px; border-left: 2px solid var(--ink-800); }
+#price-changes .pc-pro__t i { position: absolute; z-index: 1; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-deep); right: 0; }
+#price-changes .pc-pro__t i.is-now { right: auto; left: -7px; }
+#price-changes .pc-pro__t i.is-credit { box-sizing: border-box; background: var(--cream-card); border: 3px solid var(--accent-deep); }
+#price-changes .pc-pro figcaption small { width: 100%; font-size: 13px; }
+#price-changes .pc-pro figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 13px; color: var(--ink-400); margin-top: -4px; }
+/* waterfall, lying down */
+#price-changes .pc-wf { margin: 4px 0 14px; display: grid; gap: 5px; font-size: 14px; line-height: 1.3; }
+#price-changes .pc-wf__r { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center; }
+#price-changes .pc-wf__r.is-sum > span:first-child { font-weight: 600; color: var(--ink-800); }
+#price-changes .pc-wf__t { position: relative; height: 22px; }
+#price-changes .pc-wf__t i { position: absolute; top: 0; bottom: 0; left: var(--l, 0); width: var(--w); background: repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.5) 3px 6px); }
+#price-changes .pc-wf__r.is-sum i { background: #cbbdeb; border-radius: 0 4px 4px 0; }
+#price-changes .pc-wf__r.is-end i { background: var(--accent); }
+#price-changes .pc-wf__r.is-end .pc-wf__t::after { content: ""; position: absolute; left: var(--a); width: var(--b); top: 50%; bottom: -6px; border: 1.5px solid var(--ink-800); border-top: 0; }
+#price-changes .pc-wf__t em { position: absolute; top: calc(100% + 9px); left: calc(var(--a) + var(--b) / 2); transform: translateX(-50%); font-style: normal; white-space: nowrap; color: var(--ink-800); }
+#price-changes .fw-card .pc-wf .pc-cap { margin: 8px 0 0; }
+#price-changes .pc-cap, #price-changes .fw-card p.pc-cap { font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+/* plots with labels in the page font */
+#price-changes .pc-plot { margin: 4px 0 14px; font-size: 13px; line-height: 1.4; color: var(--ink-400); }
+#price-changes .pc-plot svg { width: 100%; height: auto; margin: 4px 0; }
+#price-changes .pc-plot .ax { stroke: var(--ink-800); stroke-width: 1.5; fill: none; }
+#price-changes .pc-plot .x { display: block; text-align: right; }
+#price-changes .pc-plot figcaption { margin-top: 6px; }
+#price-changes .pc-key { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--ink-600); font-size: 13.5px; margin-top: 4px; }
+#price-changes .pc-key span { display: inline-flex; align-items: center; gap: 8px; }
+#price-changes .pc-key span::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--ink-400); }
+#price-changes .pc-key .is-low::before { border-radius: 1px; transform: rotate(45deg); background: none; border: 2.5px solid var(--tell); box-sizing: border-box; }
+#price-changes .pc-slope { display: grid; grid-template-columns: 1fr 84px; gap: 0 10px; }
+#price-changes .pc-slope__n { display: flex; flex-direction: column; justify-content: space-between; padding: 6px 0; font-size: 13.5px; line-height: 1.25; font-weight: 600; }
+#price-changes .pc-slope__n :first-child { color: var(--accent-deep); }
+#price-changes .pc-slope__n :last-child { color: var(--tell); }
+#price-changes .pc-two { display: grid; gap: 26px 34px; }
+@media (min-width: 760px) { #price-changes .pc-two { grid-template-columns: 1fr 1fr; } }
+#price-changes .pc-two > * { min-width: 0; }
+@media (max-width: 374px) { #price-changes .pc-days__t span { font-size: 12.5px; } #price-changes .pc-car__s i { left: 2px; } #price-changes .pc-car__s span { left: 22px; font-size: 13px; } }
+@media (max-width: 759px) { #price-changes .pc-two--names > div + div { border-top: 1px solid var(--hair); padding-top: 22px; } }
+#price-changes .pc-cost { margin-bottom: 10px; }
+#price-changes .pc-cost b { margin: 5px 0 4px; }
+#price-changes .pc-bat figcaption { margin-top: 8px; }
+#price-changes .fw-card > p:last-child, #price-changes .fw-card > figure:last-child { margin-bottom: 4px; }
+/* batches */
+#price-changes .pc-bat { margin: 4px 0 12px; }
+#price-changes .pc-bat__g { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px 3px; font-size: 13px; line-height: 1.2; }
+#price-changes .pc-bat__g span { height: 40px; display: grid; place-items: center; text-align: center; border-radius: 3px; }
+#price-changes .pc-bat__g .w { background: repeating-linear-gradient(135deg, rgba(26,23,18,.1) 0 2px, transparent 2px 8px); border: 1px solid var(--hair); }
+#price-changes .pc-bat__g .w b { background: var(--cream-card); padding: 1px 5px; font-weight: 400; color: var(--ink-800); }
+#price-changes .pc-bat__g .r { background: var(--accent-deep); color: #fff; }
+#price-changes .pc-bat__h { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; font-size: 13px; line-height: 1.3; color: var(--ink-800); font-weight: 600; text-align: center; margin-bottom: 6px; }
+#price-changes .pc-bat__h span { grid-column: 2; border-bottom: 2px solid var(--ink-800); padding-bottom: 4px; }
+#price-changes .pc-pass { margin: 4px 0 12px; font-size: 14px; line-height: 1.4; }
+#price-changes .pc-pass__t { position: relative; height: 22px; margin: 4px 0 14px; }
+#price-changes .pc-pass__t i { display: block; height: 100%; width: var(--v); background: var(--accent); border-radius: 0 4px 4px 0; }
+#price-changes .pc-pass__t.is-max i { background: none; border: 2px dashed var(--ink-800); }
+@media (max-width: 680px) {
+  #price-changes .pc-svg-l { display: none; }
+  #price-changes .pc-svg-s { display: block; }
+  #price-changes .pc-days__r { grid-template-columns: 1fr; }
+  #price-changes .pc-days__n { padding: 12px 0 0; font-weight: 600; }
+  #price-changes .pc-wf__r { grid-template-columns: 142px 1fr; gap: 8px; }
+  #price-changes .pc-days { margin-top: 0; }
+  #price-changes .pc-wf__t em { left: auto; right: 0; transform: none; }
+  #price-changes .pc-table td, #price-changes .pc-table tbody th { padding: 0 0 10px; }
+  #price-changes .pc-table tr:first-child { border-top: 0; padding-top: 0; }
+  #price-changes .pc-table td.pc-lim { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 13.5px; }
+  #price-changes .pc-table td.pc-lim::before { content: "\26A0"; content: "\26A0" / ""; color: var(--tell); }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#price-changes-size" data-target="Size the rise"><span class="ps-rail__label">Size the rise</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#price-changes-who" data-target="Choose who pays, and say why"><span class="ps-rail__label">Choose who pays, and say why</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#price-changes-consent" data-target="Check consent before the date"><span class="ps-rail__label">Check consent before the date</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#price-changes-leak" data-target="Stop the discount leak"><span class="ps-rail__label">Stop the discount leak</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#price-changes-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#price-changes-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#price-changes-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="price-changes">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#grow">Grow, price and win</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Price rises, discounts and billing</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Your company wants to raise prices, and someone asks how many customers you can lose. This page helps you answer, plan a fair rise, tell customers in time, and stop discounts that undo it.</p></div>
+  <p class="fw-start"><b>Start here:</b> Ask finance for your contribution margin: the price minus the costs that each sale adds. With it, the first card's formula shows how many sales a rise can lose before profit falls.</p></div>
+  <ol class="fw-path" role="list" data-viz aria-label="The parts of this page, in order"><li><a href="#price-changes-size"><b>Size the rise</b><span>how many sales you can lose</span></a></li><li><a href="#price-changes-who"><b>Choose who pays, and say why</b><span>what people accept</span></a></li><li><a href="#price-changes-consent"><b>Check consent before the date</b><span>notice, or a yes</span></a></li><li><a href="#price-changes-leak"><b>Stop the discount leak</b><span>the gap below list price</span></a></li><li><a href="#price-changes-measure"><b>Measure it</b><span>which losses the rise caused</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#price-changes-break-even">How many customers can a rise lose?</a></li><li><a href="#price-changes-realized">Why is the rise missing from revenue?</a></li><li><a href="#price-changes-fair">Will the rise seem fair?</a></li><li><a href="#price-changes-consent">Must subscribers agree?</a></li><li><a href="#price-changes-leak">Where do discounts leak?</a></li><li><a href="#price-changes-measure">Did the rise work?</a></li></ul></div>
+  <p class="fw-use__note">To set a price → <a class="fw-ref" href="../../pro/pricing/index.html">Pricing PRO guide</a>.</p>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="price-changes-size" data-screen-label="Size the rise"><div class="ps-inner">
+  <h2 class="ps-h2">Size the rise</h2>
+  <p class="fw-why">A rise earns more per sale but can lose you sales. See how many you can lose, and how much of the rise reaches you.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="price-changes-break-even" data-entry="Break-even sales change">
+      <h3 class="fw-card__name">Break-even sales change</h3>
+      <p class="fw-src"><a href="https://sloanreview.mit.edu/article/financial-analysis-for-profitdriven-pricing/" target="_blank" rel="noopener">Smith &amp; Nagle, 1994</a></p>
+      <div class="pc-be"><div>
+        <p class="fw-formula pc-lines"><span>share of unit sales you can lose before a price rise (ΔP) costs profit = −ΔP&nbsp;÷&nbsp;(CM&nbsp;+&nbsp;ΔP);</span> <span>CM (contribution margin) = unit price − unit variable cost.</span></p>
+        <p class="fw-plain">Minus means <b>sales lost</b>. Use dollars for ΔP and CM, or percent of the old price.</p>
+        <p class="pc-lead">With a 50% margin, a 10% rise breaks even at −10&nbsp;÷&nbsp;(50&nbsp;+&nbsp;10) = <b>−17%</b>; with 80%, at <b>−11%</b> (our arithmetic).</p>
+        <p>High-margin software can lose <b>fewer units, not more</b>.</p></div>
+        <figure class="fw-fig" data-viz><svg class="pc-svg-l" viewBox="0 0 620 312" role="img" aria-label="Unit sales you can lose before a price rise costs profit. A 10% rise breaks even at −17% with a 50% margin and at −11% with an 80% margin." style="--fs:14.5px">
+          <defs><pattern id="pc-hl" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="h"/></pattern></defs>
+          <path class="ok" d="M62.0 40.0L75.8 45.5L89.7 50.9L103.5 56.2L117.4 61.5L131.3 66.7L145.1 71.8L158.9 76.9L172.8 81.9L186.7 86.9L200.5 91.8L214.4 96.6L228.2 101.4L242.1 106.1L255.9 110.8L269.8 115.4L283.6 120.0L297.4 124.5L311.3 129.0L325.1 133.4L339.0 137.8L352.9 142.1L366.7 146.4L380.5 150.6L394.4 154.8L408.3 158.9L422.1 163.0L436.0 167.1L449.8 171.1L463.6 175.0L477.5 178.9L491.4 182.8L505.2 186.7L519.0 190.5L532.9 194.2L546.8 197.9L560.6 201.6L574.5 205.3L588.3 208.9L602.1 212.5L616.0 216.0L616 40Z"/>
+          <path class="no" d="M62.0 40.0L75.8 48.7L89.7 57.3L103.5 65.6L117.4 73.8L131.3 81.9L145.1 89.8L158.9 97.6L172.8 105.2L186.7 112.7L200.5 120.0L214.4 127.2L228.2 134.3L242.1 141.2L255.9 148.1L269.8 154.8L283.6 161.4L297.4 167.9L311.3 174.2L325.1 180.5L339.0 186.7L352.9 192.7L366.7 198.7L380.5 204.6L394.4 210.3L408.3 216.0L422.1 221.6L436.0 227.1L449.8 232.5L463.6 237.8L477.5 243.1L491.4 248.2L505.2 253.3L519.0 258.3L532.9 263.3L546.8 268.1L560.6 272.9L574.5 277.7L588.3 282.3L602.1 286.9L616.0 291.4L616 304L62 304Z" style="fill:url(#pc-hl)"/>
+          <line class="ax" x1="62" y1="40" x2="616" y2="40"/><line class="ax" x1="62" y1="40" x2="62" y2="304"/>
+          <path class="ld" d="M339.0 40V186.7M62 137.8H339.0M62 186.7H339.0"/>
+          <path class="cv cv-a" d="M62.0 40.0L75.8 45.5L89.7 50.9L103.5 56.2L117.4 61.5L131.3 66.7L145.1 71.8L158.9 76.9L172.8 81.9L186.7 86.9L200.5 91.8L214.4 96.6L228.2 101.4L242.1 106.1L255.9 110.8L269.8 115.4L283.6 120.0L297.4 124.5L311.3 129.0L325.1 133.4L339.0 137.8L352.9 142.1L366.7 146.4L380.5 150.6L394.4 154.8L408.3 158.9L422.1 163.0L436.0 167.1L449.8 171.1L463.6 175.0L477.5 178.9L491.4 182.8L505.2 186.7L519.0 190.5L532.9 194.2L546.8 197.9L560.6 201.6L574.5 205.3L588.3 208.9L602.1 212.5L616.0 216.0"/><path class="cv cv-b" d="M62.0 40.0L75.8 48.7L89.7 57.3L103.5 65.6L117.4 73.8L131.3 81.9L145.1 89.8L158.9 97.6L172.8 105.2L186.7 112.7L200.5 120.0L214.4 127.2L228.2 134.3L242.1 141.2L255.9 148.1L269.8 154.8L283.6 161.4L297.4 167.9L311.3 174.2L325.1 180.5L339.0 186.7L352.9 192.7L366.7 198.7L380.5 204.6L394.4 210.3L408.3 216.0L422.1 221.6L436.0 227.1L449.8 232.5L463.6 237.8L477.5 243.1L491.4 248.2L505.2 253.3L519.0 258.3L532.9 263.3L546.8 268.1L560.6 272.9L574.5 277.7L588.3 282.3L602.1 286.9L616.0 291.4"/>
+          <circle class="pt-a" cx="339.0" cy="137.8" r="7"/><rect class="pt-b" x="333.0" y="180.7" width="12" height="12"/>
+          <text class="q" x="54" y="45" text-anchor="end">0%</text><text class="s" x="339.0" y="30" text-anchor="middle">10% rise</text>
+          <text class="v a" x="54" y="143.8" text-anchor="end">−11%</text><text class="v b" x="54" y="192.7" text-anchor="end">−17%</text>
+          <text class="a" x="612" y="183.7" text-anchor="end">80% margin</text>
+          <text class="b" x="612" y="252.3" text-anchor="end">50% margin</text>
+          <text class="q" x="616" y="30" text-anchor="end">price rise</text>
+          <text class="s" x="612" y="66" text-anchor="end">unit sales you can lose</text>
+          <text class="s bg" x="74" y="290">a rise costs profit</text>
+        </svg>
+        <svg class="pc-svg-s" viewBox="0 0 340 320" role="img" aria-label="Unit sales you can lose before a price rise costs profit. A 10% rise breaks even at −17% with a 50% margin and at −11% with an 80% margin." style="--fs:16.5px">
+          <defs><pattern id="pc-hs" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="h"/></pattern></defs>
+          <path class="ok" d="M58.0 36.0L65.0 41.7L72.0 47.4L79.0 52.9L86.0 58.4L93.0 63.9L100.0 69.3L107.0 74.6L114.0 79.8L121.0 85.0L128.0 90.1L135.0 95.2L142.0 100.2L149.0 105.1L156.0 110.0L163.0 114.9L170.0 119.6L177.0 124.4L184.0 129.0L191.0 133.7L198.0 138.2L205.0 142.7L212.0 147.2L219.0 151.6L226.0 156.0L233.0 160.3L240.0 164.6L247.0 168.8L254.0 173.0L261.0 177.2L268.0 181.3L275.0 185.3L282.0 189.3L289.0 193.3L296.0 197.2L303.0 201.1L310.0 205.0L317.0 208.8L324.0 212.6L331.0 216.3L338.0 220.0L338 36Z"/>
+          <path class="no" d="M58.0 36.0L65.0 45.1L72.0 54.0L79.0 62.8L86.0 71.4L93.0 79.8L100.0 88.1L107.0 96.2L114.0 104.1L121.0 112.0L128.0 119.6L135.0 127.2L142.0 134.6L149.0 141.8L156.0 149.0L163.0 156.0L170.0 162.9L177.0 169.7L184.0 176.3L191.0 182.9L198.0 189.3L205.0 195.7L212.0 201.9L219.0 208.0L226.0 214.1L233.0 220.0L240.0 225.8L247.0 231.6L254.0 237.3L261.0 242.8L268.0 248.3L275.0 253.7L282.0 259.0L289.0 264.3L296.0 269.4L303.0 274.5L310.0 279.5L317.0 284.5L324.0 289.3L331.0 294.1L338.0 298.9L338 312L58 312Z" style="fill:url(#pc-hs)"/>
+          <line class="ax" x1="58" y1="36" x2="338" y2="36"/><line class="ax" x1="58" y1="36" x2="58" y2="312"/>
+          <path class="ld" d="M198.0 36V189.3M58 138.2H198.0M58 189.3H198.0"/>
+          <path class="cv cv-a" d="M58.0 36.0L65.0 41.7L72.0 47.4L79.0 52.9L86.0 58.4L93.0 63.9L100.0 69.3L107.0 74.6L114.0 79.8L121.0 85.0L128.0 90.1L135.0 95.2L142.0 100.2L149.0 105.1L156.0 110.0L163.0 114.9L170.0 119.6L177.0 124.4L184.0 129.0L191.0 133.7L198.0 138.2L205.0 142.7L212.0 147.2L219.0 151.6L226.0 156.0L233.0 160.3L240.0 164.6L247.0 168.8L254.0 173.0L261.0 177.2L268.0 181.3L275.0 185.3L282.0 189.3L289.0 193.3L296.0 197.2L303.0 201.1L310.0 205.0L317.0 208.8L324.0 212.6L331.0 216.3L338.0 220.0"/><path class="cv cv-b" d="M58.0 36.0L65.0 45.1L72.0 54.0L79.0 62.8L86.0 71.4L93.0 79.8L100.0 88.1L107.0 96.2L114.0 104.1L121.0 112.0L128.0 119.6L135.0 127.2L142.0 134.6L149.0 141.8L156.0 149.0L163.0 156.0L170.0 162.9L177.0 169.7L184.0 176.3L191.0 182.9L198.0 189.3L205.0 195.7L212.0 201.9L219.0 208.0L226.0 214.1L233.0 220.0L240.0 225.8L247.0 231.6L254.0 237.3L261.0 242.8L268.0 248.3L275.0 253.7L282.0 259.0L289.0 264.3L296.0 269.4L303.0 274.5L310.0 279.5L317.0 284.5L324.0 289.3L331.0 294.1L338.0 298.9"/>
+          <circle class="pt-a" cx="198.0" cy="138.2" r="7"/><rect class="pt-b" x="192.0" y="183.3" width="12" height="12"/>
+          <text class="q" x="50" y="41" text-anchor="end">0%</text><text class="s" x="198.0" y="26" text-anchor="middle">10% rise</text>
+          <text class="v a" x="50" y="144.2" text-anchor="end">−11%</text><text class="v b" x="50" y="195.3" text-anchor="end">−17%</text>
+          <text class="a" x="334" y="164.0" text-anchor="end">80% margin</text>
+          <text class="b bg" x="236" y="250" text-anchor="end">50% margin</text>
+          <text class="s" x="334" y="59" text-anchor="end">unit sales</text><text class="s" x="334" y="79" text-anchor="end">you can lose</text>
+          <text class="s bg" x="70" y="298">a rise costs profit</text>
+        </svg></figure>
+      </div>
+      <p class="fw-limit"><span>A limit, not a forecast.</span></p>
+    </article>
+    <article class="fw-card is-two" id="price-changes-realized" data-entry="Price-increase realization">
+      <h3 class="fw-card__name">Price-increase realization</h3>
+      <p class="fw-src"><a href="https://www.simon-kucher.com/en/insights/global-pricing-study" target="_blank" rel="noopener">Simon-Kucher, 2025</a></p>
+      <div class="pc-two pc-real"><div>
+        <p class="fw-formula">achieved ÷ announced net (after-discount) price change (formula: our reading).</p>
+        <p>Average: <b>less than half</b>.</p></div>
+        <div><p>At half, a 10% rise is <b>really 5%</b>; at an 80% margin the break-even shrinks to <b>−6%</b> (our arithmetic).</p>
+        <figure class="pc-ratio" data-viz aria-hidden="true"><div class="pc-ratio__a"><span>announced 10%</span></div><div class="pc-ratio__t"><i>achieved 5%</i></div></figure></div>
+      </div>
+      <p>Forecast with <b>your own ratio</b> (<span class="fw-ours">our view</span>).</p>
+      <p class="fw-limit"><span>Consultancy figure; method and companies covered not shown.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Software renewal uplift">
+      <h3 class="fw-card__name">Software renewal uplift</h3>
+      <p class="fw-src"><a href="https://www.vertice.one/insights/auto-renewed-without-price-uplift" target="_blank" rel="noopener">Vertice, 2026</a></p>
+      <p>Contracts it manages rise <b>11% a year on average</b>, small “tail” ones 13.1%, the rest 8.8%. <b>Compare yours.</b></p>
+      <figure class="ps-bars pc-notrack pc-uplift" data-viz><div class="ps-bars__row"><span>average</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:84%"></span></span><span class="ps-bars__v">11%</span></div><div class="ps-bars__row"><span>small “tail”</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:100%"></span></span><span class="ps-bars__v">13.1%</span></div><div class="ps-bars__row"><span>the rest</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:67.2%"></span></span><span class="ps-bars__v">8.8%</span></div><div class="ps-bars__row"><span>yours</span><span class="ps-bars__track pc-yours"></span><span class="ps-bars__v">?</span></div></figure>
+      <p class="fw-limit"><span>Vendor data.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="price-changes-who" data-screen-label="Choose who pays, and say why"><div class="ps-inner">
+  <h2 class="ps-h2">Choose who pays, and say why</h2>
+  <p class="fw-why">The same rise can seem fair or unfair. See what people accept, then choose who pays and what you say.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="price-changes-fair" data-entry="Dual entitlement">
+      <h3 class="fw-card__name">Dual entitlement</h3>
+      <p class="fw-src"><a href="https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Justice/Kahneman.pdf" target="_blank" rel="noopener">Kahneman, Knetsch &amp; Thaler, 1986</a></p>
+      <p class="fw-plain">People feel the customer is owed <b>the reference price</b> (usually the last one paid) and the firm <b>its usual profit</b>.</p>
+      <div class="fw-cols">
+        <div class="pc-fair"><p>Passing on higher costs was <b>acceptable to 79%</b>.</p>
+          <div class="pc-fair__t" data-viz aria-hidden="true"><i style="--v:79%"></i></div>
+          <p>Raising snow-shovel prices after a storm was <b>unfair to 82%</b>.</p>
+          <div class="pc-fair__t" data-viz aria-hidden="true"><i class="is-un" style="--v:82%"></i></div>
+          <div class="pc-fair__x" data-viz aria-hidden="true"><span>acceptable</span><span>unfair</span></div></div>
+        <div><p>For a scarce car (no cost reason given), <b>ending a $200 discount</b> was acceptable to 58%, <b>going $200 above list</b> (the published price) to 29%.</p>
+          <figure class="pc-car" data-viz><div><div class="pc-car__s is-under"><i></i><span>$200 discount</span></div><div class="pc-fair__l"><b>58% acceptable</b></div><div class="pc-fair__t"><i style="--v:58%"></i></div></div><div><div class="pc-car__s is-over"><i></i><span>$200 above list</span><em>list price</em></div><div class="pc-fair__l"><b>29% acceptable</b></div><div class="pc-fair__t"><i style="--v:29%"></i></div></div></figure></div>
+      </div>
+      <p class="pc-small">Phone surveys, Canada, 1984–85, 101–130 people per question.</p>
+      <p class="pc-do"><span class="fw-ours">Our view:</span> if costs rose, <b>say so</b>; either way, <b>end old discounts</b> before lifting list price.</p>
+      <p class="fw-limit"><span>Opinions, not purchases.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="price-changes-consent" data-screen-label="Check consent before the date"><div class="ps-inner">
+  <h2 class="ps-h2">Check consent before the date</h2>
+  <p class="fw-why">With opt-in, the new price needs the customer's yes (consent); in an app store, silence ends the subscription. With opt-out, notice is enough; silence means the new price.</p>
+  <div class="fw-grid">
+    <article class="fw-card">
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack pc-table" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" style="width:21%">Store rule, read December 2026</th><th scope="col" role="columnheader" style="width:37%">Limits</th><th scope="col" role="columnheader" style="width:20%">If customers do nothing</th><th scope="col" role="columnheader" class="pc-warn"></th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://developer.apple.com/help/app-store-connect/manage-subscriptions/manage-pricing-for-auto-renewable-subscriptions" target="_blank" rel="noopener">App Store price-rise consent test</a><small>(Apple)</small></th>
+            <td role="cell" data-th="Limits"><p><b>Consent if</b></p><ul role="list"><li>over 50% and over about US$5 a period (annual plans: US$50),</li><li>second rise within 12 months,</li><li>or the region requires it.</li></ul><p><b>Otherwise notice.</b></p><p><b>First message before renewal.</b></p><ul role="list"><li>Consent case: weekly plans 7 days, monthly 27, longer plans 60.</li><li>Notice case: 27 days</li></ul></td>
+            <td role="cell" data-th="If customers do nothing"><p class="pc-out is-lost">Consent case: <b>expires.</b></p><p class="pc-out">Notice case: <b>new price</b></p></td>
+            <td role="cell" class="pc-lim"><span>Thresholds differ by storefront (country or region)</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://developer.android.com/google/play/billing/price-changes" target="_blank" rel="noopener">Google Play opt-in rise</a><small>(default)</small></th>
+            <td role="cell" data-th="Limits"><ul role="list"><li>30+ days' notice</li><li>higher charge 37+ days after you start</li></ul></td>
+            <td role="cell" data-th="If customers do nothing"><p class="pc-out is-lost"><b>Canceled</b> before that charge</p></td>
+            <td role="cell" class="pc-lim"><span>May raise churn, the share of customers who leave (<a href="https://support.google.com/googleplay/android-developer/answer/12154973?hl=en" target="_blank" rel="noopener">Google</a>)</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://support.google.com/googleplay/android-developer/answer/12154973?hl=en" target="_blank" rel="noopener">Google Play opt-out rise</a></th>
+            <td role="cell" data-th="Limits"><ul role="list"><li>Once per base plan (a billing option) per country in 365 days</li><li>cap: the greater of 50% or US$0.17 a day</li><li>30 or 60 days' notice</li></ul></td>
+            <td role="cell" data-th="If customers do nothing"><p class="pc-out"><b>New price</b></p></td>
+            <td role="cell" class="pc-lim"><span>Listed countries and developers in good standing only; terms must reserve the right and give valid reasons; your in-app notice 30+ days before</span></td></tr>
+        </tbody></table></div>
+      <figure class="pc-days" data-viz><figcaption>Notice, in days before the new price</figcaption>
+        <div class="pc-days__r"><span class="pc-days__n">App Store, consent case</span><div class="pc-days__t" style="--l:0%"><i style="--x:8px"></i><i style="--x:55%"></i><i style="--x:88.3%"></i><span style="left:0">longer plans <b>60</b></span><span style="left:calc(55% - 8px)">monthly <b>27</b></span><span style="left:min(88.3% - 8px, 100% - 58px)">weekly <b>7</b></span></div></div>
+        <div class="pc-days__r"><span class="pc-days__n">App Store, notice case</span><div class="pc-days__t" style="--l:55%"><i style="--x:55%"></i><span style="left:calc(55% - 8px)"><b>27</b> days</span></div></div>
+        <div class="pc-days__r"><span class="pc-days__n">Google Play opt-in</span><div class="pc-days__t" style="--l:38.3%"><i class="is-you" style="--x:38.3%"></i><i style="--x:50%"></i><span style="right:62.5%">you start <b>37+</b></span><span style="left:calc(50% + 7px)"><b>30+</b> days' notice</span></div></div>
+        <div class="pc-days__r"><span class="pc-days__n">Google Play opt-out</span><div class="pc-days__t" style="--l:0%"><i style="--x:8px"></i><i style="--x:50%"></i><span style="left:0"><b>60</b> days' notice</span><span style="left:calc(50% + 7px)">or <b>30</b> days' notice</span></div></div>
+        <div class="pc-days__r"><span></span><div class="pc-days__x"><span>60</span><span>30</span><span>new price</span></div></div>
+      </figure>
+      <p><b>Both stores let existing subscribers keep the old price.</b> So run quarterly price re-tests (→ <a class="fw-ref" href="../../pro/pricing/index.html#confirm">Pricing PRO guide: new tier or lost sales</a>) on new buyers (<span class="fw-ours">our view</span>).</p>
+    </article>
+    <article class="fw-card is-two" data-entry="EU change-clause test">
+      <h3 class="fw-card__name">EU change-clause test</h3>
+      <p class="fw-src"><a href="https://publications.europa.eu/resource/celex/31993L0013" target="_blank" rel="noopener">Directive 93/13/EEC</a>, Annex, 1993; consumer contracts</p>
+      <p class="fw-plain">A change clause lets you change price or terms mid-contract.</p>
+      <p class="pc-rule">The clause may be unfair if the contract states <b>no valid reason</b> for the change, or a price rise gives <b>no right to cancel</b> if it becomes too high.</p>
+      <p>The first point does not apply to open-ended contracts with reasonable notice and freedom to leave. <b>National law can be stricter</b>: in November 2026 a <a href="https://www.vzbv.de/urteile/aenderungsklausel-von-vodafone-unwirksam" target="_blank" rel="noopener">German appeal court</a> (Düsseldorf; <a href="https://medien-internet-und-recht.de/volltext.php?mir_dok_id=3617" target="_blank" rel="noopener">not final in December 2026</a>) rejected a Vodafone clause because it named no reasons, although <a href="https://www.vzbv.de/sites/default/files/2026-09/UrteilEuGH_C669-24.pdf" target="_blank" rel="noopener">customers could cancel</a>.</p>
+      <p>If you sell online, the proposed Digital Fairness Act (<a href="https://commission.europa.eu/document/download/0575d59f-554f-4a9e-b54b-e6b717175809_en?filename=Proposal%20for%20a%20Digital%20Fairness%20Act_0.pdf" target="_blank" rel="noopener">11&nbsp;November&nbsp;2026</a>) would require renewal reminders, online cancellation and a <b>clear yes</b> before free trials turn paid.</p>
+      <p><b>Ask counsel:</b></p>
+      <ul class="pc-check" role="list"><li><span>Does our clause state reasons?</span></li><li><span>Can the customer leave?</span></li><li><span>Is silence enough?</span></li></ul>
+      <p class="fw-limit"><span>Not legal advice. US and UK not covered.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Proration check">
+      <h3 class="fw-card__name">Proration check</h3>
+      <p class="fw-src"><a href="https://docs.stripe.com/billing/subscriptions/prorations" target="_blank" rel="noopener">Stripe docs, December 2026</a></p>
+      <p class="fw-plain">Proration splits the bill when a plan changes mid-cycle. <b>Preview the invoice</b> before you quote the change.</p>
+      <p>By default an upgrade is billed later and a downgrade credit <a href="https://docs.stripe.com/billing/customer/balance" target="_blank" rel="noopener">lowers the next invoice</a>, without refund; <a href="https://docs.stripe.com/billing/subscriptions/change-price" target="_blank" rel="noopener">monthly to yearly</a> is billed at once.</p>
+      <figure class="pc-pro" data-viz aria-hidden="true"><div><div class="pc-pro__l"><b>upgrade</b><span>billed later</span></div><div class="pc-pro__t"><i></i></div></div><div><div class="pc-pro__l"><b>downgrade credit</b><span>lowers the next invoice</span></div><div class="pc-pro__t"><i class="is-credit"></i></div></div><div><div class="pc-pro__l"><b>monthly to yearly</b><span>billed at once</span></div><div class="pc-pro__t"><i class="is-now"></i></div></div><figcaption><span>mid-cycle change</span><span>later</span><small>Schematic</small></figcaption></figure>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="price-changes-leak" data-screen-label="Stop the discount leak"><div class="ps-inner">
+  <h2 class="ps-h2">Stop the discount leak</h2>
+  <p class="fw-why">The leak is the gap between list price and what customers pay. If it grows, a higher list price brings less.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="Pocket price waterfall">
+      <h3 class="fw-card__name">Pocket price waterfall</h3>
+      <p class="fw-src"><a href="https://pages.charlotte.edu/wp-content/uploads/sites/868/2014/12/ManagingPrice.pdf" target="_blank" rel="noopener">Marn &amp; Rosiello, 1992</a></p>
+      <div class="fw-cols">
+        <div><div class="pc-wf">
+          <div class="pc-wf__r is-sum"><span>list price</span> <span class="pc-wf__t" data-viz aria-hidden="true"><i style="--l:0%;--w:100%"></i></span></div>
+          <div class="pc-wf__r"><span>− on-invoice discounts</span> <span class="pc-wf__t" data-viz aria-hidden="true"><i style="--l:86%;--w:14%"></i></span></div>
+          <div class="pc-wf__r is-sum"><span>= invoice price</span> <span class="pc-wf__t" data-viz aria-hidden="true"><i style="--l:0%;--w:86%"></i></span></div>
+          <div class="pc-wf__r"><span>minus payment terms</span> <span class="pc-wf__t" data-viz aria-hidden="true"><i style="--l:81.5%;--w:4.5%"></i></span></div>
+          <div class="pc-wf__r"><span>volume bonus</span> <span class="pc-wf__t" data-viz aria-hidden="true"><i style="--l:75%;--w:6.5%"></i></span></div>
+          <div class="pc-wf__r"><span>promotions</span> <span class="pc-wf__t" data-viz aria-hidden="true"><i style="--l:69.5%;--w:5.5%"></i></span></div>
+          <div class="pc-wf__r"><span>and freight</span> <span class="pc-wf__t" data-viz aria-hidden="true"><i style="--l:64.5%;--w:5%"></i></span></div>
+          <div class="pc-wf__r is-sum is-end"><span>= pocket price</span> <span class="pc-wf__t" data-viz aria-hidden="true" style="--a:64.5%;--b:21.5%"><i style="--l:0%;--w:64.5%"></i><em>second drop</em></span></div>
+          <p class="pc-cap" data-viz aria-hidden="true">Schematic</p></div>
+          <p class="fw-plain">Example (ours): list price $120, invoice price $100. A year-end bonus and freight (shipping you pay) take $20 (20%): pocket price $80.</p>
+          <p>The second drop, <b>which the invoice does not show</b>, averaged <b>16.7–28.9% of invoice price</b> at six goods companies.</p>
+          <p>Software adds free months, unbilled extra use, price locks (<span class="fw-ours">our list</span>).</p></div>
+        <div><figure class="pc-plot" data-viz><span>pocket price</span><svg viewBox="0 0 400 168" role="img" aria-label="Pocket price against account size: bring low outliers in line with similar accounts."><path class="ax" d="M1 0V167H400"/><g transform="translate(0 -36)"><circle cx="30" cy="78" r="6" fill="#6b6456"/><circle cx="52" cy="60" r="6" fill="#6b6456"/><circle cx="74" cy="92" r="6" fill="#6b6456"/><circle cx="96" cy="70" r="6" fill="#6b6456"/><circle cx="120" cy="84" r="6" fill="#6b6456"/><circle cx="143" cy="62" r="6" fill="#6b6456"/><circle cx="165" cy="90" r="6" fill="#6b6456"/><circle cx="190" cy="74" r="6" fill="#6b6456"/><circle cx="212" cy="58" r="6" fill="#6b6456"/><circle cx="236" cy="88" r="6" fill="#6b6456"/><circle cx="258" cy="70" r="6" fill="#6b6456"/><circle cx="282" cy="80" r="6" fill="#6b6456"/><circle cx="306" cy="62" r="6" fill="#6b6456"/><circle cx="330" cy="90" r="6" fill="#6b6456"/><circle cx="354" cy="72" r="6" fill="#6b6456"/><circle cx="378" cy="82" r="6" fill="#6b6456"/><path d="M108 155V112" stroke="#a8442c" stroke-width="2" stroke-dasharray="4 4" fill="none"/><path d="M102 114L108 104L114 114Z" fill="#a8442c"/><rect x="102" y="162" width="12" height="12" transform="rotate(45 108 168)" fill="#f9f7f2" stroke="#a8442c" stroke-width="3"/><path d="M224 171V112" stroke="#a8442c" stroke-width="2" stroke-dasharray="4 4" fill="none"/><path d="M218 114L224 104L230 114Z" fill="#a8442c"/><rect x="218" y="178" width="12" height="12" transform="rotate(45 224 184)" fill="#f9f7f2" stroke="#a8442c" stroke-width="3"/><path d="M342 147V112" stroke="#a8442c" stroke-width="2" stroke-dasharray="4 4" fill="none"/><path d="M336 114L342 104L348 114Z" fill="#a8442c"/><rect x="336" y="154" width="12" height="12" transform="rotate(45 342 160)" fill="#f9f7f2" stroke="#a8442c" stroke-width="3"/></g></svg><span class="x">account size</span><div class="pc-key"><span>similar accounts</span><span class="is-low">low outliers</span></div><figcaption>Schematic</figcaption></figure>
+          <p>Plot <b>pocket price against account size</b>; <b>bring low outliers in line</b> with similar accounts.</p></div>
+      </div>
+      <p class="fw-limit"><span>Customers seen as very profitable often sit at the low end.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Quota-timing discount leakage">
+      <h3 class="fw-card__name">Quota-timing discount leakage</h3>
+      <p class="fw-src">our label; <a href="https://ideas.repec.org/a/ucp/jlabec/doi10.1086-673371.html" target="_blank" rel="noopener">Larkin, 2014</a></p>
+      <p>Under accelerating commission (the rate climbs with sales), sales reps <b>cut prices in quarters when closing paid them more</b>.</p>
+      <ul class="fw-nums pc-cost" role="list"><li>Cost: <b>6–8% of revenue</b> at one enterprise software vendor.</li></ul>
+      <p><b>Audit discount depth</b> by rep and distance to quota (sales target) (<span class="fw-ours">our view</span>).</p>
+      <p class="fw-limit"><span>Abstracts only. Letting reps set prices can pay: an estimated 11% more profit at one car-loan lender; central price optimization could add up to 20% more (model; <a href="https://ideas.repec.org/a/inm/ormnsc/v61y2015i8p1741-1759.html" target="_blank" rel="noopener">Phillips et al., 2015</a>).</span></p>
+    </article>
+    <article class="fw-card is-two" data-entry="Customer antagonism effect">
+      <div class="pc-two pc-two--names">
+        <div><h3 class="fw-card__name">Customer antagonism effect</h3>
+          <p class="fw-src"><a href="https://ideas.repec.org/a/oup/qjecon/v125y2010i2p729-765..html" target="_blank" rel="noopener">Anderson &amp; Simester, 2010</a></p>
+          <p class="fw-plain">A deep discount can annoy recent buyers.</p>
+          <p>Those who had <b>paid more</b> for a discounted item in the three months before a deep-discount catalog placed <b>14.8% fewer orders</b> over 28 months than after a shallow one (randomized, <a href="https://www.kellogg.northwestern.edu/faculty/anderson_e/htm/personalpage_files/Papers/Price%20Stickiness%20Final%20Version.pdf" target="_blank" rel="noopener">one publisher</a>; few significant differences across all 55,047 customers).</p>
+          <figure class="ps-bars pc-notrack pc-ord" data-viz><div class="ps-bars__row"><span>shallow</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:100%"></span></span><span class="ps-bars__v"></span></div><div class="ps-bars__row"><span>deep</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:85.2%"></span></span><span class="ps-bars__v">14.8% fewer</span></div><figcaption>Orders over 28 months</figcaption></figure>
+          <p><b>Leave them out</b>, as the publisher did.</p></div>
+        <div><h3 class="fw-card__name">Discount depth by customer tenure</h3>
+          <p class="fw-src"><a href="https://ideas.repec.org/a/inm/ormksc/v23y2004i1p4-20.html" target="_blank" rel="noopener">same authors, 2004</a></p>
+          <p>Deeper discounts <b>raised later purchases by first-time buyers</b> and <b>cut them for established ones</b> (three field tests, mail catalog).</p>
+          <figure class="pc-plot" data-viz><span>later purchases</span><div class="pc-slope"><svg viewBox="0 0 220 120" role="img" aria-label="Deeper discounts raised later purchases by first-time buyers and cut them for established ones."><path class="ax" d="M1 0V119H220"/><path d="M14 62L212 16" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/><path d="M14 66L212 104" stroke="#a8442c" stroke-width="3.5" stroke-dasharray="8 6"/></svg><div class="pc-slope__n"><span>first-time buyers</span><span>established ones</span></div><span class="x">deeper discounts</span></div><figcaption>Schematic</figcaption></figure>
+          <p><b>Judge groups separately.</b></p></div>
+      </div>
+      <p class="fw-limit"><span>2004 study: abstract only. Retail, not subscriptions or sales to companies (B2B).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="price-changes-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">Customers can also leave for other reasons. See which losses the rise caused, and if it paid off.</p>
+  <div class="fw-grid">
+    <article class="fw-card">
+      <div class="fw-cols">
+        <div><p><span class="fw-ours">Our view:</span> raise prices in <b>random, dated batches</b> of customers (app stores: by country; → <a class="fw-ref" href="../no-ab-proof/index.html">Prove a change without A/B tests</a>).</p>
+          <figure class="pc-bat" data-viz><div role="img" aria-label="Random, dated batches: after one renewal cycle, compare raised batches with those still waiting."><div class="pc-bat__h"><span>one renewal cycle</span></div><div class="pc-bat__g"><span class="w"></span><span class="r">raised</span><span class="r"></span><span class="r"></span><span class="w"></span><span class="w"><b>still waiting</b></span><span class="r"></span><span class="r"></span><span class="w"></span><span class="w"><b>still waiting</b></span><span class="w"></span><span class="r"></span></div></div><figcaption class="pc-cap">Schematic: one row, one batch</figcaption></figure></div>
+        <div><p>After one renewal cycle, compare raised batches with those still waiting. <b>The rise worked if</b> raised batches lose a <b>smaller extra share of units than the break-even</b> for the realized rise.</p>
+          <p class="fw-formula">Extra share = (raised loss − waiting loss) ÷ (100% − waiting loss).</p>
+          <p class="fw-plain">Example (ours): raised batches lose 8% of units, waiting ones 5%: 3&nbsp;÷&nbsp;95 = 3.2% extra. Break-even (realized 5% rise, 80% margin): 5&nbsp;÷&nbsp;(80&nbsp;+&nbsp;5) = 5.9%, so the rise worked.</p>
+          <figure class="pc-pass" data-viz><span>extra share of units raised batches lose</span><div class="pc-pass__t"><i style="--v:46%"></i></div><span>break-even for the realized rise</span><div class="pc-pass__t is-max"><i style="--v:78%"></i></div><figcaption class="pc-cap">Schematic: the rise worked</figcaption></figure>
+          <p><b>Count downgrades.</b></p></div>
+      </div>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="price-changes-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">A higher price can leave new signups unchanged</p><p>This page plans for lost sales; Cohen often sees new signups hold or rise, because very low prices put larger buyers off. His limits: small-budget buyers do drop away, and larger ones expect more. Stories, not data.</p><blockquote>“what often happens is you raise prices and signups don't change.”</blockquote><figcaption><b>Jason Cohen, four-time founder, including WP Engine</b> <a href="https://www.youtube.com/watch?v=8xLquwfx6p0" target="_blank" rel="noopener">Lenny's Podcast, January 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Among existing customers, raise prices for the heaviest users first</p><p>This page suggests random batches, which measure the effect better. To limit risk, Stiving advises starting with the most active customers and stopping where people start to leave; new customers come even earlier. He gives no data.</p><blockquote>“look at our customers on who uses our product the most, and we raise prices on them first”</blockquote><figcaption><b>Mark Stiving, founder of Impact Pricing</b> <a href="https://www.churn.fm/episode/pricing-packaging-for-long-term-customer-retention" target="_blank" rel="noopener">CHURN.FM, June 2024</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Say what "unlimited" covers before you change billing</p><p>When you move a plan from request counts to usage credit, state what is capped and what happens then. Cursor apologized and offered refunds for unexpected charges. Its Auto setting picks the AI model for the user.</p><blockquote>“We were not clear that “unlimited usage” was only for Auto and not all other models, which have at least $20 of included usage.”</blockquote><figcaption><b>Michael Truell, co-founder and CEO of Cursor, an AI code editor</b> <a href="https://cursor.com/blog/june-2025-pricing" target="_blank" rel="noopener">Cursor blog, July 2025</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream fw-group" id="price-changes-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../activation-and-churn/index.html"><span>Too many customers leave:</span><b><span aria-hidden="true">→ </span>Activation, retention, churn and channels.</b></a></li><li><a href="../business-case/index.html"><span>Finance wants a forecast:</span><b><span aria-hidden="true">→ </span>Business case, forecast and budget.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Grow, price and win”</p>
+    <ul class="fw-chips" role="list"><li><a href="../behavioral-economics/index.html">Behavioral economics for products</a></li><li><a href="../activation-and-churn/index.html">Activation, retention, churn and channels</a></li><li><a href="../rivals-and-deals/index.html">Rivals, win/loss and deals</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: pricing</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/pricing.md">pro/pricing.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"opt-in": ["the customer must say yes", "People who miss the message give no yes and lose the subscription, so more customers may leave. This is Google's default."], "opt-out": ["the customer must act to stop it", "Doing nothing counts as accepting. People who miss the message stay, and pay the new price."], "contribution margin": ["what one sale leaves for you", "Price minus the costs that grow with each sale. Count parts, delivery, payment fees, hosting; leave out rent and office salaries."], "unit variable cost": ["the cost of one more sale", "Test: sell one more today. Every cost that goes up is variable, such as a payment fee; rent does not move."], "unit sales": ["number of items sold", "A count, not money: 100 subscriptions sold are 100 units."], "Break-even sales change": ["sales you can lose and still earn the same", "Equal profit: 100 sales × $50 margin = $5,000. After a $10 rise, 83 × $60 is about the same: 17 lost."], "Price-increase realization": ["how much of the rise really arrives", "For example, you announce +10%, but extra discounts give part of it back. Customers pay 5% more: half arrived."], "realized rise": ["what customers really pay more", "You announced 10%, but customers pay 5% more: use the break-even for a 5% rise."], "tail": ["the many small contracts", "Each looks too small to negotiate, so most renew unchecked. The source gives no size limit; its example costs $10,000."], "Dual entitlement": ["two sides, each owed something", "The customer feels owed the usual price, the firm its usual profit. Hurting one side without a good reason seems unfair."], "reference price": ["the price people compare with", "Usually what they paid last time, say $80 after a discount. The list price is the published one, say $100."], "churn": ["share of customers who leave", "Customers who left this month ÷ customers at its start. 5 of 100 left: churn is 5%."], "Consent case": ["when Apple needs a yes", "A monthly plan from $10 to $16 rises 60% and $6, over both limits: consent. From $10 to $14: notice."], "base plan": ["one way to pay for a subscription", "Monthly and yearly are two base plans. Each can have only one such rise per country in 365 days."], "cap": ["the highest rise allowed", "$20 a month: 50% is $10. $5 a month: 50% is $2.50, but US$0.17 a day is about $5, so $5."], "developers in good standing": ["accounts with no open policy trouble at Google Play", "Google counts app suspensions against it, and unused accounts fail. Look for policy warnings in Play Console before you plan (our view)."], "Annex": ["the list at the end of this EU law", "Each EU country has its own version. The Annex lists contract terms that may be unfair; see points 1(j) and 1(l)."], "open-ended contracts": ["contracts with no end date", "For example, a monthly phone plan that runs until somebody cancels it."], "Proration": ["splitting a bill by time", "From a $30 to a $60 plan mid-month: $15 back, $30 charged. The extra $15 waits for the next normal invoice."], "Pocket price waterfall": ["steps from list price to the money you keep", "Each step takes some of the price away. The later steps are not on the invoice, so they are easy to miss."], "on-invoice discounts": ["price cuts printed on the bill", "The customer sees them when paying. A volume bonus or a promotion is paid separately, so the invoice does not show it."], "payment terms": ["when and how customers pay", "2% off for fast payment, or 60 days to pay: both cost you money."], "volume bonus": ["money back for buying a lot", "Paid later: for example, 3% back at year-end after 1,000 units."], "price locks": ["promises not to raise a price", "For example, the same price for three years, whatever your costs do."], "accelerating commission": ["sales pay that grows faster after more sales", "A rep earns 5% early, then 15% on later sales. Giving a discount to close a deal now pays the rep more."], "discount depth": ["how large the discount is", "List each deal's discount, its rep, and what the rep still needed for the target. Are the deepest just before it?"], "Customer antagonism effect": ["recent buyers feel cheated", "You buy a coat for $100; next month it costs $50. You feel you overpaid, so you order less from that shop."], "randomized": ["chance decided who got which catalog", "Customers got the deep-discount or the shallow-discount catalog by chance, so the two groups were alike and the discount explains the gap."], "significant differences": ["gaps too large to be luck", "Small gaps happen by chance. Counting all 55,047 customers, most gaps were small enough to be luck."], "tenure": ["how long somebody has been a customer", "Count from the first purchase. The study used two groups: customers buying for the first time, and customers who had bought before."], "B2B": ["business to business", "Selling to companies, for example software for offices, and not to private people."], "random, dated batches": ["groups picked by chance, each with a start date", "Raise batch 1 in March and batch 2 in June. Until June, batch 2 shows who leaves without a rise."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -324,7 +324,7 @@ Staff three roles: **owner/customer** (owns content, budget, decisions), **facil
 
 ## 16. Aggregate Project Plan — project-type mix, capacity & multi-year sequencing (Wheelwright & Clark, "Creating Project Plans to Focus Product Development," HBR 1992; *Revolutionizing Product Development*)
 
-**Use when** you own a *portfolio* of development projects and the symptom is over-commitment, cascading delays, quality corner-cutting, or a project set drifted off strategy (the opening case: PreQuip's budget rose while completed projects fell — 30 projects under way, ~2-3× the work it had the capacity to deliver). The reframe: stop micromanaging individual projects — "no single project defines a company's future; the *set* of projects does." Manage the set, the mix, and the sequence. This is the canonical origin of the **platform/derivative/breakthrough** vocabulary the other entries assume.
+**Use when** you own a *portfolio* of development projects and the symptom is over-commitment, cascading delays, quality corner-cutting, or a project set drifted off strategy (the opening case: PreQuip's budget rose while completed projects fell — 30 projects under way, ~2-3× the work it had the capacity to deliver). The reframe: stop micromanaging individual projects — the *set* of projects shapes a company's future, not one project. Manage the set, the mix, and the sequence. This is the canonical origin of the **platform/derivative/breakthrough** vocabulary the other entries assume.
 
 **Classify every project on two axes — degree of product change × degree of process change — into five types:**
 

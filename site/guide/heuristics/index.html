@@ -9,7 +9,7 @@
 <meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Decision heuristics & anti-patterns — product-skill">
-<meta property="og:description" content="Classify the door before you decide. Name the rule, then spot the trap.">
+<meta property="og:description" content="Before you decide, ask if you can undo it. Then name the rule, and spot the trap.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,50 @@
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/glossary.css">
 <link rel="stylesheet" href="../../tools/w/widgets.css">
+<style>
+/* ===== page-local: heuristics ===== */
+/* check mark that reads as a check, not as a drop-down arrow */
+.ps-tf__cell--fix .ps-tf__tag::before { width: 5px; height: 10px; margin: 0 3px 2px 2px; transform: rotate(45deg); }
+/* the meaning of a short form stands beside it, in readable letters */
+.ps-tf__gloss { display: inline; margin: 0 0 0 8px; font-family: var(--sans); font-size: 13px; letter-spacing: 0; }
+/* a lone last card takes the row */
+#anti-patterns .ps-wall > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* the tag of the calculator repeated the sentence above it */
+#try-it .tl-panel__formula { display: none; }
+/* links on the related cards stand on one line */
+.ps-rel { display: flex; flex-direction: column; align-items: flex-start; }
+.ps-rel .ps-rel__arrow { margin-top: auto; padding-top: 12px; }
+/* first step */
+.he-first { margin: 24px 0 0; max-width: 62ch; padding: 13px 18px; border-left: 3px solid var(--accent-on-dark); border-radius: 0 6px 6px 0; background: rgba(124,58,237,.16); font-size: 17px; line-height: 1.5; color: var(--on-dark); }
+/* doors: the arrow says if you can come back */
+.ps-door2 .ps-door2__glyph { width: 64px; height: 64px; display: grid; place-items: center; }
+.ps-door2 .ps-door2__glyph::after { position: static; width: auto; height: auto; border-radius: 0; background: none; box-shadow: none; transform: none; font-size: 30px; line-height: 1; }
+.ps-door2--t2 .ps-door2__glyph { border-color: #74b7a2; }
+.ps-door2--t1 .ps-door2__glyph { border-color: #e0977c; }
+.ps-door2--t2 .ps-door2__glyph::after { content: "\21C4"; color: #74b7a2; }
+.ps-door2--t1 .ps-door2__glyph::after { content: "\2192"; color: #e0977c; }
+.ps-door2__type { font-size: 12.5px; letter-spacing: .02em; text-transform: none; }
+.ps-door2__do { font-size: 15.5px; }
+.ps-door2__do a { color: var(--accent-on-dark); }
+/* cards that lead to the parts of the page */
+.he-go { margin-top: auto; padding-top: 6px; font-size: 14.5px; }
+.he-go a { color: var(--accent-deep); }
+.ps-heur--pointer { border-color: rgba(26,23,18,.42); }
+/* five blind spots, in the order of the tool */
+.he-spots { list-style: none; margin: 0 0 30px; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 900px) { .he-spots { grid-template-columns: repeat(5, 1fr); } }
+.he-spots li { border: 1px solid var(--hair); border-top: 3px solid var(--accent); border-radius: var(--radius); background: var(--cream-card); padding: 14px 16px 16px; }
+.he-spots b { display: block; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.2; }
+.he-spots span { display: block; margin-top: 5px; font-size: 14.5px; line-height: 1.45; color: var(--ink-600); }
+/* phone: thirteen short cards */
+@media (max-width: 680px) {
+  #anti-patterns .ps-wall { gap: 10px; }
+  #anti-patterns .ps-tf__name { padding: 12px 16px 8px; font-size: 18px; }
+  #anti-patterns .ps-tf__arrow { display: none; }
+  #anti-patterns .ps-tf__cell { display: grid; grid-template-columns: 52px 1fr; gap: 8px; align-items: baseline; padding: 9px 16px; }
+  #anti-patterns .ps-tf__tag { margin: 0; }
+}
+</style>
 </head>
 <body>
 
@@ -30,11 +74,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="../../start/index.html">Start</a>
       <a class="ps-door" href="../../guide/index.html" aria-current="page">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html">Topics</a>
       <a class="ps-door" href="../../pro/index.html">PRO</a>
       <a class="ps-door" href="../../templates/index.html">Templates</a>
       <a class="ps-door" href="../../tools/index.html">Tools</a>
       <a class="ps-door" href="../../reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -56,6 +101,7 @@
   <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#heuristics" data-target="Heuristics"><span class="ps-rail__label">Heuristics</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#anti-patterns" data-target="Anti-patterns"><span class="ps-rail__label">Anti-patterns</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#try-it" data-target="Try it"><span class="ps-rail__label">Blind spots</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
 </nav>
 
@@ -70,27 +116,27 @@
         <span>Decision heuristics</span>
         <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--disc-decision);"></span>Decision-making</span>
       </div>
-      <p class="ps-eyebrow" data-reveal>Decision Heuristics &amp; Anti-Patterns</p>
-      <h1 class="ps-hero__oneliner" data-reveal>Name the rule before you argue the case — and classify the <em>door</em> before you decide.</h1>
-      <p class="ps-hero__sub" data-reveal>Recall these by name; don't re-derive them each time. The reversibility of the decision sets how much rigor it earns — everything else follows from that read.</p>
+      <p class="ps-eyebrow" data-reveal>Rules and traps for decisions</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Before you decide, ask one question: can we <em>undo</em> it?</h1>
+      <p class="ps-hero__sub" data-reveal>The answer sets how fast you decide and how much you check. This page gives you short rules (heuristics), the common traps (anti-patterns) and a check for your own blind spots.</p>
+      <p class="he-first" data-reveal><b>First step:</b> take one decision you face this week and ask, “Can we undo it?” Then follow the door that fits.</p>
 
       <!-- Signature diagram: the two doors -->
       <div class="ps-stage" data-reveal>
         <div class="ps-doors2" data-stagger="scale">
           <div class="ps-door2 ps-door2--t2">
-            <div class="ps-door2__glyph"></div>
-            <p class="ps-door2__type">Type-2 · reversible</p>
+            <div class="ps-door2__glyph" aria-hidden="true"></div>
+            <p class="ps-door2__type">Yes, we can undo it (Type-2)</p>
             <p class="ps-door2__name">Two-way door</p>
-            <p class="ps-door2__do"><b>Decide fast.</b> Most decisions are reversible — the cost of waiting exceeds the cost of a wrong turn you can undo.</p>
+            <p class="ps-door2__do"><b>Decide fast.</b> Most decisions are like this. Waiting costs more than a wrong turn you can undo. Write one line about your <a href="#try-it">biggest blind spot</a>, and go.</p>
           </div>
           <div class="ps-door2 ps-door2--t1">
-            <div class="ps-door2__glyph"></div>
-            <p class="ps-door2__type">Type-1 · one-way</p>
+            <div class="ps-door2__glyph" aria-hidden="true"></div>
+            <p class="ps-door2__type">No, we cannot go back (Type-1)</p>
             <p class="ps-door2__name">One-way door</p>
-            <p class="ps-door2__do"><b>Slow down.</b> Run a pre-mortem; for a big bet, apply regret-minimization. Irreversible bets earn the extra rigor.</p>
+            <p class="ps-door2__do"><b>Slow down.</b> Run a pre-mortem: imagine it has failed, then ask why. Then check <a href="#try-it">all five blind spots</a>.</p>
           </div>
         </div>
-        <p class="ps-stage__cap">Reversibility is the rigor dial — the first read on any decision.</p>
       </div>
     </div>
   </section>
@@ -99,24 +145,27 @@
   <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Above the fold</p>
-        <h2 class="ps-h2" data-reveal>The three moves that carry the judgment.</h2>
+        <p class="ps-eyebrow" data-reveal>After the door</p>
+        <h2 class="ps-h2" data-reveal>Then look at the decision from three sides.</h2>
       </div>
       <div class="ps-takeaways" data-stagger>
         <div class="ps-take">
           <span class="ps-take__n">01</span>
-          <p class="ps-take__t">Classify the door first.</p>
-          <p class="ps-take__b">Type-2 (reversible): decide fast. Type-1 (one-way door): slow down, pre-mortem. The read sets the rigor.</p>
+          <p class="ps-take__t">What do we give up?</p>
+          <p class="ps-take__b">The real price of a choice is what it pushes out. This is one of eight short rules.</p>
+          <p class="he-go"><a href="#heuristics">See the eight rules</a></p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">02</span>
-          <p class="ps-take__t">Price the opportunity cost.</p>
-          <p class="ps-take__b">&ldquo;Every yes is a no to something else&rdquo; (Doshi). Cost the alternative you're not doing — the real price of a choice is what it displaces.</p>
+          <p class="ps-take__t">Are we in a known trap?</p>
+          <p class="ps-take__b">For example: the team counts features shipped, not results. Each trap has a sign and a way out.</p>
+          <p class="he-go"><a href="#anti-patterns">See the traps</a></p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">03</span>
-          <p class="ps-take__t">Check whether you're in the build trap.</p>
-          <p class="ps-take__b">If success means features shipped rather than outcomes moved, the process is the problem — not the backlog (Perri).</p>
+          <p class="ps-take__t">What did we not see?</p>
+          <p class="ps-take__b">There are five blind spots. For a one-way door, name each one before you commit. For a two-way door, the biggest one is enough.</p>
+          <p class="he-go"><a href="#try-it">Check your blind spots</a></p>
         </div>
       </div>
     </div>
@@ -127,27 +176,27 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Decision heuristics</p>
-        <h2 class="ps-h2" data-reveal>Three to apply by name. Three to judge by. Two that gate the build.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The dashed cards are apply-by-name pointers. The first three solid cards carry the judgment; the last two are Discovery's build gate.</p>
+        <h2 class="ps-h2" data-reveal>Eight short rules for a decision.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Use the name of the rule in a discussion. It saves a long explanation. For more on the last two, see <a href="../discovery/index.html">Discovery</a>.</p>
       </div>
 
-      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Apply by name</p>
+      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Name them in a discussion</p>
       <div class="ps-grid" data-stagger style="margin-bottom:40px;">
         <article class="ps-heur ps-heur--pointer">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Regret-minimization</h3><span class="ps-heur__src">canon</span></div>
-          <p class="ps-heur__body">Reserve it for <b>big one-way bets only</b> — project yourself forward and choose the path you'll least regret. Overkill for reversible calls.</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Regret-minimization</h3></div>
+          <p class="ps-heur__body">For <b>big one-way bets only</b>. Look back from the future and choose the path you'll least regret.</p>
         </article>
         <article class="ps-heur ps-heur--pointer">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Reversibility</h3><span class="ps-heur__src">canon</span></div>
-          <p class="ps-heur__body"><b>Type-2</b> (reversible) &mdash; decide fast. <b>Type-1</b> (one-way door) &mdash; slow down, pre-mortem. The classification is the whole heuristic.</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Reversibility</h3></div>
+          <p class="ps-heur__body">The two doors at the top of this page. <b>Say which door it is</b>, and the pace is clear.</p>
         </article>
         <article class="ps-heur ps-heur--pointer">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Opportunity cost</h3><span class="ps-heur__src">Doshi</span></div>
-          <p class="ps-heur__body">Price the cost of <b>not</b> doing the alternative. <b>&ldquo;Every yes is a no to something else.&rdquo;</b></p>
+          <p class="ps-heur__body">Count what you give up: the alternative you don't do. <b>&ldquo;Every yes is a no to something else.&rdquo;</b></p>
         </article>
       </div>
 
-      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">These carry the judgment · plus Discovery's build gate</p>
+      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Question the plan, then check before you build</p>
       <div class="ps-grid" data-stagger>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Build-trap detector</h3><span class="ps-heur__src">Perri</span></div>
@@ -162,7 +211,7 @@
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Value-exchange check</h3><span class="ps-heur__src">Perri</span></div>
-          <p class="ps-heur__body">Every decision must <b>create customer value AND capture business value</b>. One-sided is not sustainable — a delight that never monetizes and a monetization that never delights both decay.</p>
+          <p class="ps-heur__body">Every decision must <b>create customer value AND capture business value</b>. A decision that does only one of the two does not last.</p>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Minimum Lovable &gt; Minimum Viable</h3><span class="ps-heur__src">term: de Haaff</span></div>
@@ -186,26 +235,26 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Anti-patterns · the tell, and the fix</p>
-        <h2 class="ps-h2" data-reveal>Thirteen ways it goes wrong. Thirteen ways back.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Eight classic failure modes and five the AI era added. Each pairs the <span style="color:#e0977c;font-weight:600;">tell</span> — how you notice it — with the <span style="color:#74b7a2;font-weight:600;">fix</span> that pulls you out.</p>
+        <h2 class="ps-h2" data-reveal>Traps, and the way out of each.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Eight classic traps, then five from the AI era. Each card pairs the <span style="color:#e0977c;font-weight:600;">tell</span> — how you notice it — with the <span style="color:#74b7a2;font-weight:600;">fix</span> that pulls you out.</p>
       </div>
 
-      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:14px;">Classic 8</p>
+      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:14px;">Eight classic traps</p>
       <div class="ps-wall" data-stagger style="margin-bottom:36px;">
         <article class="ps-tf">
           <h3 class="ps-tf__name">Feature Factory</h3>
           <div class="ps-tf__split">
-            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Output-measured — success is count of features shipped.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Success is the count of features shipped.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">A problem + outcome metric per item.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Give each item a problem and an outcome metric.</p></div>
           </div>
         </article>
         <article class="ps-tf">
           <h3 class="ps-tf__name">HiPPO<span class="ps-tf__gloss">highest-paid person's opinion</span></h3>
           <div class="ps-tf__split">
-            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">authority wins</p></div>
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">The highest rank decides, not the evidence.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">frameworks + experiments</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Compare the options with a framework, then run an experiment.</p></div>
           </div>
         </article>
         <article class="ps-tf">
@@ -213,59 +262,59 @@
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Endless research, no decision.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Time-boxed discovery to a &ldquo;sufficient-confidence&rdquo; bar.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Set an end date for discovery, and say how sure is sure enough.</p></div>
           </div>
         </article>
         <article class="ps-tf">
           <h3 class="ps-tf__name">Solution-first</h3>
           <div class="ps-tf__split">
-            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Spec written before the problem is framed.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">The spec is written before the problem is clear.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">A JTBD problem statement first.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Write the customer's problem as a job to be done (JTBD) first.</p></div>
           </div>
         </article>
         <article class="ps-tf">
           <h3 class="ps-tf__name">Stakeholder appeasement</h3>
           <div class="ps-tf__split">
-            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Yes to all requests.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Every request gets a yes.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Transparent prioritization + a published &ldquo;not doing&rdquo; list.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Show how you prioritize, and publish a &ldquo;not doing&rdquo; list.</p></div>
           </div>
         </article>
         <article class="ps-tf">
           <h3 class="ps-tf__name">Metric vanity</h3>
           <div class="ps-tf__split">
-            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Signups/downloads as the headline.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Signups or downloads are the headline.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">North Star + activation/retention.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Report the North Star, activation and retention instead.</p></div>
           </div>
         </article>
         <article class="ps-tf">
           <h3 class="ps-tf__name">Premature scaling</h3>
           <div class="ps-tf__split">
-            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Scaling before product-market fit.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">You scale before product-market fit.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Fix retention first.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">First make sure that customers stay (retention).</p></div>
           </div>
         </article>
         <article class="ps-tf">
           <h3 class="ps-tf__name">Ivory-tower PM</h3>
           <div class="ps-tf__split">
-            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Data only — no direct customer contact.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">The PM sees only data and never talks to customers.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Weekly customer contact.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Talk to customers every week.</p></div>
           </div>
         </article>
       </div>
 
-      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:14px;">AI-era 5 · new failure modes</p>
+      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:14px;">Five traps of the AI era</p>
       <div class="ps-wall" data-stagger>
         <article class="ps-tf">
           <h3 class="ps-tf__name">Shiny-object<span class="ps-tf__era">AI-era</span></h3>
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Chasing AI because it's AI.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Demand a sharp problem + an eval plan before building. A demo is not a product.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Ask for a sharp problem, and for a plan of how you will check the AI's answers. A demo is not a product.</p></div>
           </div>
         </article>
         <article class="ps-tf">
@@ -273,7 +322,7 @@
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Leadership drops AI features over the PM.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Surface the opportunity cost, re-anchor the decision on the problem. (Udezue)</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Show what it pushes out, and bring the talk back to the problem (Udezue).</p></div>
           </div>
         </article>
         <article class="ps-tf">
@@ -281,7 +330,7 @@
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">A happy-path demo treated as shippable.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Gate on eval pass-rate + real traces, not the rehearsed path.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Decide on real answers and on the share that pass your <a href="../ai-native/index.html#evals">evals</a> (repeatable tests), not on the rehearsed path.</p></div>
           </div>
         </article>
         <article class="ps-tf">
@@ -289,15 +338,15 @@
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Cheap generation floods the backlog.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Raise the bar, not the throughput. Most ideas still shouldn't ship.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Raise the bar, not the speed. Most ideas still shouldn't ship.</p></div>
           </div>
         </article>
         <article class="ps-tf">
-          <h3 class="ps-tf__name">Shipping-velocity-as-vanity<span class="ps-tf__era">AI-era</span></h3>
+          <h3 class="ps-tf__name">Speed as vanity<span class="ps-tf__era">AI-era</span></h3>
           <div class="ps-tf__split">
-            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Ship-count as the headline metric.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Feature Factory again, at AI speed: ship-count is the headline metric.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Learning velocity &gt; shipping velocity. Measure outcomes, not output.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Ask how fast you learn, not how fast you ship. Measure outcomes, not output.</p></div>
           </div>
         </article>
       </div>
@@ -309,9 +358,17 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Try it</p>
-        <h2 class="ps-h2" data-reveal>Tag your own decision.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The blind-spot tagger, live: match the ritual to the stakes — the full five-point check for high-stakes or irreversible calls, a one-line tag for the rest. It writes the decision tag for you.</p>
+        <h2 class="ps-h2" data-reveal>Check your blind spots.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Take the decision from the first step. Say your answer to each question out loud, or write it in your notes. No answer means a blind spot.</p>
       </div>
+      <ol class="he-spots" data-stagger>
+        <li><b>Framework</b><span>Which method did I use, and which one did I not pick?</span></li>
+        <li><b>Context</b><span>Which stage, size and industry do I take for granted?</span></li>
+        <li><b>Survivorship</b><span>Are my examples only the rare winners?</span></li>
+        <li><b>Recency</b><span>Will this last, or is it a trend?</span></li>
+        <li><b>Contrarian view</b><span>What is the best argument against me?</span></li>
+      </ol>
+      <p class="ps-body ps-measure" data-reveal style="margin:0;"><b>Now count them.</b> One-way door: choose “High-stakes” and tick each question you answered. The count starts at 0/5, and all five must be ticked. Two-way door: choose “Routine”. It shows one line: write it in your notes and fill the gaps.</p>
       <div class="tl-mount" data-tool="blindspot" data-reveal>
         <p class="tl-nojs"><b>The blind-spot tagger needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#blind-spot">Tools page</a>.</p>
       </div>
@@ -327,6 +384,18 @@
         <h2 class="ps-h2" data-reveal>Where this connects.</h2>
       </div>
       <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../topics/business-case/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Business case, forecast and budget</p>
+          <p class="ps-rel__desc">Is this worth funding?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../../topics/behavioral-economics/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Behavioral economics for products</p>
+          <p class="ps-rel__desc">Why do they ask for it but not use it?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
         <a class="ps-rel" href="../calibration/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Industry calibration &amp; base rates</p>
@@ -353,7 +422,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

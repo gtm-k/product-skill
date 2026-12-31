@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User harm, minors, abuse and moderation — product-skill</title>
+<meta name="description" content="Your boss asks how your feature could be used to hurt people. This page helps you find harm, keep screens fair, protect children, and check if your response to abuse works.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="User harm, minors, abuse and moderation — product-skill">
+<meta property="og:description" content="Your boss asks how your feature could be used to hurt people. This page helps you find harm, keep screens fair, protect children, and check if your response to abuse works.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+/* 4Cs: who does what to the child */
+#user-harm .uh-cs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 2px 0 6px; padding: 0; list-style: none; }
+#user-harm .uh-cs li { background: var(--paper); border: 1px solid var(--hair); border-radius: 4px; padding: 14px 14px 13px; font-size: 14px; line-height: 1.4; }
+#user-harm .uh-cs svg { display: block; width: 116px; height: 52px; margin: 0 0 9px; }
+#user-harm .uh-cs b { display: block; font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.2; margin-bottom: 2px; }
+#user-harm .fw-card p.uh-cross { border-radius: 4px; background: rgba(124,58,237,.08); padding: 10px 14px; margin: 0 0 16px; font-size: 14.5px; line-height: 1.4; color: var(--ink-800); }
+#user-harm .uh-child { fill: var(--accent); } #user-harm .uh-adult { fill: var(--ink-600); } #user-harm .uh-peer { fill: var(--ink-400); }
+#user-harm .uh-ln { fill: none; stroke: var(--ink-800); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#user-harm .uh-box { fill: var(--cream-card); stroke: var(--ink-600); stroke-width: 1.6; }
+#user-harm .uh-soft { fill: none; stroke: var(--ink-400); stroke-width: 2.4; stroke-linecap: round; }
+/* two questions inside the test step */
+#user-harm .uh-proc { margin: 4px 0 18px !important; }
+#user-harm .uh-proc > li { padding-bottom: 17px !important; }
+#user-harm .uh-proc > li:last-child { padding-bottom: 0 !important; }
+#user-harm .uh-q2 { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+#user-harm .uh-q2 li { background: var(--paper); border: 1px solid var(--hair); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; padding: 8px 13px; color: var(--ink-800); }
+/* evasion test: one mark is one feature */
+#user-harm .uh-ev { list-style: none; margin: 0 0 16px; padding: 0; }
+#user-harm .uh-ev li, #user-harm .uh-evh { display: grid; gap: 8px 32px; }
+#user-harm .uh-evh { gap: 0 32px; }
+#user-harm .uh-ev li:last-child { padding-bottom: 2px; }
+#user-harm .uh-ev li { border-top: 1px solid var(--hair); padding: 13px 0; font-size: 14.5px; line-height: 1.45; align-items: center; }
+#user-harm .uh-ev li > span:first-child b { font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.2; }
+#user-harm .uh-evh p { margin: 0 0 12px !important; }
+#user-harm .uh-dots { display: flex; gap: 12px; align-items: center; }
+#user-harm .uh-dots > span { display: flex; flex-wrap: wrap; gap: 4px; max-width: 540px; }
+#user-harm .uh-dots i { width: 14px; height: 14px; box-sizing: border-box; }
+#user-harm .uh-dots .n { font-family: var(--mono); font-size: 15px; }
+#user-harm .is-red i { background: linear-gradient(45deg, transparent 45.5%, var(--cream-card) 45.5% 54.5%, transparent 54.5%), linear-gradient(-45deg, transparent 45.5%, var(--cream-card) 45.5% 54.5%, transparent 54.5%), var(--tell); border-radius: 2px; }
+#user-harm .is-yellow i { background: linear-gradient(90deg, var(--disc-calibration) 50%, transparent 50%); border: 2px solid var(--disc-calibration); border-radius: 2px; }
+#user-harm .is-green i { background: var(--fix); border-radius: 50%; }
+@media (min-width: 1040px) { #user-harm .uh-ev li, #user-harm .uh-evh { grid-template-columns: 7fr 9fr; } }
+@media (min-width: 1040px) and (max-width: 1190px) { #user-harm .uh-dots i { width: 12px; height: 12px; } #user-harm .uh-dots > span { gap: 3px; } }
+/* two cards in a row: widths that let both end at about the same height */
+@media (min-width: 1040px) { #user-harm .fw-grid > .uh-5 { grid-column: span 5; } #user-harm .fw-grid > .uh-6 { grid-column: span 6; } #user-harm .fw-grid > .uh-7 { grid-column: span 7; } #user-harm .uh-5 .fw-cols { grid-template-columns: 1fr; gap: 6px; } #user-harm .uh-7 .uh-help { grid-template-columns: 1fr 300px; } }
+@media (min-width: 1040px) and (max-width: 1190px) { #user-harm .uh-7 .uh-help { grid-template-columns: 1fr 280px; column-gap: 22px; } #user-harm .uh-7 .uh-help p.uh-lead { font-size: 21px; } #user-harm .uh-7 .uh-vamp text { font-size: 16.5px; } }
+/* five small screens */
+#user-harm .uh-scr { list-style: none; margin: 4px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px 22px; }
+#user-harm .uh-scr li { font-family: var(--serif); font-size: 18px; line-height: 1.25; color: var(--ink-800); text-wrap: balance; }
+#user-harm .uh-scr svg { overflow: visible; display: block; width: 100%; max-width: 190px; height: auto; margin-bottom: 10px; }
+#user-harm .uh-w { fill: var(--paper); stroke: var(--ink-400); stroke-width: 1.4; }
+#user-harm .uh-t { fill: var(--sh-track); }
+#user-harm .uh-b { fill: var(--accent); }
+#user-harm .uh-o { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+#user-harm .uh-x { fill: none; stroke: var(--tell); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#user-harm .uh-h { fill: rgba(168,68,44,.16); stroke: var(--tell); stroke-width: 1.8; }
+#user-harm .uh-cap { font-size: 13px !important; line-height: 1.45 !important; color: var(--ink-400); }
+/* three groups, one offer */
+#user-harm .uh-lift { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 26px; }
+#user-harm .uh-lift li { display: grid; align-content: start; grid-template-rows: 214px auto auto; font-size: 14px; line-height: 1.4; }
+#user-harm .uh-lift__p { display: flex; flex-direction: column; justify-content: flex-end; border-bottom: 2px solid var(--ink-800); }
+#user-harm .uh-lift__p b { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.05; letter-spacing: -.01em; margin-bottom: 5px; }
+#user-harm .uh-lift__b { display: block; height: calc(var(--v) * 4px); background: var(--c); }
+#user-harm .uh-lift svg { overflow: visible; display: block; width: 104px; height: 66px; margin: 12px 0 9px; }
+#user-harm .uh-lift text { font-family: var(--sans); font-size: 12.5px; }
+#user-harm .fw-card p.uh-lead { font-family: var(--serif); font-size: 21px; line-height: 1.32; color: var(--ink-800); margin: 0 0 14px; text-wrap: balance; }
+/* rules as lines */
+#user-harm .uh-rules { list-style: none; margin: 4px 0 24px; padding: 0; display: grid; gap: 14px; font-size: 15px; line-height: 1.45; }
+#user-harm .uh-rules li { padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); color: var(--ink-800); }
+#user-harm .uh-steps { margin: 6px 0 18px; font-size: 13.5px; color: var(--ink-600); }
+#user-harm .uh-steps div { display: grid; grid-template-columns: 46px 1fr; align-items: center; margin-bottom: 11px; }
+#user-harm .uh-steps svg { display: block; width: 100%; max-width: 262px; height: auto; }
+#user-harm .fw-card p.uh-cost { margin-bottom: 6px; }
+#user-harm .uh-nums { margin-bottom: 10px; }
+#user-harm .uh-nums b { font-size: 25px; }
+/* settings panel */
+#user-harm .uh-set { box-sizing: border-box; width: 100%; max-width: 420px; list-style: none; margin: 2px 0 14px; padding: 4px 16px; background: var(--paper); border: 1px solid var(--hair); border-radius: 10px; font-size: 15px; line-height: 1.4; color: var(--ink-800); }
+#user-harm .uh-set ul { list-style: none; margin: 0; padding: 0; }
+#user-harm .uh-set__r { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 7px 0; border-top: 1px solid var(--hair); }
+#user-harm .uh-set > li:first-child { border-top: 0; }
+#user-harm .uh-set__g { border-top: 1px solid var(--ink-400); padding: 12px 0 0; }
+#user-harm .uh-set__g > b { display: block; font-size: 13px; color: var(--ink-400) !important; padding-bottom: 6px; }
+#user-harm .uh-sw { flex: none; position: relative; width: 36px; height: 20px; border-radius: 10px; background: var(--fix); }
+#user-harm .uh-sw::after { content: ""; position: absolute; top: 3px; right: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+#user-harm .uh-sw.is-off { background: none; border: 1.5px solid var(--ink-400); box-sizing: border-box; }
+#user-harm .uh-sw.is-off::after { right: auto; left: 2px; top: 2px; width: 13px; height: 13px; background: var(--ink-400); }
+/* dates */
+@media (min-width: 681px) { #user-harm .uh-dates th:nth-child(1) { width: 40%; } #user-harm .uh-dates th:nth-child(2) { width: 34%; }
+#user-harm .uh-dates td, #user-harm .uh-dates tbody th { padding-top: 19px; padding-bottom: 19px; } }
+#user-harm .uh-dates tr > :last-child { padding-right: 0; }
+@media (min-width: 681px) { #user-harm .uh-dates tbody tr:last-child > * { border-bottom: 0; padding-bottom: 0; } }
+@media (min-width: 1040px) and (max-width: 1190px) { #user-harm .uh-dates td, #user-harm .uh-dates tbody th { padding-top: 26px; padding-bottom: 26px; } }
+@media (min-width: 1040px) { #user-harm .uh-dates td, #user-harm .uh-dates tbody th { padding-top: 34px; padding-bottom: 34px; } }
+#user-harm .uh-tl + .fw-tablewrap { margin-bottom: 0; }
+@media (max-width: 680px) { #user-harm .uh-dates tr:last-child, #user-harm .uh-dates tr:last-child td:last-child { padding-bottom: 0; } }
+#user-harm .uh-dates tbody th small { font-size: 13.5px; }
+#user-harm .uh-dates tbody th b { font-family: var(--mono); font-weight: 400; font-size: 13.5px; white-space: nowrap; }
+/* two reasons for one low rate */
+#user-harm .uh-over { margin: 2px 0 16px; }
+#user-harm .uh-over__t { font-family: var(--serif); font-size: 17.5px; line-height: 1.2; color: var(--ink-800); margin: 0 0 6px; }
+#user-harm .uh-over__b { position: relative; height: 38px; background: var(--sh-track); border-radius: 4px; overflow: hidden; margin-bottom: 16px; }
+#user-harm .uh-nb { white-space: nowrap; }
+#user-harm .uh-over__b > * { position: absolute; left: 0; top: 0; bottom: 0; box-sizing: border-box; width: var(--v); }
+#user-harm .uh-ov { background: var(--tell); }
+#user-harm .uh-ap { background: repeating-linear-gradient(135deg, var(--accent) 0 3px, transparent 3px 7px); border: 2px solid var(--accent); }
+#user-harm .uh-over figcaption, #user-harm .uh-steps figcaption { margin-top: 10px; }
+#user-harm .uh-key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; line-height: 1.45; color: var(--ink-600); }
+#user-harm .uh-key li { display: flex; align-items: center; gap: 7px; }
+#user-harm .uh-key i { width: 13px; height: 13px; border-radius: 3px; box-sizing: border-box; }
+#user-harm .uh-over__b .uh-ov { top: 7px; bottom: 7px; }
+#user-harm .uh-key .uh-all { background: rgba(26,23,18,.16); }
+/* VAMP: both limits together */
+#user-harm .uh-vamp { margin: 2px 0 14px; }
+#user-harm .uh-vamp svg { display: block; width: 100%; max-width: 340px; height: auto; }
+#user-harm .uh-vamp text, #user-harm .uh-field text { font-family: var(--sans); font-size: 14.5px; fill: var(--ink-600); }
+#user-harm .uh-vamp .s, #user-harm .uh-field .s { fill: var(--ink-800); font-weight: 600; }
+/* ten thousand people */
+#user-harm .uh-help p.uh-lead { font-size: 25px; line-height: 1.3; margin: 24px 0; }
+#user-harm .uh-help p { margin-bottom: 16px; }
+#user-harm .uh-help { display: grid; gap: 14px 28px; }
+#user-harm .uh-help p.uh-two { font-size: 13.5px; padding: 10px 8px 10px 12px; }
+#user-harm .uh-two span { display: inline-block; }
+@media (min-width: 760px) { #user-harm .uh-help { grid-template-columns: 1fr 400px; } }
+#user-harm .uh-field { margin: 0 0 16px; }
+#user-harm .uh-field svg { display: block; width: 400px; max-width: 100%; height: auto; }
+#user-harm .uh-field__k { display: flex; justify-content: space-between; gap: 12px; max-width: 400px; font-size: 13.5px; line-height: 1.3; margin-bottom: 1px; }
+#user-harm .uh-field__k span { white-space: nowrap; }
+#user-harm .uh-field__k i { display: inline-block; width: 13px; height: 13px; box-sizing: border-box; border: 2.4px solid var(--tell); border-radius: 50%; margin-right: 9px; vertical-align: -1px; }
+#user-harm .uh-field figcaption { font-size: 13.5px; line-height: 1.4; color: var(--ink-600); margin-top: 6px; }
+#user-harm .uh-tl { margin: 12px 0 30px; font-size: 13.5px; line-height: 1.35; color: var(--ink-600); }
+#user-harm .uh-tl__up, #user-harm .uh-tl__dn { position: relative; height: 40px; }
+#user-harm .uh-tl span { position: absolute; top: 0; white-space: nowrap; }
+#user-harm .uh-tl .is-now { right: 0; text-align: right; }
+#user-harm .uh-tl span b { display: block; white-space: nowrap; font-family: var(--mono); font-weight: 400; font-size: 13.5px; }
+#user-harm .uh-tl__ax { position: relative; height: 16px; margin: 4px 0 6px; }
+#user-harm .uh-tl__ax::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; border-top: 2px solid var(--ink-400); }
+#user-harm .uh-tl__ax u { position: absolute; top: 4px; height: 8px; border-left: 1px solid var(--ink-400); }
+#user-harm .uh-tl__ax em { position: absolute; left: 88.7%; width: 11.3%; top: 1px; height: 14px; background: repeating-linear-gradient(135deg, var(--ink-400) 0 2px, transparent 2px 6px); }
+#user-harm .uh-tl__ax em::before { content: ""; position: absolute; left: 50%; top: -8px; height: 8px; border-left: 1px solid var(--ink-400); }
+#user-harm .uh-tl__ax i { position: absolute; top: 0; width: 16px; height: 16px; margin-left: -8px; box-sizing: border-box; border-radius: 50%; background: var(--accent); }
+@media (min-width: 760px) and (max-width: 1039px) { #user-harm .fw-grid > .is-third { grid-column: span 12; } }
+@media (max-width: 860px) { #user-harm .uh-scr { grid-template-columns: 1fr; gap: 0; } #user-harm .uh-scr li { display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: center; border-top: 1px solid var(--hair); padding: 10px 0; } #user-harm .uh-scr li:first-child { border-top: 0; } #user-harm .uh-scr svg { margin: 0; } }
+@media (max-width: 520px) { #user-harm .uh-lift { gap: 0 12px; } #user-harm .uh-lift li { font-size: 13px; } #user-harm .uh-lift__p b { font-size: 25px; } #user-harm .uh-lift svg { width: 92px; height: auto; } #user-harm .uh-lift text { font-size: 15px; } #user-harm .uh-dots i { width: 13px; height: 13px; } #user-harm .uh-dots > span { max-width: 255px; } #user-harm .uh-tl { font-size: 12.5px; } #user-harm .uh-tl span b { font-size: 12.5px; } }
+@media (max-width: 372px) { #user-harm .uh-lift text { font-size: 16.5px; } #user-harm .uh-field__k { font-size: 12.5px; } #user-harm .uh-field__k i { margin-right: 5px; } }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#user-harm-find" data-target="Find the harm before launch"><span class="ps-rail__label">Find the harm before launch</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#user-harm-choice" data-target="Check the choice screen"><span class="ps-rail__label">Check the choice screen</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#user-harm-minors" data-target="Protect minors and victims"><span class="ps-rail__label">Protect minors and victims</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#user-harm-moderate" data-target="Moderate and measure"><span class="ps-rail__label">Moderate and measure</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#user-harm-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#user-harm-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="user-harm">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#protect">Protect people and stay legal</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">User harm, minors, abuse and moderation</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Your boss asks how your feature could be used to hurt people. This page helps you find harm, keep screens fair, protect children, and check if your response to abuse works.</p></div>
+  <p class="fw-start"><b>Start here:</b> Ask <a href="#user-harm-process">two questions</a> about your next feature: can someone use it to hurt others? Can the harmed person notice it, stop it and regain control?</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#user-harm-find"><b>Find the harm before launch</b><span>how a feature could hurt people</span></a></li><li><a href="#user-harm-choice"><b>Check the choice screen</b><span>spot a push toward yes</span></a></li><li><a href="#user-harm-minors"><b>Protect minors and victims</b><span>protective settings, rules with dates</span></a></li><li><a href="#user-harm-moderate"><b>Moderate and measure</b><span>does your response work?</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#user-harm-find">Could someone use this to hurt others?</a></li><li><a href="#user-harm-screen">Is this screen manipulative?</a></li><li><a href="#user-harm-defaults">Which defaults for under-18s?</a></li><li><a href="#user-harm-appeals">Do we ban the wrong people?</a></li><li><a href="#user-harm-prevalence">Is abuse rising?</a></li><li><a href="#user-harm-disputes">Are card disputes too high?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="user-harm-find" data-screen-label="Find the harm before launch"><div class="ps-inner">
+  <h2 class="ps-h2">Find the harm before launch</h2>
+  <p class="fw-why">A feature can work as planned and still help one person hurt another.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="4Cs of online risk">
+      <h3 class="fw-card__name">4Cs of online risk</h3>
+      <p class="fw-src"><a href="https://better-internet-for-kids.europa.eu/sites/default/files/documents/167024/200055/Good%20practice%20guide%20-%20Classifying%20and%20responding%20to%20online%20risk%20to%20children%20-%20FINAL%20-%20February%202023.pdf" target="_blank" rel="noopener">Livingstone &amp; Stoilova, 2021</a></p>
+      <p><b>For each feature a child can reach</b>, list:</p>
+      <ul class="uh-cs" role="list"><li><svg viewBox="0 0 116 52" data-viz aria-hidden="true"><rect class="uh-box" x="1" y="8" width="46" height="36" rx="3"/><path class="uh-soft" d="M9 18h30M9 26h30M9 34h18"/><path class="uh-ln" d="M55 28H79M74 24l5 4-5 4"/><g class="uh-child" transform="translate(98 45) scale(1)"><circle cx="0" cy="-23" r="6.2"/><path d="M-10 0v-5c0-6 4-9.5 10-9.5s10 3.5 10 9.5v5z"/></g></svg><b>Content</b> what they see</li><li><svg viewBox="0 0 116 52" data-viz aria-hidden="true"><g class="uh-adult" transform="translate(18 50) scale(1.5)"><circle cx="0" cy="-23" r="6.2"/><path d="M-10 0v-5c0-6 4-9.5 10-9.5s10 3.5 10 9.5v5z"/></g><path class="uh-ln" d="M45 28H79M74 24l5 4-5 4"/><g class="uh-child" transform="translate(98 45) scale(1)"><circle cx="0" cy="-23" r="6.2"/><path d="M-10 0v-5c0-6 4-9.5 10-9.5s10 3.5 10 9.5v5z"/></g></svg><b>Contact</b> adults who target them</li><li><svg viewBox="0 0 116 52" data-viz aria-hidden="true"><g class="uh-peer" transform="translate(12 45) scale(1)"><circle cx="0" cy="-23" r="6.2"/><path d="M-10 0v-5c0-6 4-9.5 10-9.5s10 3.5 10 9.5v5z"/></g><g class="uh-peer" transform="translate(36 45) scale(1)"><circle cx="0" cy="-23" r="6.2"/><path d="M-10 0v-5c0-6 4-9.5 10-9.5s10 3.5 10 9.5v5z"/></g><path class="uh-ln" d="M53 28H81M76 24l5 4-5 4M58 24l-5 4 5 4"/><g class="uh-child" transform="translate(98 45) scale(1)"><circle cx="0" cy="-23" r="6.2"/><path d="M-10 0v-5c0-6 4-9.5 10-9.5s10 3.5 10 9.5v5z"/></g></svg><b>Conduct</b> what peers do</li><li><svg viewBox="0 0 116 52" data-viz aria-hidden="true"><rect class="uh-box" x="5" y="2" width="38" height="48" rx="3"/><path class="uh-soft" d="M12 12h24M12 20h24"/><path class="uh-x" d="M12 39c4-10 6-8 6-2s4 4 6 0 4 2 11 0"/><path class="uh-ln" d="M55 28H79M74 24l5 4-5 4M60 24l-5 4 5 4"/><g class="uh-child" transform="translate(98 45) scale(1)"><circle cx="0" cy="-23" r="6.2"/><path d="M-10 0v-5c0-6 4-9.5 10-9.5s10 3.5 10 9.5v5z"/></g></svg><b>Contract risks</b> gambling, fraud, dark patterns (manipulative screens)</li></ul>
+      <p class="uh-cross">Then privacy, health and fair treatment.</p>
+      <p class="fw-limit"><span><a href="https://core-evidence.eu/posts/4-cs-of-online-risk" target="_blank" rel="noopener">Sorts risks</a>, does not rate them.</span></p>
+    </article>
+    <article class="fw-card is-half" id="user-harm-process" data-entry="Process for Inclusive Safety">
+      <h3 class="fw-card__name">Process for Inclusive Safety</h3>
+      <p class="fw-src"><a href="https://alistapart.com/article/design-for-safety-excerpt/" target="_blank" rel="noopener">Eva PenzeyMoog, 2018</a></p>
+      <ol class="ps-flow ps-flow--stack uh-proc" role="list"><li>Research past abuse</li><li>Write <b>abuser and survivor</b> archetypes (typical profiles)</li><li>Brainstorm new abuse (→ <a class="fw-ref" href="../../pro/discovery/index.html#tests">Discovery PRO guide: pre-mortem</a>)</li><li>Design</li><li>Test<ol class="uh-q2" role="list"><li>Can the <b>abuser</b> succeed?</li><li>Can the <b>survivor</b> notice it, stop it and regain control?</li></ol></li></ol>
+      <p>Skip the second question only if blocking the abuser meets the survivor’s goal.</p>
+      <p class="fw-limit"><span>No study of its results found.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Three-minute evasion test">
+      <h3 class="fw-card__name">Three-minute evasion test</h3>
+      <p class="fw-src">our label; <a href="https://fairplayforkids.org/wp-content/uploads/2025/09/Teen-Accounts-Broken-Promises-How-Instagram-is-failing-to-protect-minors.pdf" target="_blank" rel="noopener">Béjar, Cybersecurity for Democracy, campaign groups, 2025</a></p>
+      <p class="fw-plain">Can anyone beat your safety features?</p>
+      <div class="uh-evh"><p>Test each as <b>normal teen, limit-dodging teen and adversary</b> (hostile outsider).</p><p>Of 47 Instagram teen-safety features: <b>30 red</b>, 9 yellow, 8 green.</p></div>
+      <ul class="uh-ev" role="list"><li><span><b>Red:</b> gone, or beaten by accident or in under three minutes.</span><span class="uh-dots is-red" data-viz aria-hidden="true"><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="n">30</b></span></li><li><span><b>Yellow:</b> works, but off by default, only reduces harm, or helps only its user.</span><span class="uh-dots is-yellow" data-viz aria-hidden="true"><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="n">9</b></span></li><li><span><b>Green:</b> works, no such limit.</span><span class="uh-dots is-green" data-viz aria-hidden="true"><span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="n">8</b></span></li></ul>
+      <p class="fw-plain">Example (ours): a false birth date switches the feature off in two minutes: red.</p>
+      <p><b>Fix red before release;</b> plan a fix for yellow (<span class="fw-ours">our view</span>).</p>
+      <p class="fw-limit"><span>One app, tested by critics; harm frequency not measured.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="user-harm-choice" data-screen-label="Check the choice screen"><div class="ps-inner">
+  <h2 class="ps-h2">Check the choice screen</h2>
+  <p class="fw-why">On a choice screen, people accept, join or cancel. If it pushes or misleads them (a dark pattern), more yeses can hide lost interest.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="user-harm-screen" data-entry="Five-question dark-pattern test">
+      <h3 class="fw-card__name">Five-question dark-pattern test</h3>
+      <p class="fw-src"><a href="https://arxiv.org/html/1907.07032v2" target="_blank" rel="noopener">Mathur et al., 2019</a></p>
+      <ul class="uh-scr" role="list"><li><svg viewBox="0 0 160 104" data-viz aria-hidden="true"><rect class="uh-w" x="1" y="1" width="158" height="102" rx="6"/><rect class="uh-t" x="16" y="15" width="84" height="8" rx="4"/><rect class="uh-b" x="16" y="34" width="128" height="26" rx="4"/><rect class="uh-h" x="62" y="74" width="36" height="12" rx="3"/></svg><span>Does the screen make one option harder?</span></li><li><svg viewBox="0 0 160 104" data-viz aria-hidden="true"><rect class="uh-w" x="1" y="1" width="158" height="102" rx="6"/><rect class="uh-t" x="16" y="13" width="84" height="8" rx="4"/><rect class="uh-o" x="16" y="58" width="36" height="32" rx="3"/><rect class="uh-h" x="62" y="34" width="36" height="56" rx="3" stroke-dasharray="5 4"/><rect class="uh-b" x="108" y="32" width="36" height="58" rx="3"/></svg><span>Hide that it steers people?</span></li><li><svg viewBox="0 0 160 104" data-viz aria-hidden="true"><rect class="uh-w" x="1" y="1" width="158" height="102" rx="6"/><circle class="uh-h" cx="80" cy="36" r="21"/><path class="uh-x" d="M80 23v13l9 6"/><rect class="uh-b" x="36" y="70" width="88" height="20" rx="4"/></svg><span>Create a false belief?</span></li><li><svg viewBox="0 0 160 104" data-viz aria-hidden="true"><rect class="uh-w" x="1" y="1" width="158" height="102" rx="6"/><rect class="uh-t" x="16" y="15" width="84" height="8" rx="4"/><rect class="uh-t" x="16" y="30" width="128" height="8" rx="4"/><rect class="uh-h" x="16" y="45" width="128" height="16" rx="3"/><path class="uh-x" stroke-width="1.6" d="M24 58l8-10M38 58l8-10M52 58l8-10M66 58l8-10M80 58l8-10M94 58l8-10M108 58l8-10M122 58l8-10"/><rect class="uh-b" x="36" y="72" width="88" height="20" rx="4"/></svg><span>Hide or delay needed facts?</span></li><li><svg viewBox="0 0 160 104" data-viz aria-hidden="true"><rect class="uh-w" x="1" y="1" width="158" height="102" rx="6"/><rect class="uh-t" x="16" y="15" width="84" height="8" rx="4"/><rect class="uh-b" x="16" y="42" width="58" height="26" rx="4"/><rect class="uh-h" x="86" y="42" width="58" height="26" rx="4" stroke-dasharray="5 4" style="fill:none"/><path class="uh-x" d="M107 47l16 16M123 47l-16 16"/></svg><span>Remove choices?</span></li></ul>
+      <p class="uh-cap" data-viz>Schematic</p>
+      <p><b>Fix each yes.</b> One exception (<span class="fw-ours">our view</span>): a short fake-door test, a button for a feature not built yet; a click shows “coming soon” <span class="uh-nb">(→ <a class="fw-ref" href="../../pro/growth/index.html#motion">Growth PRO guide: fake-door tests</a>)</span>.</p>
+      <p>Decoys (prices that make another look better) can hide their effect; <b>check them</b> <span class="uh-nb">(→ <a class="fw-ref" href="../../pro/pricing/index.html#packaging">Pricing PRO guide: price tiers</a>)</span>.</p>
+      <p class="fw-limit"><span>Used on shopping sites; does not decide legality.</span></p>
+    </article>
+    <article class="fw-card is-two uh-6" data-entry="Mild versus aggressive lift">
+      <h3 class="fw-card__name">Mild versus aggressive lift</h3>
+      <p class="fw-src"><a href="https://content.naic.org/sites/default/files/national_meeting/Shining%20Light%20on%20Dark%20Patterns.pdf" target="_blank" rel="noopener">Luguri &amp; Strahilevitz, 2021</a></p>
+      <p class="fw-plain">What a pushy screen wins (the lift) and costs.</p>
+      <p>1,762 US adults, three groups, one <span class="uh-nb">free-then-paid</span> offer. <b>Accepted:</b></p>
+      <ul class="uh-lift" role="list"><li><span class="uh-lift__p"><b>11.3%</b> <span class="uh-lift__b" style="--v:11.3;--c:var(--ink-400)" data-viz aria-hidden="true"></span></span><svg viewBox="0 0 104 66" data-viz aria-hidden="true"><rect class="uh-w" x="1" y="1" width="102" height="64" rx="5"/><rect class="uh-o" x="10" y="9" width="84" height="21" rx="3.5"/><text x="52" y="24" text-anchor="middle" fill="#1a1712">yes</text><rect class="uh-o" x="10" y="36" width="84" height="21" rx="3.5"/><text x="52" y="51" text-anchor="middle" fill="#1a1712">no</text></svg><span>on a neutral screen</span></li><li><span class="uh-lift__p"><b>25.8%</b> <span class="uh-lift__b" style="--v:25.8;--c:var(--accent)" data-viz aria-hidden="true"></span></span><svg viewBox="0 0 104 66" data-viz aria-hidden="true"><rect class="uh-w" x="1" y="1" width="102" height="64" rx="5"/><rect class="uh-b" x="10" y="9" width="84" height="21" rx="3.5"/><text x="52" y="24" text-anchor="middle" fill="#fff">yes</text><rect fill="none" stroke="#6b6456" stroke-dasharray="3 3" x="10" y="36" width="34" height="21" rx="3.5"/><text x="27" y="51" text-anchor="middle" fill="#6b6456">no</text></svg><span>with mild dark patterns (“yes” preselected, “no” hidden)</span></li><li><span class="uh-lift__p"><b>41.9%</b> <span class="uh-lift__b" style="--v:41.9;--c:var(--tell)" data-viz aria-hidden="true"></span></span><svg viewBox="0 0 104 66" data-viz aria-hidden="true"><rect class="uh-w" x="1" y="1" width="102" height="64" rx="5"/><rect class="uh-b" x="10" y="9" width="84" height="21" rx="3.5"/><text x="52" y="24" text-anchor="middle" fill="#fff">yes</text><rect fill="none" stroke="#6b6456" stroke-dasharray="3 3" x="10" y="36" width="34" height="21" rx="3.5"/><text x="27" y="51" text-anchor="middle" fill="#6b6456">no</text><circle class="uh-h" cx="62" cy="46" r="9.5"/><path class="uh-x" stroke-width="1.7" style="stroke-width:1.7" d="M62 40v6l4 3"/><circle class="uh-h" cx="85" cy="46" r="9.5"/><text x="85" y="50.5" text-anchor="middle" fill="#a8442c" font-weight="600">?</text></svg><span>with aggressive ones (plus forced waits, trick question)</span></li></ul>
+      <p class="uh-cap" data-viz>Bars to scale; screens schematic</p>
+      <p>Only aggressive ones made people feel significantly (beyond chance) worse, but <b>both cut interest</b> in a <span class="uh-nb">follow-up</span> survey (score out of 7: <span class="uh-nb">4.46 neutral</span>, <span class="uh-nb">4.11 mild</span>, <span class="uh-nb">3.97 aggressive</span>).</p>
+      <p class="uh-lead">A mild win can look harmless: track willingness to return (<span class="fw-ours">our view</span>).</p>
+      <p class="fw-limit"><span>Survey experiment, finishers only; with quitters as “no”, 41.9% becomes 37.2%.</span></p>
+    </article>
+    <article class="fw-card is-third uh-6" data-entry="Cancel by the sign-up method">
+      <h3 class="fw-card__name">Cancel by the sign-up method</h3>
+      <p class="fw-src"><a href="https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-secures-historic-25-billion-settlement-against-amazon" target="_blank" rel="noopener">US FTC, Amazon Prime settlement, 2025</a></p>
+      <p class="fw-plain">What Amazon agreed with the FTC, the US consumer-protection regulator:</p>
+      <ul class="uh-rules" role="list"><li>Clear <b>decline button</b></li><li>Price, charge dates and auto-renewal <b>shown at enrollment</b></li><li><b>Cancel the way you joined</b></li></ul>
+      <p>Compare steps to join and leave (<span class="fw-ours">our view</span>).</p>
+      <figure class="uh-steps" data-viz aria-hidden="true"><div><span>join</span><svg viewBox="0 0 230 18"><path stroke="#6b6456" stroke-width="2" d="M9 9H77"/><circle cx="9" cy="9" r="7" fill="#7c3aed"/><circle cx="43" cy="9" r="7" fill="#7c3aed"/><circle cx="77" cy="9" r="7" fill="#7c3aed"/></svg></div><div><span>leave</span><svg viewBox="0 0 230 18"><path stroke="#6b6456" stroke-width="2" d="M9 9H77"/><path stroke="#a8442c" stroke-width="2" stroke-dasharray="4 3" d="M77 9H213"/><circle cx="9" cy="9" r="7" fill="#7c3aed"/><circle cx="43" cy="9" r="7" fill="#7c3aed"/><circle cx="77" cy="9" r="7" fill="#7c3aed"/><circle cx="111" cy="9" r="6.2" fill="#f9f7f2" stroke="#a8442c" stroke-width="2"/><circle cx="145" cy="9" r="6.2" fill="#f9f7f2" stroke="#a8442c" stroke-width="2"/><circle cx="179" cy="9" r="6.2" fill="#f9f7f2" stroke="#a8442c" stroke-width="2"/><circle cx="213" cy="9" r="6.2" fill="#f9f7f2" stroke="#a8442c" stroke-width="2"/></svg></div><figcaption class="uh-cap">Schematic</figcaption></figure>
+      <p class="uh-cost">Amazon’s cost:</p>
+      <ul class="fw-nums uh-nums" role="list"><li><b>$1 billion</b> penalty</li><li><b>$1.5 billion</b> refunds</li></ul>
+      <p>No wrongdoing admitted, but <a href="https://www.ftc.gov/system/files/ftc_gov/pdf/Amazon-ROSCA-Order-Filed_0.pdf" target="_blank" rel="noopener">the court found</a> Amazon took billing details <b>before showing all terms</b>, against ROSCA (US law, 2010).</p>
+      <p><b>UK consumer subscription contracts</b> made from <a class="uh-nb" href="https://www.legislation.gov.uk/uksi/2026/1365/made" target="_blank" rel="noopener">1 January 2027</a> (<a href="https://www.legislation.gov.uk/ukpga/2024/13/section/260" target="_blank" rel="noopener">Digital Markets, Competition and Consumers Act 2024, section 260</a>; read December 2026) must be <b>straightforward to end</b>; joined online, ended online. Ask counsel (your lawyer): are we <a href="https://assets.publishing.service.gov.uk/media/6b198c6032c9f5eec411ecb6/subscription-contracts-rules-guidance.pdf" target="_blank" rel="noopener">excluded</a>, and what applies to contracts made earlier?</p>
+      <p class="fw-limit"><span>One company’s order. The FTC’s 2024 subscription rule was <a href="https://www.federalregister.gov/documents/2026/03/13/2026-04952/rule-concerning-the-use-of-prenotification-negative-option-plans" target="_blank" rel="noopener">struck down in July 2025</a>; ROSCA still requires a simple way to stop recurring online charges. Ask counsel about state rules.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="user-harm-minors" data-screen-label="Protect minors and victims"><div class="ps-inner">
+  <h2 class="ps-h2">Protect minors and victims</h2>
+  <p class="fw-why">Minors are people under 18; set their protections from the start. The rules below also cover shared intimate images: ask a lawyer which apply.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third uh-5" id="user-harm-defaults" data-entry="Protective defaults for under-18s">
+      <h3 class="fw-card__name">Protective defaults for under-18s</h3>
+      <p class="fw-src"><a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-protection-minors" target="_blank" rel="noopener">European Commission</a>, <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:C_202505519" target="_blank" rel="noopener">EU Digital Services Act guidelines, 2025</a></p>
+      <p class="fw-plain">How each new account starts.</p>
+      <ul class="uh-set" role="list"><li class="uh-set__r">Private account <span class="uh-sw" data-viz aria-hidden="true"></span></li><li class="uh-set__r">Block or mute anyone <span class="uh-sw" data-viz aria-hidden="true"></span></li><li class="uh-set__r">No group adds without consent <span class="uh-sw" data-viz aria-hidden="true"></span></li><li class="uh-set__g"><b>Off</b><ul role="list"><li class="uh-set__r">Streaks <span class="uh-sw is-off" data-viz aria-hidden="true"></span></li><li class="uh-set__r">Autoplay <span class="uh-sw is-off" data-viz aria-hidden="true"></span></li><li class="uh-set__r">Push notifications <span class="uh-sw is-off" data-viz aria-hidden="true"></span></li><li class="uh-set__r">Read receipts <span class="uh-sw is-off" data-viz aria-hidden="true"></span></li></ul></li></ul>
+      <p class="fw-limit"><span>Voluntary, no guarantee, yet the Commission assesses compliance against them. <b>Ask your lawyer if they apply:</b> small firms are exempt (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32003H0361" target="_blank" rel="noopener">under 50 staff, up to €10 million revenue or balance sheet</a>), but not under the proposed EU KIDS Act (<a class="uh-nb" href="https://digital-strategy.ec.europa.eu/en/library/proposal-eu-kids-act-eu-keeping-internet-digital-spaces-accountable-and-trustworthy" target="_blank" rel="noopener">17 September 2026</a>); a minimum age in your terms does not settle it.</span></p>
+    </article>
+    <article class="fw-card is-two uh-7" data-entry="Dates to take to counsel">
+      <h3 class="fw-card__name">Dates to take to counsel</h3>
+      <p class="fw-src">read December 2026; incomplete, not proof of compliance</p>
+      <figure class="uh-tl" data-viz role="img" aria-label="Time line, to scale: US COPPA rule 22 April 2026, US TAKE IT DOWN Act 19 May 2026, read December 2026."><div class="uh-tl__up"><span style="left:7.6%"><b>22 April 2026</b> US COPPA rule</span><span class="is-now">read <b>December 2026</b></span></div><div class="uh-tl__ax"><u style="left:10.9%"></u><u style="left:22.2%"></u><u style="left:33.1%"></u><u style="left:44.4%"></u><u style="left:55.6%"></u><u style="left:66.5%"></u><u style="left:77.8%"></u><u style="left:88.7%"></u><em></em><i style="left:7.6%"></i><i style="left:17.5%"></i></div><div class="uh-tl__dn"><span style="left:17.5%"><b>19 May 2026</b> US TAKE IT DOWN Act</span></div></figure>
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack uh-dates" role="table">
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Published rule</th><th scope="col" role="columnheader">What it says</th><th scope="col" role="columnheader">Ask counsel</th></tr></thead>
+      <tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule" target="_blank" rel="noopener">US COPPA rule</a> (children’s privacy), <a href="https://www.law.cornell.edu/cfr/text/16/312.2" target="_blank" rel="noopener">under 13</a> <small>amended, comply by <b>22 April 2026</b></small></th><td role="cell" data-th="What it says">Verifiable <b>parental consent</b> before collecting personal data, with exceptions</td><td role="cell" data-th="Ask counsel">Directed to children, or aware of users under 13?</td></tr>
+      <tr role="row"><th scope="row" role="rowheader"><a href="https://www.law.cornell.edu/uscode/text/47/223a" target="_blank" rel="noopener">US TAKE IT DOWN Act</a> <small>removal process due by <b>19 May 2026</b></small></th><td role="cell" data-th="What it says">Intimate images shared without consent: <b>remove within 48 hours</b> of a valid request</td><td role="cell" data-th="Ask counsel">Does it cover our platform?</td></tr></tbody></table></div>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="user-harm-moderate" data-screen-label="Moderate and measure"><div class="ps-inner">
+  <h2 class="ps-h2">Moderate and measure</h2>
+  <p class="fw-why">Moderation means checking posts and users against your rules and acting on those that break them. These numbers help you check your response to abuse and fraud.</p>
+  <div class="fw-grid">
+    <article class="fw-card uh-5" id="user-harm-appeals" data-entry="Appeal overturn rate">
+      <h3 class="fw-card__name">Appeal overturn rate</h3>
+      <p class="fw-src"><a href="https://www.tspa.org/curriculum/ts-fundamentals/content-moderation-and-operations/metrics-for-content-moderation/" target="_blank" rel="noopener">Trust &amp; Safety Professional Association</a>; reviewer rule: <a href="https://santaclaraprinciples.org/" target="_blank" rel="noopener">Santa Clara Principles 2.0, 2021</a></p>
+      <p class="fw-plain">How often appeals reverse your decisions.</p>
+      <div class="fw-cols"><div><p class="fw-formula">overturned ÷ all decisions.</p><p class="fw-plain">Example (ours): 1,000 decisions, 100 appeals, 20 won: 20 ÷ 1,000 = 2%.</p><p><b>Low means accurate, or users gave up.</b> Many appeals, few won: probably accurate; few appeals, most won: probably gave up (<span class="fw-ours">our reading</span>). <b>To check, let a second person review a random sample</b> of decisions that nobody appealed (<span class="fw-ours">our view</span>).</p><p>Appeals go to <b>a human who had no part in the first decision</b>. Tell users the rule clause and how you found the case.</p></div>
+      <figure class="uh-over" data-viz role="img" aria-label="Schematic: overturned is the same low share of all decisions in both bars. Probably accurate: many appeals, few won. Users probably gave up: few appeals, most won."><p class="uh-over__t">probably accurate</p><div class="uh-over__b"><span class="uh-ap" style="--v:50%"></span><i class="uh-ov" style="--v:5%"></i></div><p class="uh-over__t">users probably gave up</p><div class="uh-over__b"><span class="uh-ap" style="--v:9%"></span><i class="uh-ov" style="--v:5%"></i></div><ul class="uh-key" role="list"><li><i class="uh-all"></i>all decisions</li><li><i class="uh-ap"></i>appeals</li><li><i class="uh-ov"></i>overturned</li></ul><figcaption class="uh-cap">Schematic</figcaption></figure></div>
+      <p class="fw-limit"><span>Some divide by actions (such as removals); never mix the two.</span></p>
+    </article>
+    <article class="fw-card uh-7" data-entry="Report-to-help rate">
+      <h3 class="fw-card__name">Report-to-help rate</h3>
+      <p class="fw-src">our label; data: <a href="https://fairplayforkids.org/wp-content/uploads/2025/09/Teen-Accounts-Broken-Promises-How-Instagram-is-failing-to-protect-minors.pdf" target="_blank" rel="noopener">Béjar et al., 2025</a></p>
+      <p class="fw-plain">How many harmed people get help.</p>
+      <div class="uh-help"><div><p class="fw-formula uh-two"><span>% of harmed users who report</span> <span>× % of reporters helped.</span></p><p class="uh-lead">Cited Meta estimate (Instagram): under&nbsp;1%&nbsp;×&nbsp;2%, <b>at&nbsp;most&nbsp;2&nbsp;in&nbsp;10,000</b>.</p><p>Reports undercount harm: <b>survey for the first %.</b></p><p>Over 90% of content reported to Meta for bullying broke no rule: <b>support first, verdict later</b>.</p><p>Your fix worked if this rate rises and surveyed harm falls (<span class="fw-ours">our test</span>).</p></div>
+      <figure class="uh-field" data-viz role="img" aria-label="10,000 harmed users drawn as 10,000 dots: one row is the under 1% who report, and at most 2 dots are helped."><div class="uh-field__k"><span><i></i><i></i><b>at most 2 helped</b></span><span>under 1% report</span></div><svg viewBox="0 0 400 442"><defs><pattern id="uh-ten" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2.6" height="2.6" fill="#1a1712" fill-opacity=".34"/></pattern><pattern id="uh-row" width="4" height="12" patternUnits="userSpaceOnUse"><rect width="2.6" height="12" fill="#7c3aed"/></pattern></defs><rect y="24" width="400" height="12" fill="url(#uh-row)"/><path d="M0 20h7v16H0z" fill="#f9f7f2"/><path d="M0 20h2.6v16H0zM4 20h2.6v16H4z" fill="#a8442c"/><path d="M6.5 0V9L1.3 19M28.5 0V8L5.3 19" fill="none" stroke="#a8442c" stroke-width="1.5"/><rect y="44" width="400" height="396" fill="url(#uh-ten)"/></svg><figcaption>10,000 harmed users</figcaption></figure></div>
+      <p class="fw-limit"><span>Undated, second-hand, one platform.</span></p>
+    </article>
+    <article class="fw-card uh-5" id="user-harm-prevalence" data-entry="Violation prevalence">
+      <h3 class="fw-card__name">Violation prevalence</h3>
+      <p class="fw-src"><a href="https://transparency.meta.com/policies/improving/prevalence-metric/" target="_blank" rel="noopener">Meta</a>, <a href="https://about.fb.com/news/2018/05/enforcement-numbers/" target="_blank" rel="noopener">since 2018</a>; YouTube: <a href="https://support.google.com/transparencyreport/answer/9209072" target="_blank" rel="noopener">Violative View Rate</a></p>
+      <p class="fw-plain">How much rule-breaking content people see.</p>
+      <p class="fw-formula">estimated violating views ÷ estimated total views.</p>
+      <p class="fw-plain">Example (ours): 50 of 10,000 sampled views showed rule-breaking content: 0.5%, likely range about 0.4–0.6%.</p>
+      <p><b>Sample views, not posts;</b> report the likely range (95%).</p>
+      <p>Removals can rise while people see more abuse: make this, <b>not report rate</b>, the trust guardrail, which must not get worse (<span class="fw-ours">our view</span>; <span class="uh-nb">→ <a class="fw-ref" href="../../pro/metrics/index.html#northstar">Metrics PRO guide: guardrails</a>)</span>.</p>
+      <p class="fw-limit"><span><a href="https://transparency.meta.com/policies/improving/prevalence-metric/" target="_blank" rel="noopener">Meta omits private messages</a>; rare harms give only an upper limit.</span></p>
+    </article>
+    <article class="fw-card uh-7" id="user-harm-disputes" data-entry="VAMP ratio">
+      <h3 class="fw-card__name">VAMP ratio</h3>
+      <p class="fw-src"><a href="https://corporate.visa.com/content/dam/VCOM/corporate/visa-perspectives/security-and-trust/documents/visa-acquirer-monitoring-program-fact-sheet-2025.pdf" target="_blank" rel="noopener">Visa Acquirer Monitoring Program, 2025</a></p>
+      <p class="fw-plain">How Visa measures fraud and contested payments (disputes).</p>
+      <div class="fw-cols"><div><p class="fw-formula">(fraud reports + disputes) ÷ settled Visa card-not-present transactions (e.g. online), by count.</p>
+      <p class="fw-plain">Example (ours): 2,000 fraud reports and disputes ÷ 100,000 online Visa payments a month = 2%: “excessive”.</p>
+      <figure class="uh-vamp" data-viz><svg viewBox="0 0 320 186" role="img" aria-label="Map of cases a month against VAMP ratio: merchants are “excessive” in the corner from 1.5% with 1,500 cases a month."><defs><pattern id="uh-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="rgba(168,68,44,.10)"/><rect width="2" height="8" fill="rgba(168,68,44,.38)"/></pattern></defs><rect x="50" y="22" width="262" height="140" fill="rgba(26,23,18,.05)"/><rect x="181" y="22" width="131" height="70" fill="url(#uh-hatch)" stroke="#a8442c" stroke-width="2"/><path d="M181 92V162M50 92H181" stroke="#6b6456" stroke-width="1.3" stroke-dasharray="5 4"/><path d="M50 22V162H312" fill="none" stroke="#1a1712" stroke-width="1.6"/><rect x="198" y="35" width="97" height="44" rx="3" fill="#f9f7f2"/><text class="s" x="246" y="54" text-anchor="middle">“excessive”</text><text x="246" y="71" text-anchor="middle">merchants</text><text x="44" y="97" text-anchor="end">1,500</text><text x="181" y="179" text-anchor="middle">1.5%</text><text x="0" y="13">cases a month</text><text x="44" y="167" text-anchor="end">0</text><text x="312" y="179" text-anchor="end">VAMP ratio</text></svg></figure></div>
+      <div><p>Merchants are <b>“excessive” from 1.5% with 1,500 cases a month</b> (US, Canada, EU, <span class="uh-nb">Asia-Pacific</span>, since April 2026); acquirers (<span class="uh-nb">card-payment</span> banks) are flagged at 0.5% across all their merchants.</p>
+      <p><b>First step</b> <span class="fw-ours">(ours)</span>: answer or refund customers <b>before they go to their bank</b>. Cases resolved before a dispute might not count.</p>
+      <p>A payment with both a fraud report and a dispute <a href="https://docs.stripe.com/disputes/monitoring-programs" target="_blank" rel="noopener">counts twice</a>. Over the limit, Visa can charge fees. Your bank may act before 1.5% (<span class="fw-ours">our view</span>).</p></div></div>
+      <p class="fw-limit"><span>A ceiling, not a target.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="user-harm-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Read the block rate and confirmed fraud together</p><p>If refused orders and confirmed fraud both jump, an attack is likely: keep the limit. If only refusals jump, wait for late fraud reports, then adjust the limit to spare good customers. Compare rates, not counts (our note). Farde describes an earlier employer's system.</p><blockquote>“If the block rate jumped but fraud outcomes stayed flat, something else had shifted, and we needed to adjust”</blockquote><figcaption><b>Amey Farde, staff product manager for risk platforms, Intuit</b> <a href="https://www.mindtheproduct.com/i-spent-years-getting-paid-to-say-no-then-i-learned-to-say-yes-more-accurately/" target="_blank" rel="noopener">Mind the Product, October 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">A high accuracy score can hide outdated rules</p><p>If moderation scores look excellent but complaints continue, check that the rules are current. On one platform, Hunsberger says, moderators saw new patterns but had no set way to report them. The QA team checks the moderators' decisions.</p><blockquote>“the QA team and the moderation team were both working from a slightly out-of-date version of the spam and scam guidelines”</blockquote><figcaption><b>Alice Hunsberger, Trust &amp; Safety Insider author; works at Musubi (AI moderation services)</b> <a href="https://www.everythinginmoderation.co/are-you-drowning-in-vanity-metrics/" target="_blank" rel="noopener">Everything in Moderation, May 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Check the team's target before you check the screen</p><p>A loan company with good rates, she says, paid her only if conversion (visitors who become borrowers) rose about five points; its lawyers refused some ideas. She advises targets on customer behavior, over a year or longer.</p><blockquote>“my incentive structure was to increase the conversion flow, and over the course of working with them, I became a predatory lender”</blockquote><figcaption><b>Kristen Berman, CEO and co-founder, Irrational Labs</b> <a href="https://www.youtube.com/watch?v=u53fplD_C30" target="_blank" rel="noopener">Lenny's Podcast, October 2022</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="user-harm-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../plan-and-release/index.html"><span>You found harm before launch:</span><b><span aria-hidden="true">→ </span>Slices, dates, go/no-go, releases.</b></a></li><li><a href="../legal-duties-triage/index.html"><span>A rule may cover you:</span><b><span aria-hidden="true">→ </span>Which legal duties apply.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Protect people and stay legal”</p>
+    <ul class="fw-chips" role="list"><li><a href="../legal-duties-triage/index.html">Which legal duties apply</a></li><li><a href="../regulated-after-launch/index.html">Regulated product after launch</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: trust</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/trust.md">pro/trust.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"Content": ["what the child sees", "In a chat feature, for example: someone posts a violent video."], "Contact": ["an adult targets the child", "In a chat feature, for example: an adult stranger writes to a child."], "Conduct": ["what children do to each other", "In a chat feature, for example: classmates bully one child in the group."], "Contract risks": ["the child is drawn into a bad deal", "In a chat feature, for example: a link sells prizes by chance, or a fraudster asks for money."], "archetypes": ["short profiles of a typical person", "Write who it is, the goal and the means. For example: an ex-partner who wants to follow someone's location."], "limit-dodging teen": ["a teen who tries to get around the limits", "The tester acts like this teen, for example with a false birth date or a second account."], "adversary": ["an outsider who wants to do harm", "The tester acts like this person, for example an adult who tries to message a teen he does not know."], "Create a false belief": ["make people believe something untrue", "For example “only 1 left” when there are hundreds, or a countdown that starts again."], "Remove choices": ["leave out an option people need", "For example, people can sign up only with a social media account."], "Decoys": ["prices that are there to steer", "Small $4, medium $7, large $7.50: the medium price is there to make the large one look cheap."], "lift": ["extra yeses", "How many more people accept than on the neutral screen. From 11.3% to 25.8% is a lift of 14.5 points."], "willingness to return": ["if people would come back", "Ask people after the choice, or count how many are back a month later."], "auto-renewal": ["the subscription goes on by itself", "The next period starts and is charged unless the customer cancels."], "ROSCA": ["Restore Online Shoppers' Confidence Act", "For online subscriptions: show the terms, get the customer's consent before you charge, and make it simple to cancel."], "Streaks": ["a count of days in a row", "“12 days in a row!” pushes people to come back daily so that they do not lose the count."], "children’s privacy": ["COPPA: Children's Online Privacy Protection Act", "The US law for websites and apps that children under 13 use. A parent must agree before you collect the child's data."], "parental consent": ["a parent says yes", "Verifiable means that you check it really was a parent, not the child."], "removal process": ["how a victim gets an image removed", "A way to send you the request, and people who check it and remove the image in time."], "Moderation": ["the work of a Trust & Safety team", "This team sets the rules for users and acts when somebody breaks them. A small company may give this work to support."], "reviewer rule": ["from the Santa Clara Principles", "A standard by human rights groups and researchers for fair moderation: say what you removed and why, and let users appeal."], "overturned": ["taken back after an appeal", "A user complains, a person checks again and finds that your first decision was wrong. The example counts 20 of these."], "rule clause": ["the exact line of your rules", "For example: “Rule 4: no threats”, not only “you broke our rules”."], "Violation prevalence": ["how common rule-breaking is", "Violation (YouTube: violative): content that breaks your rules. Prevalence: its share of what people see."], "likely range": ["also called a 95% confidence range", "A sample is never exact, so give a lowest and highest value. About 95 of 100 such ranges contain the true value."], "Sample views": ["check what people saw", "A computer picks views at random, a person checks each. A post seen a million times counts more than one seen twice."], "upper limit": ["“no more than this”", "If the sample has almost no cases, you can say “below 0.05%”, but not the exact share."], "VAMP ratio": ["Visa Acquirer Monitoring Program", "Visa's monthly check: which share of online card payments ended in fraud or a dispute."], "disputes": ["also called chargebacks", "A buyer asks the bank to take a card payment back, for example because the goods never came."], "card-not-present": ["paid without showing the card", "The buyer gives the card number online or by phone, so the shop never sees the card."], "Merchants": ["shops that take card payments", "Your company is one if customers pay you by card."], "reporters helped": ["people who reported and got help", "For example, ask them some days later “Did it stop?” and count the share who say yes."], "acquirers": ["banks that take card payments for shops", "Your company has one if customers pay by card. Visa checks it for all its shops together."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

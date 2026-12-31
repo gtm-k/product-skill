@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which legal duties apply — product-skill</title>
+<meta name="description" content="Your launch is near, and someone asks: “Has a lawyer seen this?” This page helps you find laws that can apply, questions for counsel (your lawyers) and incident deadlines.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which legal duties apply — product-skill">
+<meta property="og:description" content="Your launch is near, and someone asks: “Has a lawyer seen this?” This page helps you find laws that can apply, questions for counsel (your lawyers) and incident deadlines.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#legal-duties-triage .ps-h1 { text-wrap: balance; }
+#legal-duties-triage .ld-cap { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin: 6px 0 0; }
+/* random hazard pairs: the marked squares are the 10% limit */
+#legal-duties-triage .ld-pairs { margin: 4px 0 16px; }
+#legal-duties-triage .ld-pairs__g { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; }
+#legal-duties-triage .ld-pairs__g i { aspect-ratio: 1; border-radius: 2px; background: var(--sh-track); }
+#legal-duties-triage .ld-pairs__g i.is-in { background: repeating-linear-gradient(135deg, rgba(109,40,217,.42) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1.5px var(--accent-deep); }
+/* gate first, score second */
+#legal-duties-triage .ld-gate { margin-top: 0; }
+@media (min-width: 1000px) { #legal-duties-triage .ps-pair.ld-gate { grid-template-columns: 1fr 1fr; } }
+#legal-duties-triage .ld-marks { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 7px; }
+#legal-duties-triage .ld-marks li { display: grid; grid-template-columns: 22px 1fr; gap: 9px; align-items: center; color: var(--ink-800); }
+#legal-duties-triage .ld-marks li::before { content: var(--m); content: var(--m) / ""; box-sizing: border-box; width: 22px; height: 22px; border-radius: 4px; display: grid; place-items: center; font-size: 13px; line-height: 1; font-weight: 700; border: 2px solid var(--accent-deep); color: var(--accent-deep); }
+#legal-duties-triage .ld-marks li.is-on::before { background: var(--accent-deep); color: #fff; }
+#legal-duties-triage .ld-marks li.is-out::before { border-color: var(--ink-400); color: var(--ink-400); }
+#legal-duties-triage .ld-rank { display: grid; gap: 6px; margin-top: 12px; }
+#legal-duties-triage .ld-rank i { display: block; height: 11px; width: var(--v); background: var(--ink-400); border-radius: 0 3px 3px 0; }
+/* the laws, with one shared time axis in the last column */
+#legal-duties-triage .ld-laws { margin: 0; }
+#legal-duties-triage .ld-laws td, #legal-duties-triage .ld-laws tbody th { padding: 16px 22px 16px 0; }
+#legal-duties-triage .ld-laws tr > :last-child { padding-right: 0; }
+#legal-duties-triage .ld-laws tbody tr:last-child > * { border-bottom: 0; padding-bottom: 4px; }
+#legal-duties-triage .ld-laws tbody th { font-size: 18px; }
+#legal-duties-triage .ld-laws th a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#legal-duties-triage .ld-or { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#legal-duties-triage .ld-or li { padding-left: 12px; border-left: 2px solid var(--accent); }
+#legal-duties-triage .ld-when { display: block; color: var(--ink-800); }
+#legal-duties-triage .ld-when i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 2px; background: var(--accent); }
+#legal-duties-triage .ld-when i.is-h { background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 5px); outline: 1px solid var(--accent); outline-offset: -1px; }
+#legal-duties-triage .ld-years { position: relative; display: block; height: 18px; margin-top: 4px; font-size: 12.5px; font-weight: 400; line-height: 18px; color: var(--ink-400); }
+#legal-duties-triage .ld-years span { position: absolute; left: var(--a); white-space: nowrap; }
+#legal-duties-triage .ld-years span + span { transform: translateX(-50%); }
+#legal-duties-triage .ld-years span:last-child { left: 81.03%; color: var(--ink-800); font-weight: 600; }
+#legal-duties-triage .ld-span { position: relative; display: block; height: 22px; margin-top: 8px; }
+#legal-duties-triage .ld-span::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 10px; border-radius: 3px; background: var(--sh-track); }
+#legal-duties-triage .ld-span i { position: absolute; top: 6px; height: 10px; left: var(--a); right: var(--b, 0%); background: var(--accent); }
+#legal-duties-triage .ld-span i.is-h { background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 5px); outline: 1px solid var(--accent); outline-offset: -1px; }
+#legal-duties-triage .ld-span i.is-cut { width: 3px; right: auto; background: var(--cream-card); }
+#legal-duties-triage .ld-span::after { content: ""; position: absolute; left: 81.03%; width: 2.5px; top: 0; bottom: 0; background: var(--ink-800); }
+#legal-duties-triage .ld-years--s { display: none; }
+/* one sentence set large */
+#legal-duties-triage .fw-card p.ld-lead { font-family: var(--serif); font-size: 24px; line-height: 1.3; color: var(--ink-800); margin: 0 0 14px; text-wrap: balance; }
+/* nine criteria, two hits */
+#legal-duties-triage .ld-count { font-weight: 600; color: var(--ink-800); }
+#legal-duties-triage .fw-card p.ld-count { margin-bottom: 8px; }
+#legal-duties-triage .ld-nine { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+#legal-duties-triage .ld-nine li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: center; min-height: 62px; padding: 9px 12px; border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); font-size: 14.5px; line-height: 1.35; color: var(--ink-800); }
+#legal-duties-triage .ld-nine li::before, #legal-duties-triage .ld-two::before, #legal-duties-triage .ld-two::after { content: ""; box-sizing: border-box; width: 18px; height: 18px; border: 1.5px solid var(--ink-400); border-radius: 3px; }
+#legal-duties-triage .ld-nine li.is-hit { border: 2px solid var(--accent); padding: 8px 11px; background: rgba(124,58,237,.08); }
+#legal-duties-triage .ld-nine li.is-hit::before, #legal-duties-triage .ld-two::before, #legal-duties-triage .ld-two::after { content: "\2713"; content: "\2713" / ""; border: 0; background: var(--accent-deep); color: #fff; font-size: 13px; line-height: 18px; text-align: center; font-weight: 700; }
+#legal-duties-triage .ld-two { display: inline-grid; grid-auto-flow: column; gap: 4px; vertical-align: -4px; margin-right: 8px; }
+/* all three: joined by a plus */
+#legal-duties-triage .ld-all { list-style: none; margin: 2px 0 16px; padding: 0; display: grid; gap: 22px; }
+#legal-duties-triage .ld-all li { position: relative; border: 1px solid var(--hair); border-left: 3px solid var(--accent-deep); border-radius: 0 4px 4px 0; background: var(--paper); padding: 10px 14px; font-size: 14.5px; line-height: 1.45; color: var(--ink-800); }
+#legal-duties-triage .ld-all li + li::before { content: "+"; content: "+" / ""; position: absolute; left: 0; right: 0; top: -23px; line-height: 22px; text-align: center; font-family: var(--mono); font-size: 16px; color: var(--ink-400); }
+/* support period */
+#legal-duties-triage .ld-sup { position: relative; margin: 2px 0 16px; font-size: 13px; line-height: 1.3; color: var(--ink-600); }
+#legal-duties-triage .ld-sup__r { display: grid; grid-template-columns: 84px 1fr; gap: 0 12px; align-items: center; height: 32px; }
+#legal-duties-triage .ld-sup__t { position: relative; height: 32px; }
+#legal-duties-triage .ld-sup__t::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed var(--ink-900); z-index: 1; }
+#legal-duties-triage .ld-sup__t i { position: absolute; left: 0; width: var(--v); top: 9px; height: 14px; background: var(--accent); }
+#legal-duties-triage .ld-sup__t i::after { content: ""; position: absolute; right: -8px; top: -1px; width: 16px; height: 16px; box-sizing: border-box; transform: rotate(45deg) scale(.86); background: var(--cream-card); border: 3px solid var(--ink-800); border-radius: 2px; }
+#legal-duties-triage .ld-sup__x { display: grid; grid-template-columns: 84px 1fr; gap: 0 12px; }
+#legal-duties-triage .ld-sup__x span { position: relative; height: 20px; color: var(--ink-800); font-weight: 600; }
+#legal-duties-triage .ld-sup__x b { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+#legal-duties-triage .ld-sup figcaption { color: var(--ink-400); margin-top: 6px; }
+#legal-duties-triage .ld-end { display: inline-block; width: 11px; height: 11px; box-sizing: border-box; transform: rotate(45deg); border: 2.5px solid var(--ink-800); border-radius: 2px; margin: 0 6px 0 2px; vertical-align: -1px; }
+/* license: where does the component sit, does the source go with it */
+#legal-duties-triage .ld-lic { list-style: none; margin: 2px 0 14px; padding: 0; display: grid; gap: 24px 30px; }
+@media (min-width: 1040px) { #legal-duties-triage .ld-lic { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 620px) and (max-width: 1039px) { #legal-duties-triage .ld-lic li { display: flow-root; } #legal-duties-triage .ld-lic li svg { float: left; width: 300px; margin: 0 28px 0 0; } #legal-duties-triage .ld-lic li .ld-lic__t { padding-top: 26px; } }
+#legal-duties-triage .ld-lic svg { width: 100%; max-width: 340px; height: auto; margin-bottom: 12px; }
+#legal-duties-triage .ld-lic text { font-family: var(--sans); font-size: 13px; fill: var(--ink-600); }
+#legal-duties-triage .ld-lic .t { fill: var(--accent-deep); font-weight: 600; }
+#legal-duties-triage .ld-lic__t { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.2; color: var(--ink-800); margin-bottom: 4px; }
+#legal-duties-triage .ld-lic li { font-size: 15px; line-height: 1.5; }
+/* six error types */
+#legal-duties-triage .ld-six { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.3; }
+#legal-duties-triage .ld-six li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; align-items: center; }
+#legal-duties-triage .ld-six div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#legal-duties-triage .ld-six span { border: 1px solid var(--accent); border-radius: 4px; background: var(--paper); color: var(--ink-800); padding: 5px 10px; }
+/* one incident, separate clocks: --d is 24 hours */
+#legal-duties-triage .ld-clocks { --d: 18.75%; display: grid; margin: 4px 0 8px; }
+#legal-duties-triage .ld-lane { display: grid; grid-template-columns: 1fr; }
+#legal-duties-triage .ld-lane__p { font-size: 15px; line-height: 1.5; }
+#legal-duties-triage .fw-card .ld-lane p { margin: 0; }
+#legal-duties-triage .ld-lane__t { display: block; font-family: var(--serif); font-size: 21px; line-height: 1.2; color: var(--ink-800); margin-bottom: 2px; }
+#legal-duties-triage .ld-track { position: relative; min-height: 96px; }
+#legal-duties-triage .ld-g { position: absolute; left: calc(var(--n) * var(--d)); top: 0; bottom: 0; border-left: 1px solid var(--hair); }
+#legal-duties-triage .ld-b { position: absolute; font-style: normal; left: calc(var(--n) * var(--d)); width: calc(var(--k) * var(--d)); top: 50%; margin-top: -19px; height: 38px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 15px; font-weight: 600; background: var(--accent-deep); color: #fff; border-right: 4px solid var(--ink-900); white-space: nowrap; }
+#legal-duties-triage .ld-b.is-2 { background: #cbbdeb; color: var(--ink-800); }
+#legal-duties-triage .ld-b.is-open { width: auto; right: 0; background: none; border: 2px dashed var(--ink-400); border-left: 0; border-right: 0; color: var(--ink-800); justify-content: flex-start; padding: 0 0 0 12px; }
+#legal-duties-triage .ld-b.is-open span { background: var(--cream-card); }
+#legal-duties-triage .ld-b.is-may { background: none; border: 2px dashed var(--tell); border-left: 0; }
+#legal-duties-triage .ld-at { position: absolute; box-sizing: border-box; left: calc(var(--n) * var(--d) - 9px); top: 50%; margin-top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--cream-card); border: 4px solid var(--ink-900); z-index: 1; }
+#legal-duties-triage .ld-at--d { border-radius: 2px; transform: rotate(45deg) scale(.9); }
+#legal-duties-triage .ld-n { position: absolute; font-size: 13px; line-height: 1.25; color: var(--tell); font-weight: 600; left: calc(4 * var(--d) + 10px); right: 0; top: 50%; transform: translateY(-50%); text-wrap: balance; }
+#legal-duties-triage .ld-hours { position: relative; min-height: 26px; font-size: 13px; line-height: 1; color: var(--ink-600); font-family: var(--mono); }
+#legal-duties-triage .ld-hours span { position: absolute; left: calc(var(--n) * var(--d)); bottom: 6px; transform: translateX(-50%); white-space: nowrap; }
+#legal-duties-triage .ld-hours span:first-child { transform: none; }
+#legal-duties-triage .ld-hours span:last-child { transform: translateX(-1ch); }
+#legal-duties-triage .ld-b.ld-days { --t: 9px; --c: linear-gradient(var(--cream-card), var(--cream-card)); justify-content: center; padding: 0; background: var(--c) 25% 0 / 2px var(--t) no-repeat, var(--c) 50% 0 / 2px var(--t) no-repeat, var(--c) 75% 0 / 2px var(--t) no-repeat, var(--c) 25% 100% / 2px var(--t) no-repeat, var(--c) 50% 100% / 2px var(--t) no-repeat, var(--c) 75% 100% / 2px var(--t) no-repeat, var(--accent-deep); }
+#legal-duties-triage .ld-b.ld-wait { background: none; border: 0; border-top: 2px dashed var(--ink-400); height: 0; margin-top: -1px; padding: 0; }
+#legal-duties-triage .ld-lane--us { border-top: 2px solid var(--ink-800); }
+#legal-duties-triage .ld-pin { display: inline-block; box-sizing: border-box; width: 12px; height: 12px; border: 3px solid var(--ink-900); border-radius: 50%; margin: 0 5px 0 2px; vertical-align: -1px; }
+#legal-duties-triage .ld-pin--d { border-radius: 2px; transform: rotate(45deg) scale(.9); }
+#legal-duties-triage .fw-card p.ld-cap--fig { font-size: 13px; line-height: 1.45; margin: 0 0 14px; }
+@media (min-width: 860px) {
+  #legal-duties-triage .ld-lane { grid-template-columns: 4fr 7fr; gap: 0 36px; align-items: center; }
+  #legal-duties-triage .ld-lane .ld-track { align-self: stretch; }
+  #legal-duties-triage .ld-lane__p { padding: 14px 0; }
+  #legal-duties-triage .ld-lane--eu + .ld-lane--eu .ld-lane__p { border-top: 1px solid var(--hair); }
+  #legal-duties-triage .ld-lane--head { align-items: end; }
+  #legal-duties-triage .ld-lane--head .ld-lane__p { padding: 0 0 12px; }
+}
+/* decision time against the first deadline */
+#legal-duties-triage .ld-drill { --d: 46%; margin: 2px 0 14px; }
+#legal-duties-triage .ld-drill .ld-track { min-height: 48px; }
+#legal-duties-triage .ld-drill .ld-b { font-size: 14px; }
+#legal-duties-triage .ld-b.is-risk { width: auto; right: 0; background: repeating-linear-gradient(135deg, rgba(168,68,44,.3) 0 2px, transparent 2px 8px); border: 1px solid var(--tell); border-left: 0; color: var(--tell); justify-content: center; padding: 0; }
+#legal-duties-triage .ld-b.is-risk span { background: var(--cream-card); padding: 2px 8px; border-radius: 3px; }
+#legal-duties-triage .ld-drill__x { position: relative; display: flex; justify-content: space-between; height: 20px; font-size: 13px; line-height: 20px; color: var(--ink-400); }
+#legal-duties-triage .ld-drill__x span:nth-child(2) { position: absolute; left: var(--d); transform: translateX(-50%); color: var(--ink-800); font-weight: 600; }
+/* claim rules: three sentences, a hairline between them */
+#legal-duties-triage .ld-rules { list-style: none; margin: 0 0 16px; padding: 0; font-size: 15px; line-height: 1.58; }
+#legal-duties-triage .ld-rules li + li { border-top: 1px solid var(--hair); margin-top: 12px; padding-top: 12px; }
+#legal-duties-triage .ld-nb { white-space: nowrap; }
+/* what two hits mean, with the example that is ticked above */
+#legal-duties-triage .ld-hits { display: grid; gap: 12px 34px; margin-bottom: 16px; }
+#legal-duties-triage .fw-card .ld-hits p { margin: 0; }
+@media (min-width: 620px) { #legal-duties-triage .ld-hits { grid-template-columns: 1fr 1fr; } }
+/* small fits */
+#legal-duties-triage .fw-tablewrap { margin-bottom: 0; }
+#legal-duties-triage .ld-rank span { font-size: 12.5px; line-height: 1.2; color: var(--ink-400); }
+#legal-duties-triage .ld-years::after { content: ""; position: absolute; left: 81.03%; width: 2.5px; top: 20px; height: 8px; background: var(--ink-800); }
+#legal-duties-triage .ld-years--s::after { content: none; }
+#legal-duties-triage .ld-ex { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+#legal-duties-triage .ld-ex .ld-two { margin: 2px 0 0; }
+#legal-duties-triage .ps-pair.ld-stack { grid-template-columns: 1fr; gap: 8px; }
+#legal-duties-triage .ld-stack .ps-pair__side { padding: 11px 16px; }
+#legal-duties-triage .ld-wcag .ps-bars__row { grid-template-columns: 44px 1fr auto; }
+#legal-duties-triage .ld-wcag .ps-bars__track { height: 18px; }
+@media (min-width: 681px) { #legal-duties-triage .ld-nine li { min-height: 70px; } }
+@media (min-width: 1040px) { #legal-duties-triage .ld-nine { flex: 1 1 auto; grid-auto-rows: minmax(70px, 88px); margin-bottom: 20px; } }
+@media (max-width: 680px) {
+  #legal-duties-triage .ld-laws tbody tr:first-child { border-top: 0; padding-top: 0; }
+  #legal-duties-triage .ld-laws td, #legal-duties-triage .ld-laws tbody th { padding: 0 0 10px; }
+  #legal-duties-triage .ld-laws tbody tr > :last-child { padding-bottom: 4px; }
+  #legal-duties-triage .ld-laws tbody th { font-size: 21px; }
+  #legal-duties-triage .ld-years--s { display: block; }
+  #legal-duties-triage .ld-nine { grid-template-columns: 1fr 1fr; }
+  #legal-duties-triage .ld-nine li:last-child { grid-column: 1 / -1; min-height: 0; }
+  #legal-duties-triage .ld-nine li, #legal-duties-triage .ld-nine li.is-hit { padding: 7px 10px; gap: 8px; }
+  #legal-duties-triage .ld-clocks { --d: 21%; }
+  #legal-duties-triage .ld-track { min-height: 68px; }
+  #legal-duties-triage .ld-b { font-size: 13px; padding-right: 4px; height: 32px; margin-top: -16px; border-right-width: 3px; }
+  #legal-duties-triage .ld-b.is-open { padding-left: 7px; }
+  #legal-duties-triage .ld-b.ld-days { --t: 6px; }
+  #legal-duties-triage .ld-at { width: 15px; height: 15px; margin-top: -7.5px; left: calc(var(--n) * var(--d) - 7.5px); border-width: 3px; }
+  #legal-duties-triage .ld-lane__p { padding: 16px 0 0; }
+  #legal-duties-triage .ld-lane--head .ld-lane__p { padding: 0; }
+}
+@media (min-width: 760px) and (max-width: 1039px) { #legal-duties-triage .fw-grid > .is-third { grid-column: span 12; } #legal-duties-triage .fw-grid > .is-two { grid-column: span 12; } }
+
+#legal-duties-triage .ld-lic .pn { fill: var(--paper); stroke: var(--ink-400); stroke-width: 1; }
+#legal-duties-triage .ld-lic .cp { fill: var(--accent-deep); }
+#legal-duties-triage .ld-lic .ho { fill: var(--cream-card); }
+#legal-duties-triage .ld-lic .md { fill: #cbbdeb; }
+#legal-duties-triage .ld-lic .dc { fill: var(--cream-card); stroke: var(--accent-deep); stroke-width: 2; stroke-linejoin: round; }
+#legal-duties-triage .ld-lic .dl { fill: none; stroke: var(--accent-deep); stroke-width: 1.5; }
+#legal-duties-triage .ld-lic .sl { fill: none; stroke: rgba(26,23,18,.16); stroke-width: 5; stroke-linecap: round; }
+#legal-duties-triage .ld-lic .nw { fill: none; stroke: var(--ink-400); stroke-width: 2; stroke-dasharray: 5 4; }
+#legal-duties-triage .ld-lic .ar { fill: none; stroke: var(--accent-deep); stroke-width: 3; }
+#legal-duties-triage .ld-lic .ah { fill: var(--accent-deep); }
+#legal-duties-triage .ld-hours--s { display: none; }
+@media (max-width: 680px) { #legal-duties-triage .ld-n { font-size: 12.5px; left: auto; top: 0; transform: none; white-space: nowrap; background: var(--cream-card); padding-left: 4px; } }
+@media (max-width: 389px) { #legal-duties-triage .ld-n { left: 0; top: auto; bottom: calc(100% - 16px); white-space: normal; text-align: right; } #legal-duties-triage .ld-lane .ld-track:has(.ld-n) { margin-top: 26px; } }
+@media (max-width: 859px) { #legal-duties-triage .ld-lane--head .ld-hours { display: none; } #legal-duties-triage .ld-hours--s { display: block; min-height: 18px; } #legal-duties-triage .ld-hours--s span { bottom: 4px; } }
+#legal-duties-triage .ps-h2, #legal-duties-triage .fw-card .fw-cols > p { text-wrap: balance; }
+#legal-duties-triage .ld-wcag { gap: 11px; }
+#legal-duties-triage .ld-wcag .ps-bars__track { height: 22px; }
+@media (max-width: 859px) {
+  #legal-duties-triage .ld-hours--s { padding-bottom: 4px; min-height: 26px; }
+  #legal-duties-triage .ld-hours--s span { bottom: 12px; }
+  #legal-duties-triage .ld-lane__p { padding: 16px 0 0; }
+  #legal-duties-triage .ld-lane--head .ld-lane__p { padding: 0; }
+  #legal-duties-triage .ld-lane .ld-track { margin-top: 10px; }
+}
+@media (max-width: 680px) { #legal-duties-triage .ld-hours--s span:last-child { left: auto; right: 0; transform: none; } }
+@media (max-width: 370px) {
+  #legal-duties-triage .ld-lic text { font-size: 14px; }
+  #legal-duties-triage .ld-years--s span:nth-child(2) { display: none; }
+  #legal-duties-triage .ld-clocks .ld-b { font-size: 12px; padding-right: 2px; }
+  #legal-duties-triage .ld-clocks .ld-b.ld-days { padding: 0; }
+  #legal-duties-triage .ld-clocks .ld-at { width: 11px; height: 11px; margin-top: -5.5px; left: calc(var(--n) * var(--d) - 8px); border-width: 2.5px; }
+}
+@media (max-width: 680px) { #legal-duties-triage .ld-laws tbody tr:last-child > * { padding-bottom: 10px; } #legal-duties-triage .ld-laws tbody tr:last-child > :last-child { padding-bottom: 0; } }
+@media (min-width: 681px) and (max-width: 1039px) { #legal-duties-triage .ld-laws td, #legal-duties-triage .ld-laws tbody th { padding-right: 16px; } #legal-duties-triage .ld-years:not(.ld-years--s) span:nth-child(2) { display: none; } #legal-duties-triage .ld-years span:last-child { left: auto; right: 0; transform: none; } }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#legal-duties-triage-gate" data-target="Gate first, score second"><span class="ps-rail__label">Gate first, score second</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#legal-duties-triage-laws" data-target="Find the laws that can reach you"><span class="ps-rail__label">Find the laws that can reach you</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#legal-duties-triage-settle" data-target="Settle it before you build"><span class="ps-rail__label">Settle it before you build</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#legal-duties-triage-prove" data-target="Say only what you can prove"><span class="ps-rail__label">Say only what you can prove</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#legal-duties-triage-report" data-target="Run the clock"><span class="ps-rail__label">Run the clock</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#legal-duties-triage-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#legal-duties-triage-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#legal-duties-triage-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="legal-duties-triage">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#protect">Protect people and stay legal</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Which legal duties apply</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Your launch is near, and someone asks: “Has a lawyer seen this?” This page helps you find laws that can apply, questions for counsel (your lawyers) and incident deadlines.</p></div>
+  <p class="fw-start"><b>Start here:</b> Check one product against the table of laws. Mark each law “applies” or “ask counsel”; only counsel rules one out.</p></div>
+  <ol class="fw-path" role="list" data-viz aria-label="The parts of this page, in order"><li><a href="#legal-duties-triage-gate"><b>Gate first, score second</b><span>a yes-or-no question first</span></a></li><li><a href="#legal-duties-triage-laws"><b>Find the laws that can reach you</b><span>which laws can apply</span></a></li><li><a href="#legal-duties-triage-settle"><b>Settle it before you build</b><span>answers can change your design</span></a></li><li><a href="#legal-duties-triage-prove"><b>Say only what you can prove</b><span>collect proof first</span></a></li><li><a href="#legal-duties-triage-report"><b>Run the clock</b><span>the deadline to report</span></a></li><li><a href="#legal-duties-triage-measure"><b>Measure it</b><span>can your team decide?</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#legal-duties-triage-laws">What must we ask counsel before launch?</a></li><li><a href="#legal-duties-triage-dpia">Do we need a privacy impact assessment?</a></li><li><a href="#legal-duties-triage-license">Does this open-source license make us share code?</a></li><li><a href="#legal-duties-triage-claims">Can we make this marketing claim?</a></li><li><a href="#legal-duties-triage-clocks">Which incident clock runs?</a></li></ul></div>
+  <p class="fw-use__note">Sources read December 2026. Not legal advice or proof of compliance. AI rules → <a class="fw-ref" href="../../guide/ai-native/index.html">AI-native guide</a>.</p>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="legal-duties-triage-gate" data-screen-label="Gate first, score second"><div class="ps-inner">
+  <h2 class="ps-h2">Gate first, score second</h2>
+  <p class="fw-why">A gate is a yes-or-no question: does this duty apply? Answer it first, then score the other risks.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="Limits of the risk matrix">
+      <h3 class="fw-card__name">Limits of the risk matrix</h3>
+      <p class="fw-src"><a href="https://ideas.repec.org/a/wly/riskan/v28y2008i2p497-512.html" target="_blank" rel="noopener">Louis Anthony Cox Jr, Risk Analysis, 2008</a></p>
+      <div class="fw-cols">
+        <div>
+          <p class="fw-plain">This grid rates hazards by likelihood × severity.</p>
+          <p>Of two random hazards, which is worse? Typical grids answer clearly and correctly for <b>few hazard pairs</b>, e.g. under 10%. Where rarer means more severe, they can do <b>worse than chance</b>.</p>
+          <p class="fw-plain">Example (ours): boxes split at 50% and $50,000. 40% × $40,000 = $16,000 rates “low”, but 90% × $10,000 = $9,000 rates “medium”.</p>
+          <figure class="ld-pairs" data-viz aria-hidden="true"><div class="ld-pairs__g"><i class="is-in"></i><i class="is-in"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-in"></i><i class="is-in"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-in"></i><i class="is-in"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-in"></i><i class="is-in"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-in"></i><i class="is-in"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption class="ld-cap"><b>under 10%</b> of random pairs</figcaption></figure>
+        </div>
+        <div>
+          <p><span class="fw-ours">In our view</span>:</p>
+          <div class="ps-pair ld-gate">
+            <div class="ps-pair__side"><p class="ps-pair__t">Mark each duty</p><ul class="ld-marks" role="list"><li class="is-on" style="--m:'\2713'">“applies”</li><li style="--m:'?'">“ask counsel”</li><li class="is-out" style="--m:'\2013'">“ruled out by counsel”</li></ul></div>
+            <div class="ps-pair__side"><p class="ps-pair__t">Rank other risks</p><p>(→ <a class="fw-ref" href="../../pro/discovery/index.html#tests">Discovery PRO guide: assumption tests</a>)</p><div class="ld-rank" data-viz aria-hidden="true"><i style="--v:92%"></i><i style="--v:64%"></i><i style="--v:40%"></i><i style="--v:22%"></i><span>schematic</span></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="fw-limit"><span>Shown by mathematics, not tested in practice.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="legal-duties-triage-laws" data-screen-label="Find the laws that can reach you"><div class="ps-inner">
+  <h2 class="ps-h2">Find the laws that can reach you</h2>
+  <p class="fw-why">A law can apply because of where your customers are, not only your office.</p>
+  <div class="fw-grid">
+    <article class="fw-card">
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack ld-laws" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" style="width:17%">Law</th><th scope="col" role="columnheader" style="width:25%">Ask counsel if you…</th><th scope="col" role="columnheader" style="width:28%">Limits</th><th scope="col" role="columnheader">Date <span data-viz aria-hidden="true" class="ld-years"><span style="--a:0%">2018</span><span style="--a:45.45%">2023</span><span>December 2026</span></span></th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://publications.europa.eu/resource/celex/32016R0679" target="_blank" rel="noopener">GDPR</a> <small>(EU, privacy)</small></th>
+            <td role="cell" data-th="Ask counsel if you…">have an office or stable presence there, offer people there goods or services, or monitor their behavior</td>
+            <td role="cell" data-th="Limits">Free products count</td>
+            <td role="cell" data-th="Date"><span class="ld-when">25 May 2018</span><span class="ld-span" data-viz aria-hidden="true"><i style="--a:3.58%"></i></span><span data-viz aria-hidden="true" class="ld-years ld-years--s"><span style="--a:0%">2018</span><span style="--a:45.45%">2023</span><span>December 2026</span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://oag.ca.gov/privacy/ccpa" target="_blank" rel="noopener">CCPA</a> <small>(California, privacy)</small></th>
+            <td role="cell" data-th="Ask counsel if you…">do business there for profit and meet one threshold</td>
+            <td role="cell" data-th="Limits"><ul class="ld-or" role="list"><li>Last year’s gross revenue <b>over <a href="https://cppa.ca.gov/regulations/cpi_adjustment.html" title="California Privacy Protection Agency" target="_blank" rel="noopener">$28,488,750</a></b> (from 2027; $26,625,000 before)</li><li>data of <b>100,000+ Californians or households</b> a year bought, sold or shared</li><li><b>50%+ of revenue</b> from selling or sharing it</li></ul></td>
+            <td role="cell" data-th="Date"><span class="ld-when">2020, amended 2023</span><span class="ld-span" data-viz aria-hidden="true"><i style="--a:18.17%"></i><i class="is-cut" style="--a:45.45%"></i></span><span data-viz aria-hidden="true" class="ld-years ld-years--s"><span style="--a:0%">2018</span><span style="--a:45.45%">2023</span><span>December 2026</span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://publications.europa.eu/resource/celex/32019L0882" target="_blank" rel="noopener">Accessibility Act</a> <small>(EU, disability access)</small></th>
+            <td role="cell" data-th="Ask counsel if you…">offer consumers e‑commerce, banking, e‑books, computers, phones or other listed items</td>
+            <td role="cell" data-th="Limits">Exempt: service firms (online shops too) <b>under 10 staff</b> and up to <b>€2M</b> turnover (revenue) or balance sheet</td>
+            <td role="cell" data-th="Date"><span class="ld-when">28 June 2025</span><span class="ld-span" data-viz aria-hidden="true"><i style="--a:68.07%"></i></span><span data-viz aria-hidden="true" class="ld-years ld-years--s"><span style="--a:0%">2018</span><span style="--a:45.45%">2023</span><span>December 2026</span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://publications.europa.eu/resource/celex/32024R2847" target="_blank" rel="noopener">Cyber Resilience Act, CRA</a> <small>(EU, product security)</small></th>
+            <td role="cell" data-th="Ask counsel if you…">supply connected software or hardware there commercially, even free</td>
+            <td role="cell" data-th="Limits">Its remote processing counts; <b>browser‑only web apps usually do not</b> (<a href="https://ec.europa.eu/newsroom/dae/redirection/document/131455" title="European Commission, guidance on the CRA" target="_blank" rel="noopener">non‑binding guidance</a>)</td>
+            <td role="cell" data-th="Date"><span class="ld-when"><i class="is-h"></i>Reporting 11 September 2026;</span><span class="ld-when"><i></i>main duties 11 December 2027</span><span class="ld-span" data-viz aria-hidden="true"><i class="is-h" style="--a:79.02%;--b:9.63%"></i><i style="--a:90.37%"></i></span><span data-viz aria-hidden="true" class="ld-years ld-years--s"><span style="--a:0%">2018</span><span style="--a:45.45%">2023</span><span>December 2026</span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://publications.europa.eu/resource/celex/32024L2853" target="_blank" rel="noopener">Product Liability Directive</a> <small>(EU directive, defective products)</small></th>
+            <td role="cell" data-th="Ask counsel if you…">supply software or AI, hosted software (SaaS) included</td>
+            <td role="cell" data-th="Limits">Protects people, <a href="https://single-market-economy.ec.europa.eu/single-market/goods/free-movement-sectors/liability-defective-products_en" title="European Commission, page on liability for defective products" target="_blank" rel="noopener">not companies</a></td>
+            <td role="cell" data-th="Date"><span class="ld-when">Placed on the market after <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853R(01)" title="Official Journal of the EU, correction to Directive 2024/2853" target="_blank" rel="noopener">8 December 2026</a></span><span class="ld-span" data-viz aria-hidden="true"><i style="--a:81.23%"></i></span><span data-viz aria-hidden="true" class="ld-years ld-years--s"><span style="--a:0%">2018</span><span style="--a:45.45%">2023</span><span>December 2026</span></span></td></tr>
+        </tbody></table></div>
+    </article>
+    <article class="fw-card" data-entry="CCPA’s 100,000 line">
+      <h3 class="fw-card__name">CCPA’s 100,000 line</h3>
+      <p class="fw-src"><a href="https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf" target="_blank" rel="noopener">Civil Code §1798.140</a></p>
+      <div class="fw-cols">
+        <p class="ld-lead">Sharing data of <b>274 new Californian visitors a day</b> makes 100,000 a year <span class="fw-ours">(our arithmetic)</span>.</p>
+        <p>“Share” means passing data to a third party for <b>ads targeted by behavior across businesses or differently branded sites, apps and services, paid or not</b>.</p>
+      </div>
+      <p class="fw-limit"><span><b>Ask counsel:</b> does our ad pixel (tracking code) “share”?</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="legal-duties-triage-settle" data-screen-label="Settle it before you build"><div class="ps-inner">
+  <h2 class="ps-h2">Settle it before you build</h2>
+  <p class="fw-why">Each legal question can change your design, costs or code.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-two" id="legal-duties-triage-dpia" data-entry="DPIA two-of-nine rule">
+      <h3 class="fw-card__name">DPIA two-of-nine rule</h3>
+      <p class="fw-src"><a href="https://ec.europa.eu/newsroom/article29/document.cfm?doc_id=47711" target="_blank" rel="noopener">Article 29 Working Party, WP248, 2017</a>; <a href="https://www.edpb.europa.eu/sites/default/files/files/news/endorsement_of_wp29_documents_en_0.pdf" target="_blank" rel="noopener">endorsed by the EU data protection board, EDPB</a></p>
+      <p class="fw-plain">A DPIA (data protection impact assessment) checks data use for risks to people.</p>
+      <p>Whoever <b>decides why and how data is used</b> must do it; software suppliers help.</p>
+      <p class="ld-count">Count the hits:</p>
+      <ul class="ld-nine" role="list"><li>scoring people</li><li>automated decisions with legal or similar effect</li><li class="is-hit">systematic monitoring</li><li>sensitive data</li><li>large scale</li><li>combined datasets</li><li class="is-hit">vulnerable people</li><li>new technology</li><li>blocking a right, service or contract</li></ul>
+      <div class="ld-hits"><p><b>Two hits:</b> in most cases, GDPR needs a <b>DPIA before processing</b>. Guidance: <b>start it before you build</b>; it can change the design.</p><div class="ld-ex"><span class="ld-two" aria-hidden="true"></span><p>Employees count as vulnerable, so <b>staff monitoring scores two</b>.</p></div></div>
+      <p class="fw-limit"><span>One hit can suffice; national lists add cases.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Legitimate-interests three-part test">
+      <h3 class="fw-card__name">Legitimate-interests three-part test</h3>
+      <p class="fw-src"><a href="https://publications.europa.eu/resource/celex/62016CJ0013" target="_blank" rel="noopener">EU Court of Justice, C-13/16, 2017</a>; <a href="https://www.edpb.europa.eu/system/files/2026-11/edpb_guidelines_202401_legitimateinterest_v2_en.pdf" target="_blank" rel="noopener">EDPB Guidelines 1/2024, final November 2026</a></p>
+      <p class="fw-plain">One GDPR legal reason, besides consent, to use personal data.</p>
+      <p>It <b>needs all three, documented first</b>:</p>
+      <ul class="ld-all" role="list"><li>a lawful, clearly stated, present (not hypothetical) interest;</li><li>no less intrusive way works as well;</li><li>people’s rights do not override it.</li></ul>
+      <p>If rights win, <b>safeguards beyond GDPR duties</b>, e.g. an unconditional opt‑out, may change that.</p>
+      <p class="fw-limit"><span>ePrivacy (e.g. cookie) consent rules are separate.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="CRA support-period floor">
+      <h3 class="fw-card__name">CRA support-period floor</h3>
+      <p class="fw-src"><a href="https://publications.europa.eu/resource/celex/32024R2847" target="_blank" rel="noopener">EU 2024/2847, Article 13</a></p>
+      <p>Handle security flaws for the expected use time, <b>five years minimum unless use is shorter</b>; show the <b>end month and year at purchase</b>.</p>
+      <figure class="ld-sup" data-viz role="img" aria-label="Schematic: support runs for the expected use time. Shorter use ends before the five years line, longer use ends after it.">
+        <div class="ld-sup__x"><span></span><span><b>five years</b></span></div>
+        <div class="ld-sup__r"><span>shorter use</span><div class="ld-sup__t"><i style="--v:28%"></i></div></div>
+        <div class="ld-sup__r"><span>longer use</span><div class="ld-sup__t"><i style="--v:82%"></i></div></div>
+        <figcaption><span class="ld-end"></span> end month and year; schematic</figcaption>
+      </figure>
+      <p><span class="fw-ours">In our view</span>, support end date and patching cost belong in the launch case.</p>
+      <p class="fw-limit"><span>From 11 December 2027.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Software as a product">
+      <h3 class="fw-card__name">Software as a product</h3>
+      <p class="fw-src"><a href="https://publications.europa.eu/resource/celex/32024L2853" target="_blank" rel="noopener">EU 2024/2853</a></p>
+      <p class="fw-plain"><b>Even without fault, you can owe damages</b> if a defect causes injury or harms property or private‑use data.</p>
+      <div class="ps-pair ld-stack"><div class="ps-pair__side"><p>If a claimant shows you broke a mandatory safety rule meant to prevent that harm (<span class="fw-ours">in our view</span>, CRA rules too), <b>a defect is presumed</b>.</p></div><div class="ps-pair__side"><p>A <b>missing security update</b> can be a defect.</p></div></div>
+      <p class="fw-limit"><span>You can disprove it; applied through national law.</span></p>
+    </article>
+    <article class="fw-card" id="legal-duties-triage-license" data-entry="Open-source license trigger test">
+      <h3 class="fw-card__name">Open-source license trigger test</h3>
+      <p class="fw-src">Free Software Foundation, <a href="https://opensource.org/license/gpl-3-0" target="_blank" rel="noopener">GPLv3</a> and <a href="https://opensource.org/license/agpl-v3" target="_blank" rel="noopener">AGPLv3</a>, 2007</p>
+      <p class="fw-plain">Two licenses that can bring a <b>“source duty”</b>: you give users the source code. The trigger: how users get the software.</p>
+      <ul class="ld-lic" role="list">
+        <li><svg viewBox="0 0 300 112" data-viz role="img" aria-label="Schematic: the component is hosted by you; users get no copy and no source."><rect class="pn" x="1" y="24" width="98" height="86" rx="5"/><rect class="pn" x="171" y="24" width="128" height="86" rx="5"/><text x="2" y="16">you</text><text x="172" y="16">users</text><rect class="cp" x="35" y="42" width="30" height="30" rx="4"/><circle class="ho" cx="50" cy="57" r="5.5"/><text x="50" y="98" text-anchor="middle">component</text><path class="nw" d="M99 57H171"/><text x="135" y="49" text-anchor="middle">hosted</text><path class="sl" d="M187 47h96M187 60h78M187 73h88"/></svg><span class="ld-lic__t">Hosted only:</span>GPLv3 <b>adds no source duty</b>.</li>
+        <li><svg viewBox="0 0 300 112" data-viz role="img" aria-label="Schematic: a copy of the component goes to users, and its source goes with it."><rect class="pn" x="1" y="24" width="98" height="86" rx="5"/><rect class="pn" x="171" y="24" width="128" height="86" rx="5"/><text x="2" y="16">you</text><text x="172" y="16">users</text><rect class="cp" x="35" y="42" width="30" height="30" rx="4"/><circle class="ho" cx="50" cy="57" r="5.5"/><text x="50" y="98" text-anchor="middle">component</text><path class="ar" d="M99 57H162"/><path class="ah" d="M160 50l11 7-11 7z"/><text x="133" y="49" text-anchor="middle">copy</text><rect class="cp" x="194" y="42" width="30" height="30" rx="4"/><circle class="ho" cx="209" cy="57" r="5.5"/><text x="209" y="98" text-anchor="middle">component</text><path class="dc" d="M260 41h16l8 8v24h-24z"/><path class="dl" d="M265 54h13M265 60h13M265 66h9"/><text x="272" y="98" text-anchor="middle" class="t">source</text></svg><span class="ld-lic__t">Copy shipped</span>(app, firmware, customer-installed edition, <a href="https://www.fsf.org/campaigns/freejs" title="Free Software Foundation, the Free JavaScript campaign" target="_blank" rel="noopener">browser JavaScript</a>): <b>source duty</b>.</li>
+        <li><svg viewBox="0 0 300 112" data-viz role="img" aria-label="Schematic: the modified version stays with you and is used over a network; users are offered its source."><rect class="pn" x="1" y="24" width="98" height="86" rx="5"/><rect class="pn" x="171" y="24" width="128" height="86" rx="5"/><text x="2" y="16">you</text><text x="172" y="16">users</text><rect class="cp" x="35" y="42" width="30" height="30" rx="4"/><circle class="ho" cx="50" cy="57" r="5.5"/><path class="md" d="M53 42h12v12z"/><text x="50" y="98" text-anchor="middle">modified</text><path class="nw" d="M99 57H171"/><text x="135" y="49" text-anchor="middle">network</text><path class="dc" d="M223 41h16l8 8v24h-24z"/><path class="dl" d="M228 54h13M228 60h13M228 66h9"/><text x="235" y="98" text-anchor="middle" class="t">source</text></svg><span class="ld-lic__t">AGPLv3:</span>a <b>modified version</b> used over a network <b>must offer users its source</b>.</li>
+      </ul>
+      <p class="ld-cap ld-cap--fig" data-viz>schematic</p>
+      <p class="fw-limit"><span>These licenses only. Ask counsel: does the duty also cover our own code built with the open-source part?</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="legal-duties-triage-prove" data-screen-label="Say only what you can prove"><div class="ps-inner">
+  <h2 class="ps-h2">Say only what you can prove</h2>
+  <p class="fw-why">“Tests prove it works” and “everyone can use our site” are claims: collect proof first.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third" id="legal-duties-triage-claims" data-entry="Claim proof">
+      <h3 class="fw-card__name">Claim proof</h3>
+      <p class="fw-src">US Federal Trade Commission: <a href="https://www.ftc.gov/legal-library/browse/ftc-policy-statement-regarding-advertising-substantiation" target="_blank" rel="noopener" class="ld-nb">substantiation policy, 1984</a>; <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465" target="_blank" rel="noopener" class="ld-nb">16 CFR 465, 2024</a></p>
+      <ul class="ld-rules" role="list"><li>Hold a <b>reasonable basis (evidence) before</b> an objective claim runs, implied readings included.</li><li><b>“Tests prove”</b> needs those tests.</li><li><b>Review rewards</b> may not require a positive or negative view.</li></ul>
+      <p class="fw-limit"><span>US only; rewards can need <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255" title="US FTC, 16 CFR 255, endorsements and testimonials" target="_blank" rel="noopener">disclosure</a>. EU comparative claims → <a class="fw-ref" href="../rivals-and-deals/index.html">Rivals, win/loss and deals</a>.</span></p>
+    </article>
+    <article class="fw-card is-two" data-entry="Accessibility failure rate">
+      <h3 class="fw-card__name">Accessibility failure rate</h3>
+      <p class="fw-src"><a href="https://webaim.org/projects/million/" target="_blank" rel="noopener">WebAIM Million, 2026</a></p>
+      <div class="fw-cols">
+        <div>
+          <p><b>95.9%</b> of the top million home pages had detectable WCAG (web accessibility guideline) failures (2025: 94.8%).</p>
+          <figure class="ps-bars ld-wcag" data-viz aria-hidden="true"><div class="ps-bars__row"><span>2026</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:95.9%"></span></span><span class="ps-bars__v">95.9%</span></div><div class="ps-bars__row"><span>2025</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:94.8%"></span></span><span class="ps-bars__v">94.8%</span></div><figcaption>Home pages with failures</figcaption></figure>
+        </div>
+        <div>
+          <p>Fix first <b>the six types behind 96% of errors found</b>:</p>
+          <ul class="ld-six" role="list"><li>low <div><span>contrast</span></div></li><li>missing <div><span>alt text (picture descriptions)</span> <div>and <span>form labels</span></div></div></li><li>empty <div><span>links</span> and <span>buttons</span></div></li><li>no <div><span>page language</span></div></li></ul>
+        </div>
+      </div>
+      <p class="fw-limit"><span>A clean scan does not prove conformance.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="legal-duties-triage-report" data-screen-label="Run the clock"><div class="ps-inner">
+  <h2 class="ps-h2">Run the clock</h2>
+  <p class="fw-why">The clock is the legal deadline to report a security incident or data leak.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="legal-duties-triage-clocks" data-entry="Incident clocks">
+      <h3 class="fw-card__name">Incident clocks</h3>
+      <p class="fw-src"><a href="https://publications.europa.eu/resource/celex/32024R2847" target="_blank" rel="noopener">CRA, Article 14</a>; <a href="https://publications.europa.eu/resource/celex/32016R0679" target="_blank" rel="noopener">GDPR, Articles 33–34</a>; <a href="https://www.federalregister.gov/documents/2023/08/04/2023-16194/cybersecurity-risk-management-strategy-governance-and-incident-disclosure" target="_blank" rel="noopener">US market regulator SEC, Form 8‑K, 2023</a></p>
+      <div class="ld-clocks">
+        <div class="ld-lane ld-lane--head"><div class="ld-lane__p"><p><b>EU:</b> <span class="ld-pin" aria-hidden="true"></span><b>the clock starts at awareness</b> (<a href="https://ec.europa.eu/newsroom/dae/redirection/document/131455" title="European Commission, guidance on the CRA" target="_blank" rel="noopener">guidance</a>: <a href="https://www.edpb.europa.eu/system/files/2023-04/edpb_guidelines_202209_personal_data_breach_notification_v2.0_en.pdf" title="EDPB Guidelines 9/2022 on personal data breach notification" target="_blank" rel="noopener">reasonable certainty</a>).</p></div><div class="ld-hours" data-viz aria-hidden="true"><span style="--n:0">0</span><span style="--n:1">24</span><span style="--n:3">72</span><span style="--n:4">96 hours</span></div></div>
+        <div class="ld-lane ld-lane--eu"><div class="ld-lane__p"><p><span class="ld-lane__t">CRA</span>(exploited flaw or severe incident in your product): <b>warning in 24 hours, notice in 72</b>, on the <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting" title="European Commission, CRA reporting obligations" target="_blank" rel="noopener">EU’s single reporting platform</a>.</p><p>Final report: flaw, 14 days after a fix or workaround; incident, a month after notice; if both, ask counsel.</p><p>Tell affected users too. Older products count.</p></div><div class="ld-track" data-viz aria-hidden="true"><i class="ld-g" style="--n:1"></i><i class="ld-g" style="--n:3"></i><i class="ld-g" style="--n:4"></i><span class="ld-at" style="--n:0"></span><i class="ld-b" style="--n:0;--k:1">warning</i><i class="ld-b is-2" style="--n:1;--k:2">notice</i><i class="ld-b is-open" style="--n:3"><span>final report</span></i></div><div class="ld-hours ld-hours--s" data-viz aria-hidden="true"><span style="--n:0">0</span><span style="--n:1">24</span><span style="--n:3">72</span><span style="--n:4">96 hours</span></div></div>
+        <div class="ld-lane ld-lane--eu"><div class="ld-lane__p"><p><span class="ld-lane__t">GDPR</span>(personal-data breach, unless risk is unlikely): <b>72&nbsp;hours</b>, to your data protection authority.</p><p>Tell people at high risk too (exceptions exist).</p><p>Processors (firms handling data for a customer) tell that customer without undue delay.</p></div><div class="ld-track" data-viz aria-hidden="true"><i class="ld-g" style="--n:1"></i><i class="ld-g" style="--n:3"></i><i class="ld-g" style="--n:4"></i><span class="ld-at" style="--n:0"></span><i class="ld-b" style="--n:0;--k:3">72 hours</i><i class="ld-b is-may" style="--n:3;--k:1"></i><span class="ld-n">EU Council backs 96 hours, high‑risk breaches only</span></div><div class="ld-hours ld-hours--s" data-viz aria-hidden="true"><span style="--n:0">0</span><span style="--n:1">24</span><span style="--n:3">72</span><span style="--n:4">96 hours</span></div></div>
+        <div class="ld-lane ld-lane--us"><div class="ld-lane__p"><p><span class="ld-lane__t">US public companies:</span><b>four business days</b> <span class="ld-pin ld-pin--d" aria-hidden="true"></span><b>after deciding</b>, without unreasonable delay, that it is material (matters to investors).</p></div><div class="ld-track" data-viz aria-hidden="true"><i class="ld-b ld-wait" style="--n:0;--k:.7"></i><span class="ld-at ld-at--d" style="--n:.7"></span><i class="ld-b ld-days" style="--n:.7;--k:4">four business days</i></div></div>
+      </div>
+      <p class="ld-cap ld-cap--fig" data-viz>EU to scale; US schematic</p>
+      <p class="fw-limit"><span>GDPR may change: <a href="https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf" target="_blank" rel="noopener">the EU Council backs 96 hours</a>, high-risk breaches only (October 2026).<br>Medical devices, high-risk AI → <a class="fw-ref" href="../regulated-after-launch/index.html">Regulated product after launch</a>; US consumer‑product safety → <a class="fw-ref" href="../hardware/index.html">Hardware build gates and cost</a>.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="legal-duties-triage-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">A rehearsal shows if your team can decide before the deadline.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="Decision-time drill">
+      <h3 class="fw-card__name">Decision-time drill</h3>
+      <p class="fw-src"><span class="fw-ours">(ours)</span></p>
+      <div class="fw-cols">
+        <div>
+          <p><b>Rehearse one incident quarterly</b>; time first alert → a named person’s <b>written decision</b> per clock.</p>
+          <p>Track <b>% of launches with every gate answered</b> before build.</p>
+        </div>
+        <div>
+          <p>Above 24 hours, the CRA warning is at risk.</p>
+          <figure class="ld-drill" data-viz aria-hidden="true"><div class="ld-track"><span class="ld-at" style="--n:0"></span><i class="ld-b" style="--n:0;--k:1">written decision</i><i class="ld-b is-risk" style="--n:1"><span>at risk</span></i></div><div class="ld-drill__x"><span>first alert</span><span>24 hours</span><span>schematic</span></div></figure>
+        </div>
+      </div>
+      <p class="fw-limit"><span>Readiness, not compliance.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="legal-duties-triage-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Show counsel a concrete version, then ask if it is okay</p><p>Bring a draft screen or text, ask for yes or no, then ask why. When she asked for the rule, she often heard "it depends". Ask to learn, not to win a yes. Her habit from regulated products.</p><blockquote>“What if this is what it looked like? What if this is what the copy said? Would that be okay?”</blockquote><figcaption><b>Hilary Gridley, Head of Core Product, WHOOP</b> <a href="https://www.youtube.com/watch?v=xm5QAzAlqEY" target="_blank" rel="noopener">Lenny's Podcast, June 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">New legal terms can keep customers from a finished feature</p><p>monday.com's AI feature was used by a few thousand of 250,000 paying companies; new terms were planned for next quarter. The team went to legal; two weeks later 98% had access. His figures; he quotes a colleague.</p><blockquote>“since AI is new, we need to do change of the terms of service for customers before we are opening it to them”</blockquote><figcaption><b>Daniel Lereya, Chief Product and Technology Officer, monday.com</b> <a href="https://www.lennysnewsletter.com/p/inside-mondays-transformation-daniel-lereya" target="_blank" rel="noopener">Lenny's Podcast, April 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Telling the regulator does not tell the affected people</p><p>"Disclosure" often means only the report to the regulator. Under GDPR you must also tell affected people if high risk to them is likely. He wants companies to tell them even without that duty; ask counsel about yours.</p><blockquote>“that term refers to the responsibility to report it to the regulator, not the individuals”</blockquote><figcaption><b>Troy Hunt, founder of Have I Been Pwned</b> <a href="https://www.troyhunt.com/the-data-breach-disclosure-conundrum/" target="_blank" rel="noopener">troyhunt.com, September 2024</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="legal-duties-triage-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../plan-and-release/index.html"><span>You know your duties:</span><b><span aria-hidden="true">→ </span>Slices, dates, go/no-go, releases.</b></a></li><li><a href="../user-harm/index.html"><span>Legal, but could hurt people:</span><b><span aria-hidden="true">→ </span>User harm, minors, abuse and moderation.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Protect people and stay legal”</p>
+    <ul class="fw-chips" role="list"><li><a href="../user-harm/index.html">User harm, minors, abuse and moderation</a></li><li><a href="../regulated-after-launch/index.html">Regulated product after launch</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: trust</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/trust.md">pro/trust.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"score the other risks": ["How to score a risk", "Ask how much depends on it and how little proof you have. Important with little proof comes first, like “customers will pay”."], "rarer means more severe": ["Rare but severe risks", "Frequent risks are mild, rare ones severe. Likelihood and severity then pull the rating opposite ways, so the order can flip."], "remote processing": ["Remote processing", "An online part, made by or for you, that a product function needs, such as the server behind a smart lock."], "CCPA": ["California Consumer Privacy Act", "California’s privacy law: people can see their data, delete it and stop its sale."], "cross‑site ad targeting": ["Cross-site ad targeting", "Ads chosen from what people did on other companies’ sites: shoes viewed in one shop then appear on a news site."], "DPIA": ["Data protection impact assessment", "A written check before you start: which data, why, what could hurt people and how you lower that risk."], "large scale": ["Large scale", "The law gives no number. Think of how many people, how much data, how long and how wide an area."], "automated decisions": ["Decisions by a computer", "The computer decides alone, with no person weighing in, about something that matters: a loan, a job, a contract."], "systematic monitoring": ["Systematic monitoring", "Watching people by plan or by system, for example cameras, location tracking or software that logs what staff do on their computers."], "before processing": ["Before any use of personal data", "Processing starts when you collect, store or read data about real people. Building with invented test data is not processing yet."], "software suppliers": ["Who does what", "An employer uses your software on its staff: the employer does the DPIA; you explain what the product records and stores."], "Two hits": ["Why two hits", "Each hit is a warning sign of high risk to people; EU privacy authorities take two as the usual line."], "GDPR": ["General Data Protection Regulation", "The EU privacy law. It sets rules for any use of data about people, such as names, emails or locations."], "Legitimate-interests": ["Legitimate interests", "A GDPR reason to use data without consent: a real, lawful need, for example stopping fraud, that people’s rights do not outweigh."], "less intrusive": ["Less intrusive", "It touches private life less; for example, count visits instead of recording each visitor’s screen."], "ePrivacy": ["EU ePrivacy rules", "Most cookies and trackers need a yes from the visitor first, even if your GDPR legal reason is good."], "CRA": ["Cyber Resilience Act", "The EU law on the security of connected products: build securely, fix flaws, report attacks."], "Open-source": ["Open-source code", "Code that others publish for all to use, under conditions. Some conditions make you share code too."], "source duty": ["Duty to share source code", "Source code is the text that programmers write. With it, users can read, change and rebuild the software."], "Hosted only": ["Hosted software", "It runs on your servers and users get no copy. GPLv3 asks for source only when you pass on a copy."], "GPLv3": ["GNU General Public License, version 3", "Terms for free code: use and change it freely, but whoever gets a copy from you also gets its source code."], "AGPLv3": ["GNU Affero General Public License, version 3", "Like GPLv3, but stricter: people who use your changed version online must also be able to get its source code."], "objective claim": ["Objective claim", "A statement that facts can prove or disprove, such as “saves two hours a week”."], "conformance": ["Conformance", "Meeting every rule of the guideline. A scan tests only some rules; people must check the rest."], "awareness": ["Awareness: reasonable certainty", "After a quick check you are fairly sure it happened. One odd alert is not enough; logs of stolen files are."], "exploited flaw": ["Exploited flaw", "A security hole in your product that attackers already use."], "Processors": ["Data processors", "For example your newsletter service: it holds customer data for you. You must report a breach, so it must tell you fast."], "not hypothetical": ["A real need today", "Fraud that costs you money now counts. Data kept because it may be useful one day does not."], "override": ["Weigh both sides", "Compare your need with the harm and surprise for people. If their side is heavier, this legal reason fails."], "data protection authority": ["Your privacy regulator", "Every EU country has at least one. Report where your main EU office is; without one, in each country with affected people."], "people at high risk": ["When a leak can really hurt people", "Such as stolen private photos, health or bank data. Tell them without undue delay. One exception: strong encryption makes the data unreadable."], "online shops": ["Online shops", "Selling online counts as a service. Listed products, such as phones, bring duties even for tiny firms: ask counsel."], "Readiness, not compliance": ["Readiness and compliance", "Readiness: your team can decide in time. Compliance: you meet every rule of the law; let counsel judge that."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

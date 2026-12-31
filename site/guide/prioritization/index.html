@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/topics.css">
 <link rel="stylesheet" href="../../assets/glossary.css">
 <link rel="stylesheet" href="../../tools/w/widgets.css">
 <style>
@@ -93,6 +94,22 @@
      default tool spacing — stacked, they read heavier than the prose above. */
   #try-it .tl-mount { margin-top: clamp(38px, 5vw, 58px); }
   #try-it .tl-mount:first-of-type { margin-top: clamp(30px, 4vw, 44px); }
+  #try-it .pz-read { margin: 14px 0 0; font-size: 14.5px; }
+  .ps-related .ps-rel { display: flex; flex-direction: column; }
+  .ps-related .ps-rel__arrow { margin-top: auto; padding-top: 14px; }
+  /* the one first step of the page */
+  .pz-first { max-width: 640px; margin: 26px 0 0; padding: 14px 20px; border-left: 3px solid var(--accent-on-dark); border-radius: 0 8px 8px 0; background: rgba(167,139,250,.11); }
+  .pz-first p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--on-dark); }
+  .pz-first p.pz-first__new { margin-bottom: 4px; font-size: 15px; color: var(--on-dark-70); }
+  .pz-first a { color: var(--accent-on-dark); }
+  /* tiles: the decision is the big text, the method name the small one; each tile opens its card */
+  a.pz-tile { gap: 12px; text-decoration: none; transition: border-color .18s ease, background .18s ease; }
+  a.pz-tile:hover { border-color: var(--accent-on-dark); background: rgba(124,58,237,.14); }
+  a.pz-tile .pz-tile__use { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.22; color: var(--on-dark); }
+  a.pz-tile .pz-tile__name { margin-top: auto; font-family: var(--mono); font-size: 12.5px; color: var(--accent-on-dark); }
+  .pz-method__name, #try-it .tl-mount { scroll-margin-top: 90px; }
+  a.pz-scorer::after { content: none; }
+  a.pz-scorer { color: var(--accent-deep); }
 </style>
 </head>
 <body>
@@ -107,11 +124,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="../../start/index.html">Start</a>
       <a class="ps-door" href="../../guide/index.html" aria-current="page">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html">Topics</a>
       <a class="ps-door" href="../../pro/index.html">PRO</a>
       <a class="ps-door" href="../../templates/index.html">Templates</a>
       <a class="ps-door" href="../../tools/index.html">Tools</a>
       <a class="ps-door" href="../../reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -130,10 +148,12 @@
 <!-- ===== Right-side scroll-spy rail ===== -->
 <nav class="ps-rail" aria-label="On this page">
   <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Three rules</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#methods" data-target="Methods"><span class="ps-rail__label">8 methods</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#try-it" data-target="Try it"><span class="ps-rail__label">Try it</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#premortem" data-target="Pre-mortem"><span class="ps-rail__label">Pre-mortem</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#portfolio" data-target="Portfolio"><span class="ps-rail__label">Portfolio</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
 </nav>
 
@@ -150,21 +170,24 @@
       </div>
       <p class="ps-eyebrow" data-reveal>Prioritization · pick the method, don't run them all</p>
       <h1 class="ps-hero__oneliner" data-reveal>Match the method to the <em>decision</em>, not just the backlog size.</h1>
-      <p class="ps-hero__sub" data-reveal>The skill is choosing which one to run. Eight methods, each with what it's for, when not to reach for it, and the one calibration people get wrong.</p>
+      <p class="ps-hero__sub" data-reveal>Prioritization is deciding what to do first from your backlog (the list of work to build next). Below are eight methods: what each is for, when not to use it, and the mistake people make with it.</p>
+      <div class="pz-first" data-reveal>
+        <p><b>First step:</b> find the tile that matches your decision, and open that method.</p>
+      </div>
 
       <!-- Signature diagram: the method board -->
       <div class="ps-stage" data-reveal>
+        <p class="ps-kicker" style="color:var(--on-dark-70);margin:0 0 16px;">What do you have to do?</p>
         <div class="pz-board" data-stagger="scale">
-          <div class="pz-tile"><span class="pz-tile__name">RICE</span><span class="pz-tile__f">R×I×C÷E</span><span class="pz-tile__use">50+ comparable items, reach data exists</span></div>
-          <div class="pz-tile"><span class="pz-tile__name">ICE</span><span class="pz-tile__f">Sean Ellis</span><span class="pz-tile__use">fast growth-experiment screening</span></div>
-          <div class="pz-tile"><span class="pz-tile__name">WSJF / CD3</span><span class="pz-tile__f">CoD ÷ duration</span><span class="pz-tile__use">portfolio sequencing, time-sensitive</span></div>
-          <div class="pz-tile"><span class="pz-tile__name">MoSCoW</span><span class="pz-tile__f">DSDM</span><span class="pz-tile__use">fixed date/budget with flexible scope; stakeholder alignment</span></div>
-          <div class="pz-tile"><span class="pz-tile__name">Kano</span><span class="pz-tile__f">Noriaki Kano</span><span class="pz-tile__use">delight vs. baseline features</span></div>
-          <div class="pz-tile"><span class="pz-tile__name">Opportunity</span><span class="pz-tile__f">Ulwick ODI</span><span class="pz-tile__use">JTBD, finding underserved needs</span></div>
-          <div class="pz-tile"><span class="pz-tile__name">LNO</span><span class="pz-tile__f">Doshi</span><span class="pz-tile__use">your own task triage, not features</span></div>
-          <div class="pz-tile"><span class="pz-tile__name">GEM</span><span class="pz-tile__f">G/E/M · Biddle</span><span class="pz-tile__use">balancing a portfolio across goals</span></div>
+          <a class="pz-tile" href="#m-rice"><span class="pz-tile__use">Rank 50+ comparable items, with reach data</span><span class="pz-tile__name">RICE <span aria-hidden="true">→</span></span></a>
+          <a class="pz-tile" href="#m-ice"><span class="pz-tile__use">Screen growth experiments fast</span><span class="pz-tile__name">ICE <span aria-hidden="true">→</span></span></a>
+          <a class="pz-tile" href="#m-wsjf"><span class="pz-tile__use">Order your top five when time matters</span><span class="pz-tile__name">WSJF / CD3 <span aria-hidden="true">→</span></span></a>
+          <a class="pz-tile" href="#m-moscow"><span class="pz-tile__use">Fit the scope to a fixed date or budget</span><span class="pz-tile__name">MoSCoW <span aria-hidden="true">→</span></span></a>
+          <a class="pz-tile" href="#m-kano"><span class="pz-tile__use">Tell features that delight from the ones users just expect</span><span class="pz-tile__name">Kano <span aria-hidden="true">→</span></span></a>
+          <a class="pz-tile" href="#m-opportunity"><span class="pz-tile__use">Find customer needs that are underserved</span><span class="pz-tile__name">Opportunity scoring <span aria-hidden="true">→</span></span></a>
+          <a class="pz-tile" href="#m-lno"><span class="pz-tile__use">Sort your own tasks, not features</span><span class="pz-tile__name">LNO <span aria-hidden="true">→</span></span></a>
+          <a class="pz-tile" href="#m-gem"><span class="pz-tile__use">Balance a portfolio across goals</span><span class="pz-tile__name">GEM <span aria-hidden="true">→</span></span></a>
         </div>
-        <p class="ps-stage__cap">Eight methods — the skill is picking the one the decision calls for.</p>
       </div>
     </div>
   </section>
@@ -173,24 +196,24 @@
   <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Above the fold</p>
-        <h2 class="ps-h2" data-reveal>The three moves that carry the judgment.</h2>
+        <p class="ps-eyebrow" data-reveal>Before you score</p>
+        <h2 class="ps-h2" data-reveal>Three rules to keep in mind.</h2>
       </div>
       <div class="ps-takeaways" data-stagger>
         <div class="ps-take">
           <span class="ps-take__n">01</span>
-          <p class="ps-take__t">Match the method to the decision.</p>
-          <p class="ps-take__b">Not just the backlog size. Pick the one method the decision calls for; don't run them all.</p>
+          <p class="ps-take__t">Ask if you can undo it before you set the speed.</p>
+          <p class="ps-take__b">A Type-1 decision is irreversible; a Type-2 decision is reversible. Know which one it is, then decide how fast to go.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">02</span>
-          <p class="ps-take__t">Kill anything under 50% confidence.</p>
-          <p class="ps-take__b">In RICE, confidence is an honest discount, not a fudge factor — below 50%, kill the item rather than rank it.</p>
+          <p class="ps-take__t">Do not score items that depend on each other.</p>
+          <p class="ps-take__b">Naive RICE ranks interdependent items in the wrong order (it inverts). When the call is time-sensitive, switch to cost-of-delay / WSJF.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">03</span>
-          <p class="ps-take__t">Classify Type-1 vs Type-2 before speed.</p>
-          <p class="ps-take__b">Naive RICE inverts on interdependent items; switch to cost-of-delay / WSJF when the call is time-sensitive.</p>
+          <p class="ps-take__t">In RICE, drop anything under 50% confidence.</p>
+          <p class="ps-take__b">Confidence is an honest discount, not a fudge factor. Below 50%, kill the item rather than rank it.</p>
         </div>
       </div>
     </div>
@@ -200,25 +223,25 @@
   <section class="ps-band ps-band--cream" id="methods" data-screen-label="Methods">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>The selection table</p>
-        <h2 class="ps-h2" data-reveal>Eight methods — use-when, don't, and the trap.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Match the method to the decision, not just the backlog size. <span class="m" style="font-family:var(--mono);font-size:13px;">~</span> numbers are directional rules of thumb.</p>
+        <p class="ps-eyebrow" data-reveal>Eight methods, side by side</p>
+        <h2 class="ps-h2" data-reveal>When to use each, when not, and the trap.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Numbers with ~ are directional rules of thumb.</p>
       </div>
 
       <div class="pz-grid" data-stagger>
 
         <article class="pz-method">
-          <div class="pz-method__head"><h3 class="pz-method__name">RICE</h3><span class="pz-method__src">Intercom</span></div>
+          <div class="pz-method__head"><h3 class="pz-method__name" id="m-rice">RICE</h3><span class="pz-method__src">Intercom</span></div>
           <p class="pz-method__f">Reach × Impact × Confidence ÷ Effort</p>
           <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">50+ comparable items, reach data exists</span></div>
           <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">items interdependent, or strategic bets</span></div>
           <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">Confidence is an <b>honest discount</b>, not a fudge factor; Effort in the denominator quietly punishes big bets.</span></div>
           <span class="pz-kill">kill anything &lt;50% confidence — don't rank it</span>
-          <a class="pz-scorer" href="../../tools/index.html#rice">RICE scorer →&nbsp;</a>
+          <a class="pz-scorer" href="#try-rice">Try the RICE scorer on this page ↓</a>
         </article>
 
         <article class="pz-method">
-          <div class="pz-method__head"><h3 class="pz-method__name">ICE</h3><span class="pz-method__src">Sean Ellis</span></div>
+          <div class="pz-method__head"><h3 class="pz-method__name" id="m-ice">ICE</h3><span class="pz-method__src">Sean Ellis</span></div>
           <p class="pz-method__f">Impact × Confidence × Ease</p>
           <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">fast growth-experiment screening, early stage</span></div>
           <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">you need defensible cross-team ranking</span></div>
@@ -226,15 +249,17 @@
         </article>
 
         <article class="pz-method">
-          <div class="pz-method__head"><h3 class="pz-method__name">WSJF / CD3</h3><span class="pz-method__src">SAFe / Reinertsen</span></div>
+          <div class="pz-method__head"><h3 class="pz-method__name" id="m-wsjf">WSJF / CD3</h3><span class="pz-method__src">SAFe / Reinertsen</span></div>
           <p class="pz-method__f">cost-of-delay ÷ duration</p>
           <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">portfolio sequencing, time-sensitive</span></div>
           <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">cost-of-delay is pure guess</span></div>
-          <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">decompose CoD into <b>User-Business Value + Time-Criticality + Risk-Reduction/Opportunity-Enablement</b>; the value is forcing that <em>conversation</em>, not the digit. Score the real top-5 backlog so the bet ranks vs actual alternatives; halving duration doubles CD3 (a buy/embed option can beat a slow build).</span></div>
+          <div class="pz-row"><span class="pz-row__k">How</span><span class="pz-row__v">Cost of delay = <b>user-business value + time-criticality + risk-reduction or opportunity-enablement</b>. Score your real top-5 backlog. Halving duration doubles CD3, so a buy/embed option can beat a slow build.</span></div>
+          <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">trusting the digit: the value is the <b>conversation</b> that it forces</span></div>
+          <a class="pz-scorer" href="#try-wsjf">Try the WSJF sequencer on this page ↓</a>
         </article>
 
         <article class="pz-method">
-          <div class="pz-method__head"><h3 class="pz-method__name">MoSCoW</h3><span class="pz-method__src">DSDM</span></div>
+          <div class="pz-method__head"><h3 class="pz-method__name" id="m-moscow">MoSCoW</h3><span class="pz-method__src">DSDM</span></div>
           <p class="pz-method__f">Must · Should · Could · Won't</p>
           <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">fixed date/budget with flexible scope; stakeholder alignment</span></div>
           <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">continuous prioritization; scope truly fixed</span></div>
@@ -242,15 +267,16 @@
         </article>
 
         <article class="pz-method">
-          <div class="pz-method__head"><h3 class="pz-method__name">Kano</h3><span class="pz-method__src">Noriaki Kano</span></div>
-          <p class="pz-method__f">basic · performance · delighter</p>
+          <div class="pz-method__head"><h3 class="pz-method__name" id="m-kano">Kano</h3><span class="pz-method__src">Noriaki Kano</span></div>
+          <p class="pz-method__f">basic (must-be) · performance · delighter (attractive)</p>
           <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">categorizing delight vs. baseline features</span></div>
           <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">no survey data</span></div>
           <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">delighters decay into expected over time — <b>re-survey</b></span></div>
+          <a class="pz-scorer" href="#try-kano">Try the Kano classifier on this page ↓</a>
         </article>
 
         <article class="pz-method">
-          <div class="pz-method__head"><h3 class="pz-method__name">Opportunity scoring</h3><span class="pz-method__src">Ulwick ODI</span></div>
+          <div class="pz-method__head"><h3 class="pz-method__name" id="m-opportunity">Opportunity scoring</h3><span class="pz-method__src">Ulwick ODI</span></div>
           <p class="pz-method__f">importance + max(importance − satisfaction, 0)</p>
           <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">JTBD-aligned, finding underserved needs</span></div>
           <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">no importance/satisfaction data</span></div>
@@ -258,7 +284,7 @@
         </article>
 
         <article class="pz-method">
-          <div class="pz-method__head"><h3 class="pz-method__name">LNO</h3><span class="pz-method__src">Doshi</span></div>
+          <div class="pz-method__head"><h3 class="pz-method__name" id="m-lno">LNO</h3><span class="pz-method__src">Doshi</span></div>
           <p class="pz-method__f">Leverage · Neutral · Overhead</p>
           <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v"><em>your own</em> task triage, not features</span></div>
           <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">team-level bets</span></div>
@@ -266,11 +292,11 @@
         </article>
 
         <article class="pz-method">
-          <div class="pz-method__head"><h3 class="pz-method__name">GEM</h3><span class="pz-method__src">Biddle</span></div>
+          <div class="pz-method__head"><h3 class="pz-method__name" id="m-gem">GEM</h3><span class="pz-method__src">Biddle</span></div>
           <p class="pz-method__f">Growth / Engagement / Monetization</p>
           <div class="pz-row pz-row--use"><span class="pz-row__k">Use when</span><span class="pz-row__v">balancing a portfolio across goals</span></div>
           <div class="pz-row pz-row--dont"><span class="pz-row__k">Don't</span><span class="pz-row__v">single-feature calls</span></div>
-          <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">one lens dominates by stage — <b>name which, on purpose</b></span></div>
+          <div class="pz-row pz-row--cal"><span class="pz-row__k">The trap</span><span class="pz-row__v">one of the three goals dominates by stage — <b>name which, on purpose</b></span></div>
         </article>
 
       </div>
@@ -280,9 +306,33 @@
         <span class="ps-trap__icon" aria-hidden="true">!</span>
         <div>
           <p class="ps-trap__label">Watch-outs</p>
-          <p class="ps-trap__body">Naive RICE <b>inverts</b> on interdependent items (and where reach/effort are mostly noise) — switch to <b>cost-of-delay / WSJF</b> when the call is time-sensitive, and classify <b>Type-1 (irreversible) vs Type-2 (reversible)</b> <em>before</em> deciding speed. <b>Recency/capital calibration:</b> monetization timing differs in cheap- vs tight-capital eras — a "grow now, monetize later" default is a recency artifact, not a law.</p>
+          <p class="ps-trap__body">Naive RICE <b>inverts where reach and effort are mostly noise</b>. <b>Recency/capital calibration:</b> monetization timing differs in cheap- vs tight-capital eras — a "grow now, monetize later" default is a recency artifact, not a law.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== TRY IT (embedded tools) ===== -->
+  <section class="ps-band ps-band--cream2" id="try-it" data-screen-label="Try it">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Try it</p>
+        <h2 class="ps-h2" data-reveal>Run the scorers on your own backlog.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Three calculators, each with a small example. Type your own items and numbers over it; the result updates as you type.</p>
+      </div>
+      <div class="tl-mount" id="try-rice" data-tool="rice" data-reveal>
+        <p class="tl-nojs"><b>The RICE scorer needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#rice">Tools page</a>.</p>
+      </div>
+      <p class="ps-body pz-read">The two highest scores ship, the third defers, the rest park. Under 50% confidence: kill. The short example only shows the math: <b>RICE is for 50+ comparable items</b>. To order your top five when time matters, use WSJF.</p>
+      <div class="tl-mount" id="try-wsjf" data-tool="wsjf" data-reveal>
+        <p class="tl-nojs"><b>The WSJF sequencer needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#wsjf">Tools page</a>.</p>
+      </div>
+      <p class="ps-body pz-read">In the examples, Enterprise SSO is last in RICE and second in WSJF. That is no error: RICE counts how many users it reaches, WSJF what a delay costs.</p>
+      <div class="tl-mount" id="try-kano" data-tool="kano" data-reveal>
+        <p class="tl-nojs"><b>The Kano classifier needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#kano">Tools page</a>.</p>
+      </div>
+      <p class="ps-body pz-read">Indifferent: no effect either way. Reverse: people prefer it absent.</p>
+      <p style="margin-top:22px;"><a class="ps-rel__arrow" href="../../tools/index.html">All 13 tools &rarr;</a></p>
     </div>
   </section>
 
@@ -305,20 +355,21 @@
   </section>
 
   <!-- ===== PORTFOLIO ===== -->
-  <section class="ps-band ps-band--cream" id="portfolio" data-screen-label="Portfolio">
+  <section class="ps-band ps-band--cream2" id="portfolio" data-screen-label="Portfolio">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Portfolio mode · two instruments, one move</p>
         <h2 class="ps-h2" data-reveal>Above the backlog, you allocate — you don't rank.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Set strategic buckets with %-capacity <em>before</em> scoring, rank within each bucket, and ring-fence the small-bet bucket from the urgent-core default. CPO work shifts from prioritizing features to allocating capacity across horizons (Perri).</p>
+        <p class="ps-lead ps-measure" data-reveal>This part is for leaders who split capacity across many projects; if you are new, come back to it later. Give each strategic bucket its % of capacity <em>before</em> scoring, rank within each bucket, and ring-fence the small-bet bucket from the urgent-core default. CPO work shifts from prioritizing features to allocating capacity across horizons (Perri).</p>
       </div>
 
+      <p class="ps-body" style="margin:0 0 14px;"><b>The first instrument · Strategic Buckets</b> (Cooper): core / growth / new-bets.</p>
       <div class="pz-buckets" data-reveal style="margin-bottom:14px;">
         <div class="pz-bucket pz-bucket--core"><span class="pz-bucket__k">Bucket</span><span class="pz-bucket__t">Core</span><span class="pz-bucket__b">the run-the-business default</span></div>
         <div class="pz-bucket pz-bucket--growth"><span class="pz-bucket__k">Bucket</span><span class="pz-bucket__t">Growth</span><span class="pz-bucket__b">scale what's working</span></div>
         <div class="pz-bucket pz-bucket--bets"><span class="pz-bucket__k">Bucket · ring-fenced</span><span class="pz-bucket__t">New-bets</span><span class="pz-bucket__b">protected from the urgent core</span></div>
       </div>
-      <p class="ps-body" style="margin:0 0 32px;"><span class="ps-chip ps-chip--directional">bucket %s directional · illustrative split</span> &nbsp;<b>The first instrument · Strategic Buckets</b> (Cooper): core / growth / new-bets.</p>
+      <p style="margin:0 0 38px;"><span class="ps-chip ps-chip--directional">directional · illustrative split</span></p>
 
       <div class="ps-sechead" style="margin-bottom:24px;">
         <p class="ps-eyebrow" data-reveal>The second instrument · Aggregate Project Plan (Wheelwright &amp; Clark, HBR 1992)</p>
@@ -339,32 +390,19 @@
         <div>
           <p class="ps-trap__label">Hold a capacity cushion</p>
           <p class="ps-trap__body"><b>Don't commit 100%</b> — slack absorbs crises; over-commitment is what causes cascading delays. Mature market → weight platforms; growth → weight breakthroughs; <b>revisit every 6-12 months</b>. Distinct from Cooper buckets (fund by horizon) and RICE (score single projects) — APP sets the mix, the capacity math, and the multi-year sequence.</p>
-          <span class="ps-chip ps-chip--directional" style="margin-top:12px;">8-step method, mix math, sequencing → PRO: strategy</span>
+          <a class="ps-chip ps-chip--directional" style="margin-top:12px;border-radius:14px;text-decoration:none;" href="../../pro/strategy/index.html">8-step method, mix math, sequencing: PRO Strategy &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== TRY IT (embedded tools) ===== -->
-  <section class="ps-band ps-band--cream" id="try-it" data-screen-label="Try it">
-    <div class="ps-inner">
-      <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Try it</p>
-        <h2 class="ps-h2" data-reveal>Run the scorers on your own backlog.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Three prioritization calculators, live — RICE with the kill rule, the WSJF/CD3 sequencer, and the Kano classifier. Edit the numbers; the verdict updates as you type.</p>
-      </div>
-      <div class="tl-mount" data-tool="rice" data-reveal>
-        <p class="tl-nojs"><b>The RICE scorer needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#rice">Tools page</a>.</p>
-      </div>
-      <div class="tl-mount" data-tool="wsjf" data-reveal>
-        <p class="tl-nojs"><b>The WSJF sequencer needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#wsjf">Tools page</a>.</p>
-      </div>
-      <div class="tl-mount" data-tool="kano" data-reveal>
-        <p class="tl-nojs"><b>The Kano classifier needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#kano">Tools page</a>.</p>
-      </div>
-      <p style="margin-top:22px;"><a class="ps-rel__arrow" href="../../tools/index.html">All 13 tools &rarr;</a></p>
-    </div>
-  </section>
+  <section class="ps-band ps-band--cream fw-group" id="practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-1">
+    <figure class="fw-voice"><p class="fw-voice__head">As a leader, keep some hands-on product work yourself</p><p>This page warns against over-polishing low-payoff (low-leverage) tasks. Jenny Wen, a design lead, adds that leaders she respects choose some anyway: they test the product and reproduce bugs, so they know it better and show care. One design leader's opinion.</p><blockquote>“they choose low leverage tasks that they take on themselves, and that actually ends up being actually a very high leverage thing”</blockquote><figcaption><b>Jenny Wen, design lead for Claude Cowork, Anthropic</b> <a href="https://www.youtube.com/watch?v=eh8bcBIAAFo" target="_blank" rel="noopener">Lenny's Podcast, March 2026</a></figcaption></figure>
+  </div>
+</div></section>
 
   <!-- ===== RELATED ===== -->
   <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
@@ -374,6 +412,18 @@
         <h2 class="ps-h2" data-reveal>Where this connects.</h2>
       </div>
       <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../topics/incoming-requests/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Requests, surveys and PM time</p>
+          <p class="ps-rel__desc">Why does our request pile keep growing?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../../topics/business-case/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Business case, forecast and budget</p>
+          <p class="ps-rel__desc">Is this worth funding?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
         <a class="ps-rel" href="../heuristics/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
@@ -400,7 +450,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

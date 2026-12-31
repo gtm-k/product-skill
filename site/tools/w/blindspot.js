@@ -42,9 +42,9 @@
 
     var head = el("div", "tl-panel__head");
     head.appendChild(el("h3", "tl-panel__title", "Blind-spot tagger"));
-    head.appendChild(el("span", "tl-panel__formula", "match ritual to stakes"));
+    head.appendChild(el("span", "tl-panel__formula", "match check to stakes"));
     container.appendChild(head);
-    container.appendChild(el("p", "tl-panel__note", "Match the ritual to the stakes; generate a decision tag."));
+    container.appendChild(el("p", "tl-panel__note", "Match the check to the stakes; get a decision tag."));
 
     // Stakes toggle (radio semantics)
     var stakesWrap = el("div", "tl-seg");

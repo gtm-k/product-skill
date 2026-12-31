@@ -72,7 +72,8 @@
     head.appendChild(el("span", "tl-panel__formula", "Reach × Impact × Confidence ÷ Effort"));
     container.appendChild(head);
     container.appendChild(el("p", "tl-panel__note",
-      "Edit the numbers — the verdicts update live. Confidence is an honest discount (%), not a fudge factor."));
+      "Type your own names and numbers. Use one time span for Reach and one unit for Effort in all rows."));
+    container.lastChild.appendChild(el("span", "tl-illus", "illustrative example"));
 
     var scroll = el("div", "tl-scroll");
     var table = el("div", "tl-rice");
@@ -86,7 +87,13 @@
     var cells = []; // per-row { score, verdict } output nodes
     rows.forEach(function (r, idx) {
       var row = el("div", "tl-rice__row");
-      row.appendChild(el("span", "tl-rice__name", r.name));
+      var nameIn = document.createElement("input");
+      nameIn.type = "text";
+      nameIn.className = "tl-input tl-input--name";
+      nameIn.value = r.name;
+      nameIn.setAttribute("aria-label", "Name of row " + (idx + 1));
+      nameIn.addEventListener("input", function () { r.name = nameIn.value; render(); });
+      row.appendChild(nameIn);
       FIELDS.forEach(function (f) {
         var input = document.createElement("input");
         input.type = "number";
@@ -96,12 +103,15 @@
         input.min = "0";
         if (f === "conf") input.max = "100";
         input.setAttribute("inputmode", "decimal");
-        input.setAttribute("aria-label", labelFor(f) + " for " + r.name);
+        input.setAttribute("aria-label", labelFor(f) + " for row " + (idx + 1));
         input.addEventListener("input", function () {
           r[f] = f === "conf" ? Math.min(100, clampNum(input.value)) : clampNum(input.value);
           render();
         });
-        row.appendChild(input);
+        var cell = el("label", "tl-num");
+        cell.appendChild(el("span", "tl-num__l", f === "conf" ? "Conf %" : labelFor(f)));
+        cell.appendChild(input);
+        row.appendChild(cell);
       });
       var score = el("span", "tl-rice__score");
       var verdict = el("span", "tl-rice__verdict");
@@ -123,17 +133,18 @@
     ]);
     container.appendChild(trap);
 
-    var preset = el("button", "tl-preset", "Try the book's numbers");
+    var preset = el("button", "tl-preset", "Reset to the example");
     preset.type = "button";
     preset.addEventListener("click", function () {
       rows.forEach(function (r, idx) {
         var b = BOOK[idx];
-        r.reach = b.reach; r.impact = b.impact; r.conf = b.conf; r.effort = b.effort;
+        r.name = b.name; r.reach = b.reach; r.impact = b.impact; r.conf = b.conf; r.effort = b.effort;
       });
-      // sync the input fields back to book values
+      // sync the name and number fields back to book values
       var inputs = container.querySelectorAll(".tl-rice__row:not(.tl-rice__row--head)");
       Array.prototype.forEach.call(inputs, function (rowEl, idx) {
-        var ins = rowEl.querySelectorAll("input");
+        rowEl.querySelector(".tl-input--name").value = rows[idx].name;
+        var ins = rowEl.querySelectorAll('input[type="number"]');
         FIELDS.forEach(function (f, fi) { ins[fi].value = String(rows[idx][f]); });
       });
       render();

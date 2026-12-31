@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business case, forecast and budget — product-skill</title>
+<meta name="description" content="Your idea needs money, and your boss asks what it costs and brings. This page helps you write that business case, with numbers you can defend.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Business case, forecast and budget — product-skill">
+<meta property="og:description" content="Your idea needs money, and your boss asks what it costs and brings. This page helps you write that business case, with numbers you can defend.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+/* drawings: a wide and a narrow version, chosen by the room they have */
+#business-case .bc-fig { container-type: inline-size; margin: 4px 0 16px; }
+#business-case .bc-fig figcaption, #business-case .bc-cap { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin-top: 8px; }
+#business-case .bc-svg { width: 100%; height: auto; overflow: visible; }
+#business-case .bc-svg.is-s { display: none; }
+@container (max-width: 430px) { #business-case .bc-svg.is-l { display: none; } #business-case .bc-svg.is-s { display: block; } }
+#business-case .bc-svg text { font-family: var(--sans); font-size: 13px; fill: var(--ink-600); }
+#business-case .bc-svg .big { font-family: var(--serif); font-size: 23px; fill: var(--ink-800); }
+#business-case .bc-svg .lab { fill: var(--ink-600); }
+#business-case .bc-svg .q { fill: var(--ink-400); }
+#business-case .bc-svg .s { fill: var(--ink-800); font-weight: 600; }
+#business-case .bc-svg .a { fill: var(--accent-deep); font-weight: 600; }
+#business-case .bc-svg .t { fill: var(--tell); font-weight: 600; }
+#business-case .bc-svg .w { fill: #fff; font-weight: 600; }
+#business-case .bc-svg .num, #business-case .bc-svg .wm { font-family: var(--mono); font-size: 12px; fill: var(--accent-deep); }
+#business-case .bc-svg .wm { fill: #fff; }
+#business-case .bc-svg .halo { paint-order: stroke; stroke: var(--cream-card); stroke-width: 5px; stroke-linejoin: round; }
+#business-case .bc-svg .bar-n { fill: rgba(26,23,18,.17); }
+#business-case .bc-svg .bar-a { fill: var(--accent); }
+#business-case .bc-svg .bar-b { fill: var(--accent-deep); }
+#business-case .bc-svg .step { fill: var(--paper); stroke: var(--ink-400); stroke-width: 1; }
+#business-case .bc-svg .frame { fill: var(--sh-track); }
+#business-case .bc-svg .none { fill: none; stroke: var(--ink-400); stroke-width: 1.5; stroke-dasharray: 5 4; }
+#business-case .bc-svg :is(.ax, .ax2, .dash, .dash2, .thin, .head, .arr, .back, .backh, .ln-a, .ln-t, .ln-n) { fill: none; stroke: var(--ink-400); stroke-width: 1; }
+#business-case .bc-svg .ax2 { stroke: var(--ink-800); stroke-width: 1.5; }
+#business-case .bc-svg .dash { stroke-dasharray: 3 4; }
+#business-case .bc-svg .dash2 { stroke: var(--ink-800); stroke-width: 1.5; stroke-dasharray: 6 5; }
+#business-case .bc-svg .head { stroke: var(--accent-deep); stroke-width: 2; }
+#business-case .bc-svg .arr { stroke: var(--ink-800); stroke-width: 1.5; }
+#business-case .bc-svg .back { stroke: var(--tell); stroke-width: 2; stroke-dasharray: 6 5; }
+#business-case .bc-svg .backh { stroke: var(--tell); stroke-width: 2; }
+#business-case .bc-svg .ln-a { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+#business-case .bc-svg .ln-t { stroke: var(--tell); stroke-width: 3; stroke-linecap: round; }
+#business-case .bc-svg .ln-n { stroke: var(--ink-400); stroke-width: 2; }
+#business-case .bc-svg .neg { fill: rgba(168,68,44,.2); }
+#business-case .bc-svg .gap { fill: rgba(124,58,237,.12); }
+#business-case .bc-svg .dot { fill: var(--accent-deep); }
+#business-case .bc-svg .dotn { fill: var(--ink-400); }
+#business-case .bc-svg .ring { fill: var(--cream-card); stroke: var(--tell); stroke-width: 3; }
+#business-case .bc-svg .ringn { fill: var(--cream-card); stroke: var(--ink-400); stroke-width: 2.5; }
+#business-case .bc-svg .sq { fill: var(--tell); }
+#business-case .bc-svg .gate { fill: var(--cream-card); stroke: var(--accent-deep); stroke-width: 3; }
+#business-case .bc-svg .gate-x { fill: var(--tell); }
+/* beside a taller neighbour the free space goes above and below the figure */
+#business-case .fw-card.is-two > .bc-fig { margin: auto 0; padding: 4px 0 16px; }
+/* two halves of one card */
+#business-case .bc-rows > .fw-cols + .fw-cols { border-top: 1px solid var(--hair); padding-top: 18px; margin-top: 4px; }
+#business-case .fw-card p.bc-lead { font-family: var(--serif); font-size: 21px; line-height: 1.36; color: var(--ink-800); margin: 2px 0 14px; }
+@media (min-width: 1040px) { #business-case .fw-card p.bc-lead { font-size: 25px; line-height: 1.32; margin-top: 8px; } }
+#business-case .fw-card p.bc-take { font-family: var(--serif); font-size: 20px; line-height: 1.32; color: var(--ink-800); }
+#business-case .bc-nb { white-space: nowrap; }
+/* lists grow with the card, so neighbours end on one line */
+#business-case .fw-card > .bc-kahn { flex: 1; align-content: space-between; }
+#business-case .fw-card > .bc-five { flex: 1; }
+/* three steps; the drawing stands in the step that it shows */
+#business-case .bc-ddp { grid-template-columns: 1fr; }
+#business-case .bc-ddp .bc-fig { margin: 14px 0 0; }
+#business-case .bc-ddp p.fw-plain { margin: 8px 0 0; font-size: inherit; line-height: inherit; }
+@media (min-width: 860px) {
+  #business-case .bc-ddp { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 18px 34px; }
+  #business-case .bc-ddp > li:nth-child(3) { grid-column: 2; grid-row: 1 / span 2; }
+}
+/* LTV and CAC, now and with more budget */
+#business-case .bc-ltv { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 460px; margin: 0 0 16px; font-size: 13px; line-height: 1.25; color: var(--ink-600); text-align: center; }
+#business-case .bc-ltv__c { flex: 1; min-height: 168px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; border-bottom: 2px solid var(--ink-800); }
+#business-case .bc-ltv__g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+#business-case .bc-ltv__b { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+#business-case .bc-ltv__b i { display: grid; place-items: center; box-sizing: border-box; width: 100%; height: var(--h); font-style: normal; font-weight: 600; }
+#business-case .bc-ltv__b i.is-ltv { background: var(--accent); color: #fff; }
+#business-case .bc-ltv__b i.is-cac { background: rgba(26,23,18,.3); color: var(--ink-800); }
+#business-case .bc-ltv__b i.is-lost { border: 1.5px dashed var(--ink-400); border-bottom: 0; }
+#business-case .bc-ltv__b i.is-more { background: repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.25) 3px 8px); }
+#business-case .bc-ltv__b b { font-weight: 600; color: var(--tell); margin-bottom: 5px; }
+#business-case .bc-ltv__l { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; margin-top: 6px; }
+#business-case .bc-ltv figcaption { text-align: left; color: var(--ink-400); margin-top: 8px; }
+#business-case .bc-kahn .ps-bars__row { grid-template-columns: 146px 1fr auto; }
+#business-case .bc-kahn .ps-bars__v { min-width: 4ch; }
+/* budget and overrun on one scale */
+#business-case .bc-over { display: grid; gap: 9px; margin: 4px 0 16px; font-size: 14px; line-height: 1.3; color: var(--ink-600); }
+#business-case .bc-over__r { display: grid; grid-template-columns: 86px 1fr 5ch; gap: 0 12px; align-items: center; }
+#business-case .bc-over__t { display: flex; height: 22px; }
+#business-case .bc-over__t i { display: block; height: 100%; width: 20%; background: rgba(26,23,18,.3); border-right: 2px solid var(--cream-card); }
+#business-case .bc-over__t i + i { width: var(--v); background: var(--tell); border: 0; border-radius: 0 4px 4px 0; }
+#business-case .bc-over__t i.is-test { background: repeating-linear-gradient(135deg, rgba(168,68,44,.5) 0 3px, transparent 3px 8px); border: 1.5px dashed var(--tell); }
+#business-case .bc-over__h { font-size: 13px; color: var(--ink-400); }
+#business-case .bc-over__h .bc-over__t { height: auto; }
+#business-case .bc-over__h .bc-over__t span:first-child { width: 20%; }
+#business-case .bc-over__v { font-family: var(--mono); font-size: 14px; color: var(--ink-800); text-align: right; }
+/* next year's rate */
+#business-case .bc-grow { position: relative; margin: 6px 0 16px; font-size: 13px; line-height: 1.35; color: var(--ink-600); }
+#business-case .bc-grow__top { display: block; padding-bottom: 5px; border-bottom: 1.5px dashed var(--ink-800); color: var(--ink-800); font-weight: 600; }
+#business-case .bc-grow__c { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; border-bottom: 2px solid var(--ink-800); }
+#business-case .bc-grow__b { height: 132px; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; }
+#business-case .bc-grow__b > * { display: grid; place-items: center; }
+#business-case .bc-grow__n { flex: 1; background: repeating-linear-gradient(135deg, rgba(168,68,44,.3) 0 2px, transparent 2px 8px); }
+#business-case .bc-grow__n b { font-weight: 600; font-size: 13px; line-height: 1.2; color: var(--tell); background: var(--cream-card); padding: 1px 6px; border-radius: 3px; }
+#business-case .bc-grow__k { height: var(--h); background: var(--accent); color: #fff; font-family: var(--mono); font-size: 16px; }
+#business-case .bc-grow__k.is-now { background: rgba(26,23,18,.17); }
+#business-case .bc-grow__l { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; text-align: center; margin-top: 6px; }
+/* five options against the goals */
+#business-case .bc-five { list-style: none; margin: 0; padding: 0; display: grid; font-size: 14.5px; line-height: 1.35; }
+#business-case .bc-five + .bc-cap { margin: 10px 0 14px; font-size: 13px; line-height: 1.45; }
+#business-case :is(.bc-five li, .bc-five__h) { display: grid; grid-template-columns: 5fr 6fr; gap: 0 16px; align-items: stretch; }
+#business-case .bc-five__n { padding: 8px 0; border-top: 1px solid var(--hair); }
+#business-case .bc-five__n b { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.25; }
+#business-case .bc-five__n small { display: block; font-size: 13px; line-height: 1.4; }
+#business-case .bc-five__b { position: relative; display: flex; align-items: center; }
+#business-case .bc-five__b::before { content: ""; position: absolute; left: 40%; top: 0; bottom: 0; border-left: 1.5px dashed var(--ink-800); }
+#business-case .bc-five__b i { position: relative; display: block; height: 16px; width: 40%; background: rgba(26,23,18,.3); }
+#business-case .bc-five__b i.is-bau { width: 26%; border-radius: 0 4px 4px 0; background: repeating-linear-gradient(135deg, var(--ink-400) 0 2px, transparent 2px 7px); outline: 1px solid var(--ink-400); outline-offset: -1px; }
+#business-case .bc-five__b i + i { width: var(--v); background: #cbbdeb; border-left: 2px solid var(--cream-card); border-radius: 0 4px 4px 0; }
+#business-case .bc-five__b.is-pref i { background: var(--accent-deep); }
+#business-case .bc-five__b.is-pref i + i { background: var(--accent); }
+#business-case .bc-five__h { font-size: 13px; line-height: 1.3; align-items: end; }
+#business-case .bc-five__h p { margin: 0 0 6px; }
+#business-case .bc-five__h > span:last-child { position: relative; padding: 0 0 6px 40%; display: block; }
+#business-case .bc-five__h b { font-weight: 600; color: var(--ink-800); margin-left: -1.3em; }
+/* pay for one hire */
+#business-case .bc-hire { margin: 6px 0 14px; font-size: 13.5px; line-height: 1.4; color: var(--ink-600); }
+#business-case .bc-hire__s { width: 77.5%; text-align: center; color: var(--ink-800); font-weight: 600; }
+#business-case .bc-hire__s::after, #business-case .bc-hire__a::before { content: ""; display: block; height: 7px; border: 1.5px solid var(--ink-800); }
+#business-case .bc-hire__s::after { border-bottom: 0; margin: 4px 0 5px; }
+#business-case .bc-hire__a::before { border-top: 0; margin: 0 0 4px; }
+#business-case .bc-hire__a { text-align: center; color: var(--ink-800); font-weight: 600; margin-bottom: 12px; }
+#business-case .bc-hire .fw-split { margin: 0 0 5px; height: 54px; }
+/* the table of tests */
+@media (min-width: 681px) {
+  #business-case .bc-tab th:nth-child(1) { width: 22%; }
+  #business-case .bc-tab th:nth-child(3) { width: 23%; }
+  #business-case .bc-tab td, #business-case .bc-tab tbody th { padding: 20px 28px 20px 0; }
+  #business-case .bc-tab tr > :last-child { padding-right: 0; }
+  #business-case .bc-tab tbody tr:last-child > * { border-bottom: 0; padding-bottom: 8px; }
+}
+#business-case .bc-lv { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+#business-case .bc-lv li { display: grid; grid-template-columns: 104px 1fr repeat(3, 54px); gap: 0 10px; align-items: end; }
+#business-case .bc-lv .n { text-align: right; }
+#business-case .bc-k { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-bottom: 3px; font-family: var(--sans); font-size: 13px; line-height: 1.3; color: var(--ink-600); font-weight: 400; }
+#business-case .bc-k::before, #business-case .bc-dots i { content: ""; box-sizing: border-box; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-deep); }
+#business-case .bc-k.is-2::before, #business-case .bc-dots i.is-2 { background: var(--cream-card); border: 3px solid var(--accent-deep); }
+#business-case .bc-k.is-3::before, #business-case .bc-dots i.is-3 { background: var(--cream-card); border: 2px solid var(--ink-400); border-radius: 2px; }
+#business-case .bc-dots { position: relative; display: block; height: 14px; margin: 0 6px 3px; }
+#business-case .bc-dots::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--sh-track); }
+#business-case .bc-dots i { position: absolute; top: 1px; left: calc(var(--x) - 6px); }
+#business-case .bc-lv__ax { position: absolute; left: 0; right: 0; top: -20px; height: 16px; font-size: 13px; line-height: 16px; color: var(--ink-400); }
+#business-case .bc-lv__ax em { position: absolute; left: var(--x); transform: translateX(-50%); font-style: normal; white-space: nowrap; }
+#business-case .bc-zone { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 2fr 1fr 1fr 2fr 2fr; gap: 3px; }
+#business-case .bc-zone li { padding-top: 21px; position: relative; font-size: 14px; line-height: 1.3; color: var(--ink-800); }
+#business-case .bc-zone li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; background: var(--z); }
+#business-case .bc-zone li:first-child::before { border-radius: 4px 0 0 4px; }
+#business-case .bc-zone li:last-child::before { border-radius: 0 4px 4px 0; }
+#business-case .bc-zone span { display: block; font-family: var(--mono); font-size: 13.5px; white-space: nowrap; }
+#business-case .bc-forty { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; font-size: 14.5px; line-height: 1.4; }
+#business-case .bc-forty .ps-bars__track { margin-top: 8px; height: 12px; }
+#business-case .bc-forty .bc-86 { width: 69.4%; } /* 86 of 124 firms: both tracks count firms on one scale */
+@media (max-width: 1039px) { #business-case .bc-zone span { font-size: 12px; } }
+@media (max-width: 980px) { /* no room for the track beside the numbers: it goes below them */
+  #business-case .bc-lv { gap: 14px; }
+  #business-case .bc-lv li { grid-template-columns: 1fr repeat(3, 50px); gap: 5px 8px; }
+  #business-case .bc-lv .bc-dots { grid-column: 1 / -1; grid-row: 2; }
+  #business-case .bc-lv li:first-child .bc-dots { margin-top: 20px; }
+}
+@media (max-width: 400px) { #business-case .bc-grow__c, #business-case .bc-grow__l { gap: 0 10px; } #business-case .bc-grow__n b { padding: 1px 3px; } }
+@media (max-width: 680px) {
+  #business-case .bc-zone span { font-size: 13.5px; }
+  #business-case .bc-zone { grid-template-columns: 1fr; gap: 0; }
+  #business-case .bc-zone li { padding: 4px 0 4px 26px; display: grid; grid-template-columns: 62px 1fr; }
+  #business-case .bc-zone li::before { right: auto; width: 14px; height: auto; bottom: 2px; }
+  #business-case .bc-zone li:first-child::before, #business-case .bc-zone li:last-child::before { border-radius: 0; }
+  #business-case .bc-forty { grid-template-columns: 1fr; }
+  #business-case .bc-over__r { grid-template-columns: 1fr auto; gap: 2px 8px; }
+  #business-case .bc-over__t { grid-column: 1 / -1; grid-row: 2; }
+  #business-case .bc-tab tbody tr:first-child { border-top: 0; padding-top: 0; }
+  #business-case .bc-tab tbody tr { padding: 16px 0 10px; }
+  #business-case .bc-tab tbody th { font-size: 19px; }
+  #business-case .bc-tab td { padding-bottom: 12px; }
+  #business-case :is(.bc-five li, .bc-five__h) { grid-template-columns: 1fr 1fr; gap: 0 12px; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#business-case-outside" data-target="Forecast from the outside"><span class="ps-rail__label">Forecast from the outside</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#business-case-build" data-target="Build a case that can fail"><span class="ps-rail__label">Build a case that can fail</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#business-case-economics" data-target="Check the unit economics"><span class="ps-rail__label">Check the unit economics</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#business-case-ask" data-target="Ask for headcount"><span class="ps-rail__label">Ask for headcount</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#business-case-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#business-case-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#business-case-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="business-case">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#decide">Decide and plan</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Business case, forecast and budget</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Your idea needs money, and your boss asks what it costs and brings. This page helps you write that business case, with numbers you can defend.</p></div>
+  <p class="fw-start"><b>Start here:</b> List what must be true for your idea to pay off. Test first what could kill the case or costs little to check (card: Discovery-driven planning).</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#business-case-outside"><b>Forecast from the outside</b><span>look at other projects first</span></a></li><li><a href="#business-case-build"><b>Build a case that can fail</b><span>what would prove it wrong</span></a></li><li><a href="#business-case-economics"><b>Check the unit economics</b><span>does one customer pay off?</span></a></li><li><a href="#business-case-ask"><b>Ask for headcount</b><span>agreement first, then the cost</span></a></li><li><a href="#business-case-measure"><b>Measure it</b><span>do your forecasts improve?</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#business-case-build">Is this worth funding?</a></li><li><a href="#business-case-forecast">What forecast goes in the plan?</a></li><li><a href="#business-case-contingency">How much contingency?</a></li><li><a href="#business-case-economics">Do the unit economics work?</a></li><li><a href="#business-case-headcount">How do I ask for headcount?</a></li><li><a href="#business-case-error-log">Are our forecasts improving?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="business-case-outside" data-screen-label="Forecast from the outside"><div class="ps-inner">
+  <h2 class="ps-h2">Forecast from the outside</h2>
+  <p class="fw-why">“From the outside” means: look at what happened to other projects and companies before you trust your plan.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="business-case-contingency" data-entry="Reference class forecasting">
+      <h3 class="fw-card__name">Reference class forecasting</h3>
+      <p class="fw-src">theory: Kahneman &amp; Tversky, 1979; projects: <a href="https://arxiv.org/abs/1302.3642" target="_blank" rel="noopener">Bent Flyvbjerg, 2006</a></p>
+      <div class="bc-rows">
+      <div class="fw-cols fw-cols--wide">
+      <div><p class="fw-plain">Sets your contingency, the money for surprises.</p><p class="bc-lead"><b>Sort real overruns</b> of similar finished projects, your reference class, then add the overrun at <b>the percentile that fits your risk</b>: 50th (half stayed below it) if you fund many projects, 80th–90th for one with no reserve (higher if an overrun hurts more; <span class="fw-ours">our view</span>).</p><p class="fw-plain">Example (ours): 10 projects, lowest overrun first; the eighth ran 60% over: add 60% to your budget (80th percentile).</p></div>
+      <figure class="bc-fig" data-viz><svg class="bc-svg is-l" style="max-width:744px" viewBox="0 0 620 250" role="img" aria-label="Schematic: similar finished projects from the lowest to the highest overrun. The 50th percentile is a small overrun; the 80th–90th percentile is a much larger one."><rect class="bar-n" x="0" y="218.7" width="24" height="7.3" rx="1.5"/><rect class="bar-n" x="31" y="215" width="24" height="11" rx="1.5"/><rect class="bar-n" x="62" y="211.3" width="24" height="14.7" rx="1.5"/><rect class="bar-n" x="93" y="207.7" width="24" height="18.3" rx="1.5"/><rect class="bar-n" x="124" y="204" width="24" height="22" rx="1.5"/><rect class="bar-n" x="155" y="200.3" width="24" height="25.7" rx="1.5"/><rect class="bar-n" x="186" y="195.4" width="24" height="30.6" rx="1.5"/><rect class="bar-n" x="217" y="190.6" width="24" height="35.4" rx="1.5"/><rect class="bar-n" x="248" y="185.7" width="24" height="40.3" rx="1.5"/><rect class="bar-a" x="279" y="179.6" width="24" height="46.4" rx="1.5"/><rect class="bar-n" x="310" y="173.4" width="24" height="52.6" rx="1.5"/><rect class="bar-n" x="341" y="166.1" width="24" height="59.9" rx="1.5"/><rect class="bar-n" x="372" y="157.6" width="24" height="68.4" rx="1.5"/><rect class="bar-n" x="403" y="147.8" width="24" height="78.2" rx="1.5"/><rect class="bar-n" x="434" y="136.8" width="24" height="89.2" rx="1.5"/><rect class="bar-b" x="465" y="123.3" width="24" height="102.7" rx="1.5"/><rect class="bar-b" x="496" y="107.4" width="24" height="118.6" rx="1.5"/><rect class="bar-b" x="527" y="87.9" width="24" height="138.1" rx="1.5"/><rect class="bar-n" x="558" y="57.3" width="24" height="168.7" rx="1.5"/><rect class="bar-n" x="589" y="6" width="24" height="220" rx="1.5"/><path class="ax2" d="M0 226H620"/><text x="303" y="149.6" class="big" text-anchor="end">50th</text><text x="303" y="169.6" class="lab" text-anchor="end">if you fund many projects</text><text x="551" y="57.9" class="big" text-anchor="end">80th–90th</text><text x="551" y="77.9" class="lab" text-anchor="end">for one with no reserve</text><text x="0" y="244" class="q">similar finished projects, lowest overrun</text><text x="620" y="244" class="q" text-anchor="end">highest</text></svg><svg class="bc-svg is-s" style="max-width:342px" viewBox="0 0 276 250" role="img" aria-label="Schematic: similar finished projects from the lowest to the highest overrun. The 50th percentile is a small overrun; the 80th–90th percentile is a much larger one."><rect class="bar-n" x="0" y="218.7" width="10.8" height="7.3" rx="1.5"/><rect class="bar-n" x="13.8" y="215" width="10.8" height="11" rx="1.5"/><rect class="bar-n" x="27.6" y="211.3" width="10.8" height="14.7" rx="1.5"/><rect class="bar-n" x="41.4" y="207.7" width="10.8" height="18.3" rx="1.5"/><rect class="bar-n" x="55.2" y="204" width="10.8" height="22" rx="1.5"/><rect class="bar-n" x="69" y="200.3" width="10.8" height="25.7" rx="1.5"/><rect class="bar-n" x="82.8" y="195.4" width="10.8" height="30.6" rx="1.5"/><rect class="bar-n" x="96.6" y="190.6" width="10.8" height="35.4" rx="1.5"/><rect class="bar-n" x="110.4" y="185.7" width="10.8" height="40.3" rx="1.5"/><rect class="bar-a" x="124.2" y="179.6" width="10.8" height="46.4" rx="1.5"/><rect class="bar-n" x="138" y="173.4" width="10.8" height="52.6" rx="1.5"/><rect class="bar-n" x="151.8" y="166.1" width="10.8" height="59.9" rx="1.5"/><rect class="bar-n" x="165.6" y="157.6" width="10.8" height="68.4" rx="1.5"/><rect class="bar-n" x="179.4" y="147.8" width="10.8" height="78.2" rx="1.5"/><rect class="bar-n" x="193.2" y="136.8" width="10.8" height="89.2" rx="1.5"/><rect class="bar-b" x="207" y="123.3" width="10.8" height="102.7" rx="1.5"/><rect class="bar-b" x="220.8" y="107.4" width="10.8" height="118.6" rx="1.5"/><rect class="bar-b" x="234.6" y="87.9" width="10.8" height="138.1" rx="1.5"/><rect class="bar-n" x="248.4" y="57.3" width="10.8" height="168.7" rx="1.5"/><rect class="bar-n" x="262.2" y="6" width="10.8" height="220" rx="1.5"/><path class="ax2" d="M0 226H276"/><text x="135" y="137.6" class="big" text-anchor="end">50th</text><text x="135" y="154.6" class="lab" text-anchor="end">if you fund</text><text x="135" y="169.6" class="lab" text-anchor="end">many projects</text><text x="245.4" y="45.9" class="big" text-anchor="end">80th–90th</text><text x="245.4" y="62.9" class="lab" text-anchor="end">for one with</text><text x="245.4" y="77.9" class="lab" text-anchor="end">no reserve</text><text x="0" y="244" class="q">lowest overrun</text><text x="276" y="244" class="q" text-anchor="end">highest</text></svg><figcaption>Schematic: one bar is one finished project, its height is its overrun</figcaption></figure>
+      </div>
+      <div class="fw-cols fw-cols--wide">
+      <div><p>1,471 IT projects averaged 27% over budget; <b>one in six averaged 200%</b> (<a href="https://arxiv.org/abs/1304.0265" target="_blank" rel="noopener">Flyvbjerg &amp; Budzier, 2011</a>).</p><p>Their stress test: would you survive your biggest tech project 400% over budget with 25–50% of its benefits?</p></div>
+      <figure class="bc-over" data-viz role="img" aria-label="Overrun on one scale, in budgets: 27% over budget on average, 200% for one in six, 400% in the stress test."><div class="bc-over__r bc-over__h"><span></span><span class="bc-over__t"><span>budget</span><span>over budget</span></span><span></span></div><div class="bc-over__r"><span>average</span><span class="bc-over__t"><i></i><i style="--v:5.4%"></i></span><span class="bc-over__v">27%</span></div><div class="bc-over__r"><span>one in six</span><span class="bc-over__t"><i></i><i style="--v:40%"></i></span><span class="bc-over__v">200%</span></div><div class="bc-over__r"><span>stress test</span><span class="bc-over__t"><i></i><i class="is-test" style="--v:80%"></i></span><span class="bc-over__v">400%</span></div></figure>
+      </div>
+      </div>
+      <p class="fw-limit"><span>Large projects (average $167M), 92% at public agencies. Never hand-pick the class (<span class="fw-ours">our view</span>).</span></p>
+    </article>
+    <article class="fw-card is-half" id="business-case-forecast" data-entry="Forecast accuracy by novelty">
+      <h3 class="fw-card__name">Forecast accuracy by novelty</h3>
+      <p class="fw-src"><a href="https://higherlogicdownload.s3.amazonaws.com/AMSTAT/62ac7e8c-c7ec-4e98-b58b-dd540bf9e0d9/UploadedImages/2015%20Conference%20Docs/Kenneth_Kahn.pdf" target="_blank" rel="noopener">Kenneth Kahn, 2002</a></p>
+      <p>Consumer and industrial firms <b>rated their own accuracy</b> one year after launch:</p>
+      <ul class="ps-bars bc-kahn" role="list"><li class="ps-bars__row"><span>cost reduction</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:72%"></span></span><span class="ps-bars__v">72%</span></li><li class="ps-bars__row"><span>product improvement</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:65%"></span></span><span class="ps-bars__v">65%</span></li><li class="ps-bars__row"><span>line extension (new variant)</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:63%"></span></span><span class="ps-bars__v">63%</span></li><li class="ps-bars__row"><span>new use or market</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:54%"></span></span><span class="ps-bars__v">54%</span></li><li class="ps-bars__row"><span>new category</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:47%"></span></span><span class="ps-bars__v">47%</span></li><li class="ps-bars__row"><span>new to the world</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:40%"></span></span><span class="ps-bars__v">40%</span></li></ul>
+      <p><b>Give a range, wider with novelty</b> (<span class="fw-ours">our view</span>).</p>
+      <p class="fw-limit"><span>Old; launch-stage forecasts; "accuracy" not defined.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Growth endurance">
+      <h3 class="fw-card__name">Growth endurance</h3>
+      <p class="fw-src"><a href="https://www.bvp.com/atlas/scaling-to-100-million" target="_blank" rel="noopener">Bessemer, 2021</a></p>
+      <p class="fw-formula">next year's growth rate ≈ this year's × 0.7 for private cloud companies (ARR, annual recurring revenue), × 0.8 for public ones.</p>
+      <p class="fw-plain">Example (ours): 50% growth this year → 50 × 0.7 = 35% next year.</p>
+      <figure class="bc-grow" data-viz role="img" aria-label="Next year's growth rate is this year's × 0.7 for private and × 0.8 for public companies. A plan that repeats the rate needs a new driver for the gap."><span class="bc-grow__top">a plan that repeats the rate</span><div class="bc-grow__c"><div class="bc-grow__b"><span class="bc-grow__k is-now" style="--h:100%"></span></div><div class="bc-grow__b"><span class="bc-grow__n"><b>new driver</b></span><span class="bc-grow__k" style="--h:70%">× 0.7</span></div><div class="bc-grow__b"><span class="bc-grow__n"><b>new driver</b></span><span class="bc-grow__k" style="--h:80%">× 0.8</span></div></div><div class="bc-grow__l"><span>this year's rate</span><span>next year's, private</span><span>next year's, public</span></div></figure>
+      <p>A plan that repeats this year's rate <b>must name a new driver</b> of growth (<span class="fw-ours">our view</span>).</p>
+      <p class="fw-limit"><span>The 0.7: one investor's portfolio, 2010 to <span class="bc-nb">mid-2021</span>; untested for features.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="business-case-build" data-screen-label="Build a case that can fail"><div class="ps-inner">
+  <h2 class="ps-h2">Build a case that can fail</h2>
+  <p class="fw-why">Say in advance what would prove your case wrong. Then you can stop before all the money is spent.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="Discovery-driven planning">
+      <h3 class="fw-card__name">Discovery-driven planning</h3>
+      <p class="fw-src"><a href="https://hbr.org/1995/07/discovery-driven-planning" target="_blank" rel="noopener">McGrath &amp; MacMillan, 1995</a>; <a href="https://doi.org/10.1016/j.lrp.2009.07.005" target="_blank" rel="noopener">McGrath, 2010</a></p>
+      <p class="fw-plain">For ideas with more guesses than facts.</p>
+      <ol class="ps-flow bc-ddp" role="list"><li><b>Work back from the profit you need</b> to revenue and allowable cost; check both against the market and operations needed.<p class="fw-plain">Example (ours): $20,000 profit at 20% of sales needs $100,000 revenue; allowable cost is the other $80,000.</p></li><li><b>List critical assumptions:</b> deal killers and <span class="bc-nb">cheap-to-test</span> ones first.</li><li>Each checkpoint has a cost, assumptions to test and a decision: stop, redirect or continue. <b>Release money per checkpoint.</b><figure class="bc-fig" data-viz><svg class="bc-svg is-l" style="max-width:620px" viewBox="0 0 516 108" role="img" aria-label="Schematic: money is released up to each checkpoint; the decision is continue, then redirect, then stop, so the last money is not released."><rect class="bar-a" x="0" y="26" width="97.5" height="30" rx="3"/><text x="48.8" y="45.5" class="w" text-anchor="middle">money</text><path class="gate" d="M118.5 29l12 12-12 12-12-12Z"/><text x="118.5" y="17" class="a" text-anchor="middle">continue</text><rect class="bar-a" x="139.5" y="26" width="97.5" height="30" rx="3"/><text x="188.3" y="45.5" class="w" text-anchor="middle">money</text><path class="arr" d="M258 53V67H277"/><path class="gate" d="M258 29l12 12-12 12-12-12Z"/><text x="258" y="17" class="a" text-anchor="middle">redirect</text><rect class="bar-a" x="279" y="52" width="97.5" height="30" rx="3"/><text x="327.8" y="71.5" class="w" text-anchor="middle">money</text><path class="gate-x" d="M397.5 55l12 12-12 12-12-12Z"/><text x="397.5" y="100" class="t" text-anchor="middle">stop</text><rect class="none" x="419.5" y="53" width="95.5" height="28" rx="3"/></svg><svg class="bc-svg is-s" style="max-width:342px" viewBox="0 0 276 102" role="img" aria-label="Schematic: money is released up to each checkpoint; the decision is continue, then redirect, then stop, so the last money is not released."><rect class="bar-a" x="0" y="24" width="48" height="26" rx="3"/><text x="24" y="41.5" class="w" text-anchor="middle">money</text><path class="gate" d="M62 28l9 9-9 9-9-9Z"/><text x="62" y="15" class="a" text-anchor="middle">continue</text><rect class="bar-a" x="76" y="24" width="48" height="26" rx="3"/><text x="100" y="41.5" class="w" text-anchor="middle">money</text><path class="arr" d="M138 46V63H150"/><path class="gate" d="M138 28l9 9-9 9-9-9Z"/><text x="138" y="15" class="a" text-anchor="middle">redirect</text><rect class="bar-a" x="152" y="50" width="48" height="26" rx="3"/><text x="176" y="67.5" class="w" text-anchor="middle">money</text><path class="gate-x" d="M214 54l9 9-9 9-9-9Z"/><text x="214" y="92" class="t" text-anchor="middle">stop</text><rect class="none" x="229" y="51" width="46" height="24" rx="3"/></svg><figcaption>Schematic</figcaption></figure></li></ol>
+      <p class="fw-limit"><span><span class="fw-ours">In our view</span>, paperwork unless a failed checkpoint can stop the money; if most facts are known, use Stage-Gate's fixed phases (→ <a class="fw-ref" href="../../guide/execution/index.html">Execution guide</a>).</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Five-option shortlist">
+      <h3 class="fw-card__name">Five-option shortlist</h3>
+      <p class="fw-src"><a href="https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government/the-green-book-2026" target="_blank" rel="noopener">HM Treasury Green Book, 2026</a></p>
+      <p class="fw-plain">Put your plan next to four others.</p>
+      <div class="bc-five__h"><p>Compare:</p><span data-viz aria-hidden="true"><b>goals</b></span></div>
+      <ul class="bc-five" role="list"><li><span class="bc-five__n"><b>Business as usual</b><small>(the benchmark, even if it misses the goals)</small></span><span class="bc-five__b" data-viz aria-hidden="true"><i class="is-bau"></i></span></li><li><span class="bc-five__n"><b>Do minimum</b><small>(just meets the goals, so it exposes needless extras, called gold plating)</small></span><span class="bc-five__b" data-viz aria-hidden="true"><i></i></span></li><li><span class="bc-five__n"><b>Less ambitious</b></span><span class="bc-five__b" data-viz aria-hidden="true"><i></i><i style="--v:14%"></i></span></li><li><span class="bc-five__n"><b>Preferred</b></span><span class="bc-five__b is-pref" data-viz aria-hidden="true"><i></i><i style="--v:32%"></i></span></li><li><span class="bc-five__n"><b>More ambitious</b></span><span class="bc-five__b" data-viz aria-hidden="true"><i></i><i style="--v:54%"></i></span></li></ul>
+      <p class="bc-cap" data-viz>Schematic: a longer bar is a more ambitious option</p>
+      <p>For headcount, <b>make each option a number of people</b> (<span class="fw-ours">our adaptation</span>).</p>
+      <p class="fw-limit"><span>The Green Book is for UK public spending.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Switching value">
+      <h3 class="fw-card__name">Switching value</h3>
+      <p class="fw-src">same <a href="https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government/the-green-book-2026" target="_blank" rel="noopener">Green Book</a>, for social NPV, net present value to society</p>
+      <p class="fw-plain">How wrong can one key assumption be?</p>
+      <p>At its switching value, NPV (benefits minus costs, in today's money) <b>turns negative or another option wins</b>. The gap to your estimate is <b>your headroom</b>.</p>
+      <figure class="bc-fig" data-viz><svg class="bc-svg is-l" style="max-width:600px" viewBox="0 0 500 200" role="img" aria-label="Schematic: NPV rises with one key assumption and is negative below the switching value. The gap from the switching value to your estimate is your headroom."><path class="neg" d="M18 122V194L217.3 122Z"/><path class="ax" d="M18 12V194"/><path class="ax2" d="M18 122H494"/><path class="ln-a" d="M18 194L494 22"/><path class="dash" d="M417.8 49.5V122"/><path class="head" d="M220.3 135H414.8M220.3 129v12M414.8 129v12"/><circle class="ring" cx="217.3" cy="122" r="6.5"/><circle class="dot" cx="417.8" cy="49.5" r="7"/><text x="25" y="20" class="q">NPV</text><text x="26" y="141" class="t halo">negative</text><text x="317.5" y="155" class="a" text-anchor="middle">headroom</text><text x="215.3" y="108" class="s" text-anchor="end">switching value</text><text x="407.8" y="37.5" class="s" text-anchor="end">your estimate</text><text x="494" y="176" class="q" text-anchor="end">one key assumption</text><text class="q" x="11" y="126" text-anchor="end">0</text></svg><svg class="bc-svg is-s" style="max-width:342px" viewBox="0 0 276 200" role="img" aria-label="Schematic: NPV rises with one key assumption and is negative below the switching value. The gap from the switching value to your estimate is your headroom."><path class="neg" d="M14 122V194L121.2 122Z"/><path class="ax" d="M14 12V194"/><path class="ax2" d="M14 122H270"/><path class="ln-a" d="M14 194L270 22"/><path class="dash" d="M229 49.5V122"/><path class="head" d="M124.2 135H226M124.2 129v12M226 129v12"/><circle class="ring" cx="121.2" cy="122" r="6.5"/><circle class="dot" cx="229" cy="49.5" r="7"/><text x="21" y="20" class="q">NPV</text><text x="22" y="141" class="t halo">negative</text><text x="175.1" y="155" class="a" text-anchor="middle">headroom</text><text x="119.2" y="108" class="s" text-anchor="end">switching value</text><text x="219" y="37.5" class="s" text-anchor="end">your estimate</text><text x="270" y="176" class="q" text-anchor="end">one key assumption</text><text class="q" x="7" y="126" text-anchor="end">0</text></svg><figcaption>Schematic</figcaption></figure>
+      <p>A tornado chart (→ <a class="fw-ref" href="../../pro/metrics/index.html#valuetrees">Metrics PRO guide: value-driver tree</a>) ranks assumptions; this shows <b>which can kill the case</b>.</p>
+      <p class="fw-limit"><span>It hides assumptions that move together (<span class="fw-ours">our view</span>).</span></p>
+    </article>
+    <article class="fw-card" data-entry="Value of information">
+      <h3 class="fw-card__name">Value of information</h3>
+      <p class="fw-src">theory: <a href="https://archive.org/details/appliedstatistic0000raif" target="_blank" rel="noopener">Raiffa &amp; Schlaifer, 1961</a>; <a href="https://doi.org/10.1109/TSSC.1966.300074" target="_blank" rel="noopener">Howard, 1966</a>; IT cases: <a href="https://hubbardresearch.com/the-it-measurement-inversion/" target="_blank" rel="noopener">Douglas Hubbard, 1999</a></p>
+      <div class="fw-cols">
+      <div>
+      <p class="fw-plain">Is research worth its price?</p>
+      <p class="fw-formula">chance of being wrong × cost of being wrong = expected loss, the most that research can be worth.</p>
+      <p class="fw-plain">Example (ours): 30% × $100,000 = $30,000. A $5,000 test can pay off, a $40,000 study cannot. The chance is your best guess: even at 10% ($10,000), the $5,000 test can pay off.</p>
+      <p><a href="https://www.cio.com/article/274975/it-organization-the-it-measurement-inversion.html" target="_blank" rel="noopener">Hubbard</a>: most firms focus on estimating development cost, but <b>cancellation risk and real use matter more</b>.</p>
+      <p>So <b>test adoption before refining the build estimate</b>.</p>
+      </div>
+      <figure class="bc-fig" data-viz><svg class="bc-svg is-l" style="max-width:600px" viewBox="0 0 500 196" role="img" aria-label="Schematic: chance of being wrong times cost of being wrong is the area of the expected loss, the most that research can be worth."><text x="0" y="14" class="lab">cost of being wrong</text><path class="arr" d="M4.5 27V161M0 27h9M0 161h9"/><rect class="frame" x="16" y="26" width="484" height="136" rx="3"/><rect class="bar-a" x="16" y="26" width="174" height="136" rx="3"/><text x="103" y="91" class="w" text-anchor="middle">expected</text><text x="103" y="108" class="w" text-anchor="middle">loss</text><path class="arr" d="M233 94H197M203 89l-6 5 6 5"/><text x="241" y="91" class="s">the most that</text><text x="241" y="108" class="s">research can be worth</text><path class="arr" d="M17 173.500H189M17 169v9M189 169v9"/><text x="16" y="193" class="lab">chance of being wrong</text><text x="500" y="193" class="q" text-anchor="end">100%</text></svg><svg class="bc-svg is-s" style="max-width:342px" viewBox="0 0 276 196" role="img" aria-label="Schematic: chance of being wrong times cost of being wrong is the area of the expected loss, the most that research can be worth."><text x="0" y="14" class="lab">cost of being wrong</text><path class="arr" d="M4.5 27V161M0 27h9M0 161h9"/><rect class="frame" x="16" y="26" width="260" height="136" rx="3"/><rect class="bar-a" x="16" y="26" width="104" height="136" rx="3"/><text x="68" y="91" class="w" text-anchor="middle">expected</text><text x="68" y="108" class="w" text-anchor="middle">loss</text><path class="arr" d="M147 94H127M133 89l-6 5 6 5"/><text x="155" y="83" class="s">the most that</text><text x="155" y="99" class="s">research can</text><text x="155" y="115" class="s">be worth</text><path class="arr" d="M17 173.500H119M17 169v9M119 169v9"/><text x="16" y="193" class="lab">chance of being wrong</text><text x="276" y="193" class="q" text-anchor="end">100%</text></svg><figcaption>Schematic</figcaption></figure>
+      </div>
+      <p class="fw-limit"><span>His consulting cases, no dataset.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="business-case-economics" data-screen-label="Check the unit economics"><div class="ps-inner">
+  <h2 class="ps-h2">Check the unit economics</h2>
+  <p class="fw-why">Does one customer (the unit) earn you more (LTV, lifetime value) than they cost to win (CAC, customer acquisition cost), and how soon? Check before the budget grows.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third" data-entry="LTV that moves with scale">
+      <h3 class="fw-card__name">LTV that moves with scale</h3>
+      <p class="fw-src">formula: <a href="https://a16z.com/2015/08/21/16-metrics/" target="_blank" rel="noopener">a16z, 2015</a>; critique: <a href="https://abovethecrowd.com/2012/09/04/the-dangerous-seduction-of-the-lifetime-value-ltv-formula/" target="_blank" rel="noopener">Bill Gurley, 2012</a>, crediting Tren Griffin</p>
+      <p class="fw-formula">LTV = monthly contribution margin per customer (payment minus cost to serve) ÷ monthly churn (share who leave).</p>
+      <p><b>The inputs pull on each other:</b> a higher price raises churn; more spend raises CAC and can bring weaker customers.</p>
+      <figure class="bc-ltv" data-viz role="img" aria-label="Schematic: when the budget multiplies, more spend raises CAC and weaker customers can lower LTV, so LTV:CAC does not stay the same."><div class="bc-ltv__c"><div class="bc-ltv__g"><span class="bc-ltv__b"><i class="is-ltv" style="--h:74%">LTV</i></span><span class="bc-ltv__b"><i class="is-cac" style="--h:24%">CAC</i></span></div><div class="bc-ltv__g"><span class="bc-ltv__b"><b>weaker customers</b><i class="is-lost" style="--h:20%"></i><i class="is-ltv" style="--h:54%">LTV</i></span><span class="bc-ltv__b"><b>more spend</b><i class="is-more" style="--h:20%"></i><i class="is-cac" style="--h:24%">CAC</i></span></div></div><div class="bc-ltv__l"><span>budget now</span><span>budget multiplies</span></div><figcaption>Schematic</figcaption></figure>
+      <p class="bc-take">So <b>do not expect LTV:CAC to stay the same</b> when the budget multiplies.</p>
+      <p class="fw-limit"><span>Assumes constant churn; Gurley's view, no dataset.</span></p>
+    </article>
+    <article class="fw-card is-two" data-entry="Payback at your real margin">
+      <h3 class="fw-card__name">Payback at your real margin</h3>
+      <p class="fw-src">formula: <a href="https://www.lennysnewsletter.com/p/payback-period" target="_blank" rel="noopener">Lenny Rachitsky, 2021</a>; margins: <a href="https://www.bvp.com/atlas/the-ai-pricing-and-monetization-playbook" target="_blank" rel="noopener">Bessemer, 2026</a></p>
+      <p class="fw-formula">payback months = CAC ÷ monthly gross profit (revenue minus delivery costs) per new customer.</p>
+      <p class="fw-plain">Example (ours): CAC $300, gross profit $30 a month: 300 ÷ 30 = 10 months.</p>
+      <p><b>Keep it below your cash runway</b> (months of money left; → <a class="fw-ref" href="../../pro/growth/index.html#loops">Growth PRO guide: growth loops</a>). Gross margin (gross profit ÷ revenue): AI products <span class="bc-nb">50–60%</span>, SaaS (subscription software) <span class="bc-nb">80–90%</span>; Bessemer's <a href="https://www.bvp.com/atlas/scaling-to-100-million" target="_blank" rel="noopener">cloud portfolio</a> averaged <span class="bc-nb">65–70%</span> (2021).</p>
+      <figure class="bc-fig" data-viz><svg class="bc-svg is-l" style="max-width:816px" viewBox="0 0 680 280" role="img" aria-label="At equal price and CAC, gross profit at SaaS margins reaches CAC first, at cloud portfolio margins later, and at AI margins last: about 1.5 times as long as SaaS and 1.2 times as long as the cloud portfolio."><path class="dash2" d="M1 58H680"/><path class="ax2" d="M1 236H680"/><path class="dash" d="M377.5 58V255"/><path class="ln-a" d="M1 236L377.5 58"/><circle class="dot" cx="377.5" cy="58" r="6.5"/><path class="dash" d="M475.1 58V273"/><path class="ln-n" d="M1 236L475.1 58"/><circle class="ringn" cx="475.1" cy="58" r="5.5"/><path class="dash" d="M582.8 58V273"/><path class="ln-t" d="M1 236L582.8 58"/><rect class="sq" x="576.8" y="52" width="12" height="12" rx="1.500"/><text x="377.5" y="27" class="a" text-anchor="middle">SaaS</text><text x="377.5" y="43" class="lab" text-anchor="middle">80–90%</text><text x="475.1" y="27" class="s" text-anchor="middle">cloud portfolio</text><text x="475.1" y="43" class="lab" text-anchor="middle">65–70%</text><text x="582.8" y="27" class="t" text-anchor="middle">AI products</text><text x="582.8" y="43" class="lab" text-anchor="middle">50–60%</text><text x="3" y="50" class="s">CAC</text><text x="1" y="255" class="q">months to payback</text><path class="backh" d="M377.5 255H580M574 250.5l6 4.500-6 4.500M475.1 273H580M574 268.5l6 4.500-6 4.500"/><text x="369" y="259.500" class="t" text-anchor="end">1.5 times as long</text><text x="467" y="277.500" class="t" text-anchor="end">1.2 times as long</text></svg><svg class="bc-svg is-s" style="max-width:342px" viewBox="0 0 276 288" role="img" aria-label="At equal price and CAC, gross profit at SaaS margins reaches CAC first, at cloud portfolio margins later, and at AI margins last: about 1.5 times as long as SaaS and 1.2 times as long as the cloud portfolio."><path class="dash2" d="M1 74H276"/><path class="ax2" d="M1 230H276"/><path class="dash" d="M156.7 74V263"/><path class="ln-a" d="M1 230L156.7 74"/><circle class="dot" cx="156.7" cy="74" r="6.5"/><path class="dash" d="M197 74V281"/><path class="ln-n" d="M1 230L197 74"/><circle class="ringn" cx="197" cy="74" r="5.5"/><path class="dash" d="M241.6 74V281"/><path class="ln-t" d="M1 230L241.6 74"/><rect class="sq" x="235.6" y="68" width="12" height="12" rx="1.500"/><text x="162.7" y="45" class="a" text-anchor="end">SaaS</text><text x="162.7" y="60" class="lab" text-anchor="end">80–90%</text><text x="276" y="45" class="t" text-anchor="end">AI</text><text x="276" y="60" class="lab" text-anchor="end">50–60%</text><path class="thin" d="M197 66V22"/><text x="233" y="14" class="s" text-anchor="end">cloud portfolio 65–70%</text><text x="3" y="66" class="s">CAC</text><text x="1" y="246" class="q">months to payback</text><path class="backh" d="M156.7 263H239M233 258.500l6 4.500-6 4.500M197 281H239M233 276.500l6 4.500-6 4.500"/><text x="149" y="267.500" class="t" text-anchor="end">1.5 times as long</text><text x="189" y="285.500" class="t" text-anchor="end">1.2 times as long</text></svg><figcaption>Gross profit per new customer at equal price and CAC, margin midpoints</figcaption></figure>
+      <p>At equal price and CAC, AI payback takes about <b>1.5 times as long as SaaS</b> (1.2 times as long as Bessemer's portfolio), so a SaaS template can <b>pass AI cases that fail</b> (<span class="fw-ours">our arithmetic, midpoints</span>).</p>
+      <p class="fw-limit"><span>Investor's view; use your own costs (→ <a class="fw-ref" href="../../pro/pricing/index.html#aipricing">Pricing PRO guide: AI pricing</a>, where surveyed firms aim for about 50% AI margin; against SaaS's <span class="bc-nb">70–80%+,</span> still about 1.5 times).</span></p>
+    </article>
+    <div class="fw-card" data-entry="Payback at your real margin">
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack bc-tab" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Test</th><th scope="col" role="columnheader">Levels</th><th scope="col" role="columnheader">Based on</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">CAC payback, months</th><td role="cell"><ul class="bc-lv" role="list"><li><span>consumer</span><span class="bc-dots" data-viz aria-hidden="true"><span class="bc-lv__ax"><em style="--x:0%">0</em><em style="--x:50%">12</em><em style="--x:100%">24</em></span><i class="is-3" style="--x:50%"></i><i class="is-2" style="--x:25%"></i><i style="--x:4.2%"></i></span><span class="n"><b class="bc-k">great</b> &lt;1</span><span class="n"><b class="bc-k is-2">good</b> 6</span><span class="n"><b class="bc-k is-3">OK</b> 12</span></li><li><span>small business</span><span class="bc-dots" data-viz aria-hidden="true"><i class="is-3" style="--x:75%"></i><i class="is-2" style="--x:50%"></i><i style="--x:25%"></i></span><span class="n"><b class="bc-k">great</b> &lt;6</span><span class="n"><b class="bc-k is-2">good</b> 12</span><span class="n"><b class="bc-k is-3">OK</b> 18</span></li><li><span>enterprise</span><span class="bc-dots" data-viz aria-hidden="true"><i class="is-3" style="--x:100%"></i><i class="is-2" style="--x:75%"></i><i style="--x:50%"></i></span><span class="n"><b class="bc-k">great</b> &lt;12</span><span class="n"><b class="bc-k is-2">good</b> 18</span><span class="n"><b class="bc-k is-3">OK</b> 24</span></li></ul></td><td role="cell" data-th="Based on">opinion of 16 growth experts on startups, <a href="https://www.lennysnewsletter.com/p/payback-period" target="_blank" rel="noopener">Rachitsky, 2021</a></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Burn multiple<small>net burn (cash lost) ÷ net new ARR (above zero only)</small></th><td role="cell"><ul class="bc-zone" role="list"><li style="--z:var(--accent-deep)"><span>&lt;1</span>amazing</li><li style="--z:var(--accent)"><span>1–1.5</span>great</li><li style="--z:#cbbdeb"><span>1.5–2</span>good</li><li style="--z:repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.25) 3px 8px)"><span>2–3</span>suspect</li><li style="--z:var(--tell)"><span>&gt;3</span>bad</li></ul></td><td role="cell" data-th="Based on">rule of thumb for venture-stage (investor-funded) startups, <a href="https://sacks.substack.com/p/the-burn-multiple-51a7e43cb200" target="_blank" rel="noopener">David Sacks, 2020</a>; <span class="bc-nb">seed-stage</span> (first funding) startups may have 3; for startups whose salespeople sell to businesses, investor <a href="https://www.firstround.com/pmf/levels" target="_blank" rel="noopener">First Round</a> accepts up to 5× at $500K–5M ARR but tells founders to aim near 1 (→ <a class="fw-ref" href="../stage-and-setting/index.html">Zero to one, turnaround, public sector</a>)</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Rule of 40<small>growth + EBITDA <span class="bc-nb">margin ≥ 40%</span></small><small>(EBITDA: profit before interest, taxes, depreciation, amortization)</small></th><td role="cell"><ul class="bc-forty" role="list"><li><b>40%</b> of 124 firms beat it in 2017<span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:40%"></span></span></li><li><b>16%</b> of 86 every year, 2013–2017<span class="ps-bars__track bc-86" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:16%"></span></span></li></ul></td><td role="cell" data-th="Based on">public software firms, <a href="https://www.bain.com/insights/hacking-softwares-rule-of-40/" target="_blank" rel="noopener">Bain, 2018</a></td></tr>
+        </tbody></table></div>
+      <p class="fw-limit"><span>Neither of the last two judges a feature.</span></p>
+    </div>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="business-case-ask" data-screen-label="Ask for headcount"><div class="ps-inner">
+  <h2 class="ps-h2">Ask for headcount</h2>
+  <p class="fw-why">Headcount means people on your team. Before you ask for more, agree on the work and price the hire.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="business-case-headcount" data-entry="Hierarchy of alignment">
+      <h3 class="fw-card__name">Hierarchy of alignment</h3>
+      <p class="fw-src"><a href="https://lethain.com/how-to-get-more-headcount/" target="_blank" rel="noopener">Will Larson, 2024</a></p>
+      <div class="fw-cols">
+      <div>
+      <p><b>Agree in order:</b> the problem, the approach, evidence that the team executes well today, then the ask. A refusal often hides <b>disagreement at an earlier step</b>; return to it with new evidence, such as what lost customers say (<span class="fw-ours">our view</span>).</p>
+      <figure class="bc-fig" data-viz><svg class="bc-svg is-l" style="max-width:600px" viewBox="0 0 500 172" role="img" aria-label="Four steps in order: the problem, the approach, evidence that the team executes well today, the ask. After a refusal, return to an earlier step."><rect class="step" x="0.5" y="137" width="111" height="34" rx="3"/><text x="11" y="158" class="s">the problem</text><rect class="step" x="120.5" y="111" width="111" height="60" rx="3"/><text x="131" y="132" class="s">the approach</text><rect class="step" x="240.5" y="85" width="139" height="86" rx="3"/><text x="251" y="106" class="s">evidence that the</text><text x="251" y="122" class="s">team executes</text><text x="251" y="138" class="s">well today</text><rect class="bar-b" x="388.5" y="59" width="111" height="112" rx="3"/><text x="399" y="80" class="w">the ask</text><path class="back" d="M432 52C404 12 228 4 178 98"/><path class="backh" d="M170 86l7.500 15 11.500-11"/><text x="500" y="49" class="t" text-anchor="end">refusal</text><text x="336" y="14" class="lab" text-anchor="middle">return to an earlier step</text></svg><svg class="bc-svg is-s" style="max-width:342px" viewBox="0 16 276 210" role="img" aria-label="Four steps in order: the problem, the approach, evidence that the team executes well today, the ask. After a refusal, return to an earlier step."><rect class="step" x="0.5" y="179" width="59" height="46" rx="3"/><text x="6" y="200" class="s">the</text><text x="6" y="216" class="s">problem</text><rect class="step" x="63.5" y="149" width="70" height="76" rx="3"/><text x="69" y="170" class="s">the</text><text x="69" y="186" class="s">approach</text><rect class="step" x="137.5" y="119" width="79" height="106" rx="3"/><text x="143" y="140" class="s">evidence</text><text x="143" y="156" class="s">that the</text><text x="143" y="172" class="s">team</text><text x="143" y="188" class="s">executes</text><text x="143" y="204" class="s">well today</text><rect class="bar-b" x="220.5" y="89" width="55" height="136" rx="3"/><text x="226" y="110" class="w">the</text><text x="226" y="126" class="w">ask</text><path class="back" d="M246 82C236 48 118 50 98 138"/><path class="backh" d="M90 127l7.500 14 11-10"/><text x="0" y="30" class="t">refusal</text><text x="0" y="46" class="lab">return to an earlier step</text></svg><figcaption>Schematic</figcaption></figure>
+      </div>
+      <div>
+      <p>Then <b>price the hire</b>: US, about <b>1.3 × annual salary</b> before tools and recruiting (<span class="fw-ours">our arithmetic</span>: wages 69.9% + paid leave 7.6% = 77.5% of private employers' cost, <a href="https://www.bls.gov/news.release/archives/ecec_06122026.htm" target="_blank" rel="noopener">US Bureau of Labor Statistics, March 2026</a>; <span class="bc-nb">100 ÷ 77.5 = 1.29</span>).</p>
+      <figure class="bc-hire" data-viz role="img" aria-label="Private employers' cost of one hire: wages 69.9% and paid leave 7.6% are the annual salary; the whole cost is about 1.3 × annual salary."><div class="bc-hire__s">annual salary</div><div class="fw-split"><span style="--v:69.9%">69.9%</span><span class="is-2" style="--v:7.6%"></span><span class="is-rest" style="--v:22.5%"></span></div><div class="bc-hire__a">about 1.3 × annual salary</div><ul class="fw-key fw-key--row" role="list"><li><span>wages 69.9%</span></li><li class="is-2"><span>paid leave 7.6%</span></li><li class="is-rest"><span>the rest of private employers' cost</span></li></ul></figure>
+      </div>
+      </div>
+      <p class="fw-limit"><span>Larson's experience, not a study.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="business-case-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">Compare past forecasts with what happened: it corrects the next one and shows if you improve.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="business-case-error-log" data-entry="Forecast error log">
+      <h3 class="fw-card__name">Forecast error log</h3>
+      <p class="fw-src"><a href="https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government/the-green-book-2026" target="_blank" rel="noopener">Green Book, 2026</a></p>
+      <div class="fw-cols">
+      <div>
+      <p><b>Adjust each new case by average past forecast error</b> on similar proposals, yours or a peer's.</p>
+      <p><span class="fw-ours">In our view</span>: for every approved case, even if canceled, <b>log actual ÷ forecast</b> (1 = right) for cost, duration and benefit at the promised payback date.</p>
+      <p>The median (middle value), which resists extreme values, is <b>your next correction</b>. Track <b>the average distance from 1</b> too: errors in both directions can hide in a median of 1.</p>
+      </div>
+      <figure class="bc-fig" data-viz><svg class="bc-svg is-l" style="max-width:600px" viewBox="0 0 500 220" role="img" aria-label="Schematic: actual divided by forecast for ten approved cases. Their median stays above 1; the gap to 1 is your next correction."><rect class="gap" x="16" y="106.8" width="372" height="48.5"/><path class="ax" d="M16 20V194H388"/><path class="ax2" d="M16 155.2H388"/><path class="ln-a" d="M16 106.8H388"/><circle class="dotn" cx="41.2" cy="90.6" r="5"/><circle class="dotn" cx="78.5" cy="129.4" r="5"/><circle class="dotn" cx="115.8" cy="64.8" r="5"/><circle class="dotn" cx="153.1" cy="110" r="5"/><circle class="dotn" cx="190.4" cy="161.7" r="5"/><circle class="ringn" cx="227.6" cy="38.9" r="5"/><text x="238.6" y="42.9" class="lab">canceled</text><circle class="dotn" cx="264.9" cy="103.5" r="5"/><circle class="dotn" cx="302.2" cy="122.9" r="5"/><circle class="dotn" cx="339.5" cy="77.7" r="5"/><circle class="dotn" cx="376.8" cy="116.5" r="5"/><text x="0" y="13" class="q">actual ÷ forecast</text><text x="8" y="159.7" class="s" text-anchor="end">1</text><text x="16" y="213" class="q">approved cases</text><path class="head" d="M396 107.8V154.2M391 107.8h10M391 154.2h10"/><text x="388" y="96.8" class="a">median</text><text x="407" y="128" class="s">your next</text><text x="407" y="144" class="s">correction</text></svg><svg class="bc-svg is-s" style="max-width:342px" viewBox="0 0 276 230" role="img" aria-label="Schematic: actual divided by forecast for ten approved cases. Their median stays above 1; the gap to 1 is your next correction."><rect class="gap" x="16" y="111.6" width="168" height="51.3"/><path class="ax" d="M16 20V204H184"/><path class="ax2" d="M16 162.9H184"/><path class="ln-a" d="M16 111.6H184"/><circle class="dotn" cx="34.8" cy="94.5" r="5"/><circle class="dotn" cx="50.9" cy="135.5" r="5"/><circle class="dotn" cx="66.9" cy="67.1" r="5"/><circle class="dotn" cx="82.9" cy="115" r="5"/><circle class="dotn" cx="99" cy="169.8" r="5"/><circle class="ringn" cx="115" cy="39.7" r="5"/><text x="126" y="43.7" class="lab">canceled</text><circle class="dotn" cx="131.1" cy="108.2" r="5"/><circle class="dotn" cx="147.1" cy="128.7" r="5"/><circle class="dotn" cx="163.1" cy="80.8" r="5"/><circle class="dotn" cx="179.2" cy="121.8" r="5"/><text x="0" y="13" class="q">actual ÷ forecast</text><text x="8" y="167.4" class="s" text-anchor="end">1</text><text x="16" y="223" class="q">approved cases</text><path class="head" d="M192 112.6V161.9M187 112.6h10M187 161.9h10"/><text x="184" y="101.6" class="a">median</text><text x="203" y="134.3" class="s">your next</text><text x="203" y="150.3" class="s">correction</text></svg><figcaption>Schematic</figcaption></figure>
+      </div>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="business-case-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Size an idea by its number of digits first</p><p>Multiply at most three numbers. His example: 5,000 customers × €1,000 × 1–4% uptake gives €50,000–200,000 a year. Mironov uses it to agree on a few top ideas and drop weak ones, not for the whole backlog.</p><blockquote>“Our goal is NOT to be accurate or precise, but to quickly guess at the number of digits.”</blockquote><figcaption><b>Rich Mironov, product leadership coach and interim CPO</b> <a href="https://www.mironov.com/money-sentences/" target="_blank" rel="noopener">Rich Mironov's Product Bytes, August 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Ask what number makes your team a good investment</p><p>Make that number the team goal, one step from a company goal (Christina Wodtke's idea). LeMay's example, a financial technology team, knew the extra value of a customer with several products, so it counted customers to convert.</p><blockquote>“what's the number we would need to hit to make this team feel like a good investment?”</blockquote><figcaption><b>Matt LeMay, product consultant and author</b> <a href="https://www.youtube.com/watch?v=ts9ZvlkeWGs" target="_blank" rel="noopener">Lenny's Podcast, August 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Ask what stops a higher gross margin</p><p>His example: a plan shows 40%. The answer can reveal the customer's alternative, and your margin may drop to that rival's unless you offer something different. He calls this a coarse test; some great businesses have low margins.</p><blockquote>“my next question is start at a 60% gross margin. Why does that not work?”</blockquote><figcaption><b>Jason Droege, CEO of Scale AI, earlier Uber Eats</b> <a href="https://www.youtube.com/watch?v=W99jdYZOlN0" target="_blank" rel="noopener">Lenny's Podcast, October 2025</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream fw-group" id="business-case-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../plan-and-release/index.html"><span>Money approved:</span><b><span aria-hidden="true">→ </span>Slices, dates, go/no-go, releases.</b></a></li><li><a href="../yearly-plan/index.html"><span>Planning next year:</span><b><span aria-hidden="true">→ </span>Yearly plan and hiring freeze.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Decide and plan”</p>
+    <ul class="fw-chips" role="list"><li><a href="../stakeholders/index.html">Stakeholders and decision rights</a></li><li><a href="../yearly-plan/index.html">Yearly plan and hiring freeze</a></li><li><a href="../plan-and-release/index.html">Slices, dates, go/no-go, releases</a></li><li><a href="../incoming-requests/index.html">Requests, surveys and PM time</a></li><li><a href="../exec-updates/index.html">Executive updates and bad news</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: commercial</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/commercial.md">pro/commercial.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"Business as usual": ["go on as today", "You do not start the project. Each other option must beat this one to be worth its money."], "Do minimum": ["the smallest plan that meets the goals", "Goal: answer support emails in one day. Do minimum: one more support person, no new tool."], "overruns": ["money spent above the budget", "Budget $100,000, real cost $160,000: the overrun is 60%."], "reference class": ["past projects like yours", "For a new app: ten finished apps of similar size, including those that went badly."], "percentile": ["place in a list sorted from low to high", "80th percentile of overruns: 80 of 100 past projects had this overrun or a smaller one."], "Growth endurance": ["how much of its growth rate a company keeps", "An observed figure, not a law: 0.7 means that 70% of this year's rate is left next year."], "private cloud companies": ["online software firms not traded on a stock exchange", "Public ones sell shares to everyone; here “public” does not mean that the state owns them."], "allowable cost": ["the most that you may spend", "Revenue that you expect minus the profit that you need."], "operations needed": ["the daily work to deliver it", "For example staff, servers and support. Add up what they cost and compare that with the allowable cost."], "deal killers": ["assumptions that end the case if they are wrong", "Example: schools are allowed to buy it. If not, no better price or design helps."], "checkpoint": ["planned moment to decide", "Example: after 20 test sales, compare the results with your assumptions. Then stop, change the plan or go on."], "Stage-Gate": ["step-by-step method to manage projects", "Each phase has fixed tasks. After it, managers say go or stop, like an exam before the next school year."], "social NPV": ["net present value to society", "The government adds up gains and costs for everyone, such as less traffic noise; a company counts only its own money."], "NPV": ["net present value", "$100 next year is worth a little less than $100 now. NPV counts this, then subtracts costs from benefits."], "switching value": ["the point where the answer changes", "You expect 1,000 buyers; below 600 the case loses money. Switching value 600, headroom 400."], "tornado chart": ["bars that show which assumption matters most", "Change one assumption at a time, draw a bar for how far the result moves, put the longest on top."], "expected loss": ["average loss if you decide now", "Chance of being wrong times its cost. Research can at best remove this loss, so pay no more than that."], "LTV": ["lifetime value", "What one customer earns you until they leave. $30 a month after costs, 5% leave monthly: 30 ÷ 0.05 = $600."], "LTV:CAC": ["lifetime value divided by the cost to win a customer", "$300 earned for $100 spent gives 3. With ten times the budget, do not plan with the same 3."], "constant churn": ["the same share of customers leaves every month", "Example: 5% leave in month 1 and also in month 20. If your share changes, the result is wrong."], "cash runway": ["months until the money runs out", "$600,000 in the bank, $50,000 lost a month: 12 months. Payback must be shorter, or money ends before customers pay back."], "midpoints": ["middle of each range", "SaaS 80–90% gives 85, AI 50–60% gives 55. 85 ÷ 55 is about 1.5."], "Burn multiple": ["cash lost for each new dollar of yearly revenue", "Lose $5M, add $2M of new yearly revenue: 5 ÷ 2 = 2.5, suspect. Lower is better."], "net new ARR": ["growth in yearly subscription revenue", "New and larger contracts minus lost and smaller ones: $3M won, $1M lost, so $2M net new."], "Rule of 40": ["quick health check for software firms", "25% growth + 15% margin = 40%, so it passes. A rule of thumb: slower growth must come with more profit."], "EBITDA": ["earnings before interest, taxes, depreciation, amortization", "Profit from the daily business, before loan interest, taxes and the yearly share of big purchases. Margin: divided by revenue."], "your next correction": ["the factor for your next forecast", "Past cases: 0.9, 1.2 and 3.0. The middle one is 1.2, so multiply your next cost forecast by 1.2."], "stress test": ["check: can you survive a very bad case?", "Budget $1M, real cost $5M, at most half the benefits. If the company can bear this, the test is passed."], "must name a new driver": ["say what new thing will bring growth", "For example a new country, a second product or a new sales partner. Doing the same again is not a driver."], "private employers' cost": ["everything a firm pays for one worker", "Of $100, salary (work plus paid leave) is $77.50. The rest: insurance, pension, taxes, bonuses. 100 ÷ 77.5 is about 1.3."], "Green Book": ["UK government guide to judging spending plans", "It shows officials how to compare the costs, benefits and risks of options. You can borrow the method (our view)."], "Hierarchy of alignment": ["agreement, one step after the other", "Alignment means that the people who decide agree with you. Settle the problem first, then the approach; ask for people last."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

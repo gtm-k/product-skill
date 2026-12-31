@@ -96,17 +96,17 @@
     var head = el("div", "tl-panel__head");
     head.appendChild(el("h3", "tl-panel__title", "Quick Ratio + retention bands"));
     head.appendChild(el("span", "tl-panel__formula", "(new + resurrected) ÷ churned"));
-    head.appendChild(el("span", "tl-illus", "illustrative starting values"));
+    head.appendChild(el("span", "tl-illus", "illustrative example"));
     container.appendChild(head);
     container.appendChild(el("p", "tl-panel__note",
-      "Growth accounting first (users, not MRR): are you filling faster than you leak? Then read the retention curve against directional consumer-app bands; don't apply them to B2B SaaS."));
+      "First count users, not revenue: do you win them faster than you lose them? Then compare retention with the bands. They give a direction for consumer apps, not for B2B SaaS."));
 
     // ---- Part A: Quick Ratio ----
     var gA = el("div", "tl-group tl-group--first");
     gA.appendChild(el("p", "tl-subhead", "Growth accounting"));
     var fieldRefs = {};
     ["nw", "res", "churned"].forEach(function (k) {
-      var lbl = k === "nw" ? "New MAU" : k === "res" ? "Resurrected MAU" : "Churned MAU";
+      var lbl = k === "nw" ? "New monthly users" : k === "res" ? "Returned monthly users (resurrected)" : "Lost monthly users (churned)";
       var f = numField(lbl, s[k], function (v) { s[k] = v; render(); });
       fieldRefs[k] = f._input;
       gA.appendChild(f);
@@ -134,10 +134,10 @@
     ["Metric", "%", "Read"].forEach(function (h) { headr.appendChild(el("span", "tl-tbl__h", h)); });
     bandsWrap.appendChild(headr);
     var bandDefs = [
-      { k: "d1", label: "D1 retention", hint: "~25–40%+" },
-      { k: "d7", label: "D7 retention", hint: "~10–20%+" },
-      { k: "d30", label: "D30 retention", hint: "~5–10%+" },
-      { k: "stick", label: "DAU / MAU stickiness", hint: "~20% / 50%+" }
+      { k: "d1", label: "D1 retention", hint: "decent ~25–40%" },
+      { k: "d7", label: "D7 retention", hint: "decent ~10–20%" },
+      { k: "d30", label: "D30 retention", hint: "decent ~5–10%" },
+      { k: "stick", label: "DAU / MAU stickiness", hint: "decent ~20%, habit 50%+" }
     ];
     var bandRefs = {};
     bandDefs.forEach(function (bd) {
@@ -170,7 +170,7 @@
     ]);
     container.appendChild(trap);
 
-    var preset = el("button", "tl-preset", "Try the worked numbers");
+    var preset = el("button", "tl-preset", "Reset to the example");
     preset.type = "button";
     preset.addEventListener("click", function () {
       Object.keys(BOOK).forEach(function (k) { s[k] = BOOK[k]; });

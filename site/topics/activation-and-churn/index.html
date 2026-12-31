@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activation, retention, churn and channels — product-skill</title>
+<meta name="description" content="Many people sign up for your product, few are left a month later. This page helps you see who gets value (activation), stays (retention) or leaves (churn), what to fix first, and which channel to try.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Activation, retention, churn and channels — product-skill">
+<meta property="og:description" content="Many people sign up for your product, few are left a month later. This page helps you see who gets value (activation), stays (retention) or leaves (churn), what to fix first, and which channel to try.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#activation-and-churn .ac-fun { margin: 6px 0 4px; }
+#activation-and-churn .ac-fun__top { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-400); border-bottom: 1.5px dashed var(--ink-400); padding-bottom: 5px; }
+#activation-and-churn .ac-fun__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 22px; border-bottom: 2px solid var(--ink-800); }
+#activation-and-churn .ac-fun__c { height: 158px; display: flex; flex-direction: column; justify-content: flex-end; }
+#activation-and-churn .ac-fun__lost { height: var(--d); display: grid; place-items: center; background: repeating-linear-gradient(135deg, rgba(168,68,44,.34) 0 2px, transparent 2px 8px); border: 1px solid rgba(168,68,44,.5); border-bottom: 0; }
+#activation-and-churn .ac-fun__lost b { font-size: 13px; line-height: 1.2; color: var(--tell); background: var(--cream-card); padding: 2px 7px; border-radius: 3px; }
+#activation-and-churn .ac-fun__kept { height: var(--k); background: var(--accent); }
+#activation-and-churn .ac-fun__l { display: none; }
+#activation-and-churn .ac-fun figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#activation-and-churn .ps-flow.ac-steps { grid-template-columns: repeat(3, 1fr); margin: 10px 0 18px; }
+#activation-and-churn .ps-flow.ac-steps > li { border-top: 0; padding-top: 0; }
+#activation-and-churn .ac-tests { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; }
+#activation-and-churn .ac-tests li { padding-left: 16px; border-left: 3px solid var(--accent); }
+#activation-and-churn .ac-states { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: 4fr 14fr 8fr 7fr; gap: 26px; }
+#activation-and-churn .ac-states li { position: relative; background: var(--paper); border: 1px solid var(--hair); border-radius: 4px; padding: 12px 14px; font-size: 14.5px; line-height: 1.45; display: grid; align-content: center; }
+#activation-and-churn .ac-states li.is-hot { border: 2px solid var(--accent); background: rgba(124,58,237,.08); padding: 11px 13px; }
+#activation-and-churn .ac-states li + li::before { content: "+" / ""; position: absolute; left: -26px; width: 26px; text-align: center; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: 17px; color: var(--ink-400); }
+#activation-and-churn .ac-states li.is-hot::before { left: -27px; }
+#activation-and-churn .ac-states strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.2; color: var(--ink-800); margin-bottom: 3px; }
+#activation-and-churn .ac-mrr { display: grid; gap: 10px 38px; }
+@media (min-width: 1040px) { #activation-and-churn .ac-mrr { grid-template-columns: 5fr 7fr; } }
+#activation-and-churn .ac-mrr > * { min-width: 0; }
+#activation-and-churn .ac-mrr svg { width: 100%; height: auto; }
+#activation-and-churn .ac-mrr text { font-family: var(--sans); font-size: var(--fs); fill: var(--ink-600); }
+#activation-and-churn .ac-mrr .s { fill: var(--ink-800); font-weight: 600; }
+#activation-and-churn .ac-mrr .a { fill: var(--accent-deep); font-weight: 600; }
+#activation-and-churn .ac-mrr .b { fill: var(--tell); font-weight: 600; }
+#activation-and-churn .ac-mrr .ax { stroke: var(--ink-400); stroke-width: 1; }
+#activation-and-churn .ac-mrr .cap { stroke-width: 1.5; stroke-dasharray: 6 5; }
+#activation-and-churn .ac-mrr .cap-a { stroke: var(--accent); }
+#activation-and-churn .ac-mrr .cap-b { stroke: var(--tell); }
+#activation-and-churn .ac-mrr .cv { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#activation-and-churn .ac-mrr .cv-a { stroke: var(--accent); }
+#activation-and-churn .ac-mrr .cv-b { stroke: var(--tell); }
+#activation-and-churn .ac-mrr .fill { fill: rgba(168,68,44,.08); }
+#activation-and-churn .ac-svg-s { display: none; }
+#activation-and-churn .ac-up { margin: 2px 0 16px; }
+#activation-and-churn .ac-up__plot { position: relative; height: 226px; display: grid; grid-template-columns: repeat(5, 1fr); margin-left: 44px; }
+#activation-and-churn .ac-up__plot::before { content: ""; position: absolute; left: 0; right: 0; top: 66%; border-top: 2px solid var(--ink-800); }
+#activation-and-churn .ac-up__y { position: absolute; left: -44px; font-size: 12.5px; line-height: 1; color: var(--ink-400); }
+#activation-and-churn .ac-up__s { position: relative; }
+#activation-and-churn .ac-up__b { position: absolute; left: 24%; right: 24%; top: var(--t); height: var(--h); background: repeating-linear-gradient(135deg, var(--ink-400) 0 2px, transparent 2px 7px); outline: 1px solid var(--ink-400); outline-offset: -1px; }
+#activation-and-churn .ac-up__s.is-yes .ac-up__b { background: var(--accent); outline: 0; }
+#activation-and-churn .ac-up__w { position: absolute; left: calc(50% - 5px); width: 10px; top: var(--t); height: var(--h); border: solid var(--ink-800); border-width: 1.5px 0; background: linear-gradient(var(--ink-800), var(--ink-800)) center / 1.5px 100% no-repeat; }
+#activation-and-churn .ac-up__s b { position: absolute; left: 0; right: 0; text-align: center; top: var(--t); font-size: 13px; line-height: 1; color: var(--accent-deep); }
+#activation-and-churn .ac-up__x { display: grid; grid-template-columns: repeat(5, 1fr); margin: 6px 0 0 44px; font-size: 12.5px; line-height: 1.3; color: var(--ink-400); }
+#activation-and-churn .ac-up__x span { grid-column: span 2; }
+#activation-and-churn .ac-up__x span + span { grid-column: span 3; text-align: right; }
+@media (min-width: 681px) { #activation-and-churn .ps-flow.ac-sim.ac-try { grid-template-columns: 10fr 17fr 11fr; } }
+#activation-and-churn .ac-try code { font-family: var(--mono); font-size: 13.5px; color: var(--ink-800); }
+#activation-and-churn .ac-tab th:nth-child(1) { width: 19%; }
+#activation-and-churn .ac-tab th:nth-child(3) { width: 23%; }
+#activation-and-churn .ac-tab td, #activation-and-churn .ac-tab tbody th { padding: 18px 26px 18px 0; }
+#activation-and-churn .ac-tab tr > :last-child { padding-right: 0; }
+#activation-and-churn .ac-tab p { font-size: 14.5px; line-height: 1.5; margin: 0; }
+#activation-and-churn .ac-tab p + p { margin-top: 6px; }
+#activation-and-churn .ac-tab p + p.fw-limit { margin-top: 14px; }
+#activation-and-churn .ac-lv { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+#activation-and-churn .ac-lv + .ac-lv__base, #activation-and-churn .ac-lv + p { margin-top: 12px; }
+#activation-and-churn .ac-lv li, #activation-and-churn .ac-lv__key { display: grid; grid-template-columns: 200px 1fr 168px; gap: 0 16px; align-items: center; }
+#activation-and-churn .ac-lv .n { text-align: right; }
+#activation-and-churn .ac-lv__base { display: block; font-size: 12.5px; line-height: 1.4; color: var(--ink-400); margin-bottom: 3px; }
+#activation-and-churn .ac-lv .is-ref { color: var(--ink-400); }
+#activation-and-churn .ac-dots { position: relative; display: block; height: 14px; }
+#activation-and-churn .ac-dots::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--sh-track); }
+#activation-and-churn .ac-dots i { position: absolute; }
+#activation-and-churn .ac-dots .ln { left: var(--l); width: calc(var(--r) - var(--l)); top: 5px; height: 4px; background: #cbbdeb; }
+#activation-and-churn .ac-dots .d1, #activation-and-churn .ac-dots .d2 { left: calc(var(--l) - 6px); width: calc(var(--r) - var(--l) + 12px); top: 1px; height: 12px; border-radius: 6px; background: var(--accent-deep); }
+#activation-and-churn .ac-dots .d2 { background: var(--cream-card); border: 2.5px solid var(--accent-deep); }
+#activation-and-churn .is-100 .ac-dots::after { content: ""; position: absolute; left: 25%; top: -8px; bottom: -8px; border-left: 1.5px solid var(--ink-800); }
+#activation-and-churn .ac-lv__key { font-size: 12.5px; line-height: 1.4; color: var(--ink-600); margin-bottom: 8px; }
+#activation-and-churn .ac-cap { font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#activation-and-churn .ac-tests + .ps-bars { margin-bottom: 8px; }
+#activation-and-churn .ps-flow.ac-sim { grid-template-columns: repeat(3, 1fr); margin-bottom: 20px; }
+#activation-and-churn .ac-k1, #activation-and-churn .ac-k2 { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; white-space: nowrap; }
+#activation-and-churn .ac-k1::before, #activation-and-churn .ac-k2::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--accent-deep); box-sizing: border-box; }
+#activation-and-churn .ac-k2::before { background: var(--cream-card); border: 2.5px solid var(--accent-deep); }
+#activation-and-churn .ac-lv__ax { display: flex; justify-content: space-between; }
+#activation-and-churn .ac-lv__ax i { font-style: normal; }
+#activation-and-churn .is-100k .ac-lv__ax { display: block; padding-left: calc(25% - 16px); }
+#activation-and-churn .ac-lv__n { min-width: 0; }
+#activation-and-churn .ac-bar i { display: block; height: 12px; width: var(--v); background: var(--accent); border-radius: 0 4px 4px 0; }
+#activation-and-churn .ac-tab tbody tr:last-child > * { border-bottom: 0; padding-bottom: 4px; }
+#activation-and-churn .ac-tab td p + .ac-lv { margin-top: 6px; }
+#activation-and-churn .ac-tab .ps-bars__track { margin-top: 0; height: 10px; }
+#activation-and-churn .ac-tests li { font-size: 15px; }
+#activation-and-churn .fw-nums.ac-act { grid-template-columns: 1fr 1fr; margin-bottom: 10px; }
+#activation-and-churn .ac-act .ps-bars__track { display: block; height: 9px; margin-top: 8px; }
+#activation-and-churn .ac-lead { text-wrap: balance; font-family: var(--serif); font-size: 22px; line-height: 1.32; color: var(--ink-800); margin: 4px 0 14px; }
+#activation-and-churn .ac-lead b { font-weight: 600; }
+#activation-and-churn .ac-nrows { list-style: none; margin: 0 0 16px; padding: 0; border-top: 2px solid var(--accent-deep); }
+#activation-and-churn .ac-nrows li { display: grid; grid-template-columns: 108px 1fr; gap: 12px; align-items: center; min-height: 58px; padding: 8px 0; border-bottom: 1px solid var(--hair); font-size: 14px; line-height: 1.4; }
+#activation-and-churn .ac-nrows b { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+#activation-and-churn .ac-up figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin-top: 6px; }
+#activation-and-churn .ac-cancel { margin-bottom: 10px; }
+#activation-and-churn .ac-cancel p { margin-bottom: 8px; }
+#activation-and-churn .fw-split .is-2 { background-color: #7455c6; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.16) 0 2px, transparent 2px 8px); }
+#activation-and-churn .fw-key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 13.5px; }
+#activation-and-churn .fw-key .is-2::before { background: repeating-linear-gradient(135deg, rgba(255,255,255,.16) 0 2px, transparent 2px 8px), #7455c6; }
+#activation-and-churn .fw-key .is-rest::before { background: rgba(26,23,18,.14); }
+#activation-and-churn .ac-rules { grid-template-columns: 1fr; gap: 10px; }
+#activation-and-churn .ac-fit { height: 96px; margin-bottom: 18px; }
+#activation-and-churn .ac-cac .ps-bars__row { grid-template-columns: 176px 1fr auto; }
+#activation-and-churn .ac-cac .ps-bars__v { min-width: 4ch; }
+#activation-and-churn .ac-cac .ps-bars__row:nth-child(3) { margin-top: 9px; }
+#activation-and-churn .ac-cac .is-open { background: repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.45) 3px 6px); }
+#activation-and-churn .ac-mrr figcaption { padding-left: 7.7%; }
+#activation-and-churn .ac-mrr .q { fill: var(--ink-600); }
+#activation-and-churn .ac-trial .fw-card__name { margin-bottom: 12px; }
+#activation-and-churn .ac-trial .fw-card__name::before { content: "⚠"; content: "⚠" / "Limit:"; font-family: var(--sans); font-size: 18px; color: var(--tell); margin-right: 9px; }
+#activation-and-churn .ac-trial .ps-bars { margin-bottom: 4px; }
+#activation-and-churn .ac-trial .ps-bars__v { min-width: 10ch; }
+#activation-and-churn .ac-notrack .ps-bars__track { background: none; }
+@media (min-width: 1040px) { #activation-and-churn .ac-lead { font-size: 26px; line-height: 1.28; margin: 10px 0 16px; } }
+@media (min-width: 760px) and (max-width: 1039px) { #activation-and-churn .fw-grid > .is-third { grid-column: span 12; } }
+@media (max-width: 900px) {
+  #activation-and-churn .ac-states { grid-template-columns: 1fr; gap: 6px; }
+  #activation-and-churn .ac-states li, #activation-and-churn .ac-states li.is-hot { grid-template-columns: 104px 1fr; gap: 0 12px; align-items: center; padding: 8px 13px; }
+  #activation-and-churn .ac-states strong { margin: 0; }
+  #activation-and-churn .ac-states li + li::before { content: none; }
+}
+@media (max-width: 900px) {
+  #activation-and-churn .fw-tablewrap { overflow: visible; }
+  #activation-and-churn .fw-table.ac-tab { min-width: 0; }
+  #activation-and-churn .ac-tab, #activation-and-churn .ac-tab tbody, #activation-and-churn .ac-tab tbody tr, #activation-and-churn .ac-tab tbody th, #activation-and-churn .ac-tab td { display: block; width: auto; }
+  #activation-and-churn .ac-tab thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #activation-and-churn .ac-tab td:last-child::before { content: "Who was measured"; content: "Who was measured" / ""; display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.4; color: var(--ink-400); }
+  #activation-and-churn .ac-up__plot { height: 150px; }
+  #activation-and-churn .ac-tab tbody tr { border-bottom: 1px solid var(--hair); padding: 16px 0 8px; }
+  #activation-and-churn .ac-tab tbody tr:first-child { padding-top: 0; }
+  #activation-and-churn .ac-tab tbody tr:last-child { border: 0; padding-bottom: 0; }
+  #activation-and-churn .ac-tab td, #activation-and-churn .ac-tab tbody th { border: 0; padding: 0 0 10px; }
+  #activation-and-churn .ac-tab tbody th { font-size: 19px; }
+  #activation-and-churn .ac-tab tbody tr > :nth-child(n) { width: auto; }
+}
+@media (max-width: 680px) {
+  #activation-and-churn .fw-table.ac-tab { min-width: 0; }
+  #activation-and-churn .ac-fun__cols, #activation-and-churn .ac-fun__l { gap: 0 10px; }
+  #activation-and-churn .ac-fun__l { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 13px; color: var(--ink-800); margin-top: 5px; }
+  #activation-and-churn .ps-flow.ac-steps, #activation-and-churn .ps-flow.ac-sim { grid-template-columns: 1fr; }
+  #activation-and-churn .ac-svg-l { display: none; }
+  #activation-and-churn .ac-svg-s { display: block; }
+  #activation-and-churn .is-100 .ac-dots::after { top: -1px; bottom: -1px; }
+  #activation-and-churn .ac-lv li { grid-template-columns: 1fr auto; gap: 1px 12px; }
+  #activation-and-churn .ac-lv .ac-dots, #activation-and-churn .ac-lv .ac-bar { grid-column: 1 / -1; grid-row: 2; }
+  #activation-and-churn .ac-lv__key { grid-template-columns: 1fr auto; }
+  #activation-and-churn .ac-lv__key.is-100k { grid-template-columns: 1fr; }
+  #activation-and-churn .ac-lv__ax i:first-child:not(:only-child), #activation-and-churn .ac-same { display: none; }
+  #activation-and-churn .ac-same + .ac-lv__ax { grid-column: 1 / -1; }
+  #activation-and-churn .ac-same + .ac-lv__ax i { display: block !important; }
+  #activation-and-churn .ps-flow.ac-steps, #activation-and-churn .ps-flow.ac-sim { gap: 8px; }
+  #activation-and-churn .ps-flow.ac-steps > li { display: grid; grid-template-columns: 14px 54px 1fr; gap: 0 8px; align-items: baseline; }
+  #activation-and-churn .ps-flow.ac-sim > li { display: grid; grid-template-columns: 14px 1fr; gap: 0 8px; align-items: baseline; border-top: 1px solid var(--hair); padding-top: 8px; }
+  #activation-and-churn .ac-steps .ps-flow__t { margin: 0; }
+  #activation-and-churn .ac-cac .ps-bars__row { grid-template-columns: 116px 1fr auto; }
+}
+/* the chart takes the free height of its card, so no empty area stays beside a taller neighbour */
+@media (min-width: 1040px) {
+  #activation-and-churn .ac-fun { flex: 1; display: flex; flex-direction: column; }
+  #activation-and-churn .ac-fun__cols { flex: 1; min-height: 160px; }
+  #activation-and-churn .ac-fun__c { height: auto; }
+  #activation-and-churn .ac-fit { flex: 1 0 96px; max-height: 176px; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#activation-and-churn-step" data-target="Find the step or rate that matters"><span class="ps-rail__label">Find the step or rate that matters</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#activation-and-churn-split" data-target="Split churn before you fix it"><span class="ps-rail__label">Split churn before you fix it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#activation-and-churn-channels" data-target="Channels"><span class="ps-rail__label">Channels</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#activation-and-churn-benchmarks" data-target="Benchmarks (directional, point-in-time)"><span class="ps-rail__label">Benchmarks (directional, point-in-time)</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#activation-and-churn-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#activation-and-churn-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="activation-and-churn">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#grow">Grow, price and win</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Activation, retention, churn and channels</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Many people sign up for your product, few are left a month later. This page helps you see who gets value (activation), stays (retention) or leaves (churn), what to fix first, and which channel to try.</p></div>
+  <p class="fw-start"><b>Start here:</b> Take one week’s sign-ups from last month. Count how many reached Setup, Aha and Habit (first card below), and fix the largest drop.</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#activation-and-churn-step"><b>Find the step or rate that matters</b><span>what holds growth back</span></a></li><li><a href="#activation-and-churn-split"><b>Split churn before you fix it</b><span>decided to leave, or payment failed</span></a></li><li><a href="#activation-and-churn-channels"><b>Channels</b><span>how customers find you</span></a></li><li><a href="#activation-and-churn-benchmarks"><b>Benchmarks</b><span>is your number far off?</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#activation-and-churn-setup">Why do sign-ups not become active users?</a></li><li><a href="#activation-and-churn-payments">Subscribers leave: failed payment or real cancellation?</a></li><li><a href="#activation-and-churn-offer">Who should get a save offer?</a></li><li><a href="#activation-and-churn-channel">Which growth channel fits our product?</a></li><li><a href="#activation-and-churn-benchmarks">Is our retention good?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="activation-and-churn-step" data-screen-label="Find the step or rate that matters"><div class="ps-inner">
+  <h2 class="ps-h2">Find the step or rate that matters</h2>
+  <p class="fw-why">A rate is the share of people who pass a step. Find the one that holds growth back and work there first.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-two" id="activation-and-churn-setup" data-entry="Setup → Aha → Habit">
+      <h3 class="fw-card__name">Setup → Aha → Habit</h3>
+      <p class="fw-src">Reforge; <a href="https://conordewey.netlify.app/blog/reforge-engagement-retention" target="_blank" rel="noopener">course notes, 2021</a></p>
+      <p class="fw-plain">Three steps from sign-up to regular use.</p>
+      <figure class="ac-fun" data-viz role="img" aria-label="Schematic: each step keeps a smaller share of completed sign-ups; here the largest drop is at Setup, so fix it first."><span class="ac-fun__top"><span>completed sign-ups</span><span>schematic</span></span><div class="ac-fun__cols"><div class="ac-fun__c"><div class="ac-fun__lost" style="--d:52%"><b>largest drop: fix first</b></div><div class="ac-fun__kept" style="--k:48%"></div></div><div class="ac-fun__c"><div class="ac-fun__lost" style="--d:14%"></div><div class="ac-fun__kept" style="--k:34%"></div></div><div class="ac-fun__c"><div class="ac-fun__lost" style="--d:8%"></div><div class="ac-fun__kept" style="--k:26%"></div></div></div><div class="ac-fun__l"><span>Setup</span><span>Aha</span><span>Habit</span></div></figure>
+      <ol class="ps-flow ac-steps" role="list"><li><span class="ps-flow__t">Setup</span><span>ready to get the core value.</span></li><li><span class="ps-flow__t">Aha</span><span>gets it for the first time.</span></li><li><span class="ps-flow__t">Habit</span><span>repeats the core action.</span></li></ol>
+      <p><span class="fw-ours">In our view</span>: report each as % of one week’s completed sign-ups; <b>fix the largest drop first</b>. A low aha rate is <b>often a setup failure</b> (no data, no team invited), not weak value.</p>
+      <p class="fw-limit"><span>A product used once a year shows no habit step in your window.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Activation-milestone test">
+      <h3 class="fw-card__name">Activation-milestone test</h3>
+      <p class="fw-src"><a href="https://www.lennysnewsletter.com/p/what-is-a-good-activation-rate" target="_blank" rel="noopener">Rachitsky &amp; Timen, survey, 2022</a></p>
+      <p class="fw-plain">Checks that your “activated” action (the milestone) makes people stay.</p>
+      <p class="fw-formula">activation rate = users who reach the milestone ÷ completed sign-ups.</p>
+      <p><b>Valid milestone</b>:</p>
+      <ul class="ac-tests" role="list"><li>those users <b>stay ≥2× as often as the others</b>, and</li><li>an experiment that pushes more people there <b>raises retention</b> (<span class="fw-ours">our view</span>: push a random half of new people, compare it with the other half).</li></ul>
+      <p class="fw-plain">Example (ours): a month later 50% of those users are active, 25% of the others: 2×.</p>
+      <ul class="fw-nums ac-act" role="list"><li><b>25%</b> Median (middle product)<span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill " style="--v:25%"></span></span></li><li><b>30%</b> SaaS (subscription software)<span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill " style="--v:30%"></span></span></li></ul>
+      <p class="ac-cap">(self-reported, 500+ products).</p>
+    </article>
+    <article class="fw-card" data-entry="User-state model + CURR">
+      <h3 class="fw-card__name">User-state model + CURR</h3>
+      <p class="fw-src">from Zynga and MyFitnessPal; daily version <a href="https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth" target="_blank" rel="noopener">Duolingo, Mazal, 2023</a></p>
+      <p class="fw-plain">Sort daily active users (DAU) by last visit:</p>
+      <ul class="ac-states" role="list"><li><strong>New</strong></li><li class="is-hot"><strong>Current</strong><span>CURR (current user retention rate) = share of current users <b>back the next day</b>.</span></li><li><strong>Reactivated</strong><span>(7–29 days away)</span></li><li><strong>Resurrected</strong><span>(30+)</span></li></ul>
+      <p class="fw-plain">Every state has such a return rate.</p>
+      <ol class="ps-flow ac-sim" role="list"><li><span>Ask a data analyst (<span class="fw-ours">our view</span>) to simulate DAU for <b>three years</b>:</span></li><li><span>Raise <b>one return rate 2% a quarter</b>, hold the rest.</span></li><li><span>Repeat for each rate; work on the one with the <b>largest effect</b>.</span></li></ol>
+      <div class="fw-cols"><div><p>In that simulation CURR moved DAU <b>5× as much as the next rate</b>.</p><p>In four years CURR rose 21%, DAU 4.5× (with other projects).</p></div>
+      <figure class="ps-bars" data-viz><div class="ps-bars__row"><span>CURR</span><span class="ps-bars__track"><span class="ps-bars__fill " style="--v:100%"></span></span><span class="ps-bars__v">5×</span></div><div class="ps-bars__row"><span>the next rate</span><span class="ps-bars__track"><span class="ps-bars__fill " style="--v:20%"></span></span><span class="ps-bars__v"></span></div><figcaption>Effect on DAU in that simulation</figcaption></figure></div>
+      <p class="fw-limit"><span>Copy the simulation, not the answer: suspect activation first, because people who never got the value have little reason to come back (<span class="fw-ours">our view</span>; <a class="fw-ref" href="../../guide/metrics/index.html">Metrics guide</a>). With ~90% of DAU Current, <a href="https://blog.duolingo.com/growth-model-duolingo/" target="_blank" rel="noopener">Duolingo now calls CURR “increasingly imprecise” (2023)</a>.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Max MRR, the growth ceiling">
+      <h3 class="fw-card__name">Max MRR, the growth ceiling</h3>
+      <p class="fw-src"><a href="https://longform.asmartbear.com/max-mrr/" target="_blank" rel="noopener">Jason Cohen, A Smart Bear</a></p>
+      <p class="fw-plain">The most MRR (monthly recurring revenue) you can reach at today’s sales and losses.</p>
+      <div class="ac-mrr"><div><p class="fw-formula">MRR added per month (new customers + upgrades + returning customers) ÷ share of MRR lost per month (cancellations + downgrades).</p>
+      <p class="ac-lead">$1,000 a month at 5% loss <b>never passes $20k</b> ($1,000 ÷ 0.05); halve the loss and <b>the ceiling doubles</b>.</p>
+      <p>It can fall while MRR rises, so <b>chart both</b>.</p></div>
+      <figure class="fw-fig" data-viz><svg class="ac-svg-l" viewBox="0 0 620 284" role="img" aria-label="MRR by month at $1,000 a month. At 5% lost, the curve goes flat below its ceiling of $20k. Halve the loss and the ceiling doubles." style="--fs:14.5px">
+          <line class="ax" x1="48" y1="256" x2="614" y2="256"/><line class="ax" x1="48" y1="26" x2="48" y2="256"/>
+          <path class="fill" d="M48.0 256.0L59.3 245.8L70.6 236.6L82.0 228.3L93.3 220.8L104.6 214.0L115.9 207.9L127.2 202.4L138.6 197.5L149.9 193.0L161.2 188.9L172.5 185.3L183.8 182.0L195.2 179.0L206.5 176.3L217.8 173.9L229.1 171.7L240.4 169.7L251.8 167.9L263.1 166.3L274.4 164.9L285.7 163.6L297.0 162.4L308.4 161.3L319.7 160.4L331.0 159.5L342.3 158.7L353.6 158.0L365.0 157.4L376.3 156.8L387.6 156.3L398.9 155.8L410.2 155.4L421.6 155.0L432.9 154.6L444.2 154.3L455.5 154.1L466.8 153.8L478.2 153.6L489.5 153.4L500.8 153.2L512.1 153.0L523.4 152.9L534.8 152.7L546.1 152.6L557.4 152.5L568.7 152.4L580.0 152.3L591.4 152.2L602.7 152.1L614.0 152.1L614.0 256L48 256Z"/>
+          <line class="cap cap-a" x1="48" y1="46.9" x2="614" y2="46.9"/><line class="cap cap-b" x1="48" y1="151.5" x2="614" y2="151.5"/>
+          <path class="cv cv-a" d="M48.0 256.0L59.3 245.7L70.6 235.9L82.0 226.5L93.3 217.7L104.6 209.2L115.9 201.2L127.2 193.6L138.6 186.4L149.9 179.5L161.2 172.9L172.5 166.7L183.8 160.8L195.2 155.2L206.5 149.8L217.8 144.7L229.1 139.9L240.4 135.3L251.8 131.0L263.1 126.8L274.4 122.9L285.7 119.1L297.0 115.5L308.4 112.2L319.7 108.9L331.0 105.9L342.3 103.0L353.6 100.2L365.0 97.6L376.3 95.1L387.6 92.7L398.9 90.4L410.2 88.3L421.6 86.2L432.9 84.3L444.2 82.4L455.5 80.7L466.8 79.0L478.2 77.4L489.5 75.9L500.8 74.5L512.1 73.1L523.4 71.8L534.8 70.6L546.1 69.4L557.4 68.3L568.7 67.3L580.0 66.3L591.4 65.3L602.7 64.4L614.0 63.5"/><path class="cv cv-b" d="M48.0 256.0L59.3 245.8L70.6 236.6L82.0 228.3L93.3 220.8L104.6 214.0L115.9 207.9L127.2 202.4L138.6 197.5L149.9 193.0L161.2 188.9L172.5 185.3L183.8 182.0L195.2 179.0L206.5 176.3L217.8 173.9L229.1 171.7L240.4 169.7L251.8 167.9L263.1 166.3L274.4 164.9L285.7 163.6L297.0 162.4L308.4 161.3L319.7 160.4L331.0 159.5L342.3 158.7L353.6 158.0L365.0 157.4L376.3 156.8L387.6 156.3L398.9 155.8L410.2 155.4L421.6 155.0L432.9 154.6L444.2 154.3L455.5 154.1L466.8 153.8L478.2 153.6L489.5 153.4L500.8 153.2L512.1 153.0L523.4 152.9L534.8 152.7L546.1 152.6L557.4 152.5L568.7 152.4L580.0 152.3L591.4 152.2L602.7 152.1L614.0 152.1"/>
+          <text class="q" x="48" y="18">MRR</text><text class="q" x="614" y="276.5" text-anchor="end">months</text>
+          <text class="q" x="41" y="156.5" text-anchor="end">$20k</text>
+          <text class="s" x="614" y="38.9" text-anchor="end">the ceiling doubles</text>
+          <text class="s" x="614" y="143.5" text-anchor="end">ceiling</text>
+          <text class="a" x="251.8" y="107.0" text-anchor="end">halve the loss</text>
+          <text class="b" x="234.8" y="195.9">5% lost a month</text>
+        </svg><svg class="ac-svg-s" viewBox="0 0 300 270" role="img" aria-label="MRR by month at $1,000 a month. At 5% lost, the curve goes flat below its ceiling of $20k. Halve the loss and the ceiling doubles." style="--fs:13px">
+      <line class="ax" x1="38" y1="244" x2="296" y2="244"/><line class="ax" x1="38" y1="26" x2="38" y2="244"/>
+      <path class="fill" d="M38.0 244.0L43.2 234.3L48.3 225.6L53.5 217.8L58.6 210.6L63.8 204.2L69.0 198.5L74.1 193.2L79.3 188.5L84.4 184.3L89.6 180.4L94.8 177.0L99.9 173.8L105.1 171.0L110.2 168.5L115.4 166.2L120.6 164.1L125.7 162.2L130.9 160.5L136.0 159.0L141.2 157.6L146.4 156.4L151.5 155.3L156.7 154.3L161.8 153.4L167.0 152.5L172.2 151.8L177.3 151.1L182.5 150.5L187.6 150.0L192.8 149.5L198.0 149.0L203.1 148.6L208.3 148.3L213.4 147.9L218.6 147.6L223.8 147.4L228.9 147.1L234.1 146.9L239.2 146.7L244.4 146.5L249.6 146.4L254.7 146.2L259.9 146.1L265.0 146.0L270.2 145.9L275.4 145.8L280.5 145.7L285.7 145.6L290.8 145.6L296.0 145.5L296.0 244L38 244Z"/>
+      <line class="cap cap-a" x1="38" y1="45.8" x2="296" y2="45.8"/><line class="cap cap-b" x1="38" y1="144.9" x2="296" y2="144.9"/>
+      <path class="cv cv-a" d="M38.0 244.0L43.2 234.2L48.3 224.9L53.5 216.1L58.6 207.7L63.8 199.7L69.0 192.1L74.1 184.9L79.3 178.0L84.4 171.5L89.6 165.3L94.8 159.4L99.9 153.8L105.1 148.4L110.2 143.4L115.4 138.5L120.6 134.0L125.7 129.6L130.9 125.5L136.0 121.5L141.2 117.8L146.4 114.2L151.5 110.9L156.7 107.7L161.8 104.6L167.0 101.7L172.2 98.9L177.3 96.3L182.5 93.8L187.6 91.5L192.8 89.2L198.0 87.1L203.1 85.0L208.3 83.1L213.4 81.2L218.6 79.5L223.8 77.8L228.9 76.3L234.1 74.8L239.2 73.3L244.4 72.0L249.6 70.7L254.7 69.4L259.9 68.3L265.0 67.2L270.2 66.1L275.4 65.1L280.5 64.2L285.7 63.3L290.8 62.4L296.0 61.6"/><path class="cv cv-b" d="M38.0 244.0L43.2 234.3L48.3 225.6L53.5 217.8L58.6 210.6L63.8 204.2L69.0 198.5L74.1 193.2L79.3 188.5L84.4 184.3L89.6 180.4L94.8 177.0L99.9 173.8L105.1 171.0L110.2 168.5L115.4 166.2L120.6 164.1L125.7 162.2L130.9 160.5L136.0 159.0L141.2 157.6L146.4 156.4L151.5 155.3L156.7 154.3L161.8 153.4L167.0 152.5L172.2 151.8L177.3 151.1L182.5 150.5L187.6 150.0L192.8 149.5L198.0 149.0L203.1 148.6L208.3 148.3L213.4 147.9L218.6 147.6L223.8 147.4L228.9 147.1L234.1 146.9L239.2 146.7L244.4 146.5L249.6 146.4L254.7 146.2L259.9 146.1L265.0 146.0L270.2 145.9L275.4 145.8L280.5 145.7L285.7 145.6L290.8 145.6L296.0 145.5"/>
+      <text class="q" x="38" y="18">MRR</text><text class="q" x="296" y="263" text-anchor="end">months</text>
+      <text class="q" x="31" y="149.5" text-anchor="end">$20k</text>
+      <text class="s" x="296" y="37.8" text-anchor="end">the ceiling doubles</text>
+      <text class="s" x="296" y="136.9" text-anchor="end">ceiling</text>
+      <text class="a" x="125.7" y="97.8" text-anchor="end">halve the loss</text>
+      <text class="b" x="123.1" y="196.9">5% lost a month</text>
+      </svg><figcaption>MRR by month, $1,000 new a month</figcaption></figure></div>
+      <p class="fw-limit"><span>This ceiling disappears only if upgrades grow in step with your revenue and cover the losses (NRR, net revenue retention, stays at 100% or more at any size). Then only market size limits you.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="activation-and-churn-split" data-screen-label="Split churn before you fix it"><div class="ps-inner">
+  <h2 class="ps-h2">Split churn before you fix it</h2>
+  <p class="fw-why">Churn mixes customers who decide to leave with customers whose payment failed. A save offer (a deal to stay) can help only the first.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third" id="activation-and-churn-payments" data-entry="Failed payments vs real cancellations">
+      <h3 class="fw-card__name">Failed payments vs real cancellations</h3>
+      <p class="fw-src"><a href="https://stripe.com/blog/how-we-built-it-smart-retries" target="_blank" rel="noopener">Stripe, 2024</a>; <a href="https://www.revenuecat.com/state-of-subscription-apps/" target="_blank" rel="noopener">RevenueCat, 2026</a></p>
+      <p><b>Report them apart, and name one person responsible for each</b> (<span class="fw-ours">our view</span>). Failed&nbsp;payments&nbsp;are:</p>
+      <ul class="ac-nrows" role="list"><li><b>25%</b><span>of lapsed subscriptions (Stripe)</span></li><li><b>31–32%</b><span>of cancellations on Google Play</span></li><li><b>14–15%</b><span>on the App Store.</span></li></ul>
+      <div class="ps-pair ac-rules"><div class="ps-pair__side"><p><b>Soft decline (temporary) → timed retries</b> (<a href="https://docs.stripe.com/billing/revenue-recovery/smart-retries" target="_blank" rel="noopener">Stripe default</a>: up to 8 in 2 weeks).</p></div><div class="ps-pair__side"><p><b>Hard decline (permanent) → ask for a new card</b>; retries cannot work.</p></div></div>
+      <p class="fw-limit"><span>Vendor data. Save offers cannot fix failed payments.</span></p>
+    </article>
+    <article class="fw-card is-two" id="activation-and-churn-offer" data-entry="Retention futility">
+      <h3 class="fw-card__name">Retention futility</h3>
+      <p class="fw-src"><a href="https://doi.org/10.1509/jmr.16.0163" target="_blank" rel="noopener">Eva Ascarza, Journal of Marketing Research, 2018</a></p>
+      <p>The customers most likely to leave <b>may not be the best to target</b> with an offer.</p>
+      <ol class="ps-flow ac-sim ac-try" role="list"><li><span>Give the offer to <b>a random half</b>, no offer to the rest (control group).</span></li><li><span>Per segment (customer type), <code>uplift = renewal rate with offer − without</code>.</span></li><li><span>Send it <b>only where uplift is clearly above zero</b>.</span></li></ol>
+      <p class="fw-plain">Example (ours): 70% renew with it, 60% without: uplift 10 points.</p>
+      <figure class="ac-up" data-viz role="img" aria-label="Schematic: uplift per segment, from the customers most likely to leave to the least. A thin line on each bar is the noise. Only two segments are clearly above zero: send the offer there. The segment most likely to leave is not one of them."><div class="ac-up__plot"><span class="ac-up__y" style="top:0">uplift</span><span class="ac-up__y" style="top:calc(66% - 5px)">zero</span><div class="ac-up__s"><i class="ac-up__b" style="--t:61%;--h:5%"></i><i class="ac-up__w" style="--t:42%;--h:38%"></i></div><div class="ac-up__s"><i class="ac-up__b" style="--t:53%;--h:13%"></i><i class="ac-up__w" style="--t:36%;--h:34%"></i></div><div class="ac-up__s is-yes"><b style="--t:0%">send</b><i class="ac-up__b" style="--t:19%;--h:47%"></i><i class="ac-up__w" style="--t:12%;--h:14%"></i></div><div class="ac-up__s is-yes"><b style="--t:16%">send</b><i class="ac-up__b" style="--t:35%;--h:31%"></i><i class="ac-up__w" style="--t:28%;--h:14%"></i></div><div class="ac-up__s"><i class="ac-up__b" style="--t:66%;--h:6%"></i><i class="ac-up__w" style="--t:57%;--h:30%"></i></div></div><div class="ac-up__x"><span>most likely to leave</span><span>least likely</span></div><figcaption>Schematic: one bar per segment, thin line = noise</figcaption></figure>
+      <p>In two field experiments, <b>targeting by response to offers beat targeting by risk</b>.</p>
+      <p class="fw-limit"><span>In a small B2B base (selling to companies), noise (chance) hides the effect. A red health score says who may leave, not who can be saved.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Cancel-flow save offers">
+      <h3 class="fw-card__name">Cancel-flow save offers</h3>
+      <p class="fw-src"><a href="https://churnkey.co/reports/state-of-retention-2025" target="_blank" rel="noopener">Churnkey, 2025</a>, 3M cancel sessions</p>
+      <p>When a customer cancels, <b>ask the reason, match one offer:</b> discount for budget, pause for low use. Keep <b>“cancel now” visible</b>; a hidden exit traps people (<span class="fw-ours">our view</span>; → <a class="fw-ref" href="../user-harm/index.html">User harm, minors, abuse and moderation</a>).</p>
+      <p><b>Already left?</b> Test the offer on <b>a random half</b> first (<span class="fw-ours">our view</span>).</p>
+      <div class="fw-cols ac-cancel"><div><p>Top stated reason: <b>budget (33%)</b>.</p>
+      <div data-viz aria-hidden="true"><div class="fw-split"><span style="--v:33%">33%</span><span class="is-rest" style="--v:67%"></span></div><ul class="fw-key"><li><span>budget</span></li><li class="is-rest"><span>other reasons</span></li></ul></div></div>
+      <div><p>Accepted offers: 54% discounts, 19% pauses.</p>
+      <div data-viz aria-hidden="true"><div class="fw-split"><span style="--v:54%">54%</span><span class="is-2" style="--v:19%">19%</span><span class="is-rest" style="--v:27%"></span></div><ul class="fw-key"><li><span>discounts</span></li><li class="is-2"><span>pauses</span></li><li class="is-rest"><span>other offers</span></li></ul></div></div></div>
+      <p class="fw-limit"><span>Vendor data, no control group. <b>Judge a save on net revenue after the discount ends</b>, against a random no-offer group.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="activation-and-churn-channels" data-screen-label="Channels"><div class="ps-inner">
+  <h2 class="ps-h2">Channels</h2>
+  <p class="fw-why">A channel is how new customers find you, such as search or ads. It must fit the product and earn back its cost.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" id="activation-and-churn-channel" data-entry="Product-channel fit">
+      <h3 class="fw-card__name">Product-channel fit</h3>
+      <p class="fw-src"><a href="https://brianbalfour.com/essays/product-channel-fit-for-growth" target="_blank" rel="noopener">Brian Balfour, 2017</a></p>
+      <p><b>Build the product to the channel’s rules:</b></p>
+      <div class="ps-pair ac-rules"><div class="ps-pair__side"><p><b>Virality</b> (users bring users) needs quick benefits and broad appeal.</p></div><div class="ps-pair__side"><p><b>SEO (getting found in search) from user content</b> needs users who create it.</p></div></div>
+      <p>Test <b>one or two channels at a time</b>.</p>
+      <p>With fit, <b>one channel brings 70%+ of growth</b> (observed, not a target).</p>
+      <div class="fw-split ac-fit" data-viz aria-hidden="true"><span style="--v:70%">one channel 70%+</span><span class="is-rest" style="--v:30%">the rest</span></div>
+      <p class="fw-limit"><span>Essay with company examples, no dataset. Fit ends when the platform changes rules.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="CAC payback per channel">
+      <h3 class="fw-card__name">CAC payback per channel</h3>
+      <p class="fw-src"><a href="https://www.getaleph.com/answers/cac-payback-period-saas-2026" target="_blank" rel="noopener">Aleph × Benchmarkit, 2025 data</a>, 198 companies</p>
+      <p class="fw-plain">Months until a new customer repays CAC (customer acquisition cost).</p>
+      <p class="fw-formula">sales and marketing cost to win new customers ÷ (their new MRR × gross margin, the share left after direct costs).</p>
+      <p class="fw-plain">Example (ours): $1,200 cost ÷ ($100 MRR × 80%) = 15 months.</p>
+      <p>Whole-company median for B2B SaaS: <b>16 months</b>, bottom quartile (slowest fourth) 24+; 11 where a customer pays under $5k a year (our example: $100 a month is $1,200 a year), 22 at $50–100k.</p>
+      <figure class="ps-bars ac-cac" data-viz><div class="ps-bars__row"><span>whole-company median</span><span class="ps-bars__track"><span class="ps-bars__fill " style="--v:66.7%"></span></span><span class="ps-bars__v">16</span></div><div class="ps-bars__row"><span>bottom quartile</span><span class="ps-bars__track"><span class="ps-bars__fill is-open" style="--v:100%"></span></span><span class="ps-bars__v">24+</span></div><div class="ps-bars__row"><span>under $5k a year</span><span class="ps-bars__track"><span class="ps-bars__fill " style="--v:45.8%"></span></span><span class="ps-bars__v">11</span></div><div class="ps-bars__row"><span>$50–100k a year</span><span class="ps-bars__track"><span class="ps-bars__fill " style="--v:91.7%"></span></span><span class="ps-bars__v">22</span></div><figcaption>Months to payback</figcaption></figure>
+      <p><b>Payback, not LTV:CAC</b> (customer lifetime value ÷ CAC), limits how fast a paid channel can grow: money must come back before you spend it again (worked example → <a class="fw-ref" href="../../pro/growth/index.html#loops">Growth PRO guide: growth loops</a>; good levels → <a class="fw-ref" href="../business-case/index.html">Business case, forecast and budget</a>).</p>
+      <p class="fw-limit"><span>Averages across channels or missing salaries flatter it.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="activation-and-churn-benchmarks" data-screen-label="Benchmarks (directional, point-in-time)"><div class="ps-inner">
+  <h2 class="ps-h2">Benchmarks (directional, point-in-time)</h2>
+  <p class="fw-why">Outside numbers show whether yours is far off. They are rough (directional) and tied to their date (point-in-time).</p>
+  <div class="fw-grid">
+    <div class="fw-card">
+      <div class="fw-tablewrap"><table class="fw-table ac-tab" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Metric</th><th scope="col" role="columnheader">Levels</th><th scope="col" role="columnheader">Who was measured</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">User retention, month&nbsp;6<small>good / great</small></th><td role="cell"><div class="ac-lv__key" data-viz aria-hidden="true"><span><span class="ac-k1">good</span> <span class="ac-k2">great</span></span><span class="ac-lv__ax"><i>0%</i><i>100%</i></span></div><span class="ac-lv__base">among registered users:</span><ul class="ac-lv" role="list"><li><span class="ac-lv__n">consumer social</span><span class="ac-dots" data-viz aria-hidden="true"><i class="ln" style="--l:25%;--r:45%"></i><i class="d1" style="--l:25%;--r:25%"></i><i class="d2" style="--l:45%;--r:45%"></i></span><span class="n">25 / 45%</span></li></ul><span class="ac-lv__base">among buyers:</span><ul class="ac-lv" role="list"><li><span class="ac-lv__n">consumer transactional</span><span class="ac-dots" data-viz aria-hidden="true"><i class="ln" style="--l:30%;--r:50%"></i><i class="d1" style="--l:30%;--r:30%"></i><i class="d2" style="--l:50%;--r:50%"></i></span><span class="n">30 / 50%</span></li></ul><span class="ac-lv__base">among paid SaaS starts:</span><ul class="ac-lv" role="list"><li><span class="ac-lv__n">consumer</span><span class="ac-dots" data-viz aria-hidden="true"><i class="ln" style="--l:40%;--r:70%"></i><i class="d1" style="--l:40%;--r:40%"></i><i class="d2" style="--l:70%;--r:70%"></i></span><span class="n">40 / 70%</span></li><li><span class="ac-lv__n">small and mid-market</span><span class="ac-dots" data-viz aria-hidden="true"><i class="ln" style="--l:60%;--r:80%"></i><i class="d1" style="--l:60%;--r:60%"></i><i class="d2" style="--l:80%;--r:80%"></i></span><span class="n">60 / 80%</span></li></ul><span class="ac-lv__base">base not stated:</span><ul class="ac-lv" role="list"><li><span class="ac-lv__n">enterprise SaaS</span><span class="ac-dots" data-viz aria-hidden="true"><i class="ln" style="--l:70%;--r:90%"></i><i class="d1" style="--l:70%;--r:75%"></i><i class="d2" style="--l:90%;--r:90%"></i></span><span class="n">70–75 / 90%</span></li></ul></td><td role="cell"><p><a href="https://www.lennysnewsletter.com/p/what-is-good-retention-issue-29" target="_blank" rel="noopener">opinion of 20 growth practitioners, 2020</a></p><p class="fw-limit"><span>Not comparable with <b>D30 (day-30 retention) in <a class="fw-ref" href="../../guide/metrics/index.html">Metrics guide</a></b> (this source gives no time window for “active”) or <b>GRR below</b> (yearly revenue).</span></p></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">NRR<small>(net revenue retention: the same customers’ revenue, now ÷ before), B2B SaaS median (top quartile)</small></th><td role="cell"><div class="ac-lv__key is-100k" data-viz aria-hidden="true"><span><span class="ac-k1">median</span> <span class="ac-k2">top quartile</span></span><span class="ac-lv__ax"><i>100%</i></span></div><ul class="ac-lv is-100" role="list"><li><span class="ac-lv__n">contract under $12k a year</span><span class="ac-dots" data-viz aria-hidden="true"><i class="ln" style="--l:16.7%;--r:50%"></i><i class="d1" style="--l:16.7%;--r:16.7%"></i><i class="d2" style="--l:50%;--r:50%"></i></span><span class="n">98% (106%)</span></li><li><span class="ac-lv__n">$12–250k</span><span class="ac-dots" data-viz aria-hidden="true"><i class="ln" style="--l:33.3%;--r:87.5%"></i><i class="d1" style="--l:33.3%;--r:41.7%"></i><i class="d2" style="--l:62.5%;--r:87.5%"></i></span><span class="n">102–104% (109–115%)</span></li><li><span class="ac-lv__n">over $250k</span><span class="ac-dots" data-viz aria-hidden="true"><i class="ln" style="--l:50%;--r:66.7%"></i><i class="d1" style="--l:50%;--r:50%"></i><i class="d2" style="--l:66.7%;--r:66.7%"></i></span><span class="n">106% (110%)</span></li></ul></td><td role="cell"><p><a href="https://www.saas-capital.com/research/saas-retention-benchmarks-for-private-b2b-companies/" target="_blank" rel="noopener">private companies over $1M ARR (annual recurring revenue), SaaS Capital survey, 2025</a></p><p>Best-in-class is higher (<a class="fw-ref" href="../../guide/growth/index.html">Growth guide</a>: ~120%+).</p></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">GRR<small>B2B SaaS median</small></th><td role="cell"><p><b>90–91%</b> up to $250k a year, <b>95%</b> above.</p><p>GRR (gross) = NRR without upsell or price rises, <b>never over 100%</b>.</p></td><td role="cell"><p>same survey</p></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">GRR / NRR<small>AI-native (built on AI) median</small></th><td role="cell"><div class="ac-lv__key" data-viz aria-hidden="true"><span><span class="ac-k1">GRR</span> <span class="ac-k2">NRR</span></span><span class="ac-lv__ax"><i>0%</i><i>100%</i></span></div><ul class="ac-lv" role="list"><li><span class="ac-lv__n">over $250 a month</span><span class="ac-dots" data-viz aria-hidden="true"><i class="ln" style="--l:70%;--r:85%"></i><i class="d1" style="--l:70%;--r:70%"></i><i class="d2" style="--l:85%;--r:85%"></i></span><span class="n">70 / 85%</span></li><li class="is-ref"><span class="ac-lv__n">B2B SaaS in the same data</span><span class="ac-dots" data-viz aria-hidden="true"><i class="ln" style="--l:70%;--r:89%"></i><i class="d1" style="--l:70%;--r:70%"></i><i class="d2" style="--l:89%;--r:89%"></i></span><span class="n">70 / 89%</span></li><li><span class="ac-lv__n">$50–249</span><span class="ac-dots" data-viz aria-hidden="true"><i class="ln" style="--l:45%;--r:61%"></i><i class="d1" style="--l:45%;--r:45%"></i><i class="d2" style="--l:61%;--r:61%"></i></span><span class="n">45 / 61%</span></li><li><span class="ac-lv__n">under $50</span><span class="ac-dots" data-viz aria-hidden="true"><i class="ln" style="--l:23%;--r:32%"></i><i class="d1" style="--l:23%;--r:23%"></i><i class="d2" style="--l:32%;--r:32%"></i></span><span class="n">23 / 32%</span></li></ul></td><td role="cell"><p><a href="https://chartmogul.com/reports/saas-retention-the-ai-churn-wave/" target="_blank" rel="noopener">about 200 AI-native companies from $250k ARR, ChartMogul 2025</a></p><p class="fw-limit"><span>Not comparable with <b>the survey</b>.</span></p></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Download to paid<small>day 35</small></th><td role="cell"><div class="ac-lv__key" data-viz aria-hidden="true"><span class="ac-same">download to paid</span><span class="ac-lv__ax"><i>0%</i><i>100%</i></span></div><ul class="ac-lv" role="list"><li><span class="ac-lv__n">hard paywall (subscribe first)</span><span class="ac-bar ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:10.7%"></span></span><span class="n">10.7%</span></li><li><span class="ac-lv__n">freemium (free basics)</span><span class="ac-bar ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:2.1%"></span></span><span class="n">2.1%</span></li></ul><p>Yearly subscribers kept after one year: hard paywall 27%, freemium 28%.</p><ul class="ac-lv" data-viz aria-hidden="true"><li><span class="ac-lv__n">hard paywall</span><span class="ac-bar ps-bars__track"><span class="ps-bars__fill" style="--v:27%"></span></span><span class="n">27%</span></li><li><span class="ac-lv__n">freemium</span><span class="ac-bar ps-bars__track"><span class="ps-bars__fill" style="--v:28%"></span></span><span class="n">28%</span></li></ul></td><td role="cell"><p><a href="https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026/" target="_blank" rel="noopener">mobile apps, RevenueCat 2026</a></p><p class="fw-limit"><span>Not <b>free→paid as in <a class="fw-ref" href="../../guide/growth/index.html">Growth guide</a></b> (software sign‑ups, ~6 months).</span></p></td></tr>
+        </tbody></table></div>
+    </div>
+    <div class="fw-card ac-trial">
+      <h3 class="fw-card__name">Do not copy a trial length.</h3>
+      <div class="fw-cols">
+        <div><p>Across apps, 17–32 day trials convert <b>42.5%</b>, 4 days or less <b>25.5%</b> (<a href="https://www.revenuecat.com/blog/growth/subscription-app-trends-benchmarks-2026/" target="_blank" rel="noopener">RevenueCat</a>, observed, not tested).</p>
+        <figure class="ps-bars" data-viz><div class="ps-bars__row"><span>17–32 day trials</span><span class="ps-bars__track"><span class="ps-bars__fill " style="--v:42.5%"></span></span><span class="ps-bars__v">42.5%</span></div><div class="ps-bars__row"><span>4 days or less</span><span class="ps-bars__track"><span class="ps-bars__fill " style="--v:25.5%"></span></span><span class="ps-bars__v">25.5%</span></div><figcaption>Trials that convert, observed, not tested</figcaption></figure></div>
+        <div><p>In one SaaS firm’s randomized test, <b>7 days gave 5.59% more subscriptions than 30 days</b>; 14 days gave no clear gain (<a href="https://arxiv.org/abs/2006.13420" target="_blank" rel="noopener">Yoganarasimhan et al.</a>).</p>
+        <figure class="ps-bars ac-notrack" data-viz><div class="ps-bars__row"><span>7 days</span><span class="ps-bars__track"><span class="ps-bars__fill " style="--v:100%"></span></span><span class="ps-bars__v">5.59% more</span></div><div class="ps-bars__row"><span>30 days</span><span class="ps-bars__track"><span class="ps-bars__fill " style="--v:94.7%"></span></span><span class="ps-bars__v"></span></div><figcaption>Subscriptions in the randomized test</figcaption></figure></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="activation-and-churn-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Keep sign-up steps that show why the product fits</p><p>At MasterClass and Anthropic, questions decide what to recommend; at Mercury, added steps in a long form helped. He says the right extra steps raise conversion, gives no figures, and advises a test on your own flow.</p><blockquote>“cut friction when it doesn't add to the experience of helping a user understand why the product is for them”</blockquote><figcaption><b>Amol Avasare, Head of Growth, Anthropic</b> <a href="https://www.lennysnewsletter.com/p/anthropics-1b-to-19b-growth-run" target="_blank" rel="noopener">Lenny's Podcast, April 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Cancel-reason lists can be noise: ask an open question</p><p>This page names budget as the top stated reason; at SmartBear, the first item in the list led until the order was random. He advises "What made you cancel?", wording from Groove; most people still will not answer.</p><blockquote>“So then we randomized the list so everyone saw a different order of the list, and now all the items were picked equally”</blockquote><figcaption><b>Jason Cohen, founder of WP Engine and SmartBear</b> <a href="https://www.youtube.com/watch?v=8xLquwfx6p0" target="_blank" rel="noopener">Lenny's Podcast, January 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Six months later, recheck customers you saved from failed payments</p><p>This page covers failed payments; at Shopify, better alerts gave a large early gain, but little lasting gain in merchant sales. He thinks those merchants were less committed. One company: keep a comparison group without alerts.</p><blockquote>“You look back six, 12 months. There was really no long-term lift.”</blockquote><figcaption><b>Archie Abrams, VP Product and Head of Growth, Shopify</b> <a href="https://www.lennysnewsletter.com/p/shopifys-growth-archie-abrams" target="_blank" rel="noopener">Lenny's Podcast, November 2024</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="activation-and-churn-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../tracking-and-diagnosis/index.html"><span>No data on these steps:</span><b><span aria-hidden="true">→ </span>Tracking plans and metric drops.</b></a></li><li><a href="../no-ab-proof/index.html"><span>Too few users to test:</span><b><span aria-hidden="true">→ </span>Prove a change without A/B tests.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Grow, price and win”</p>
+    <ul class="fw-chips" role="list"><li><a href="../behavioral-economics/index.html">Behavioral economics for products</a></li><li><a href="../price-changes/index.html">Price rises, discounts and billing</a></li><li><a href="../rivals-and-deals/index.html">Rivals, win/loss and deals</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: growth</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/growth.md">pro/growth.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"core value": ["The main benefit people come for", "In a music app: hearing a song they like."], "core action": ["The main thing people do in the product", "In a chat app, sending a message; in a shop, buying something."], "activation rate": ["Share of sign-ups that reach the milestone", "1,000 people finish the sign-up and 400 of them reach the milestone: the activation rate is 40%."], "CURR": ["Current user retention rate", "1,000 current users today, 800 of them back tomorrow: CURR is 80%."], "simulate": ["Calculate a possible future", "In a spreadsheet, start with today's users, apply each return rate day by day, and read the DAU after three years."], "MRR": ["Monthly recurring revenue", "What all subscribers together pay per month: 200 customers at $50 make $10,000."], "NRR": ["Net revenue retention", "What the customers of a year ago pay now ÷ what they paid then. From $100 to $106 is 106%."], "GRR": ["Gross revenue retention", "Like NRR, but upgrades and price rises do not count. If $9 of every $100 is lost, GRR is 91%."], "control group": ["People who get no offer", "They show how many customers renew anyway. Without them, you would count those renewals as saved by the offer."], "health score": ["A rating of how safe a customer is", "Built from signals such as usage, complaints and late payments. Red means that this customer may leave."], "SEO": ["Search engine optimization", "Work on pages so that Google and other search engines show them near the top."], "user content": ["Text and photos that users add", "Example: restaurant reviews. A search engine can show each review page."], "platform": ["The company that owns the channel", "Google for search, Apple and Google for app stores, Meta for ads on Instagram."], "gross margin": ["Share of the price left after direct costs", "A customer pays $100 and costs $20 to serve: the gross margin is 80%."], "flatter": ["Make a number look better than it is", "If salaries are left out, winning a customer looks cheaper than it was."], "D30": ["Day-30 retention", "Share of new users who are active 30 days after sign-up. 8 of 100 is 8%."], "consumer transactional": ["Apps where people pay per purchase", "Example: food delivery. “Among buyers” counts only people who bought at least once."], "mid-market": ["Medium-size companies", "Bigger than a small shop, smaller than a global group."], "enterprise SaaS": ["Subscription software for very large companies", "Example: the payroll system of a bank."], "top quartile": ["The best fourth", "Read 98% (106%) like this: half of the companies reach 98%, the best fourth reaches 106% or more."], "upsell": ["Selling more to an existing customer", "Example: a customer moves from the $20 plan to the $50 plan."], "Download to paid": ["Share of downloads that become paid subscriptions", "Counted 35 days after the download. 10.7% is 107 of 1,000 downloads."], "convert": ["Here: turn into paid subscriptions", "42.5% means that 425 of 1,000 free trials ended in a paid subscription."], "randomized test": ["Chance decides who gets which version", "The groups are otherwise alike, so a clear difference in the result comes from the version."], "Vendor data": ["Numbers from a company that sells in this market", "They may favor its own product, so treat them as a hint."], "lapsed subscriptions": ["Subscriptions that have ended", "The customer canceled, or a payment failed and was never repaired. For 25%, the failed payment was the only cause."], "timed retries": ["Charging the same card again later", "The account may be empty today and full after payday, so the system picks a better day for the next try."], "uplift": ["Extra customers who stay because of the offer", "At 10 points, 10 of 100 customers renew only because of the offer. Near zero, it costs money and saves almost nobody."], "cancel sessions": ["Times that a customer started to cancel", "3M is three million. In each one, the customer may give a reason and see an offer, then leaves or stays."], "Best-in-class": ["The very best companies", "They are above every top quartile in this survey. At 120%, last year's customers pay a fifth more now."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -89,7 +89,7 @@
       "swap a rival's name in; if the statement still reads true, it isn't differentiated yet."));
     container.appendChild(trap);
 
-    var preset = el("button", "tl-preset tl-preset--light", "Try the book's numbers");
+    var preset = el("button", "tl-preset tl-preset--light", "Reset to the example");
     preset.type = "button";
     preset.addEventListener("click", function () {
       Object.keys(BOOK).forEach(function (k) { state[k] = BOOK[k]; });
