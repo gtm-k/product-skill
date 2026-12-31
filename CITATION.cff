@@ -10,7 +10,7 @@ abstract: >-
   assistants.
 type: software
 version: "5.0.0"
-date-released: "2026-12-26"
+date-released: "2026-12-31"
 license: CC-BY-SA-4.0
 repository-code: "https://github.com/gtm-k/product-skill"
 authors:
