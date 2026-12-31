@@ -357,7 +357,7 @@
     ]
   },
   "evc": {
-    "_formula": "evc = alt+diff-sw (can be negative); low = alt + 0.10*diff, high = min(alt + 0.25*diff, evc); capLow = ceil(low), capHigh = floor(high) in whole dollars, or in cents if no whole dollar fits; good = capLow; better = round(good*2.75); best = round(good*5). If no price fits (low > evc) there is no band and no tiers (SKILL.md §Pricing: cap at EVC).",
+    "_formula": "evc = alt+diff-sw (can be negative); low = alt + 0.10*diff, high = min(alt + 0.25*diff, evc); capLow = ceil(low), capHigh = floor(high) in whole dollars, or in cents if no whole dollar fits; better = capLow (the price to test); good = round(better/2.75); best = round(good*5), all in the unit of the band, or in cents if a whole-dollar good would be $0; over.x = the tier is above evc. If no price fits (low > evc) there is no band and no tiers (SKILL.md §Pricing: cap at EVC).",
     "parseInput": [
       {
         "in": "1200",
@@ -391,9 +391,10 @@
         "expect": {
           "evc": "$1,850",
           "capBand": "$1,290 – $1,425",
-          "good": "$1,290",
-          "better": "$3,548",
-          "best": "$6,450"
+          "good": "$469",
+          "better": "$1,290",
+          "best": "$2,345",
+          "over": { "best": true }
         }
       },
       {
@@ -406,9 +407,10 @@
         "expect": {
           "evc": "$1,000",
           "capBand": "$100 – $250",
-          "good": "$100",
-          "better": "$275",
-          "best": "$500"
+          "good": "$36",
+          "better": "$100",
+          "best": "$180",
+          "over": { "best": false }
         }
       },
       {
@@ -429,12 +431,12 @@
       {
         "name": "no whole dollar fits between $99.85 and $99.85: use cents, never a price below the alternative",
         "in": { "alt": 99.75, "diff": 1, "sw": 0.9 },
-        "expect": { "evc": "$99.85", "capBand": "$99.85 – $99.85", "good": "$99.85", "better": "$274.59", "best": "$499.25" }
+        "expect": { "evc": "$99.85", "capBand": "$99.85 – $99.85", "good": "$36.31", "better": "$99.85", "best": "$181.55", "over": { "best": true } }
       },
       {
         "name": "a price per call: band and tiers in cents, never a $0 tier",
         "in": { "alt": 0.1, "diff": 0.5, "sw": 0 },
-        "expect": { "evc": "$0.60", "capBand": "$0.15 – $0.22", "good": "$0.15", "better": "$0.41", "best": "$0.75" }
+        "expect": { "evc": "$0.60", "capBand": "$0.15 – $0.22", "good": "$0.05", "better": "$0.15", "best": "$0.25", "over": { "best": false } }
       },
       {
         "name": "band $10.003 – $10.0075: below the ceiling, but no cent fits",
@@ -454,7 +456,7 @@
       {
         "name": "the cap is rounded down: EVC 103.6 -> top of band 103, never 104",
         "in": { "alt": 100, "diff": 20, "sw": 16.4 },
-        "expect": { "evc": "$103.60", "capBand": "$102 – $103", "good": "$102", "better": "$281", "best": "$510" }
+        "expect": { "evc": "$103.60", "capBand": "$102 – $103", "good": "$37", "better": "$102", "best": "$185", "over": { "best": true } }
       },
       {
         "name": "EVC between the 10% and 25% edges -> band is capped at EVC",
@@ -466,13 +468,14 @@
         "expect": {
           "evc": "$1,200",
           "capBand": "$1,100 – $1,200",
-          "good": "$1,100",
-          "better": "$3,025",
-          "best": "$5,500"
+          "good": "$400",
+          "better": "$1,100",
+          "best": "$2,000",
+          "over": { "best": true }
         }
       },
       {
-        "name": "rounding inward: 1.5 -> 2 and 3.75 -> 3; 2*2.75 = 5.5 -> 6 (half-up)",
+        "name": "rounding inward: 1.5 -> 2 and 3.75 -> 3; 2/2.75 = 0.73 -> 1 (half-up)",
         "in": {
           "alt": 0,
           "diff": 15,
@@ -481,10 +484,21 @@
         "expect": {
           "evc": "$15",
           "capBand": "$2 – $3",
-          "good": "$2",
-          "better": "$6",
-          "best": "$10"
+          "good": "$1",
+          "better": "$2",
+          "best": "$5",
+          "over": { "best": false }
         }
+      },
+      {
+        "name": "a whole-dollar Good would be $0: the tiers use cents",
+        "in": { "alt": 0, "diff": 4, "sw": 0 },
+        "expect": { "evc": "$4", "capBand": "$1 – $1", "good": "$0.36", "better": "$1", "best": "$1.80", "over": { "best": false } }
+      },
+      {
+        "name": "a zero price has zero tiers",
+        "in": { "alt": 0, "diff": 0, "sw": 0 },
+        "expect": { "evc": "$0", "capBand": "$0 – $0", "good": "$0", "better": "$0", "best": "$0" }
       }
     ]
   },

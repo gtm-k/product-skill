@@ -47,7 +47,7 @@
       else if (r.cod === 0) { verdict = "no cost of delay"; color = "rgba(240,235,224,.5)"; }
       else if (rank === 1) { verdict = "#1 · sequence first"; color = "#7fd8b8"; }
       else if (rank === 2) { verdict = "#2 · next"; color = "#7fd8b8"; }
-      else if (rank === 3) { verdict = "#3"; color = "#a78bfa"; }
+      else if (rank === 3) { verdict = "#3 · then"; color = "#a78bfa"; }
       else { verdict = "#" + rank + " · defer"; color = "rgba(240,235,224,.5)"; }
       return { idx: i, name: r.name, ubv: r.ubv, tc: r.tc, rroe: r.rroe, dur: r.dur,
                cod: r.cod, wsjf: r.wsjf, wsjfDisp: r.wsjf === null ? "—" : r.wsjf === 0 && r.cod > 0 ? "<0.01" : String(r.wsjf),
@@ -85,8 +85,8 @@
     container.appendChild(head);
     var note = el("p", "tl-panel__note");
     note.appendChild(document.createTextNode(
-      "Cost of Delay = User-Business Value + Time-Criticality + Risk-Reduction/Opportunity-Enablement. WSJF = Cost of Delay ÷ duration. Edit the numbers — the sequence updates live."));
-    note.appendChild(el("span", "tl-illus", "illustrative backlog"));
+      "Cost of Delay (CoD) = User-Business Value (UBV) + Time-Criticality + Risk-Reduction/Opportunity-Enablement (RR/OE). WSJF = Cost of Delay ÷ duration. Type your own names and numbers."));
+    note.appendChild(el("span", "tl-illus", "illustrative example"));
     container.appendChild(note);
 
     var scroll = el("div", "tl-scroll");
@@ -98,9 +98,15 @@
     table.appendChild(headr);
 
     var cells = [];
-    rows.forEach(function (r) {
+    rows.forEach(function (r, idx) {
       var row = el("div", "tl-tbl__row");
-      row.appendChild(el("span", "tl-tbl__name", r.name));
+      var nameIn = document.createElement("input");
+      nameIn.type = "text";
+      nameIn.className = "tl-input tl-input--name";
+      nameIn.value = r.name;
+      nameIn.setAttribute("aria-label", "Name of row " + (idx + 1));
+      nameIn.addEventListener("input", function () { r.name = nameIn.value; render(); });
+      row.appendChild(nameIn);
       FIELDS.forEach(function (f) {
         var input = document.createElement("input");
         input.type = "number";
@@ -109,9 +115,12 @@
         input.step = "1";
         input.min = "0";
         input.setAttribute("inputmode", "decimal");
-        input.setAttribute("aria-label", labelFor(f) + " for " + r.name);
+        input.setAttribute("aria-label", labelFor(f) + " for row " + (idx + 1));
         input.addEventListener("input", function () { r[f] = clampNum(input.value); render(); });
-        row.appendChild(input);
+        var cell = el("label", "tl-num");
+        cell.appendChild(el("span", "tl-num__l", f === "ubv" ? "UBV" : f === "tc" ? "Time-crit" : f === "rroe" ? "RR/OE" : "Duration"));
+        cell.appendChild(input);
+        row.appendChild(cell);
       });
       var cod = el("span", "tl-tbl__out");
       var wsjf = el("span", "tl-tbl__out tl-tbl__out--accent");
@@ -139,13 +148,14 @@
     ]);
     container.appendChild(trap);
 
-    var preset = el("button", "tl-preset", "Try the worked backlog");
+    var preset = el("button", "tl-preset", "Reset to the example");
     preset.type = "button";
     preset.addEventListener("click", function () {
-      rows.forEach(function (r, idx) { var b = BOOK[idx]; r.ubv = b.ubv; r.tc = b.tc; r.rroe = b.rroe; r.dur = b.dur; });
+      rows.forEach(function (r, idx) { var b = BOOK[idx]; r.name = b.name; r.ubv = b.ubv; r.tc = b.tc; r.rroe = b.rroe; r.dur = b.dur; });
       var rowEls = container.querySelectorAll(".tl-tbl__row:not(.tl-tbl__row--head)");
       Array.prototype.forEach.call(rowEls, function (rowEl, idx) {
-        var ins = rowEl.querySelectorAll("input");
+        rowEl.querySelector(".tl-input--name").value = rows[idx].name;
+        var ins = rowEl.querySelectorAll('input[type="number"]');
         FIELDS.forEach(function (f, fi) { ins[fi].value = String(rows[idx][f]); });
       });
       render();
@@ -160,7 +170,7 @@
         cells[idx].wsjf.textContent = o.wsjfDisp;
         cells[idx].verdict.textContent = o.verdict;
         cells[idx].verdict.style.color = o.color;
-        if (o.rank === 1 && o.cod > 0) first.push(o.name);
+        if (o.rank === 1 && o.cod > 0) first.push(o.name || "row " + (idx + 1));
       });
       live.textContent = !first.length ? "" : (first.length > 1 ? "Tied for first: " : "Sequence first: ") + first.join(", ");
     }

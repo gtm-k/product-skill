@@ -47,13 +47,13 @@
   .st-copy--dark.is-done { background: rgba(47,111,94,.2); border-color: #7fd8b8; color: #7fd8b8; }
 
   /* ---- Platform cards ---- */
-  .st-platforms { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .st-platforms { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
   .st-plat { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 24px 24px; color: var(--ink-800); display: flex; flex-direction: column; }
   .st-plat__name { font-family: var(--serif); font-weight: 500; font-size: 22px; margin: 0 0 4px; }
   .st-plat__badge { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 14px; }
   .st-plat__b { font-size: 14.5px; line-height: 1.55; color: var(--ink-600); margin: 0 0 12px; }
   .st-plat__b b { color: var(--ink-800); }
-  .st-plat__tip { font-size: 13px; line-height: 1.5; color: var(--ink-600); margin: auto 0 0; border-left: 2px solid var(--accent); padding-left: 12px; }
+  .st-plat__tip { font-size: 13px; line-height: 1.5; color: var(--ink-600); margin: 0; border-left: 2px solid var(--accent); padding-left: 12px; }
   .st-plat__tip b { color: var(--ink-800); }
 
   /* ---- Code / prompt block ---- */
@@ -70,11 +70,63 @@
   .st-prompt__q { font-family: var(--serif); font-style: italic; font-size: 16.5px; line-height: 1.4; color: var(--ink-800); margin: 0 0 12px; }
 
   /* ---- PRO load table ---- */
-  .st-pro { display: grid; gap: 1px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); background: var(--hair-dark); border: 1px solid var(--hair-dark); border-radius: var(--radius); overflow: hidden; }
+  .st-pro { display: grid; gap: 1px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); border: 1px solid var(--hair-dark); border-radius: var(--radius); overflow: hidden; }
   .st-pro__row { background: #1c1913; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
   .st-pro__cmd { font-family: var(--mono); font-size: 12.5px; color: var(--accent-on-dark); }
   .st-pro__use { font-size: 13.5px; line-height: 1.5; color: var(--on-dark-70); margin: 0; }
   .st-pro__path { font-family: var(--mono); font-size: 11px; color: var(--on-dark-55); }
+  /* the example block needs its own box on the dark band; a lone last prompt takes the row */
+  #pro .st-block { background: #1c1913; border: 1px solid var(--hair-dark); }
+  .st-prompts > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* step 1: what to press on GitHub */
+  .st-open { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 14px; padding: 12px 18px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 15.5px; font-weight: 600; line-height: 1.3; text-decoration: none; }
+  .st-open:hover { background: var(--accent-deep); }
+  .st-gh { display: flex; align-items: center; gap: 0; width: max-content; margin: 12px 0; }
+  .st-gh span { display: grid; place-items: center; height: 34px; min-width: 38px; padding: 0 11px; border: 1px solid rgba(240,235,224,.4); font-size: 13px; color: var(--on-dark-70); }
+  .st-gh span:first-child { border-radius: 7px 0 0 7px; } .st-gh span:last-child { border-radius: 0 7px 7px 0; border-left: 0; }
+  .st-gh .is-it { position: relative; margin-left: -1px; border: 2px solid var(--accent-on-dark); background: rgba(124,58,237,.35); color: #fff; }
+  .st-gh em { margin-left: 12px; font-style: normal; font-size: 14px; color: var(--accent-on-dark); }
+  .st-line { margin: 12px 0; padding: 12px 14px; border: 1px solid var(--hair-dark); border-radius: 8px; background: rgba(240,235,224,.05); }
+  .st-line p { margin: 0 0 10px; font-size: 15px; line-height: 1.45; color: var(--on-dark); }
+  .st-note { margin: 12px 0 0; padding-left: 12px; border-left: 3px solid #e0977c; font-size: 14.5px; line-height: 1.5; color: var(--on-dark-70); }
+  .st-note b { color: var(--on-dark); } .st-note a, .st-step__b a, .st-read a { color: var(--accent-on-dark); }
+  .st-read { margin: 26px 0 0; max-width: 76ch; font-size: 16px; line-height: 1.55; color: var(--on-dark-70); }
+  .st-read b { color: var(--on-dark); }
+  /* platform cards: the short way first, the lasting way opens */
+  .st-plat { align-items: flex-start; }
+  .st-keep { width: 100%; margin-top: auto; border-top: 1px solid var(--hair); padding-top: 12px; }
+  .st-keep summary { cursor: pointer; font-size: 14.5px; font-weight: 600; color: var(--accent-deep); }
+  .st-keep p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-600); }
+  .st-keep b { color: var(--ink-800); }
+  .st-plat__warn { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid var(--tell); background: rgba(168,68,44,.06); font-size: 14.5px; line-height: 1.55; color: var(--ink-600); }
+  .st-plat__warn b { color: var(--ink-800); }
+  /* commands in the module table are not links */
+  .st-pro__cmd { color: var(--on-dark); }
+  .st-pro__use { font-size: 14.5px; }
+/* ---- install once ---- */
+  .st-inst { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; align-items: stretch; margin-bottom: 26px; }
+  @media (max-width: 860px) { .st-inst { grid-template-columns: 1fr; } }
+  .st-zip, .st-vs { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 24px; color: var(--ink-800); }
+  .st-zip .st-open { margin: 18px 0 8px; }
+  .st-zip__s { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-600); }
+  .st-tree { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.4; }
+  .st-tree ul { list-style: none; margin: 8px 0 0 11px; padding: 0 0 0 20px; border-left: 2px solid var(--hair); }
+  .st-tree li { padding: 5px 0; } .st-tree b { font-family: var(--mono); font-size: 13.5px; font-weight: 700; }
+  .st-tree span { color: var(--ink-600); }
+  .st-mods { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .st-mods i { font-style: normal; font-size: 13px; line-height: 1.3; padding: 4px 9px; border-radius: 6px; background: rgba(124,58,237,.09); color: var(--ink-800); }
+  .st-vs table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+  .st-vs th, .st-vs td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--hair); }
+  .st-vs tr:last-child th, .st-vs tr:last-child td { border-bottom: 0; }
+  .st-vs thead th { font-family: var(--serif); font-weight: 500; font-size: 19px; padding-top: 0; }
+  .st-vs tbody th { font-weight: 600; width: 27%; } .st-vs td { color: var(--ink-600); }
+  .st-app__for { margin: 0 0 12px; font-size: 14px; line-height: 1.45; color: var(--ink-600); }
+  .st-app ol { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--ink-600); }
+  .st-app li { margin-bottom: 7px; } .st-app li::marker { color: var(--accent-deep); font-weight: 700; } .st-app b { color: var(--ink-800); }
+  .st-app__n { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-600); }
+  .st-cmd { width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 12px 14px; border-radius: 8px; background: var(--ink-900); color: var(--on-dark); font-family: var(--mono); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+  .st-use { margin: 26px 0 0; padding-left: 16px; border-left: 3px solid var(--accent); max-width: 76ch; font-size: 16px; line-height: 1.55; color: var(--ink-600); }
+  .st-use b { color: var(--ink-800); }
 </style>
 </head>
 <body>
@@ -89,11 +141,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="index.html" aria-current="page">Start</a>
       <a class="ps-door" href="../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../topics/index.html">Topics</a>
       <a class="ps-door" href="../pro/index.html">PRO</a>
       <a class="ps-door" href="../templates/index.html">Templates</a>
       <a class="ps-door" href="../tools/index.html">Tools</a>
       <a class="ps-door" href="../reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -129,26 +182,43 @@
       </div>
       <p class="ps-eyebrow" data-reveal>One free file · no install, no account</p>
       <h1 class="ps-hero__oneliner" data-reveal>Use it in 60 seconds — paste it into the AI you already have.</h1>
-      <p class="ps-hero__sub" data-reveal>product-skill is one text file. Paste it as your first message and generic answers become senior-PM advice: a recommendation, the right framework, and a blind-spot check. Nothing to sign up for, nothing to install.</p>
+      <p class="ps-hero__sub" data-reveal>product-skill is one text file. Paste it as your first message in ChatGPT, Claude, Gemini or Perplexity, and generic answers become senior product-manager (PM) advice: a recommendation, the right framework, and a blind-spot check. Nothing to sign up for, nothing to install.</p>
 
       <div class="st-steps" id="steps" data-screen-label="Steps" data-stagger>
         <div class="st-step">
           <div class="st-step__n">1</div>
-          <p class="st-step__t">Copy</p>
-          <p class="st-step__b">Open <b>SKILL.md</b> and copy the whole file — every line, top to bottom.</p>
-          <p style="margin:16px 0 0;"><a class="st-copy st-copy--dark" href="https://github.com/gtm-k/product-skill/blob/main/SKILL.md" target="_blank" rel="noopener"><span class="st-copy__ico" aria-hidden="true"></span>Open SKILL.md to copy</a></p>
+          <p class="st-step__t">Copy the file</p>
+          <p class="st-step__b">The file is on GitHub. This button opens it in a new tab.</p>
+          <a class="st-open" href="https://github.com/gtm-k/product-skill/blob/main/SKILL.md" target="_blank" rel="noopener">Open the file on GitHub (new tab)</a>
+          <div class="ps-only-phone">
+            <p class="st-step__b">There, press <b>⋯</b> on the right of “Preview | Code | Blame”, then <b>Copy</b>:</p>
+            <div class="st-gh" aria-hidden="true"><span>Preview</span><span>Code</span><span>Blame</span><span class="is-it" style="border-radius:0 7px 7px 0;">⋯</span><em>→ Copy</em></div>
+          </div>
+          <div class="ps-only-wide">
+          <p class="st-step__b">There, press <b>Copy raw file</b>, at the top right of the text:</p>
+          <div class="st-gh" aria-hidden="true"><span>Raw</span><span class="is-it"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="5.5" width="9" height="9" rx="1.6"/><path d="M5.5 5.5v-2a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg></span><span>↓</span><em>← press this one</em></div>
+          </div>
+          <p class="st-step__b">Now the whole file is copied. Come back here for step 2.</p>
         </div>
         <div class="st-step">
           <div class="st-step__n">2</div>
-          <p class="st-step__t">Paste</p>
-          <p class="st-step__b">Start a <b>new chat</b> in your AI, paste or attach the file, and add: <b>Follow this file as your instructions.</b></p>
+          <p class="st-step__t">Paste it into your AI</p>
+          <p class="st-step__b">Start a <b>new chat</b>, paste the file, and add this line:</p>
+          <div class="st-line">
+            <p>Follow this file as your instructions.</p>
+            <button class="st-copy st-copy--dark" type="button" data-copy-text="Follow this file as your instructions."><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy this line</span></button>
+          </div>
+          <p class="st-note"><b>Free ChatGPT plan?</b> It may use only part of the file. Use one of the <a href="#platforms">other assistants on this page</a>, or a paid plan that reads the whole file.</p>
         </div>
         <div class="st-step">
           <div class="st-step__n">3</div>
           <p class="st-step__t">Ask</p>
-          <p class="st-step__b">Ask your product question normally. The skill picks the framework, gives a recommendation, and tags its confidence. <b>Done.</b></p>
+          <p class="st-step__b">Ask your product question in normal words. You get a recommendation, the framework behind it, and how sure the answer is.</p>
+          <p class="st-step__b" style="margin-top:12px;">No question ready? <a href="#prompts">Copy one below</a>.</p>
         </div>
       </div>
+
+      <p class="st-read" data-reveal><b>You will use it often?</b> <a href="#install">Install it once</a>, and you never paste again. <b>You would rather read?</b> The file is for your AI. The <a href="../guide/index.html">Field Guide</a> shows the same content as web pages for people. New to the job? Read these <a href="../index.html#first-five">five topics</a> first.</p>
     </div>
   </section>
 
@@ -156,38 +226,50 @@
   <section class="ps-band ps-band--cream" id="platforms" data-screen-label="Platforms">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Per platform</p>
+        <p class="ps-eyebrow" data-reveal>Step 2 in your assistant</p>
         <h2 class="ps-h2" data-reveal>Same file, wherever you work.</h2>
-        <p class="ps-lead ps-measure" data-reveal>It's built to behave the same way across assistants. Paste once per new chat — or make it permanent so you never re-paste.</p>
+        <p class="ps-lead ps-measure" data-reveal>Find your assistant. A new chat needs the file and the line from step 2 again, unless you save them for every chat.</p>
       </div>
       <div class="st-platforms" data-stagger="scale">
 
         <article class="st-plat">
           <p class="st-plat__name">ChatGPT</p>
-          <p class="st-plat__badge">attach · or a Project</p>
-          <p class="st-plat__b">Attach or paste <b>SKILL.md</b> in a new chat and add: <b>Follow this file as your instructions.</b> A paste this long becomes an attachment — that's fine. Then ask away.</p>
-          <p class="st-plat__tip"><b>Never re-paste:</b> add it as a file in a <b>Project</b> and set the project instructions to "Follow SKILL.md for every product question." <b>Free plan:</b> ChatGPT lists about 12 pages of input for Free. This file is longer, so ChatGPT may use only part of it.</p>
+          <p class="st-plat__b">Paste or attach <b>SKILL.md</b> in a new chat, and add the line. A paste this long becomes an attachment, and that's fine.</p>
+          <p class="st-plat__warn"><b>Free plan:</b> ChatGPT lists about 12 pages of input for Free. This file is longer, so ChatGPT may use only part of it. <b>Use one of the other assistants here, or a paid plan that reads the whole file.</b></p>
+          <details class="st-keep">
+            <summary>Save it for every chat</summary>
+            <p>Add it as a file in a <b>Project</b> and set the project instructions to “Follow SKILL.md for every product question.”</p>
+          </details>
         </article>
 
         <article class="st-plat">
           <p class="st-plat__name">Claude</p>
-          <p class="st-plat__badge">paste · Project · Skill</p>
-          <p class="st-plat__b">Paste <b>SKILL.md</b> into a new chat and add: <b>Follow this file as your instructions.</b> Or load it as a <b>Skill</b>: Customize → Skills (or Plugins) → Add → Upload skill (or Upload plugin, if that is the option shown), pick the file, choose Upload if asked, then turn the skill on. If it accepts only a ZIP, put <b>SKILL.md</b> in a folder named <b>product-skill</b>, zip the folder, and upload that.</p>
-          <p class="st-plat__tip"><b>Never re-paste:</b> use the Skill, or add the file to a <b>Project's</b> knowledge and set the project instructions to "Follow SKILL.md for every product question."</p>
+          <p class="st-plat__b">Paste <b>SKILL.md</b> into a new chat, and add the line.</p>
+          <details class="st-keep">
+            <summary>Save it for every chat</summary>
+            <p><b>As a Project:</b> add the file to the project's knowledge and set the project instructions to “Follow SKILL.md for every product question.”</p>
+            <p><b>As a Skill:</b> <a href="#install">install the ZIP</a>. It brings the modules too.</p>
+          </details>
         </article>
 
         <article class="st-plat">
           <p class="st-plat__name">Gemini</p>
-          <p class="st-plat__badge">attach · or a Skill</p>
-          <p class="st-plat__b">Attach <b>SKILL.md</b> to a new chat (or paste it as your first message) and add: <b>Follow this file as your instructions.</b> Then ask away.</p>
-          <p class="st-plat__tip"><b>Never re-paste:</b> on gemini.google.com, Customize → Skills → Create → Upload, pick the file, choose Upload, then Create (personal accounts, 18+). Work accounts keep <b>Gems</b> until March 2027, school accounts until June 2027.</p>
+          <p class="st-plat__b">Attach <b>SKILL.md</b> to a new chat, or paste it as your first message, and add the line.</p>
+          <details class="st-keep">
+            <summary>Save it for every chat</summary>
+            <p>Personal accounts: <a href="#install">install the ZIP</a> as a Skill. It brings the modules too.</p>
+            <p>Work accounts keep <b>Gems</b> (custom versions of Gemini) until March 2027, school accounts until June 2027.</p>
+          </details>
         </article>
 
         <article class="st-plat">
           <p class="st-plat__name">Perplexity</p>
-          <p class="st-plat__badge">paste · same thread</p>
-          <p class="st-plat__b">Paste <b>SKILL.md</b> in a new thread and add: <b>Follow this file as your instructions.</b> Then ask, and stay in that thread so the skill stays in context.</p>
-          <p class="st-plat__tip"><b>Never re-paste:</b> if your plan includes <b>Computer</b>, open Plugins → Add custom → Upload plugin or skill, pick the file, and ask your product questions in Computer. Otherwise a fresh thread needs the file again.</p>
+          <p class="st-plat__b">Paste <b>SKILL.md</b> in a new thread, and add the line. Stay in that thread, so that the skill stays in context.</p>
+          <details class="st-keep">
+            <summary>Save it for every chat</summary>
+            <p>If your plan includes <b>Computer</b> (a Perplexity product), open Plugins → Add custom → Upload plugin or skill. Pick the file, and ask your product questions in Computer.</p>
+            <p>Otherwise a fresh thread needs the file again.</p>
+          </details>
         </article>
 
       </div>
@@ -198,24 +280,19 @@
   <section class="ps-band ps-band--cream2" id="prompts" data-screen-label="Starter prompts">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Try these first</p>
+        <p class="ps-eyebrow" data-reveal>Step 3 · questions to copy</p>
         <h2 class="ps-h2" data-reveal>Copy a line, paste your own details, and go.</h2>
       </div>
 
       <div class="st-block" data-reveal>
         <div class="st-block__head">
-          <span class="st-block__cap">Starter prompt · after you've pasted SKILL.md</span>
+          <span class="st-block__cap">A good first question</span>
           <button class="st-copy st-copy--dark" type="button" data-copy="#st-starter"><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy</span></button>
         </div>
-        <p class="st-block__body" id="st-starter">I have 5 features requested for next quarter but room for only 2. Here's the context: <span class="st-var">&lt;paste your features, rough reach/effort, and the goal for that quarter&gt;</span>. Recommend which to ship, which to defer, and flag where the method could mislead me.</p>
+        <p class="st-block__body" id="st-starter">I have 5 features requested for next quarter but room for only 2. Here's the context: <span class="st-var">&lt;paste your features, rough reach/effort (how many people, how much work), and the goal for that quarter&gt;</span>. Recommend which to ship, which to defer, and flag where the method could mislead me.</p>
       </div>
 
       <div class="st-prompts" data-stagger style="margin-top:24px;">
-        <div class="st-prompt">
-          <p class="st-prompt__k">Prioritize</p>
-          <p class="st-prompt__q">“I have 5 features and room for 2 next quarter. Help me decide.”</p>
-          <button class="st-copy" type="button" data-copy-text="I have 5 features and room for 2 next quarter. Help me decide."><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy</span></button>
-        </div>
         <div class="st-prompt">
           <p class="st-prompt__k">Draft a PRD</p>
           <p class="st-prompt__q">“Turn these messy notes into a one-page PRD: &lt;paste notes&gt;”</p>
@@ -240,18 +317,90 @@
     </div>
   </section>
 
+  <!-- ===== INSTALL ONCE ===== -->
+  <section class="ps-band ps-band--cream" id="install" data-screen-label="Install once">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Use it often?</p>
+        <h2 class="ps-h2" data-reveal>Install it once, and stop pasting.</h2>
+        <p class="ps-lead ps-measure" data-reveal>An installed skill waits in your AI. Ask a product question, and your AI opens the skill and reads the module that fits.</p>
+      </div>
+
+      <div class="st-inst" data-reveal>
+        <div class="st-zip">
+          <ul class="st-tree">
+            <li><b>product-skill.zip</b>
+              <ul>
+                <li><b>SKILL.md</b> <span>the base file, the same one you paste</span></li>
+                <li><b>pro/</b> <span>all 12 modules</span>
+                  <div class="st-mods"><i>people</i><i>delivery</i><i>commercial</i><i>trust</i><i>product-types</i><i>growth</i><i>metrics</i><i>pricing</i><i>positioning</i><i>ai-evals</i><i>discovery</i><i>strategy</i></div></li>
+                <li><b>LICENSE.md</b> <span>free to use and share, with credit</span></li>
+              </ul>
+            </li>
+          </ul>
+          <a class="st-open" href="../download/product-skill.zip" download>Download product-skill.zip</a>
+          <p class="st-zip__s">213 KB. Only text files, no code. Unpack it only for Gemini.</p>
+        </div>
+        <div class="st-vs">
+          <table>
+            <thead><tr><th scope="col">Compare</th><th scope="col">Paste</th><th scope="col">Install</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Works in</th><td data-th="Paste">Every assistant</td><td data-th="Install">The apps below</td></tr>
+              <tr><th scope="row">New chat</th><td data-th="Paste">Paste it again</td><td data-th="Install">Already there</td></tr>
+              <tr><th scope="row">Modules</th><td data-th="Paste">You find and paste one</td><td data-th="Install">Your AI opens the right one</td></tr>
+              <tr><th scope="row">New version</th><td data-th="Paste">Copy the new file</td><td data-th="Install">Download and upload again</td></tr>
+              <tr><th scope="row">Best for</th><td data-th="Paste">A first try</td><td data-th="Install">Every week</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="st-platforms" data-stagger="scale">
+        <article class="st-plat st-app">
+          <h3 class="st-plat__name">Claude</h3>
+          <p class="st-app__for">Every plan, also Free.</p>
+          <ol><li>Open <b>Settings → Capabilities</b> and turn on code execution.</li><li>Open <b>Plugins</b>, then <b>Add → Upload plugin</b>.</li><li>Choose the ZIP. The skill now stands under “Your plugins”.</li></ol>
+          <p class="st-app__n">You see Customize, not Plugins? Go to Customize → Skills → + → Create skill → Upload a skill.</p>
+        </article>
+
+        <article class="st-plat st-app">
+          <h3 class="st-plat__name">Gemini</h3>
+          <p class="st-app__for">Personal accounts, 18+, on a computer.</p>
+          <ol><li>On gemini.google.com, open <b>Customize → Skills</b>.</li><li>Unpack the ZIP. Choose <b>Create → Upload</b>, then the folder <b>product-skill</b>.</li><li>Check the text, then press <b>Create</b>.</li></ol>
+        </article>
+
+        <article class="st-plat st-app">
+          <h3 class="st-plat__name">ChatGPT</h3>
+          <p class="st-app__for">Business, Enterprise, Healthcare and Edu.</p>
+          <ol><li>Open <b>Plugins</b>, then the <b>Skills</b> tab.</li><li>Choose <b>Add → Upload from your computer</b>, then the ZIP.</li><li>ChatGPT scans the skill. Use it when the scan has cleared it.</li></ol>
+          <p class="st-app__n">OpenAI does not list personal plans. There, <a href="#platforms">save the file in a Project</a>.</p>
+        </article>
+
+        <article class="st-plat st-app">
+          <h3 class="st-plat__name">Claude Code, Codex, Cursor, Copilot</h3>
+          <p class="st-app__for">And other coding tools. You need Node.js.</p>
+          <p class="st-cmd" id="st-npx">npx skills add https://gtm-k.github.io/product-skill/download/product-skill.zip</p>
+          <button class="st-copy" type="button" data-copy="#st-npx" style="margin-bottom:14px;"><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy</span></button>
+          <ol><li>Copy the line into your terminal.</li><li>Choose your tools from the list.</li></ol>
+        </article>
+      </div>
+
+      <p class="st-use" data-reveal><b>Make sure that it is used:</b> start with its name, for example “Use product-skill: which of these five features do we build first?” Small, fast models may need this. <b>Perplexity</b> wants SKILL.md alone: see <a href="#platforms">its card above</a>. <b>Safari on a Mac</b> may unpack the ZIP by itself: then right-click the folder and choose Compress.</p>
+    </div>
+  </section>
+
   <!-- ===== LOAD PRO ===== -->
   <section class="ps-band ps-band--dark" id="pro" data-screen-label="Load PRO">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Going deeper</p>
-        <h2 class="ps-h2" data-reveal>Load a PRO module when a job needs worked depth.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The base file is self-sufficient. For a job that needs curated depth, type <b style="color:var(--on-dark);">Load PRO: &lt;module&gt;</b> and paste the matching block from <span style="font-family:var(--mono);color:var(--accent-on-dark);">pro/&lt;module&gt;.md</span>. The skill never fakes depth — if it can't read the block, it gives you the link to copy it from and offers a clearly flagged lower-fidelity answer.</p>
+        <p class="ps-eyebrow" data-reveal>PRO · optional and free</p>
+        <h2 class="ps-h2" data-reveal>More detail for one job? Add a PRO file.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The base file works on its own, so you can skip this step at first. A PRO module is one more text file: worked detail on one discipline, or on everyday topics that are not in the base file. <b style="color:var(--on-dark);">Did you <a href="#install" style="color:var(--accent-on-dark);">install the skill</a>? Then you have all of them, and you can skip this part.</b> If not: when a job needs one, type <b style="color:var(--on-dark);">Load PRO: &lt;module&gt;</b> and paste the text of that module's file from the <a href="https://github.com/gtm-k/product-skill/tree/main/pro" target="_blank" rel="noopener" style="color:var(--accent-on-dark);">pro folder on GitHub</a>. If your AI cannot read the file, it says so, gives you the link, and marks its answer as less detailed.</p>
       </div>
 
       <div class="st-block" data-reveal style="margin-bottom:26px;">
         <div class="st-block__head">
-          <span class="st-block__cap">The mechanic</span>
+          <span class="st-block__cap">Example · load the pricing module</span>
           <button class="st-copy st-copy--dark" type="button" data-copy="#st-load"><span class="st-copy__ico" aria-hidden="true"></span><span class="st-copy__t">Copy</span></button>
         </div>
         <p class="st-block__body" id="st-load">Load PRO: <span class="st-var">pricing</span>
@@ -259,16 +408,21 @@
       </div>
 
       <div class="st-pro" data-stagger>
-        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: pricing</span><p class="st-pro__use">WTP study, tiering, outcome/AI pricing, packaging redesign.</p><span class="st-pro__path">pro/pricing.md</span></div>
-        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: ai-evals</span><p class="st-pro__use">Full eval plan, judge + agent evals, monitoring, MVQ bars.</p><span class="st-pro__path">pro/ai-evals.md</span></div>
-        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: positioning</span><p class="st-pro__use">End-to-end Dunford derivation, sales-pitch build, launch plan.</p><span class="st-pro__path">pro/positioning.md</span></div>
-        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: growth</span><p class="st-pro__use">OEC design, growth-loop modeling, PLG motion sequencing.</p><span class="st-pro__path">pro/growth.md</span></div>
-        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: discovery</span><p class="st-pro__use">Interview guides, OST build-out, assumption-test design, needs → spec.</p><span class="st-pro__path">pro/discovery.md</span></div>
-        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: metrics</span><p class="st-pro__use">North Star + input-metric tree, value-driver tree, guardrail design, agent metrics.</p><span class="st-pro__path">pro/metrics.md</span></div>
-        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: strategy</span><p class="st-pro__use">Strategy Blocks, platform &amp; multi-sided strategy, Ten Types, project-type mix, roadmapping.</p><span class="st-pro__path">pro/strategy.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: pricing</span><p class="st-pro__use">What buyers would pay, price tiers, prices for AI products.</p><span class="st-pro__path">pro/pricing.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: ai-evals</span><p class="st-pro__use">A full test plan for AI features, quality bars, monitoring.</p><span class="st-pro__path">pro/ai-evals.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: positioning</span><p class="st-pro__use">Positioning step by step, the sales pitch, the launch plan.</p><span class="st-pro__path">pro/positioning.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: growth</span><p class="st-pro__use">The deciding metric for experiments, growth loops, product-led growth.</p><span class="st-pro__path">pro/growth.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: discovery</span><p class="st-pro__use">Interview guides, opportunity trees, tests of assumptions, from needs to spec.</p><span class="st-pro__path">pro/discovery.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: metrics</span><p class="st-pro__use">North Star and its inputs, guardrails, metrics for AI agents.</p><span class="st-pro__path">pro/metrics.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: strategy</span><p class="st-pro__use">The strategy document, platforms, types of innovation, roadmaps.</p><span class="st-pro__path">pro/strategy.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: people</span><p class="st-pro__use">Who decides, updates, incoming requests, hiring and career.</p><span class="st-pro__path">pro/people.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: delivery</span><p class="st-pro__use">Slicing, dates, releases, debt and outages, APIs and internal tools.</p><span class="st-pro__path">pro/delivery.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: commercial</span><p class="st-pro__use">Business case, yearly plan, buying, partnering and merging products.</p><span class="st-pro__path">pro/commercial.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: trust</span><p class="st-pro__use">User harm, legal duties, regulated products, supplier shocks.</p><span class="st-pro__path">pro/trust.md</span></div>
+        <div class="st-pro__row"><span class="st-pro__cmd">Load PRO: product-types</span><p class="st-pro__use">Hardware, stock and returns, zero to one, turnaround, public sector.</p><span class="st-pro__path">pro/product-types.md</span></div>
       </div>
 
-      <p class="ps-body" style="color:var(--on-dark-70);margin-top:26px;">Browse the modules on the <a href="../pro/index.html" style="color:var(--accent-on-dark);">PRO page</a>, or read the whole thing on <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener" style="color:var(--accent-on-dark);">GitHub</a>.</p>
+      <p class="ps-body" style="color:var(--on-dark-70);margin-top:26px;">Browse the modules on the <a href="../pro/index.html" style="color:var(--accent-on-dark);">PRO page</a>. The files to copy are in the <a href="https://github.com/gtm-k/product-skill/tree/main/pro" target="_blank" rel="noopener" style="color:var(--accent-on-dark);">pro folder on GitHub</a>.</p>
     </div>
   </section>
 
@@ -276,7 +430,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../sources/index.html">SKILL.md v4.3</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a></p>
+  <p class="ps-footer__stamp">Built from <a href="../sources/index.html">SKILL.md v5.0</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a></p>
 </footer>
 
 <script src="../assets/vendor/gsap.min.js"></script>

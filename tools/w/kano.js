@@ -86,8 +86,8 @@
     container.appendChild(head);
     var note = el("p", "tl-panel__note");
     note.appendChild(document.createTextNode(
-      "For each feature, answer the paired question — how you'd feel if it IS present, and if it is NOT. The standard Kano table reads the category off the pair."));
-    note.appendChild(el("span", "tl-illus", "illustrative features"));
+      "For each feature, enter how customers feel if it IS present, and if it is NOT. The standard Kano table gives the category. Type your own names."));
+    note.appendChild(el("span", "tl-illus", "illustrative example"));
     container.appendChild(note);
 
     var scroll = el("div", "tl-scroll");
@@ -99,11 +99,17 @@
     table.appendChild(headr);
 
     var cells = [];
-    feats.forEach(function (f) {
+    feats.forEach(function (f, i) {
       var row = el("div", "tl-tbl__row");
-      row.appendChild(el("span", "tl-tbl__name", f.name));
-      row.appendChild(select(f.func, "How you feel if " + f.name + " is present", function (v) { f.func = v; render(); }));
-      row.appendChild(select(f.dys, "How you feel if " + f.name + " is absent", function (v) { f.dys = v; render(); }));
+      var nameIn = document.createElement("input");
+      nameIn.type = "text";
+      nameIn.className = "tl-input tl-input--name";
+      nameIn.value = f.name;
+      nameIn.setAttribute("aria-label", "Name of row " + (i + 1));
+      nameIn.addEventListener("input", function () { f.name = nameIn.value; });
+      row.appendChild(nameIn);
+      row.appendChild(select(f.func, "How customers feel if row " + (i + 1) + " is present", function (v) { f.func = v; render(); }));
+      row.appendChild(select(f.dys, "How customers feel if row " + (i + 1) + " is absent", function (v) { f.dys = v; render(); }));
       var cat = el("span", "tl-tbl__verdict");
       row.appendChild(cat);
       table.appendChild(row);
@@ -126,12 +132,13 @@
     ]);
     container.appendChild(trap);
 
-    var preset = el("button", "tl-preset", "Try the worked features");
+    var preset = el("button", "tl-preset", "Reset to the example");
     preset.type = "button";
     preset.addEventListener("click", function () {
-      feats.forEach(function (f, idx2) { f.func = BOOK[idx2].func; f.dys = BOOK[idx2].dys; });
+      feats.forEach(function (f, idx2) { f.name = BOOK[idx2].name; f.func = BOOK[idx2].func; f.dys = BOOK[idx2].dys; });
       var rowEls = container.querySelectorAll(".tl-tbl__row:not(.tl-tbl__row--head)");
       Array.prototype.forEach.call(rowEls, function (rowEl, idx2) {
+        rowEl.querySelector(".tl-input--name").value = feats[idx2].name;
         var sels = rowEl.querySelectorAll("select");
         sels[0].value = feats[idx2].func; sels[1].value = feats[idx2].dys;
       });

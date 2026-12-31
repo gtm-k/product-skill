@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove a change without A/B tests — product-skill</title>
+<meta name="description" content="Your feature went live for everyone, and your boss asks if it worked. No randomized A/B test (chance decides who gets the change)? This page helps you find a fair comparison and say how sure you are.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prove a change without A/B tests — product-skill">
+<meta property="og:description" content="Your feature went live for everyone, and your boss asks if it worked. No randomized A/B test (chance decides who gets the change)? This page helps you find a fair comparison and say how sure you are.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#no-ab-proof .ps-h1 { text-wrap: balance; }
+#no-ab-proof .na-route { margin-top: 44px; }
+#no-ab-proof .na-route__q { font-family: var(--serif); font-size: 23px; line-height: 1.25; color: var(--on-dark); margin: 0 0 12px; }
+#no-ab-proof .na-route__q .fw-ours { color: var(--on-dark-70); }
+#no-ab-proof .na-route ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 48px; }
+#no-ab-proof .na-route li:last-child { border-bottom: 1px solid var(--hair-dark); }
+@media (min-width: 1040px) { #no-ab-proof .na-route ul { grid-template-columns: 1fr 1fr; } #no-ab-proof .na-route li { grid-template-columns: 46px 4fr 5fr; } #no-ab-proof .na-route li:nth-last-child(2) { border-bottom: 1px solid var(--hair-dark); } }
+#no-ab-proof .na-route li { display: grid; grid-template-columns: 46px 1fr 1fr; gap: 0 16px; align-items: center; min-height: 47px; padding: 6px 0; border-top: 1px solid var(--hair-dark); font-size: 15.5px; line-height: 1.35; color: var(--on-dark-70); }
+#no-ab-proof .na-route li > :last-child { color: var(--on-dark); }
+#no-ab-proof .na-route a { text-underline-offset: 3px; text-decoration-color: var(--accent-on-dark); }
+#no-ab-proof .na-route a:focus-visible { outline: 2px solid var(--accent-on-dark); outline-offset: 3px; }
+#no-ab-proof .na-route svg { width: 46px; height: 28px; fill: none; stroke: var(--on-dark-55); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#no-ab-proof .na-route svg .p { stroke: var(--accent-on-dark); stroke-width: 2.2; }
+#no-ab-proof .na-route svg .f { fill: var(--accent-on-dark); stroke: none; }
+#no-ab-proof .na-route svg .g { fill: none; stroke: var(--on-dark-55); stroke-width: 1; }
+#no-ab-proof .na-route svg .d { stroke-dasharray: 2.5 3; }
+@media (max-width: 520px) { #no-ab-proof .na-route li { grid-template-columns: 46px 1fr; } #no-ab-proof .na-route li > svg { grid-row: 1 / 3; } }
+/* five levels as five steps */
+#no-ab-proof .na-steps { position: relative; margin: 2px 0 16px; }
+#no-ab-proof .na-steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 6px; }
+#no-ab-proof .na-steps li { display: grid; grid-template-rows: 172px auto; font-size: 14.5px; line-height: 1.4; }
+#no-ab-proof .na-steps li b { align-self: end; height: calc(var(--s) * 32px + 6px); background: #cbbdeb; border-radius: 4px 4px 0 0; padding: 5px 0 0 12px; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.1; color: var(--ink-800); }
+#no-ab-proof .na-steps li.is-key b { background: var(--accent-deep); color: #fff; }
+#no-ab-proof .na-steps li span { border-top: 2px solid var(--ink-800); padding: 9px 12px 0 0; text-wrap: balance; }
+#no-ab-proof .fw-card p.na-lift { position: absolute; left: 0; top: 0; width: calc(40% - 34px); margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.3; color: var(--ink-800); text-wrap: balance; }
+@media (max-width: 760px) {
+  #no-ab-proof .na-steps ol { grid-template-columns: 1fr; gap: 5px; }
+  #no-ab-proof .na-steps li { grid-template-columns: 116px 1fr; grid-template-rows: auto; gap: 12px; align-items: center; }
+  #no-ab-proof .na-steps li b { height: 100%; min-height: 40px; align-self: stretch; width: calc(var(--s) * 20% ); border-radius: 0 4px 4px 0; padding: 0 8px 0 0; display: grid; align-items: center; justify-content: end; font-size: 19px; }
+  #no-ab-proof .na-steps li span { border: 0; padding: 0; }
+  #no-ab-proof .fw-card p.na-lift { position: static; width: auto; margin: 14px 0 0; font-size: 18px; }
+  #no-ab-proof .na-lift__a { display: none; }
+}
+/* charts: lines stretch with the card, words keep their size */
+#no-ab-proof .na-ch { margin: 2px 0 16px; }
+#no-ab-proof .na-ch > svg { width: 100%; height: var(--h, 220px); overflow: visible; }
+#no-ab-proof .na-ch figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin-top: 8px; }
+#no-ab-proof .na-ch path, #no-ab-proof .na-ch line { vector-effect: non-scaling-stroke; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#no-ab-proof .na-ch .w { stroke: var(--accent); stroke-width: 3.2; }
+#no-ab-proof .na-ch .o { stroke: var(--ink-400); stroke-width: 2.4; }
+#no-ab-proof .na-ch .e { stroke: var(--accent-deep); stroke-width: 1.8; stroke-dasharray: 5 5; }
+#no-ab-proof .na-ch .v { stroke: var(--ink-800); stroke-width: 1.3; stroke-linecap: butt; }
+#no-ab-proof .na-ch .ax { stroke: var(--ink-400); stroke-width: 1; stroke-linecap: butt; }
+#no-ab-proof .na-ch .br { stroke: var(--ink-800); stroke-width: 1.6; }
+#no-ab-proof .na-ch path.gap { fill: rgba(124,58,237,.14); stroke: none; }
+#no-ab-proof .na-ch text { font-family: var(--sans); font-size: 13px; fill: var(--ink-600); }
+#no-ab-proof .na-ch text.s { font-size: 14px; font-weight: 600; fill: var(--ink-800); }
+#no-ab-proof .na-ch text.a { font-size: 13.5px; font-weight: 600; fill: var(--accent-deep); }
+
+/* waves of units switched on week by week */
+#no-ab-proof .na-wedge { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; margin: 4px 0 16px; }
+#no-ab-proof .na-wedge__t { font-size: 14px; font-weight: 600; color: var(--ink-800); margin-bottom: 20px; }
+#no-ab-proof .na-wedge__g { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+#no-ab-proof .na-wedge__g i { height: 11px; border-radius: 2px; border: 1px solid var(--ink-400); opacity: .55; }
+#no-ab-proof .na-wedge__g i.on { background: var(--accent); border-color: var(--accent); opacity: 1; }
+#no-ab-proof .na-wedge__g i.last { margin-bottom: 6px; }
+#no-ab-proof .na-wedge__w { position: absolute; left: calc(50% - 1px); width: calc(25% + 3px); top: -6px; bottom: -6px; border: 2px solid var(--ink-800); border-radius: 4px; }
+#no-ab-proof .na-wedge__w span { position: absolute; left: 50%; transform: translateX(-50%); bottom: 100%; white-space: nowrap; font-size: 12.5px; line-height: 1.5; color: var(--ink-800); }
+#no-ab-proof .na-wedge figcaption { grid-column: 1 / -1; margin-top: 16px; font-size: 13px; line-height: 1.45; color: var(--ink-400); display: flex; flex-wrap: wrap; gap: 2px 16px; }
+#no-ab-proof .na-wedge figcaption i { display: inline-block; width: 18px; height: 11px; border-radius: 2px; border: 1px solid var(--ink-400); margin-right: 6px; vertical-align: -1px; }
+#no-ab-proof .na-wedge figcaption i.on { background: var(--accent); border-color: var(--accent); }
+/* two gaps, one divided by the other */
+#no-ab-proof .na-enc { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0 18px; align-items: end; margin: 4px 0 16px; }
+#no-ab-proof .na-enc__t { font-size: 14px; font-weight: 600; color: var(--ink-800); margin-bottom: 10px; }
+#no-ab-proof .na-enc__b { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; height: 122px; align-items: end; border-bottom: 2px solid var(--ink-800); }
+#no-ab-proof .na-enc__b > span { position: relative; height: var(--v); background: var(--accent); border-radius: 3px 3px 0 0; }
+#no-ab-proof .na-enc__b > span.is-not { background: rgba(26,23,18,.28); border-radius: 0; }
+#no-ab-proof .na-enc__b em { position: absolute; left: 0; right: 0; bottom: 100%; height: var(--g); display: grid; place-items: center; border: 1.5px dashed var(--accent-deep); border-bottom: 0; background: repeating-linear-gradient(135deg, rgba(124,58,237,.3) 0 2px, transparent 2px 7px); font-style: normal; }
+#no-ab-proof .na-enc__b em b { font-size: 13px; line-height: 1.2; color: var(--accent-deep); background: var(--cream-card); padding: 0 6px; border-radius: 3px; }
+#no-ab-proof .na-enc__x { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; font-size: 13px; line-height: 1.4; padding-top: 6px; }
+#no-ab-proof .na-enc__op { font-family: var(--serif); font-size: 38px; line-height: 1; color: var(--ink-800); padding-top: 6px; align-self: center; }
+#no-ab-proof .na-enc figcaption { grid-column: 1 / -1; margin-top: 8px; font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+/* the formula uses the line styles of the chart */
+#no-ab-proof .na-f { padding-bottom: 2px; border-bottom: 3px solid var(--accent); }
+#no-ab-proof .na-f--o { border-bottom: 2px solid var(--ink-400); }
+#no-ab-proof .fw-card p.fw-formula:has(.na-f) { line-height: 1.85; }
+#no-ab-proof .na-two { display: grid; gap: 8px 38px; }
+#no-ab-proof .na-two > * { min-width: 0; }
+@media (min-width: 900px) { #no-ab-proof .na-two { grid-template-columns: 5fr 7fr; align-items: center; } }
+/* real lift against two estimates */
+#no-ab-proof .na-lifts { margin: 0 0 16px; }
+#no-ab-proof .na-lifts__t { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--ink-800); margin-bottom: 8px; }
+#no-ab-proof .na-lifts__g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 26px; }
+#no-ab-proof .na-lifts__b { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 5px; align-items: end; height: 236px; border-bottom: 2px solid var(--ink-800); }
+#no-ab-proof .na-lifts__b > span { position: relative; height: var(--v); border-radius: 3px 3px 0 0; }
+#no-ab-proof .na-lifts__b > .is-r { background: var(--accent); }
+#no-ab-proof .na-lifts__b > .is-m { background: repeating-linear-gradient(135deg, rgba(168,68,44,.75) 0 3px, rgba(168,68,44,.12) 3px 7px); border: 1.5px solid var(--tell); border-bottom: 0; }
+#no-ab-proof .na-lifts__b > .is-s { background: rgba(168,68,44,.1); border: 1.5px dashed var(--tell); border-bottom: 0; }
+#no-ab-proof .na-lifts__b strong { position: absolute; left: -6px; right: -6px; bottom: 100%; text-align: center; font-family: var(--mono); font-weight: 400; font-size: 13px; line-height: 1.5; letter-spacing: -.03em; color: var(--ink-800); }
+#no-ab-proof .na-lifts__b .is-r strong { font-weight: 700; color: var(--accent-deep); }
+#no-ab-proof .na-lifts__x { text-align: center; font-size: 13.5px; line-height: 1.4; padding-top: 7px; }
+#no-ab-proof .na-lifts__k { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-bottom: 30px; font-size: 13.5px; line-height: 1.45; color: var(--ink-600); }
+#no-ab-proof .na-lifts__k > div { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+@media (max-width: 520px) { #no-ab-proof .na-lifts__k b { flex-basis: 100%; } }
+#no-ab-proof .na-lifts__k i { display: inline-block; width: 13px; height: 13px; border-radius: 2px; margin-right: 7px; vertical-align: -1.5px; }
+#no-ab-proof .na-lifts__k .is-r { background: var(--accent); }
+#no-ab-proof .na-lifts__k .is-m { background: repeating-linear-gradient(135deg, rgba(168,68,44,.75) 0 2px, rgba(168,68,44,.12) 2px 4px); border: 1.5px solid var(--tell); }
+#no-ab-proof .na-lifts__k .is-s { background: rgba(168,68,44,.1); border: 1.5px dashed var(--tell); }
+#no-ab-proof .fw-tablewrap { margin-bottom: 0; }
+#no-ab-proof .na-tab { table-layout: fixed; }
+#no-ab-proof .na-tab td p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+#no-ab-proof .na-tab .ps-bars { margin: 10px 0 0; gap: 7px; }
+#no-ab-proof .na-tab .ps-bars__row { grid-template-columns: 38px 1fr; gap: 10px; font-size: 13px; }
+#no-ab-proof .na-tab .is-one .ps-bars__row { grid-template-columns: 1fr; }
+#no-ab-proof .na-tab .ps-bars__track { margin: 0; min-width: 0; height: 10px; }
+#no-ab-proof .na-tab tbody tr:last-child > * { border-bottom: 0; padding-bottom: 4px; }
+@media (min-width: 681px) { #no-ab-proof .na-tab td, #no-ab-proof .na-tab tbody th { padding-top: 16px; padding-bottom: 16px; padding-right: 26px; } #no-ab-proof .na-tab tr > :last-child { padding-right: 0; } }
+@media (max-width: 680px) { #no-ab-proof .na-tab tbody th::before { content: attr(data-th); display: block; font-family: var(--sans); font-size: 12.5px; line-height: 1.45; font-weight: 600; color: var(--ink-400); margin-bottom: 2px; } #no-ab-proof .na-tab tr:first-child { border-top: 0; padding-top: 0; } #no-ab-proof .na-tab tr:last-child { padding-bottom: 0; } #no-ab-proof .na-tab .ps-bars { margin-bottom: 4px; } }
+
+#no-ab-proof .na-nb { white-space: nowrap; }
+@media (min-width: 900px) { #no-ab-proof .na-two { align-items: start; } #no-ab-proof .na-two > figure { margin-top: 0; } }
+#no-ab-proof .na-lift__a { position: absolute; overflow: visible; left: calc(40% - 74px); width: 112px; top: 36px; height: 62px; fill: none; stroke: var(--ink-800); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1040px) { #no-ab-proof .na-lift__a { display: none; } }
+@media (max-width: 520px), (min-width: 900px) and (max-width: 1080px) { #no-ab-proof .na-ch text.up { transform: translateY(-15px); } #no-ab-proof .na-ch text.dn { transform: translateY(13px); } }
+@media (max-width: 350px) { #no-ab-proof .na-ch text.up { transform: translateY(-26px); } }
+#no-ab-proof .na-wedge__g { column-gap: 5px; }
+@media (min-width: 1040px) { #no-ab-proof .na-wedge__g i { height: 21px; border-radius: 3px; } }
+#no-ab-proof .na-tab tbody th { text-wrap: balance; }
+#no-ab-proof .na-ch text:not(.s) { paint-order: stroke; stroke: var(--cream-card); stroke-width: 4px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#no-ab-proof-grade" data-target="Grade the claim"><span class="ps-rail__label">Grade the claim</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#no-ab-proof-design" data-target="Pick the design"><span class="ps-rail__label">Pick the design</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#no-ab-proof-traps" data-target="Catch a false win"><span class="ps-rail__label">Catch a false win</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#no-ab-proof-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#no-ab-proof-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#no-ab-proof-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="no-ab-proof">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#measure">Measure and prove</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Prove a change without A/B tests</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Your feature went live for everyone, and your boss asks if it worked. No randomized A/B test (chance decides who gets the change)? This page helps you find a fair comparison and say how sure you are.</p></div>
+  <p class="fw-start"><b>Start here:</b> Grade the last “it worked” you heard, 1 to 5 (first card). With only a before/after chart, find a similar group without the change.</p></div>
+  <ol class="fw-path" role="list" data-viz aria-label="The parts of this page, in order"><li><a href="#no-ab-proof-grade"><b>Grade the claim</b><span>how strong the proof is</span></a></li><li><a href="#no-ab-proof-design"><b>Pick the design</b><span>a way to compare that fits</span></a></li><li><a href="#no-ab-proof-traps"><b>Catch a false win</b><span>success your change did not cause</span></a></li><li><a href="#no-ab-proof-measure"><b>Measure it</b><span>how wrong your method can be</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#no-ab-proof-its">It shipped to everyone; did it work?</a></li><li><a href="#no-ab-proof-baseline">Too few customers for a test?</a></li><li><a href="#no-ab-proof-itt">Why do feature users stay longer?</a></li><li><a href="#no-ab-proof-scale">How strong is our proof?</a></li><li><a href="#no-ab-proof-measure">Can we trust our estimate?</a></li></ul></div>
+  <p class="fw-use__note">To randomize cities or time windows → <a class="fw-ref" href="../../pro/growth/index.html#rigor">Growth PRO guide: when test groups affect each other</a>.</p>
+  <div class="na-route"><p class="na-route__q">What can you still use <span class="na-nb"><span class="fw-ours">(our routing)</span>?</span></p>
+    <ul role="list"><li><svg viewBox="0 0 46 28" data-viz aria-hidden="true"><rect class="g" x="1" y="2" width="9.3" height="6.4" rx="1"/><rect class="f" x="12.3" y="2" width="9.3" height="6.4" rx="1"/><rect class="f" x="23.6" y="2" width="9.3" height="6.4" rx="1"/><rect class="f" x="34.900000000000006" y="2" width="9.3" height="6.4" rx="1"/><rect class="g" x="1" y="10.6" width="9.3" height="6.4" rx="1"/><rect class="g" x="12.3" y="10.6" width="9.3" height="6.4" rx="1"/><rect class="f" x="23.6" y="10.6" width="9.3" height="6.4" rx="1"/><rect class="f" x="34.900000000000006" y="10.6" width="9.3" height="6.4" rx="1"/><rect class="g" x="1" y="19.2" width="9.3" height="6.4" rx="1"/><rect class="g" x="12.3" y="19.2" width="9.3" height="6.4" rx="1"/><rect class="g" x="23.6" y="19.2" width="9.3" height="6.4" rx="1"/><rect class="f" x="34.900000000000006" y="19.2" width="9.3" height="6.4" rx="1"/></svg><span>Launch order</span><span>→ <a href="#no-ab-proof-random">random order</a></span></li><li><svg viewBox="0 0 46 28" data-viz aria-hidden="true"><rect class="f" x="8" y="4" width="12" height="22" rx="1"/><rect class="g" x="26" y="13" width="12" height="13" rx="1"/><path class="d" d="M26 4.5h12"/></svg><span>Promotion only</span><span>→ <a href="#no-ab-proof-encourage">encouragement</a></span></li><li><svg viewBox="0 0 46 28" data-viz aria-hidden="true"><path d="M2 26L44 18"/><path class="p" d="M2 17L23 13L44 2"/><path class="d" d="M23 13L44 9"/></svg><span>Some untouched units <span class="na-nb">(users, teams)</span></span><span>→ <a href="#no-ab-proof-did">difference-in-differences</a></span></li><li><svg viewBox="0 0 46 28" data-viz aria-hidden="true"><path d="M2 25L8 23L14 25L20 22L26 24L32 22L38 24L44 21"/><path class="p" d="M2 16L8 14L14 16L20 12.5L26 14L32 7L38 5L44 2"/><path class="d" d="M26 14L32 12L38 14L44 11"/></svg><span>An untouched market</span><span>→ <a href="#no-ab-proof-causalimpact">CausalImpact</a></span></li><li><svg viewBox="0 0 46 28" data-viz aria-hidden="true"><path class="p" d="M2 25L22 20"/><path class="p" d="M22 12L44 2"/><path class="d" d="M22 20L44 15"/></svg><span>Only past data</span><span>→ <a href="#no-ab-proof-its">interrupted time series</a></span></li><li><svg viewBox="0 0 46 28" data-viz aria-hidden="true"><path d="M2 8H14M2 17.5H22M2 27H31"/><path class="p" d="M14 2H44M22 11.5H44M31 21H44"/></svg><span>A few customers</span><span>→ <a href="#no-ab-proof-baseline">multiple baseline</a></span></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="no-ab-proof-grade" data-screen-label="Grade the claim"><div class="ps-inner">
+  <h2 class="ps-h2">Grade the claim</h2>
+  <p class="fw-why">A claim says a change worked. Check its proof before others build plans on it.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="Maryland Scientific Methods Scale" id="no-ab-proof-scale">
+      <h3 class="fw-card__name">Maryland Scientific Methods Scale</h3>
+      <p class="fw-src"><a href="https://www.ojp.gov/pdffiles/171676.pdf" target="_blank" rel="noopener">Sherman and others, 1997</a></p>
+      <p class="fw-plain"><b>Grade each claim by its proof.</b></p>
+      <div class="na-steps">
+        <ol role="list"><li style="--s:1"><b>1</b><span>two things go together at one moment (correlation)</span></li><li style="--s:2"><b>2</b><span>before/after, or a group not shown to be similar</span></li><li style="--s:3" class="is-key"><b>3</b><span>comparable units with and without the change</span></li><li style="--s:4"><b>4</b><span>several such units, other factors controlled</span></li><li style="--s:5"><b>5</b><span>random assignment</span></li></ol>
+        <p class="na-lift">One comparable untouched group lifts a before/after chart <b>from 2 to 3</b>.</p>
+        <svg class="na-lift__a" viewBox="0 0 112 62" data-viz aria-hidden="true"><path d="M8 60C16 14 70 -8 100 26"/><path d="M89.5 24.5L101.5 28L103 15.5"/></svg>
+      </div>
+      <p>“Works” needs <b>at least two level-3 studies</b> with tests against chance (significance) and most evidence behind it.</p>
+      <p class="fw-limit"><span>Built for crime prevention; it does not say if results transfer.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="no-ab-proof-design" data-screen-label="Pick the design"><div class="ps-inner">
+  <h2 class="ps-h2">Pick the design</h2>
+  <p class="fw-why">A design is a way to estimate what would have happened without the change. Take the one that fits (list at the top).</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="Random-order staggered rollout" id="no-ab-proof-random">
+      <h3 class="fw-card__name">Random-order staggered rollout</h3>
+      <p class="fw-src">Stepped wedge, review: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1636652/" target="_blank" rel="noopener">Brown and Lilford, 2006</a>; wave sizes: <a href="https://arxiv.org/abs/1911.03764" target="_blank" rel="noopener">Xiong and others, 2019–2023</a></p>
+      <p class="fw-plain">Launch in waves, <b>their order drawn by lot</b>; compare switched-on with waiting units in the <b>same weeks</b>.</p>
+      <figure class="na-wedge" data-viz role="img" aria-label="Schematic, one row per unit, one column per week. Units are switched-on in waves: few, many, few on one side, equal waves on the other. In the same week, switched-on units stand beside waiting units."><div><div class="na-wedge__t">few, many, few</div><div class="na-wedge__g"><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="last"></i><i class="on last"></i><i class="on last"></i><i class="on last"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="last"></i><i class="last"></i><i class="on last"></i><i class="on last"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><span class="na-wedge__w"><span>same week</span></span></div></div><div><div class="na-wedge__t">equal</div><div class="na-wedge__g"><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="last"></i><i class="on last"></i><i class="on last"></i><i class="on last"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="last"></i><i class="last"></i><i class="on last"></i><i class="on last"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><span class="na-wedge__w"><span>same week</span></span></div></div><figcaption><span><i class="on"></i>switched-on</span><span><i></i>waiting</span><span>Schematic: one row per unit, one column per week</span></figcaption></figure>
+      <p>Near-optimal wave sizes: <b>few, many, few</b> if the effect takes several periods; <b>equal</b> if immediate.</p>
+      <p class="fw-limit"><span>An order set by sales or volunteers is biased (unequal groups): use difference-in-differences. Waiting units must not feel the change.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Encouragement design" id="no-ab-proof-encourage">
+      <h3 class="fw-card__name">Encouragement design</h3>
+      <p class="fw-src">Theory: <a href="https://www.nber.org/papers/t0136" target="_blank" rel="noopener">Angrist, Imbens and Rubin, 1996</a>; guide: <a href="https://engineering.atspotify.com/2023/08/encouragement-designs-and-instrumental-variables-for-a-b-testing/" target="_blank" rel="noopener">Spotify, 2023</a></p>
+      <p class="fw-plain">Leave the feature on for all; <b>randomize only who gets a nudge</b> (a banner).</p>
+      <p class="fw-formula">Effect on users the nudge moved = outcome gap ÷ <span class="na-nb">usage-rate gap</span>, nudged vs not.</p>
+      <p class="fw-plain">Example (ours): per 100 people, the nudge adds 10 feature users and 2 renewals. 2 ÷ 10: for those 10, the feature raises renewals by about 20 percentage points.</p>
+      <figure class="na-enc" data-viz role="img" aria-label="Schematic. The outcome gap between nudged and not nudged users, ÷ the usage-rate gap between them."><div><div class="na-enc__t">outcome gap</div><div class="na-enc__b"><span style="--v:82%"></span><span class="is-not" style="--v:60%"><em style="--g:36.7%"><b>gap</b></em></span></div><div class="na-enc__x"><span>nudged</span><span>not</span></div></div><span class="na-enc__op">÷</span><div><div class="na-enc__t">usage-rate gap</div><div class="na-enc__b"><span style="--v:88%"></span><span class="is-not" style="--v:44%"><em style="--g:100.0%"><b>gap</b></em></span></div><div class="na-enc__x"><span>nudged</span><span>not</span></div></div><figcaption>Schematic</figcaption></figure>
+      <p class="fw-limit"><span>The nudge must not change the outcome by itself. A small usage gap makes the result unreliable (ask an analyst for the first-stage F, a check that the nudge moved usage: textbook minimum 10). Needs many users: with a 10-point usage gap, about 100 times (1 ÷ 0.1²) as many as a test where everyone offered uses it (our arithmetic).</span></p>
+    </article>
+    <article class="fw-card" data-entry="Difference-in-differences" id="no-ab-proof-did">
+      <div class="na-two">
+        <div>
+          <h3 class="fw-card__name">Difference-in-differences</h3>
+          <p class="fw-src">Early uses: Semmelweis, 1840s; Snow, 1855; guide: <a href="https://arxiv.org/html/2503.13323" target="_blank" rel="noopener">Baker and others, 2025</a></p>
+          <p class="fw-plain">Compare how far two groups moved; levels may differ.</p>
+          <p class="fw-formula">effect = <span class="na-f">(with the change, <span class="na-nb">after − before)</span></span><br>− <span class="na-f na-f--o">(without it, <span class="na-nb">after − before)</span></span>.</p>
+          <p class="fw-plain">Example (ours): use rises 40% to 50% with the change, 30% to 34% without: 10 − 4 = 6 points. In percent: 6 ÷ 44 (40 + 4, the level without the change), about 14%.</p>
+          <p>Assumes both <b>would have moved in parallel</b> without the launch.</p>
+          <p>In waves, <b>never compare against already-switched units</b>.</p>
+        </div>
+        <figure class="na-ch" data-viz style="--h:264px"><svg role="img" aria-label="Schematic. Before the launch the group with the change and the group without it move in parallel at different levels. After the launch the group with the change leaves its parallel line. The distance is the effect."><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="gap" d="M50 47L95 10L95 34.3Z"/><path class="ax" d="M2 94H98"/><path class="v" d="M50 9V94"/><path class="o" d="M3 85.6L95 59.5"/><path class="e" d="M50 47L95 34.3"/><path class="w" d="M3 60.3L50 47L95 10"/><path class="br" d="M96.2 10.5H97.6V34H96.2"/></svg><text class="s" x="50%" y="5.5%" text-anchor="middle">launch</text><text class="a up" x="4%" y="53%">with the change</text><text class="s up" x="4%" y="79%">without it</text><text class="s" x="93.5%" y="28.5%" text-anchor="end">effect</text><text class="dn" x="94%" y="45.5%" text-anchor="end">without the launch:</text><text class="dn" x="94%" y="45.5%" dy="16" text-anchor="end">in parallel</text><text x="26%" y="99.5%" text-anchor="middle">before</text><text x="73%" y="99.5%" text-anchor="middle">after</text></svg><figcaption>Schematic</figcaption></figure>
+      </div>
+      <p class="fw-limit"><span>The trend assumption cannot be tested. Parallel pre-launch lines prove little: the check may miss a gap (<a href="https://www.aeaweb.org/articles?id=10.1257/aeri.20210236" target="_blank" rel="noopener">Roth, 2022</a>).</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Interrupted time series" id="no-ab-proof-its">
+      <h3 class="fw-card__name">Interrupted time series</h3>
+      <p class="fw-src">Tutorial: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5407170/" target="_blank" rel="noopener">Bernal and others, 2017</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7750921/" target="_blank" rel="noopener">formula corrected 2020</a></p>
+      <p class="fw-plain">Extend the old trend and measure the gap.</p>
+      <p class="fw-plain">Example (ours): 100 sales (b0) grow 2 a week (b1). Launch adds 10 at once (b2), then growth is 3 (b3 = 1).</p>
+      <p class="fw-formula">For analysts: Y = b0 + b1·time + b2·post + b3·(time − launch time)·post (Y: your metric; post = 0 before launch, 1 after).</p>
+      <p>b0 + b1·time is the old trend. b2 is the <b>jump</b> and b3 the <b>slope change</b>, both measured from the old trend, not the old average. Write the expected shape before you look.</p>
+      <figure class="na-ch" data-viz style="--h:230px;margin-top:4px"><svg role="img" aria-label="Schematic. At the launch the line jumps up by b2 above the old trend, then climbs with a steeper slope: the old slope plus b3."><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="gap" d="M46 50L97 9L97 31.5Z"/><path class="ax" d="M2 92H98"/><path class="v" d="M46 9V92"/><path class="w" d="M3 81.6L46 66"/><path class="e" d="M46 66L97 47.5"/><path class="o" style="stroke-width:1.2" d="M46 50L97 31.5"/><path class="w" d="M46 50L97 9"/><path class="br" d="M44.6 51H43.6V65H44.6"/></svg><text class="s" x="46%" y="6%" text-anchor="middle">launch</text><text class="a" x="42%" y="60%" text-anchor="end">b2: jump</text><text class="a" x="85%" y="14%" text-anchor="end">b3: slope change</text><text x="96%" y="61%" text-anchor="end">old trend</text><text x="3%" y="98.5%">time</text></svg><figcaption>Schematic</figcaption></figure>
+      <p class="fw-limit"><span>Adjust for season. Another launch-week event gets the same credit.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="CausalImpact" id="no-ab-proof-causalimpact">
+      <h3 class="fw-card__name">CausalImpact</h3>
+      <p class="fw-src"><a href="https://arxiv.org/abs/1506.00356" target="_blank" rel="noopener">Brodersen and others, Google, 2015</a>; <a href="https://google.github.io/CausalImpact/CausalImpact.html" target="_blank" rel="noopener">R package</a></p>
+      <p class="fw-plain">Statistics software that <b>forecasts your metric without the launch</b>.</p>
+      <p>Pick control series: <b>numbers the launch cannot touch</b> (another market). The model learns their pre-launch link to your metric.</p>
+      <p class="fw-formula">Effect = actual − forecast.</p>
+      <p class="fw-plain">Example (ours): your sales were twice another market’s. It now sells 60: forecast 120, actual 132, effect 12.</p>
+      <figure class="na-ch" data-viz style="--h:274px"><svg role="img" aria-label="Schematic. The forecast follows the control series after the launch. The actual line rises above the forecast; the distance is the effect."><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="gap" d="M60.46 53.46L64.12 47.98L67.77 42.86L71.42 39.74L75.08 24.02L78.73 19.39L82.38 20.82L86.04 18.26L89.69 26.09L93.35 25.33L97 20.63L97 48.84L93.35 55.23L89.69 54.26L86.04 47.86L82.38 49.56L78.73 48.25L75.08 49.32L71.42 57.57L67.77 56.16L64.12 53.33L60.46 54.14Z"/><path class="ax" d="M2 92H98"/><path class="v" d="M60.5 9V92"/><path class="o" d="M2 84.36L5.65 83.24L9.31 83.9L12.96 82.26L16.62 87.38L20.27 88.62L23.92 83.9L27.58 83.91L31.23 80.91L34.88 78.94L38.54 84.74L42.19 85.1L45.85 83.62L49.5 84.47L53.15 78.75L56.81 77.11L60.46 81.37L64.12 80.73L67.77 82.96L71.42 84.08L75.08 77.57L78.73 76.73L82.38 77.76L86.04 76.42L89.69 81.47L93.35 82.24L97 77.19"/><path class="e" d="M60.46 54.14L64.12 53.33L67.77 56.16L71.42 57.57L75.08 49.32L78.73 48.25L82.38 49.56L86.04 47.86L89.69 54.26L93.35 55.23L97 48.84"/><path class="w" d="M2 57.92L5.65 56.55L9.31 57.24L12.96 55.4L16.62 61.57L20.27 63.54L23.92 57.07L27.58 57.67L31.23 53.2L34.88 51.46L38.54 57.96L42.19 59.34L45.85 56.46L49.5 58.63L53.15 50.21L56.81 49.39L60.46 53.46L64.12 47.98L67.77 42.86L71.42 39.74L75.08 24.02L78.73 19.39L82.38 20.82L86.04 18.26L89.69 26.09L93.35 25.33L97 20.63"/></svg><text class="s" x="60.46153846153846%" y="6%" text-anchor="middle">launch</text><text class="a" x="3%" y="49.5%">actual</text><text class="s" x="82.38461538461539%" y="36.3%" text-anchor="middle">effect</text><text x="97%" y="61%" text-anchor="end">forecast</text><text x="3%" y="75%">control series</text><text x="3%" y="98.5%">time</text></svg><figcaption>Schematic</figcaption></figure>
+      <p class="fw-limit"><span>If the launch moved a control, the effect can be too high, too low or false.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Multiple-baseline design" id="no-ab-proof-baseline">
+      <div class="na-two">
+        <div>
+          <h3 class="fw-card__name">Multiple-baseline design</h3>
+          <p class="fw-src">Older design; US <a href="https://ies.ed.gov/ncee/wwc/Docs/referenceresources/Final_WWC-HandbookVer5_0-0-508.pdf" target="_blank" rel="noopener">What Works Clearinghouse standards 5.0, 2022</a></p>
+          <p class="fw-plain">Compare each customer with its own past (baseline).</p>
+          <p><b>Switch customers on at three or more dates.</b></p>
+          <p>Claim cause only if <b>at least three customers, each with a different date, move</b> after that date, while waiting customers stay within their usual ups and downs.</p>
+          <p>The standards’ top rating needs <b>6+ data points before and 5+ after</b>, per customer; the lower, 3+.</p>
+        </div>
+        <figure class="na-ch" data-viz style="--h:272px"><svg role="img" aria-label="Schematic with three customers. Each one moves only after its own date, while the waiting customers stay within their usual ups and downs."><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="ax" style="opacity:.45" d="M1 33H98"/><path class="o" style="stroke-width:1.6" d="M3 26.33L9.65 24.79L16.3 26.99L22.95 25.45L29.6 26.77L36.25 25.01"/><path class="w" style="stroke-width:2" d="M42.9 11.44L49.55 12.1L56.2 10.12L62.85 11.22L69.5 10.34L76.15 11.88L82.8 10.67L89.45 11.55L96.1 9.9"/><path class="o" style="stroke-width:8" d="M3.00 26.33h.01M9.65 24.79h.01M16.30 26.99h.01M22.95 25.45h.01M29.60 26.77h.01M36.25 25.01h.01"/><path class="w" style="stroke-width:9" d="M42.90 11.44h.01M49.55 12.10h.01M56.20 10.12h.01M62.85 11.22h.01M69.50 10.34h.01M76.15 11.88h.01M82.80 10.67h.01M89.45 11.55h.01M96.10 9.90h.01"/><path class="ax" style="opacity:.45" d="M1 65H98"/><path class="o" style="stroke-width:1.6" d="M3 58.77L9.65 57.01L16.3 58.44L22.95 59.1L29.6 57.12L36.25 58.22L42.9 57.34L49.55 58.88"/><path class="w" style="stroke-width:2" d="M56.2 42.67L62.85 43.55L69.5 41.9L76.15 43.33L82.8 41.79L89.45 43.99L96.1 42.45"/><path class="o" style="stroke-width:8" d="M3.00 58.77h.01M9.65 57.01h.01M16.30 58.44h.01M22.95 59.10h.01M29.60 57.12h.01M36.25 58.22h.01M42.90 57.34h.01M49.55 58.88h.01"/><path class="w" style="stroke-width:9" d="M56.20 42.67h.01M62.85 43.55h.01M69.50 41.90h.01M76.15 43.33h.01M82.80 41.79h.01M89.45 43.99h.01M96.10 42.45h.01"/><path class="ax" style="opacity:.45" d="M1 97H98"/><path class="o" style="stroke-width:1.6" d="M3 89.12L9.65 90.22L16.3 89.34L22.95 90.88L29.6 89.67L36.25 90.55L42.9 88.9L49.55 90.33L56.2 88.79L62.85 90.99"/><path class="w" style="stroke-width:2" d="M69.5 74.45L76.15 75.77L82.8 74.01L89.45 75.44L96.1 76.1"/><path class="o" style="stroke-width:8" d="M3.00 89.12h.01M9.65 90.22h.01M16.30 89.34h.01M22.95 90.88h.01M29.60 89.67h.01M36.25 90.55h.01M42.90 88.90h.01M49.55 90.33h.01M56.20 88.79h.01M62.85 90.99h.01"/><path class="w" style="stroke-width:9" d="M69.50 74.45h.01M76.15 75.77h.01M82.80 74.01h.01M89.45 75.44h.01M96.10 76.10h.01"/><path class="v" style="stroke-dasharray:4 3" d="M39.575 2V33H52.875V65H66.17500000000001V97"/></svg><text class="s" x="19.625%" y="12%" text-anchor="middle">6+ before</text><text class="s" x="82.80000000000001%" y="86.5%" text-anchor="middle">5+ after</text><text x="26.275000000000002%" y="45%" text-anchor="middle">waiting</text><text x="32.925%" y="77%" text-anchor="middle">waiting</text><text x="40.775000000000006%" y="28%" dx="3">its own date</text><text x="54.075%" y="60%" dx="3">its own date</text><text x="67.37500000000001%" y="94.5%" dx="3">its own date</text></svg><figcaption>Schematic: one line per customer, one dot per data point</figcaption></figure>
+      </div>
+      <p class="fw-limit"><span>Made for education; <span class="fw-ours">using it on customers is our view</span>. “Three” is a convention (<a href="https://ies.ed.gov/ncee/wwc/Docs/ReferenceResources/wwc_scd.pdf" target="_blank" rel="noopener">2010 pilot standards</a>).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="no-ab-proof-traps" data-screen-label="Catch a false win"><div class="ps-inner">
+  <h2 class="ps-h2">Catch a false win</h2>
+  <p class="fw-why">A false win looks like success, but your change did not cause it. Check both traps before you report.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="Regression to the mean">
+      <div class="na-two">
+        <div>
+          <h3 class="fw-card__name">Regression to the mean</h3>
+          <p class="fw-src"><a href="https://pubmed.ncbi.nlm.nih.gov/9261910/" target="_blank" rel="noopener">Francis Galton</a>; formula via <a href="https://conjointly.com/kb/regression-to-the-mean/" target="_blank" rel="noopener">William Trochim</a>; remedies: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3849564/" target="_blank" rel="noopener">Linden, 2013</a></p>
+          <p class="fw-plain">With no action, a group picked for extreme scores drifts toward the average (mean).</p>
+          <p>With a straight-line link between periods, and the same average and spread, it closes about <b>100×(1−r)% of its gap</b> (r: correlation between periods, all accounts; 1 is a perfect link).</p>
+          <p>At r 0.5, half closes: <b>a useless rescue plan for your worst accounts looks good</b>.</p>
+          <p>Pick on the average of several periods and <b>hold some accounts back by lot</b>.</p>
+        </div>
+        <figure class="na-ch" data-viz style="--h:236px"><svg role="img" aria-label="Schematic at r 0.5. The accounts in a useless rescue plan and the accounts held back by lot both close half of their gap to the average."><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="gap" d="M6 80L38 48.5L38 80Z"/><path class="ax" style="stroke-dasharray:3 4" d="M6 80H38"/><path class="br" d="M39.8 49.5H41V79H39.8"/><path class="ax" d="M38 48.5V17"/><path class="gap" d="M56 80L88 48.5L88 80Z"/><path class="ax" style="stroke-dasharray:3 4" d="M56 80H88"/><path class="br" d="M89.8 49.5H91V79H89.8"/><path class="ax" d="M88 48.5V17"/><path class="e" style="stroke:var(--ink-800)" d="M2 17H98"/><path class="w" d="M6 80L38 48.5"/><path class="o" style="stroke-width:3" d="M56 80L88 48.5"/><path class="w" style="stroke-width:12" d="M6 80h.01M38 48.5h.01"/><path class="o" style="stroke-width:12" d="M56 80h.01M88 48.5h.01"/></svg><text class="s" x="2%" y="12%">average</text><text class="s" x="36.6%" y="69%" text-anchor="end">half</text><text class="s" x="36.6%" y="76%" text-anchor="end">closes</text><text class="s" x="86.6%" y="69%" text-anchor="end">half</text><text class="s" x="86.6%" y="76%" text-anchor="end">closes</text><text class="a" x="22%" y="96%" text-anchor="middle">useless rescue plan</text><text class="s" x="72%" y="96%" text-anchor="middle">held back by lot</text></svg><figcaption>Schematic at r 0.5: worst accounts, one period to another</figcaption></figure>
+      </div>
+      <p class="fw-limit"><span>Small for units near the average.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Intention-to-treat comparison" id="no-ab-proof-itt">
+      <div class="na-two">
+        <div>
+          <h3 class="fw-card__name">Intention-to-treat comparison</h3>
+          <p class="fw-src">Lesson: <a href="https://pubmed.ncbi.nlm.nih.gov/6999345/" target="_blank" rel="noopener">Coronary Drug Project, 1980</a></p>
+          <p class="fw-plain">Group people by your offer, not their use.</p>
+          <div class="ps-pair">
+            <div class="ps-pair__side ps-pair__side--no"><p><b>Do not compare users of the change with non-users:</b> they already differ, and adjusting for user data may not fix that.</p></div>
+            <div class="ps-pair__side ps-pair__side--yes"><p><b>Compare everyone offered the change</b>, used or not, <b>with everyone not offered it</b>.</p></div>
+          </div>
+          <p>No random offer? Use a design above.</p>
+        </div>
+        <figure class="na-lifts" data-viz role="img" aria-label="Median lift (increase), 663 US Facebook ad tests. For the upper, middle and lower funnel: better answer, randomized 29, 18 and 5%; weak comparison, machine learning 83, 58 and 24%, matching 173, 176 and 64%.">
+          <div class="na-lifts__t">Median lift (increase), 663 US Facebook ad tests</div>
+          <div class="na-lifts__k"><div><b>Better answer</b><span><i class="is-r"></i>randomized</span></div><div><b>Weak comparison</b><span><i class="is-m"></i>machine learning</span><span><i class="is-s"></i>matching</span></div></div>
+          <div class="na-lifts__g"><div><div class="na-lifts__b"><span class="is-r" style="--v:16.5%"><strong>29<span>%</span></strong></span><span class="is-m" style="--v:47.2%"><strong>83<span>%</span></strong></span><span class="is-s" style="--v:98.3%"><strong>173<span>%</span></strong></span></div><div class="na-lifts__x">upper funnel</div></div><div><div class="na-lifts__b"><span class="is-r" style="--v:10.2%"><strong>18<span>%</span></strong></span><span class="is-m" style="--v:33.0%"><strong>58<span>%</span></strong></span><span class="is-s" style="--v:100.0%"><strong>176<span>%</span></strong></span></div><div class="na-lifts__x">middle</div></div><div><div class="na-lifts__b"><span class="is-r" style="--v:2.8%"><strong>5%</strong></span><span class="is-m" style="--v:13.6%"><strong>24%</strong></span><span class="is-s" style="--v:36.4%"><strong>64%</strong></span></div><div class="na-lifts__x">lower</div></div></div>
+          </figure>
+      </div>
+      <p class="fw-limit"><span>Low use dilutes the effect.</span></p>
+    </article>
+    <div class="fw-card" data-entry="Intention-to-treat comparison">
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack na-tab" role="table" aria-label="Weak comparisons and the better answers">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" style="width:23%">Weak comparison</th><th scope="col" role="columnheader" style="width:26%">It showed</th><th scope="col" role="columnheader" style="width:26%">Better answer</th><th scope="col" role="columnheader">Measured on</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader" data-th="Weak comparison">Ad viewers vs non-viewers <small>adjusted on 5,000+ user attributes</small></th><td role="cell" data-th="It showed"><p>median lift (increase), upper/middle/lower funnel (path to purchase): <b>83/58/24%</b> (machine learning), <b>173/176/64%</b> (matching similar users)</p></td><td role="cell" data-th="Better answer"><p>randomized: <b>29/18/5%</b></p></td><td role="cell" data-th="Measured on"><p><a href="https://arxiv.org/abs/2201.07055" target="_blank" rel="noopener">663 US Facebook ad tests</a>, <span class="na-nb">2019–2020</span>; product features untested</p></td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-th="Weak comparison">Took ≥80% of their placebo (dummy pills) vs less</th><td role="cell" data-th="It showed"><p><b>15.1 vs 28.3%</b> died in five years</p><div class="ps-bars" data-viz aria-hidden="true"><div class="ps-bars__row"><span>≥80%</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:15.1%"></span></span></div><div class="ps-bars__row"><span>less</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:28.3%"></span></span></div></div></td><td role="cell" data-th="Better answer"><p><b>no drug effect possible</b></p></td><td role="cell" data-th="Measured on"><p>2,789 men on placebo, <a href="https://pubmed.ncbi.nlm.nih.gov/6999345/" target="_blank" rel="noopener">heart-drug trial</a></p></td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-th="Weak comparison">Difference-in-differences <small>about 20 years of data, usual standard errors (error margins)</small></th><td role="cell" data-th="It showed"><p><b>up to 45%</b> of fake laws “significant” (looked real)</p><div class="ps-bars is-one" data-viz aria-hidden="true"><div class="ps-bars__row"><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:45%"></span></span></div></div></td><td role="cell" data-th="Better answer"><p><b>5% expected</b>; use one average before, one after</p><div class="ps-bars is-one" data-viz aria-hidden="true"><div class="ps-bars__row"><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:5%"></span></span></div></div></td><td role="cell" data-th="Measured on"><p><a href="https://ideas.repec.org/a/oup/qjecon/v119y2004i1p249-275..html" target="_blank" rel="noopener">US women’s wages by state, published 2004</a></p></td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="no-ab-proof-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">This measures your method, not the product. Learn how wrong it can be before others rely on it.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="Fake-launch test">
+      <h3 class="fw-card__name">Fake-launch test</h3>
+      <p class="fw-src">Placebo test; early use: LaLonde, 1986; review: <a href="https://arxiv.org/html/2406.00827" target="_blank" rel="noopener">Imbens and Xu, 2025</a></p>
+      <p class="fw-plain">Test your method where the right answer is zero: on a pre-launch metric or with a <b>fake, earlier launch date</b>.</p>
+      <p>If the effect is <b>not near zero</b>, do not claim cause.</p>
+      <p class="fw-limit"><span>A pass is not proof; methods that agree can share one bias.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Replay error">
+      <h3 class="fw-card__name">Replay error</h3>
+      <p class="fw-src">After <a href="https://arxiv.org/abs/2201.07055" target="_blank" rel="noopener">Gordon and others, 2022</a>; <span class="fw-ours">this use is ours</span></p>
+      <p class="fw-plain"><b>Old A/B tests</b> have a trusted answer, with a confidence interval (likely range).</p>
+      <p>Hide their control group (users without the change) and estimate the lift with your method.</p>
+      <p>Quote <b>the gap to the tested lift</b>, and that range, beside your next claim.</p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="no-ab-proof-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Calculate how long a test must run before you start</p><p>With few customers, a power analysis shows the smallest effect a test can detect and the time needed. Opendoor often skipped it, Tolkin says. He accepts six months only for important questions that are hard to answer otherwise.</p><blockquote>“don't just force yourself into A/B testing without running the power analysis”</blockquote><figcaption><b>Brian Tolkin, head of product at Opendoor, earlier Uber</b> <a href="https://www.youtube.com/watch?v=sRukk520Fds" target="_blank" rel="noopener">Lenny's Podcast, August 2024</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Skip the test if one month brings too few users</p><p>This page gives before/after a low grade (2 of 5); Verna finds it good enough for growth changes you can undo. She checks after 1, 7 and 28 days, but still tests big strategic changes and high-traffic pages.</p><blockquote>“My rule of thumb, if we cannot collect the sample size in the month, we shouldn't test it, period.”</blockquote><figcaption><b>Elena Verna, growth adviser, earlier Amplitude, Miro and Dropbox</b> <a href="https://www.youtube.com/watch?v=IHwS2By9UKM" target="_blank" rel="noopener">Lenny's Podcast, January 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">A year of small test wins can add up to nothing</p><p>Cohen describes teams that keep A/B test winners for a year, yet conversion rates stay the same, because most wins were false; he excepts very sophisticated teams. Compare claimed wins with your main number (our step, any method).</p><blockquote>“you should be like 50 or a hundred percent better because you've stacked these things, and you look back, and like nothing's different”</blockquote><figcaption><b>Jason Cohen, founder of WP Engine, four-time founder</b> <a href="https://www.youtube.com/watch?v=8xLquwfx6p0" target="_blank" rel="noopener">Lenny's Podcast, January 2026</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="no-ab-proof-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../exec-updates/index.html"><span>The change did not work:</span><b><span aria-hidden="true">→ </span>Executive updates and bad news.</b></a></li><li><a href="../tracking-and-diagnosis/index.html"><span>The data is missing:</span><b><span aria-hidden="true">→ </span>Tracking plans and metric drops.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Measure and prove”</p>
+    <ul class="fw-chips" role="list"><li><a href="../tracking-and-diagnosis/index.html">Tracking plans and metric drops</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: growth</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/growth.md">pro/growth.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"A/B test": ["A/B test", "Chance splits users into two groups, only one gets the change, and you compare the results."], "Maryland Scientific Methods Scale": ["Maryland scale", "It grades how well a study rules out other causes: level 1 hardly at all, level 5 best."], "other factors controlled": ["Other factors controlled", "The analysis allows for differences such as company size, so they do not look like an effect."], "two level-3 studies": ["Why two studies", "One good result can be luck or a special case. A second one makes that less likely."], "significance": ["Statistical significance", "If the change did nothing, a result this big would be rare: the usual limit is 5 in 100."], "Stepped wedge": ["Stepped wedge", "The research name: on a chart, the waves that switch on one after another look like stairs."], "must not feel the change": ["Keep waiting units untouched", "For example, a waiting team must not learn the new way from a team that has it."], "users the nudge moved": ["Users the nudge moved", "People who used the feature only because of the nudge. The others act alike in both groups and cancel out."], "first-stage F": ["F, a strength score", "It compares the usage gap caused by the nudge with random noise. Under 10, the gap may be too weak to use."], "already-switched units": ["Already-switched units", "Their numbers may still be moving because of the change, so they do not show life without it."], "trend assumption": ["Trend assumption", "The belief that both groups would have moved alike without the launch. Nobody can see that version of events."], "Parallel pre-launch lines": ["Parallel lines before launch", "Parallel: the distance between both groups stays equal, week after week. With noisy numbers, a slowly growing distance can stay hidden."], "Interrupted time series": ["Interrupted time series", "One metric over time, interrupted by the launch. You look for a break in its line."], "slope change": ["Slope change", "The line climbs faster or slower than before, week after week. A jump happens once, at launch."], "expected shape": ["Expected shape", "Write down first if you expect a jump, a slope change or both. Then you cannot pick what fits later."], "Adjust for season": ["Adjust for season", "Remove yearly ups and downs, such as December sales: compare with last year’s same month. No such data? Say season is unchecked (our view)."], "CausalImpact": ["CausalImpact", "A free Google tool for analysts. If another market moved with yours before, its numbers now predict yours without the launch."], "control series": ["Control series", "It shows what the market did anyway. Example: sales in a country without the feature show holidays, but not your launch."], "pre-launch link": ["Link between two numbers", "Both moved together before launch, for example yours was always double. The software measures this and uses it to forecast."], "Multiple-baseline": ["Multiple-baseline design", "A baseline is a customer’s normal level before the change. Each customer has its own and starts on a different date."], "three or more dates": ["Why three dates", "One rise can be coincidence, such as a holiday. Three rises, each after its own date, are hard to explain otherwise."], "6+ data points": ["Data point", "One measurement, such as one week’s usage. Several show the usual ups and downs. A move counts only if it is bigger (our view)."], "Regression to the mean": ["Regression to the mean", "Part of an extreme score is luck. Luck rarely repeats, so the next score is usually closer to normal."], "correlation between periods": ["Correlation between periods", "How well this period predicts the next. Near 1, high accounts stay high; near 0, the next score is mostly luck."], "Intention-to-treat": ["Compare by offer (a medical term)", "A random offer spreads keen people evenly over both groups. Use does not: keen people choose it more often."], "dilutes": ["Dilutes", "If only 1 in 10 people offered the change use it, the average result hides most of its effect."], "upper/middle/lower funnel": ["Steps on the path to purchase", "Upper: people view a page. Middle: they put an item in the cart. Lower: they buy. Fewer people reach each step."], "Placebo test": ["Placebo test", "A placebo is a dummy pill. Here the launch is the dummy: nothing happened, so your method should find nothing."], "pass is not proof": ["Why a pass is not proof", "It checks days before launch only. A rival’s price rise on launch day can still look like your effect."], "Hide their control group": ["Why hide it", "Your method must find the lift alone. If the test showed 5% and your method says 12%, it errs by 7 points."], "share one bias": ["Bias: an error in one direction", "Say keen customers joined first and no method can see it. Every method then credits your change, so agreement proves nothing."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

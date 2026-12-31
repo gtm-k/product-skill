@@ -3,44 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PRO modules — deeper worked depth on demand — product-skill</title>
-<meta name="description" content="The PRO layer: seven curated worked-depth modules you load on demand by typing 'Load PRO: <module>' and pasting a plain-text block. Never fake curated depth — the actor-observability rule.">
+<title>PRO modules — free, optional detail for your AI assistant — product-skill</title>
+<meta name="description" content="PRO is a set of twelve free, optional text files for your AI assistant. Each one holds the full methods for one field. Type 'Load PRO: <module>' and paste the text.">
 <meta name="theme-color" content="#16130e">
 <meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="PRO modules — product-skill">
-<meta property="og:description" content="Load deeper worked depth on demand — a plain-text block you paste, zero install.">
+<meta property="og:description" content="Twelve free, optional text files that give your AI assistant more detail. Paste one, no install.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/topics.css">
 <link rel="stylesheet" href="../assets/glossary.css">
 <style>
   /* ===== page-local: PRO hub (pi- prefix). No shared-file edits. ===== */
 
-  /* Signature: the paste block — PRO is a plain-text block you paste */
-  .pi-paste {
-    border: 1px solid var(--hair-dark); border-radius: 10px; overflow: hidden;
-    background: rgba(240,235,224,.03); max-width: 640px;
+  /* First step */
+  .pi-first { max-width: 680px; margin: 26px 0 0; padding: 14px 20px; border-left: 3px solid var(--accent-on-dark); border-radius: 0 8px 8px 0; background: rgba(124,58,237,.18); font-size: 18px; line-height: 1.45; color: var(--on-dark); }
+  .pi-first b { display: block; font-size: 14px; font-weight: 600; color: var(--accent-on-dark); }
+  .pi-first a { color: var(--accent-on-dark); }
+
+  /* Signature: which file goes to whom */
+  .pi-map__who { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: var(--accent-on-dark); }
+  .pi-map__row { display: grid; gap: 10px; margin-bottom: 28px; }
+  .pi-map__op { text-align: center; font-size: 26px; line-height: 1; color: var(--accent-on-dark); }
+  .pi-file { display: block; padding: 18px 20px; border: 1px solid var(--hair-dark); border-radius: 10px; background: rgba(240,235,224,.05); color: var(--on-dark); text-decoration: none; }
+  .pi-file b { display: block; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.2; }
+  .pi-file span { display: block; margin-top: 5px; font-size: 15px; line-height: 1.45; color: var(--on-dark-70); }
+  .pi-file--pro { border-color: var(--accent-on-dark); background: rgba(124,58,237,.18); }
+  .pi-file--out { border-style: dashed; background: none; }
+  a.pi-file:hover b { text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 860px) {
+    .pi-map__row { grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 30px minmax(0, 1fr); align-items: center; }
+    .pi-map__row .pi-file { height: 100%; box-sizing: border-box; }
+    .pi-file--you { max-width: 420px; }
   }
-  .pi-paste__bar {
-    display: flex; align-items: center; gap: 8px;
-    padding: 11px 16px; border-bottom: 1px solid var(--hair-dark);
-    font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--on-dark-70);
-  }
-  .pi-paste__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--hair-dark); flex-shrink: 0; }
-  .pi-paste__dot--on { background: var(--accent-on-dark); }
-  .pi-paste__file { margin-left: auto; color: var(--on-dark-55); }
-  .pi-paste__body { padding: 16px 18px; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; }
-  .pi-paste__delim { color: var(--accent-on-dark); }
-  .pi-paste__txt { color: var(--on-dark-70); }
-  .pi-paste__dots { color: var(--on-dark-55); }
-  .pi-paste__cap {
-    display: flex; align-items: center; gap: 8px; margin: 14px 0 0;
-    font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--on-dark-55);
-  }
-  .pi-paste__cap::before { content: "↑"; color: var(--accent-on-dark); }
+  @media (max-width: 859px) { .pi-map__op--to { transform: rotate(90deg); } }
 
   /* Load-PRO copy chip (shared visual across pages, pi- here) */
   .pi-load {
@@ -82,56 +82,33 @@
     padding: 22px 22px; display: flex; flex-direction: column; gap: 0; color: var(--ink-800);
     position: relative; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
   }
-  a.pi-mod:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: rgba(124,58,237,.5); text-decoration: none; }
+  .pi-mod--page:hover { box-shadow: var(--shadow); border-color: rgba(124,58,237,.5); }
+  .pi-mod--page .pi-mod__go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .pi-mod--page .ps-gloss, .pi-mod--page .pi-mod__use a { position: relative; z-index: 1; }
   .pi-mod--soon { opacity: .72; border-style: dashed; }
   .pi-mod__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .pi-mod__name { font-family: var(--serif); font-weight: 500; font-size: 21px; margin: 0; line-height: 1.1; }
   .pi-mod__count { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--ink-400); white-space: nowrap; }
-  .pi-mod__cmd {
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: .02em; color: var(--accent-deep);
-    background: rgba(124,58,237,.08); border: 1px solid rgba(124,58,237,.22);
-    border-radius: 6px; padding: 4px 9px; margin: 12px 0 12px; align-self: flex-start;
-  }
-  .pi-mod__cmd b { font-weight: 700; }
+  .pi-mod__when { margin: 10px 0 10px; font-size: 16.5px; line-height: 1.45; color: var(--ink-800); }
+  .pi-mod__k { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--ink-400); }
+  .pi-topics { list-style: none; margin: 0 0 16px; padding: 0; }
+  .pi-topics a { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--hair); font-size: 15px; line-height: 1.4; color: var(--accent-deep); text-decoration: none; }
+  .pi-topics a::after { content: "→"; }
+  .pi-topics a:hover { text-decoration: underline; }
   .pi-mod__use { font-size: 14px; line-height: 1.5; color: var(--ink-600); margin: 0 0 16px; }
   .pi-mod__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .pi-mod__go { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--accent); }
-  a.pi-mod:hover .pi-mod__go { color: var(--accent-deep); }
-  .pi-mod__chip {
-    font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--ink-400); border: 1px solid var(--hair); border-radius: 30px; padding: 3px 9px;
-  }
-  /* never-fake-depth rule — verbatim callout on dark */
-  .pi-rule {
-    border: 1px solid rgba(124,58,237,.35); background: rgba(124,58,237,.1);
-    border-radius: 10px; padding: clamp(24px, 3vw, 34px);
-    display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start;
-  }
-  .pi-rule__mark {
-    width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0;
-    background: var(--accent); color: #fff; display: grid; place-items: center;
-    font-family: var(--serif); font-size: 22px; font-style: italic; font-weight: 600;
-  }
-  .pi-rule__label {
-    font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--accent-on-dark); margin: 0 0 10px;
-  }
-  .pi-rule__body { font-size: clamp(15px, 1.9vw, 17px); line-height: 1.6; color: var(--on-dark); margin: 0; }
-  .pi-rule__body b { color: #fff; }
-  .pi-rule__body em { font-style: italic; color: var(--accent-on-dark); }
-  .pi-rule__body code {
-    font-family: var(--mono); font-size: .92em; color: var(--accent-on-dark);
-    background: rgba(124,58,237,.16); padding: 1px 6px; border-radius: 4px;
-  }
-  .pi-rule__body > p { margin: 0; }
-  .pi-rule .ps-pair { margin: 14px 0 16px; font-size: 15.5px; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); color: var(--on-dark); }
-  .pi-rule .ps-pair__t { font-size: 18px; }
-  .pi-rule .ps-pair__t code { font-size: 14px; }
-  .pi-rule__do { margin: 0; padding: 0 0 0 18px; display: grid; gap: 8px; }
-  .pi-rule__do li::marker { color: var(--accent-on-dark); }
-  .pi-rule__do code { display: inline-block; font-size: 12.5px; margin-top: 4px; overflow-wrap: anywhere; }
-  @media (max-width: 760px) { .pi-rule .ps-pair { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .pi-rule, .pi-paste__cap { } .pi-rule { grid-template-columns: 1fr; } }
+  .pi-mod__foot { flex-wrap: wrap; }
+  .pi-mod__cmd { font-family: var(--mono); font-size: 11.5px; color: var(--ink-400); }
+  /* all twelve cards end in the same way */
+  .pi-mod__go { font-family: var(--sans); font-size: 14.5px; font-weight: 600; letter-spacing: 0; text-decoration: none; }
+  a.pi-mod__go:hover { text-decoration: underline; }
+  .pi-mod__use::before { content: "Inside: "; font-weight: 600; color: var(--ink-800); }
+  .pi-step__do { margin: 4px 0 0; font-size: 16px; font-weight: 600; }
+  .pi-step .pi-load { align-self: flex-start; font-family: var(--sans); font-size: 14px; letter-spacing: 0; }
+  .pi-step__b code { white-space: nowrap; }
+.ps-rel { display: flex; flex-direction: column; align-items: flex-start; }
+.ps-rel .ps-rel__arrow { margin-top: auto; padding-top: 12px; }
 </style>
 </head>
 <body>
@@ -146,11 +123,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="../start/index.html">Start</a>
       <a class="ps-door" href="../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../topics/index.html">Topics</a>
       <a class="ps-door" href="../pro/index.html" aria-current="page">PRO</a>
       <a class="ps-door" href="../templates/index.html">Templates</a>
       <a class="ps-door" href="../tools/index.html">Tools</a>
       <a class="ps-door" href="../reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -170,8 +148,7 @@
 <nav class="ps-rail" aria-label="On this page">
   <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#how" data-target="How it works"><span class="ps-rail__label">How it works</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#modules" data-target="Modules"><span class="ps-rail__label">7 modules</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#rule" data-target="The rule"><span class="ps-rail__label">The rule</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#modules" data-target="Modules"><span class="ps-rail__label">12 modules</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
 </nav>
 
@@ -183,35 +160,25 @@
       <div class="ps-crumb">
         <a href="../index.html">product-skill</a><span class="ps-crumb__sep">/</span>
         <span>PRO</span>
-        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--accent);"></span>PRO layer</span>
+        <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--accent);"></span>12 free files</span>
       </div>
-      <p class="ps-eyebrow" data-reveal>PRO · deeper worked depth on demand</p>
-      <h1 class="ps-hero__oneliner" data-reveal>The base file is self-sufficient. When a job needs the <em>worked</em> depth, you load one module — a plain-text block you paste, zero install.</h1>
-      <p class="ps-hero__sub" data-reveal>Seven curated modules carry the executable depth the base file points to: the survey wording, the formulas, the confusion-matrix cells, the worked derivations. You type <code style="font-family:var(--mono);color:var(--accent-on-dark);">Load PRO: &lt;module&gt;</code> and paste the matching block. Identical bytes on every platform.</p>
+      <p class="ps-eyebrow" data-reveal>PRO modules</p>
+      <h1 class="ps-hero__oneliner" data-reveal>PRO is a set of <em>free</em>, optional text files that give your AI assistant more detail.</h1>
+      <p class="ps-hero__sub" data-reveal>Each file (a module) holds the full methods for one field: survey questions, formulas, worked examples. The files also hold 24 everyday topics that are not in the base file.</p>
+      <p class="pi-first" data-reveal><b>First step</b> Give your assistant the base file, SKILL.md (<a href="../start/index.html">see how</a>).</p>
 
-      <!-- Signature: the paste block -->
-      <div class="ps-stage" data-reveal style="max-width:720px;">
-        <div class="pi-paste">
-          <div class="pi-paste__bar">
-            <span class="pi-paste__dot pi-paste__dot--on" aria-hidden="true"></span>
-            <span class="pi-paste__dot" aria-hidden="true"></span>
-            <span class="pi-paste__dot" aria-hidden="true"></span>
-            <span class="pi-paste__file">pro/pricing.md</span>
-          </div>
-          <div class="pi-paste__body">
-            <div class="pi-paste__delim">===== BEGIN PRO: PRICING =====</div>
-            <div class="pi-paste__txt">Load when: you must set or defend an actual <em style="color:var(--on-dark);font-style:italic;">number</em>…</div>
-            <div class="pi-paste__dots">&nbsp;&nbsp;⋮&nbsp;&nbsp;the worked spine, formulas &amp; tables</div>
-            <div class="pi-paste__delim">===== END PRO: PRICING =====</div>
-          </div>
+      <!-- Signature: what goes where -->
+      <div class="ps-stage pi-map" data-reveal>
+        <p class="pi-map__who">For your AI assistant</p>
+        <div class="pi-map__row">
+          <a class="pi-file" href="../start/index.html"><b>SKILL.md</b><span>The base file. Every new chat needs it.</span></a>
+          <span class="pi-map__op" aria-hidden="true">+</span>
+          <a class="pi-file pi-file--pro" href="#modules"><b>One PRO module</b><span>For example pricing.md, when you must set a price.</span></a>
+          <span class="pi-map__op pi-map__op--to" aria-hidden="true">&rarr;</span>
+          <div class="pi-file pi-file--out"><b>A deeper answer</b><span>Your assistant follows the full method, step by step.</span></div>
         </div>
-        <p class="pi-paste__cap">Paste the whole delimited block after typing <span style="color:var(--on-dark);">Load PRO: pricing</span> — the model reads it as curated depth.</p>
-        <div style="margin-top:18px;">
-          <button class="pi-load" type="button" data-copy="Load PRO: pricing" aria-label="Copy the command: Load PRO pricing">
-            <span class="pi-load__icon" aria-hidden="true">⧉</span>
-            <span>Copy&nbsp;<span class="pi-load__cmd">Load PRO: pricing</span></span>
-          </button>
-        </div>
+        <p class="pi-map__who">For you</p>
+        <a class="pi-file pi-file--you" href="../guide/index.html"><b>Field Guide</b><span>The same content as SKILL.md, as web pages for people.</span></a>
       </div>
     </div>
   </section>
@@ -220,26 +187,32 @@
   <section class="ps-band ps-band--cream2" id="how" data-screen-label="How it works">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>The paste mechanic</p>
-        <h2 class="ps-h2" data-reveal>Three moves, no install.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The base file is self-sufficient. Everything below loads on demand.</p>
+        <p class="ps-eyebrow" data-reveal>How to use it</p>
+        <h2 class="ps-h2" data-reveal>Three steps, no install.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Did you <a href="../start/index.html#install">install the skill</a>? Then the modules are already in it, and your AI opens the right one.</p>
       </div>
 
       <div class="pi-steps" data-stagger="scale">
         <div class="pi-step">
           <span class="pi-step__n">Step 1</span>
-          <p class="pi-step__t">Name the module</p>
-          <p class="pi-step__b">Type <code>Load PRO: pricing</code> (or <code>ai-evals</code>, <code>positioning</code>…). This tells the assistant which curated block is coming.</p>
+          <p class="pi-step__t">Give the base file</p>
+          <p class="pi-step__b">Your assistant needs SKILL.md first, in every new chat. You can also save it for every chat.</p>
+          <p class="pi-step__do"><a href="../start/index.html">Get SKILL.md &rarr;</a></p>
         </div>
         <div class="pi-step">
           <span class="pi-step__n">Step 2</span>
-          <p class="pi-step__t">Paste the block</p>
-          <p class="pi-step__b">Copy the matching <code>pro/&lt;module&gt;.md</code> file and paste it — delimited <code>===== BEGIN PRO: NAME =====</code> to <code>===== END PRO: NAME =====</code> so the boundary is unambiguous.</p>
+          <p class="pi-step__t">Paste one module</p>
+          <p class="pi-step__b">Only when a job needs it. Type <code>Load PRO: pricing</code> in the chat. Then open the text below. It opens on GitHub in a new tab: press the copy button there (on a phone: ⋯, then Copy) and paste it.</p>
+          <p class="pi-step__do"><a href="https://github.com/gtm-k/product-skill/blob/main/pro/pricing.md" target="_blank" rel="noopener">Open the pricing text &rarr;</a></p>
+          <button class="pi-load pi-load--lite" type="button" data-copy="Load PRO: pricing" aria-label="Copy the command: Load PRO pricing">
+            <span class="pi-load__icon" aria-hidden="true">⧉</span>
+            <span>Copy the command</span>
+          </button>
         </div>
         <div class="pi-step">
           <span class="pi-step__n">Step 3</span>
-          <p class="pi-step__t">Get worked depth</p>
-          <p class="pi-step__b">Now the answer runs the actual method — survey wording, formulas, worked numbers — not a paraphrase. The block is plain text: identical bytes on every platform.</p>
+          <p class="pi-step__t">Ask your question</p>
+          <p class="pi-step__b">The answer now follows the full method. Without the module, your assistant must say that it answers from the base file only.</p>
         </div>
       </div>
     </div>
@@ -249,146 +222,159 @@
   <section class="ps-band ps-band--cream" id="modules" data-screen-label="Modules">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>The seven modules</p>
-        <h2 class="ps-h2" data-reveal>Load the depth the job actually needs.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Each card carries the exact <code style="font-family:var(--mono);font-size:.9em;">Load PRO:</code> command and its use-when, verbatim from the base file's PRO index.</p>
+        <p class="ps-eyebrow" data-reveal>The twelve modules</p>
+        <h2 class="ps-h2" data-reveal>Which one fits your job?</h2>
+        <p class="ps-lead ps-measure" data-reveal>Seven cards open a page with the full method. Five cards list their topics, and the full text is on GitHub.</p>
       </div>
 
       <div class="pi-mods" data-stagger>
 
-        <!-- Pricing — LIVE -->
-        <a class="pi-mod" href="pricing/index.html">
+        <!-- Pricing -->
+        <div class="pi-mod pi-mod--page">
           <div class="pi-mod__head">
             <h3 class="pi-mod__name">Pricing &amp; Packaging</h3>
             <span class="pi-mod__count">9 tools + check</span>
           </div>
-          <span class="pi-mod__cmd">Load PRO: <b>pricing</b></span>
-          <p class="pi-mod__use">WTP study, tiering, outcome/AI pricing, packaging redesign</p>
-          <div class="pi-mod__foot">
-            <span class="pi-mod__go">Open module &rarr;</span>
-            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
+          <p class="pi-mod__when">Use it when you must set or defend an actual price.</p>
+          <p class="pi-mod__use">WTP study, tiering, outcome/AI pricing, packaging redesign. New topic: Price rises, discounts and billing.</p>
+          <div class="pi-mod__foot"><code class="pi-mod__cmd">Load PRO: pricing</code>
+            <a class="pi-mod__go" href="pricing/index.html">Open the page &rarr;</a>
           </div>
-        </a>
+        </div>
 
-        <!-- AI & Evals — LIVE -->
-        <a class="pi-mod" href="ai-evals/index.html">
+        <!-- AI -->
+        <div class="pi-mod pi-mod--page">
           <div class="pi-mod__head">
             <h3 class="pi-mod__name">AI Products &amp; Evals</h3>
             <span class="pi-mod__count">11 sections</span>
           </div>
-          <span class="pi-mod__cmd">Load PRO: <b>ai-evals</b></span>
-          <p class="pi-mod__use">full eval plan, judge + agent evals, monitoring/EDDOps, MVQ bars</p>
-          <div class="pi-mod__foot">
-            <span class="pi-mod__go">Open module &rarr;</span>
-            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
+          <p class="pi-mod__when">Use it when you must know if an AI feature is good enough.</p>
+          <p class="pi-mod__use">full eval plan, judge + agent evals, monitoring (EDDOps), quality bars (MVQ). New topic: AI feature design and own use.</p>
+          <div class="pi-mod__foot"><code class="pi-mod__cmd">Load PRO: ai-evals</code>
+            <a class="pi-mod__go" href="ai-evals/index.html">Open the page &rarr;</a>
           </div>
-        </a>
+        </div>
 
-        <!-- Positioning — LIVE -->
-        <a class="pi-mod" href="positioning/index.html">
+        <!-- Positioning -->
+        <div class="pi-mod pi-mod--page">
           <div class="pi-mod__head">
             <h3 class="pi-mod__name">Positioning &amp; GTM</h3>
             <span class="pi-mod__count">10 sections</span>
           </div>
-          <span class="pi-mod__cmd">Load PRO: <b>positioning</b></span>
-          <p class="pi-mod__use">end-to-end Dunford derivation, sales-pitch build, launch plan</p>
-          <div class="pi-mod__foot">
-            <span class="pi-mod__go">Open module &rarr;</span>
-            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
+          <p class="pi-mod__when">Use it when you must say what your product is, build the sales pitch or plan a launch.</p>
+          <p class="pi-mod__use">end-to-end Dunford derivation, sales-pitch build, launch plan. New topic: Rivals, win/loss and deals.</p>
+          <div class="pi-mod__foot"><code class="pi-mod__cmd">Load PRO: positioning</code>
+            <a class="pi-mod__go" href="positioning/index.html">Open the page &rarr;</a>
           </div>
-        </a>
+        </div>
 
-        <!-- Growth — in progress -->
-        <a class="pi-mod" href="growth/index.html">
+        <!-- Growth -->
+        <div class="pi-mod pi-mod--page">
           <div class="pi-mod__head">
             <h3 class="pi-mod__name">Experimentation &amp; Growth</h3>
             <span class="pi-mod__count">10 sections</span>
           </div>
-          <span class="pi-mod__cmd">Load PRO: <b>growth</b></span>
-          <p class="pi-mod__use">OEC design, growth-loop modeling, PLG motion sequencing</p>
-          <div class="pi-mod__foot">
-            <span class="pi-mod__go">Open module &rarr;</span>
-            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
+          <p class="pi-mod__when">Use it when you choose how the product grows, or when you must trust the result of an experiment.</p>
+          <p class="pi-mod__use">OEC design, growth-loop modeling, PLG motion sequencing. New topics: <a href="../topics/activation-and-churn/index.html">Activation, retention, churn and channels</a>; <a href="../topics/no-ab-proof/index.html">Prove a change without A/B tests</a>; <a href="../topics/behavioral-economics/index.html">Behavioral economics for products</a>.</p>
+          <div class="pi-mod__foot"><code class="pi-mod__cmd">Load PRO: growth</code>
+            <a class="pi-mod__go" href="growth/index.html">Open the page &rarr;</a>
           </div>
-        </a>
+        </div>
 
-        <!-- Discovery — in progress -->
-        <a class="pi-mod" href="discovery/index.html">
+        <!-- Discovery -->
+        <div class="pi-mod pi-mod--page">
           <div class="pi-mod__head">
             <h3 class="pi-mod__name">Discovery &amp; Research</h3>
             <span class="pi-mod__count">10 sections</span>
           </div>
-          <span class="pi-mod__cmd">Load PRO: <b>discovery</b></span>
-          <p class="pi-mod__use">interview guides, OST build-out, assumption-test design, needs&rarr;spec (House of Quality / QFD)</p>
-          <div class="pi-mod__foot">
-            <span class="pi-mod__go">Open module &rarr;</span>
-            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
+          <p class="pi-mod__when">Use it when you prepare customer interviews, or want to test a risky assumption.</p>
+          <p class="pi-mod__use">interview guides, opportunity solution tree, assumption tests, from needs to a spec (House of Quality)</p>
+          <div class="pi-mod__foot"><code class="pi-mod__cmd">Load PRO: discovery</code>
+            <a class="pi-mod__go" href="discovery/index.html">Open the page &rarr;</a>
           </div>
-        </a>
+        </div>
 
-        <!-- Metrics — in progress -->
-        <a class="pi-mod" href="metrics/index.html">
+        <!-- Metrics -->
+        <div class="pi-mod pi-mod--page">
           <div class="pi-mod__head">
             <h3 class="pi-mod__name">Metrics &amp; North Star</h3>
             <span class="pi-mod__count">10 sections</span>
           </div>
-          <span class="pi-mod__cmd">Load PRO: <b>metrics</b></span>
-          <p class="pi-mod__use">North Star + input-metric tree, value-driver tree, R&amp;D-portfolio / platform-renewal metrics, guardrail design, agent metrics</p>
-          <div class="pi-mod__foot">
-            <span class="pi-mod__go">Open module &rarr;</span>
-            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
-          </div>
-        </a>
-
-        <!-- Strategy — in progress -->
-        <a class="pi-mod" href="strategy/index.html">
-          <div class="pi-mod__head">
-            <h3 class="pi-mod__name">Strategy &amp; Roadmap</h3>
-            <span class="pi-mod__count">the deep module</span>
-          </div>
-          <span class="pi-mod__cmd">Load PRO: <b>strategy</b></span>
-          <p class="pi-mod__use">Strategy Blocks, platform/product-family + multi-sided-platform strategy, integrate-vs-modularize &amp; profit migration, Ten Types of Innovation, project-type mix, tech-commoditization, postponement, IfM roadmapping, Aumayr Business Plan</p>
-          <div class="pi-mod__foot">
-            <span class="pi-mod__go">Open module &rarr;</span>
-            <span class="pi-mod__chip" style="color:var(--fix);border-color:rgba(47,111,94,.4);">Live</span>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== THE RULE ===== -->
-  <section class="ps-band ps-band--dark" id="rule" data-screen-label="The rule">
-    <div class="ps-inner">
-      <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Actor-observability · never fake depth</p>
-        <h2 class="ps-h2" data-reveal>The one rule that makes the layer trustworthy.</h2>
-        <p class="ps-lead ps-measure" data-reveal>If the assistant has the block neither in context nor as a bundled file, it can't see the curated depth — so it must not pretend to. This is the load-bearing contract, quoted verbatim from the base file.</p>
-      </div>
-
-      <div class="pi-rule" data-reveal>
-        <span class="pi-rule__mark" aria-hidden="true">!</span>
-        <div>
-          <p class="pi-rule__label">Rule (actor-observability — never fake depth)</p>
-          <div class="pi-rule__body">
-            <p>if a requested <code>Load PRO</code> block is <b>not</b> already in context,</p>
-            <div class="ps-pair">
-              <div class="ps-pair__side ps-pair__side--yes">
-                <p class="ps-pair__t">read <code>pro/&lt;module&gt;.md</code></p>
-                <p>only if you really have it as a bundled file.</p>
-              </div>
-              <div class="ps-pair__side ps-pair__side--no">
-                <p class="ps-pair__t">Otherwise do <b>NOT</b> improvise curated depth:</p>
-                <ul class="pi-rule__do" role="list">
-                  <li>reply with the link to copy it from <code>https://github.com/gtm-k/product-skill/blob/<wbr>main/pro/&lt;module&gt;.md</code></li>
-                  <li><b>and</b> offer a clearly <em>flagged lower-fidelity</em> answer from the base file.</li>
-                </ul>
-              </div>
-            </div>
-            <p>State which you're giving.</p>
+          <p class="pi-mod__when">Use it when you choose a North Star and its inputs, or when a number looks good and you do not trust it.</p>
+          <p class="pi-mod__use">North Star + input-metric tree, value-driver tree, R&amp;D-portfolio / platform-renewal metrics, guardrail design, agent metrics. New topic: Tracking plans and metric drops.</p>
+          <div class="pi-mod__foot"><code class="pi-mod__cmd">Load PRO: metrics</code>
+            <a class="pi-mod__go" href="metrics/index.html">Open the page &rarr;</a>
           </div>
         </div>
+
+        <!-- Strategy -->
+        <div class="pi-mod pi-mod--page">
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">Strategy &amp; Roadmap</h3>
+            <span class="pi-mod__count">19 sections</span>
+          </div>
+          <p class="pi-mod__when">Use it when you write a strategy or a business plan, or decide to build, partner or buy.</p>
+          <p class="pi-mod__use">Strategy Blocks, platform strategy, types of innovation, project mix, roadmap workshops, business plan (Aumayr) and more</p>
+          <div class="pi-mod__foot"><code class="pi-mod__cmd">Load PRO: strategy</code>
+            <a class="pi-mod__go" href="strategy/index.html">Open the page &rarr;</a>
+          </div>
+        </div>
+
+        <div class="pi-mod">
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">People &amp; Stakeholders</h3>
+            <span class="pi-mod__count">4 topics</span>
+          </div>
+          <p class="pi-mod__when">Use it when it is not clear who decides, when you must bring bad news, or when you hire.</p>
+          <p class="pi-mod__k">Read a topic</p>
+          <ul class="pi-topics" role="list"><li><a href="../topics/stakeholders/index.html">Stakeholders and decision rights</a></li><li><a href="../topics/incoming-requests/index.html">Requests, surveys and PM time</a></li><li><a href="../topics/exec-updates/index.html">Executive updates and bad news</a></li><li><a href="../topics/people-and-career/index.html">Hire, coach and promote PMs</a></li></ul>
+          <div class="pi-mod__foot"><code class="pi-mod__cmd">Load PRO: people</code><a class="pi-mod__go" href="https://github.com/gtm-k/product-skill/blob/main/pro/people.md">Full text on GitHub &rarr;</a></div>
+        </div>
+
+        <div class="pi-mod">
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">Delivery &amp; Engineering</h3>
+            <span class="pi-mod__count">3 topics</span>
+          </div>
+          <p class="pi-mod__when">Use it when you cut work into slices, set a date, or decide go or no-go.</p>
+          <p class="pi-mod__k">Read a topic</p>
+          <ul class="pi-topics" role="list"><li><a href="../topics/plan-and-release/index.html">Slices, dates, go/no-go, releases</a></li><li><a href="../topics/engineering-health/index.html">Debt, bugs, outages and rewrites</a></li><li><a href="../topics/api-internal-data-products/index.html">APIs, internal tools, data products</a></li></ul>
+          <div class="pi-mod__foot"><code class="pi-mod__cmd">Load PRO: delivery</code><a class="pi-mod__go" href="https://github.com/gtm-k/product-skill/blob/main/pro/delivery.md">Full text on GitHub &rarr;</a></div>
+        </div>
+
+        <div class="pi-mod">
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">Commercial &amp; Deals</h3>
+            <span class="pi-mod__count">3 topics</span>
+          </div>
+          <p class="pi-mod__when">Use it when you ask for money, plan the year, or buy, partner or merge.</p>
+          <p class="pi-mod__k">Read a topic</p>
+          <ul class="pi-topics" role="list"><li><a href="../topics/yearly-plan/index.html">Yearly plan and hiring freeze</a></li><li><a href="../topics/business-case/index.html">Business case, forecast and budget</a></li><li><a href="../topics/buy-partner-merge/index.html">Buy, partner, acquire, merge products</a></li></ul>
+          <div class="pi-mod__foot"><code class="pi-mod__cmd">Load PRO: commercial</code><a class="pi-mod__go" href="https://github.com/gtm-k/product-skill/blob/main/pro/commercial.md">Full text on GitHub &rarr;</a></div>
+        </div>
+
+        <div class="pi-mod">
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">Trust, Safety &amp; Law</h3>
+            <span class="pi-mod__count">4 topics</span>
+          </div>
+          <p class="pi-mod__when">Use it when your product can harm someone, a law may apply, or a supplier changes its price or rules.</p>
+          <p class="pi-mod__k">Read a topic</p>
+          <ul class="pi-topics" role="list"><li><a href="../topics/supplier-shock/index.html">Supplier shocks and lock-in</a></li><li><a href="../topics/user-harm/index.html">User harm, minors, abuse and moderation</a></li><li><a href="../topics/legal-duties-triage/index.html">Which legal duties apply</a></li><li><a href="../topics/regulated-after-launch/index.html">Regulated product after launch</a></li></ul>
+          <div class="pi-mod__foot"><code class="pi-mod__cmd">Load PRO: trust</code><a class="pi-mod__go" href="https://github.com/gtm-k/product-skill/blob/main/pro/trust.md">Full text on GitHub &rarr;</a></div>
+        </div>
+
+        <div class="pi-mod">
+          <div class="pi-mod__head">
+            <h3 class="pi-mod__name">Product Types &amp; Stages</h3>
+            <span class="pi-mod__count">3 topics</span>
+          </div>
+          <p class="pi-mod__when">Use it when you make a physical product, start from zero, turn a product around, or work in the public sector.</p>
+          <p class="pi-mod__k">Read a topic</p>
+          <ul class="pi-topics" role="list"><li><a href="../topics/hardware/index.html">Hardware build gates and cost</a></li><li><a href="../topics/hardware-on-sale/index.html">Physical product: stock and returns</a></li><li><a href="../topics/stage-and-setting/index.html">Zero to one, turnaround, public sector</a></li></ul>
+          <div class="pi-mod__foot"><code class="pi-mod__cmd">Load PRO: product-types</code><a class="pi-mod__go" href="https://github.com/gtm-k/product-skill/blob/main/pro/product-types.md">Full text on GitHub &rarr;</a></div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -401,23 +387,23 @@
         <h2 class="ps-h2" data-reveal>Where this connects.</h2>
       </div>
       <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../start/index.html">
+          <span class="ps-rel__kick">Start</span>
+          <p class="ps-rel__name">Give your assistant the base file</p>
+          <p class="ps-rel__desc">SKILL.md works on its own. Many jobs need nothing more.</p>
+          <span class="ps-rel__arrow">Get it &rarr;</span>
+        </a>
         <a class="ps-rel" href="../guide/index.html">
           <span class="ps-rel__kick">Field Guide</span>
-          <p class="ps-rel__name">The field guide</p>
-          <p class="ps-rel__desc">The self-sufficient base layer — one page per discipline. PRO deepens what these pages point to; start here, load a module only when a job needs the worked spine.</p>
+          <p class="ps-rel__name">Read the same content yourself</p>
+          <p class="ps-rel__desc">The same content as the base file, as web pages for people. One page per discipline.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
-        <a class="ps-rel" href="pricing/index.html">
-          <span class="ps-rel__kick">PRO</span>
-          <p class="ps-rel__name">Pricing &amp; Packaging</p>
-          <p class="ps-rel__desc">Run the full spine — EVC ceiling &rarr; Van Westendorp band &rarr; Gabor-Granger revenue-max &rarr; tiers + fences &rarr; cohort check — to a defended list price.</p>
-          <span class="ps-rel__arrow">Open module &rarr;</span>
-        </a>
-        <a class="ps-rel" href="ai-evals/index.html">
-          <span class="ps-rel__kick">PRO</span>
-          <p class="ps-rel__name">AI Products &amp; Evals</p>
-          <p class="ps-rel__desc">The executable eval playbook — error-analysis-first loop, judge validation with a confusion matrix, MVQ bars, shadow-mode rollout with a kill-switch, and agent evals.</p>
-          <span class="ps-rel__arrow">Open module &rarr;</span>
+        <a class="ps-rel" href="../topics/index.html">
+          <span class="ps-rel__kick">Topics</span>
+          <p class="ps-rel__name">Look up one situation</p>
+          <p class="ps-rel__desc">Everyday questions, for example a price rise or an outage.</p>
+          <span class="ps-rel__arrow">Browse &rarr;</span>
         </a>
       </div>
     </div>
@@ -427,7 +413,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../assets/vendor/gsap.min.js"></script>
@@ -475,6 +461,7 @@
     });
   })();
 </script>
+<script type="application/json" id="ps-gloss-page">{"EDDOps": ["Evaluation-driven development", "Failures in real use become new test cases."]}</script>
 <script src="../assets/glossary.js" defer></script>
 </body>
 </html>

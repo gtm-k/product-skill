@@ -1,746 +1,2432 @@
 [
   {
+    "name": "Install product-skill",
+    "oneliner": "One ZIP with the base file and all 12 modules, and the steps for Claude, Gemini, ChatGPT and coding tools.",
+    "tags": "install download zip skill directory agent skill plugin upload claude chatgpt gemini codex cursor copilot setup",
+    "url": "start/index.html#install"
+  },
+  {
     "name": "Industry calibration & base rates",
-    "oneliner": "Detect the user's sector, adapt the defaults — the per-industry gates that change how you ship.",
-    "tags": "calibration industry sector defaults regulated",
+    "oneliner": "What to put first in your industry, and which checks can stop a launch.",
+    "tags": "calibration industry sector defaults regulated per-industry change",
     "url": "guide/calibration/"
   },
   {
     "name": "Fintech / regulated calibration",
-    "oneliner": "Compliance-by-design, Type-1 rigor, model-risk governance, adverse-action notices under ECOA / Reg B.",
-    "tags": "fintech regulated compliance ECOA PSD2 model-risk",
-    "url": "guide/calibration/#sectors"
+    "oneliner": "What comes first in fintech: compliance by design, approval in stages, and the US rules on telling people why credit was refused (ECOA, Reg B).",
+    "tags": "fintech regulated compliance ECOA PSD2 model-risk compliance-by-design cannot governance adverse-action notices",
+    "url": "guide/calibration/#fintech"
   },
   {
     "name": "Healthcare calibration",
-    "oneliner": "Cures Act CDS carve-out, BAAs, FHIR / SMART-on-FHIR, clinical safety governance.",
-    "tags": "healthcare HIPAA FDA FHIR clinical",
-    "url": "guide/calibration/#sectors"
+    "oneliner": "What comes first in healthcare: patient outcomes, patient data, and whether your software counts as a medical device.",
+    "tags": "healthcare HIPAA FDA FHIR clinical cds carve-out smart-on-fhir safety governance",
+    "url": "guide/calibration/#healthcare"
   },
   {
     "name": "Marketplace liquidity calibration",
-    "oneliner": "Value is bounded by the short side — min(supply,demand); instrument per-segment liquidity before scoring.",
-    "tags": "marketplace liquidity two-sided GMV",
-    "url": "guide/calibration/#sectors"
+    "oneliner": "A marketplace is only as strong as its smaller side, buyers or sellers. Measure both sides before you score ideas.",
+    "tags": "marketplace liquidity two-sided GMV bounded supply demand segment",
+    "url": "guide/calibration/#marketplace"
   },
   {
     "name": "AI/ML calibration",
-    "oneliner": "Evals-as-QA owns quality; test Model-Capability on a golden set before any UI; fairness is a guardrail metric.",
-    "tags": "ai ml evals fairness responsible",
-    "url": "guide/calibration/#sectors"
+    "oneliner": "Test the AI with evals, check early that the model can do the job at all, and treat fairness as a limit.",
+    "tags": "ai ml evals fairness responsible evals-as-qa quality model-capability golden ui guardrail metric",
+    "url": "guide/calibration/#ai"
   },
   {
     "name": "Base rates",
-    "oneliner": "~80% of shipped features rarely used; most orgs use AI, but only ~37% report any EBIT impact and ~6% a significant one (5%+ of EBIT) — directional anchors.",
-    "tags": "base rates benchmarks pendo mckinsey",
+    "oneliner": "~80% of shipped features are rarely used. Most companies use AI, but only ~37% report any effect on profit (EBIT) and ~6% a significant one.",
+    "tags": "base rates benchmarks pendo mckinsey impact directional anchors",
     "url": "guide/calibration/#base-rates"
   },
   {
     "name": "Decision heuristics & anti-patterns",
-    "oneliner": "Name the rule before you argue the case — and classify the door before you decide.",
-    "tags": "decision heuristics anti-patterns reversibility",
+    "oneliner": "Quick rules for hard calls, and the mistakes teams make most, each with its fix.",
+    "tags": "decision heuristics anti-patterns reversibility classify decide",
     "url": "guide/heuristics/"
   },
   {
     "name": "Reversibility (Type-1 / Type-2)",
-    "oneliner": "Type-2 (reversible) decide fast; Type-1 (irreversible) slow down.",
-    "tags": "reversibility one-way door two-way decision",
+    "oneliner": "Can you undo the decision? Decide fast (Type-2). You can't? Slow down (Type-1).",
+    "tags": "reversibility one-way door two-way decision reversible irreversible",
     "url": "guide/heuristics/#heuristics"
   },
   {
     "name": "Build-trap detector",
-    "oneliner": "Five tells that success is being measured in features shipped, not outcomes.",
-    "tags": "build trap perri outcomes",
+    "oneliner": "Five signs that your team counts shipped features instead of results.",
+    "tags": "build trap perri outcomes success measured",
     "url": "guide/heuristics/#heuristics"
   },
   {
     "name": "Sharp-problem test",
-    "oneliner": "Pass all three — alternatives, prevalence, value — or keep discovering; 'I need this now' is a hint, not a pass.",
-    "tags": "sharp problem udezue discovery",
+    "oneliner": "Is the problem worth solving? It must pass three checks: what people do today, how many have it, and if someone will pay.",
+    "tags": "sharp problem udezue discovery alternatives prevalence discovering",
     "url": "guide/discovery/#pointers"
   },
   {
     "name": "Zone-of-Benefit (~3×)",
-    "oneliner": "Once you have a solution: ~3× better than the status quo on the dimension customers feel — a B2B-software heuristic.",
-    "tags": "zone of benefit switching cost inertia",
+    "oneliner": "Your solution must be ~3× better than what people use today, on the point they feel. A rule of thumb for B2B software.",
+    "tags": "zone of benefit switching cost inertia status dimension customers b2b-software heuristic",
     "url": "guide/discovery/#pointers"
   },
   {
-    "name": "Anti-patterns: the tell and the fix",
-    "oneliner": "Eight classic failure modes and five AI-era ones — how you notice each, and the fix that pulls you out.",
-    "tags": "anti-patterns feature factory hippo demo-theater",
+    "name": "Common traps (anti-patterns): the tell and the fix",
+    "oneliner": "Eight classic mistakes and five from the AI era: how you notice each one, and how you get out.",
+    "tags": "anti-patterns feature factory hippo demo-theater failure ai-era common pitfalls mistakes traps vanity metrics metric vanity ivory tower ivory-tower pm analysis paralysis solution-first stakeholder appeasement premature scaling shiny object build every idea",
     "url": "guide/heuristics/#anti-patterns"
   },
   {
     "name": "The operating system — how the skill thinks",
-    "oneliner": "The 5-step loop, the roster, the principles, and the two dials: confidence and altitude.",
-    "tags": "operating protocol router principles confidence bias seniority",
+    "oneliner": "How the AI works with this skill: five steps, its frameworks and principles, and two dials: how sure it is, and for which level it writes.",
+    "tags": "operating protocol router principles confidence bias seniority roster altitude",
     "url": "guide/operating-system/"
   },
   {
     "name": "5-step operating protocol & router",
-    "oneliner": "Clarify only if ambiguous, route the request, pick the ONE right framework, decision-first, tag confidence, blind-spot check.",
-    "tags": "protocol router framework decision-first",
+    "oneliner": "What the AI does with your question: understand it, pick one framework, give the decision first, say how sure it is, name a blind spot.",
+    "tags": "protocol router framework decision-first clarify ambiguous request confidence blind-spot",
     "url": "guide/operating-system/#protocol"
   },
   {
     "name": "Confidence scale & inheritance",
-    "oneliner": "VERY HIGH → SPECULATIVE; any critical LOW or SPECULATIVE sub-recommendation caps a synthesis at MODERATE.",
-    "tags": "confidence inheritance synthesis cap tag",
+    "oneliner": "How sure is an answer, from VERY HIGH to SPECULATIVE? One weak critical part pulls the whole answer down to MODERATE at most.",
+    "tags": "confidence inheritance synthesis cap tag recommendation low",
     "url": "guide/operating-system/#confidence"
   },
   {
     "name": "Tiered bias check",
-    "oneliner": "Full 5-part check for high-stakes or irreversible calls; a one-line blind-spot tag otherwise.",
-    "tags": "bias blind spot survivorship recency contrarian",
+    "oneliner": "For a big decision, or one you can't undo, run the full five-part check. For a small one, name one blind spot.",
+    "tags": "bias blind spot survivorship recency contrarian high-stakes irreversible one-line blind-spot otherwise",
     "url": "guide/operating-system/#confidence"
   },
   {
     "name": "Seniority calibration",
-    "oneliner": "Answer at the right altitude — Evans' Ask→Suggest→Just-Do-It across APM to CPO.",
-    "tags": "seniority calibration evans magic loop altitude",
+    "oneliner": "Fit an answer to the reader's level, from APM (associate product manager) to CPO (chief product officer).",
+    "tags": "seniority calibration evans magic loop altitude suggest just-do-it across",
     "url": "guide/operating-system/#seniority"
   },
   {
     "name": "Three levels of product work",
-    "oneliner": "Impact / Execution / Optics — most execution problems are really strategy, interpersonal or culture problems (Doshi).",
-    "tags": "three levels impact execution optics doshi",
+    "oneliner": "Impact, execution, optics: three kinds of work. A problem in execution is often a problem of strategy, people or culture (Doshi).",
+    "tags": "three levels impact execution optics doshi problems really interpersonal",
     "url": "guide/operating-system/#levels"
   },
   {
     "name": "Strategy — the sequence of bets",
-    "oneliner": "Strategy is what you say NO to — a focused sequence of bets with a defensibility spine.",
-    "tags": "strategy bets operating model playing to win DHM",
+    "oneliner": "Strategy is what you say no to: which bets you make, in which order, and why rivals can't easily copy them.",
+    "tags": "strategy bets operating model playing to win DHM focused defensibility",
     "url": "guide/strategy/"
   },
   {
     "name": "GLEe — Get-big → Lead → Expand",
-    "oneliner": "Biddle's arc for a board-grade strategy memo: three phases in order over 10-15 years, sized bottom-up at each step.",
-    "tags": "glee biddle get-big lead expand exec strategy memo cpo dhm",
+    "oneliner": "Biddle's long plan in three phases: get big, lead, expand. For a board memo that looks 10-15 years ahead.",
+    "tags": "glee biddle get-big lead expand exec strategy memo cpo dhm board-grade bottom-up",
     "url": "guide/strategy/#cascade"
   },
   {
     "name": "Strategy Blocks",
-    "oneliner": "Funnel 50-150 problem statements → 10-15 areas scored on 4 dims (incl. uniqueness) → top ~3 pillars + non-goals.",
-    "tags": "strategy blocks janakiraman funnel pillars",
+    "oneliner": "Write a strategy: collect 50-150 problem statements, score 10-15 areas, keep the top ~3, and say what you will not do.",
+    "tags": "strategy blocks janakiraman funnel pillars scored uniqueness non-goals",
     "url": "guide/strategy/#foundations"
   },
   {
     "name": "Playing-to-Win cascade",
-    "oneliner": "Five reinforcing choices — aspiration, where, how, capabilities, systems (Lafley & Martin).",
-    "tags": "playing to win cascade lafley martin",
+    "oneliner": "Five choices that support each other: what you want, where you play, how you win, what you must be good at, which systems help (Lafley & Martin).",
+    "tags": "playing to win cascade lafley martin reinforcing aspiration capabilities",
     "url": "guide/strategy/#cascade"
   },
   {
     "name": "Market-entry sequence",
-    "oneliner": "Attractiveness → intensity → beachhead → Build-Partner-Buy → go/no-go with kill criteria.",
-    "tags": "market entry TAM SAM SOM beachhead build partner buy",
+    "oneliner": "Should you enter a market? Check if it is attractive, how hard rivals fight, where to start, and what would make you stop.",
+    "tags": "market entry TAM SAM SOM beachhead build partner buy attractiveness intensity build-partner-buy criteria",
     "url": "guide/strategy/#markets"
   },
   {
     "name": "Platform share vs vary",
-    "oneliner": "Intent, variant grid, horizon, share-vs-vary by level — and divergence erodes commonality by default.",
-    "tags": "platform architecture share vary modular integral",
+    "oneliner": "Several products on one platform: what do they share, and what may differ? Without care, they drift apart.",
+    "tags": "platform architecture share vary modular integral intent variant horizon share-vs-vary divergence erodes commonality default",
     "url": "guide/strategy/#architecture"
   },
   {
     "name": "Ten Types of Innovation",
-    "oneliner": "Configuration / Offering / Experience — a diagnostic, not a sequence; product/tech is easiest to copy.",
-    "tags": "ten types innovation doblin ambition dial",
+    "oneliner": "Ten ways to innovate, not only in the product. A check, not a sequence: the product is the easiest part to copy.",
+    "tags": "ten types innovation doblin ambition dial configuration offering experience diagnostic",
     "url": "guide/strategy/#systems"
   },
   {
     "name": "Discovery — continuous discovery",
-    "oneliner": "Build is cheap; knowing what to build is the constraint. A weekly habit, not a project.",
-    "tags": "discovery torres OST interviewing assumption testing JTBD",
+    "oneliner": "Building is cheap; knowing what to build is the hard part. Learn from customers every week.",
+    "tags": "discovery torres OST interviewing assumption testing JTBD constraint weekly project",
     "url": "guide/discovery/"
   },
   {
     "name": "Opportunity Solution Tree",
-    "oneliner": "Outcome → opportunities → solutions → assumption tests; every solution ladders to an outcome.",
-    "tags": "OST opportunity solution tree torres",
+    "oneliner": "A tree that links one result to customer needs, ideas and tests, so that every idea serves the result.",
+    "tags": "OST opportunity solution tree torres outcome opportunities solutions assumption ladders",
     "url": "guide/discovery/#continuous"
   },
   {
     "name": "JTBD & the Four Forces",
-    "oneliner": "Frame the struggle not the feature; push/pull vs anxiety/inertia as the churn diagnostic.",
-    "tags": "jtbd christensen moesta spiek four forces job story milkshake",
+    "oneliner": "Which job do people hire your product for, what makes them switch, and what holds them back?",
+    "tags": "jtbd christensen moesta spiek four forces job story milkshake struggle feature anxiety inertia diagnostic",
     "url": "guide/discovery/#jtbd"
   },
   {
     "name": "Prioritization — pick the method",
-    "oneliner": "Match the method to the decision, not just the backlog size — and don't run them all.",
-    "tags": "prioritization RICE ICE WSJF MoSCoW Kano ODI LNO GEM",
+    "oneliner": "Which idea comes first? Match the method to the decision, and use one, not all.",
+    "tags": "prioritization RICE ICE WSJF MoSCoW Kano ODI LNO GEM backlog",
     "url": "guide/prioritization/"
   },
   {
     "name": "Method selection — RICE, WSJF, Kano…",
-    "oneliner": "Eight methods with use-when, don't, and the one calibration each gets wrong; kill <50% confidence.",
-    "tags": "RICE WSJF CD3 kano moscow ODI method selection",
+    "oneliner": "Eight ways to rank ideas: when to use each, when not, and what people get wrong with it.",
+    "tags": "RICE WSJF CD3 kano moscow ODI method selection methods use-when calibration confidence",
     "url": "guide/prioritization/#methods"
   },
   {
     "name": "Portfolio mode & Aggregate Project Plan",
-    "oneliner": "Allocate across Strategic Buckets before ranking; APP sets the type-mix and capacity cushion.",
-    "tags": "portfolio strategic buckets aggregate project plan wheelwright clark",
+    "oneliner": "First divide people and money between kinds of bets. Rank ideas only after that.",
+    "tags": "portfolio strategic buckets aggregate project plan wheelwright clark allocate across ranking app type-mix capacity cushion",
     "url": "guide/prioritization/#portfolio"
   },
   {
     "name": "Org, ProdOps & roadmap",
-    "oneliner": "Org design is the fit between work, people, formal structure and culture, given your strategy — cascade OKRs by rank and you break it.",
-    "tags": "org prodops roadmap operating model topology okr congruence",
+    "oneliner": "How to set up product teams: work, people, structure and culture must fit each other and your strategy.",
+    "tags": "org prodops roadmap operating model topology okr congruence design formal cascade",
     "url": "guide/org/"
   },
   {
     "name": "Product Operating Model (5 concepts)",
-    "oneliner": "Turn feature teams into empowered teams — and empowered teams need stronger managers, not fewer.",
-    "tags": "operating model cagan svpg empowered teams culture strategy discovery delivery",
+    "oneliner": "From teams that are told what to build to teams that get a problem to solve. They need stronger managers, not fewer.",
+    "tags": "operating model cagan svpg empowered teams culture strategy discovery delivery feature",
     "url": "guide/org/#operating-model"
   },
   {
     "name": "Team Topologies",
-    "oneliner": "Four team types by what they own: stream-aligned (default), platform, enabling, complicated-subsystem.",
+    "oneliner": "Four kinds of teams by what they own: stream-aligned (the default), platform, enabling, complicated-subsystem.",
     "tags": "team topologies skelton pais stream-aligned platform enabling shipyard",
     "url": "guide/org/#operating-model"
   },
   {
     "name": "OKRs — beating the cascade trap",
-    "oneliner": "Share the Objective; each squad commits a distinct KR. Sub-total KRs mean you've cascaded.",
-    "tags": "okr cutler cascade anti-cascade confidence scoring product kata",
+    "oneliner": "Share one objective, and let each team commit to its own key result. If the team results only add up to the area's number, something is wrong.",
+    "tags": "okr cutler cascade anti-cascade confidence scoring product kata commits distinct sub-total cascaded",
     "url": "guide/org/#okrs"
   },
   {
     "name": "Layered roadmap (Now/Next/Later + Phaal)",
-    "oneliner": "One roadmap, three audience cuts, over a why/what/how canvas on one timeline.",
-    "tags": "roadmap mironov phaal t-plan now next later know-why",
+    "oneliner": "One roadmap (Now, Next, Later), shown in three versions for three audiences.",
+    "tags": "roadmap mironov phaal t-plan now next later know-why canvas timeline",
     "url": "guide/org/#roadmap"
   },
   {
     "name": "Nadler-Tushman Congruence Model",
-    "oneliner": "Work, people, structure and culture must fit each other — leverage is the biggest misfit.",
-    "tags": "congruence nadler tushman org fit reorg aumayr raci",
+    "oneliner": "Work, people, structure and culture must fit each other. Look for the biggest misfit: a fix there helps most.",
+    "tags": "congruence nadler tushman org fit reorg aumayr raci leverage",
     "url": "guide/org/#congruence"
   },
   {
     "name": "Execution, lifecycle & sunsetting",
-    "oneliner": "Shipping starts a product's life, not the finish — then the call is reinvest, harvest, migrate or kill.",
-    "tags": "execution lifecycle sunsetting dual-track plc deprecation stage-gate",
+    "oneliner": "Shipping is the start of a product's life. Later you choose: invest again, harvest, move users, or stop.",
+    "tags": "execution lifecycle sunsetting dual-track plc deprecation stage-gate starts finish reinvest migrate",
     "url": "guide/execution/"
   },
   {
     "name": "Dual-track agile",
-    "oneliner": "Discovery runs parallel to delivery — ~20–30% of PM time weekly, feeding the backlog 1–2 sprints ahead.",
-    "tags": "dual-track agile discovery delivery torres cagan proto-cycle",
+    "oneliner": "Keep learning while the team builds: ~20–30% of a PM's time each week goes to discovery, 1–2 sprints ahead.",
+    "tags": "dual-track agile discovery delivery torres cagan proto-cycle parallel weekly feeding backlog weekly schedule monday friday calendar my week",
     "url": "guide/execution/#build"
   },
   {
     "name": "Product lifecycle (PLC) management",
-    "oneliner": "Intro → Growth → Maturity → Decline, each with its move; run age-structure analysis on the portfolio.",
-    "tags": "plc lifecycle aumayr age-structure intro growth maturity decline",
+    "oneliner": "From intro to decline, each stage needs another move. Check also that your products are not all old.",
+    "tags": "plc lifecycle aumayr age-structure intro growth maturity decline analysis portfolio",
     "url": "guide/execution/#lifecycle"
   },
   {
     "name": "Sunset-or-double-down 2×2",
-    "oneliner": "Usage trend × strategic fit → reinvest / harvest / migrate / kill; frame the kill as opportunity cost.",
-    "tags": "sunsetting deprecation 2x2 reinvest harvest migrate kill political",
+    "oneliner": "Keep a product or stop it? Compare its usage trend with how well it fits the strategy.",
+    "tags": "sunsetting deprecation 2x2 reinvest harvest migrate kill political strategic opportunity",
     "url": "guide/execution/#sunsetting"
   },
   {
     "name": "Cooper Stage-Gate (pointer)",
-    "oneliner": "Gate NPD on a differentiated, superior product with sharp early definition; NewProd ~73–84% (directional).",
-    "tags": "stage-gate cooper newprod productivity index strategic buckets npd",
+    "oneliner": "Checkpoints between the stages of a new product: go on only with a clearly better product and an early, sharp definition.",
+    "tags": "stage-gate cooper newprod productivity index strategic buckets npd differentiated superior directional",
     "url": "guide/execution/#lifecycle"
   },
   {
     "name": "Career",
-    "oneliner": "Coach to the gap not the title; the Magic Loop usually repeats from step 4; bet your ladder on problem selection, taste and eval ownership.",
-    "tags": "career skills matrix magic loop evans super-ic promotion",
+    "oneliner": "How you grow as a PM: the skills of each level, and a loop that turns help for your manager into growth.",
+    "tags": "career skills matrix magic loop evans super-ic promotion usually repeats problem selection ownership",
     "url": "guide/career/"
   },
   {
     "name": "PM skills matrix (8×5)",
-    "oneliner": "Eight domains across five levels, APM to VP/CPO — a strong APM can out-execute a weak Director on a row.",
-    "tags": "skills matrix apm pm senior director vp cpo career levels",
+    "oneliner": "Eight skills at five levels, from APM (associate product manager) to VP or CPO. Find your level in each one.",
+    "tags": "skills matrix apm pm senior director vp cpo career levels domains across strong out-execute",
     "url": "guide/career/#matrix"
   },
   {
     "name": "Magic Loop (Ethan Evans)",
-    "oneliner": "Do the job, ask how to help, do what's asked, then ask to help in a way that grows you toward a goal you name, do it — usually repeat from step 4; trust is with this manager.",
+    "oneliner": "Do your job well, help your manager, then ask for work that also grows you toward a goal you name. Usually repeat from that ask.",
     "tags": "magic loop ethan evans ask suggest just-do-it trust goal",
     "url": "guide/career/#magic-loop"
   },
   {
     "name": "Super-IC / the great flattening",
-    "oneliner": "AI cuts build cost, but one person replacing a team stays rare — bet your ladder on problem selection, taste and eval ownership over headcount (directional).",
-    "tags": "super-ic great flattening ai judgment eval ownership career",
+    "oneliner": "AI cuts build cost. So build your career on judgment: pick the right problem, know what good looks like, own the tests of the AI.",
+    "tags": "super-ic great flattening ai judgment eval ownership career person replacing selection headcount directional",
     "url": "guide/career/#super-ic"
   },
   {
     "name": "Growth, PLG & experimentation",
-    "oneliner": "Compounding loops and trustworthy experiments — most of the discipline is refusing to fool yourself.",
-    "tags": "growth plg experimentation loops ab test oec srm",
+    "oneliner": "How a product grows by itself, and how to test a change without fooling yourself.",
+    "tags": "growth plg experimentation loops ab test oec srm compounding trustworthy experiments discipline refusing",
     "url": "guide/growth/"
   },
   {
     "name": "Product-led growth (PLG)",
-    "oneliner": "Use it when the product is the engine; it's hybrid at scale; NRR is the PLG North Star.",
-    "tags": "plg verna hybrid growth loops reforge ttv nrr free-to-paid",
+    "oneliner": "The product itself wins and grows customers. When this fits, and why large companies still mix it with sales.",
+    "tags": "plg verna hybrid growth loops reforge ttv nrr free-to-paid engine",
     "url": "guide/growth/#plg"
   },
   {
     "name": "PQA > PQL",
-    "oneliner": "B2B buys at the account level — score Product-Qualified Accounts, and ring-fence product-led sales.",
-    "tags": "pqa pql product-qualified account verna ring-fence painted-door",
+    "oneliner": "In B2B a company buys, not one user. So score how a whole account uses the product (PQA), not single users (PQL).",
+    "tags": "pqa pql product-qualified account verna ring-fence painted-door accounts product-led",
     "url": "guide/growth/#plg"
   },
   {
     "name": "PLG benchmarks",
-    "oneliner": "Directional: self-serve standard freemium free→paid within ~6 months 3–5% good, 8–12% great; NRR >100% healthy, ~120%+ best-in-class at mid/high ACV.",
-    "tags": "benchmarks plg free-to-paid nrr chartmogul directional",
+    "oneliner": "Rough figures for a free product: 3–5% of users who pay within ~6 months is good, 8–12% is great. Also for net revenue retention (NRR).",
+    "tags": "benchmarks plg free-to-paid nrr chartmogul directional self-serve standard freemium healthy best-in-class acv annual contract",
     "url": "guide/growth/#benchmarks"
   },
   {
     "name": "Experimentation rigor",
-    "oneliner": "OEC + guardrails, SRM-first, validity gate, static segments, invariant check — and when not to test.",
-    "tags": "experimentation kohavi srm twyman oec sutva bonferroni raviv",
+    "oneliner": "Rules for A/B tests you can trust: one main metric, limits that must not break, a check of the traffic split, and when not to test.",
+    "tags": "experimentation kohavi srm twyman oec sutva bonferroni raviv guardrails srm-first validity static segments invariant",
     "url": "guide/growth/#experimentation"
   },
   {
     "name": "Metrics — North Star, AARRR, HEART & the AI stack",
-    "oneliner": "Instrument ONE metric, not the table — every metric is a proxy that needs a paired guardrail.",
-    "tags": "metrics north star aarrr heart quick ratio benchmarks guardrail",
+    "oneliner": "Choose one main metric, and pair it with a limit that must not get worse. Every metric only stands in for value.",
+    "tags": "metrics north star aarrr heart quick ratio benchmarks guardrail instrument paired",
     "url": "guide/metrics/"
   },
   {
     "name": "North Star + input tree",
-    "oneliner": "One value-delivery metric + 3-5 movable inputs; two North Stars for marketplaces; re-validate quarterly.",
-    "tags": "north star input tree guardrail taxonomy amplitude",
+    "oneliner": "One number for the value that customers get, with 3-5 inputs that your team can move. Marketplaces need two.",
+    "tags": "north star input tree guardrail taxonomy amplitude value-delivery metric movable re-validate quarterly",
     "url": "guide/metrics/#north-star"
   },
   {
     "name": "AARRR + Quick Ratio",
-    "oneliner": "Acquisition→Activation→Retention→Revenue→Referral (+Resurrection); Quick Ratio = (new+resurrected) ÷ churned MAU.",
-    "tags": "aarrr pirate metrics quick ratio resurrection retention mcclure",
+    "oneliner": "The five stages from a new user to a referral, and a ratio that shows if you win users faster than you lose them.",
+    "tags": "aarrr pirate metrics quick ratio resurrection retention mcclure acquisition activation revenue resurrected churned mau",
     "url": "guide/metrics/#aarrr"
   },
   {
     "name": "Three-tier AI metric stack",
-    "oneliner": "Quality (eval pass-rate) · Experience (task success) · Unit economics (cost per successful task) — never one accuracy number.",
-    "tags": "ai metrics quality experience unit economics vanity",
+    "oneliner": "Three questions for an AI feature: are the answers good, does the user get the job done, and what does each success cost?",
+    "tags": "ai metrics quality experience unit economics vanity pass-rate successful accuracy number",
     "url": "guide/metrics/#ai-stack"
   },
   {
     "name": "AI-Native PM — Evals-as-QA",
-    "oneliner": "Analyze → measure → improve, NOT test-first — the eval suite IS the spec.",
-    "tags": "ai evals qa error analysis llm judge golden set three gulfs",
+    "oneliner": "How to work on AI features: read real answers, test the failures you saw, and test again at every change.",
+    "tags": "ai evals qa error analysis llm judge golden set three gulfs analyze measure improve not test-first",
     "url": "guide/ai-native/"
   },
   {
     "name": "Error analysis + LLM-as-judge",
-    "oneliner": "~60-80% of dev time goes to error analysis and evals; binary+critique judges not Likert, one per failure mode; report TPR and TNR.",
-    "tags": "error analysis open coding axial llm judge tpr tnr saturation",
+    "oneliner": "Read real AI answers and sort the failures. Then an AI judge can mark pass or fail, after you compared it with people.",
+    "tags": "error analysis open coding axial llm judge tpr tnr saturation binary critique judges likert report",
     "url": "guide/ai-native/#evals"
   },
   {
     "name": "MVQ guardrails (Nika)",
-    "oneliner": "Minimum Viable Quality: do-not-ship / acceptable / delight, a cost-per-task envelope, a weekly failure review.",
-    "tags": "mvq minimum viable quality nika cost envelope",
+    "oneliner": "How good must an AI feature be before users see it? Three levels: do not ship, acceptable, delight. Plus a cost limit per task.",
+    "tags": "mvq minimum viable quality nika cost envelope do-not-ship cost-per-task weekly failure review",
     "url": "guide/ai-native/#mvq"
   },
   {
     "name": "Generative vs agentic",
-    "oneliner": "Name the mode — it sets eval, metric, price and guardrail; misclassifying agentic as generative loops in prod.",
-    "tags": "generative agentic trajectory tool-call evals mode fork",
+    "oneliner": "Does the AI write something, or does it act on its own? That decides how you test it, price it and limit it.",
+    "tags": "generative agentic trajectory tool-call evals mode fork metric guardrail misclassifying",
     "url": "guide/ai-native/#mode-fork"
   },
   {
     "name": "AI regulation — EU AI Act, California ADMT, Colorado",
-    "oneliner": "As of Dec 2026, not legal advice: EU Art. 50 and California's risk assessment already apply; US automated-decision duties start 1 Jan 2027; EU high-risk duties start 2 Dec 2027 (Annex III uses) and 2 Aug 2028 (AI that is, or is a safety component of, a product needing third-party assessment).",
-    "tags": "ai regulation eu ai act article 50 high risk annex iii california admt colorado sb 26-189 automated decisions compliance",
+    "oneliner": "As of Dec 2026, not legal advice: which AI rules apply already and which start later, in the EU, California (ADMT: automated decisions) and Colorado.",
+    "tags": "ai regulation eu ai act article 50 high risk annex iii california admt colorado sb 26-189 automated decisions compliance assessment us automated-decision duties high-risk safety component product needing third-party",
     "url": "guide/ai-native/#regulation"
   },
   {
     "name": "AI Product Development Lifecycle (AIPDL)",
-    "oneliner": "Nika's six stages, ideation to roll-out. Our addition: monitor & iterate as a stage, because deployment is not completion.",
-    "tags": "aipdl nika ai product development lifecycle stages drift monitor iterate roll-out",
+    "oneliner": "Nika's six stages of an AI product, from idea to roll-out. We add one: keep watching it after launch.",
+    "tags": "aipdl nika ai product development lifecycle stages drift monitor iterate roll-out ideation addition deployment completion",
     "url": "guide/ai-native/#aipdl"
   },
   {
     "name": "GTM — Positioning, Launch & Enterprise Sales",
-    "oneliner": "Derive positioning in order; no-decision has two stalls with opposite plays; launch is risk reduction, not a date.",
-    "tags": "gtm positioning dunford launch perri enterprise moore jolt",
+    "oneliner": "Bring a product to market: say who it is for and why it is better, launch with less risk, and help sales close deals.",
+    "tags": "gtm positioning dunford launch perri enterprise moore jolt derive no-decision stalls opposite reduction",
     "url": "guide/gtm/"
   },
   {
     "name": "Dunford 5-component positioning",
-    "oneliner": "Decide what and for whom, then competitive alternatives (incl. do-nothing) → unique attributes → value → best-fit customers → market category.",
-    "tags": "positioning dunford so-what dhm validation battery obviously awesome",
+    "oneliner": "Say what your product is best at, step by step: what else customers could use, what only you have, what it is worth, who needs it most.",
+    "tags": "positioning dunford so-what dhm validation battery obviously awesome decide competitive alternatives do-nothing unique attributes best-fit market category",
     "url": "guide/gtm/#positioning"
   },
   {
     "name": "JOLT Effect — the two no-decision stalls",
-    "oneliner": "40-60% of B2B deals end in no-decision (Dixon & McKenna, not Dunford) — status quo: raise the cost of inaction; indecision: judge, offer, limit, take risk off.",
-    "tags": "jolt indecision fomu no-decision dixon mckenna b2b",
+    "oneliner": "40-60% of B2B deals end with no decision. Two reasons, with opposite answers: the buyer is fine as it is, or fears a wrong choice (Dixon & McKenna).",
+    "tags": "jolt indecision fomu no-decision dixon mckenna b2b dunford status inaction",
     "url": "guide/gtm/#positioning"
   },
   {
     "name": "Enterprise sales integration (B2B)",
-    "oneliner": "Moore one-liner, customer-committed roadmap gate, SOC 2 as Opportunity-Enablement, PM/Marketing/Sales split.",
-    "tags": "enterprise b2b moore soc2 roadmap gate ownership monthly sync",
+    "oneliner": "How a PM works with sales on big customers: a one-line pitch, a gate for roadmap promises, and security proof (SOC 2).",
+    "tags": "enterprise b2b moore soc2 roadmap gate ownership monthly sync one-liner customer-committed opportunity-enablement marketing",
     "url": "guide/gtm/#enterprise"
   },
   {
     "name": "Pricing & Monetization",
-    "oneliner": "Price is a product decision — no WTP evidence, no spec; value ceiling = EVC; test a premium of ~10-25% of the differentiation value.",
-    "tags": "pricing monetization wtp evc good better best leaders fillers killers ramanujam",
+    "oneliner": "Price is a product decision. Find out what customers would pay before you write the spec.",
+    "tags": "pricing monetization wtp evc good better best leaders fillers killers ramanujam evidence ceiling premium differentiation",
     "url": "guide/pricing/"
   },
   {
     "name": "EVC — the value ceiling",
-    "oneliner": "EVC = next-best-alternative price + value of differentiation − switching cost; test a premium of ~10-25% of the differentiation value, not of total EVC.",
-    "tags": "evc economic value customer ceiling premium switching cost",
+    "oneliner": "The highest price that makes sense for a customer (EVC): the price of the next-best choice, plus your extra value, minus the cost to switch.",
+    "tags": "evc economic value customer ceiling premium switching cost next-best-alternative differentiation",
     "url": "guide/pricing/#evc"
   },
   {
     "name": "Good/Better/Best tiers",
-    "oneliner": "Anchoring + decoy/center-stage; rough inter-tier ratio ~1 : 2.5-3 : 5; never bundle a Leader with a Killer.",
-    "tags": "good better best tiers anchoring leaders fillers killers",
+    "oneliner": "Three versions at three prices; the middle one gets the attention. With rough price steps between them.",
+    "tags": "good better best tiers anchoring leaders fillers killers center-stage sparingly deceptively inter-tier bundle",
     "url": "guide/pricing/#evc"
   },
   {
     "name": "Outcome & AI pricing",
-    "oneliner": "Agents weaken the seat: autonomous → consumption; outcome only if observable, attributable and contractible; hold a cost envelope per task.",
-    "tags": "ai pricing outcome consumption margin inversion cost envelope nrr",
+    "oneliner": "When an AI agent does the work, a price per seat fits less well. Choose between a price for use and a price for results.",
+    "tags": "ai pricing outcome consumption margin inversion cost envelope nrr agents weaken autonomous observable attributable contractible",
     "url": "guide/pricing/#ai-pricing"
   },
   {
     "name": "Templates — PRD, AI-codegen PRD, Strategy, OKR, Business Plan",
-    "oneliner": "Five fill-in skeletons you can copy as Markdown — pick one, fill it, lead with the decision.",
-    "tags": "templates prd okr strategy business plan copy markdown",
+    "oneliner": "Five fill-in documents you can copy as text (Markdown): pick one, fill it, put the decision first.",
+    "tags": "templates prd okr strategy business plan copy markdown skeletons",
     "url": "templates/"
   },
   {
     "name": "10-section PRD",
-    "oneliner": "After ChatPRD's 2023 GPT, with rules from Kevin Yien's template — mandatory, explained Non-Goals; confidence-tagged open questions; Dependencies in §9.",
-    "tags": "prd 10-section non-goals dependencies scoping cost of delay chatprd yien rachitsky",
+    "oneliner": "The classic product requirements document (PRD) in ten sections: what you build, for whom, and what you will not build.",
+    "tags": "prd 10-section non-goals dependencies scoping cost of delay chatprd yien rachitsky gpt template mandatory explained confidence-tagged questions",
     "url": "templates/#prd"
   },
   {
     "name": "AI-codegen PRD (6-block)",
-    "oneliner": "After ChatPRD — specify WHAT, not HOW, except the HOW already decided; for LLM features attach golden set + eval rubric: that IS the spec.",
-    "tags": "ai-codegen prd chatprd golden set eval rubric",
+    "oneliner": "A short PRD for an AI coding agent: say what it must do, not how, except for the technical choices already made.",
+    "tags": "ai-codegen prd chatprd golden set eval rubric specify decided llm features attach is",
     "url": "templates/#ai-prd"
   },
   {
+    "name": "Strategy doc — Strategy Blocks",
+    "oneliner": "Where to focus for the next two years: one headline, ~3 pillars, what you will not do, the scored areas and a roadmap.",
+    "tags": "strategy document template winning aspiration pillars non-goals hmw how might we opportunity areas uniqueness hypothesis dhm janakiraman small-s",
+    "url": "templates/#strategy"
+  },
+  {
+    "name": "Product business plan",
+    "oneliner": "For a product with its own profit and loss (P&L), or for industrial B2B: market, positioning, strategy, financials, roadmap and KPIs. Aumayr's outline.",
+    "tags": "business plan template aumayr financials contribution margin break-even kpi industrial",
+    "url": "templates/#business-plan"
+  },
+  {
     "name": "OKR fill-in",
-    "oneliner": "KR1-3 each stretch or committed, baseline→target+confidence, a guardrail slot, Key Initiatives = the bets NOT the results.",
-    "tags": "okr objective key results guardrail initiatives cutler",
+    "oneliner": "One objective and up to three key results, each with a start, a target and how sure you are. Plus the bets that should get you there.",
+    "tags": "okr objective key results guardrail initiatives cutler kr1-3 stretch committed baseline confidence not",
     "url": "templates/#okr"
   },
   {
     "name": "Tools & calculators",
-    "oneliner": "Thirteen live PM instruments you can run in the browser — RICE, WSJF/CD3, Kano, ODI, positioning, EVC, Quick Ratio, PMF meter, growth loop, TAM/SAM/SOM, Build-Partner-Buy, blind-spot, router.",
-    "tags": "tools calculators interactive rice wsjf kano odi evc positioning quick ratio pmf sean ellis growth loop tam sam som build partner buy blind-spot router",
+    "oneliner": "Thirteen small tools that run in your browser: score a backlog, find a price, size a market and more. The task router helps you choose.",
+    "tags": "tools calculators interactive rice wsjf kano odi evc positioning quick ratio pmf sean ellis growth loop tam sam som build partner buy blind-spot router instruments cd3 build-partner-buy",
     "url": "tools/"
   },
   {
     "name": "RICE scorer",
-    "oneliner": "Rank a backlog by Reach x Impact x Confidence / Effort — with the confidence<50% kill rule.",
-    "tags": "rice prioritization scoring reach impact confidence effort kill rule",
+    "oneliner": "Rank ideas by reach, impact, confidence and effort. Ideas with less than 50% confidence drop out.",
+    "tags": "rice prioritization scoring reach impact confidence effort kill rule backlog impact scale confidence scale",
     "url": "tools/#rice"
   },
   {
     "name": "Positioning statement builder",
-    "oneliner": "Fill in Moore's positioning statement field by field — a compression check after Dunford's five components — then swap-test it.",
-    "tags": "positioning moore dunford gtm statement substitutability",
+    "oneliner": "Fill in one sentence that says who your product is for and why it is better. Then swap in a rival's name to test it.",
+    "tags": "positioning moore dunford gtm statement substitutability compression components swap-test",
     "url": "tools/#positioning"
   },
   {
     "name": "Pricing & EVC calculator",
-    "oneliner": "Economic Value to Customer sets the ceiling; test a premium of ~10-25% of your differentiation value and lay out Good/Better/Best tiers.",
-    "tags": "pricing evc economic value customer good better best willingness to pay tiering",
+    "oneliner": "Find the highest price that makes sense for a customer (EVC), a band to test, and three price tiers.",
+    "tags": "pricing evc economic value customer good better best willingness to pay tiering ceiling premium differentiation",
     "url": "tools/#evc"
   },
   {
     "name": "Blind-spot tagger",
-    "oneliner": "Match the ritual to the stakes — full five-point check for high-stakes or irreversible calls, one-liner otherwise; writes the decision tag.",
-    "tags": "blind-spot calibration confidence decision tag stakes reversibility",
+    "oneliner": "How much checking does your decision need? A big one gets the full five-point check, a small one gets one line.",
+    "tags": "blind-spot calibration confidence decision tag stakes reversibility ritual high-stakes irreversible one-liner otherwise writes",
     "url": "tools/#blind-spot"
   },
   {
     "name": "Task router",
-    "oneliner": "Say what you're doing; it routes to the one discipline that owns the answer and links into that guide.",
-    "tags": "router task discipline routing navigate",
+    "oneliner": "Say what you are doing. It shows which guide has the answer and links to it.",
+    "tags": "router task discipline routing navigate routes",
     "url": "tools/#router"
   },
   {
     "name": "PRO modules — load deeper depth on demand",
-    "oneliner": "Seven paste-in modules with worked numbers; Load PRO: <module> — and never fake curated depth.",
+    "oneliner": "Twelve paste-in modules: worked numbers and 24 everyday topics; you type Load PRO: and the name of the module.",
     "tags": "pro modules load pro paste never fake depth",
     "url": "pro/"
   },
   {
+    "name": "PRO: Strategy — five big decisions",
+    "oneliner": "What to fund, what to build first, build or buy, and how platforms compete. Each decision comes with a worked method.",
+    "tags": "pro strategy portfolio strategic buckets rice inversion build partner buy platform network effects worked",
+    "url": "pro/strategy/"
+  },
+  {
+    "name": "PRO: Discovery — from goal to tests",
+    "oneliner": "A worked example of an Opportunity Solution Tree: from one goal to customer needs, to ideas, to tests of the riskiest guess.",
+    "tags": "pro discovery opportunity solution tree assumption tests interview jtbd switch build gate qfd",
+    "url": "pro/discovery/"
+  },
+  {
+    "name": "PRO: Growth — loops and experiments",
+    "oneliner": "What keeps a product growing, and how to tell if a change really worked, with worked numbers.",
+    "tags": "pro growth loops gain hybrid plg pqa experiment oec srm multiplicity interference novelty",
+    "url": "pro/growth/"
+  },
+  {
+    "name": "PRO: Metrics — trees, accounting, benchmarks",
+    "oneliner": "Split your main metric into parts that a team can move. With user growth, AI agents and typical ranges.",
+    "tags": "pro metrics north star tree growth accounting quick ratio heart nrr agents benchmarks value driver",
+    "url": "pro/metrics/"
+  },
+  {
     "name": "PRO: Pricing — the $199 worked example",
-    "oneliner": "EVC ceiling, Van Westendorp PSM, Gabor-Granger — PSM and G-G agree on ~$180–$200, value sits above; name the disagreement.",
-    "tags": "pro pricing evc van westendorp psm gabor granger triangulation worked example",
+    "oneliner": "One worked example: how a $199 plan gets its price. Three ways to find what customers would pay, and what to do when they disagree.",
+    "tags": "pro pricing evc van westendorp psm gabor granger triangulation worked example ceiling gabor-granger g-g disagreement",
     "url": "pro/pricing/"
   },
   {
     "name": "Van Westendorp PSM",
-    "oneliner": "Four price questions, four curve intersections — PMC and PME bound the acceptable band; OPP and IPP sit inside it.",
-    "tags": "van westendorp psm price sensitivity meter pmc opp ipp pme",
+    "oneliner": "Ask four price questions and draw four curves. They show the band of prices that people accept.",
+    "tags": "van westendorp psm price sensitivity meter pmc opp ipp pme intersections acceptable inside",
     "url": "pro/pricing/#psm"
   },
   {
     "name": "Price fences & packaging",
-    "oneliner": "Good/Better/Best architecture, fences that hold, and never bundling a Leader with a Killer.",
-    "tags": "price fences packaging good better best conjoint maxdiff",
+    "oneliner": "How to build three tiers, and the rules (fences) that keep each tier for the customers it is meant for.",
+    "tags": "price fences packaging good better best conjoint maxdiff architecture bundling leader killer",
     "url": "pro/pricing/#packaging"
   },
   {
     "name": "PRO: AI Evals — the full playbook",
-    "oneliner": "Eval plan fill-in, worked error analysis, judge validation with TPR/TNR, shadow-mode rollout.",
-    "tags": "pro ai evals eval plan error analysis judge validation shadow mode",
+    "oneliner": "The full way to test an AI feature: a worked example, a plan to fill in, a check of the AI judge, and a release step by step.",
+    "tags": "pro ai evals eval plan error analysis judge validation shadow mode fill-in tpr tnr shadow-mode rollout",
     "url": "pro/ai-evals/"
   },
   {
     "name": "LLM-judge validation (TPR/TNR)",
-    "oneliner": "A judge is a prompt with an error rate — align it to human labels; the worked confusion matrix: TPR 0.90, TNR 0.88.",
-    "tags": "llm judge tpr tnr confusion matrix validation binary critique",
+    "oneliner": "An AI that marks answers makes mistakes too. Compare it with people: how many real failures it catches (TPR), how many good answers it passes (TNR).",
+    "tags": "llm judge tpr tnr confusion matrix validation binary critique prompt labels worked",
     "url": "pro/ai-evals/#judge"
   },
   {
     "name": "Worked error analysis",
-    "oneliner": "100 traces, open coding, axial coding to a counted failure taxonomy — the mortgage-doc worked pass.",
+    "oneliner": "An example: 100 answers of a mortgage-document summarizer, read and sorted into a counted list of failures.",
     "tags": "error analysis open coding axial taxonomy traces worked example",
     "url": "pro/ai-evals/#erroranalysis"
   },
   {
     "name": "Agent + multi-turn evals",
-    "oneliner": "Grade the end state first, then each tool call; a transition matrix finds the break. Try to reproduce a failure in a single turn first; replay N-1 turns only if it needs the context. Report pass^k where users need it right every time.",
-    "tags": "agent evals agentic multi-turn tool call transition matrix pass^k trajectory end state",
+    "oneliner": "For AI that works in several steps: grade the end result first, then each step. Repeat each task to see if it works every time.",
+    "tags": "agent evals agentic multi-turn tool call transition matrix pass^k trajectory end state reproduce failure single replay n-1 context report",
     "url": "pro/ai-evals/#agents"
   },
   {
     "name": "PRO: Positioning — derivation to sales pitch",
-    "oneliner": "The worked Dunford derivation, the validation battery, and the two-act insight-led sales pitch.",
-    "tags": "pro positioning dunford derivation sales pitch launch",
+    "oneliner": "A worked example, from the other choices a customer has to a finished sales pitch, with tests on the way.",
+    "tags": "pro positioning dunford derivation sales pitch launch validation battery two-act insight-led",
     "url": "pro/positioning/"
   },
   {
     "name": "Insight-led sales pitch (two acts)",
-    "oneliner": "Act 1 teach the insight, Act 2 show the differentiated answer — six steps from Dunford's Sales Pitch.",
-    "tags": "sales pitch dunford two act insight enterprise",
+    "oneliner": "A pitch in two acts: first teach the customer something new, then show your answer. Six steps, after Dunford.",
+    "tags": "sales pitch dunford two act insight enterprise differentiated",
     "url": "pro/positioning/#pitch"
   },
   {
     "name": "Launch = risk reduction",
-    "oneliner": "Valuable, adoptable, viable — the launch checklist verbatim, plus keeping positioning alive in the org.",
-    "tags": "launch checklist perri risk reduction positioning ownership",
+    "oneliner": "A launch is there to lower risk. The checklist asks: is it valuable, adoptable and viable? Also: keep the message alive in your company.",
+    "tags": "launch checklist perri risk reduction positioning ownership verbatim keeping",
     "url": "pro/positioning/#launch"
   },
   {
     "name": "Growth loops & gain math",
-    "oneliner": "Viral K to 1/(1-K) for K<1 (K≥1 is runaway), engagement A/(1-r), monetization payback — does the loop amplify or leak.",
-    "tags": "growth loops viral coefficient K factor retention rate LTV CAC payback",
+    "oneliner": "Does each user bring more growth, or does it leak away? The formulas that show it.",
+    "tags": "growth loops viral coefficient K factor retention rate LTV CAC payback runaway engagement monetization amplify",
     "url": "pro/growth/#loops"
   },
   {
     "name": "Hybrid-PLG motion & PQA routing",
-    "oneliner": "Sequence self-serve, then product-led sales, then marketing-led demand gen + sales-led outbound for segments PLG can't reach; score Product-Qualified Accounts, not lone-user PQLs.",
-    "tags": "PLG product-led growth PQA PQL NRR sales motion",
+    "oneliner": "In which order to add sales to a product that sells itself, and which accounts to call first.",
+    "tags": "PLG product-led growth PQA PQL NRR sales motion sequence self-serve marketing-led demand sales-led outbound segments product-qualified lone-user",
     "url": "pro/growth/#motion"
   },
   {
     "name": "Painted-door / fake-door test",
-    "oneliner": "Ship the entry point, measure intent, then kill or build — the cheapest desirability NO.",
-    "tags": "painted door fake door intent rate desirability test",
+    "oneliner": "Show a button for a feature that does not exist yet, and count the clicks. The cheapest way to hear a no.",
+    "tags": "painted door fake door intent rate desirability test measure",
     "url": "pro/growth/#motion"
   },
   {
     "name": "OEC & experiment-design template",
-    "oneliner": "A short-term proxy that predicts the long-term goal; pre-commit OEC, guardrails, smallest lift worth shipping and decision rule.",
-    "tags": "OEC experiment design ab test guardrail metrics smallest lift",
+    "oneliner": "Plan an A/B test before you run it: the main metric, the limits, the smallest gain worth shipping, and the rule for the decision.",
+    "tags": "OEC experiment design ab test guardrail metrics smallest lift short-term predicts long-term pre-commit guardrails",
     "url": "pro/growth/#experiments"
   },
   {
     "name": "Multiplicity, interference & novelty",
-    "oneliner": "Correct many comparisons (Bonferroni/BH), fix SUTVA with cluster/switchback, wait out novelty/primacy.",
-    "tags": "benjamini hochberg bonferroni false discovery rate SUTVA switchback novelty effect",
+    "oneliner": "Three ways an A/B test can fool you: too many comparisons, users who influence each other, and a novelty effect that fades.",
+    "tags": "benjamini hochberg bonferroni false discovery rate SUTVA switchback novelty effect correct bh cluster primacy",
     "url": "pro/growth/#rigor"
   },
   {
     "name": "Continuous discovery cadence & interview guide",
-    "oneliner": "A standing Trio loop with a paste-and-fill interview guide that collects stories, not opinions.",
-    "tags": "continuous discovery product trio interview guide customer interviews",
+    "oneliner": "A weekly rhythm for customer talks, with an interview guide you can paste and fill in.",
+    "tags": "continuous discovery product trio interview guide customer interviews standing paste-and-fill collects stories opinions",
     "url": "pro/discovery/#loop"
   },
   {
     "name": "Opportunity Solution Tree (worked)",
-    "oneliner": "Build the OST in order — outcome, opportunities, solutions, experiments; rank opportunities with an ODI score.",
-    "tags": "opportunity solution tree OST ODI outcome opportunity mapping worked",
+    "oneliner": "Build the tree step by step with a worked example: result, needs, ideas, tests.",
+    "tags": "opportunity solution tree OST ODI outcome opportunity mapping worked opportunities solutions experiments",
     "url": "pro/discovery/#tree"
   },
   {
     "name": "Assumption testing — riskiest bet first",
-    "oneliner": "A solution is a bundle of bets; screen for serious harm first, then test the riskiest cheapest.",
-    "tags": "assumption testing riskiest assumption desirability feasibility viability usability ethical harm pre-mortem",
+    "oneliner": "Split an idea into guesses. Look for serious harm first, then test the riskiest guess in the cheapest way.",
+    "tags": "assumption testing riskiest assumption desirability feasibility viability usability ethical harm pre-mortem solution bundle screen",
     "url": "pro/discovery/#tests"
   },
   {
     "name": "JTBD switch & the build gate",
-    "oneliner": "Layer Jobs-to-be-Done onto the story for causal why; gate build on sharp-problem and Zone-of-Benefit.",
-    "tags": "jobs to be done JTBD switch interview sharp problem test zone of benefit",
+    "oneliner": "Why do people switch to a product? And two checks before you build: is the problem sharp, and is your answer clearly better?",
+    "tags": "jobs to be done JTBD switch interview sharp problem test zone of benefit jobs-to-be-done causal sharp-problem zone-of-benefit",
     "url": "pro/discovery/#why"
   },
   {
     "name": "House of Quality (QFD)",
-    "oneliner": "Translate customer needs into engineering specs — arbitrate on importance × competitive position × roof trade-off, don't average.",
-    "tags": "house of quality QFD quality function deployment needs to spec",
+    "oneliner": "A matrix that turns customer needs into engineering targets, and shows where two targets conflict.",
+    "tags": "house of quality QFD quality function deployment needs to spec translate arbitrate importance competitive position trade-off average",
     "url": "pro/discovery/#house"
   },
   {
     "name": "North Star input tree (worked Spotify)",
-    "oneliner": "One metric of delivered value factored into movable inputs — the worked 220M x 11 x 24 decomposition.",
-    "tags": "north star metric input metrics breadth frequency depth spotify worked",
+    "oneliner": "An example: Spotify's main metric, split into inputs that a team can move.",
+    "tags": "north star metric input metrics breadth frequency depth spotify worked delivered factored movable decomposition",
     "url": "pro/metrics/#northstar"
   },
   {
     "name": "Growth accounting & Quick Ratio (worked)",
-    "oneliner": "Read the flows, not the level — MAU decomposition and the worked Quick Ratio 1.2.",
+    "oneliner": "Do not look only at the total number of users. See who is new, who came back and who left, with a worked example.",
     "tags": "growth accounting quick ratio MAU decomposition churn retention",
     "url": "pro/metrics/#accounting"
   },
   {
     "name": "HEART & NRR by stage",
-    "oneliner": "HEART for a single feature (the Saved Replies worked rows); pair NRR with a stage-appropriate OMTM.",
-    "tags": "HEART framework NRR net revenue retention OMTM feature metrics",
+    "oneliner": "Five measures for one feature (HEART), with a worked example, and which single metric matters most at each company stage.",
+    "tags": "HEART framework NRR net revenue retention OMTM feature metrics replies stage-appropriate",
     "url": "pro/metrics/#features"
   },
   {
     "name": "Agent & AI-product metrics",
-    "oneliner": "Count jobs completed, not events; never confuse business-capture with delivered customer value.",
-    "tags": "agent metrics AI product metrics job completion vanity metrics",
+    "oneliner": "For AI agents: count finished jobs, not events. And do not mix up what you gain with what the customer gains.",
+    "tags": "agent metrics AI product metrics job completion vanity metrics completed confuse business-capture delivered",
     "url": "pro/metrics/#agents"
   },
   {
     "name": "Value-driver tree & R&D-portfolio meta-metrics",
-    "oneliner": "Rank drivers by delta-NPV then filter by controllability; platform efficiency & leverage for the portfolio.",
-    "tags": "value driver tree tornado chart NPV R&D portfolio platform efficiency",
+    "oneliner": "Which lever moves the company's value most, and can you control it? Also: metrics for a whole product portfolio.",
+    "tags": "value driver tree tornado chart NPV R&D portfolio platform efficiency drivers delta-npv filter controllability leverage",
     "url": "pro/metrics/#valuetrees"
   },
   {
     "name": "Strategy Blocks & Aumayr business plan",
-    "oneliner": "The bet-doc template plus the P&L-owning product business plan — CM waterfall and break-even.",
-    "tags": "strategy blocks strategy doc business plan contribution margin break-even",
+    "oneliner": "Two documents to fill in: a strategy with your bets, and a business plan with margin and break-even point.",
+    "tags": "strategy blocks strategy doc business plan contribution margin break-even bet-doc template l-owning product cm waterfall",
     "url": "pro/strategy/#documents"
   },
   {
     "name": "Strategic Buckets & RICE-inversion",
-    "oneliner": "Allocate before you rank (Cooper buckets); RICE breaks when items interlock — worked inversion.",
-    "tags": "strategic buckets RICE prioritization interdependence worked",
+    "oneliner": "Divide the money before you rank. An example shows how RICE gives the wrong order when ideas depend on each other.",
+    "tags": "strategic buckets RICE prioritization interdependence worked allocate cooper breaks interlock",
     "url": "pro/strategy/#allocate"
   },
   {
     "name": "Build-Partner-Buy: the weighted matrix",
-    "oneliner": "Score a market-entry capability across weighted criteria (control, speed, fit, defensibility) and pick the max.",
-    "tags": "build partner buy make vs buy market entry weighted matrix partner cascade",
+    "oneliner": "Build it, find a partner, or buy it? Score each way on weighted points such as control, speed and fit.",
+    "tags": "build partner buy make vs buy market entry weighted matrix partner cascade market-entry capability across criteria defensibility",
     "url": "pro/strategy/#allocate"
   },
   {
     "name": "Platform families & PCI commonality",
-    "oneliner": "The 8-step platform decision, divergence governance, and the Product Line Commonality Index (0-100).",
-    "tags": "platform strategy product family commonality PCI design for variety",
+    "oneliner": "Plan a family of products on one platform in 8 steps, with an index (0-100) for how much the products share.",
+    "tags": "platform strategy product family commonality PCI design for variety decision divergence governance",
     "url": "pro/strategy/#families"
   },
   {
     "name": "Multi-sided platforms — pricing, WTA & envelopment",
-    "oneliner": "Price the sides (subsidy vs money), the fight-vs-share call, and envelopment/openness governance.",
-    "tags": "multi-sided platform two-sided market subsidy side winner take all envelopment openness",
+    "oneliner": "For platforms with two or more user groups: which group pays, and when to fight for a market or share it.",
+    "tags": "multi-sided platform two-sided market subsidy side winner take all envelopment openness fight-vs-share governance",
     "url": "pro/strategy/#networks"
   },
   {
     "name": "Profit migration & innovation portfolio",
-    "oneliner": "S-Plan/T-Plan roadmapping, overshoot-driven integrate-vs-modularize, value migration, Ten Types.",
-    "tags": "value migration integrate vs modularize ten types of innovation roadmapping T-Plan",
+    "oneliner": "Where does the profit in your industry move next? Tools for long-range roadmaps and a balanced set of innovations.",
+    "tags": "value migration integrate vs modularize ten types of innovation roadmapping T-Plan s-plan overshoot-driven integrate-vs-modularize",
     "url": "pro/strategy/#portfolio"
   },
   {
     "name": "WSJF / CD3 sequencer",
-    "oneliner": "Cost of Delay (User-Business Value + Time-Criticality + RR/OE) / duration, with ranks that update live; halving duration doubles CD3.",
-    "tags": "wsjf cd3 cost of delay sequencing prioritization safe reinertsen duration",
+    "oneliner": "Put jobs in order: the cost of waiting, divided by how long the job takes.",
+    "tags": "wsjf cd3 cost of delay sequencing prioritization safe reinertsen duration user-business time-criticality reduction opportunity enablement update halving doubles",
     "url": "tools/#wsjf"
   },
   {
     "name": "ODI opportunity score",
-    "oneliner": "Importance + max(importance - satisfaction, 0) — added, never multiplied, so high-importance + high-satisfaction reads as the trap it is.",
-    "tags": "odi opportunity ulwick importance satisfaction underserved jtbd discovery",
+    "oneliner": "Which customer need is met worst for its weight? The score is the importance, plus extra points for the gap to satisfaction.",
+    "tags": "odi opportunity ulwick importance satisfaction underserved jtbd discovery multiplied high-importance high-satisfaction",
     "url": "tools/#odi"
   },
   {
     "name": "Quick Ratio + retention bands",
-    "oneliner": "(New + resurrected) / churned MAU, users not MRR — below 1 you leak faster than you fill; plus directional D1/D7/D30 (consumer apps, not B2B SaaS) and DAU/MAU bands.",
-    "tags": "quick ratio growth accounting retention churn resurrected dau mau stickiness metrics",
+    "oneliner": "Do you win users faster than you lose them? Below 1, you lose them faster. With rough retention figures for consumer apps.",
+    "tags": "quick ratio growth accounting retention churn resurrected dau mau stickiness metrics churned mrr directional d1 d7 d30 b2b",
     "url": "tools/#quick-ratio"
   },
   {
     "name": "Sean Ellis PMF meter",
-    "oneliner": ">=40% of activated users answering 'very disappointed' signals product-market fit; below the bar, fix retention first, don't scale.",
-    "tags": "pmf product market fit sean ellis very disappointed retention premature scaling metrics",
+    "oneliner": "Ask active users how they would feel without your product. If 40% or more say “very disappointed”, that is a sign of product-market fit.",
+    "tags": "pmf product market fit sean ellis very disappointed retention premature scaling metrics activated recently answering signals number answers",
     "url": "tools/#pmf"
   },
   {
     "name": "Growth-loop amplifier",
-    "oneliner": "Viral gain K and its 1/(1-K) steady state for K<1, plus the engagement loop's A/(1-r) sustained base. If you can't name what the output re-feeds, it is a funnel pretending to be a loop.",
-    "tags": "growth loop viral k factor amplification engagement retention reforge plg",
+    "oneliner": "Does your growth feed itself? See what happens when each user brings others, and when users come back.",
+    "tags": "growth loop viral k factor amplification engagement retention reforge plg steady sustained output re-feeds funnel pretending",
     "url": "tools/#loop"
   },
   {
     "name": "TAM / SAM / SOM builder",
-    "oneliner": "Size the market bottom-up — accounts x reachable% x obtainable% x price per segment — not a top-down % of a headline figure.",
-    "tags": "tam sam som market sizing bottom-up market entry strategy segments",
+    "oneliner": "Size a market from the bottom up: number of accounts, the share you can reach, the share you can win, and the price.",
+    "tags": "tam sam som market sizing bottom-up market entry strategy segments reachable obtainable top-down headline figure",
     "url": "tools/#tam"
   },
   {
     "name": "Build - Partner - Buy matrix",
-    "oneliner": "Weight the criteria, score each path 1-5; Build buys control at the cost of time, Partner speed at the cost of ownership, Buy both with integration risk.",
-    "tags": "build partner buy make or buy decision matrix market entry strategy weighted",
+    "oneliner": "Build, partner or buy? Weight what matters to you, and score each way from 1 to 5.",
+    "tags": "build partner buy make or buy decision matrix market entry strategy weighted criteria control ownership integration",
     "url": "tools/#bpb"
   },
   {
     "name": "Kano classifier",
-    "oneliner": "Answer the paired functional/dysfunctional question; the standard Kano table reads off Attractive / Performance / Must-be / Indifferent / Reverse / Questionable.",
-    "tags": "kano attractive performance must-be delighter indifferent reverse prioritization survey",
+    "oneliner": "Answer two questions about a feature and see its type, such as must-have, more is better, nice surprise, or nobody cares.",
+    "tags": "kano attractive performance must-be delighter indifferent reverse prioritization survey paired functional dysfunctional standard questionable",
     "url": "tools/#kano"
   },
   {
     "name": "Home — the visual field guide",
-    "oneliner": "Senior product judgment for any AI: the operating loop, the task router, and the ten disciplines.",
-    "tags": "home overview start router disciplines operating loop",
+    "oneliner": "The start page: what product-skill is, and the ways into it.",
+    "tags": "home overview start router disciplines operating loop senior judgment ai",
     "url": "index.html"
   },
   {
     "name": "Start — use it in 60 seconds",
-    "oneliner": "Copy SKILL.md, paste it into ChatGPT / Claude / Gemini / Perplexity, and ask — plus the Load PRO mechanic.",
-    "tags": "start setup paste chatgpt claude gemini perplexity load pro usage prompts",
+    "oneliner": "Give your AI assistant the file SKILL.md and ask your first question. Also: how to load a PRO module.",
+    "tags": "start setup paste chatgpt claude gemini perplexity load pro usage prompts mechanic",
     "url": "start/"
   },
   {
     "name": "Reference — the A-Z index",
-    "oneliner": "Every framework, tool, template and PRO module, filterable by area and searchable by name.",
+    "oneliner": "Every framework, tool, template and PRO module, with a filter by area and a search by name.",
     "tags": "reference index a-z directory search filter",
     "url": "reference/"
   },
   {
     "name": "Sources & attribution",
-    "oneliner": "Primary sources by domain — specific claims name their source inline — plus license and DOI.",
-    "tags": "sources attribution citation license references bibliography doi",
+    "oneliner": "Where the facts come from, by area, with the license and a permanent link for citing (DOI).",
+    "tags": "sources attribution citation license references bibliography doi primary domain specific claims inline",
     "url": "sources/"
   },
   {
     "name": "Glossary — the acronyms decoded",
-    "oneliner": "Every acronym on the site, spelled out in plain language.",
+    "oneliner": "Short forms, spelled out in plain language.",
     "tags": "glossary acronyms jargon definitions terms",
     "url": "reference/#glossary"
+  },
+  {
+    "name": "RACI is a different tool.",
+    "oneliner": "RACI charts who does and answers for ongoing work between teams. It does not replace naming who makes one decision.",
+    "tags": "stakeholders and decision rights who decides topic",
+    "url": "topics/stakeholders/#stakeholders-decide"
+  },
+  {
+    "name": "Disagree-and-commit vs true misalignment",
+    "oneliner": "Back a decision you argued against if you share its goal. If your goals differ, ask a senior person to decide at once.",
+    "tags": "stakeholders and decision rights commit or escalate topic",
+    "url": "topics/stakeholders/#stakeholders-commit"
+  },
+  {
+    "name": "Reopening criteria",
+    "oneliner": "Agree, when you make a decision, what may reopen it, so that it does not keep coming back.",
+    "tags": "stakeholders and decision rights commit or escalate topic",
+    "url": "topics/stakeholders/#stakeholders-reopen"
+  },
+  {
+    "name": "Even-over statement",
+    "oneliner": "One sentence that says which of two good things wins when they compete, such as easy setup over more features.",
+    "tags": "stakeholders and decision rights commit or escalate topic",
+    "url": "topics/stakeholders/#stakeholders-disagree"
+  },
+  {
+    "name": "Veto test",
+    "oneliner": "Ask of each person: can they veto your work or otherwise stop the launch?",
+    "tags": "stakeholders and decision rights who can block you topic",
+    "url": "topics/stakeholders/#stakeholders-veto"
+  },
+  {
+    "name": "Agreement × trust map",
+    "oneliner": "Sort people by whether they support your plan and whether you trust them, to choose how to approach each one.",
+    "tags": "stakeholders and decision rights who can block you topic",
+    "url": "topics/stakeholders/#stakeholders-map"
+  },
+  {
+    "name": "Hidden-profile effect",
+    "oneliner": "Groups talk about what everyone already knows.",
+    "tags": "stakeholders and decision rights who can block you topic",
+    "url": "topics/stakeholders/#stakeholders-block"
+  },
+  {
+    "name": "Decision effectiveness",
+    "oneliner": "Survey people on four parts of a decision: quality, speed, yield (how many turned into action) and effort.",
+    "tags": "stakeholders and decision rights measure it topic",
+    "url": "topics/stakeholders/#stakeholders-measure"
+  },
+  {
+    "name": "Rule of 7",
+    "oneliner": "Above 7 people in the decision group (our reading: all who take part in the meeting that decides), each extra person cuts effectiveness by 10%.",
+    "tags": "stakeholders and decision rights measure it topic",
+    "url": "topics/stakeholders/#stakeholders-stuck"
+  },
+  {
+    "name": "Stakeholders and decision rights",
+    "oneliner": "You need a decision, but your stakeholders (everyone with an interest in it, such as sales or legal) want different things. This page helps you settle who has the right to decide, handle disagreement, and talk early to the people who can stop you.",
+    "tags": "topic decide and plan who has the final say on this? do i commit or escalate this disagreement? why does this decision keep coming back? who can block my launch? who should i talk to first? how well do we make decisions?   a decision that is easy to undo (type-2) needs no framework; one person decides today. for a deal that sales escalates, use the script in the go-to-market section (§gtm › enterprise).",
+    "url": "topics/stakeholders/"
+  },
+  {
+    "name": "W Framework",
+    "oneliner": "The plan goes between leaders and teams in four passes; drawn with leaders above and teams below, the path is a W.",
+    "tags": "yearly plan and hiring freeze run the planning rounds topic",
+    "url": "topics/yearly-plan/#yearly-plan-rounds"
+  },
+  {
+    "name": "OP1 and OP2",
+    "oneliner": "One yearly plan, written twice: first as a proposal, then corrected with real results.",
+    "tags": "yearly plan and hiring freeze run the planning rounds topic",
+    "url": "topics/yearly-plan/#yearly-plan-rounds"
+  },
+  {
+    "name": "Target ≠ forecast ≠ allocation",
+    "oneliner": "Keep what you want, what you expect and where money goes as separate numbers. One budget number does all three badly.",
+    "tags": "yearly plan and hiring freeze run the planning rounds topic",
+    "url": "topics/yearly-plan/#yearly-plan-rounds"
+  },
+  {
+    "name": "Open roles are not capacity",
+    "oneliner": "Plan as if an empty job does no work: count it as zero until someone is hired and has learned the job.",
+    "tags": "yearly plan and hiring freeze count the capacity you have topic",
+    "url": "topics/yearly-plan/#yearly-plan-freeze"
+  },
+  {
+    "name": "Partition dependence",
+    "oneliner": "The org chart (the partition of a company into units) shapes who gets money: each business unit tends toward an equal share.",
+    "tags": "yearly plan and hiring freeze count the capacity you have topic",
+    "url": "topics/yearly-plan/#yearly-plan-capacity"
+  },
+  {
+    "name": "Subtraction neglect",
+    "oneliner": "To improve something, people tend to add; they miss the option to remove.",
+    "tags": "yearly plan and hiring freeze choose what stops topic",
+    "url": "topics/yearly-plan/#yearly-plan-stop"
+  },
+  {
+    "name": "Team-size floor",
+    "oneliner": "The floor is the smallest size at which a team still works as a team.",
+    "tags": "yearly plan and hiring freeze choose what stops topic",
+    "url": "topics/yearly-plan/#yearly-plan-stop"
+  },
+  {
+    "name": "Zero-base decision packages",
+    "oneliner": "Start each budget from zero, not from last year's number: every unit (a team or department) makes its case again.",
+    "tags": "yearly plan and hiring freeze choose what stops topic",
+    "url": "topics/yearly-plan/#yearly-plan-stop"
+  },
+  {
+    "name": "Reallocation rate",
+    "oneliner": "The share of the budget that moved from one bet or product area to another since last year.",
+    "tags": "yearly plan and hiring freeze measure it topic",
+    "url": "topics/yearly-plan/#yearly-plan-copy"
+  },
+  {
+    "name": "Yearly plan and hiring freeze",
+    "oneliner": "Next year's plan is due, and hiring is frozen: open roles stay empty for now. This page helps you agree on a plan with leaders and teams, count the people you have, and choose which work stops.",
+    "tags": "topic decide and plan how do we run annual planning? hiring is frozen: what is still real? what do we stop? did we just copy last year? to split capacity (your team's time) between kinds of work → pro: strategy §3.",
+    "url": "topics/yearly-plan/"
+  },
+  {
+    "name": "Reference class forecasting",
+    "oneliner": "Use the cost overruns of similar finished projects to set the spare money (contingency) for surprises.",
+    "tags": "business case, forecast and budget forecast from the outside topic",
+    "url": "topics/business-case/#business-case-contingency"
+  },
+  {
+    "name": "Forecast accuracy by novelty",
+    "oneliner": "Firms rated their launch forecasts less accurate for newer products. Give a wider range when the idea is newer.",
+    "tags": "business case, forecast and budget forecast from the outside topic",
+    "url": "topics/business-case/#business-case-forecast"
+  },
+  {
+    "name": "Growth endurance",
+    "oneliner": "A rough way to forecast next year's growth of a cloud software company from this year's growth.",
+    "tags": "business case, forecast and budget forecast from the outside topic",
+    "url": "topics/business-case/#business-case-outside"
+  },
+  {
+    "name": "Discovery-driven planning",
+    "oneliner": "Plan an idea built on many guesses: work back from the profit you need, then release money as checkpoints pass.",
+    "tags": "business case, forecast and budget build a case that can fail topic",
+    "url": "topics/business-case/#business-case-build"
+  },
+  {
+    "name": "Five-option shortlist",
+    "oneliner": "Compare your plan with four others, from changing nothing to more ambitious, before you ask for money.",
+    "tags": "business case, forecast and budget build a case that can fail topic",
+    "url": "topics/business-case/#business-case-build"
+  },
+  {
+    "name": "Switching value",
+    "oneliner": "The value of one assumption at which your business case stops paying off or another option wins.",
+    "tags": "business case, forecast and budget build a case that can fail topic",
+    "url": "topics/business-case/#business-case-build"
+  },
+  {
+    "name": "Value of information",
+    "oneliner": "The most that research can be worth: the chance that you are wrong times what being wrong would cost.",
+    "tags": "business case, forecast and budget build a case that can fail topic",
+    "url": "topics/business-case/#business-case-build"
+  },
+  {
+    "name": "LTV that moves with scale",
+    "oneliner": "What a customer is worth over their lifetime (LTV). Price and spend change its inputs, so check it again as you grow.",
+    "tags": "business case, forecast and budget check the unit economics topic",
+    "url": "topics/business-case/#business-case-economics"
+  },
+  {
+    "name": "Payback at your real margin",
+    "oneliner": "The months of gross profit from a new customer needed to earn back the cost of winning that customer.",
+    "tags": "business case, forecast and budget check the unit economics topic",
+    "url": "topics/business-case/#business-case-economics"
+  },
+  {
+    "name": "Hierarchy of alignment",
+    "oneliner": "Before you ask for more people, agree in order on the problem, the approach and proof that the team delivers.",
+    "tags": "business case, forecast and budget ask for headcount topic",
+    "url": "topics/business-case/#business-case-headcount"
+  },
+  {
+    "name": "Forecast error log",
+    "oneliner": "Adjust each new case by average past forecast error on similar proposals, yours or a peer's.",
+    "tags": "business case, forecast and budget measure it topic",
+    "url": "topics/business-case/#business-case-error-log"
+  },
+  {
+    "name": "Business case, forecast and budget",
+    "oneliner": "Your idea needs money, and your boss asks what it costs and brings. This page helps you write that business case, with numbers you can defend.",
+    "tags": "topic decide and plan is this worth funding? what forecast goes in the plan? how much contingency? do the unit economics work? how do i ask for headcount? are our forecasts improving?",
+    "url": "topics/business-case/"
+  },
+  {
+    "name": "High-integrity commitment",
+    "oneliner": "A date promise made after time to check the idea. Use it for the few dates others must rely on.",
+    "tags": "slices, dates, go/no-go, releases give a date topic",
+    "url": "topics/plan-and-release/#plan-and-release-date"
+  },
+  {
+    "name": "Monte Carlo throughput forecast",
+    "oneliner": "Forecast a finish date by replaying your recent weekly pace many times over the work that is left.",
+    "tags": "slices, dates, go/no-go, releases give a date topic",
+    "url": "topics/plan-and-release/#plan-and-release-date"
+  },
+  {
+    "name": "Schedule bands p10, p50, p90",
+    "oneliner": "Give an even-odds date and a safer late date. At one studied company, projects often ran far past first estimates.",
+    "tags": "slices, dates, go/no-go, releases give a date topic",
+    "url": "topics/plan-and-release/#plan-and-release-date"
+  },
+  {
+    "name": "Service level expectation and work item age",
+    "oneliner": "Say how long one work item should take, from past items, and act on open items before they run late.",
+    "tags": "slices, dates, go/no-go, releases give a date topic",
+    "url": "topics/plan-and-release/#plan-and-release-date"
+  },
+  {
+    "name": "Appetite and circuit breaker",
+    "oneliner": "Fix the time first (the appetite: 1–2 or 6 weeks), then cut scope to fit.",
+    "tags": "slices, dates, go/no-go, releases cut scope, not the date topic",
+    "url": "topics/plan-and-release/#plan-and-release-scope"
+  },
+  {
+    "name": "User story map",
+    "oneliner": "A map of the work: activities (what users do) left to right, detailed stories (user tasks) below, release slices across.",
+    "tags": "slices, dates, go/no-go, releases cut scope, not the date topic",
+    "url": "topics/plan-and-release/#plan-and-release-cut"
+  },
+  {
+    "name": "Story-splitting patterns",
+    "oneliner": "Split a story by operation (create, change, delete), business rule, data or input method, not by architecture layer (screen, database).",
+    "tags": "slices, dates, go/no-go, releases cut scope, not the date topic",
+    "url": "topics/plan-and-release/#plan-and-release-split"
+  },
+  {
+    "name": "Canary against a control",
+    "oneliner": "Send a small share of traffic to the new version and compare its errors with the old one before you release wider.",
+    "tags": "slices, dates, go/no-go, releases decide go, no-go or stop topic",
+    "url": "topics/plan-and-release/#plan-and-release-decide"
+  },
+  {
+    "name": "Peer review over approval boards",
+    "oneliner": "A survey found no sign that outside approval boards mean fewer failed changes. Use colleague checks and tests.",
+    "tags": "slices, dates, go/no-go, releases decide go, no-go or stop topic",
+    "url": "topics/plan-and-release/#plan-and-release-approve"
+  },
+  {
+    "name": "Store rollouts: halt is not rollback",
+    "oneliner": "A halt stops the spread; a rollback restores the old version.",
+    "tags": "slices, dates, go/no-go, releases decide go, no-go or stop topic",
+    "url": "topics/plan-and-release/#plan-and-release-recall"
+  },
+  {
+    "name": "Announcement tiers",
+    "oneliner": "Size the news by how many users notice.",
+    "tags": "slices, dates, go/no-go, releases tell users, then check topic",
+    "url": "topics/plan-and-release/#plan-and-release-tell"
+  },
+  {
+    "name": "Date hit rate",
+    "oneliner": "The share of promised dates you met. It shows if your date estimates are too tight or too loose.",
+    "tags": "slices, dates, go/no-go, releases tell users, then check topic",
+    "url": "topics/plan-and-release/#plan-and-release-check"
+  },
+  {
+    "name": "Slices, dates, go/no-go, releases",
+    "oneliner": "Your boss wants a date, and you have none yet. This page helps you give one you can defend, cut work when time runs short, and release with care.",
+    "tags": "topic decide and plan when will it be done? the date slips: cut, extend or stop? how do i split a story? who approves the release? can we recall a bad build? how big should the announcement be?",
+    "url": "topics/plan-and-release/"
+  },
+  {
+    "name": "Failure demand vs value demand",
+    "oneliner": "Some requests are part of normal use, others exist only because something went wrong. Tag every request at intake.",
+    "tags": "requests, surveys and pm time sort the pile topic",
+    "url": "topics/incoming-requests/#incoming-requests-failure"
+  },
+  {
+    "name": "Very-disappointed request filter",
+    "oneliner": "A way to choose whose requests you follow.",
+    "tags": "requests, surveys and pm time sort the pile topic",
+    "url": "topics/incoming-requests/#incoming-requests-sort"
+  },
+  {
+    "name": "Confidence Meter",
+    "oneliner": "A scale for how much evidence backs an idea, so that a guess does not rank high in your priority list.",
+    "tags": "requests, surveys and pm time sort the pile topic",
+    "url": "topics/incoming-requests/#incoming-requests-confidence"
+  },
+  {
+    "name": "Construct-specific questions",
+    "oneliner": "Ask survey questions about the thing itself, such as how easy it is, not whether people agree with a statement.",
+    "tags": "requests, surveys and pm time ask so that the answer is true topic",
+    "url": "topics/incoming-requests/#incoming-requests-survey"
+  },
+  {
+    "name": "Response rate is not the quality test",
+    "oneliner": "A survey is biased when the people who do not answer would have answered differently. The rate alone does not show bias.",
+    "tags": "requests, surveys and pm time ask so that the answer is true topic",
+    "url": "topics/incoming-requests/#incoming-requests-survey"
+  },
+  {
+    "name": "Five-user curve and its spread",
+    "oneliner": "How many usability problems a few test users are likely to find, and why five cannot approve a design.",
+    "tags": "requests, surveys and pm time test with few users topic",
+    "url": "topics/incoming-requests/#incoming-requests-five"
+  },
+  {
+    "name": "System Usability Scale (SUS)",
+    "oneliner": "A short survey that gives usability one number.",
+    "tags": "requests, surveys and pm time test with few users topic",
+    "url": "topics/incoming-requests/#incoming-requests-test"
+  },
+  {
+    "name": "Mere urgency effect",
+    "oneliner": "A false deadline on the task that pays less makes people more likely to choose it.",
+    "tags": "requests, surveys and pm time protect the time topic",
+    "url": "topics/incoming-requests/#incoming-requests-urgency"
+  },
+  {
+    "name": "Polarized time",
+    "oneliner": "Each day a person does requests or project work, never both. One owner at a time, ideally for a week, takes all interrupts and plans no project work.",
+    "tags": "requests, surveys and pm time protect the time topic",
+    "url": "topics/incoming-requests/#incoming-requests-time"
+  },
+  {
+    "name": "Requests, surveys and PM time",
+    "oneliner": "Everyone wants something from a product manager, and most of it sounds urgent. This page helps you see which requests matter, ask questions that get true answers, and keep time for your own work.",
+    "tags": "topic decide and plan why does our request pile keep growing? how much is my boss's opinion worth? can i trust these survey answers? nps, satisfaction or effort score? are five test users enough? everything is urgent: what comes first?",
+    "url": "topics/incoming-requests/"
+  },
+  {
+    "name": "Color as a forecast",
+    "oneliner": "A color states the chance to hit the goal if nothing changes.",
+    "tags": "executive updates and bad news keep the status true topic",
+    "url": "topics/exec-updates/#exec-updates-color"
+  },
+  {
+    "name": "Optimistic reports and the MUM effect",
+    "oneliner": "“Mum” means silent: people tend to hold back bad news. In a controlled study, they passed it on less readily than good news.",
+    "tags": "executive updates and bad news keep the status true topic",
+    "url": "topics/exec-updates/#exec-updates-reports"
+  },
+  {
+    "name": "Weekly Business Review, 6-12 graph",
+    "oneliner": "A weekly meeting where owners explain their metrics.",
+    "tags": "executive updates and bad news keep the status true topic",
+    "url": "topics/exec-updates/#exec-updates-status"
+  },
+  {
+    "name": "Owner or messenger, sort first",
+    "oneliner": "Before you report bad news, sort whether you caused any of it or only bring it. What you say differs.",
+    "tags": "executive updates and bad news deliver bad news topic",
+    "url": "topics/exec-updates/#exec-updates-missed"
+  },
+  {
+    "name": "Bad-news-first order effect",
+    "oneliner": "For executives, open with the miss and end on the decision and its deadline, not good news (our compromise, untested).",
+    "tags": "executive updates and bad news deliver bad news topic",
+    "url": "topics/exec-updates/#exec-updates-badnews"
+  },
+  {
+    "name": "Incident update cadence",
+    "oneliner": "How often to update executives during a major outage, what to include and who should send it.",
+    "tags": "executive updates and bad news deliver bad news topic",
+    "url": "topics/exec-updates/#exec-updates-outage"
+  },
+  {
+    "name": "Late-surprise rate",
+    "oneliner": "The share of red projects that went there straight from green. It shows if warnings reach you too late.",
+    "tags": "executive updates and bad news measure it topic",
+    "url": "topics/exec-updates/#exec-updates-late"
+  },
+  {
+    "name": "Executive updates and bad news",
+    "oneliner": "The people who run your company ask how your project is going, and part of the answer is bad. This page helps you choose what to say first, report a status they can trust, and deliver the bad news.",
+    "tags": "topic decide and plan what goes in the first line? is this amber or red? why was it green until last week? how do i tell leadership we missed? how often to update executives in an outage? do our projects turn red too late?",
+    "url": "topics/exec-updates/"
+  },
+  {
+    "name": "DORA five metrics",
+    "oneliner": "Five measures of how fast and how safely new code goes live, to find what slows your team down.",
+    "tags": "debt, bugs, outages and rewrites find what slows you down topic",
+    "url": "topics/engineering-health/#engineering-health-slow"
+  },
+  {
+    "name": "Interest test for debt",
+    "oneliner": "Poor code is like a debt: its interest is the extra effort per change.",
+    "tags": "debt, bugs, outages and rewrites find what slows you down topic",
+    "url": "topics/engineering-health/#engineering-health-slow"
+  },
+  {
+    "name": "Error budget policy",
+    "oneliner": "How much failure you accept before releases stop.",
+    "tags": "debt, bugs, outages and rewrites agree the rule before the argument topic",
+    "url": "topics/engineering-health/#engineering-health-budget"
+  },
+  {
+    "name": "Price of the next nine",
+    "oneliner": "Check if more uptime, such as going from 99.9% to 99.99%, earns more than it costs.",
+    "tags": "debt, bugs, outages and rewrites agree the rule before the argument topic",
+    "url": "topics/engineering-health/#engineering-health-uptime"
+  },
+  {
+    "name": "Zero-bugs policy, or Shape Up triage",
+    "oneliner": "Two companies’ ways to sort bugs by urgency (triage).",
+    "tags": "debt, bugs, outages and rewrites agree the rule before the argument topic",
+    "url": "topics/engineering-health/#engineering-health-bugs"
+  },
+  {
+    "name": "Headroom",
+    "oneliner": "Give engineering 20% of capacity for upkeep before you plan features, 30% or more in bad shape (our sign: poor code slows most changes).",
+    "tags": "debt, bugs, outages and rewrites agree the rule before the argument topic",
+    "url": "topics/engineering-health/#engineering-health-rules"
+  },
+  {
+    "name": "Strangler Fig with expand-migrate-contract",
+    "oneliner": "Like a fig that overgrows a tree, new code replaces the old, one slice at a time.",
+    "tags": "debt, bugs, outages and rewrites replace without stopping topic",
+    "url": "topics/engineering-health/#engineering-health-rewrite"
+  },
+  {
+    "name": "Severity ladder and triggers",
+    "oneliner": "Levels that say how bad an outage or other incident is, and when to declare one.",
+    "tags": "debt, bugs, outages and rewrites run the incident, then learn topic",
+    "url": "topics/engineering-health/#engineering-health-severity"
+  },
+  {
+    "name": "Blameless postmortem",
+    "oneliner": "A written review after an incident.",
+    "tags": "debt, bugs, outages and rewrites run the incident, then learn topic",
+    "url": "topics/engineering-health/#engineering-health-incident"
+  },
+  {
+    "name": "MTTR is too noisy for a goal",
+    "oneliner": "MTTR, mean time to recover, moves a lot by chance.",
+    "tags": "debt, bugs, outages and rewrites run the incident, then learn topic",
+    "url": "topics/engineering-health/#engineering-health-incident"
+  },
+  {
+    "name": "Did the debt work pay?",
+    "oneliner": "In our view: compare development time per issue, a quarter before and after, in fixed and untouched poor code.",
+    "tags": "debt, bugs, outages and rewrites run the incident, then learn topic",
+    "url": "topics/engineering-health/#engineering-health-incident"
+  },
+  {
+    "name": "Debt, bugs, outages and rewrites",
+    "oneliner": "Engineers want time to repair poor code (debt), sales wants features, and last night the product was down. This page helps you decide what comes first, and what to do in an outage.",
+    "tags": "topic build, run and connect is debt slowing our delivery? features or stability first? is more uptime worth the cost? which bugs do we fix now? must features stop for a rewrite? how bad is this outage?",
+    "url": "topics/engineering-health/"
+  },
+  {
+    "name": "Three-layer compatibility test",
+    "oneliner": "Check that a change to your API (how other programs use your product) will not break the programs that call it.",
+    "tags": "apis, internal tools, data products change it without breaking callers topic",
+    "url": "topics/api-internal-data-products/#api-internal-data-products-layers"
+  },
+  {
+    "name": "Consumer-driven contracts",
+    "oneliner": "Each team that uses the API (consumer) states what it uses as automated tests; the team that owns it (provider) runs them in every build and sees whom a change breaks.",
+    "tags": "apis, internal tools, data products change it without breaking callers topic",
+    "url": "topics/api-internal-data-products/#api-internal-data-products-change"
+  },
+  {
+    "name": "Date-pinned versions + retirement clock",
+    "oneliner": "Keep (pin) each account on the version of its first call; put breaking changes only in a new dated version, never inside one.",
+    "tags": "apis, internal tools, data products change it without breaking callers topic",
+    "url": "topics/api-internal-data-products/#api-internal-data-products-change"
+  },
+  {
+    "name": "SLO as a ceiling",
+    "oneliner": "Users of your service build on the reliability they see, even if it is far above the target you published.",
+    "tags": "apis, internal tools, data products change it without breaking callers topic",
+    "url": "topics/api-internal-data-products/#api-internal-data-products-change"
+  },
+  {
+    "name": "Time to first call, TTFC",
+    "oneliner": "How long a new developer takes from sign-up to a first working call to your API, the way programs use your product.",
+    "tags": "apis, internal tools, data products get teams to use it, and show the value topic",
+    "url": "topics/api-internal-data-products/#api-internal-data-products-use"
+  },
+  {
+    "name": "Platform adoption ladder",
+    "oneliner": "Four levels of how teams come to use an internal platform, from here and there to contributing to it.",
+    "tags": "apis, internal tools, data products get teams to use it, and show the value topic",
+    "url": "topics/api-internal-data-products/#api-internal-data-products-use"
+  },
+  {
+    "name": "Platform J-curve",
+    "oneliner": "Productivity by platform age: early gains, a dip, recovery.",
+    "tags": "apis, internal tools, data products get teams to use it, and show the value topic",
+    "url": "topics/api-internal-data-products/#api-internal-data-products-jcurve"
+  },
+  {
+    "name": "DX Core 4",
+    "oneliner": "Four numbers, read together, on how well developers can work. Never track code changes by person.",
+    "tags": "apis, internal tools, data products get teams to use it, and show the value topic",
+    "url": "topics/api-internal-data-products/#api-internal-data-products-use"
+  },
+  {
+    "name": "Data as a product",
+    "oneliner": "Give a dataset one owner and a published quality target, so that other teams can rely on it.",
+    "tags": "apis, internal tools, data products run data as a product topic",
+    "url": "topics/api-internal-data-products/#api-internal-data-products-product"
+  },
+  {
+    "name": "Data contract",
+    "oneliner": "The team that produces the data publishes its fields and types for the teams that use it, and guards them like a customer API.",
+    "tags": "apis, internal tools, data products run data as a product topic",
+    "url": "topics/api-internal-data-products/#api-internal-data-products-data"
+  },
+  {
+    "name": "Data downtime",
+    "oneliner": "How long your data is wrong or missing.",
+    "tags": "apis, internal tools, data products run data as a product topic",
+    "url": "topics/api-internal-data-products/#api-internal-data-products-data"
+  },
+  {
+    "name": "APIs, internal tools, data products",
+    "oneliner": "Your users are developers or other teams who build on your API (the way other programs use yours), your internal tools or your data. Can a small change ship today? This page helps you decide, win users over, and offer data they can rely on.",
+    "tags": "topic build, run and connect is this api change safe to ship? how long must we keep the old version? is our internal platform worth it? can people rely on this dataset?",
+    "url": "topics/api-internal-data-products/"
+  },
+  {
+    "name": "Break-even accuracy",
+    "oneliner": "The lowest accuracy that pays off.",
+    "tags": "ai feature design and own use set the bar and the shape topic",
+    "url": "topics/ai-design-and-own-use/#ai-design-and-own-use-break-even"
+  },
+  {
+    "name": "Workflow before agent",
+    "oneliner": "Start with one AI model call, then fixed steps in code. Let the AI pick its steps only if tests show it is better.",
+    "tags": "ai feature design and own use set the bar and the shape topic",
+    "url": "topics/ai-design-and-own-use/#ai-design-and-own-use-workflow"
+  },
+  {
+    "name": "Context or behavior problem",
+    "oneliner": "Find why an AI answer is wrong: it lacks knowledge, or it behaves wrongly. Each needs a different repair.",
+    "tags": "ai feature design and own use set the bar and the shape topic",
+    "url": "topics/ai-design-and-own-use/#ai-design-and-own-use-bar"
+  },
+  {
+    "name": "Human-AI synergy test",
+    "oneliner": "Are person and AI better together? Run three arms (groups): person, AI, both.",
+    "tags": "ai feature design and own use set the user's role topic",
+    "url": "topics/ai-design-and-own-use/#ai-design-and-own-use-synergy"
+  },
+  {
+    "name": "Act, ask or do nothing",
+    "oneliner": "Before an AI acts on its own, estimate the probability that the user wants the action.",
+    "tags": "ai feature design and own use set the user's role topic",
+    "url": "topics/ai-design-and-own-use/#ai-design-and-own-use-act-ask"
+  },
+  {
+    "name": "Approval fatigue",
+    "oneliner": "People who must approve too often may stop looking.",
+    "tags": "ai feature design and own use set the user's role topic",
+    "url": "topics/ai-design-and-own-use/#ai-design-and-own-use-role"
+  },
+  {
+    "name": "First-person hedge",
+    "oneliner": "A hedge is wording that shows doubt.",
+    "tags": "ai feature design and own use set the user's role topic",
+    "url": "topics/ai-design-and-own-use/#ai-design-and-own-use-role"
+  },
+  {
+    "name": "Equation of Agentic Work",
+    "oneliner": "A rule for which tasks to give AI: compare its chance of success with the time you spend asking and checking.",
+    "tags": "ai feature design and own use delegate your own work topic",
+    "url": "topics/ai-design-and-own-use/#ai-design-and-own-use-equation"
+  },
+  {
+    "name": "Deference to the agent's lean",
+    "oneliner": "An AI agent’s own preference can steer your choices without your noticing.",
+    "tags": "ai feature design and own use delegate your own work topic",
+    "url": "topics/ai-design-and-own-use/#ai-design-and-own-use-delegate"
+  },
+  {
+    "name": "Felt versus measured speed-up",
+    "oneliner": "In one study, developers felt faster with AI but took longer. Measure time saved before you plan on it.",
+    "tags": "ai feature design and own use measure it topic",
+    "url": "topics/ai-design-and-own-use/#ai-design-and-own-use-measure"
+  },
+  {
+    "name": "Your test: AI feature design and own use",
+    "oneliner": "A coin decides AI or no AI on a recurring task; time it, rework included.",
+    "tags": "ai feature design and own use measure it topic",
+    "url": "topics/ai-design-and-own-use/#ai-design-and-own-use-measure"
+  },
+  {
+    "name": "AI feature design and own use",
+    "oneliner": "Your boss wants AI in the product, and colleagues say it saves time. This page helps you decide when it is good enough, what people check, and which tasks to hand over.",
+    "tags": "topic build, run and connect is the model good enough? workflow or agent? must a person check? act, ask or stay silent? which tasks go to ai? does ai save time? evals (tests of ai answers), mvq (minimum viable quality), rule of two (when an agent needs approval), ai law → §ai-native pm.",
+    "url": "topics/ai-design-and-own-use/"
+  },
+  {
+    "name": "Notice floors by clause",
+    "oneliner": "The least notice large cloud and AI suppliers promise before a price rise, a retired feature or contract end.",
+    "tags": "supplier shocks and lock-in read the clock topic",
+    "url": "topics/supplier-shock/#supplier-shock-notice"
+  },
+  {
+    "name": "EU platform notice rights",
+    "oneliner": "App stores and marketplaces owe EU businesses selling to EU consumers at least 15 days’ notice of changed terms, and 30 days with reasons before they end the whole service.",
+    "tags": "supplier shocks and lock-in read the clock topic",
+    "url": "topics/supplier-shock/#supplier-shock-notice"
+  },
+  {
+    "name": "Time to recover against time to survive",
+    "oneliner": "For each supplier, compare its time to full recovery after a failure with how long you run without loss. If recovery takes longer, you are exposed.",
+    "tags": "supplier shocks and lock-in find the supplier that can stop you topic",
+    "url": "topics/supplier-shock/#supplier-shock-exposed"
+  },
+  {
+    "name": "Kraljic matrix",
+    "oneliner": "Sort purchases by profit impact (effect on your profit) and supply risk (how hard to replace) to pick a plan.",
+    "tags": "supplier shocks and lock-in find the supplier that can stop you topic",
+    "url": "topics/supplier-shock/#supplier-shock-exposed"
+  },
+  {
+    "name": "Switching liability",
+    "oneliner": "Put a price on lock-in: switching cost times the chance you switch. It caps what to spend to avoid it.",
+    "tags": "supplier shocks and lock-in decide what a way out is worth topic",
+    "url": "topics/supplier-shock/#supplier-shock-worth"
+  },
+  {
+    "name": "Bargain-then-ripoff",
+    "oneliner": "A supplier that promises no future price can start with a discount, then charge locked-in buyers up to the rival’s cost + switching cost; above that, leaving is cheaper.",
+    "tags": "supplier shocks and lock-in decide what a way out is worth topic",
+    "url": "topics/supplier-shock/#supplier-shock-value"
+  },
+  {
+    "name": "Platform distribution cycle",
+    "oneliner": "A platform that sends you users may open up, then later copy you, take a share or cut your free reach.",
+    "tags": "supplier shocks and lock-in decide what a way out is worth topic",
+    "url": "topics/supplier-shock/#supplier-shock-value"
+  },
+  {
+    "name": "BATNA",
+    "oneliner": "Your plan if talks fail: the best alternative to a negotiated agreement. Judge offers against it, not last year’s invoice.",
+    "tags": "supplier shocks and lock-in negotiate and leave topic",
+    "url": "topics/supplier-shock/#supplier-shock-price"
+  },
+  {
+    "name": "Stressed and planned exit",
+    "oneliner": "For each supplier behind a critical function, plan one exit for its failure (stressed) and one by choice (planned).",
+    "tags": "supplier shocks and lock-in negotiate and leave topic",
+    "url": "topics/supplier-shock/#supplier-shock-exit"
+  },
+  {
+    "name": "Notice gap",
+    "oneliner": "Compare the time you need to switch suppliers with the notice you get, to see if you can leave in time.",
+    "tags": "supplier shocks and lock-in measure it topic",
+    "url": "topics/supplier-shock/#supplier-shock-gap"
+  },
+  {
+    "name": "Supplier shocks and lock-in",
+    "oneliner": "An email arrives: a supplier raises its price, or switches off something your product needs. This page helps you see how much time you have, what leaving would cost you (your lock-in), and how to leave safely.",
+    "tags": "topic build, run and connect how much notice do we get? which supplier can stop us? is lock-in worth avoiding? price went up: stay or leave? how to leave safely? can we leave in time?",
+    "url": "topics/supplier-shock/"
+  },
+  {
+    "name": "Resource pathways",
+    "oneliner": "Four questions that help you choose to build a capability, contract for it, form an alliance or buy a company.",
+    "tags": "buy, partner, acquire, merge products choose the route topic",
+    "url": "topics/buy-partner-merge/#buy-partner-merge-route"
+  },
+  {
+    "name": "Should Cost Model",
+    "oneliner": "Before bids arrive, estimate whole-life cost (set-up, running, upkeep, management and exit over the contract’s life) three ways: in-house, market (with supplier risk and profit), mixed.",
+    "tags": "buy, partner, acquire, merge products choose the route topic",
+    "url": "topics/buy-partner-merge/#buy-partner-merge-bid"
+  },
+  {
+    "name": "Channel readiness",
+    "oneliner": "Four checks to make before you let resellers or a marketplace sell your product for you.",
+    "tags": "buy, partner, acquire, merge products check the partner route topic",
+    "url": "topics/buy-partner-merge/#buy-partner-merge-partner"
+  },
+  {
+    "name": "AWS Marketplace fees",
+    "oneliner": "What Amazon’s software store keeps per sale.",
+    "tags": "buy, partner, acquire, merge products check the partner route topic",
+    "url": "topics/buy-partner-merge/#buy-partner-merge-fees"
+  },
+  {
+    "name": "Acquirer base rate",
+    "oneliner": "The usual result (base rate): acquirers’ performance fell modestly on average.",
+    "tags": "buy, partner, acquire, merge products test the deal topic",
+    "url": "topics/buy-partner-merge/#buy-partner-merge-test"
+  },
+  {
+    "name": "Code audit before signing",
+    "oneliner": "This audit checks open-source parts (public code) and their licenses (rules of use).",
+    "tags": "buy, partner, acquire, merge products test the deal topic",
+    "url": "topics/buy-partner-merge/#buy-partner-merge-test"
+  },
+  {
+    "name": "Integration type",
+    "oneliner": "Decide how far to merge a bought company: how much the two sides must depend on each other or stay apart.",
+    "tags": "buy, partner, acquire, merge products merge the products, move the customers topic",
+    "url": "topics/buy-partner-merge/#buy-partner-merge-move"
+  },
+  {
+    "name": "Integration speed by relatedness",
+    "oneliner": "How fast to merge marketing and sales after a purchase, based on how alike the customers and strategies are.",
+    "tags": "buy, partner, acquire, merge products merge the products, move the customers topic",
+    "url": "topics/buy-partner-merge/#buy-partner-merge-move"
+  },
+  {
+    "name": "Solo roll or dual roll",
+    "oneliner": "A roll replaces an old product. Supply risk: can you deliver? Demand risk: will customers buy?",
+    "tags": "buy, partner, acquire, merge products merge the products, move the customers topic",
+    "url": "topics/buy-partner-merge/#buy-partner-merge-move"
+  },
+  {
+    "name": "Derisk, Enable, Finish",
+    "oneliner": "Three steps to retire an old system and move its last users to the new one.",
+    "tags": "buy, partner, acquire, merge products merge the products, move the customers topic",
+    "url": "topics/buy-partner-merge/#buy-partner-merge-move"
+  },
+  {
+    "name": "Retention at the move",
+    "oneliner": "Check if moving customers to another product loses revenue, by comparing them with customers not yet moved.",
+    "tags": "buy, partner, acquire, merge products measure it topic",
+    "url": "topics/buy-partner-merge/#buy-partner-merge-stay"
+  },
+  {
+    "name": "Buy, partner, acquire, merge products",
+    "oneliner": "Your boss asks: build the missing feature, find a partner or buy a company? This page helps you choose, test the deal, and move customers when products merge.",
+    "tags": "topic build, run and connect build it, sign a supplier or buy the company? is this bid too cheap? what does a marketplace keep? what do we check before signing? how do we merge products, and how fast? do customers stay after the move?",
+    "url": "topics/buy-partner-merge/"
+  },
+  {
+    "name": "COM-B diagnosis",
+    "oneliner": "Behavior (B) comes from capability, opportunity and motivation. Ask people who stopped, and find which one is missing.",
+    "tags": "behavioral economics for products find what stops people topic",
+    "url": "topics/behavioral-economics/#behavioral-economics-comb"
+  },
+  {
+    "name": "Sludge audit",
+    "oneliner": "Friction slows people down; sludge is friction without a good reason.",
+    "tags": "behavioral economics for products find what stops people topic",
+    "url": "topics/behavioral-economics/#behavioral-economics-find"
+  },
+  {
+    "name": "Default check",
+    "oneliner": "A default is what happens when people do nothing. Pick what most users would choose with time to think (our view).",
+    "tags": "behavioral economics for products change the choice topic",
+    "url": "topics/behavioral-economics/#behavioral-economics-default"
+  },
+  {
+    "name": "Four checks before you cut options",
+    "oneliner": "Four questions to decide if too many options hurt, before you recommend one or shorten the list.",
+    "tags": "behavioral economics for products change the choice topic",
+    "url": "topics/behavioral-economics/#behavioral-economics-options"
+  },
+  {
+    "name": "Perceived-value check",
+    "oneliner": "Before you pay to make something faster or bigger, test a cheap change to what users see or know.",
+    "tags": "behavioral economics for products change how it feels topic",
+    "url": "topics/behavioral-economics/#behavioral-economics-value"
+  },
+  {
+    "name": "Wait audit",
+    "oneliner": "Make a wait feel shorter: show the true time, the reason and that work has started.",
+    "tags": "behavioral economics for products change how it feels topic",
+    "url": "topics/behavioral-economics/#behavioral-economics-wait"
+  },
+  {
+    "name": "Show the work",
+    "oneliner": "People value a service more when they see its effort.",
+    "tags": "behavioral economics for products change how it feels topic",
+    "url": "topics/behavioral-economics/#behavioral-economics-feel"
+  },
+  {
+    "name": "Realistic-lift rule",
+    "oneliner": "Expect small gains from nudges (small changes in how a choice is shown) when you plan a test.",
+    "tags": "behavioral economics for products expect small gains topic",
+    "url": "topics/behavioral-economics/#behavioral-economics-lift"
+  },
+  {
+    "name": "Three rules and the regret test",
+    "oneliner": "Check that a design that steers people helps them: never mislead, make “no” one click away, and ask about regret.",
+    "tags": "behavioral economics for products stay on the side of help topic",
+    "url": "topics/behavioral-economics/#behavioral-economics-regret"
+  },
+  {
+    "name": "Behavioral economics for products",
+    "oneliner": "Behavioral economics studies how people really choose. How you present a choice changes what people do, usually a little. This page helps you find what stops people, change it, and predict the gain.",
+    "tags": "topic grow, price and win why do they ask for it but not use it? should this be on by default? too many options? must it be faster? how much gain to expect? is this help or a trick?",
+    "url": "topics/behavioral-economics/"
+  },
+  {
+    "name": "Setup → Aha → Habit",
+    "oneliner": "Three steps from sign-up to regular use.",
+    "tags": "activation, retention, churn and channels find the step or rate that matters topic",
+    "url": "topics/activation-and-churn/#activation-and-churn-setup"
+  },
+  {
+    "name": "Activation-milestone test",
+    "oneliner": "Checks that your “activated” action (the milestone) makes people stay.",
+    "tags": "activation, retention, churn and channels find the step or rate that matters topic",
+    "url": "topics/activation-and-churn/#activation-and-churn-step"
+  },
+  {
+    "name": "User-state model + CURR",
+    "oneliner": "Sort daily users by last visit and simulate which return rate, if raised, grows your user count most.",
+    "tags": "activation, retention, churn and channels find the step or rate that matters topic",
+    "url": "topics/activation-and-churn/#activation-and-churn-step"
+  },
+  {
+    "name": "Max MRR, the growth ceiling",
+    "oneliner": "The most MRR (monthly recurring revenue) you can reach at today’s sales and losses.",
+    "tags": "activation, retention, churn and channels find the step or rate that matters topic",
+    "url": "topics/activation-and-churn/#activation-and-churn-step"
+  },
+  {
+    "name": "Failed payments vs real cancellations",
+    "oneliner": "Separate customers lost to a failed payment from those who chose to leave, because the fixes differ.",
+    "tags": "activation, retention, churn and channels split churn before you fix it topic",
+    "url": "topics/activation-and-churn/#activation-and-churn-payments"
+  },
+  {
+    "name": "Retention futility",
+    "oneliner": "The customers most likely to leave may not be the best to target with an offer.",
+    "tags": "activation, retention, churn and channels split churn before you fix it topic",
+    "url": "topics/activation-and-churn/#activation-and-churn-offer"
+  },
+  {
+    "name": "Cancel-flow save offers",
+    "oneliner": "When a customer cancels, ask the reason, match one offer: discount for budget, pause for low use. Keep “cancel now” visible; a hidden exit traps people.",
+    "tags": "activation, retention, churn and channels split churn before you fix it topic",
+    "url": "topics/activation-and-churn/#activation-and-churn-split"
+  },
+  {
+    "name": "Product-channel fit",
+    "oneliner": "Shape your product to the channel that brings users, such as search or users inviting users.",
+    "tags": "activation, retention, churn and channels channels topic",
+    "url": "topics/activation-and-churn/#activation-and-churn-channel"
+  },
+  {
+    "name": "CAC payback per channel",
+    "oneliner": "Months until a new customer repays CAC (customer acquisition cost).",
+    "tags": "activation, retention, churn and channels channels topic",
+    "url": "topics/activation-and-churn/#activation-and-churn-channels"
+  },
+  {
+    "name": "Activation, retention, churn and channels",
+    "oneliner": "Many people sign up for your product, few are left a month later. This page helps you see who gets value (activation), stays (retention) or leaves (churn), what to fix first, and which channel to try.",
+    "tags": "topic grow, price and win why do sign-ups not become active users? subscribers leave: failed payment or real cancellation? who should get a save offer? which growth channel fits our product? is our retention good?",
+    "url": "topics/activation-and-churn/"
+  },
+  {
+    "name": "Break-even sales change",
+    "oneliner": "The share of sales you can lose after a price rise before profit falls.",
+    "tags": "price rises, discounts and billing size the rise topic",
+    "url": "topics/price-changes/#price-changes-break-even"
+  },
+  {
+    "name": "Price-increase realization",
+    "oneliner": "How much of an announced price rise you really get after discounts. Use your own figure in forecasts.",
+    "tags": "price rises, discounts and billing size the rise topic",
+    "url": "topics/price-changes/#price-changes-realized"
+  },
+  {
+    "name": "Software renewal uplift",
+    "oneliner": "One vendor’s data on how much software contract prices rise at renewal. Compare your own with it.",
+    "tags": "price rises, discounts and billing size the rise topic",
+    "url": "topics/price-changes/#price-changes-size"
+  },
+  {
+    "name": "Dual entitlement",
+    "oneliner": "People feel the customer is owed the reference price (usually the last one paid) and the firm its usual profit.",
+    "tags": "price rises, discounts and billing choose who pays, and say why topic",
+    "url": "topics/price-changes/#price-changes-fair"
+  },
+  {
+    "name": "EU change-clause test",
+    "oneliner": "When an EU consumer contract clause that lets you change price or terms may be unfair.",
+    "tags": "price rises, discounts and billing check consent before the date topic",
+    "url": "topics/price-changes/#price-changes-consent"
+  },
+  {
+    "name": "Proration check",
+    "oneliner": "Proration splits the bill when a plan changes mid-cycle. Preview the invoice before you quote the change.",
+    "tags": "price rises, discounts and billing check consent before the date topic",
+    "url": "topics/price-changes/#price-changes-consent"
+  },
+  {
+    "name": "Pocket price waterfall",
+    "oneliner": "Subtract every discount and cost from list price to see what a customer really pays you.",
+    "tags": "price rises, discounts and billing stop the discount leak topic",
+    "url": "topics/price-changes/#price-changes-leak"
+  },
+  {
+    "name": "Quota-timing discount leakage",
+    "oneliner": "Under accelerating commission (the rate climbs with sales), sales reps cut prices in quarters when closing paid them more.",
+    "tags": "price rises, discounts and billing stop the discount leak topic",
+    "url": "topics/price-changes/#price-changes-leak"
+  },
+  {
+    "name": "Customer antagonism effect",
+    "oneliner": "A deep discount can annoy recent buyers.",
+    "tags": "price rises, discounts and billing stop the discount leak topic",
+    "url": "topics/price-changes/#price-changes-leak"
+  },
+  {
+    "name": "Price rises, discounts and billing",
+    "oneliner": "Your company wants to raise prices, and someone asks how many customers you can lose. This page helps you answer, plan a fair rise, tell customers in time, and stop discounts that undo it.",
+    "tags": "topic grow, price and win how many customers can a rise lose? why is the rise missing from revenue? will the rise seem fair? must subscribers agree? where do discounts leak? did the rise work? to set a price → pro: pricing.",
+    "url": "topics/price-changes/"
+  },
+  {
+    "name": "Win/loss by buyer interview",
+    "oneliner": "Interview the buyer, not your seller, to test Sales’ loss reasons.",
+    "tags": "rivals, win/loss and deals find out why you lose topic",
+    "url": "topics/rivals-and-deals/#rivals-and-deals-lose"
+  },
+  {
+    "name": "Pre-contact favorite",
+    "oneliner": "94% of buying groups ranked vendors before first contact, then bought from that favorite 77% of the time (about 4,000 buyers, three regions).",
+    "tags": "rivals, win/loss and deals find out why you lose topic",
+    "url": "topics/rivals-and-deals/#rivals-and-deals-lose"
+  },
+  {
+    "name": "Competitor Coefficient",
+    "oneliner": "A score that ranks rivals by how often they appear in your deals and how often you win those deals.",
+    "tags": "rivals, win/loss and deals rank rivals, then hold or answer topic",
+    "url": "topics/rivals-and-deals/#rivals-and-deals-rank"
+  },
+  {
+    "name": "Three questions on a rival's reaction",
+    "oneliner": "Before your move, ask if a rival will react, what options it will weigh and which it is likely to pick.",
+    "tags": "rivals, win/loss and deals rank rivals, then hold or answer topic",
+    "url": "topics/rivals-and-deals/#rivals-and-deals-rank"
+  },
+  {
+    "name": "Hold or answer",
+    "oneliner": "Default answers to a rival’s price promotion, cheap entry or interest in your niche: respond or wait.",
+    "tags": "rivals, win/loss and deals rank rivals, then hold or answer topic",
+    "url": "topics/rivals-and-deals/#rivals-and-deals-answer"
+  },
+  {
+    "name": "Fact, Impact, Act battlecard",
+    "oneliner": "A short card for sellers: a fact about the rival, why it helps you win and what to do next.",
+    "tags": "rivals, win/loss and deals arm the seller topic",
+    "url": "topics/rivals-and-deals/#rivals-and-deals-battlecard"
+  },
+  {
+    "name": "Comparative-claim test",
+    "oneliner": "EU conditions an ad must meet when it compares your product with a rival’s.",
+    "tags": "rivals, win/loss and deals arm the seller topic",
+    "url": "topics/rivals-and-deals/#rivals-and-deals-arm"
+  },
+  {
+    "name": "RFP go/no-go with PWin",
+    "oneliner": "Decide whether to bid on a formal request for proposal (RFP) by scoring your chance to win.",
+    "tags": "rivals, win/loss and deals decide on the bid and the pilot topic",
+    "url": "topics/rivals-and-deals/#rivals-and-deals-bid"
+  },
+  {
+    "name": "Traffic-light pass marks",
+    "oneliner": "Set green, amber and red limits before a pilot, so that you know when to go on, change or stop.",
+    "tags": "rivals, win/loss and deals decide on the bid and the pilot topic",
+    "url": "topics/rivals-and-deals/#rivals-and-deals-pilot"
+  },
+  {
+    "name": "Rule of three for clean pilots",
+    "oneliner": "How many failure-free pilot runs you need before you can trust that failures are rare enough.",
+    "tags": "rivals, win/loss and deals decide on the bid and the pilot topic",
+    "url": "topics/rivals-and-deals/#rivals-and-deals-decide"
+  },
+  {
+    "name": "Head-to-head win rate",
+    "oneliner": "The share of deals you win against one named rival. It shows if your work on rivals pays off.",
+    "tags": "rivals, win/loss and deals measure it topic",
+    "url": "topics/rivals-and-deals/#rivals-and-deals-win-rate"
+  },
+  {
+    "name": "Rivals, win/loss and deals",
+    "oneliner": "You lost a deal to a rival, and the seller blames the price. This page helps you find the real reason, decide when to answer a rival, and judge bids and pilots.",
+    "tags": "topic grow, price and win why do we lose to this rival? a rival moved: do we answer? what goes on a battlecard? bid on this rfp? did the pilot pass? are we beating this rival more often?",
+    "url": "topics/rivals-and-deals/"
+  },
+  {
+    "name": "Operational definition",
+    "oneliner": "One exact counting rule for a metric. Compare the rules when two dashboards show different numbers.",
+    "tags": "tracking plans and metric drops trust the number first topic",
+    "url": "topics/tracking-and-diagnosis/#tracking-and-diagnosis-definition"
+  },
+  {
+    "name": "Client event-loss rate",
+    "oneliner": "The share of app or browser (client) events that never arrive.",
+    "tags": "tracking plans and metric drops trust the number first topic",
+    "url": "topics/tracking-and-diagnosis/#tracking-and-diagnosis-loss"
+  },
+  {
+    "name": "XmR chart",
+    "oneliner": "A line chart with limits above and below (±) the mean (average).",
+    "tags": "tracking plans and metric drops decide if the drop is real topic",
+    "url": "topics/tracking-and-diagnosis/#tracking-and-diagnosis-signal"
+  },
+  {
+    "name": "Split the ratio",
+    "oneliner": "Beside every rate, such as clicks ÷ displays (times shown), show its top (numerator) and bottom (denominator).",
+    "tags": "tracking plans and metric drops find where it fell topic",
+    "url": "topics/tracking-and-diagnosis/#tracking-and-diagnosis-place"
+  },
+  {
+    "name": "Rate effect and mix effect",
+    "oneliner": "A total rate can fall because segments (groups) got worse or weaker ones grew.",
+    "tags": "tracking plans and metric drops find where it fell topic",
+    "url": "topics/tracking-and-diagnosis/#tracking-and-diagnosis-place"
+  },
+  {
+    "name": "Adtributor",
+    "oneliner": "A method that finds where an unusual move in a number happened, such as in one browser, but not why.",
+    "tags": "tracking plans and metric drops find where it fell topic",
+    "url": "topics/tracking-and-diagnosis/#tracking-and-diagnosis-place"
+  },
+  {
+    "name": "IS / IS NOT",
+    "oneliner": "A table to rule out causes.",
+    "tags": "tracking plans and metric drops name the cause topic",
+    "url": "topics/tracking-and-diagnosis/#tracking-and-diagnosis-cause"
+  },
+  {
+    "name": "Intent, success, failure events",
+    "oneliner": "Per journey (such as sign-up), record the step before (intent, such as pressing “Sign up”), the completed action (success) and the failure between.",
+    "tags": "tracking plans and metric drops decide what to track topic",
+    "url": "topics/tracking-and-diagnosis/#tracking-and-diagnosis-events"
+  },
+  {
+    "name": "Object + Action names, about 30 events",
+    "oneliner": "Name tracked events as a thing plus an action, such as Blog Post Read, and keep the list of names short.",
+    "tags": "tracking plans and metric drops decide what to track topic",
+    "url": "topics/tracking-and-diagnosis/#tracking-and-diagnosis-names"
+  },
+  {
+    "name": "Data collection review with an end date",
+    "oneliner": "No new tracking event without a form: its question, how sensitive it is, how users opt out, and for how long.",
+    "tags": "tracking plans and metric drops decide what to track topic",
+    "url": "topics/tracking-and-diagnosis/#tracking-and-diagnosis-track"
+  },
+  {
+    "name": "Tracking plans and metric drops",
+    "oneliner": "Sign-ups fell, and your boss asks why. This page helps you check the number, find where and why it fell, and choose which user actions (events) to record.",
+    "tags": "topic measure and prove why do two dashboards disagree? is this drop real? where did the drop happen? what caused the drop? which events should we log? how do we name events?",
+    "url": "topics/tracking-and-diagnosis/"
+  },
+  {
+    "name": "Maryland Scientific Methods Scale",
+    "oneliner": "Grade each claim by its proof.",
+    "tags": "prove a change without a/b tests grade the claim topic",
+    "url": "topics/no-ab-proof/#no-ab-proof-scale"
+  },
+  {
+    "name": "Random-order staggered rollout",
+    "oneliner": "Launch in waves, their order drawn by lot; compare switched-on with waiting units in the same weeks.",
+    "tags": "prove a change without a/b tests pick the design topic",
+    "url": "topics/no-ab-proof/#no-ab-proof-random"
+  },
+  {
+    "name": "Encouragement design",
+    "oneliner": "Leave the feature on for all; randomize only who gets a nudge (a banner).",
+    "tags": "prove a change without a/b tests pick the design topic",
+    "url": "topics/no-ab-proof/#no-ab-proof-encourage"
+  },
+  {
+    "name": "Difference-in-differences",
+    "oneliner": "Estimate a change’s effect by comparing the movement of a group that got it with one that did not.",
+    "tags": "prove a change without a/b tests pick the design topic",
+    "url": "topics/no-ab-proof/#no-ab-proof-did"
+  },
+  {
+    "name": "Interrupted time series",
+    "oneliner": "With only past data, extend the old trend past the launch and measure the gap from what happened.",
+    "tags": "prove a change without a/b tests pick the design topic",
+    "url": "topics/no-ab-proof/#no-ab-proof-its"
+  },
+  {
+    "name": "CausalImpact",
+    "oneliner": "Statistics software that forecasts your metric without the launch.",
+    "tags": "prove a change without a/b tests pick the design topic",
+    "url": "topics/no-ab-proof/#no-ab-proof-causalimpact"
+  },
+  {
+    "name": "Multiple-baseline design",
+    "oneliner": "Compare each customer with its own past (baseline).",
+    "tags": "prove a change without a/b tests pick the design topic",
+    "url": "topics/no-ab-proof/#no-ab-proof-baseline"
+  },
+  {
+    "name": "Regression to the mean",
+    "oneliner": "With no action, a group picked for extreme scores drifts toward the average (mean).",
+    "tags": "prove a change without a/b tests catch a false win topic",
+    "url": "topics/no-ab-proof/#no-ab-proof-traps"
+  },
+  {
+    "name": "Intention-to-treat comparison",
+    "oneliner": "Compare everyone offered a change with everyone not offered it, not users with non-users.",
+    "tags": "prove a change without a/b tests catch a false win topic",
+    "url": "topics/no-ab-proof/#no-ab-proof-itt"
+  },
+  {
+    "name": "Fake-launch test",
+    "oneliner": "Test your method where the right answer is zero: on a pre-launch metric or with a fake, earlier launch date.",
+    "tags": "prove a change without a/b tests measure it topic",
+    "url": "topics/no-ab-proof/#no-ab-proof-measure"
+  },
+  {
+    "name": "Replay error",
+    "oneliner": "Run your method on an old A/B test with the control group hidden, to see how far off it is.",
+    "tags": "prove a change without a/b tests measure it topic",
+    "url": "topics/no-ab-proof/#no-ab-proof-measure"
+  },
+  {
+    "name": "Prove a change without A/B tests",
+    "oneliner": "Your feature went live for everyone, and your boss asks if it worked. No randomized A/B test (chance decides who gets the change)? This page helps you find a fair comparison and say how sure you are.",
+    "tags": "topic measure and prove it shipped to everyone; did it work? too few customers for a test? why do feature users stay longer? how strong is our proof? can we trust our estimate? to randomize cities or time windows → pro: growth §8.",
+    "url": "topics/no-ab-proof/"
+  },
+  {
+    "name": "4Cs of online risk",
+    "oneliner": "A list of risks to children online, by content, contact, conduct and contract, to check each feature.",
+    "tags": "user harm, minors, abuse and moderation find the harm before launch topic",
+    "url": "topics/user-harm/#user-harm-find"
+  },
+  {
+    "name": "Process for Inclusive Safety",
+    "oneliner": "Design against abuse: picture the abuser and the victim, then test if the victim can notice and stop it.",
+    "tags": "user harm, minors, abuse and moderation find the harm before launch topic",
+    "url": "topics/user-harm/#user-harm-process"
+  },
+  {
+    "name": "Three-minute evasion test",
+    "oneliner": "Can anyone beat your safety features?",
+    "tags": "user harm, minors, abuse and moderation find the harm before launch topic",
+    "url": "topics/user-harm/#user-harm-find"
+  },
+  {
+    "name": "Five-question dark-pattern test",
+    "oneliner": "Five questions to check if a choice screen pushes or misleads people (a dark pattern).",
+    "tags": "user harm, minors, abuse and moderation check the choice screen topic",
+    "url": "topics/user-harm/#user-harm-screen"
+  },
+  {
+    "name": "Mild versus aggressive lift",
+    "oneliner": "What a pushy screen wins (the lift) and costs.",
+    "tags": "user harm, minors, abuse and moderation check the choice screen topic",
+    "url": "topics/user-harm/#user-harm-choice"
+  },
+  {
+    "name": "Cancel by the sign-up method",
+    "oneliner": "Compare steps to join and leave (our view).",
+    "tags": "user harm, minors, abuse and moderation check the choice screen topic",
+    "url": "topics/user-harm/#user-harm-choice"
+  },
+  {
+    "name": "Protective defaults for under-18s",
+    "oneliner": "EU guidance on the safety settings a new account for a child or teen should start with.",
+    "tags": "user harm, minors, abuse and moderation protect minors and victims topic",
+    "url": "topics/user-harm/#user-harm-defaults"
+  },
+  {
+    "name": "Dates to take to counsel",
+    "oneliner": "Two US rules, on children’s privacy and on intimate images shared without consent, with their dates and a question for your lawyer.",
+    "tags": "user harm, minors, abuse and moderation protect minors and victims topic",
+    "url": "topics/user-harm/#user-harm-minors"
+  },
+  {
+    "name": "Appeal overturn rate",
+    "oneliner": "How often appeals reverse your decisions.",
+    "tags": "user harm, minors, abuse and moderation moderate and measure topic",
+    "url": "topics/user-harm/#user-harm-appeals"
+  },
+  {
+    "name": "Report-to-help rate",
+    "oneliner": "How many harmed people get help.",
+    "tags": "user harm, minors, abuse and moderation moderate and measure topic",
+    "url": "topics/user-harm/#user-harm-moderate"
+  },
+  {
+    "name": "Violation prevalence",
+    "oneliner": "How much rule-breaking content people see.",
+    "tags": "user harm, minors, abuse and moderation moderate and measure topic",
+    "url": "topics/user-harm/#user-harm-prevalence"
+  },
+  {
+    "name": "VAMP ratio",
+    "oneliner": "How Visa measures fraud and contested payments (disputes).",
+    "tags": "user harm, minors, abuse and moderation moderate and measure topic",
+    "url": "topics/user-harm/#user-harm-disputes"
+  },
+  {
+    "name": "User harm, minors, abuse and moderation",
+    "oneliner": "Your boss asks how your feature could be used to hurt people. This page helps you find harm, keep screens fair, protect children, and check if your response to abuse works.",
+    "tags": "topic protect people and stay legal could someone use this to hurt others? is this screen manipulative? which defaults for under-18s? do we ban the wrong people? is abuse rising? are card disputes too high?",
+    "url": "topics/user-harm/"
+  },
+  {
+    "name": "Limits of the risk matrix",
+    "oneliner": "Why a likelihood-by-severity risk grid can rank risks wrongly, and why legal duties need a yes-or-no check first.",
+    "tags": "which legal duties apply gate first, score second topic",
+    "url": "topics/legal-duties-triage/#legal-duties-triage-gate"
+  },
+  {
+    "name": "CCPA’s 100,000 line",
+    "oneliner": "California privacy law can apply once you share the data of 100,000 residents a year, such as with ad trackers.",
+    "tags": "which legal duties apply find the laws that can reach you topic",
+    "url": "topics/legal-duties-triage/#legal-duties-triage-laws"
+  },
+  {
+    "name": "DPIA two-of-nine rule",
+    "oneliner": "A DPIA (data protection impact assessment) checks data use for risks to people.",
+    "tags": "which legal duties apply settle it before you build topic",
+    "url": "topics/legal-duties-triage/#legal-duties-triage-dpia"
+  },
+  {
+    "name": "Legitimate-interests three-part test",
+    "oneliner": "One GDPR legal reason, besides consent, to use personal data.",
+    "tags": "which legal duties apply settle it before you build topic",
+    "url": "topics/legal-duties-triage/#legal-duties-triage-settle"
+  },
+  {
+    "name": "CRA support-period floor",
+    "oneliner": "Handle security flaws for the expected use time, five years minimum unless use is shorter; show the end month and year at purchase.",
+    "tags": "which legal duties apply settle it before you build topic",
+    "url": "topics/legal-duties-triage/#legal-duties-triage-settle"
+  },
+  {
+    "name": "Software as a product",
+    "oneliner": "Even without fault, you can owe damages if a defect causes injury or harms property or private‑use data.",
+    "tags": "which legal duties apply settle it before you build topic",
+    "url": "topics/legal-duties-triage/#legal-duties-triage-settle"
+  },
+  {
+    "name": "Open-source license trigger test",
+    "oneliner": "Check whether the way users get your software means you must share source code under GPLv3 or AGPLv3.",
+    "tags": "which legal duties apply settle it before you build topic",
+    "url": "topics/legal-duties-triage/#legal-duties-triage-license"
+  },
+  {
+    "name": "Claim proof",
+    "oneliner": "In the US, hold evidence for a marketing claim before you publish it.",
+    "tags": "which legal duties apply say only what you can prove topic",
+    "url": "topics/legal-duties-triage/#legal-duties-triage-claims"
+  },
+  {
+    "name": "Accessibility failure rate",
+    "oneliner": "95.9% of the top million home pages had detectable WCAG (web accessibility guideline) failures (2025: 94.8%).",
+    "tags": "which legal duties apply say only what you can prove topic",
+    "url": "topics/legal-duties-triage/#legal-duties-triage-prove"
+  },
+  {
+    "name": "Incident clocks",
+    "oneliner": "Deadlines to report a security incident or personal data leak, and when each one starts.",
+    "tags": "which legal duties apply run the clock topic",
+    "url": "topics/legal-duties-triage/#legal-duties-triage-clocks"
+  },
+  {
+    "name": "Decision-time drill",
+    "oneliner": "Rehearse an incident to see if a named person can decide on reporting before the legal deadline.",
+    "tags": "which legal duties apply measure it topic",
+    "url": "topics/legal-duties-triage/#legal-duties-triage-measure"
+  },
+  {
+    "name": "Which legal duties apply",
+    "oneliner": "Your launch is near, and someone asks: “Has a lawyer seen this?” This page helps you find laws that can apply, questions for counsel (your lawyers) and incident deadlines.",
+    "tags": "topic protect people and stay legal what must we ask counsel before launch? do we need a privacy impact assessment? does this open-source license make us share code? can we make this marketing claim? which incident clock runs? sources read december 2026. not legal advice or proof of compliance. ai rules → §ai-native.",
+    "url": "topics/legal-duties-triage/"
+  },
+  {
+    "name": "FDA software-change test",
+    "oneliner": "Does changed software need a new 510(k), the filing FDA uses to clear a device for sale?",
+    "tags": "regulated product after launch classify the change before it ships topic",
+    "url": "topics/regulated-after-launch/#regulated-after-launch-change"
+  },
+  {
+    "name": "Recall versus enhancement test",
+    "oneliner": "Check if a fix to a medical device counts as a recall in the US or as an improvement.",
+    "tags": "regulated product after launch classify the change before it ships topic",
+    "url": "topics/regulated-after-launch/#regulated-after-launch-recall"
+  },
+  {
+    "name": "Predetermined Change Control Plan, PCCP",
+    "oneliner": "Get planned AI model updates approved in advance, when you ask the US regulator (FDA) to clear a medical device.",
+    "tags": "regulated product after launch classify the change before it ships topic",
+    "url": "topics/regulated-after-launch/#regulated-after-launch-change"
+  },
+  {
+    "name": "Substantial-modification test",
+    "oneliner": "When a change to high-risk AI needs a new conformity check under the EU AI Act.",
+    "tags": "regulated product after launch classify the change before it ships topic",
+    "url": "topics/regulated-after-launch/#regulated-after-launch-change"
+  },
+  {
+    "name": "Incident reporting clocks",
+    "oneliner": "How many days you have to report possible harm from a medical device or high-risk AI, in the US and EU.",
+    "tags": "regulated product after launch start the right clock topic",
+    "url": "topics/regulated-after-launch/#regulated-after-launch-clocks"
+  },
+  {
+    "name": "Proportional reporting ratio",
+    "oneliner": "Does one problem stand out in your reports?",
+    "tags": "regulated product after launch find the signal topic",
+    "url": "topics/regulated-after-launch/#regulated-after-launch-signal"
+  },
+  {
+    "name": "Trend report and periodic safety update report, PSUR",
+    "oneliner": "EU reports a device maker may owe: on a rise in minor incidents, and regular safety summaries.",
+    "tags": "regulated product after launch find the signal topic",
+    "url": "topics/regulated-after-launch/#regulated-after-launch-signal"
+  },
+  {
+    "name": "Early recalls of AI devices",
+    "oneliner": "A study of how often and how soon FDA-cleared AI medical devices were recalled.",
+    "tags": "regulated product after launch find the signal topic",
+    "url": "topics/regulated-after-launch/#regulated-after-launch-signal"
+  },
+  {
+    "name": "CAPA filter",
+    "oneliner": "A CAPA repairs the cause, not only the case.",
+    "tags": "regulated product after launch close the loop and prove it topic",
+    "url": "topics/regulated-after-launch/#regulated-after-launch-capa"
+  },
+  {
+    "name": "Consumer Duty board report",
+    "oneliner": "A yearly report in which the board of a UK retail finance firm checks that customers get good outcomes.",
+    "tags": "regulated product after launch close the loop and prove it topic",
+    "url": "topics/regulated-after-launch/#regulated-after-launch-close"
+  },
+  {
+    "name": "Measure it: Regulated product after launch",
+    "oneliner": "Median hours from the first signal to a recorded reporting decision, and the share of closed corrective actions with no repeat.",
+    "tags": "regulated product after launch close the loop and prove it topic",
+    "url": "topics/regulated-after-launch/#regulated-after-launch-close"
+  },
+  {
+    "name": "Regulated product after launch",
+    "oneliner": "Authorities control your product, such as a medical device, and a fix is ready or a customer reports harm. This page shows you what needs approval, what to report, and how fast.",
+    "tags": "topic protect people and stay legal does this update need a new approval? is this bug fix a recall? a customer reports harm: which clock runs? is this complaint rise a signal? does this complaint need a formal fix (capa)? sources read december 2026. not legal advice: ask counsel.",
+    "url": "topics/regulated-after-launch/"
+  },
+  {
+    "name": "EVT, DVT, PVT exit tests",
+    "oneliner": "Three trial builds before mass production, each with a test to pass. If it is missed, repeat the build.",
+    "tags": "hardware build gates and cost pass the build, or repeat it topic",
+    "url": "topics/hardware/#hardware-evt"
+  },
+  {
+    "name": "Hard-tool kickoff",
+    "oneliner": "Order hard (production) tools, such as molds, only after EVT reliability tests pass.",
+    "tags": "hardware build gates and cost pass the build, or repeat it topic",
+    "url": "topics/hardware/#hardware-tools"
+  },
+  {
+    "name": "Approval before delivery",
+    "oneliner": "US offers and ads for any device that can emit radio energy, even unintentionally, generally need authorization first.",
+    "tags": "hardware build gates and cost pass the build, or repeat it topic",
+    "url": "topics/hardware/#hardware-approval"
+  },
+  {
+    "name": "HALT, highly accelerated life test",
+    "oneliner": "During design, step up heat, cold, vibration and voltage far beyond normal use on a few units until something breaks. Fix, repeat. Tests planned to pass hide weak links.",
+    "tags": "hardware build gates and cost prove it survives topic",
+    "url": "topics/hardware/#hardware-halt"
+  },
+  {
+    "name": "Zero-failure sample size",
+    "oneliner": "How many units you must test, with none failing, before you can claim a level of reliability.",
+    "tags": "hardware build gates and cost prove it survives topic",
+    "url": "topics/hardware/#hardware-sample"
+  },
+  {
+    "name": "DFA minimum-part test",
+    "oneliner": "Design for assembly: must each part exist?",
+    "tags": "hardware build gates and cost cut the cost of a good unit topic",
+    "url": "topics/hardware/#hardware-dfa"
+  },
+  {
+    "name": "Rolled throughput yield",
+    "oneliner": "The chance to pass every step without repair.",
+    "tags": "hardware build gates and cost cut the cost of a good unit topic",
+    "url": "topics/hardware/#hardware-yield"
+  },
+  {
+    "name": "Warranty claims and accrual rates",
+    "oneliner": "An accrual adds money to the reserve for later claims.",
+    "tags": "hardware build gates and cost budget for what comes back topic",
+    "url": "topics/hardware/#hardware-warranty"
+  },
+  {
+    "name": "Last-time buy",
+    "oneliner": "The final order before a supplier drops a part.",
+    "tags": "hardware build gates and cost budget for what comes back topic",
+    "url": "topics/hardware/#hardware-ltb"
+  },
+  {
+    "name": "US safety-defect clock",
+    "oneliner": "Time limits for reporting unsafe products.",
+    "tags": "hardware build gates and cost budget for what comes back topic",
+    "url": "topics/hardware/#hardware-safety"
+  },
+  {
+    "name": "Cost per good unit",
+    "oneliner": "The full cost of each unit that can ship, including tools, rework, scrap and warranty.",
+    "tags": "hardware build gates and cost measure it topic",
+    "url": "topics/hardware/#hardware-cost"
+  },
+  {
+    "name": "Hardware build gates and cost",
+    "oneliner": "Your prototype works, and the factory wants your yes. This page helps you judge each trial build, prove the product lasts, and see what a good unit costs.",
+    "tags": "topic physical products does this build pass? pre-orders before approval? how many test units? how to lower unit cost? safety complaint: how fast to report? did cost fall, or just move?",
+    "url": "topics/hardware/"
+  },
+  {
+    "name": "Functional or innovative product",
+    "oneliner": "Steady goods and short-lived goods need different supply.",
+    "tags": "physical product: stock and returns decide how many to buy topic",
+    "url": "topics/hardware-on-sale/#hardware-on-sale-buy"
+  },
+  {
+    "name": "Newsvendor critical ratio",
+    "oneliner": "Like a newspaper seller, you buy once, before you know demand.",
+    "tags": "physical product: stock and returns decide how many to buy topic",
+    "url": "topics/hardware-on-sale/#hardware-on-sale-buy"
+  },
+  {
+    "name": "Accurate response",
+    "oneliner": "Split the buy by how sure you are. Ask each forecaster alone.",
+    "tags": "physical product: stock and returns decide how many to buy topic",
+    "url": "topics/hardware-on-sale/#hardware-on-sale-buy"
+  },
+  {
+    "name": "Sell-through against sell-in",
+    "oneliner": "The share of units a reseller received that reached end buyers. Shipping units does not mean they sold.",
+    "tags": "physical product: stock and returns read real demand topic",
+    "url": "topics/hardware-on-sale/#hardware-on-sale-sell-through"
+  },
+  {
+    "name": "Censored demand",
+    "oneliner": "Sales leave out buyers who found an empty shelf, so a stocked-out week shows a floor, not demand: the rest stays hidden (censored).",
+    "tags": "physical product: stock and returns read real demand topic",
+    "url": "topics/hardware-on-sale/#hardware-on-sale-demand"
+  },
+  {
+    "name": "Bullwhip effect",
+    "oneliner": "Orders swing more than sales.",
+    "tags": "physical product: stock and returns read real demand topic",
+    "url": "topics/hardware-on-sale/#hardware-on-sale-demand"
+  },
+  {
+    "name": "Safety stock: cycles versus fill rate",
+    "oneliner": "A formula for how much spare stock to hold against demand jumps and late deliveries.",
+    "tags": "physical product: stock and returns keep it in stock topic",
+    "url": "topics/hardware-on-sale/#hardware-on-sale-safety-stock"
+  },
+  {
+    "name": "No trouble found",
+    "oneliner": "A returned unit that works. Log why the buyer sent it back and who should fix that reason.",
+    "tags": "physical product: stock and returns manage returns topic",
+    "url": "topics/hardware-on-sale/#hardware-on-sale-returns"
+  },
+  {
+    "name": "Responsive or efficient returns chain",
+    "oneliner": "Once a unit is back, should handling be quick or cheap? Ask how fast a returned unit loses value.",
+    "tags": "physical product: stock and returns manage returns topic",
+    "url": "topics/hardware-on-sale/#hardware-on-sale-returns"
+  },
+  {
+    "name": "Five levers of return policy",
+    "oneliner": "Easier money terms (full refund) and effort terms (less hassle) raise purchases.",
+    "tags": "physical product: stock and returns manage returns topic",
+    "url": "topics/hardware-on-sale/#hardware-on-sale-levers"
+  },
+  {
+    "name": "Mismatch cost",
+    "oneliner": "The money lost by ordering too few or too many units, as a share of sales.",
+    "tags": "physical product: stock and returns measure it topic",
+    "url": "topics/hardware-on-sale/#hardware-on-sale-mismatch"
+  },
+  {
+    "name": "Physical product: stock and returns",
+    "oneliner": "The factory needs your order, and nobody knows yet how many will sell. This page helps you choose a number, see what buyers want, stay in stock and learn why units come back.",
+    "tags": "topic physical products how many units to buy? did it sell, or only ship? how much safety stock? why do units come back? should we tighten the return policy? what did a wrong buy cost? for warranty and spare parts → hardware build gates and cost.",
+    "url": "topics/hardware-on-sale/"
+  },
+  {
+    "name": "Structured interview",
+    "oneliner": "Ask every candidate the same questions and score them on one scale, so that hiring does not rest on impressions.",
+    "tags": "hire, coach and promote pms hire on evidence topic",
+    "url": "topics/people-and-career/#people-and-career-hire"
+  },
+  {
+    "name": "Revised selection validities",
+    "oneliner": "A table of how closely interviews, tests and experience go with job performance, to choose hiring signals.",
+    "tags": "hire, coach and promote pms hire on evidence topic",
+    "url": "topics/people-and-career/#people-and-career-signals"
+  },
+  {
+    "name": "PM coaching gap analysis",
+    "oneliner": "Rate each skill twice, 1–10: the level the role needs, then today’s level. Coach the top three gaps first; review weekly.",
+    "tags": "hire, coach and promote pms coach to competence topic",
+    "url": "topics/people-and-career/#people-and-career-gaps"
+  },
+  {
+    "name": "New-PM coaching clock",
+    "oneliner": "A one-to-one (1:1) talk of at least 30 minutes every week; 2–3 a week, or daily, until a new PM is competent, normally within 2–3 months.",
+    "tags": "hire, coach and promote pms coach to competence topic",
+    "url": "topics/people-and-career/#people-and-career-coach"
+  },
+  {
+    "name": "Situation–Behavior–Impact, SBI",
+    "oneliner": "Give feedback without a verdict.",
+    "tags": "hire, coach and promote pms coach to competence topic",
+    "url": "topics/people-and-career/#people-and-career-coach"
+  },
+  {
+    "name": "Feedback can lower performance",
+    "oneliner": "Feedback helped on average but sometimes hurt. Comment on the work, not on the person.",
+    "tags": "hire, coach and promote pms coach to competence topic",
+    "url": "topics/people-and-career/#people-and-career-coach"
+  },
+  {
+    "name": "Peter Principle, measured",
+    "oneliner": "The principle says that people are promoted until they reach a job they do badly.",
+    "tags": "hire, coach and promote pms promote, get promoted, get hired topic",
+    "url": "topics/people-and-career/#people-and-career-promote"
+  },
+  {
+    "name": "Promote or hire outside",
+    "oneliner": "Promoted people got better performance ratings for two years and left less often than outside hires in similar jobs.",
+    "tags": "hire, coach and promote pms promote, get promoted, get hired topic",
+    "url": "topics/people-and-career/#people-and-career-outside"
+  },
+  {
+    "name": "Promotion packet as a plan",
+    "oneliner": "Your written case for promotion.",
+    "tags": "hire, coach and promote pms promote, get promoted, get hired topic",
+    "url": "topics/people-and-career/#people-and-career-packet"
+  },
+  {
+    "name": "Product sense interview rubric",
+    "oneliner": "You design or improve a product aloud.",
+    "tags": "hire, coach and promote pms promote, get promoted, get hired topic",
+    "url": "topics/people-and-career/#people-and-career-rubric"
+  },
+  {
+    "name": "Project Oxygen upward survey",
+    "oneliner": "Twice a year the team rates its manager on observable behavior, such as actionable feedback and clear goals, outside performance reviews.",
+    "tags": "hire, coach and promote pms measure it topic",
+    "url": "topics/people-and-career/#people-and-career-measure"
+  },
+  {
+    "name": "Our test: Hire, coach and promote PMs",
+    "oneliner": "For coaching, share of top-three gaps closed by the agreed date.",
+    "tags": "hire, coach and promote pms measure it topic",
+    "url": "topics/people-and-career/#people-and-career-measure"
+  },
+  {
+    "name": "Hire, coach and promote PMs",
+    "oneliner": "Your team needs a product manager (PM), the one you have struggles, or you want the job yourself. This page shows how to choose on evidence, what to coach first, and how to prepare.",
+    "tags": "topic people and special settings which interview signals predict performance? how do i coach a struggling pm? promote or hire outside? how do i get promoted? how do i pass product sense interviews? is my coaching working?",
+    "url": "topics/people-and-career/"
+  },
+  {
+    "name": "STARS",
+    "oneliner": "Name your product’s situation, from start-up to turnaround, to choose how to lead it.",
+    "tags": "zero to one, turnaround, public sector name the situation topic",
+    "url": "topics/stage-and-setting/#stage-and-setting-name"
+  },
+  {
+    "name": "Default alive or default dead",
+    "oneliner": "With flat costs and recent revenue growth, do you reach profit before cash runs out?",
+    "tags": "zero to one, turnaround, public sector name the situation topic",
+    "url": "topics/stage-and-setting/#stage-and-setting-cash"
+  },
+  {
+    "name": "Superhuman PMF engine",
+    "oneliner": "Ask: “How would you feel if you could no longer use the product?” The score is the share who answer “very disappointed”; 40% passes. Below it, do not pay for growth yet (ours).",
+    "tags": "zero to one, turnaround, public sector zero to one: find fit, or stop topic",
+    "url": "topics/stage-and-setting/#stage-and-setting-pmf"
+  },
+  {
+    "name": "Levels of Product-Market Fit",
+    "oneliner": "Four levels of how well a business product fits its market, with what to work on next at each.",
+    "tags": "zero to one, turnaround, public sector zero to one: find fit, or stop topic",
+    "url": "topics/stage-and-setting/#stage-and-setting-zero"
+  },
+  {
+    "name": "Scientific approach to pivot or stop",
+    "oneliner": "State what must be true for your idea, test it, then decide to continue, change direction or stop.",
+    "tags": "zero to one, turnaround, public sector zero to one: find fit, or stop topic",
+    "url": "topics/stage-and-setting/#stage-and-setting-pivot"
+  },
+  {
+    "name": "Rule of three",
+    "oneliner": "Losing none of a few early customers proves little: the true rate of leaving may still be high.",
+    "tags": "zero to one, turnaround, public sector zero to one: find fit, or stop topic",
+    "url": "topics/stage-and-setting/#stage-and-setting-zero"
+  },
+  {
+    "name": "User-state model for stalled growth",
+    "oneliner": "Before you copy another company's growth tactic, simulate which group of users moves your daily users most, and choose work for that group.",
+    "tags": "zero to one, turnaround, public sector turnaround: find the lever topic",
+    "url": "topics/stage-and-setting/#stage-and-setting-restart"
+  },
+  {
+    "name": "Retrench, then recover",
+    "oneliner": "Cut costs and assets, then rebuild. Disputed: on the same 32 US textile firms, Barker and Mone (1994) found “little evidence” that turnaround needs cuts; Robbins and Pearce disagreed.",
+    "tags": "zero to one, turnaround, public sector turnaround: find the lever topic",
+    "url": "topics/stage-and-setting/#stage-and-setting-turnaround"
+  },
+  {
+    "name": "Strategic triangle",
+    "oneliner": "For public products: agree what public value you create, whose support you need, and whose staff and systems can run it.",
+    "tags": "zero to one, turnaround, public sector public sector and non-profit: replace revenue topic",
+    "url": "topics/stage-and-setting/#stage-and-setting-public"
+  },
+  {
+    "name": "GOV.UK four service KPIs",
+    "oneliner": "Four UK government measures for a digital service: cost, completion, online use and user satisfaction.",
+    "tags": "zero to one, turnaround, public sector public sector and non-profit: replace revenue topic",
+    "url": "topics/stage-and-setting/#stage-and-setting-measure"
+  },
+  {
+    "name": "Nesta Standards of Evidence",
+    "oneliner": "Five levels of proof that a program works. Ask which level your funder needs.",
+    "tags": "zero to one, turnaround, public sector public sector and non-profit: replace revenue topic",
+    "url": "topics/stage-and-setting/#stage-and-setting-funder"
+  },
+  {
+    "name": "Doer and payer at scale",
+    "oneliner": "To reach many people, pick one doer (delivers) and one payer (funds).",
+    "tags": "zero to one, turnaround, public sector public sector and non-profit: replace revenue topic",
+    "url": "topics/stage-and-setting/#stage-and-setting-public"
+  },
+  {
+    "name": "Zero to one, turnaround, public sector",
+    "oneliner": "You take over a product with few customers, no growth, or no aim to earn money. This page helps you name the situation, choose work that fits, and check the result.",
+    "tags": "topic people and special settings will our cash last? do we have product-market fit? pivot or stop? how do we restart growth? what should a public service measure? will a funder believe our results?",
+    "url": "topics/stage-and-setting/"
   }
 ]

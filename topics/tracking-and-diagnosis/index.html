@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking plans and metric drops — product-skill</title>
+<meta name="description" content="Sign-ups fell, and your boss asks why. This page helps you check the number, find where and why it fell, and choose which user actions (events) to record.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tracking plans and metric drops — product-skill">
+<meta property="og:description" content="Sign-ups fell, and your boss asks why. This page helps you check the number, find where and why it fell, and choose which user actions (events) to record.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#tracking-and-diagnosis .td-path { margin-top: 36px; }
+#tracking-and-diagnosis .td-path .fw-use { max-width: none; }
+#tracking-and-diagnosis .td-path ol { list-style: none; counter-reset: td; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
+#tracking-and-diagnosis .td-path li { counter-increment: td; position: relative; padding: 38px 10px 34px 0; font-family: var(--serif); font-size: 20px; line-height: 1.2; color: var(--on-dark); }
+#tracking-and-diagnosis .td-path li::before { content: counter(td); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-family: var(--mono); font-size: 12px; z-index: 1; }
+#tracking-and-diagnosis .td-path li:not(:last-child)::after { content: ""; position: absolute; left: 26px; right: 0; top: 12px; border-top: 2px solid var(--accent-on-dark); }
+#tracking-and-diagnosis .td-path li i { position: absolute; left: 12px; bottom: 0; height: 26px; border-left: 1.5px dashed var(--on-dark-55); }
+#tracking-and-diagnosis .td-path a { color: inherit; text-decoration: underline; text-decoration-color: rgba(167,139,250,.55); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+#tracking-and-diagnosis .td-path a:hover { text-decoration-color: currentColor; }
+#tracking-and-diagnosis .td-path .td-stop { margin: 0; border-top: 1.5px solid var(--on-dark-55); padding-top: 10px; font-size: 17px; line-height: 1.5; color: var(--on-dark); }
+@media (max-width: 759px) {
+  #tracking-and-diagnosis .td-path ol { grid-template-columns: 1fr; }
+  #tracking-and-diagnosis .td-path li { padding: 1px 0 18px 42px; }
+  #tracking-and-diagnosis .td-path li:not(:last-child)::after { left: 12px; right: auto; top: 26px; bottom: 0; border-top: 0; border-left: 2px solid var(--accent-on-dark); }
+  #tracking-and-diagnosis .td-path li i { display: none; }
+}
+#tracking-and-diagnosis [id] { scroll-margin-top: 84px; }
+
+#tracking-and-diagnosis .td-fig { container-type: inline-size; margin: 4px 0 16px; }
+#tracking-and-diagnosis .td-fig svg { width: 100%; height: auto; overflow: visible; }
+#tracking-and-diagnosis .td-fig figcaption, #tracking-and-diagnosis .td-cap { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin: 8px 0 0; }
+#tracking-and-diagnosis .fw-card p.td-cap--up { font-size: 13px; line-height: 1.45; margin: -4px 0 14px; }
+#tracking-and-diagnosis .td-s { display: none; }
+@container (max-width: 419px) { #tracking-and-diagnosis .td-l { display: none; } #tracking-and-diagnosis .td-s { display: block; } }
+#tracking-and-diagnosis svg text { font-family: var(--sans); font-size: 13.5px; fill: var(--ink-600); }
+#tracking-and-diagnosis .td-ratio svg text { font-size: 14.5px; }
+@container (min-width: 420px) and (max-width: 475px) { #tracking-and-diagnosis svg.td-l text { font-size: 15px; } }
+@container (min-width: 420px) and (max-width: 499px) { #tracking-and-diagnosis .td-big svg.td-l text { font-size: 16.5px; } }
+@container (min-width: 500px) and (max-width: 580px) { #tracking-and-diagnosis .td-big svg.td-l text { font-size: 15px; } }
+#tracking-and-diagnosis svg .s { fill: var(--ink-800); font-weight: 600; }
+#tracking-and-diagnosis svg .q { fill: var(--ink-400); }
+#tracking-and-diagnosis svg .r { fill: var(--tell); font-weight: 600; }
+#tracking-and-diagnosis svg .a { fill: var(--accent-deep); font-weight: 600; }
+#tracking-and-diagnosis svg .w { fill: #fff; font-weight: 600; }
+#tracking-and-diagnosis svg path { fill: none; }
+#tracking-and-diagnosis svg .ser { stroke: var(--ink-400); stroke-width: 1.6; }
+#tracking-and-diagnosis svg .ser-a { stroke: var(--accent); stroke-width: 1.8; }
+#tracking-and-diagnosis svg .pt { fill: var(--ink-600); }
+#tracking-and-diagnosis svg .pta, #tracking-and-diagnosis svg .cli { fill: var(--accent); }
+#tracking-and-diagnosis svg .clil { fill: #cbbdeb; }
+#tracking-and-diagnosis svg .srv { fill: var(--ink-400); }
+#tracking-and-diagnosis svg .sig { fill: var(--tell); }
+#tracking-and-diagnosis svg .siga { fill: var(--cream-card); stroke: var(--tell); stroke-width: 2; stroke-dasharray: 4 3; }
+#tracking-and-diagnosis svg .bar { fill: #a9a294; }
+#tracking-and-diagnosis svg .gapr { fill: none; stroke: var(--ink-400); stroke-width: 1.4; stroke-dasharray: 4 3; }
+#tracking-and-diagnosis svg .cut { stroke: var(--ink-800); stroke-width: 1.4; stroke-dasharray: 5 4; }
+#tracking-and-diagnosis svg .br { stroke: var(--ink-400); stroke-width: 1.2; }
+#tracking-and-diagnosis svg .zone { fill: rgba(124,58,237,.08); }
+#tracking-and-diagnosis svg .lim { stroke: var(--accent-deep); stroke-width: 1.6; stroke-dasharray: 6 5; }
+#tracking-and-diagnosis svg .mean { stroke: var(--accent-deep); stroke-width: 1.4; }
+#tracking-and-diagnosis svg .ax { stroke: var(--ink-400); stroke-width: 1; }
+#tracking-and-diagnosis svg .ax2 { stroke: var(--ink-800); stroke-width: 1.8; }
+#tracking-and-diagnosis svg .hr { stroke: var(--hair); stroke-width: 1; }
+#tracking-and-diagnosis svg .frac { stroke: var(--ink-800); stroke-width: 1.6; }
+#tracking-and-diagnosis svg .frac2 { stroke: var(--ink-400); stroke-width: 1; stroke-dasharray: 2 4; }
+#tracking-and-diagnosis svg .neg { fill: var(--tell); }
+#tracking-and-diagnosis svg .sega { fill: var(--accent); }
+#tracking-and-diagnosis svg .segb { fill: #cbbdeb; }
+#tracking-and-diagnosis svg .segd { fill: var(--accent); }
+#tracking-and-diagnosis svg .ghost { fill: none; stroke: var(--tell); stroke-width: 1.4; stroke-dasharray: 4 3; }
+#tracking-and-diagnosis svg .mv { stroke: var(--tell); stroke-width: 1.6; stroke-dasharray: 4 3; }
+#tracking-and-diagnosis svg .ar { stroke: var(--ink-600); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#tracking-and-diagnosis svg .lost { fill: rgba(107,100,86,.12); stroke: var(--ink-400); stroke-width: 1.4; stroke-dasharray: 4 3; }
+#tracking-and-diagnosis svg .losth { fill: rgba(168,68,44,.16); stroke: var(--tell); stroke-width: 1.8; stroke-dasharray: 4 3; }
+#tracking-and-diagnosis svg .hot { fill: rgba(124,58,237,.08); stroke: var(--accent); stroke-width: 1.6; }
+#tracking-and-diagnosis svg .dn { fill: #b9b2a4; }
+#tracking-and-diagnosis svg .xx { stroke: var(--tell); stroke-width: 2.4; stroke-linecap: round; }
+#tracking-and-diagnosis svg .ok { stroke: var(--accent-deep); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#tracking-and-diagnosis svg .okw { stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#tracking-and-diagnosis svg .nd { fill: var(--accent); }
+#tracking-and-diagnosis svg .go { stroke: var(--accent); stroke-width: 3; }
+#tracking-and-diagnosis svg .go2 { stroke: var(--ink-400); stroke-width: 3; }
+#tracking-and-diagnosis svg .go3, #tracking-and-diagnosis svg .go3p { stroke: var(--ink-400); stroke-width: 2.4; stroke-dasharray: 5 5; }
+#tracking-and-diagnosis svg .go3p { stroke: var(--accent); }
+#tracking-and-diagnosis svg .gob { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#tracking-and-diagnosis svg .end { stroke: var(--ink-800); stroke-width: 2.4; }
+#tracking-and-diagnosis svg .end2 { stroke: var(--ink-400); stroke-width: 2; stroke-dasharray: 3 3; }
+#tracking-and-diagnosis svg .pp { fill: var(--ink-600); }
+#tracking-and-diagnosis svg .win { fill: var(--paper); stroke: var(--ink-400); stroke-width: 1.4; }
+#tracking-and-diagnosis svg .gh { fill: rgba(26,23,18,.1); }
+#tracking-and-diagnosis svg .mag { fill: none; stroke: var(--ink-800); stroke-width: 1.8; stroke-linecap: round; }
+
+#tracking-and-diagnosis .td-parts { list-style: none; margin: 2px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 14px; }
+#tracking-and-diagnosis .td-parts li { border: 1px solid var(--hair); border-top: 2px solid var(--accent-deep); border-radius: 0 0 4px 4px; background: var(--paper); padding: 10px 12px 11px; font-size: 14px; line-height: 1.4; color: var(--ink-600); }
+#tracking-and-diagnosis .td-parts strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.2; color: var(--ink-800); margin-bottom: 3px; }
+@media (max-width: 480px), (min-width: 1040px) { #tracking-and-diagnosis .td-parts { grid-template-columns: 1fr; gap: 6px; } #tracking-and-diagnosis .td-parts li { border: 1px solid var(--hair); border-left: 3px solid var(--accent-deep); border-radius: 0 4px 4px 0; padding: 8px 12px; } }
+@media (min-width: 1040px) { #tracking-and-diagnosis .td-parts li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; } #tracking-and-diagnosis .td-parts strong { margin: 0; } }
+#tracking-and-diagnosis-definition .td-fig svg, #tracking-and-diagnosis-loss .td-fig svg { max-width: 620px; }
+
+#tracking-and-diagnosis .td-ga tbody tr:last-child > * { border-bottom: 0; }
+#tracking-and-diagnosis .td-ga td, #tracking-and-diagnosis .td-ga tbody th { padding-top: 15px; padding-bottom: 15px; }
+#tracking-and-diagnosis .td-ga tr > :last-child { padding-right: 0; }
+@media (min-width: 1040px) { #tracking-and-diagnosis .td-ga tbody :is(th, td) { padding-top: 20px; padding-bottom: 20px; } #tracking-and-diagnosis .td-ga thead :is(th, td) { padding-top: 6px; } }
+@media (min-width: 1160px) { #tracking-and-diagnosis .td-ga tbody :is(th, td) { padding-top: 25px; padding-bottom: 25px; } }
+#tracking-and-diagnosis .td-ga tbody td:last-child { color: var(--ink-800); }
+#tracking-and-diagnosis .td-days { display: block; max-width: 460px; margin-top: 9px; }
+#tracking-and-diagnosis .td-days__t { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; }
+#tracking-and-diagnosis .td-days__t i { height: 14px; border-radius: 2px; background: var(--sh-track); }
+#tracking-and-diagnosis .td-days__t .a, #tracking-and-diagnosis .td-key .a { background: var(--accent); }
+#tracking-and-diagnosis .td-days__t .c, #tracking-and-diagnosis .td-key .c { background: #cbbdeb; }
+#tracking-and-diagnosis .td-days__t .b, #tracking-and-diagnosis .td-key .b { background: repeating-linear-gradient(135deg, var(--accent) 0 2px, #e4dbf7 2px 6px); }
+#tracking-and-diagnosis .td-days__t .x, #tracking-and-diagnosis .td-key .x { background: none; border: 1.4px dashed var(--tell); }
+#tracking-and-diagnosis .td-days__l { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; font-size: 12.5px; line-height: 1.3; color: var(--ink-600); margin-top: 3px; }
+#tracking-and-diagnosis .td-days__l span { text-align: right; white-space: nowrap; }
+#tracking-and-diagnosis .td-key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 13px; line-height: 1.45; color: var(--ink-400); margin: 0; }
+#tracking-and-diagnosis .td-key span { display: inline-flex; align-items: center; gap: 7px; }
+#tracking-and-diagnosis .td-key i { width: 16px; height: 13px; border-radius: 2px; }
+@media (max-width: 680px) {
+  #tracking-and-diagnosis .td-ga thead { position: static; width: auto; height: auto; clip-path: none; overflow: visible; display: block; }
+  #tracking-and-diagnosis .td-ga thead tr { display: block; border: 0; padding: 0 0 10px; }
+  #tracking-and-diagnosis .td-ga thead th, #tracking-and-diagnosis .td-ga thead td { display: none; }
+  #tracking-and-diagnosis .td-ga thead th:nth-child(2) { display: block; border: 0; padding: 0; }
+  #tracking-and-diagnosis .td-ga tbody tr:last-child { padding-bottom: 0; }
+  #tracking-and-diagnosis .td-ga td, #tracking-and-diagnosis .td-ga tbody th { padding: 0 0 8px; }
+}
+#tracking-and-diagnosis .td-top { align-items: start; margin-bottom: 14px; }
+#tracking-and-diagnosis .td-top .td-fig { margin: 0; }
+@media (min-width: 860px) and (max-width: 1039px) { #tracking-and-diagnosis .td-top { grid-template-columns: 1fr; } }
+#tracking-and-diagnosis .td-rules { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 24px; }
+#tracking-and-diagnosis .td-rules li { font-size: 14.5px; line-height: 1.45; color: var(--ink-800); }
+#tracking-and-diagnosis .td-rules li p { display: grid; grid-template-columns: 22px 1fr; gap: 9px; margin: 0; font-size: inherit; line-height: inherit; color: inherit; }
+#tracking-and-diagnosis .td-n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-family: var(--mono); font-size: 12px; line-height: 1; }
+#tracking-and-diagnosis .td-rules svg { width: 100%; height: auto; margin-bottom: 9px; background: var(--paper); border-radius: 4px; }
+#tracking-and-diagnosis .td-lead { font-family: var(--serif); font-size: 21px !important; line-height: 1.25 !important; color: var(--ink-800); margin: 8px 0 12px !important; }
+@media (max-width: 859px) { #tracking-and-diagnosis .td-rules { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { #tracking-and-diagnosis .td-rules { gap: 16px 16px; } }
+
+/* the sentence that the drawing shows stands below the drawing; on a phone it comes first */
+#tracking-and-diagnosis .td-side { min-width: 0; }
+#tracking-and-diagnosis .td-side > p { margin: 14px 0 0; }
+@media (max-width: 859px) { #tracking-and-diagnosis .td-side { display: flex; flex-direction: column; } #tracking-and-diagnosis .td-side > p { order: -1; margin: -14px 0 12px; } }
+#tracking-and-diagnosis .td-two { display: grid; gap: 18px 30px; margin: 2px 0 14px; }
+@media (min-width: 680px) { #tracking-and-diagnosis .td-two { grid-template-columns: 1fr 1fr; } }
+#tracking-and-diagnosis .td-two > * { min-width: 0; display: flex; flex-direction: column; }
+#tracking-and-diagnosis .td-two .fw-formula { margin-bottom: 14px; }
+#tracking-and-diagnosis .td-two .td-fig { margin: auto 0 0; }
+#tracking-and-diagnosis .td-two .td-fig svg { max-width: 340px; }
+#tracking-and-diagnosis .td-ratio svg { max-width: 420px; }
+
+#tracking-and-diagnosis .td-ad { display: grid; gap: 14px 22px; margin: 4px 0 0; }
+@media (min-width: 560px) { #tracking-and-diagnosis .td-ad { grid-template-columns: 1fr 1fr; } }
+#tracking-and-diagnosis .td-ad__p { border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); padding: 12px 14px 12px; }
+#tracking-and-diagnosis .td-ad__p.is-hot { border: 2px solid var(--accent); background: rgba(124,58,237,.05); padding: 11px 13px 11px; }
+#tracking-and-diagnosis .td-ad__p strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.2; color: var(--ink-800); }
+#tracking-and-diagnosis .td-ad__p span { display: block; font-size: 13px; line-height: 1.4; color: var(--ink-600); }
+#tracking-and-diagnosis .td-ad__p svg { width: 100%; height: auto; margin-top: 10px; }
+
+@media (min-width: 560px) and (max-width: 679px) { #tracking-and-diagnosis .td-ad svg text { font-size: 16px; } }
+@media (min-width: 1040px) and (max-width: 1119px) { #tracking-and-diagnosis .td-ad svg text { font-size: 15px; } }
+@media (min-width: 960px) and (max-width: 1039px) { #tracking-and-diagnosis .td-kt svg text { font-size: 14.4px; } }
+#tracking-and-diagnosis .ps-flow.td-kt { grid-template-columns: repeat(3, 1fr); gap: 14px 30px; }
+#tracking-and-diagnosis .td-kt li { display: flex; flex-direction: column; font-size: 15px; line-height: 1.5; }
+#tracking-and-diagnosis .td-kt li > div { margin-top: auto; padding-top: 16px; }
+#tracking-and-diagnosis .td-kt svg { width: 100%; height: auto; max-width: 340px; }
+@media (max-width: 959px) { #tracking-and-diagnosis .ps-flow.td-kt { grid-template-columns: 1fr; gap: 22px; } }
+@media (min-width: 600px) and (max-width: 959px) {
+  #tracking-and-diagnosis .ps-flow.td-kt > li { display: grid; grid-template-columns: 1fr 320px; gap: 0 30px; align-content: start; }
+  #tracking-and-diagnosis .ps-flow.td-kt > li::before, #tracking-and-diagnosis .ps-flow.td-kt > li > span { grid-column: 1; }
+  #tracking-and-diagnosis .ps-flow.td-kt > li > div { grid-column: 2; grid-row: 1 / span 3; padding-top: 4px; }
+}
+
+#tracking-and-diagnosis .td-name { display: flex; align-items: flex-end; gap: 10px; margin: 2px 0 0; }
+#tracking-and-diagnosis .td-name > span { flex: 1; }
+#tracking-and-diagnosis .td-name small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--ink-400); margin-bottom: 4px; }
+#tracking-and-diagnosis .td-name b { display: block; font-family: var(--mono); font-weight: 400; font-size: 17px; line-height: 1.3; color: var(--ink-800); border: 2px solid var(--accent); border-radius: 4px; background: rgba(124,58,237,.08); padding: 10px 14px; }
+#tracking-and-diagnosis .td-name > i { font-style: normal; font-family: var(--mono); font-size: 18px; padding-bottom: 11px; color: var(--ink-400); }
+
+#tracking-and-diagnosis .fw-card p.td-props { position: relative; border: 1.5px dashed var(--accent-deep); border-radius: 4px; padding: 10px 14px; margin: 20px 0 14px; }
+#tracking-and-diagnosis .td-props::before { content: ""; position: absolute; left: 50%; top: -21px; height: 20px; border-left: 1.5px dashed var(--accent-deep); }
+#tracking-and-diagnosis .td-form { list-style: none; margin: 2px 0 14px; padding: 0; border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); }
+#tracking-and-diagnosis .td-form > li { position: relative; padding: 10px 14px 10px 42px; border-top: 1px solid var(--hair); font-size: 15px; line-height: 1.45; color: var(--ink-800); }
+#tracking-and-diagnosis .td-form > li:first-child { border-top: 0; }
+#tracking-and-diagnosis .td-form > li::before { content: ""; position: absolute; left: 14px; top: 13px; width: 13px; height: 13px; border: 2px solid var(--accent-deep); border-radius: 3px; }
+#tracking-and-diagnosis .td-terms { list-style: none; margin: 10px 0 2px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 16px; font-size: 14px; line-height: 1.4; color: var(--ink-600); }
+#tracking-and-diagnosis .td-terms svg { width: 100%; max-width: 150px; height: auto; margin-bottom: 4px; overflow: visible; }
+@media (max-width: 520px) { #tracking-and-diagnosis .td-terms { grid-template-columns: 1fr; } #tracking-and-diagnosis .td-terms li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; } }
+@media (max-width: 420px) { #tracking-and-diagnosis .td-name b { font-size: 15px; padding: 10px 10px; white-space: nowrap; } }
+
+#tracking-and-diagnosis .td-mea { display: grid; gap: 22px 40px; }
+#tracking-and-diagnosis .td-mea .td-lead { margin-top: 0 !important; }
+#tracking-and-diagnosis .td-mea ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px 30px; }
+#tracking-and-diagnosis .td-mea li { border-top: 2px solid var(--accent-deep); padding-top: 12px; font-size: 17px; line-height: 1.45; text-wrap: balance; }
+#tracking-and-diagnosis .td-mea p.td-mea__n { margin: 0 0 4px; border-top: 1px solid var(--hair); padding-top: 18px; }
+#tracking-and-diagnosis .td-mea__n b { display: block; font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: -.01em; margin: 2px 0; }
+@media (min-width: 600px) { #tracking-and-diagnosis .td-mea ul { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { #tracking-and-diagnosis .td-mea { grid-template-columns: 2fr 1fr; } #tracking-and-diagnosis .td-mea p.td-mea__n { border-top: 0; border-left: 1px solid var(--hair); padding: 0 0 0 32px; } }
+#tracking-and-diagnosis .td-page svg { max-width: 520px; }
+#tracking-and-diagnosis .td-ktn p.td-cap { font-size: 13px; line-height: 1.45; margin: -4px 0 14px; }
+@media (min-width: 960px) { #tracking-and-diagnosis .td-ktn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 30px; } #tracking-and-diagnosis .td-ktn p.td-cap { grid-column: span 2; } }
+#tracking-and-diagnosis .fw-card > p:last-child:not(.fw-limit) { margin-bottom: 4px; }
+#tracking-and-diagnosis svg .all { stroke: var(--ink-900); stroke-width: 2.6; }
+#tracking-and-diagnosis svg .alld { stroke: var(--ink-600); stroke-width: 1.2; stroke-dasharray: 2 3; }
+#tracking-and-diagnosis svg .gh2 { fill: rgba(26,23,18,.2); }
+#tracking-and-diagnosis svg .over { fill: rgba(168,68,44,.14); stroke: var(--tell); stroke-width: 1.4; stroke-dasharray: 4 3; }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#tracking-and-diagnosis-trust" data-target="Trust the number first"><span class="ps-rail__label">Trust the number first</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#tracking-and-diagnosis-real" data-target="Decide if the drop is real"><span class="ps-rail__label">Decide if the drop is real</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#tracking-and-diagnosis-place" data-target="Find where it fell"><span class="ps-rail__label">Find where it fell</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#tracking-and-diagnosis-why" data-target="Name the cause"><span class="ps-rail__label">Name the cause</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#tracking-and-diagnosis-track" data-target="Decide what to track"><span class="ps-rail__label">Decide what to track</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#tracking-and-diagnosis-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#tracking-and-diagnosis-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#tracking-and-diagnosis-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="tracking-and-diagnosis">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#measure">Measure and prove</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Tracking plans and metric drops</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Sign-ups fell, and your boss asks why. This page helps you check the number, find where and why it fell, and choose which user actions (events) to record.</p></div>
+  <p class="fw-start"><b>Start here:</b> Take one metric, such as weekly sign-ups. Write down what you measure, how, and what counts (see <a href="#tracking-and-diagnosis-definition">Operational definition</a> below).</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#tracking-and-diagnosis-trust"><b>Trust the number first</b><span>check before you explain</span></a></li><li><a href="#tracking-and-diagnosis-real"><b>Decide if the drop is real</b><span>real change or noise</span></a></li><li><a href="#tracking-and-diagnosis-place"><b>Find where it fell</b><span>which part moved</span></a></li><li><a href="#tracking-and-diagnosis-why"><b>Name the cause</b><span>rule out guesses</span></a></li><li><a href="#tracking-and-diagnosis-track"><b>Decide what to track</b><span>your tracking plan</span></a></li><li><a href="#tracking-and-diagnosis-measure"><b>Measure it</b><span>do you get better?</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#tracking-and-diagnosis-trust">Why do two dashboards disagree?</a></li><li><a href="#tracking-and-diagnosis-signal">Is this drop real?</a></li><li><a href="#tracking-and-diagnosis-place">Where did the drop happen?</a></li><li><a href="#tracking-and-diagnosis-cause">What caused the drop?</a></li><li><a href="#tracking-and-diagnosis-events">Which events should we log?</a></li><li><a href="#tracking-and-diagnosis-names">How do we name events?</a></li></ul></div>
+  <div class="td-path"><div class="fw-use"><b>Order of checks (ours)</b></div>
+    <ol role="list"><li><a href="#tracking-and-diagnosis-definition">definition</a><i data-viz aria-hidden="true"></i></li><li><a href="#tracking-and-diagnosis-data">complete data</a><i data-viz aria-hidden="true"></i></li><li><a href="#tracking-and-diagnosis-loss">lost events</a><i data-viz aria-hidden="true"></i></li><li><a href="#tracking-and-diagnosis-signal">real change or noise</a><i data-viz aria-hidden="true"></i></li><li><a href="#tracking-and-diagnosis-place">place</a><i data-viz aria-hidden="true"></i></li><li><a href="#tracking-and-diagnosis-cause">cause</a><i data-viz aria-hidden="true"></i></li></ol>
+    <p class="td-stop">Stop when one step explains the move.</p>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="tracking-and-diagnosis-trust" data-screen-label="Trust the number first"><div class="ps-inner">
+  <h2 class="ps-h2">Trust the number first</h2>
+  <p class="fw-why">Late data or a changed definition can look like a drop: check before you explain.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third" data-entry="Operational definition" id="tracking-and-diagnosis-definition">
+      <h3 class="fw-card__name">Operational definition</h3>
+      <p class="fw-src">three-part form: W. Edwards Deming; via <a href="https://commoncog.com/whats-operational-definition/" target="_blank" rel="noopener">Cedric Chin, 2023</a></p>
+      <p class="fw-plain">One <b>exact counting rule</b> per metric, in three parts:</p>
+      <ul class="td-parts" role="list"><li><strong>Criterion</strong> (what you measure)</li><li><strong>Test procedure</strong> (how)</li><li><strong>Decision rule</strong> (what counts)</li></ul>
+      <p>Dashboards disagree? <b>Compare these parts before the numbers.</b></p>
+      <p>A new counting method <b>starts a new series</b>, not a movement in the old one.</p>
+      <figure class="td-fig" data-viz role="img" aria-label="Schematic: the old series stops at the new counting method; a new series starts at another level, and no line joins the two."><svg class="td-l" viewBox="0 0 500 116" aria-hidden="true"><path class="cut" d="M250 22L250 110"/><text x="250" y="14" class="s" text-anchor="middle">new counting method</text><path class="ser" d="M8 62L45.3 54L82.7 60L120 50L157.3 57L194.7 52L232 55"/><circle class="pt" cx="8" cy="62" r="3.6"/><circle class="pt" cx="45.3" cy="54" r="3.6"/><circle class="pt" cx="82.7" cy="60" r="3.6"/><circle class="pt" cx="120" cy="50" r="3.6"/><circle class="pt" cx="157.3" cy="57" r="3.6"/><circle class="pt" cx="194.7" cy="52" r="3.6"/><circle class="pt" cx="232" cy="55" r="3.6"/><text x="8" y="38">old series</text><path class="ser-a" d="M268 104L305.3 96L342.7 101L380 92L417.3 99L454.7 94L492 97"/><rect class="pta" x="264" y="100" width="8" height="8"/><rect class="pta" x="301.3" y="92" width="8" height="8"/><rect class="pta" x="338.7" y="97" width="8" height="8"/><rect class="pta" x="376" y="88" width="8" height="8"/><rect class="pta" x="413.3" y="95" width="8" height="8"/><rect class="pta" x="450.7" y="90" width="8" height="8"/><rect class="pta" x="488" y="93" width="8" height="8"/><text x="492" y="82" text-anchor="end">new series</text></svg><svg class="td-s" viewBox="0 0 300 116" aria-hidden="true"><path class="cut" d="M150 22L150 110"/><text x="150" y="14" class="s" text-anchor="middle">new counting method</text><path class="ser" d="M8 62L28.7 54L49.3 60L70 50L90.7 57L111.3 52L132 55"/><circle class="pt" cx="8" cy="62" r="3.6"/><circle class="pt" cx="28.7" cy="54" r="3.6"/><circle class="pt" cx="49.3" cy="60" r="3.6"/><circle class="pt" cx="70" cy="50" r="3.6"/><circle class="pt" cx="90.7" cy="57" r="3.6"/><circle class="pt" cx="111.3" cy="52" r="3.6"/><circle class="pt" cx="132" cy="55" r="3.6"/><text x="8" y="38">old series</text><path class="ser-a" d="M168 104L188.7 96L209.3 101L230 92L250.7 99L271.3 94L292 97"/><rect class="pta" x="164" y="100" width="8" height="8"/><rect class="pta" x="184.7" y="92" width="8" height="8"/><rect class="pta" x="205.3" y="97" width="8" height="8"/><rect class="pta" x="226" y="88" width="8" height="8"/><rect class="pta" x="246.7" y="95" width="8" height="8"/><rect class="pta" x="267.3" y="90" width="8" height="8"/><rect class="pta" x="288" y="93" width="8" height="8"/><text x="292" y="82" text-anchor="end">new series</text></svg><figcaption>Schematic</figcaption></figure>
+      <p class="fw-limit"><span>Makes numbers comparable, not true.</span></p>
+    </article>
+    <div class="fw-card is-two" data-entry="Operational definition" id="tracking-and-diagnosis-data">
+      <h3 class="fw-card__name">Why two correct numbers differ</h3>
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack td-ga" role="table">
+        <thead role="rowgroup"><tr role="row"><td role="cell" style="width:20%;border-bottom:2px solid var(--ink-800)"></td><th scope="col" role="columnheader">Google Analytics 4 (tracking tool; <a href="https://support.google.com/analytics/answer/11198161?hl=en" target="_blank" rel="noopener">help pages</a>, December 2026)</th><th scope="col" role="columnheader" style="width:27%">Do this (ours)</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Unfinished day</th><td role="cell">processing 24–48 hours; some data up to <b>7 days late</b><span class="td-days" data-viz aria-hidden="true"><span class="td-days__t"><i class="a"></i><i class="a"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i></span><span class="td-days__l"><span style="grid-column:1/3">2 days</span><span style="grid-column:3/8">7 days</span></span></span></td><td role="cell" data-th="Do this (ours)">wait <b>2 days</b>; recheck after 7</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Channel credit moves</th><td role="cell">which ad or site gets the credit can change, up to <b>12&nbsp;days</b> after the key event (such as a purchase)<span class="td-days" data-viz aria-hidden="true"><span class="td-days__t"><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></span><span class="td-days__l"><span style="grid-column:1/13">12 days</span></span></span></td><td role="cell" data-th="Do this (ours)">report <b>no channel drop</b> earlier</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Device offline</th><td role="cell">stored events are <b>ignored</b> after 2 calendar days plus today<span class="td-days" data-viz aria-hidden="true"><span class="td-days__t"><i class="c"></i><i class="c"></i><i class="c"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></span><span class="td-days__l"><span style="grid-column:1/2">today</span><span style="grid-column:2/4">2 days</span><span style="grid-column:4/13">ignored</span></span></span></td><td role="cell" data-th="Do this (ours)">expect totals <b>below those of your own system</b> (server)</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Counts are estimates</th><td role="cell"><a href="https://support.google.com/analytics/answer/13331292?hl=en" target="_blank" rel="noopener">mostly under 1% off</a>, sometimes more: 1,463 sessions (visits) in reports, 1,501 in BigQuery (database) (<a href="https://support.google.com/analytics/answer/9191807?hl=en" target="_blank" rel="noopener">Google's example</a>)</td><td role="cell" data-th="Do this (ours)">read a trend <b>in one tool</b></td></tr>
+        </tbody></table></div>
+      <p class="td-key" data-viz><span>One box = one day</span><span><i class="a"></i>processing</span><span><i class="b"></i>data late, credit moves</span><span><i class="c"></i>still counted</span><span><i class="x"></i>ignored</span></p>
+    </div>
+    <article class="fw-card" data-entry="Client event-loss rate" id="tracking-and-diagnosis-loss">
+      <div class="fw-cols fw-cols--wide td-top">
+        <div>
+      <h3 class="fw-card__name">Client event-loss rate</h3>
+      <p class="fw-src"><a href="https://exp-platform.com/Documents/2017-08%20KDDMetricInterpretationPitfalls.pdf" target="_blank" rel="noopener">Dmitriev et al., Microsoft, 2017</a></p>
+      <p class="fw-plain">The share of app or browser (client) events that never arrive.</p>
+      <p class="fw-formula">1 − (client events received ÷ matching server events).</p>
+      <p class="fw-plain">Example (ours): 950 client events ÷ 1,000 server events = 95%, so 5% lost.</p>
+      <p>No server event? <b>Number the events, count the gaps.</b> Events lost at the very end leave no gap.</p>
+        </div>
+        <div class="td-side"><figure class="td-fig" data-viz role="img" aria-label="Schematic: a row of matching server events above a row of client events received; the gaps in the lower row are the loss."><svg class="td-l" viewBox="0 0 500 134" aria-hidden="true"><text x="0" y="12">matching server events</text><rect class="srv" x="0" y="20" width="38" height="26" rx="2"/><rect class="srv" x="42" y="20" width="38" height="26" rx="2"/><rect class="srv" x="84" y="20" width="38" height="26" rx="2"/><rect class="srv" x="126" y="20" width="38" height="26" rx="2"/><rect class="srv" x="168" y="20" width="38" height="26" rx="2"/><rect class="srv" x="210" y="20" width="38" height="26" rx="2"/><rect class="srv" x="252" y="20" width="38" height="26" rx="2"/><rect class="srv" x="294" y="20" width="38" height="26" rx="2"/><rect class="srv" x="336" y="20" width="38" height="26" rx="2"/><rect class="srv" x="378" y="20" width="38" height="26" rx="2"/><rect class="srv" x="420" y="20" width="38" height="26" rx="2"/><rect class="srv" x="462" y="20" width="38" height="26" rx="2"/><text x="0" y="70">client events received</text><rect class="cli" x="0" y="78" width="38" height="26" rx="2"/><rect class="cli" x="42" y="78" width="38" height="26" rx="2"/><rect class="cli" x="84" y="78" width="38" height="26" rx="2"/><rect class="gapr" x="126.8" y="78.8" width="36.4" height="24.4" rx="2"/><rect class="gapr" x="168.8" y="78.8" width="36.4" height="24.4" rx="2"/><rect class="cli" x="210" y="78" width="38" height="26" rx="2"/><rect class="cli" x="252" y="78" width="38" height="26" rx="2"/><rect class="cli" x="294" y="78" width="38" height="26" rx="2"/><rect class="gapr" x="336.8" y="78.8" width="36.4" height="24.4" rx="2"/><rect class="cli" x="378" y="78" width="38" height="26" rx="2"/><rect class="gapr" x="420.8" y="78.8" width="36.4" height="24.4" rx="2"/><rect class="cli" x="462" y="78" width="38" height="26" rx="2"/><path class="br" d="M126 109v5H206v-5"/><text x="166" y="130" class="s" text-anchor="middle">gap</text><path class="br" d="M336 109v5H374v-5"/><text x="355" y="130" class="s" text-anchor="middle">gap</text><path class="br" d="M420 109v5H458v-5"/><text x="439" y="130" class="s" text-anchor="middle">gap</text></svg><svg class="td-s" viewBox="0 0 300 134" aria-hidden="true"><text x="0" y="12">matching server events</text><rect class="srv" x="0" y="20" width="21.3" height="26" rx="2"/><rect class="srv" x="25.3" y="20" width="21.3" height="26" rx="2"/><rect class="srv" x="50.7" y="20" width="21.3" height="26" rx="2"/><rect class="srv" x="76" y="20" width="21.3" height="26" rx="2"/><rect class="srv" x="101.3" y="20" width="21.3" height="26" rx="2"/><rect class="srv" x="126.7" y="20" width="21.3" height="26" rx="2"/><rect class="srv" x="152" y="20" width="21.3" height="26" rx="2"/><rect class="srv" x="177.3" y="20" width="21.3" height="26" rx="2"/><rect class="srv" x="202.7" y="20" width="21.3" height="26" rx="2"/><rect class="srv" x="228" y="20" width="21.3" height="26" rx="2"/><rect class="srv" x="253.3" y="20" width="21.3" height="26" rx="2"/><rect class="srv" x="278.7" y="20" width="21.3" height="26" rx="2"/><text x="0" y="70">client events received</text><rect class="cli" x="0" y="78" width="21.3" height="26" rx="2"/><rect class="cli" x="25.3" y="78" width="21.3" height="26" rx="2"/><rect class="cli" x="50.7" y="78" width="21.3" height="26" rx="2"/><rect class="gapr" x="76.8" y="78.8" width="19.7" height="24.4" rx="2"/><rect class="gapr" x="102.1" y="78.8" width="19.7" height="24.4" rx="2"/><rect class="cli" x="126.7" y="78" width="21.3" height="26" rx="2"/><rect class="cli" x="152" y="78" width="21.3" height="26" rx="2"/><rect class="cli" x="177.3" y="78" width="21.3" height="26" rx="2"/><rect class="gapr" x="203.5" y="78.8" width="19.7" height="24.4" rx="2"/><rect class="cli" x="228" y="78" width="21.3" height="26" rx="2"/><rect class="gapr" x="254.1" y="78.8" width="19.7" height="24.4" rx="2"/><rect class="cli" x="278.7" y="78" width="21.3" height="26" rx="2"/><path class="br" d="M76 109v5H122.7v-5"/><text x="99.3" y="130" class="s" text-anchor="middle">gap</text><path class="br" d="M202.7 109v5H224v-5"/><text x="213.3" y="130" class="s" text-anchor="middle">gap</text><path class="br" d="M253.3 109v5H274.7v-5"/><text x="264" y="130" class="s" text-anchor="middle">gap</text></svg><figcaption>Schematic</figcaption></figure>
+        <p><b>Loss is not random:</b> in a Skype test, the new version kept the app awake longer and lost fewer events than the old one, so no client-event metric could be compared.</p></div>
+      </div>
+      <p class="fw-limit"><span>The paper gives no acceptable level. <b>Prefer server events for decisions.</b></span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="tracking-and-diagnosis-real" data-screen-label="Decide if the drop is real"><div class="ps-inner">
+  <h2 class="ps-h2">Decide if the drop is real</h2>
+  <p class="fw-why">Some drops are normal ups and downs (noise), some are real (signal). This chart helps separate them.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="XmR chart" id="tracking-and-diagnosis-signal">
+      <div class="fw-cols fw-cols--wide td-top">
+        <div>
+      <h3 class="fw-card__name">XmR chart</h3>
+      <p class="fw-src">Walter Shewhart, 1931; this form W. J. Jennett, 1942; via <a href="https://www.spcpress.com/pdf/DJW206.pdf" target="_blank" rel="noopener">Donald Wheeler</a></p>
+          <p class="fw-plain">A line chart with limits above and below (±) the mean (average).</p>
+          <p class="fw-formula">Limits = mean ± 2.66 × average gap (moving range, mR) between neighboring points (X).</p>
+          <p class="fw-plain">Example (ours): mean 100, average gap 10: limits 73.4 and 126.6. Signals: a week at 70, or one gap above 32.7.</p>
+          <p><b>About 3% false alarms</b> for most real data; <a style="white-space:nowrap" href="https://commoncog.com/two-types-of-data-analysis/" target="_blank" rel="noopener">needs 6 points</a>; limits settle at 10–15 (<a href="https://commoncog.com/becoming-data-driven-first-principles/" target="_blank" rel="noopener">Chin</a>). <b>Fewer than 6?</b> Go to the next step, the place, and say that noise is not ruled out <span class="fw-ours">(ours)</span>.</p>
+        </div>
+        <div class="td-side"><figure class="td-fig td-big" data-viz role="img" aria-label="Schematic weekly values with their mean and limits: one dip stays inside the limits, a later one falls outside and is the point to investigate."><svg class="td-l" viewBox="0 0 622 276" aria-hidden="true"><rect class="zone" x="0" y="15.6" width="514" height="177.6"/><path class="lim" d="M0 15.6L514 15.6"/><path class="lim" d="M0 193.1L514 193.1"/><path class="mean" d="M0 104.4L514 104.4"/><path class="ax" d="M0 230L514 230"/><path class="ser" d="M14 98L44.4 74L74.8 104L105.1 86L135.5 110L165.9 80L196.3 68L226.6 128L257 104L287.4 80L317.8 104L348.1 86L378.5 104L408.9 212L439.3 134L469.6 110L500 92"/><circle class="pt" cx="14" cy="98" r="4.4"/><circle class="pt" cx="44.4" cy="74" r="4.4"/><circle class="pt" cx="74.8" cy="104" r="4.4"/><circle class="pt" cx="105.1" cy="86" r="4.4"/><circle class="pt" cx="135.5" cy="110" r="4.4"/><circle class="pt" cx="165.9" cy="80" r="4.4"/><circle class="pt" cx="196.3" cy="68" r="4.4"/><circle class="pt" cx="226.6" cy="128" r="4.4"/><circle class="pt" cx="257" cy="104" r="4.4"/><circle class="pt" cx="287.4" cy="80" r="4.4"/><circle class="pt" cx="317.8" cy="104" r="4.4"/><circle class="pt" cx="348.1" cy="86" r="4.4"/><circle class="pt" cx="378.5" cy="104" r="4.4"/><path class="sig" d="M408.9 202L418.9 212L408.9 222L398.9 212Z"/><circle class="pt" cx="439.3" cy="134" r="4.4"/><circle class="pt" cx="469.6" cy="110" r="4.4"/><circle class="pt" cx="500" cy="92" r="4.4"/><path class="ax" d="M14 230L14 234"/><path class="ax" d="M44.4 230L44.4 234"/><path class="ax" d="M74.8 230L74.8 234"/><path class="ax" d="M105.1 230L105.1 234"/><path class="ax" d="M135.5 230L135.5 234"/><path class="ax" d="M165.9 230L165.9 234"/><path class="ax" d="M196.3 230L196.3 234"/><path class="ax" d="M226.6 230L226.6 234"/><path class="ax" d="M257 230L257 234"/><path class="ax" d="M287.4 230L287.4 234"/><path class="ax" d="M317.8 230L317.8 234"/><path class="ax" d="M348.1 230L348.1 234"/><path class="ax" d="M378.5 230L378.5 234"/><path class="ax" d="M408.9 230L408.9 234"/><path class="ax" d="M439.3 230L439.3 234"/><path class="ax" d="M469.6 230L469.6 234"/><path class="ax" d="M500 230L500 234"/><path class="br" d="M11 240v6H168.9v-6"/><text x="89.9" y="263" text-anchor="middle">needs 6 points</text><path class="br" d="M284.4 240v6H442.3v-6"/><text x="363.3" y="263" text-anchor="middle">limits settle at 10–15</text><text x="524" y="19.6" class="s">limit</text><text x="524" y="108.4" class="s">mean</text><text x="524" y="197.1" class="s">limit</text><text x="226.6" y="149" class="s" text-anchor="middle">noise</text><text x="391.9" y="217" class="r" text-anchor="end">signal: a point outside</text><path class="br" d="M527 29.6V90.4"/><text x="536" y="57">2.66 ×</text><text x="536" y="74">average gap</text><path class="br" d="M527 118.4V179.1"/><text x="536" y="145.7">2.66 ×</text><text x="536" y="162.7">average gap</text></svg><svg class="td-s" viewBox="0 0 300 221" aria-hidden="true"><g><rect x="0" y="3" width="300" height="168" fill="none"/><rect class="zone" x="0" y="15.1" width="256" height="129.8"/><path class="lim" d="M0 15.1L256 15.1"/><path class="lim" d="M0 144.9L256 144.9"/><path class="mean" d="M0 80L256 80"/><path class="ser" d="M14 75.3L28.3 57.8L42.5 79.7L56.8 66.6L71 84.1L85.3 62.2L99.5 53.4L113.8 97.2L128 79.7L142.3 62.2L156.5 79.7L170.8 66.6L185 79.7L199.3 158.6L213.5 101.7L227.8 84.1L242 70.9"/><circle class="pt" cx="14" cy="75.3" r="3.4"/><circle class="pt" cx="28.3" cy="57.8" r="3.4"/><circle class="pt" cx="42.5" cy="79.7" r="3.4"/><circle class="pt" cx="56.8" cy="66.6" r="3.4"/><circle class="pt" cx="71" cy="84.1" r="3.4"/><circle class="pt" cx="85.3" cy="62.2" r="3.4"/><circle class="pt" cx="99.5" cy="53.4" r="3.4"/><circle class="pt" cx="113.8" cy="97.2" r="3.4"/><circle class="pt" cx="128" cy="79.7" r="3.4"/><circle class="pt" cx="142.3" cy="62.2" r="3.4"/><circle class="pt" cx="156.5" cy="79.7" r="3.4"/><circle class="pt" cx="170.8" cy="66.6" r="3.4"/><circle class="pt" cx="185" cy="79.7" r="3.4"/><path class="sig" d="M199.3 150.1L207.8 158.6L199.3 167.1L190.8 158.6Z"/><circle class="pt" cx="213.5" cy="101.7" r="3.4"/><circle class="pt" cx="227.8" cy="84.1" r="3.4"/><circle class="pt" cx="242" cy="70.9" r="3.4"/><text x="262" y="19.1" class="s">limit</text><text x="262" y="84.0" class="s">mean</text><text x="262" y="148.9" class="s">limit</text><text x="113.8" y="115.2" text-anchor="middle">noise</text><text x="187.3" y="163.6" class="r" text-anchor="end">signal</text></g><path class="ax" d="M0 175L256 175"/><path class="ax" d="M14 175L14 179"/><path class="ax" d="M28.3 175L28.3 179"/><path class="ax" d="M42.5 175L42.5 179"/><path class="ax" d="M56.8 175L56.8 179"/><path class="ax" d="M71 175L71 179"/><path class="ax" d="M85.3 175L85.3 179"/><path class="ax" d="M99.5 175L99.5 179"/><path class="ax" d="M113.8 175L113.8 179"/><path class="ax" d="M128 175L128 179"/><path class="ax" d="M142.3 175L142.3 179"/><path class="ax" d="M156.5 175L156.5 179"/><path class="ax" d="M170.8 175L170.8 179"/><path class="ax" d="M185 175L185 179"/><path class="ax" d="M199.3 175L199.3 179"/><path class="ax" d="M213.5 175L213.5 179"/><path class="ax" d="M227.8 175L227.8 179"/><path class="ax" d="M242 175L242 179"/><path class="br" d="M11 185v6H88.3v-6"/><text x="49.6" y="208" text-anchor="middle">6 points</text><path class="br" d="M139.3 185v6H216.5v-6"/><text x="177.9" y="208" text-anchor="middle">10–15</text></svg><figcaption>Schematic weekly values; mean and limits are calculated from them with the formula</figcaption></figure>
+        <p><b>Set the limits from earlier weeks,</b> then check the new week <span class="fw-ours">(ours)</span>.</p></div>
+      </div>
+      <p class="td-lead">Investigate only:</p>
+      <ol class="td-rules" role="list">
+        <li><div data-viz aria-hidden="true"><svg viewBox="0 0 240 112" aria-hidden="true"><path class="lim" d="M0 13.9L240 13.9"/><path class="lim" d="M0 98.1L240 98.1"/><path class="mean" d="M0 56L240 56"/><path class="ser" d="M10 55.3L30 46.4L50 58.2L70 49.4L90 55.3L110 43.5L130 52.3L150 102.4L170 58.2L190 49.4L210 55.3L230 46.4"/><circle class="pt" cx="10" cy="55.3" r="3.4"/><circle class="pt" cx="30" cy="46.4" r="3.4"/><circle class="pt" cx="50" cy="58.2" r="3.4"/><circle class="pt" cx="70" cy="49.4" r="3.4"/><circle class="pt" cx="90" cy="55.3" r="3.4"/><circle class="pt" cx="110" cy="43.5" r="3.4"/><circle class="pt" cx="130" cy="52.3" r="3.4"/><path class="sig" d="M150 95.4L157 102.4L150 109.4L143 102.4Z"/><circle class="pt" cx="170" cy="58.2" r="3.4"/><circle class="pt" cx="190" cy="49.4" r="3.4"/><circle class="pt" cx="210" cy="55.3" r="3.4"/><circle class="pt" cx="230" cy="46.4" r="3.4"/></svg></div><p><span class="td-n">1</span><span><b>a point outside</b> the limits;</span></p></li>
+        <li><div data-viz aria-hidden="true"><svg viewBox="0 0 240 112" aria-hidden="true"><rect class="bar" x="10" y="90.4" width="14" height="17.6"/><rect class="bar" x="32.9" y="84.5" width="14" height="23.5"/><rect class="bar" x="55.8" y="93.3" width="14" height="14.7"/><rect class="bar" x="78.7" y="87.4" width="14" height="20.6"/><rect class="bar" x="101.6" y="90.4" width="14" height="17.6"/><rect class="bar" x="124.4" y="96.2" width="14" height="11.8"/><rect class="bar" x="147.3" y="84.5" width="14" height="23.5"/><rect class="sig" x="170.2" y="13.9" width="14" height="94.1"/><rect class="bar" x="193.1" y="90.4" width="14" height="17.6"/><rect class="bar" x="216" y="93.3" width="14" height="14.7"/><path class="lim" d="M0 24.3L240 24.3"/><path class="mean" d="M0 82.4L240 82.4"/><path class="ax" d="M0 108L240 108"/></svg></div><p><span class="td-n">2</span><span><b>one gap</b> above 3.27 × average gap;</span></p></li>
+        <li><div data-viz aria-hidden="true"><svg viewBox="0 0 240 112" aria-hidden="true"><rect class="zone" x="0" y="9.6" width="240" height="23.2"/><path class="lim" d="M0 9.6L240 9.6"/><path class="lim" d="M0 102.4L240 102.4"/><path class="mean" d="M0 56L240 56"/><path class="ser" d="M10 62.5L30 74.3L50 58.6L70 70.4L90 62.5L110 74.3L130 31.2L150 27.3L170 46.9L190 27.3L210 62.5L230 74.3"/><circle class="pt" cx="10" cy="62.5" r="3.4"/><circle class="pt" cx="30" cy="74.3" r="3.4"/><circle class="pt" cx="50" cy="58.6" r="3.4"/><circle class="pt" cx="70" cy="70.4" r="3.4"/><circle class="pt" cx="90" cy="62.5" r="3.4"/><circle class="pt" cx="110" cy="74.3" r="3.4"/><path class="sig" d="M130 24.2L137 31.2L130 38.2L123 31.2Z"/><path class="sig" d="M150 20.3L157 27.3L150 34.3L143 27.3Z"/><circle class="pt" cx="170" cy="46.9" r="3.4"/><path class="sig" d="M190 20.3L197 27.3L190 34.3L183 27.3Z"/><circle class="pt" cx="210" cy="62.5" r="3.4"/><circle class="pt" cx="230" cy="74.3" r="3.4"/></svg></div><p><span class="td-n">3</span><span><b>three of four successive points</b> nearer <a href="https://demingalliance.org/resources/articles/process-behaviour-charts-an-introduction" target="_blank" rel="noopener">the same limit</a> than the mean;</span></p></li>
+        <li><div data-viz aria-hidden="true"><svg viewBox="0 0 240 112" aria-hidden="true"><path class="lim" d="M0 9.6L240 9.6"/><path class="lim" d="M0 102.4L240 102.4"/><path class="mean" d="M0 56L240 56"/><path class="ser" d="M10 55.2L26.9 76.4L43.8 60.5L60.8 81.6L77.7 44.7L94.6 39.4L111.5 50L128.5 34.1L145.4 44.7L162.3 39.4L179.2 50L196.2 34.1L213.1 81.6L230 92.2"/><circle class="pt" cx="10" cy="55.2" r="3.4"/><circle class="pt" cx="26.9" cy="76.4" r="3.4"/><circle class="pt" cx="43.8" cy="60.5" r="3.4"/><circle class="pt" cx="60.8" cy="81.6" r="3.4"/><path class="sig" d="M77.7 37.7L84.7 44.7L77.7 51.7L70.7 44.7Z"/><path class="sig" d="M94.6 32.4L101.6 39.4L94.6 46.4L87.6 39.4Z"/><path class="sig" d="M111.5 43L118.5 50L111.5 57L104.5 50Z"/><path class="sig" d="M128.5 27.1L135.5 34.1L128.5 41.1L121.5 34.1Z"/><path class="sig" d="M145.4 37.7L152.4 44.7L145.4 51.7L138.4 44.7Z"/><path class="sig" d="M162.3 32.4L169.3 39.4L162.3 46.4L155.3 39.4Z"/><path class="sig" d="M179.2 43L186.2 50L179.2 57L172.2 50Z"/><path class="sig" d="M196.2 27.1L203.2 34.1L196.2 41.1L189.2 34.1Z"/><circle class="pt" cx="213.1" cy="81.6" r="3.4"/><circle class="pt" cx="230" cy="92.2" r="3.4"/></svg></div><p><span class="td-n">4</span><span><b>eight in a row</b> on one side of the mean.</span></p></li>
+      </ol>
+      <p class="td-cap td-cap--up" data-viz>Schematic: dashed = limit, line = mean, bar = gap</p>
+      <p class="fw-limit"><span>Limits from ordinary standard deviation (spread) are too wide when something changed. <b>Chart weekly values</b> <span class="fw-ours">(ours)</span>; weekday cycles break daily charts.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="tracking-and-diagnosis-place" data-screen-label="Find where it fell"><div class="ps-inner">
+  <h2 class="ps-h2">Find where it fell</h2>
+  <p class="fw-why">A total hides which part fell, such as one browser.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third" data-entry="Split the ratio">
+      <h3 class="fw-card__name">Split the ratio</h3>
+      <p class="fw-src"><a href="https://exp-platform.com/Documents/2017-08%20KDDMetricInterpretationPitfalls.pdf" target="_blank" rel="noopener">Dmitriev et al., 2017</a></p>
+      <p>Beside every rate, such as clicks ÷ displays (times shown), show its <b>top</b> (numerator) and <b>bottom</b> (denominator).</p>
+      <p>An MSN.com test moved a content block up the page: click rate per user fell 40%, but clicks rose 74%, displays 200%, and <b>revenue rose too</b>.</p>
+      <figure class="td-fig td-ratio" data-viz role="img" aria-label="Change in the MSN.com test on one scale: clicks rose 74%, displays 200%, click rate per user fell 40%."><svg viewBox="0 0 312 242" aria-hidden="true"><path class="ax" d="M52 2L52 222"/><text x="59" y="16" class="q">numerator</text><rect class="cli" x="52" y="25" width="94" height="30"/><text x="154" y="45" class="s">clicks rose 74%</text><path class="frac" d="M56 66L312 66"/><text x="59" y="88" class="q">denominator</text><rect class="cli" x="52" y="97" width="254" height="30"/><text x="64" y="117" class="w">displays rose 200%</text><path class="frac2" d="M56 142L312 142"/><text x="59" y="164" class="q">rate</text><rect class="neg" x="1.2" y="173" width="50.8" height="30"/><text x="60" y="193" class="r">click rate per user fell 40%</text><text x="52" y="238" class="q" text-anchor="middle">0</text></svg><figcaption>Change in the test, one scale</figcaption></figure>
+      <p class="fw-limit"><span>If the denominator moves, a change in the rate may not be a change in quality: check who saw it and both counts first.</span></p>
+    </article>
+    <article class="fw-card is-two" data-entry="Rate effect and mix effect">
+      <h3 class="fw-card__name">Rate effect and mix effect</h3>
+      <p class="fw-src">Evelyn Kitagawa, 1955; via <a href="https://www2.census.gov/library/publications/1993/demographics/p23-186.pdf" target="_blank" rel="noopener">Das Gupta, US Census Bureau, 1993</a></p>
+      <p class="fw-plain">A total rate can fall because segments (groups) got worse or weaker ones grew.</p>
+      <p>Add up all segments:</p>
+      <div class="td-two">
+        <div><p class="fw-formula">rate effect = (new rate − old rate) × average share;</p>
+          <p class="fw-plain">Example (ours): phones: share 40%, then 60%; rate 6%, then 4%. (4% − 6%) × 50% = −1 percentage point.</p>
+          <figure class="td-fig" data-viz role="img" aria-label="Schematic: the share of each segment stays, the rate of each segment falls."><svg viewBox="0 0 300 146" aria-hidden="true"><rect class="sega" x="22" y="10" width="57" height="112"/><rect class="segb" x="81" y="66" width="59" height="56"/><rect class="sega" x="180" y="24" width="57" height="98"/><rect class="segb" x="239" y="80" width="59" height="42"/><path class="ax2" d="M18 122L144 122"/><path class="ax2" d="M176 122L300 122"/><rect class="ghost" x="180.8" y="10" width="56" height="13"/><rect class="ghost" x="239.8" y="66" width="56" height="13"/><path class="alld" d="M145 38L300 38"/><path class="all" d="M18 38L144 38"/><path class="all" d="M176 52L300 52"/><path class="ar" d="M154 96H168m-7 -5l7 5l-7 5"/><text x="81" y="140" text-anchor="middle">old</text><text x="239" y="140" text-anchor="middle">new</text><text transform="translate(12 120) rotate(-90)" class="q">rate</text></svg></figure></div>
+        <div><p class="fw-formula">mix effect = (new share − old share) × average rate.</p>
+          <p class="fw-plain">Example (ours): phones as before; computers: share 60%, then 40%, rate 15%. 20% × 5% − 20% × 15% = −2 points.</p>
+          <figure class="td-fig" data-viz role="img" aria-label="Schematic: the rate of each segment stays, the segment with the low rate gets a larger share."><svg viewBox="0 0 300 146" aria-hidden="true"><rect class="sega" x="22" y="10" width="57" height="112"/><rect class="segb" x="81" y="66" width="59" height="56"/><rect class="sega" x="180" y="10" width="27.5" height="112"/><rect class="segb" x="209.5" y="66" width="88.5" height="56"/><path class="ax2" d="M18 122L144 122"/><path class="ax2" d="M176 122L300 122"/><path class="mv" d="M239 10V63"/><path class="ar" d="M236 21.2H214.5m6 -5l-6 5l6 5"/><path class="alld" d="M145 38L300 38"/><path class="all" d="M18 38L144 38"/><path class="all" d="M176 52L300 52"/><path class="ar" d="M154 96H168m-7 -5l7 5l-7 5"/><text x="81" y="140" text-anchor="middle">old</text><text x="239" y="140" text-anchor="middle">new</text><text transform="translate(12 120) rotate(-90)" class="q">rate</text></svg></figure></div>
+      </div>
+      <p class="td-cap" data-viz style="margin-bottom:14px">Schematic: width = share, height = rate; the black line = the rate of all segments, and it falls equally in both</p>
+      <p><b>Together: the full change.</b> <span class="fw-ours">In our view</span>, a mix effect <b>points to acquisition</b> (winning users), a rate effect <b>to the product</b>.</p>
+      <p class="fw-limit"><span>Not proof of cause. <b>Choose segments before you look.</b></span></p>
+    </article>
+    <article class="fw-card" data-entry="Adtributor">
+      <div class="fw-cols fw-cols--wide td-top">
+        <div>
+      <h3 class="fw-card__name">Adtributor</h3>
+      <p class="fw-src"><a href="https://files.usenix.org/s3fs-public/cdn/nsdi14-paper-bhagwan.pdf" target="_blank" rel="noopener">Bhagwan et al., Microsoft, 2014</a></p>
+          <p class="fw-plain">Compares each segment's total with its forecast.</p>
+          <p class="fw-formula">Explanatory power = segment's change ÷ total change, both against forecast (totals, not rates).</p>
+          <p class="fw-plain">Example (ours): orders 100 below forecast, one browser 80 below: 80 ÷ 100 = 80%.</p>
+          <p>Per dimension (browser, device), keep the <b>smallest set of segments that together explain 67%</b> of the change, each over 10% of the change.</p>
+        </div>
+        <div class="td-side"><figure class="td-fig" data-viz role="img" aria-label="Schematic: browser and device show the same total change against forecast. In browser every segment loses in proportion, so shares did not move. In device one segment loses nearly everything, so shares moved most: suspect device.">
+          <div class="td-ad"><div class="td-ad__p"><strong>browser</strong><span>shares did not move</span><svg viewBox="-10 0 250 162" aria-hidden="true"><rect class="cli" x="6" y="32.2" width="62" height="99.8"/><rect class="lost" x="6.8" y="8" width="60.5" height="24.2"/><rect class="cli" x="86" y="74.4" width="62" height="57.6"/><rect class="lost" x="86.8" y="60.8" width="60.5" height="13.7"/><rect class="cli" x="166" y="97.4" width="62" height="34.6"/><rect class="lost" x="166.8" y="89.6" width="60.5" height="7.9"/><path class="ax2" d="M-10 132L240 132"/><text x="6" y="152" class="q">biggest segment</text></svg></div><div class="td-ad__p is-hot"><strong>device</strong><span><b>shares moved most: suspect</b></span><svg viewBox="-10 0 250 162" aria-hidden="true"><rect class="cli" x="6" y="12" width="62" height="120"/><rect class="lost" x="6.8" y="8" width="60.5" height="4"/><rect class="cli" x="86" y="64.8" width="62" height="67.2"/><rect class="lost" x="86.8" y="60.8" width="60.5" height="4"/><rect class="cli" x="166" y="127.2" width="62" height="4.8"/><rect class="losth" x="166.8" y="89.6" width="60.5" height="37.6"/><path class="ax2" d="M-10 132L240 132"/><text x="6" y="152" class="q">biggest segment</text></svg></div></div>
+          <figcaption>Schematic: one column = one segment; dashed = change against forecast, the same total in both</figcaption></figure>
+        <p>Suspect the dimension <b>whose segment shares (parts of the total) moved most</b> against forecast, not the biggest segment; compare the largest move in each dimension <span class="fw-ours">(our shortcut)</span>.</p></div>
+      </div>
+      <p class="fw-limit"><span>One ad system, 128 unusual moves, 2013, checked against manual diagnosis: <b>95% right within its top three</b>, 20% without the share test. Finds the place, not the cause.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="tracking-and-diagnosis-why" data-screen-label="Name the cause"><div class="ps-inner">
+  <h2 class="ps-h2">Name the cause</h2>
+  <p class="fw-why">First rule out the guesses that do not fit the facts.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="IS / IS NOT" id="tracking-and-diagnosis-cause">
+      <h3 class="fw-card__name">IS / IS NOT</h3>
+      <p class="fw-src"><a href="https://kepner-tregoe.com/the-kepner-tregoe-method-a-structured-approach-to-problem-solving-and-decision-making/" target="_blank" rel="noopener">Charles Kepner and Benjamin Tregoe</a>, <i>The Rational Manager</i>, 1965</p>
+      <p class="fw-plain">A table to rule out causes.</p>
+      <ol class="ps-flow td-kt" role="list">
+        <li><span>Write what, where, when and how much <b>is affected</b>, and what <b>could be but is not</b>.</span><div data-viz aria-hidden="true"><svg viewBox="0 0 300 164" aria-hidden="true"><text x="84" y="14" class="s">IS</text><text x="196" y="14" class="s">IS NOT</text><text x="0" y="44">what</text><rect class="cli" x="84" y="26" width="100" height="26" rx="3"/><rect class="gapr" x="196.8" y="26.8" width="98.4" height="24.4" rx="3"/><text x="0" y="78">where</text><rect class="cli" x="84" y="60" width="100" height="26" rx="3"/><rect class="gapr" x="196.8" y="60.8" width="98.4" height="24.4" rx="3"/><text x="0" y="112">when</text><rect class="cli" x="84" y="94" width="100" height="26" rx="3"/><rect class="gapr" x="196.8" y="94.8" width="98.4" height="24.4" rx="3"/><text x="0" y="146">how much</text><rect class="cli" x="84" y="128" width="100" height="26" rx="3"/><rect class="gapr" x="196.8" y="128.8" width="98.4" height="24.4" rx="3"/></svg></div></li>
+        <li><span>List <b>what differs</b> and <b>what changed</b>.</span><div data-viz aria-hidden="true"><svg viewBox="0 0 300 164" aria-hidden="true"><rect class="hot" x="166" y="0.8" width="133" height="162" rx="4"/><text x="70" y="16" class="q">IS</text><text x="113" y="16" class="q">IS NOT</text><text x="199" y="16" class="s" text-anchor="middle">differs</text><text x="263" y="16" class="s" text-anchor="middle">changed</text><text x="0" y="44">what</text><rect class="clil" x="70" y="26" width="36" height="26" rx="3"/><rect class="gapr" x="113.8" y="26.8" width="42.4" height="24.4" rx="3"/><path class="hr" d="M174 56L291 56"/><circle class="dn" cx="199" cy="39" r="2.5"/><circle class="dn" cx="263" cy="39" r="2.5"/><text x="0" y="78">where</text><rect class="clil" x="70" y="60" width="36" height="26" rx="3"/><rect class="gapr" x="113.8" y="60.8" width="42.4" height="24.4" rx="3"/><path class="hr" d="M174 90L291 90"/><path class="segd" d="M199 65L207 73L199 81L191 73Z"/><circle class="dn" cx="263" cy="73" r="2.5"/><text x="0" y="112">when</text><rect class="clil" x="70" y="94" width="36" height="26" rx="3"/><rect class="gapr" x="113.8" y="94.8" width="42.4" height="24.4" rx="3"/><path class="hr" d="M174 124L291 124"/><circle class="dn" cx="199" cy="107" r="2.5"/><path class="segd" d="M263 99L271 107L263 115L255 107Z"/><text x="0" y="146">how much</text><rect class="clil" x="70" y="128" width="36" height="26" rx="3"/><rect class="gapr" x="113.8" y="128.8" width="42.4" height="24.4" rx="3"/><circle class="dn" cx="199" cy="141" r="2.5"/><circle class="dn" cx="263" cy="141" r="2.5"/></svg></div></li>
+        <li><span>Test the cause that <b>explains both columns</b> with the fewest assumptions.</span><div data-viz aria-hidden="true"><svg viewBox="0 0 300 164" aria-hidden="true"><text x="0" y="14" class="s">IS</text><text x="84" y="14" class="s">IS NOT</text><rect class="cli" x="0" y="24" width="72" height="26" rx="3"/><rect class="gapr" x="84.8" y="24.8" width="66.4" height="24.4" rx="3"/><rect class="gapr" x="158.8" y="24.8" width="66.4" height="24.4" rx="3"/><rect class="gapr" x="232.8" y="24.8" width="66.4" height="24.4" rx="3"/><path class="cut" d="M78 20V62M78 86V116M78 140V160"/><path class="xx" d="M2 71l9 9M11 71l-9 9"/><text x="18" y="80" class="r">hit everyone</text><rect class="neg" x="0" y="88" width="300" height="14" rx="2"/><path class="ok" d="M1 129l4.5 5 8 -10"/><text x="18" y="134" class="a">explains both columns</text><rect class="cli" x="0" y="142" width="72" height="14" rx="2"/></svg></div></li>
+      </ol>
+      <div class="td-ktn"><p class="td-cap" data-viz>Schematic: filled = is affected, dashed = could be but is not</p>
+      <p><b>A cause that hit everyone</b> cannot alone explain one segment's drop.</p></div>
+      <p class="fw-limit"><span>Until tested, <b>report the cause as unknown</b>. Asking why five times (“five whys”) tends to favor a timeline over the wider system (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5530340/" target="_blank" rel="noopener">Peerally et al., health care, 2017</a>).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="tracking-and-diagnosis-track" data-screen-label="Decide what to track"><div class="ps-inner">
+  <h2 class="ps-h2">Decide what to track</h2>
+  <p class="fw-why">A tracking plan lists the events you record. Collect no more than your questions need.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="Intent, success, failure events" id="tracking-and-diagnosis-events">
+      <h3 class="fw-card__name">Intent, success, failure events</h3>
+      <p class="fw-src"><a href="https://www.reforge.com/blog/why-most-analytics-efforts-fail" target="_blank" rel="noopener">Crystal Widjaja, Reforge, 2020</a></p>
+      <p>Per journey (such as sign-up), record <b>the step before</b> (intent, such as pressing “Sign up”), <b>the completed action</b> (success) and <b>the failure between</b>.</p>
+      <figure class="td-fig" data-viz role="img" aria-label="Schematic of three journeys: intent then success; intent then failure; intent with no success and no recorded failure inside 5 minutes, which counts as a failure."><svg class="td-l" viewBox="0 0 500 172" aria-hidden="true"><text x="0" y="14" class="s">intent</text><text x="250" y="14" class="s" text-anchor="middle">failure</text><text x="500" y="14" class="s" text-anchor="end">success</text><text x="0" y="31" class="q">the step before</text><text x="250" y="31" class="q" text-anchor="middle">between</text><text x="500" y="31" class="q" text-anchor="end">the completed action</text><path class="go" d="M9 58L491 58"/><circle class="nd" cx="9" cy="58" r="7.5"/><rect class="cli" x="482" y="49" width="18" height="18" rx="3"/><path class="okw" d="M486.5 58l3 3.6 5.6 -7"/><path class="go2" d="M9 96L241 96"/><circle class="nd" cx="9" cy="96" r="7.5"/><path class="sig" d="M250 86L260 96L250 106L240 96Z"/><path class="go3" d="M9 134L240 134"/><circle class="nd" cx="9" cy="134" r="7.5"/><path class="siga" d="M250 124l10 10l-10 10l-10 -10Z"/><text x="268" y="138.5" class="s">no success</text><path class="br" d="M9 149v6H250v-6"/><text x="129.5" y="170" text-anchor="middle">5 minutes</text></svg><svg class="td-s" viewBox="0 0 300 172" aria-hidden="true"><text x="0" y="14" class="s">intent</text><text x="129" y="14" class="s" text-anchor="middle">failure</text><text x="300" y="14" class="s" text-anchor="end">success</text><text x="0" y="31" class="q">the step before</text><text x="129" y="31" class="q" text-anchor="middle">between</text><text x="300" y="31" class="q" text-anchor="end">the completed action</text><path class="go" d="M9 58L291 58"/><circle class="nd" cx="9" cy="58" r="7.5"/><rect class="cli" x="282" y="49" width="18" height="18" rx="3"/><path class="okw" d="M286.5 58l3 3.6 5.6 -7"/><path class="go2" d="M9 96L120 96"/><circle class="nd" cx="9" cy="96" r="7.5"/><path class="sig" d="M129 86L139 96L129 106L119 96Z"/><path class="go3" d="M9 134L119 134"/><circle class="nd" cx="9" cy="134" r="7.5"/><path class="siga" d="M129 124l10 10l-10 10l-10 -10Z"/><text x="147" y="138.5" class="s">no success</text><path class="br" d="M9 149v6H129v-6"/><text x="69" y="170" text-anchor="middle">5 minutes</text></svg><figcaption>Schematic: one line = one journey</figcaption></figure>
+      <p>Some failures send no event: count <b>intent with no success and no recorded failure</b> inside a set time (article: 5 minutes).</p>
+      <p>Before you add an event, ask: if 99% of users did this, what would we do? <b>No answer: leave it out.</b></p>
+      <p class="fw-limit"><span>Practitioner advice. Add an owner <span class="fw-ours">(ours)</span>.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Object + Action names, about 30 events" id="tracking-and-diagnosis-names">
+      <h3 class="fw-card__name">Object + Action names, about 30 events</h3>
+      <p class="fw-src"><a href="https://www.twilio.com/docs/segment/protocols/tracking-plan/best-practices" target="_blank" rel="noopener">Segment docs</a>; <a href="https://timo.space/blog/more-than-30-unique-tracking-events/" target="_blank" rel="noopener">Timo Dechau, 2023</a></p>
+      <p class="fw-plain">How to name an event:</p>
+      <div class="td-name"><span><small data-viz>Object</small><b>Blog Post</b></span><i>+</i><span><small data-viz>Action</small><b>Read</b></span></div>
+      <p class="td-props"><b>Dates and values</b> go in properties (details).</p>
+      <p>Problems start <b>above 30 unique event names</b>, such as several names for one action.</p>
+      <figure class="td-fig" data-viz role="img" aria-label="Schematic: 30 unique event names; problems start above 30, and 40–50 may still work."><svg class="td-l" viewBox="0 0 500 111" aria-hidden="true"><rect class="cli" x="0" y="0" width="27" height="17" rx="2"/><rect class="cli" x="31" y="0" width="27" height="17" rx="2"/><rect class="cli" x="62" y="0" width="27" height="17" rx="2"/><rect class="cli" x="93" y="0" width="27" height="17" rx="2"/><rect class="cli" x="124" y="0" width="27" height="17" rx="2"/><rect class="cli" x="155" y="0" width="27" height="17" rx="2"/><rect class="cli" x="186" y="0" width="27" height="17" rx="2"/><rect class="cli" x="217" y="0" width="27" height="17" rx="2"/><rect class="cli" x="248" y="0" width="27" height="17" rx="2"/><rect class="cli" x="279" y="0" width="27" height="17" rx="2"/><rect class="cli" x="0" y="21" width="27" height="17" rx="2"/><rect class="cli" x="31" y="21" width="27" height="17" rx="2"/><rect class="cli" x="62" y="21" width="27" height="17" rx="2"/><rect class="cli" x="93" y="21" width="27" height="17" rx="2"/><rect class="cli" x="124" y="21" width="27" height="17" rx="2"/><rect class="cli" x="155" y="21" width="27" height="17" rx="2"/><rect class="cli" x="186" y="21" width="27" height="17" rx="2"/><rect class="cli" x="217" y="21" width="27" height="17" rx="2"/><rect class="cli" x="248" y="21" width="27" height="17" rx="2"/><rect class="cli" x="279" y="21" width="27" height="17" rx="2"/><rect class="cli" x="0" y="42" width="27" height="17" rx="2"/><rect class="cli" x="31" y="42" width="27" height="17" rx="2"/><rect class="cli" x="62" y="42" width="27" height="17" rx="2"/><rect class="cli" x="93" y="42" width="27" height="17" rx="2"/><rect class="cli" x="124" y="42" width="27" height="17" rx="2"/><rect class="cli" x="155" y="42" width="27" height="17" rx="2"/><rect class="cli" x="186" y="42" width="27" height="17" rx="2"/><rect class="cli" x="217" y="42" width="27" height="17" rx="2"/><rect class="cli" x="248" y="42" width="27" height="17" rx="2"/><rect class="cli" x="279" y="42" width="27" height="17" rx="2"/><rect class="over" x="0.7" y="71.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="31.7" y="71.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="62.7" y="71.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="93.7" y="71.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="124.7" y="71.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="155.7" y="71.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="186.7" y="71.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="217.7" y="71.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="248.7" y="71.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="279.7" y="71.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="0.7" y="92.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="31.7" y="92.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="62.7" y="92.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="93.7" y="92.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="124.7" y="92.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="155.7" y="92.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="186.7" y="92.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="217.7" y="92.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="248.7" y="92.7" width="25.6" height="15.6" rx="2"/><rect class="over" x="279.7" y="92.7" width="25.6" height="15.6" rx="2"/><path class="br" d="M316 1h5V58h-5M316 72h5V108h-5"/><text x="330" y="34.5" class="s">30 unique event names</text><text x="330" y="85" class="r">problems start</text><text x="330" y="103">40–50 may still work</text></svg><svg class="td-s" viewBox="0 0 300 109" aria-hidden="true"><rect class="cli" x="0" y="0" width="14.5" height="15" rx="2"/><rect class="cli" x="18.5" y="0" width="14.5" height="15" rx="2"/><rect class="cli" x="37" y="0" width="14.5" height="15" rx="2"/><rect class="cli" x="55.5" y="0" width="14.5" height="15" rx="2"/><rect class="cli" x="74" y="0" width="14.5" height="15" rx="2"/><rect class="cli" x="92.5" y="0" width="14.5" height="15" rx="2"/><rect class="cli" x="111" y="0" width="14.5" height="15" rx="2"/><rect class="cli" x="129.5" y="0" width="14.5" height="15" rx="2"/><rect class="cli" x="148" y="0" width="14.5" height="15" rx="2"/><rect class="cli" x="166.5" y="0" width="14.5" height="15" rx="2"/><rect class="cli" x="0" y="19" width="14.5" height="15" rx="2"/><rect class="cli" x="18.5" y="19" width="14.5" height="15" rx="2"/><rect class="cli" x="37" y="19" width="14.5" height="15" rx="2"/><rect class="cli" x="55.5" y="19" width="14.5" height="15" rx="2"/><rect class="cli" x="74" y="19" width="14.5" height="15" rx="2"/><rect class="cli" x="92.5" y="19" width="14.5" height="15" rx="2"/><rect class="cli" x="111" y="19" width="14.5" height="15" rx="2"/><rect class="cli" x="129.5" y="19" width="14.5" height="15" rx="2"/><rect class="cli" x="148" y="19" width="14.5" height="15" rx="2"/><rect class="cli" x="166.5" y="19" width="14.5" height="15" rx="2"/><rect class="cli" x="0" y="38" width="14.5" height="15" rx="2"/><rect class="cli" x="18.5" y="38" width="14.5" height="15" rx="2"/><rect class="cli" x="37" y="38" width="14.5" height="15" rx="2"/><rect class="cli" x="55.5" y="38" width="14.5" height="15" rx="2"/><rect class="cli" x="74" y="38" width="14.5" height="15" rx="2"/><rect class="cli" x="92.5" y="38" width="14.5" height="15" rx="2"/><rect class="cli" x="111" y="38" width="14.5" height="15" rx="2"/><rect class="cli" x="129.5" y="38" width="14.5" height="15" rx="2"/><rect class="cli" x="148" y="38" width="14.5" height="15" rx="2"/><rect class="cli" x="166.5" y="38" width="14.5" height="15" rx="2"/><rect class="over" x="0.7" y="65.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="19.2" y="65.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="37.7" y="65.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="56.2" y="65.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="74.7" y="65.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="93.2" y="65.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="111.7" y="65.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="130.2" y="65.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="148.7" y="65.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="167.2" y="65.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="0.7" y="84.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="19.2" y="84.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="37.7" y="84.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="56.2" y="84.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="74.7" y="84.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="93.2" y="84.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="111.7" y="84.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="130.2" y="84.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="148.7" y="84.7" width="13.1" height="13.6" rx="2"/><rect class="over" x="167.2" y="84.7" width="13.1" height="13.6" rx="2"/><path class="br" d="M191 1h5V52h-5M191 66h5V98h-5"/><text x="205" y="23.5" class="s">30 unique</text><text x="205" y="40.5" class="s">event names</text><text x="205" y="71" class="r">problems start</text><text x="205" y="88">40–50 may</text><text x="205" y="105">still work</text></svg><figcaption>Schematic: one box = one unique event name</figcaption></figure>
+      <p class="fw-limit"><span>One consultant's experience; 40–50 may still work.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Data collection review with an end date">
+      <h3 class="fw-card__name">Data collection review with an end date</h3>
+      <p class="fw-src">Mozilla, <a href="https://github.com/mozilla/data-review/blob/main/request.md" target="_blank" rel="noopener">Firefox request form</a></p>
+      <div class="fw-cols">
+        <div>
+          <p><b>No new event without a form:</b></p>
+          <ul class="td-form" role="list"><li>its question,</li><li>why current data cannot answer it,</li><li>how sensitive it is,</li><li>how users opt out,</li><li>and <b>for how long</b>:
+            <ul class="td-terms" role="list"><li><span data-viz aria-hidden="true"><svg viewBox="0 0 150 40" aria-hidden="true"><circle class="nd" cx="8" cy="24" r="5.5"/><path class="go" d="M8 24L96 24"/><path class="end" d="M97 12v24"/></svg></span><span>fixed date,</span></li><li><span data-viz aria-hidden="true"><svg viewBox="0 0 150 40" aria-hidden="true"><circle class="nd" cx="8" cy="24" r="5.5"/><path class="go" d="M8 24L60 24"/><path class="end" d="M61 12v24"/><path class="go3p" d="M65 24L118 24"/><path class="end2" d="M120 12v24"/><path class="ar" d="M61 8C74 -1 104 -1 117 7m-7 -5l7.5 5.5l-8.5 2"/></svg></span><span>6 months renewable,</span></li><li><span data-viz aria-hidden="true"><svg viewBox="0 0 150 40" aria-hidden="true"><circle class="nd" cx="8" cy="24" r="5.5"/><path class="go" d="M8 24L112 24"/><path class="gob" d="M108 17l9 7l-9 7"/><circle class="pp" cx="134" cy="16" r="5"/><path class="pp" d="M124.5 33c0-13 19-13 19 0z"/></svg></span><span>or permanent with a named person.</span></li></ul></li></ul>
+        </div>
+        <div>
+          <p>Check <b>URLs, page titles and search boxes</b> for personal data (<a href="https://support.google.com/analytics/answer/6366371?hl=en" target="_blank" rel="noopener">Google</a>).</p>
+          <figure class="td-fig td-page" data-viz role="img" aria-label="Schematic page: the page title, the URL and the search box are the places to check."><svg class="td-l" viewBox="0 0 500 276" aria-hidden="true"><rect class="win" x="0.8" y="0.8" width="498.4" height="274.4" rx="6"/><path class="hr" d="M1 70L499 70"/><rect class="hot" x="14" y="10" width="130" height="24" rx="4"/><text x="24" y="27" class="s">page title</text><rect class="gh" x="154" y="14" width="90" height="16" rx="4"/><rect class="hot" x="14" y="40" width="472" height="23" rx="4"/><text x="24" y="56.5" class="s">URL</text><rect class="hot" x="80" y="92" width="340" height="32" rx="16"/><text x="118" y="113" class="s">search box</text><circle class="mag" cx="100" cy="106.5" r="5.5"/><path class="mag" d="M104 110.5l5 5"/><rect class="gh2" x="80" y="148" width="170" height="9" rx="4"/><rect class="gh" x="80" y="165" width="340" height="7" rx="3"/><rect class="gh" x="80" y="178" width="260" height="7" rx="3"/><rect class="gh2" x="80" y="200" width="170" height="9" rx="4"/><rect class="gh" x="80" y="217" width="340" height="7" rx="3"/><rect class="gh" x="80" y="230" width="260" height="7" rx="3"/></svg><svg class="td-s" viewBox="0 0 300 196" aria-hidden="true"><rect class="win" x="0.8" y="0.8" width="298.4" height="194.4" rx="6"/><path class="hr" d="M1 70L299 70"/><rect class="hot" x="14" y="10" width="130" height="24" rx="4"/><text x="24" y="27" class="s">page title</text><rect class="gh" x="154" y="14" width="60" height="16" rx="4"/><rect class="hot" x="14" y="40" width="272" height="23" rx="4"/><text x="24" y="56.5" class="s">URL</text><rect class="hot" x="48" y="92" width="204" height="32" rx="16"/><text x="86" y="113" class="s">search box</text><circle class="mag" cx="68" cy="106.5" r="5.5"/><path class="mag" d="M72 110.5l5 5"/><rect class="gh2" x="48" y="146" width="102" height="9" rx="4"/><rect class="gh" x="48" y="163" width="204" height="7" rx="3"/></svg><figcaption>Schematic page</figcaption></figure>
+        </div>
+      </div>
+      <p class="fw-limit"><span>Not a legal check. <b>Ask a lawyer:</b> purpose, consent, storage time.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="tracking-and-diagnosis-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">Two numbers show if you get better and faster at explaining drops.</p>
+  <div class="fw-grid">
+    <div class="fw-card">
+      <div class="td-mea">
+        <div>
+          <p class="td-lead">Monthly <span class="fw-ours">(ours)</span>:</p>
+          <ul role="list"><li>% of investigations that <b>end in a tested cause</b></li><li>median (middle) time <b>from alert to place</b></li></ul>
+        </div>
+        <p class="td-mea__n">By hand, Microsoft's ad team averaged <b>73 minutes</b> to find the place (<a href="https://files.usenix.org/s3fs-public/cdn/nsdi14-paper-bhagwan.pdf" target="_blank" rel="noopener">2014</a>).</p>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="tracking-and-diagnosis-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Look at the spread before you cut a weak channel</p><p>At DoorDash, referral looked below average, but it held two groups: great customers who referred others like them, and people in it only for free credit. The team recommended better fraud checks and caps. One company's account.</p><blockquote>“referral as a channel was a bit misleading when you would look at the average in terms of payback”</blockquote><figcaption><b>Jessica Lachs, VP of analytics and data science, DoorDash</b> <a href="https://www.lennysnewsletter.com/p/building-a-world-class-data-org-jessica-lachs" target="_blank" rel="noopener">Lenny's Podcast, July 2024</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Check the translated words before you blame the idea</p><p>A new feature fails? Look at what users enter, market by market. Translation was one cause of several: Instagram's first Close Friends version also confused people; the repair took two or three years, as he recalls it.</p><blockquote>“we looked at the data and people were only adding one close friend to their list because it was mistranslated as best friend in many markets”</blockquote><figcaption><b>Robby Stein, VP of Product, Google Search; earlier a product leader at Instagram</b> <a href="https://www.youtube.com/watch?v=kOnsqqVbIeY" target="_blank" rel="noopener">Lenny's Podcast, October 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Check events against the tracking plan before release</p><p>Let the automatic checks on each code change (CI) test the tracking code against the plan's agreed format (schema). Snyk did this because its data was hard to trust; Williams claims “absolute confidence” since then, without figures.</p><blockquote>“now we test conformance to schema of the instrumented code in our CI processes”</blockquote><figcaption><b>Ben Williams, VP of Product at Snyk at the time</b> <a href="https://www.youtube.com/watch?v=21sFTZzIfUk" target="_blank" rel="noopener">Lenny's Podcast, November 2022</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="tracking-and-diagnosis-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../exec-updates/index.html"><span>You must report the drop:</span><b><span aria-hidden="true">→ </span>Executive updates and bad news.</b></a></li><li><a href="../no-ab-proof/index.html"><span>Your fix needs proof:</span><b><span aria-hidden="true">→ </span>Prove a change without A/B tests.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Measure and prove”</p>
+    <ul class="fw-chips" role="list"><li><a href="../no-ab-proof/index.html">Prove a change without A/B tests</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: metrics</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/metrics.md">pro/metrics.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"metric": ["a number you follow", "A number that shows how the product does over time, such as sign-ups per week."], "Criterion": ["what you measure", "The thing you want to count. For example: new accounts."], "Test procedure": ["how you measure", "Who counts what, where and when. For example: the server counts new accounts every Monday morning."], "Decision rule": ["what counts", "When an item is in or out. For example: a confirmed email counts, a test account does not."], "new series": ["a new line on the chart", "Start a new line from the day the counting changed. Do not join it to the old numbers."], "Channel credit": ["also called attribution", "Which ad, search or site the tool names as the reason for a purchase."], "Client event": ["reported by the user's app or browser", "For example: the app sends “the user tapped here” over the internet. A server event is recorded by your own system."], "never arrive": ["lost on the way", "The device is offline for too long, its store of waiting reports is full, or the app closes too soon."], "server events": ["recorded by your own system", "Actions that your company's own computers record as they handle them, such as a saved order."], "XmR chart": ["X = the value, mR = the moving range", "A line chart that shows if a change is bigger than the usual ups and downs."], "moving range": ["the gap between two points in a row", "Weeks of 95, 105 and 95 sign-ups have gaps of 10 and 10. Ignore minus signs, then take the average."], "false alarms": ["a signal without a real change", "The chart says “look here”, but it was only a normal up or down."], "limits settle": ["the limits stop jumping", "With few points, each new value moves the limits a lot. After 10 to 15 points they hardly move."], "standard deviation": ["a measure of spread", "How far the numbers usually lie from their average."], "percentage point": ["the difference between two percentages", "From 6% to 4% is a fall of 2 percentage points."], "average share": ["halfway between old and new share", "Share = the group's part of all users. From 40% to 60%, the average is 50%. Average rate works the same way."], "Explanatory power": ["part of the change that one group explains", "If one browser accounts for 80 of 100 missing orders, it explains 80% of the drop."], "forecast": ["the number you expected", "For example, the usual number for that weekday. Without it, every quiet Sunday looks like a drop."], "dimension": ["a way to split the total", "For example browser. Its segments are then Safari, Chrome and so on."], "share test": ["the check for moved shares", "Look for the dimension whose segment shares moved most. For example phones: forecast 40% of all orders, actual 60%."], "could be but is not": ["the IS NOT column", "Near neighbors that you would expect to suffer too. iPhone sign-ups fell; Android sign-ups, with the same form, did not."], "what differs": ["compare the two columns", "What is special about the IS side? For example, only the iPhone app got an update on Tuesday."], "the step before": ["the intent event", "It shows that the user wants to do it, for example presses “Sign up” to open the form."], "the completed action": ["the success event", "The user reached the goal, for example the account exists."], "the failure between": ["the failure event", "Something stopped the user on the way, for example an error message about the password."], "no recorded failure": ["people who left without a word", "100 press “Sign up”, 60 finish, 10 see an error. The other 30 just left; only this count finds them."], "Object": ["the thing", "What the user acts on, for example a blog post, a cart or an account."], "Action": ["what the user did with it", "For example read, added or deleted. Object and action together make the event name."], "name an event": ["give a user action a label", "The tool counts under this name: each time somebody reads a post, Blog Post Read goes up by one."], "properties": ["details stored with an event", "For example, the event Blog Post Read can carry the title and the date."], "URLs": ["web addresses", "An address can contain an email or a name, and your tracking tool then stores it."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

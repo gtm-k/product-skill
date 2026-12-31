@@ -261,6 +261,43 @@
     .pp-cohort__key span::before { position:absolute; left:0; top:.7em; width:22px; height:0; margin:0; border:0; border-top:3px dashed var(--sh-no); }
     .pp-cohort__key span.is-in::before { border:0; border-top:3px solid var(--sh-yes); }
   }
+  @media (max-width:760px){ .pp-spine__node{flex:0 0 auto;} .pp-gauge{row-gap:34px;} }
+  .pp-tri__lab { text-align:center; }
+  #gg .pp-table { table-layout:fixed; }
+  .pp-hi { display:block; }
+  /* labels inside a card keep their own size (".pp-block p" was stronger) */
+  .pp-block .ps-trap__label { font-size:10.5px; line-height:1.4; margin:0 0 5px; color:var(--accent-deep); }
+  .pp-hero-load { white-space:nowrap; }
+  .pp-block > .pp-formula:last-child { margin-bottom:0; }
+  .pp-block .pp-lfk__t { font-size:18px; line-height:1.25; margin:0 0 6px; color:var(--ink-800); }
+  .pp-table tbody th small { display:block; margin-top:2px; font-family:var(--sans); font-size:12px; font-weight:400; line-height:1.35; color:var(--ink-600); white-space:normal; }
+  .ps-related .ps-rel { display: flex; flex-direction: column; }
+  .ps-related .ps-rel__arrow { margin-top: auto; padding-top: 14px; }
+  /* the one first step of the page */
+  .pp-first { max-width: 640px; margin: 26px 0 0; padding: 14px 20px; border-left: 3px solid var(--accent-on-dark); border-radius: 0 8px 8px 0; background: rgba(167,139,250,.11); }
+  .pp-first p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--on-dark); }
+  .pp-first p.pp-first__new { margin-bottom: 4px; font-size: 15px; color: var(--on-dark-70); }
+  .pp-first a { color: var(--accent-on-dark); }
+  /* hero axis: list price above the line, the neighbor prices below it, each beside its own mark */
+  .pp-tri__lab--dnl { transform: translateX(-100%); text-align: right; margin-left: 5px; }
+  .pp-tri__lab--dnr { transform: none; text-align: left; margin-left: -3px; }
+  .pp-tri__tick--final { top: -20px; height: 34px; }
+  .pp-tri__tick--peak { top: 0; height: 30px; }
+  .pp-axis text { font-family: var(--sans); font-size: 14px; fill: var(--on-dark-70); }
+  .pp-axis .n { font-weight: 600; fill: var(--on-dark); }
+  .pp-axis .big { font-family: var(--serif); font-size: 27px; fill: #fff; }
+  .pp-axis .ceil { fill: #6fbf9f; }
+  .pp-psm--phone text { font-family: var(--sans); font-size: 14px; fill: var(--ink-600); }
+  .pp-psm--phone .n { font-weight: 700; font-size: 15px; fill: var(--ink-800); }
+  /* the five steps are links to their parts */
+  #evc, #psm, #gg, #tiers, #cohort { scroll-margin-top: 90px; }
+  .pp-spine__arrow { pointer-events: none; }
+  a.pp-spine__node { text-decoration: none; transition: border-color .18s ease; }
+  a.pp-spine__node:hover { border-color: var(--accent); }
+  .pp-spine__t { font-size: 17.5px; line-height: 1.2; }
+  .pp-spine__d { font-size: 13.5px; }
+  .pp-spine__n { font-size: 11.5px; }
+  .pp-why { padding-left: 16px; border-left: 2px solid var(--accent); }
 </style>
 </head>
 <body>
@@ -274,11 +311,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="../../start/index.html">Start</a>
       <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html">Topics</a>
       <a class="ps-door" href="../../pro/index.html" aria-current="page">PRO</a>
       <a class="ps-door" href="../../templates/index.html">Templates</a>
       <a class="ps-door" href="../../tools/index.html">Tools</a>
       <a class="ps-door" href="../../reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -295,7 +333,7 @@
 
 <nav class="ps-rail" aria-label="On this page">
   <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#spine" data-target="Spine"><span class="ps-rail__label">The spine</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#spine" data-target="Spine"><span class="ps-rail__label">Five steps</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#methods" data-target="Methods"><span class="ps-rail__label">Find the number</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#triangulation" data-target="Triangulation"><span class="ps-rail__label">$199 worked</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#packaging" data-target="Packaging"><span class="ps-rail__label">Tiers &amp; fences</span><span class="ps-rail__dot"></span></a>
@@ -316,48 +354,73 @@
         <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:var(--accent);"></span>PRO module</span>
       </div>
       <p class="ps-eyebrow" data-reveal>PRO · Pricing &amp; Packaging</p>
-      <h1 class="ps-hero__oneliner" data-reveal>Price is <em>discovered</em> from the customer, never derived from your costs — and when three methods disagree, you name the gap before you lock it.</h1>
-      <p class="ps-hero__sub" data-reveal>The base file names the tools; this module runs them. EVC sets the ceiling, Van Westendorp finds the band, Gabor-Granger finds the revenue-max point inside it — and here they reconcile, disagreement named, to one defended number. All figures illustrative; every rule of thumb directional — re-test on your own data.</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Find one price you can <em>defend</em>, step by step.</h1>
+      <p class="ps-hero__sub" data-reveal>Price is discovered from the customer, never derived from your costs. Three methods each give you a number. When they disagree, name the gap before you lock the price.</p>
+      <div class="pp-first" data-reveal>
+        <p class="pp-first__new">New to this? Read the shorter <a href="../../guide/pricing/index.html">Pricing guide</a> first, then come back.</p>
+        <p><b>First step:</b> work out your <a href="#evc">value ceiling</a>, what the product is worth to the buyer.</p>
+      </div>
 
       <div style="margin-top:22px;" data-reveal>
         <button class="pp-load" type="button" data-copy="Load PRO: pricing" aria-label="Copy the command: Load PRO pricing">
-          <span aria-hidden="true">⧉</span><span>Copy&nbsp;<span class="pp-load__cmd">Load PRO: pricing</span></span>
+          <span aria-hidden="true">⧉</span><span>Copy&nbsp;<span class="pp-load__cmd">“Load PRO: pricing”</span></span>
         </button>
       </div>
 
+      <p class="ps-hero__sub" style="margin-top:12px;font-size:14px;" data-reveal>Optional and free: send this command to your AI assistant, then paste the text of <a href="https://github.com/gtm-k/product-skill/blob/main/pro/pricing.md" target="_blank" rel="noopener" style="color:var(--accent-on-dark);">pro/pricing.md</a>. <a href="../index.html#how" class="pp-hero-load" style="color:var(--accent-on-dark);">How loading works</a></p>
+
       <!-- Signature: the triangulation number-line -->
       <div class="ps-stage" data-reveal>
-        <p class="ps-kicker" style="color:var(--accent-on-dark);margin-bottom:6px;">The whole spine on one axis</p>
-        <div class="pp-triwrap" data-scroll-name="Price axis">
+        <p class="ps-kicker" style="color:var(--accent-on-dark);margin-bottom:6px;">Worked example (illustrative) on one price axis</p>
+        <div class="pp-triwrap ps-only-wide" data-no-gloss data-scroll-name="Price axis">
         <div class="pp-tri__inner">
-        <div class="pp-tri" role="img" aria-label="Price axis from 0 to 500 dollars. Van Westendorp acceptable band runs 120 to 320 dollars. PSM optimal near 180. Gabor-Granger highest tested point at 200. Defended list price 199. Value-based target near 275, top of a 230 to 275 range. EVC ceiling at 450.">
+        <div class="pp-tri" role="img" aria-label="Price axis from 0 to 500 dollars. The band that buyers accept (Van Westendorp) runs from 120 to 320 dollars. PSM optimal near 180. Gabor-Granger highest tested point at 200. Defended list price 199. Value-based target near 275, top of a 230 to 275 range. EVC ceiling at 450.">
           <div class="pp-tri__track">
             <!-- band $120-$320 : 24%-64% -->
             <div class="pp-tri__band" style="left:24%; right:36%;"></div>
             <!-- PMC floor $120 @24% (up) -->
             <div class="pp-tri__tick" style="left:24%;"></div>
-            <div class="pp-tri__lab pp-tri__lab--band pp-tri__lab--up" style="left:24%;">PMC floor<span class="v">$120</span></div>
+            <div class="pp-tri__lab pp-tri__lab--band pp-tri__lab--up" style="left:24%;">low end of the band<span class="v">$120</span></div>
             <!-- PSM optimal ~$180 @36% (down) -->
             <div class="pp-tri__tick" style="left:36%;"></div>
-            <div class="pp-tri__lab pp-tri__lab--band pp-tri__lab--dn" style="left:36%;">PSM optimal<span class="v">~$180</span></div>
+            <div class="pp-tri__lab pp-tri__lab--band pp-tri__lab--dn pp-tri__lab--dnl" style="left:36%;">PSM optimal<span class="v">~$180</span></div>
             <!-- G-G best tested point $200, defended $199 @40% (up) -->
             <div class="pp-tri__tick pp-tri__tick--peak" style="left:40%;"></div>
             <div class="pp-tri__tick pp-tri__tick--final" style="left:39.8%;"></div>
-            <div class="pp-tri__lab pp-tri__lab--final pp-tri__lab--up" style="left:39.8%;">G-G best $200 · list<span class="v">$199</span></div>
+            <div class="pp-tri__lab pp-tri__lab--final pp-tri__lab--up" style="left:39.8%;">list price<span class="v">$199</span></div>
+            <div class="pp-tri__lab pp-tri__lab--peak pp-tri__lab--dn pp-tri__lab--dnr" style="left:40%;">best tested<span class="v">$200</span></div>
             <!-- value target ~$275 @55% (down) -->
             <div class="pp-tri__tick" style="left:55%;"></div>
             <div class="pp-tri__lab pp-tri__lab--band pp-tri__lab--dn" style="left:55%;">value target<span class="v">~$275</span></div>
             <!-- PME ceiling $320 @64% (up) -->
             <div class="pp-tri__tick" style="left:64%;"></div>
-            <div class="pp-tri__lab pp-tri__lab--band pp-tri__lab--up" style="left:64%;">PME ceiling<span class="v">$320</span></div>
+            <div class="pp-tri__lab pp-tri__lab--band pp-tri__lab--up" style="left:64%;">top of the band<span class="v">$320</span></div>
             <!-- EVC ceiling $450 @90% (down) -->
             <div class="pp-tri__tick pp-tri__tick--ceil" style="left:90%;"></div>
-            <div class="pp-tri__lab pp-tri__lab--ceil pp-tri__lab--dn" style="left:90%;">EVC ceiling<span class="v">$450</span></div>
+            <div class="pp-tri__lab pp-tri__lab--ceil pp-tri__lab--dn" style="left:90%;">value ceiling (EVC)<span class="v">$450</span></div>
           </div>
         </div>
         </div>
         </div>
-        <p class="ps-stage__cap">Next to the best price tested on stated demand, inside the acceptable band; value (~$230–$275) sits above it, so WTP binds.</p>
+        <div class="ps-only-phone" data-no-gloss><svg class="pp-axis" viewBox="0 0 340 400" role="img" aria-label="Price axis, high to low. Value ceiling (EVC) 450 dollars. Top of the band that buyers accept 320. Value target about 275. Best tested price 200. List price 199. PSM optimal about 180. Low end of the band 120.">
+          <rect x="163" y="14" width="14" height="376" rx="7" fill="rgba(240,235,224,.12)"/>
+          <rect x="163" y="165.2" width="14" height="196.0" rx="4" fill="rgba(124,58,237,.42)" stroke="rgba(167,139,250,.6)"/>
+          <line x1="152" y1="165.2" x2="172" y2="165.2" stroke="rgba(240,235,224,.72)" stroke-width="2"/>
+          <line x1="152" y1="282.8" x2="172" y2="282.8" stroke="#a78bfa" stroke-width="3"/>
+          <line x1="152" y1="302.4" x2="172" y2="302.4" stroke="rgba(240,235,224,.72)" stroke-width="2"/>
+          <line x1="152" y1="361.2" x2="172" y2="361.2" stroke="rgba(240,235,224,.72)" stroke-width="2"/>
+          <line x1="168" y1="37.8" x2="188" y2="37.8" stroke="#6fbf9f" stroke-width="2"/>
+          <line x1="168" y1="209.3" x2="188" y2="209.3" stroke="rgba(240,235,224,.72)" stroke-width="2"/>
+          <line x1="168" y1="283.7" x2="188" y2="283.7" stroke="#fff" stroke-width="4"/>
+          <text x="146" y="162.2" text-anchor="end" class="n">$320</text><text x="146" y="179.2" text-anchor="end">top of the band</text>
+          <text x="146" y="281.8" text-anchor="end">best tested <tspan class="n">$200</tspan></text>
+          <text x="146" y="308.4" text-anchor="end">PSM optimal <tspan class="n">~$180</tspan></text>
+          <text x="146" y="358.2" text-anchor="end" class="n">$120</text><text x="146" y="375.2" text-anchor="end">low end of the band</text>
+          <text x="194" y="34.8" text-anchor="start" class="n ceil">$450</text><text x="194" y="51.8" text-anchor="start" class="ceil">value ceiling (EVC)</text>
+          <text x="194" y="206.3" text-anchor="start" class="n">~$275</text><text x="194" y="223.3" text-anchor="start">value target</text>
+          <text x="194" y="291.7" class="big">$199</text><text x="194" y="309.7" class="n">list price</text>
+        </svg></div>
+        <p class="ps-stage__cap">The $199 list price sits next to the best price tested on stated demand, inside the acceptable band. Value (~$230–$275) sits above it, so what buyers will pay (WTP) sets the limit.</p>
       </div>
     </div>
   </section>
@@ -366,28 +429,29 @@
   <section class="ps-band ps-band--cream2" id="spine" data-screen-label="Spine">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>The spine · don't skip the order</p>
-        <h2 class="ps-h2" data-reveal>Five steps, always value-based, never cost-plus.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Price is discovered from the customer, not derived from your costs (Ramanujam, <em>Monetizing Innovation</em>; Campbell, ProfitWell/Paddle). Run the steps in order — each bounds the next.</p>
+        <p class="ps-eyebrow" data-reveal>The method · keep the order</p>
+        <h2 class="ps-h2" data-reveal>Five steps to the price.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Each step limits the next. All of them start from value, never from cost plus a margin (Ramanujam, <em>Monetizing Innovation</em>; Campbell, ProfitWell/Paddle).</p>
       </div>
 
       <div class="pp-spine" data-stagger>
-        <div class="pp-spine__node"><span class="pp-spine__n">1 · Ceiling</span><span class="pp-spine__t">EVC</span><p class="pp-spine__d">Value ceiling WTP can reach.</p></div>
+        <a class="pp-spine__node" href="#evc"><span class="pp-spine__n">Step 1</span><span class="pp-spine__t">Find the value ceiling</span><p class="pp-spine__d">EVC: what the product is worth to the buyer</p></a>
         <div class="pp-spine__arrow" aria-hidden="true">→</div>
-        <div class="pp-spine__node"><span class="pp-spine__n">2 · Band</span><span class="pp-spine__t">Van Westendorp</span><p class="pp-spine__d">The acceptable range.</p></div>
+        <a class="pp-spine__node" href="#psm"><span class="pp-spine__n">Step 2</span><span class="pp-spine__t">Find the band buyers accept</span><p class="pp-spine__d">Van Westendorp: four price questions</p></a>
         <div class="pp-spine__arrow" aria-hidden="true">→</div>
-        <div class="pp-spine__node"><span class="pp-spine__n">3 · Point</span><span class="pp-spine__t">Gabor-Granger</span><p class="pp-spine__d">Revenue-max inside the band.</p></div>
+        <a class="pp-spine__node" href="#gg"><span class="pp-spine__n">Step 3</span><span class="pp-spine__t">Pick the price in the band</span><p class="pp-spine__d">Gabor-Granger: “would you buy at $X?”</p></a>
         <div class="pp-spine__arrow" aria-hidden="true">→</div>
-        <div class="pp-spine__node"><span class="pp-spine__n">4 · Capture</span><span class="pp-spine__t">Tiers + fences</span><p class="pp-spine__d">Architecture that captures it.</p></div>
+        <a class="pp-spine__node" href="#tiers"><span class="pp-spine__n">Step 4</span><span class="pp-spine__t">Build the tiers</span><p class="pp-spine__d">Good / Better / Best, and who gets which</p></a>
         <div class="pp-spine__arrow" aria-hidden="true">→</div>
-        <div class="pp-spine__node"><span class="pp-spine__n">5 · Confirm</span><span class="pp-spine__t">Cohort model</span><p class="pp-spine__d">Proof it's incremental.</p></div>
+        <a class="pp-spine__node" href="#cohort"><span class="pp-spine__n">Step 5</span><span class="pp-spine__t">Check that the money is new</span><p class="pp-spine__d">Cohort model: new revenue, or only moved?</p></a>
       </div>
 
-      <div class="ps-takeaways" data-stagger style="margin-top:34px;">
+      <p class="ps-kicker" style="margin:38px 0 14px;">Three rules to keep in mind</p>
+      <div class="ps-takeaways" data-stagger>
         <div class="ps-take">
           <span class="ps-take__n">Value, not cost</span>
           <p class="ps-take__t">EVC is the ceiling, not the price.</p>
-          <p class="ps-take__b">Start by testing a premium of ~10–25% of the quantified differentiation value — leave the rest as the customer's surplus or you kill adoption.</p>
+          <p class="ps-take__b">Then test a premium of ~10–25% of the quantified differentiation value — leave the rest as the customer's surplus or you kill adoption.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">Band vs point</span>
@@ -395,9 +459,9 @@
           <p class="ps-take__b">PSM measures stated perception, not intent or volume — it never picks the price alone. Never ship a price on PSM alone.</p>
         </div>
         <div class="ps-take">
-          <span class="ps-take__n">Illustrative</span>
-          <p class="ps-take__t">Every number here is a worked example.</p>
-          <p class="ps-take__b">The figures show how to reconcile the methods. Rules of thumb are directional / point-in-time — re-run the study on your own segment.</p>
+          <span class="ps-take__n">Your own data</span>
+          <p class="ps-take__t">Re-run the study on your own segment.</p>
+          <p class="ps-take__b">Numbers in the worked examples are illustrative; they show how to reconcile the methods. Rules of thumb are directional / point-in-time.</p>
         </div>
       </div>
     </div>
@@ -439,7 +503,7 @@
           <!-- PSM intersecting-curves signature chart -->
           <div style="background:var(--paper); border:1px solid var(--hair); border-radius:var(--radius); padding:16px; margin-bottom:14px;">
             <div style="overflow-x:auto;">
-            <svg class="pp-psm" viewBox="0 0 640 340" width="640" role="img" aria-label="Van Westendorp price sensitivity chart: two descending curves (too cheap, a bargain) and two ascending curves (getting expensive, too expensive). Four intersections marked: PMC 120 dollars, OPP 180, IPP 210, PME 320. Acceptable band shaded from PMC to PME.">
+            <div class="ps-widechart ps-only-wide"><svg class="pp-psm" viewBox="0 0 640 340" width="640" role="img" aria-label="Van Westendorp price sensitivity chart: two descending curves (too cheap, a bargain) and two ascending curves (getting expensive, too expensive). Four intersections marked: PMC 120 dollars, OPP 180, IPP 210, PME 320. Acceptable band shaded from PMC to PME.">
               <!-- x = 60 + (price - 90) * 540/260; every tick, dot and curve uses it -->
               <!-- band PMC to PME -->
               <rect class="band" x="122.3" y="30" width="415.4" height="250"/>
@@ -473,7 +537,31 @@
               <text class="pval" x="309.2" y="143" text-anchor="middle">$210</text>
               <text class="plab" x="537.7" y="180.8" text-anchor="middle">PME</text>
               <text class="pval" x="537.7" y="192.8" text-anchor="middle">$320</text>
-            </svg>
+            </svg></div>
+            <div class="ps-only-phone" data-no-gloss><svg class="pp-psm pp-psm--phone" viewBox="0 0 340 306" role="img" aria-label="Van Westendorp price sensitivity chart: two falling curves (too cheap, a bargain) and two rising curves (getting expensive, too expensive). They cross at 120, 180, 210 and 320 dollars. The accepted band is shaded from 120 to 320.">
+              <rect class="band" x="69.5" y="30" width="223.0" height="250"/>
+              <line class="axis" x1="36" y1="280" x2="332" y2="280"/>
+              <line class="axis" x1="36" y1="30" x2="36" y2="280"/>
+              <text x="181.0" y="22" text-anchor="middle">the band buyers accept</text>
+              <path class="curve c-tc" d="M36.0,158 C 47.2,180.8 58.3,217.7 69.5,226.3 C 91.7,243.6 114.1,249.1 136.4,255.6 C 158.7,262.1 181.0,268 203.3,270.2 C 244.2,274.3 285.1,275.1 326.0,277.6"/>
+              <path class="curve c-bg" d="M36.0,43.3 C 47.2,49 58.3,53.2 69.5,60.4 C 91.7,74.9 114.1,104.8 136.4,126.3 C 147.5,137 158.7,151.2 169.8,158 C 210.8,182.9 251.6,193.4 292.5,206.8 C 303.7,210.4 314.8,213.3 326.0,216.6"/>
+              <path class="curve c-ex" d="M36.0,255.6 C 47.2,245.8 58.3,235.1 69.5,226.3 C 91.7,208.8 114.1,195 136.4,180 C 147.5,172.5 158.7,165.3 169.8,158 C 210.8,131.2 251.6,100.4 292.5,77.5 C 303.7,71.2 314.8,66.1 326.0,60.4"/>
+              <path class="curve c-te" d="M36.0,277.6 C 47.2,275.9 58.3,274.7 69.5,272.7 C 91.7,268.7 114.1,261.7 136.4,255.6 C 158.7,249.5 181.0,243 203.3,236.1 C 233.0,226.9 262.8,217.2 292.5,206.8 C 303.7,202.9 314.8,198.7 326.0,194.6"/>
+              <circle class="dot" cx="69.5" cy="226.3" r="5"/>
+              <circle class="dot" cx="136.4" cy="255.6" r="5"/>
+              <circle class="dot" cx="169.8" cy="158" r="5"/>
+              <circle class="dot" cx="292.5" cy="206.8" r="5"/>
+              <text class="n" x="73.5" y="250" text-anchor="middle">$120</text>
+              <text class="n" x="136.4" y="241" text-anchor="middle">$180</text>
+              <text class="n" x="169.8" y="142" text-anchor="middle">$210</text>
+              <text class="n" x="292.5" y="191" text-anchor="middle">$320</text>
+              <text x="36.0" y="299" text-anchor="middle">$90</text>
+              <text x="102.9" y="299" text-anchor="middle">$150</text>
+              <text x="169.8" y="299" text-anchor="middle">$210</text>
+              <text x="236.8" y="299" text-anchor="middle">$270</text>
+              <text x="303.7" y="299" text-anchor="middle">$330</text>
+              <text x="33" y="42" text-anchor="end">100%</text>
+            </svg></div>
             </div>
             <div class="pp-legend">
               <span><i style="background:#c99a3a;"></i>Too cheap ↘</span>
@@ -485,13 +573,13 @@
           </div>
 
           <div class="pp-tablewrap">
-            <table class="pp-table">
+            <table class="pp-table ps-stacktable">
               <thead><tr><th>Point</th><th>Intersection of</th><th>Reads as</th></tr></thead>
               <tbody>
-                <tr><th><b>PMC</b> · $120</th><td>too-cheap × expensive</td><td><b>Floor</b> — below this, quality doubt costs you sales</td></tr>
-                <tr><th><b>OPP</b> · $180</th><td>too-cheap × too-expensive</td><td>Price where resistance is balanced / minimized</td></tr>
-                <tr><th><b>IPP</b> · $210</th><td>cheap × expensive</td><td>The "normal / expected" price; median WTP; where a market leader often sits</td></tr>
-                <tr><th><b>PME</b> · $320</th><td>cheap × too-expensive</td><td><b>Ceiling</b> — above this, too-expensive dominates</td></tr>
+                <tr><th><b>PMC</b> · $120<small>point of marginal cheapness</small></th><td data-th="Intersection of">too-cheap × expensive</td><td data-th="Reads as"><b>Low end of the band</b> — below this, quality doubt costs you sales</td></tr>
+                <tr><th><b>OPP</b> · $180<small>optimal price point</small></th><td data-th="Intersection of">too-cheap × too-expensive</td><td data-th="Reads as">Price where resistance is balanced / minimized</td></tr>
+                <tr><th><b>IPP</b> · $210<small>indifference price point</small></th><td data-th="Intersection of">cheap × expensive</td><td data-th="Reads as">The "normal / expected" price; median WTP; where a market leader often sits</td></tr>
+                <tr><th><b>PME</b> · $320<small>point of marginal expensiveness</small></th><td data-th="Intersection of">cheap × too-expensive</td><td data-th="Reads as"><b>Top of the band</b> — above this, too-expensive dominates</td></tr>
               </tbody>
             </table>
           </div>
@@ -509,14 +597,14 @@
         <article class="pp-block" id="gg">
           <p class="pp-block__src">André Gabor &amp; Clive Granger</p>
           <h3 class="pp-block__name">3 · Gabor-Granger — demand &amp; the revenue-max price</h3>
-          <p>Inside the PSM band, test <b>discrete price points</b>: "at $X, how likely are you to buy?" (binary, or top-2-box of a Likert) across 4–6 prices. Build the demand curve = % accepting at each price.</p>
+          <p>Inside the PSM band, test <b>discrete price points</b>: "at $X, how likely are you to buy?" (yes or no, or the top two answers on a rating scale) across 4–6 prices. Build the demand curve = % accepting at each price.</p>
           <div class="pp-formula"><span class="var">Revenue index(P)</span> = P × acceptance(P) &nbsp;→&nbsp; the price that maximizes it is your revenue-max price</div>
           <div class="pp-tablewrap">
-            <table class="pp-table">
+            <table class="pp-table ps-stacktable ps-stacktable--pairs">
               <thead><tr><th>Price P</th><th>$150</th><th>$200</th><th>$250</th><th>$300</th></tr></thead>
               <tbody>
-                <tr><th>Acceptance</th><td>70%</td><td>55%</td><td>38%</td><td>22%</td></tr>
-                <tr><th>Revenue index</th><td>105</td><td class="m"><b>110</b> ← highest tested</td><td>95</td><td>66</td></tr>
+                <tr><th>Acceptance</th><td data-th="$150">70%</td><td data-th="$200">55%</td><td data-th="$250">38%</td><td data-th="$300">22%</td></tr>
+                <tr><th>Revenue index</th><td data-th="$150">105</td><td data-th="$200" class="m"><span><b>110</b><span class="pp-hi">highest tested</span></span></td><td data-th="$250">95</td><td data-th="$300">66</td></tr>
               </tbody>
             </table>
           </div>
@@ -534,14 +622,14 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Worked example · steps 1–3 reconciled</p>
         <h2 class="ps-h2" data-reveal>How three methods reconcile to $199 — and where they disagree.</h2>
-        <p class="ps-lead ps-measure" data-reveal>B2B analytics product, new "Pro" tier, target = mid-market data teams. Every number illustrative. <span class="pp-illus" style="margin-left:6px;">illustrative</span></p>
+        <p class="ps-lead ps-measure" data-reveal>B2B analytics product, new "Pro" tier, target = mid-market data teams. Every number illustrative.</p>
       </div>
 
       <div class="pp-blocks" data-stagger>
         <article class="pp-block">
           <h3 class="pp-block__name">EVC · the ceiling</h3>
           <div class="pp-formula">next-best tool $200/mo + differentiation $300/mo <span style="color:var(--on-dark-55);">(saves an analyst ~5 hrs/mo × $60/hr loaded)</span> − switching ~$50/mo = <b style="color:var(--on-dark);">EVC ceiling ≈ $450/mo</b></div>
-          <p>Capturing 25% of the $300 differentiation ≈ <b>$75 premium</b> over the alternative → value-based target ~$275 (top of the 10–25% range); ceiling $450. Headroom exists; <b>WTP, not value, will bind.</b></p>
+          <p>Capturing 25% of the $300 differentiation ≈ <b>$75 premium</b> over the alternative → value-based target ~$275 (top of the 10–25% range); ceiling $450. Headroom exists; <b>what buyers will pay (WTP), not value, will set the limit.</b></p>
         </article>
         <article class="pp-block">
           <h3 class="pp-block__name">PSM · the band <span style="font-family:var(--mono);font-size:12px;color:var(--on-dark-55);">(n≈150)</span></h3>
@@ -554,7 +642,7 @@
         </article>
         <article class="pp-block" style="border-left:3px solid var(--accent);">
           <h3 class="pp-block__name">Reconcile, name the disagreement → <em>defended list price</em></h3>
-          <p>Value says <b>~$230–$275</b> (alternative $200 + 10–25% of the $300); PSM optimal <b>$180</b> / ceiling <b>$320</b>; G-G best tested point <b>$200</b>. PSM and G-G agree on <b>~$180–$200</b>; value sits above both, so <b>WTP binds.</b></p>
+          <p>Value says <b>~$230–$275</b> (alternative $200 + 10–25% of the $300); PSM optimal <b>$180</b> / top of the band <b>$320</b>; G-G best tested point <b>$200</b>. PSM and G-G agree on <b>~$180–$200</b>; value sits above both, so <b>WTP sets the limit.</b></p>
           <p style="font-family:var(--serif); font-size:clamp(20px,2.6vw,28px); color:var(--on-dark); line-height:1.3;">Defended list price: <b style="color:#fff;">$199/mo</b> — next to the best tested point, inside the band, but just under the alternative, so it captures none of the differentiation yet. Annual: <b style="color:#fff;">$2,000/yr</b> (round, ~16% off).</p>
           <p style="padding-left:16px;border-left:2px solid var(--fix); color:var(--on-dark);"><b>Defense in one line:</b> "Next to the best price we tested on stated demand; the gap to ~$230–$275 is either unproven value or a wrong estimate — prove the 5 hrs with buyers, then re-test."</p>
         </article>
@@ -566,9 +654,9 @@
   <section class="ps-band ps-band--cream" id="packaging" data-screen-label="Packaging">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Steps 4 &amp; 6–7 · capture it</p>
+        <p class="ps-eyebrow" data-reveal>Step 4 · capture it</p>
         <h2 class="ps-h2" data-reveal>Compose the tiers, then fence them.</h2>
-        <p class="ps-lead ps-measure" data-reveal>PSM and Gabor-Granger price the <em>whole</em> product; conjoint prices the <em>parts</em> so you can build Good / Better / Best — then fences let segments self-sort.</p>
+        <p class="ps-lead ps-measure" data-reveal>PSM and Gabor-Granger price the <em>whole</em> product. Conjoint, a survey of trade-offs between bundles, prices the <em>parts</em> so you can build Good / Better / Best. Then fences (rules on who gets which price) let segments self-sort.</p>
       </div>
 
       <div class="pp-blocks" data-stagger>
@@ -576,13 +664,13 @@
         <!-- §4 Conjoint / MaxDiff + L/F/K -->
         <article class="pp-block" id="conjoint">
           <p class="pp-block__src">Green &amp; Rao (conjoint) · Louviere (MaxDiff) · Ramanujam</p>
-          <h3 class="pp-block__name">4 · Conjoint / MaxDiff — what goes in which tier</h3>
+          <h3 class="pp-block__name">Conjoint / MaxDiff — what goes in which tier</h3>
           <div class="pp-tablewrap" style="margin-bottom:14px;">
-            <table class="pp-table">
+            <table class="pp-table ps-stacktable">
               <thead><tr><th>Method</th><th>What it does</th><th>Use it to</th></tr></thead>
               <tbody>
-                <tr><th>Choice-based conjoint (CBC)</th><td>Show bundles (features × price), force trade-off choices, estimate <b>part-worth utility</b> per feature. <span class="m">WTP for attribute = utility gain over the without-feature level ÷ size of the price coefficient</span></td><td>Decide tier-movers vs table stakes; simulate share/revenue under a proposed line-up</td></tr>
-                <tr><th>MaxDiff (best–worst)</th><td>Cheaper, no price; ranks features by relative importance</td><td><b>Triage</b> the feature list when you only need "what do they value most?"</td></tr>
+                <tr><th>Choice-based conjoint (CBC)</th><td data-th="What it does">Show bundles (features × price), force trade-off choices, estimate <b>part-worth utility</b> per feature. <span class="m">WTP for attribute = utility gain over the without-feature level ÷ size of the price coefficient</span></td><td data-th="Use it to">Decide tier-movers vs table stakes; simulate share/revenue under a proposed line-up</td></tr>
+                <tr><th>MaxDiff (best–worst)</th><td data-th="What it does">Cheaper, no price; ranks features by relative importance</td><td data-th="Use it to"><b>Triage</b> the feature list when you only need "what do they value most?"</td></tr>
               </tbody>
             </table>
           </div>
@@ -597,34 +685,35 @@
         <!-- §6 Tiers -->
         <article class="pp-block" id="tiers">
           <p class="pp-block__src">Ramanujam · Campbell (value metric)</p>
-          <h3 class="pp-block__name">6 · Tier architecture — Good / Better / Best</h3>
-          <p>Inter-tier ratio <b>~1 : 2.5–3 : 5</b> (directional). With Better = $199 → Good ≈ $79 (the "1"), Best ≈ $399 ($79 × 5 ≈ $395, rounded up to a charm/anchor point).</p>
-          <div class="pp-ladder" style="margin:8px 0 14px;">
+          <h3 class="pp-block__name">Tier architecture — Good / Better / Best</h3>
+          <p>The price you tested and can defend, $199, is <b>Better</b>. The other two follow from a rough price ratio of <b>~1 : 2.5–3 : 5</b>: Good ≈ $79 (Better ÷ 2.5), Best ≈ $399 (Good × 5 ≈ $395, rounded up to a charm/anchor point).</p>
+          <div class="pp-ladder" style="margin:26px 0 18px;">
+            <div class="pp-tier pp-tier--best">
+              <span class="pp-tier__name">Best · listed first</span>
+              <span class="pp-tier__price">$399<span>/mo</span></span>
+              <span class="pp-tier__ratio">~5× Good</span>
+              <p class="pp-tier__note">The anchor: next to it, Better looks reasonable.</p>
+            </div>
+            <div class="pp-tier pp-tier--better">
+              <span class="pp-tier__pop">Recommended</span>
+              <span class="pp-tier__name">Better · the default</span>
+              <span class="pp-tier__price">$199<span>/mo</span></span>
+              <span class="pp-tier__ratio">~2.5–3× Good</span>
+              <p class="pp-tier__note">The price you tested, and the one you mark.</p>
+            </div>
             <div class="pp-tier pp-tier--good">
               <span class="pp-tier__name">Good</span>
               <span class="pp-tier__price">$79<span>/mo</span></span>
-              <span class="pp-tier__ratio">the "1"</span>
-              <p class="pp-tier__note">Entry — charm-priced for self-serve.</p>
-            </div>
-            <div class="pp-tier pp-tier--better">
-              <span class="pp-tier__pop">Most popular</span>
-              <span class="pp-tier__name">Better</span>
-              <span class="pp-tier__price">$199<span>/mo</span></span>
-              <span class="pp-tier__ratio">~2.5–3×</span>
-              <p class="pp-tier__note">Center-stage default — the defended list price.</p>
-            </div>
-            <div class="pp-tier pp-tier--best">
-              <span class="pp-tier__name">Best</span>
-              <span class="pp-tier__price">$399<span>/mo</span></span>
-              <span class="pp-tier__ratio">~5×</span>
-              <p class="pp-tier__note">Anchors the page — list first / most-prominent.</p>
+              <span class="pp-tier__ratio">the “1”</span>
+              <p class="pp-tier__note">Entry: charm-priced for self-serve.</p>
             </div>
           </div>
-          <p>Want a higher Best ($499–$599)? Fine — but that's <b>stretching above 5×</b> as a deliberate price anchor, so call it that; don't present it as a clean 5× derivation, because it isn't.</p>
+          <p class="pp-why"><b>Why are $79 and $399 outside the $120–$320 band?</b> The band was measured for the whole product at one price. Good and Best are different bundles, so each needs its own check.</p>
+          <p>Want a higher Best ($499–$599)? Fine, but that is <b>stretching above 5×</b> as a deliberate price anchor. Call it that: it is not a clean 5× derivation.</p>
           <ul style="margin:0 0 12px; padding-left:20px; font-size:14px; line-height:1.6; color:var(--ink-600);">
-            <li><b>Anchoring</b> — list Best first / most-prominent so it sets the reference and makes Better look reasonable.</li>
-            <li><b>Center-stage</b> — make Better the highlighted "most popular"; most buyers pick the middle when one is framed as default.</li>
-            <li><b>Decoy (asymmetric dominance)</b> — a tier clearly dominated by Better pushes choice toward it; use sparingly, never deceptively.</li>
+            <li><b>Anchoring</b> — list Best first, so that it sets the reference.</li>
+            <li><b>Center-stage</b> — then mark Better as “recommended” (“most popular” only if your sales show it); most buyers pick the middle when one is framed as default.</li>
+            <li><b>Decoy (asymmetric dominance)</b> — a tier clearly dominated by Better is said to push choice toward it. Do not count on it: 11 reliable effects in 91 attempts (Yang &amp; Lynn, 2014), about a 1% shift in 3.6 million UK wine purchases (2025). Test the page without it; use sparingly, never deceptively.</li>
           </ul>
           <div class="pp-formula" style="border-left-color:var(--disc-calibration);">Round vs charm: <b>charm</b> ($199, $49) signals <b>value / deal</b> — self-serve, monthly, B2C. <b>Round</b> ($200, $2,000, $50k) signals <b>quality / trust / premium</b> — B2B annual, sales-led. Match the signal to the buyer.</div>
           <p>Each tier needs a <b>value metric</b> (Campbell) — the unit that scales with delivered value (seats, events, GB, resolved tasks). The bill should grow as the customer succeeds.</p>
@@ -632,19 +721,19 @@
 
         <!-- §7 Fences -->
         <article class="pp-block" id="fences">
-          <h3 class="pp-block__name">7 · Price fences — let segments self-sort without arbitrage</h3>
-          <p>A fence is a rule that keeps a low-WTP buyer from taking the high-WTP price. Three families:</p>
+          <h3 class="pp-block__name">Price fences — let segments self-sort without arbitrage</h3>
+          <p>A fence is a rule that keeps a high-WTP buyer from taking the price meant for low-WTP buyers. Three families:</p>
           <div class="pp-tablewrap">
-            <table class="pp-table">
+            <table class="pp-table ps-stacktable">
               <thead><tr><th>Fence</th><th>Mechanism</th><th>Examples</th><th>Watch-out</th></tr></thead>
               <tbody>
-                <tr><th>Feature / product</th><td>capability gating</td><td>advanced analytics, SSO/SAML, API limits, SLA, audit logs</td><td>gate SSO behind premium <b>only when moving up-market</b>; put it in the base tier for government or security-led buyers (CISA disagrees with gating)</td></tr>
-                <tr><th>Usage / metric</th><td>quantity of the value metric</td><td>seats, events, rows, storage, calls, environments</td><td>the metric must be one the buyer equates with "more value," and hard to game / under-report</td></tr>
-                <tr><th>Segment / identity</th><td>who or how they buy</td><td>student / nonprofit / region / PPP, channel, annual vs monthly, volume</td><td>needs verification + must be defensible; geographic fences invite grey-market arbitrage</td></tr>
+                <tr><th>Feature / product</th><td data-th="Mechanism">capability gating</td><td data-th="Examples">advanced analytics, SSO/SAML, API limits, SLA, audit logs</td><td data-th="Watch-out">gate SSO behind premium <b>only when moving up-market</b>; put it in the base tier for government or security-led buyers (CISA disagrees with gating)</td></tr>
+                <tr><th>Usage / metric</th><td data-th="Mechanism">quantity of the value metric</td><td data-th="Examples">seats, events, rows, storage, calls, environments</td><td data-th="Watch-out">the metric must be one the buyer equates with "more value," and hard to game / under-report</td></tr>
+                <tr><th>Segment / identity</th><td data-th="Mechanism">who or how they buy</td><td data-th="Examples">student / nonprofit / region / PPP, channel, annual vs monthly, volume</td><td data-th="Watch-out">needs verification + must be defensible; geographic fences invite grey-market arbitrage</td></tr>
               </tbody>
             </table>
           </div>
-          <p style="margin-top:12px;"><b>Rule:</b> a fence is legitimate only if the lower-WTP segment <b>can't easily jump it</b> and the gating tracks real value — not artificial crippling.</p>
+          <p style="margin-top:12px;"><b>Rule:</b> a fence holds only if the higher-WTP segment <b>can't easily jump it</b>, and it is legitimate only if the gating tracks real value — not artificial crippling.</p>
         </article>
 
       </div>
@@ -655,9 +744,9 @@
   <section class="ps-band ps-band--dark" id="aipricing" data-screen-label="AI pricing">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Step 8 · outcome &amp; AI pricing</p>
+        <p class="ps-eyebrow" data-reveal>Special case · outcome &amp; AI pricing</p>
         <h2 class="ps-h2" data-reveal>Cost-per-task envelope + the margin-inversion trap.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Seats erode where agents do the work, not wherever AI appears.</p>
+        <p class="ps-lead ps-measure" data-reveal>No AI in your product? Go on to <a href="#confirm" style="color:var(--accent-on-dark);">step 5</a>. With AI, each task costs you money, so a price can turn into a loss. Seats (a price per user) erode where agents do the work, not wherever AI appears.</p>
       </div>
 
       <dl class="ps-rows pp-meter" data-reveal>
@@ -772,7 +861,7 @@
 
       <div class="pp-blocks" data-stagger style="margin-bottom:34px;">
         <article class="pp-block" id="cohort">
-          <h3 class="pp-block__name">9 · Cannibalization / cohort-migration model</h3>
+          <h3 class="pp-block__name">Cannibalization / cohort-migration model</h3>
           <p>A new tier that just relocates revenue you already had is a loss dressed as a win. Decompose monthly, counting each buyer once (net-new = no purchase otherwise):</p>
           <div class="pp-formula"><span class="var">Net-new revenue</span> = (net-new customers × tier price) + (upsell × Δprice) − (existing customers downgrading × Δprice) − (new buyers diverted from a higher tier × Δprice) − churn delta</div>
           <p><b>Cohort split:</b> tag every buyer of the new tier as</p>
@@ -792,10 +881,12 @@
             <div><dt>With material COGS</dt><dd>run the formula on <b>contribution (price − cost to serve)</b>, and then include lateral moves: same price, but a different cost to serve can turn the total negative.</dd></div>
           </dl>
           <p style="padding-left:16px;border-left:2px solid var(--fix);"><b>Decision rule:</b> ship / keep the tier only if the <b>net-new line above is positive</b> (expansion − migration − churn delta, on contribution margin where COGS is material) AND the guardrails below hold; otherwise re-test.</p>
-          <details class="pp-more">
-            <summary>Post-launch instrumentation</summary>
-            <p style="margin-top:6px;">NRR, tier mix / attach rate, win rate by tier, and a <b>sales-cycle-length guardrail</b> — a new tier that adds a decision and slows deals can be net-negative even if mix looks good. Re-test pricing ≥ quarterly and on every packaging or model-cost change.</p>
-          </details>
+          <p class="pp-cap" style="margin-top:22px;">The guardrails, after launch</p>
+          <dl class="ps-rows">
+            <div><dt>Sales-cycle length</dt><dd><b>must not get longer</b>: a new tier that adds a decision and slows deals can be net-negative even if mix looks good.</dd></div>
+            <div><dt>Watch too</dt><dd>NRR, tier mix / attach rate, win rate by tier.</dd></div>
+            <div><dt>Re-test the price</dt><dd>on new buyers ≥ quarterly and on every packaging or model-cost change. Raise prices for existing subscribers less often (App Store, Dec 2026: a large rise, a second rise within 12 months, or a rise in some regions needs subscriber consent).</dd></div>
+          </dl>
         </article>
       </div>
 
@@ -806,8 +897,8 @@
       <ol class="pp-check" data-stagger>
         <li><span class="pp-check__n">1</span><p class="pp-check__t">Which method am I trusting, and what does the <b>other</b> say? Name the disagreement — PSM band vs G-G point vs EVC ceiling.</p></li>
         <li><span class="pp-check__n">2</span><p class="pp-check__t">Is my survey segment the <b>real buyer</b>, or a convenience sample?</p></li>
-        <li><span class="pp-check__n">3</span><p class="pp-check__t">Are my benchmark ratios <b>outlier-winner survivorship</b>?</p></li>
-        <li><span class="pp-check__n">4</span><p class="pp-check__t">Is "outcome pricing is inevitable" a <b>recency artifact</b> of cheap capital / current model prices?</p></li>
+        <li><span class="pp-check__n">3</span><p class="pp-check__t">Do my benchmark ratios come only from <b>outlier winners</b> (survivorship)?</p></li>
+        <li><span class="pp-check__n">4</span><p class="pp-check__t">Is "outcome pricing is inevitable" a lasting trend, or a <b>recency artifact</b>: true only with cheap capital / current model prices?</p></li>
         <li><span class="pp-check__n">5</span><p class="pp-check__t"><b>Contrarian:</b> would a single simple price out-convert this whole architecture by removing choice friction? <b>Name a concrete failure mode to watch.</b></p></li>
       </ol>
     </div>
@@ -821,6 +912,12 @@
         <h2 class="ps-h2" data-reveal>Where this connects.</h2>
       </div>
       <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../topics/price-changes/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Price rises, discounts and billing</p>
+          <p class="ps-rel__desc">How many customers can a rise lose?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
         <a class="ps-rel" href="../../guide/pricing/index.html">
           <span class="ps-rel__kick">Field Guide · base</span>
           <p class="ps-rel__name">Pricing — the base layer</p>
@@ -846,7 +943,7 @@
 </main>
 
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

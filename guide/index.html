@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Field Guide — product-skill</title>
-<meta name="description" content="The product-skill field guide: one page per discipline, diagram-first, built faithfully from SKILL.md v4.3.">
+<meta name="description" content="The product-skill field guide: fourteen pages, one for each part of product work, each with one picture, built from SKILL.md v5.0.">
 <meta name="theme-color" content="#16130e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/glossary.css">
+<style>
+  /* page-local: group headings that can be found when you scan */
+  .gd-group { font-size: clamp(25px, 2.7vw, 32px); margin: 0 0 6px; }
+  .ps-related + .gd-group { margin-top: 64px; }
+  .gd-group + .ps-rel__desc { font-size: 16px; max-width: 68ch; }
+  /* one start, then the map of all pages */
+  .gd-start { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; margin: 26px 0 0; }
+  .gd-start a { font-size: 15.5px; color: var(--accent-on-dark); }
+  .gd-start a.gd-btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+  .gd-start a.gd-btn:hover { background: #6d2ee0; }
+  .gd-map { margin-top: clamp(34px, 4vw, 50px); }
+  .gd-map__t { margin: 0 0 14px; font-size: 14.5px; color: var(--on-dark-70); }
+  .gd-route { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gd-box { position: relative; padding: 16px 18px 14px; border: 1px solid rgba(167,139,250,.5); border-radius: 8px; background: rgba(124,58,237,.14); }
+  .gd-route .gd-box:not(:last-child)::after { content: ""; position: absolute; right: -19px; top: 50%; margin-top: -7px; border: 7px solid transparent; border-left: 10px solid var(--accent-on-dark); border-right: 0; }
+  .gd-box h2 { margin: 0 0 8px; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.2; }
+  .gd-box h2 a { color: var(--on-dark); text-decoration: none; }
+  .gd-box ul { list-style: none; margin: 0; padding: 0; }
+  .gd-box li a { display: block; padding: 5px 0; font-size: 14.5px; line-height: 1.35; color: var(--accent-on-dark); text-decoration: none; }
+  .gd-box a:hover { text-decoration: underline; }
+  .gd-loop { position: relative; margin: 0 12% 22px; height: 42px; border: solid var(--accent-on-dark); border-width: 0 2px 2px; border-radius: 0 0 10px 10px; padding-top: 12px; text-align: center; font-size: 14px; line-height: 1.3; color: var(--on-dark-70); }
+  .gd-loop::before { content: ""; position: absolute; left: -8px; top: -2px; border: 7px solid transparent; border-bottom: 10px solid var(--accent-on-dark); border-top: 0; }
+  .gd-box--base { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: baseline; border-style: dashed; border-color: rgba(240,235,224,.3); background: none; }
+  .gd-box--base h2 { margin: 0; }
+  .gd-box--base ul { display: flex; flex-wrap: wrap; gap: 0 26px; }
+  @media (max-width: 900px) { .gd-route { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .gd-route .gd-box::after { display: none; } .gd-loop { margin: 12px 0 14px; height: auto; border: 0; padding: 0; text-align: left; } .gd-loop::before { display: none; } }
+  @media (max-width: 560px) { .gd-box { padding: 13px 13px 9px; } .gd-box h2 { font-size: 18px; } .gd-box--base ul { display: block; } .gd-start a.gd-btn { width: 100%; justify-content: space-between; } }
+  .gd-group[id] { scroll-margin-top: 84px; }
+</style>
 </head>
 <body>
 
@@ -23,11 +52,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="../start/index.html">Start</a>
       <a class="ps-door" href="../guide/index.html" aria-current="page">Field Guide</a>
+      <a class="ps-door" href="../topics/index.html">Topics</a>
       <a class="ps-door" href="../pro/index.html">PRO</a>
       <a class="ps-door" href="../templates/index.html">Templates</a>
       <a class="ps-door" href="../tools/index.html">Tools</a>
       <a class="ps-door" href="../reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -36,119 +66,136 @@
   <section class="ps-band ps-band--dark ps-band--tight">
     <div class="ps-inner">
       <p class="ps-eyebrow">Field Guide</p>
-      <h1 class="ps-hero__oneliner">One page per discipline — diagram first, prose second.</h1>
-      <p class="ps-hero__sub">Fourteen discipline pages carrying the full base file, plus five fill-in templates. Every page: a one-liner, a signature diagram, the three moves that matter, and the calibration traps.</p>
+      <h1 class="ps-hero__oneliner">One page for each part of product work.</h1>
+      <p class="ps-hero__sub">Fourteen pages. Each gives you one picture, the three points that matter, and the traps to avoid. It is the content of the skill file, written for people.</p>
+      <p class="gd-start"><a class="gd-btn" href="../index.html#first-five">New to product work? Start with five topics <span aria-hidden="true">→</span></a><a href="../topics/index.html">A problem on your desk? Find it on the topics map</a></p>
+      <nav class="gd-map" aria-label="Map of the fourteen pages">
+        <p class="gd-map__t">The fourteen pages and how they connect:</p>
+        <ol class="gd-route" role="list">
+          <li class="gd-box"><h2><a href="#decide">Decide &amp; discover</a></h2><ul><li><a href="strategy/index.html">Strategy</a></li><li><a href="discovery/index.html">Discovery</a></li><li><a href="prioritization/index.html">Prioritization</a></li></ul></li>
+          <li class="gd-box"><h2><a href="#measure">Measure &amp; ship AI</a></h2><ul><li><a href="metrics/index.html">Metrics</a></li><li><a href="ai-native/index.html">AI features</a></li><li><a href="growth/index.html">Growth</a></li></ul></li>
+          <li class="gd-box"><h2><a href="#market">Take it to market</a></h2><ul><li><a href="gtm/index.html">Go-to-market</a></li><li><a href="pricing/index.html">Pricing</a></li></ul></li>
+          <li class="gd-box"><h2><a href="#org">Run the org</a></h2><ul><li><a href="org/index.html">Teams &amp; roadmaps</a></li><li><a href="execution/index.html">Execution &amp; lifecycle</a></li><li><a href="career/index.html">Career</a></li></ul></li>
+        </ol>
+        <p class="gd-loop">then again: what you learn feeds the next decision</p>
+          <div class="gd-box gd-box--base"><h2><a href="#answers">How the AI answers</a></h2><ul><li><a href="operating-system/index.html">How the skill thinks</a></li><li><a href="calibration/index.html">Your industry</a></li><li><a href="heuristics/index.html">Rules &amp; common mistakes</a></li></ul></div>
+      </nav>
     </div>
   </section>
 
   <section class="ps-band ps-band--cream">
     <div class="ps-inner">
-      <p class="ps-eyebrow">How the skill thinks</p>
-      <div class="ps-related" style="margin-bottom:44px;">
-        <a class="ps-rel" href="operating-system/index.html">
-          <span class="ps-rel__kick">Operating system</span>
-          <p class="ps-rel__name">How the skill thinks</p>
-          <p class="ps-rel__desc">The 5-step loop, the roster, the principles, and the two dials: confidence and altitude.</p>
-          <span class="ps-rel__arrow">Read &rarr;</span>
-        </a>
-        <a class="ps-rel" href="calibration/index.html">
-          <span class="ps-rel__kick">Calibration</span>
-          <p class="ps-rel__name">Industry calibration &amp; base rates</p>
-          <p class="ps-rel__desc">Eight sectors, eight sets of defaults, and the regulatory gates each carries.</p>
-          <span class="ps-rel__arrow">Read &rarr;</span>
-        </a>
-        <a class="ps-rel" href="heuristics/index.html">
-          <span class="ps-rel__kick">Decision-making</span>
-          <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
-          <p class="ps-rel__desc">Name-invocable rules and the 13 tell-and-fix anti-patterns.</p>
-          <span class="ps-rel__arrow">Read &rarr;</span>
-        </a>
-      </div>
-
-      <p class="ps-eyebrow">Decide &amp; discover</p>
+      <h2 class="ps-h2 gd-group" id="decide">Decide &amp; discover</h2>
+      <p class="ps-rel__desc" style="margin-bottom:18px;">Use these to choose which customer problem to solve and what to build first, and to write it down.</p>
       <div class="ps-related" style="margin-bottom:44px;">
         <a class="ps-rel" href="strategy/index.html">
           <span class="ps-rel__kick">Strategy</span>
-          <p class="ps-rel__name">Strategy — the sequence of bets</p>
-          <p class="ps-rel__desc">Strategy Blocks, Playing-to-Win, market entry, platforms, and what the canon gets wrong.</p>
+          <p class="ps-rel__name">Strategy: a sequence of bets</p>
+          <p class="ps-rel__desc">Choose the few bets worth making, and say why you can win.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="discovery/index.html">
           <span class="ps-rel__kick">Discovery</span>
           <p class="ps-rel__name">Continuous discovery</p>
-          <p class="ps-rel__desc">OST, story-based interviewing, assumption tests, JTBD and the Four Forces.</p>
+          <p class="ps-rel__desc">Learn every week what customers need, from interviews and small tests.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="prioritization/index.html">
           <span class="ps-rel__kick">Prioritization</span>
           <p class="ps-rel__name">Pick the method, don't run them all</p>
-          <p class="ps-rel__desc">Eight methods, their calibration traps, and the portfolio layer above scoring.</p>
+          <p class="ps-rel__desc">Eight methods to decide what comes first, and how each one can mislead you.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../templates/index.html">
+          <span class="ps-rel__kick">Templates</span>
+          <p class="ps-rel__name">Five documents to fill in</p>
+          <p class="ps-rel__desc">Product requirements (PRD), the same for AI coding tools, strategy, goals (OKR) and business plan. Copy the text and fill it in.</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
         </a>
       </div>
 
-      <p class="ps-eyebrow">Measure &amp; ship AI</p>
+      <h2 class="ps-h2 gd-group" id="measure">Measure &amp; ship AI</h2>
+      <p class="ps-rel__desc" style="margin-bottom:18px;">Use these to check that the product helps people, that AI answers are good enough, and that usage grows.</p>
       <div class="ps-related" style="margin-bottom:44px;">
         <a class="ps-rel" href="metrics/index.html">
           <span class="ps-rel__kick">Measurement</span>
-          <p class="ps-rel__name">Metrics — North Star to unit economics</p>
-          <p class="ps-rel__desc">North Star, AARRR, HEART, benchmark bands, value-driver trees, the AI three-tier stack.</p>
+          <p class="ps-rel__name">Metrics, from North Star to unit economics</p>
+          <p class="ps-rel__desc">Choose the one number that shows real value, and the few numbers that explain it.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="ai-native/index.html">
           <span class="ps-rel__kick">AI-native</span>
-          <p class="ps-rel__name">AI-Native PM — evals as QA</p>
-          <p class="ps-rel__desc">Error analysis, golden sets, LLM judges, MVQ bars, and the generative-vs-agentic fork.</p>
+          <p class="ps-rel__name">AI features: test the answers</p>
+          <p class="ps-rel__desc">Check that the answers of your AI feature are good enough to ship.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="growth/index.html">
           <span class="ps-rel__kick">Growth</span>
-          <p class="ps-rel__name">Growth, PLG &amp; experimentation</p>
-          <p class="ps-rel__desc">Loops over funnels, PQA over PQL, and the rigor that keeps experiments honest.</p>
+          <p class="ps-rel__name">Growth &amp; experiments</p>
+          <p class="ps-rel__desc">Choose how your product grows, and check that a change really worked.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
       </div>
 
-      <p class="ps-eyebrow">Take it to market</p>
+      <h2 class="ps-h2 gd-group" id="market">Take it to market</h2>
+      <p class="ps-rel__desc" style="margin-bottom:18px;">Use these to say who the product is for, set its price and launch it.</p>
       <div class="ps-related" style="margin-bottom:44px;">
         <a class="ps-rel" href="gtm/index.html">
           <span class="ps-rel__kick">Go-to-market</span>
-          <p class="ps-rel__name">GTM — positioning, launch &amp; enterprise</p>
-          <p class="ps-rel__desc">Dunford's five components, launch as risk reduction, and the sales interface.</p>
+          <p class="ps-rel__name">Positioning, launch &amp; enterprise</p>
+          <p class="ps-rel__desc">Say what the product is and for whom, launch with less risk, and work well with sales.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="pricing/index.html">
           <span class="ps-rel__kick">Monetization</span>
           <p class="ps-rel__name">Pricing &amp; monetization</p>
-          <p class="ps-rel__desc">Price before product, EVC, tiers, and the four ways monetization fails.</p>
+          <p class="ps-rel__desc">Agree on the price before you build, set the tiers, and avoid four ways to fail.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
-        </a>
-        <a class="ps-rel" href="../templates/index.html">
-          <span class="ps-rel__kick">Templates</span>
-          <p class="ps-rel__name">Five fill-in skeletons</p>
-          <p class="ps-rel__desc">PRD, AI-codegen PRD, strategy doc, OKR, business plan — copy as Markdown.</p>
-          <span class="ps-rel__arrow">Open &rarr;</span>
         </a>
       </div>
 
-      <p class="ps-eyebrow">Run the org</p>
+      <h2 class="ps-h2 gd-group" id="org">Run the org</h2>
+      <p class="ps-rel__desc" style="margin-bottom:18px;">Use these to set up teams, keep delivery moving, retire old products and grow your own career.</p>
       <div class="ps-related">
         <a class="ps-rel" href="org/index.html">
           <span class="ps-rel__kick">Org</span>
-          <p class="ps-rel__name">Org, ProdOps &amp; roadmaps</p>
-          <p class="ps-rel__desc">Operating model, team topologies, anti-cascade OKRs, layered roadmapping.</p>
+          <p class="ps-rel__name">Teams, goals &amp; roadmaps</p>
+          <p class="ps-rel__desc">Set up teams, goals and roadmaps, so that teams own problems and not feature lists.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="execution/index.html">
           <span class="ps-rel__kick">Execution</span>
           <p class="ps-rel__name">Execution, lifecycle &amp; sunsetting</p>
-          <p class="ps-rel__desc">Dual-track cadence, PLC, and how to kill a product without killing trust.</p>
+          <p class="ps-rel__desc">Learn while you build, manage each stage, and end a product without losing trust.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="career/index.html">
           <span class="ps-rel__kick">Career</span>
           <p class="ps-rel__name">Career — the matrix and the loop</p>
-          <p class="ps-rel__desc">The 8×5 skills matrix, the Magic Loop, and the super-IC bet.</p>
+          <p class="ps-rel__desc">See where you stand in eight skill areas across five levels, and what to ask your manager next.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+      </div>
+
+      <h2 class="ps-h2 gd-group" id="answers">How the AI answers</h2>
+      <p class="ps-rel__desc" style="margin-bottom:18px;">Use these to check an AI answer, to fit it to your industry, and to spot a common mistake.</p>
+      <div class="ps-related">
+        <a class="ps-rel" href="operating-system/index.html">
+          <span class="ps-rel__kick">Operating system</span>
+          <p class="ps-rel__name">How the skill thinks</p>
+          <p class="ps-rel__desc">You ask, the AI follows the same steps every time, and you check the answer.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="calibration/index.html">
+          <span class="ps-rel__kick">Calibration</span>
+          <p class="ps-rel__name">Industry calibration &amp; base rates</p>
+          <p class="ps-rel__desc">How the advice changes in eight sectors, and the regulatory checks each one carries.</p>
+          <span class="ps-rel__arrow">Read &rarr;</span>
+        </a>
+        <a class="ps-rel" href="heuristics/index.html">
+          <span class="ps-rel__kick">Decision-making</span>
+          <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
+          <p class="ps-rel__desc">Short rules for decisions, and 13 common mistakes: how to spot and fix each one.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
       </div>
@@ -157,7 +204,7 @@
 </main>
 
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../assets/site.js"></script>

@@ -302,10 +302,28 @@
             : "Loading search…"));
         return;
       }
+      // Search word by word, so "how do I say no" finds an entry that holds the
+      // words in another order. A word in the name counts more than one in the text.
       var term = (qStr || "").trim().toLowerCase();
-      var hits = index.filter(function (e) {
-        return !term || (e.name + "\n" + e.oneliner + "\n" + e.tags).toLowerCase().indexOf(term) > -1;
-      }).slice(0, 12);
+      var STOP = " a an the of to in on for and or is are be do does did i my me we our you your it this that how what when why who which with can should ";
+      var all = term.split(/[^a-z0-9%&+.\-\u00c0-\uffff]+/).filter(Boolean);
+      var words = all.filter(function (w) { return STOP.indexOf(" " + w + " ") < 0; });
+      if (!words.length) words = all;
+      var scored = index.map(function (e, i) {
+        var name = e.name.toLowerCase(), rest = (e.oneliner + "\n" + e.tags).toLowerCase();
+        var found = 0, score = 0;
+        words.forEach(function (w) {
+          var inName = name.indexOf(w) > -1;
+          if (inName || rest.indexOf(w) > -1) { found += 1; score += inName ? 3 : 1; }
+        });
+        if (term && name.indexOf(term) > -1) score += 10;
+        return { e: e, i: i, found: found, score: score };
+      });
+      var full = scored.filter(function (s) { return s.found === words.length; });
+      // No entry holds every word: show the ones that hold most of them.
+      var pool = full.length ? full : scored.filter(function (s) { return s.found >= Math.max(1, Math.ceil(words.length / 2)); });
+      var hits = pool.sort(function (a, b) { return b.score - a.score || a.i - b.i; })
+        .slice(0, 12).map(function (s) { return s.e; });
 
       // Build result nodes with DOM APIs + textContent (never an HTML string),
       // so index text can't inject markup.
@@ -372,8 +390,12 @@
   function initWideTables() {
     var seen = {};
     var boxes = Array.prototype.slice.call(
-      document.querySelectorAll('[class$="tablewrap"], .pp-triwrap, .pg-career-matrix__wrap')
-    ).map(function (box) {
+      document.querySelectorAll('[class$="tablewrap"], .pp-triwrap, .pg-career-matrix__wrap, .tl-scroll, .ps-widechart')
+    ).filter(function (box) {
+      if (box.hasAttribute("data-wide")) return false; // seen in the first run
+      box.setAttribute("data-wide", "");
+      return true;
+    }).map(function (box) {
       var what = box.querySelector("table") ? "table" : "chart";
       var hint = document.createElement("div");
       hint.className = "ps-swipe";
@@ -423,6 +445,7 @@
     initReveal(0);
     initSearch();
     initWideTables();
+    window.addEventListener("load", initWideTables); // calculators mount later
   }
 
   if (document.readyState === "loading") {

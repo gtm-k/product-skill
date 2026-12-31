@@ -6,7 +6,7 @@
 
   var BOOK = { alt: 1200, diff: 900, sw: 250 };
   var FIELDS = [
-    { f: "alt", label: "Next-best alternative ($)" },
+    { f: "alt", label: "Price of the next-best alternative ($)" },
     { f: "diff", label: "Value of your differentiation ($)" },
     { f: "sw", label: "Switching cost ($)" }
   ];
@@ -45,19 +45,26 @@
     }
     if (capLow > capHigh) {
       return {
-        evc: evc, capLow: null, capHigh: null, good: null, better: null, best: null,
+        evc: evc, capLow: null, capHigh: null, good: null, better: null, best: null, over: {},
         evcF: fmt(evc), capBand: low > high ? "none · the premium starts above EVC" : "none · the band is narrower than one cent",
         goodF: "—", betterF: "—", bestF: "—"
       };
     }
     var show = unit === 1 ? fmt : fmtCents;
-    var good = capLow;
-    var better = Math.round(clean(good * 2.75 * unit)) / unit;
-    var best = Math.round(clean(good * 5 * unit)) / unit;
+    // Better is the price to test: the low end of the band. Good and Best follow
+    // from it (Good : Better : Best = 1 : 2.75 : 5). Use cents for the tiers when
+    // a whole-dollar Good would be $0.
+    var better = capLow, tu = unit;
+    if (better > 0 && Math.round(clean(better / 2.75)) < 1) tu = 100;
+    var good = Math.round(clean(better / 2.75 * tu)) / tu;
+    if (better > 0) good = Math.max(good, 1 / tu);
+    var best = Math.round(clean(good * 5 * tu)) / tu;
+    var showT = tu === 1 ? fmt : fmtCents;
     return {
       evc: evc, capLow: capLow, capHigh: capHigh, good: good, better: better, best: best,
+      over: { good: good > evc, better: better > evc, best: best > evc },
       evcF: fmt(evc), capBand: show(capLow) + " – " + show(capHigh),
-      goodF: show(good), betterF: show(better), bestF: show(best)
+      goodF: showT(good), betterF: show(better), bestF: showT(best)
     };
   }
 
@@ -77,8 +84,10 @@
     head.appendChild(el("h3", "tl-panel__title", "Pricing & EVC"));
     head.appendChild(el("span", "tl-panel__formula", "alt + diff − switch"));
     container.appendChild(head);
-    container.appendChild(el("p", "tl-panel__note",
-      "Test a premium of ~10–25% of your differentiation value over the alternative; capped at EVC. Tiers at ~1 : 2.5–3 : 5 (2.75 used here); a higher tier needs its own EVC check."));
+    var note = el("p", "tl-panel__note",
+      "The price to test is your Better tier: the alternative plus ~10–25% of your differentiation value, never above the ceiling. Good and Best follow at ~1 : 2.5–3 : 5 (2.75 used here).");
+    note.appendChild(el("span", "tl-illus", "illustrative example"));
+    container.appendChild(note);
 
     var fieldsWrap = el("div", "tl-evc-fields");
     FIELDS.forEach(function (spec) {
@@ -117,24 +126,27 @@
     var tiers = el("div", "tl-tiers");
     var tierNodes = {};
     [["GOOD", "good"], ["BETTER", "better"], ["BEST", "best"]].forEach(function (t) {
-      var tier = el("div", "tl-tier" + (t[1] === "best" ? " tl-tier--best" : ""));
+      var tier = el("div", "tl-tier" + (t[1] === "better" ? " tl-tier--test" : ""));
       tier.appendChild(el("div", "tl-tier__cap", t[0]));
       var v = el("div", "tl-tier__v");
       tier.appendChild(v);
+      var note = el("div", "tl-tier__note");
+      tier.appendChild(note);
       tiers.appendChild(tier);
-      tierNodes[t[1]] = v;
+      tierNodes[t[1]] = { v: v, note: note };
     });
+    tiers.setAttribute("aria-live", "polite");
     container.appendChild(tiers);
 
     var trap = el("p", "tl-trap");
     var b = el("b", null, "Calibration trap: ");
     trap.appendChild(b);
     trap.appendChild(document.createTextNode(
-      "the ~10–25% is a share of your differentiation value, not of total EVC — a starting range; WTP decides. " +
-      "Never bundle a Leader with a Killer."));
+      "the ~10–25% is a share of your differentiation value, not of total EVC — a starting range; willingness to pay decides. " +
+      "Never bundle a Leader (a feature you charge for) with a Killer (one that lowers willingness to pay)."));
     container.appendChild(trap);
 
-    var preset = el("button", "tl-preset", "Try the book's numbers");
+    var preset = el("button", "tl-preset", "Reset to the example");
     preset.type = "button";
     preset.addEventListener("click", function () {
       state.alt = BOOK.alt; state.diff = BOOK.diff; state.sw = BOOK.sw;
@@ -148,9 +160,11 @@
       var r = compute(state);
       evcV.textContent = r.evcF;
       bandV.textContent = r.capBand;
-      tierNodes.good.textContent = r.goodF;
-      tierNodes.better.textContent = r.betterF;
-      tierNodes.best.textContent = r.bestF;
+      ["good", "better", "best"].forEach(function (t) {
+        tierNodes[t].v.textContent = r[t + "F"];
+        tierNodes[t].note.textContent = r.over[t] ? "above the ceiling: needs its own EVC check"
+          : t === "better" && r.better !== null ? "the price to test" : "";
+      });
     }
     render();
   }

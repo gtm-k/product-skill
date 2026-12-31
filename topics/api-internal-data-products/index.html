@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APIs, internal tools, data products — product-skill</title>
+<meta name="description" content="Your users are developers or other teams who build on your API (the way other programs use yours), your internal tools or your data. Can a small change ship today? This page helps you decide, win users over, and offer data they can rely on.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="APIs, internal tools, data products — product-skill">
+<meta property="og:description" content="Your users are developers or other teams who build on your API (the way other programs use yours), your internal tools or your data. Can a small change ship today? This page helps you decide, win users over, and offer data they can rely on.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#api-internal-data-products .ps-h1 { text-wrap: balance; max-width: 18ch; }
+/* svg inks */
+#api-internal-data-products .ap-fig svg, #api-internal-data-products .ap-pic svg { width: 100%; height: auto; overflow: visible; }
+#api-internal-data-products .ap-fig { max-width: 690px; }
+#api-internal-data-products .ap-fig .ap-s { display: none; }
+#api-internal-data-products .ap-fig.is-small { max-width: 340px; }
+@media (min-width: 760px) and (max-width: 1039px) { #api-internal-data-products .ap-fig.is-dc .ap-l { display: none; } #api-internal-data-products .ap-fig.is-dc .ap-s { display: block; max-width: 350px; } }
+@media (max-width: 680px) { #api-internal-data-products .ap-fig .ap-l { display: none; } #api-internal-data-products .ap-fig .ap-s { display: block; } }
+#api-internal-data-products svg text { font-family: var(--sans); font-size: 13px; fill: var(--ink-600); }
+@media (max-width: 360px) { #api-internal-data-products svg text { font-size: 14.5px; } }
+@media (min-width: 681px) and (max-width: 1180px) { #api-internal-data-products svg text { font-size: 14px; } }
+@media (min-width: 760px) and (max-width: 1039px) { #api-internal-data-products .ap-chk svg text { font-size: 18px; } }
+#api-internal-data-products svg .s { fill: var(--ink-800); font-weight: 600; }
+#api-internal-data-products svg .t { font-family: var(--serif); font-size: 18px; fill: var(--ink-800); }
+#api-internal-data-products svg .a { fill: var(--accent-deep); font-weight: 600; }
+#api-internal-data-products svg .b, #api-internal-data-products svg .tb { fill: var(--tell); }
+#api-internal-data-products svg .b { font-weight: 600; }
+#api-internal-data-products svg .q { fill: var(--ink-400); }
+#api-internal-data-products svg .f-a { fill: var(--accent); } #api-internal-data-products svg .f-b { fill: var(--tell); } #api-internal-data-products svg .f-d { fill: var(--ink-600); } #api-internal-data-products svg .f-q { fill: var(--ink-400); } #api-internal-data-products svg .f-t { fill: var(--sh-track); }
+#api-internal-data-products svg .f-p { fill: #cbbdeb; } #api-internal-data-products svg .f-p2 { fill: #cbbdeb; stroke: var(--accent-deep); stroke-width: 1.2; }
+#api-internal-data-products svg .post { fill: var(--ink-800); }
+#api-internal-data-products svg .box { fill: var(--paper); stroke: var(--ink-400); stroke-width: 1; }
+#api-internal-data-products svg .frame { fill: none; stroke: var(--ink-400); stroke-width: 1.2; }
+#api-internal-data-products svg .hot { fill: rgba(124,58,237,.08); stroke: var(--accent); stroke-width: 2; }
+#api-internal-data-products svg .tint { fill: rgba(124,58,237,.1); }
+#api-internal-data-products svg :is(.ln, .ln-a, .ln-b, .w, .tick, .ax, .dash, .dash-b, .hole) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#api-internal-data-products svg .ln { stroke: var(--ink-600); stroke-width: 2; } #api-internal-data-products svg .ln-a { stroke: var(--accent); stroke-width: 2.5; } #api-internal-data-products svg .ln-b { stroke: var(--tell); stroke-width: 2.5; }
+#api-internal-data-products svg .thick { stroke-width: 5; } #api-internal-data-products svg .big { stroke-width: 4; }
+#api-internal-data-products svg .w { stroke: #fff; stroke-width: 2.2; } #api-internal-data-products svg .tick { stroke: var(--accent-deep); stroke-width: 2.2; } #api-internal-data-products svg .hole { stroke: var(--cream-card); stroke-width: 2; }
+#api-internal-data-products svg .ax { stroke: var(--ink-400); stroke-width: 1; }
+#api-internal-data-products svg .dash { stroke: var(--ink-600); stroke-width: 1.6; stroke-dasharray: 5 5; } #api-internal-data-products svg .dash-b { stroke: var(--tell); stroke-width: 1.8; stroke-dasharray: 5 5; }
+#api-internal-data-products svg .ring { fill: var(--cream-card); stroke: var(--accent-deep); stroke-width: 2.4; } #api-internal-data-products svg .ring.q { stroke: var(--ink-400); }
+#api-internal-data-products svg .h-b { stroke: rgba(168,68,44,.24); stroke-width: 3; }
+/* what counts as breaking */
+#api-internal-data-products .ap-break { display: grid; gap: 6px 14px; align-items: center; margin: 2px 0 14px; font-size: 14.5px; line-height: 1.4; }
+#api-internal-data-products .ap-break ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+#api-internal-data-products .ap-break li { background: var(--paper); border: 1px solid var(--hair); border-left: 3px solid var(--tell); border-radius: 0 4px 4px 0; padding: 6px 11px; }
+@media (min-width: 860px) { #api-internal-data-products .ap-break { grid-template-columns: auto 1fr; } }
+/* version lanes; the numbers are the steps below */
+#api-internal-data-products .ap-lanes { position: relative; counter-reset: st; display: grid; gap: 16px; margin: 0; padding: 2px 13px 0; font-size: 13px; line-height: 1.3; color: var(--ink-600); }
+#api-internal-data-products .ap-lane { position: relative; height: 46px; }
+#api-internal-data-products .ap-lane__t { position: absolute; left: var(--l); top: 0; white-space: nowrap; }
+#api-internal-data-products .ap-lane__t.is-end { left: auto; right: 0; }
+#api-internal-data-products .ap-lane__b { position: absolute; left: var(--l); right: var(--r); top: 22px; height: 24px; border-radius: 0 4px 4px 0; background: #cbbdeb; }
+#api-internal-data-products .ap-lane.is-old .ap-lane__b { background: repeating-linear-gradient(135deg, rgba(26,23,18,.12) 0 2px, transparent 2px 8px), var(--cream-2); outline: 1px solid var(--ink-400); outline-offset: -1px; }
+#api-internal-data-products .ap-lane i:not([class]) { position: absolute; left: calc(var(--x) - 5px); top: 29px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink-800); }
+#api-internal-data-products .ap-lane .is-n { position: absolute; font-style: normal; left: calc(var(--x) - 13px); top: 21px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-deep); color: #fff; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; }
+#api-internal-data-products .ap-lane .is-n::before { counter-increment: st; content: counter(st); content: counter(st) / ""; }
+#api-internal-data-products .ap-lane .is-k { position: absolute; left: calc(var(--l) - 7px); top: 27px; width: 14px; height: 14px; border-radius: 2px; transform: rotate(45deg); background: var(--tell); border: 2px solid var(--cream-card); }
+#api-internal-data-products .ap-lkey { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; padding: 0; font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#api-internal-data-products .ap-lkey span { display: inline-flex; align-items: center; gap: 8px; }
+#api-internal-data-products .ap-lkey span::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ink-800); }
+#api-internal-data-products .ap-lkey .is-b::before { border-radius: 2px; transform: rotate(45deg); background: var(--tell); }
+#api-internal-data-products .ap-lkey .is-n::before { content: none; }
+#api-internal-data-products .ap-lkey .is-s::before { content: "1–4"; width: auto; height: 18px; border-radius: 9px; padding: 0 7px; background: var(--accent-deep); color: #fff; font-family: var(--mono); font-size: 11.5px; line-height: 18px; }
+#api-internal-data-products .ap-lead { font-weight: 600; color: var(--ink-800); }
+#api-internal-data-products .fw-card p.ap-lead { margin-bottom: 8px; }
+#api-internal-data-products .ap-steps { margin-top: 0; }
+@media (min-width: 681px) { #api-internal-data-products .ps-flow.ap-steps { grid-template-columns: repeat(4, 1fr); } }
+#api-internal-data-products .ap-steps > li { font-size: 15px; line-height: 1.45; color: var(--ink-800); }
+#api-internal-data-products .ps-flow.ap-steps > li::before { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-deep); color: #fff; font-size: 12.5px; margin-bottom: 7px; }
+@media (max-width: 680px) { #api-internal-data-products .ps-flow.ap-steps { gap: 8px; } #api-internal-data-products .ps-flow.ap-steps > li { display: grid; grid-template-columns: 24px 1fr; gap: 0 12px; align-items: center; border-top: 1px solid var(--hair); padding-top: 8px; } #api-internal-data-products .ps-flow.ap-steps > li::before { margin: 0; } }
+#api-internal-data-products .fw-card p.ap-big { font-family: var(--serif); font-size: 26px; line-height: 1.25; color: var(--ink-800); margin: 2px 0 14px; }
+#api-internal-data-products svg .dip { stroke-width: 3; }
+#api-internal-data-products .ap-big a { text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+/* how long the old version works: the second half of the card above */
+#api-internal-data-products .ap-top { border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
+#api-internal-data-products .ap-more { margin-top: -18px; border-top: 0; border-radius: 0 0 var(--radius) var(--radius); padding-top: 16px; }
+@media (min-width: 681px) { #api-internal-data-products .ap-tab th:nth-child(1) { width: 25%; } #api-internal-data-products .ap-tab th:nth-child(3) { width: 27%; } #api-internal-data-products .ap-tab td, #api-internal-data-products .ap-tab tbody th { padding: 14px 34px 14px 0; } }
+#api-internal-data-products .ap-tab thead th { vertical-align: top; }
+@media (max-width: 680px) { #api-internal-data-products .ap-tab tbody tr:first-child { border-top: 0; padding-top: 0; } #api-internal-data-products .ap-tab tbody th { font-size: 19px; }
+  #api-internal-data-products .ap-tab thead { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } #api-internal-data-products .ap-tab thead tr { border: 0; padding: 0 0 10px; }
+  #api-internal-data-products .ap-tab thead th { border: 0; padding: 0; } #api-internal-data-products .ap-tab thead th + th { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+#api-internal-data-products .ap-tab td { color: var(--ink-800); }
+#api-internal-data-products .ap-tab tbody tr:last-child > * { border-bottom: 0; }
+#api-internal-data-products .ap-win { position: relative; display: block; height: 16px; margin-top: 7px; }
+#api-internal-data-products .ap-win::before { content: ""; position: absolute; left: 0; width: 14%; top: 7px; border-top: 2px dashed var(--ink-400); }
+#api-internal-data-products .ap-win.is-rel::before { content: none; }
+#api-internal-data-products .ap-win i { position: absolute; left: 14%; width: var(--v); top: 2px; height: 12px; background: var(--accent); border-radius: 0 4px 4px 0; }
+#api-internal-data-products .ap-win.is-open i { border-radius: 0; }
+#api-internal-data-products .ap-win.is-open i::after { content: ""; position: absolute; left: calc(100% + 3px); top: 0; width: 20px; height: 12px; background: repeating-linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 7px); }
+#api-internal-data-products .ap-win b { position: absolute; left: calc(14% - 8px); top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--cream-card); border: 3px solid var(--ink-800); }
+#api-internal-data-products .ap-win__x { display: block; position: relative; height: 18px; font-weight: 400; font-size: 12.5px; line-height: 18px; color: var(--ink-400); margin-top: 6px; }
+#api-internal-data-products .ap-win__x span { position: absolute; white-space: nowrap; left: calc(14% - 8px); } #api-internal-data-products .ap-win__x span + span { left: auto; right: 10%; }
+#api-internal-data-products td .ap-win__x { display: none; }
+@media (max-width: 680px) { #api-internal-data-products td .ap-win__x { display: block; margin-top: 1px; } }
+/* race to the first call */
+#api-internal-data-products .ap-race { display: grid; gap: 12px; margin: 4px 0 16px; padding: 0 8px 0 0; font-size: 13px; line-height: 1.3; }
+#api-internal-data-products .ap-race__r { display: grid; gap: 4px; }
+#api-internal-data-products .ap-race__r b { font-weight: 600; }
+#api-internal-data-products .ap-race__t { position: relative; height: 14px; }
+#api-internal-data-products .ap-race__t::before { content: ""; position: absolute; left: 0; width: var(--v); top: 5px; height: 4px; background: var(--c, var(--accent)); }
+#api-internal-data-products .ap-race__t::after { content: ""; position: absolute; left: calc(var(--v) - 2px); top: -1px; width: 6px; height: 16px; border-radius: 2px; background: var(--c, var(--accent)); }
+#api-internal-data-products .ap-race__t i { position: absolute; left: 0; top: 0; width: 2px; height: 14px; background: var(--ink-800); }
+#api-internal-data-products .ap-race__x { display: flex; justify-content: space-between; color: var(--ink-400); margin-top: -6px; }
+#api-internal-data-products .ap-race figcaption { font-size: 13px; color: var(--ink-400); }
+/* four levels of adoption */
+#api-internal-data-products .ap-lad { list-style: none; counter-reset: lv; margin: 4px 0 18px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 6px; font-size: 14px; line-height: 1.45; }
+#api-internal-data-products .ap-lad li { counter-increment: lv; }
+#api-internal-data-products .ap-lad li > span:last-child { display: block; padding-right: 8px; }
+#api-internal-data-products .ap-stage { display: flex; flex-direction: column; justify-content: flex-end; height: 252px; margin-bottom: 12px; }
+#api-internal-data-products .ap-stage i { display: block; height: calc(34px + var(--s) * 37px); background: #cbbdeb; border-radius: 4px 4px 0 0; border-bottom: 2px solid var(--ink-800); padding: 5px 0 0 12px; font-style: normal; font-family: var(--serif); font-size: 20px; line-height: 1.1; color: var(--ink-800); }
+#api-internal-data-products .ap-stage i::before { content: counter(lv); }
+#api-internal-data-products .ap-lad .is-key .ap-stage i { background: var(--accent-deep); color: #fff; }
+#api-internal-data-products .ap-pic { display: block; max-width: 160px; margin: 2px 0 8px; }
+#api-internal-data-products .ap-lad strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 18.5px; line-height: 1.2; color: var(--ink-800); margin-bottom: 5px; }
+@media (max-width: 680px) { #api-internal-data-products .ap-lad { grid-template-columns: 1fr; gap: 20px; } #api-internal-data-products .ap-lad li { display: grid; grid-template-columns: 140px 1fr; gap: 0 16px; align-items: center; } #api-internal-data-products .ap-stage { height: auto; margin: 0; flex-direction: row-reverse; justify-content: flex-end; gap: 10px; align-items: stretch; } #api-internal-data-products .ap-stage i { height: auto; width: 28px; flex: none; border: 0; border-radius: 4px; padding: 0; display: grid; place-items: center; font-size: 17px; } #api-internal-data-products .ap-lad .ap-pic { margin: 4px 0; width: 102px; } }
+@media (max-width: 360px) { #api-internal-data-products .ap-lad li { grid-template-columns: 112px 1fr; gap: 0 12px; } #api-internal-data-products .ap-lad .ap-pic { width: 76px; } #api-internal-data-products .ap-stage i { width: 26px; } }
+/* users against non-users */
+#api-internal-data-products .ap-div { list-style: none; margin: 0 0 14px; padding: 0; display: grid; font-size: 14.5px; line-height: 1.35; }
+#api-internal-data-products .ap-div li { display: grid; grid-template-columns: 158px 1fr 6ch; gap: 0 14px; align-items: stretch; }
+#api-internal-data-products .ap-div li > span:first-child { padding: 9px 0; align-self: center; color: var(--ink-800); }
+#api-internal-data-products .ap-div .n { font-family: var(--mono); font-size: 16px; font-weight: 400; text-align: right; align-self: center; color: var(--ink-800); }
+#api-internal-data-products .ap-div__t { position: relative; min-height: 46px; }
+#api-internal-data-products .ap-div__t::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px solid var(--ink-800); }
+#api-internal-data-products .ap-div__t i { position: absolute; top: 50%; height: 20px; margin-top: -10px; left: 50%; width: var(--v); background: var(--accent); border-radius: 0 4px 4px 0; }
+#api-internal-data-products .ap-div__t.is-neg i { left: auto; right: 50%; border-radius: 4px 0 0 4px; background: repeating-linear-gradient(135deg, rgba(255,255,255,.22) 0 2px, transparent 2px 7px), var(--tell); }
+#api-internal-data-products .ap-div__h { display: grid; grid-template-columns: 158px 1fr 6ch; gap: 0 14px; font-size: 12.5px; line-height: 1.3; color: var(--ink-400); }
+#api-internal-data-products .ap-div__h span { grid-column: 2; text-align: center; padding-bottom: 3px; }
+#api-internal-data-products .ap-only { border-top: 1px solid var(--hair); padding-top: 12px; }
+@media (max-width: 680px) { #api-internal-data-products .ap-div li, #api-internal-data-products .ap-div__h { grid-template-columns: 112px 1fr 5ch; gap: 0 8px; } }
+/* four numbers, one reading */
+#api-internal-data-products .ap-core { list-style: none; margin: 4px 0 18px; padding: 0; display: grid; grid-template-columns: 1fr; border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); }
+#api-internal-data-products .ap-core li { padding: 16px 18px; font-size: 14px; line-height: 1.45; }
+#api-internal-data-products .ap-core .ap-pic { max-width: 120px; margin: 0 0 12px; }
+#api-internal-data-products .ap-core strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.25; color: var(--ink-800); margin-bottom: 4px; text-wrap: balance; }
+#api-internal-data-products .ap-core li + li { border-top: 1px solid var(--hair); }
+@media (min-width: 560px) { #api-internal-data-products .ap-core { grid-template-columns: 1fr 1fr; } #api-internal-data-products .ap-core li:nth-child(2) { border-top: 0; } #api-internal-data-products .ap-core li:nth-child(even) { border-left: 1px solid var(--hair); } }
+@media (min-width: 1000px) { #api-internal-data-products .ap-core { grid-template-columns: repeat(4, 1fr); } #api-internal-data-products .ap-core li + li { border-top: 0; border-left: 1px solid var(--hair); } }
+#api-internal-data-products .ap-cap { font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#api-internal-data-products .fw-card p.ap-cap { font-size: 13px; margin: -8px 0 12px; }
+/* what it needs, and how long its job may be */
+#api-internal-data-products .ap-tick { list-style: none; margin: 2px 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 7px 18px; font-size: 15px; line-height: 1.4; color: var(--ink-800); }
+@media (max-width: 520px) { #api-internal-data-products .ap-tick { flex-direction: column; } }
+#api-internal-data-products .ap-tick li { padding-left: 22px; position: relative; }
+#api-internal-data-products .ap-tick li::before { content: ""; position: absolute; left: 3px; top: 3px; width: 6px; height: 11px; border: solid var(--fix); border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+#api-internal-data-products .ap-job { margin: 2px 0 18px; }
+#api-internal-data-products .ap-job__g { display: grid; grid-template-columns: 1fr 142px; gap: 0 16px; align-items: center; padding: 10px 0; }
+#api-internal-data-products .ap-job__g.is-x { border-top: 1.5px dashed var(--tell); }
+#api-internal-data-products .ap-job__l { display: grid; gap: 9px; }
+#api-internal-data-products .ap-job__l i { display: block; height: 9px; border-radius: 3px; background: var(--ink-400); }
+#api-internal-data-products .ap-job__g.is-x i { background: repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.22) 3px 7px); }
+#api-internal-data-products .ap-job__k { font-size: 13px; line-height: 1.3; color: var(--ink-600); }
+#api-internal-data-products .ap-job__g.is-x .ap-job__k { color: var(--tell); font-weight: 600; }
+#api-internal-data-products .ap-job figcaption { margin-top: 2px; }
+#api-internal-data-products .ap-ans { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: 1fr 1.2fr 1.6fr; gap: 10px 18px; font-size: 14.5px; line-height: 1.4; }
+#api-internal-data-products .ap-ans li { border-top: 2px solid var(--accent-deep); padding-top: 8px; }
+@media (max-width: 520px) { #api-internal-data-products .ap-ans { grid-template-columns: 1fr; gap: 0; } #api-internal-data-products .ap-ans li { border-top: 1px solid var(--hair); padding: 7px 0; } }
+#api-internal-data-products .ps-h2 .fw-ours { white-space: nowrap; }
+/* incidents on a time line */
+#api-internal-data-products .ap-down { list-style: none; margin: 4px 0 4px; padding: 0; display: grid; }
+#api-internal-data-products .ap-down li { display: grid; grid-template-columns: 170px 1fr 230px; gap: 0 26px; align-items: center; padding: 13px 0; border-top: 1px solid var(--hair); font-size: 15px; line-height: 1.4; }
+#api-internal-data-products .ap-down li > span:first-child { font-family: var(--serif); font-size: 18px; line-height: 1.25; color: var(--ink-800); }
+#api-internal-data-products .ap-down li > :last-child { color: var(--ink-800); }
+#api-internal-data-products .ap-down__t { position: relative; height: 26px; border-bottom: 1.5px solid var(--ink-400); }
+#api-internal-data-products .ap-down__t i { position: absolute; bottom: 0; height: 20px; left: var(--x); width: var(--w); }
+#api-internal-data-products .ap-down__t .d { background: repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.22) 3px 7px); }
+#api-internal-data-products .ap-down__t .r { background: var(--accent); }
+#api-internal-data-products .ap-down__k { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px 0 16px; font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#api-internal-data-products .ap-down__k span { display: inline-flex; align-items: center; gap: 8px; }
+#api-internal-data-products .ap-down__k span::before { content: ""; width: 14px; height: 12px; background: var(--accent); }
+#api-internal-data-products .ap-down__k .d::before { background: repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.22) 3px 7px); }
+#api-internal-data-products .ap-down__k .z::before { content: none; }
+@media (max-width: 760px) { #api-internal-data-products .ap-down li { grid-template-columns: 1fr; gap: 4px; } }
+/* three checks */
+#api-internal-data-products .ap-check { grid-column: span 12; }
+@media (min-width: 760px) { #api-internal-data-products .fw-grid > .ap-check { grid-column: span 4; } }
+#api-internal-data-products .ap-check .ap-chk { margin: auto 0 0; padding-top: 6px; }
+#api-internal-data-products .fw-tablewrap { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#api-internal-data-products-change" data-target="Change it without breaking callers"><span class="ps-rail__label">Change it without breaking callers</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#api-internal-data-products-use" data-target="Get teams to use it, and show the value"><span class="ps-rail__label">Get teams to use it, and show the value</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#api-internal-data-products-data" data-target="Run data as a product"><span class="ps-rail__label">Run data as a product</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#api-internal-data-products-check" data-target="Check that it worked (in our view)"><span class="ps-rail__label">Check that it worked (in our view)</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#api-internal-data-products-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#api-internal-data-products-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="api-internal-data-products">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#build">Build, run and connect</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">APIs, internal tools, data products</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Your users are developers or other teams who build on your API (the way other programs use yours), your internal tools or your data. Can a small change ship today? This page helps you decide, win users over, and offer data they can rely on.</p></div>
+  <p class="fw-start"><b>Start here:</b> Take the next planned change and ask an engineer: can old programs still build, connect and get what they expect (first card)? If not, it needs a new version.</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#api-internal-data-products-change"><b>Change it without breaking callers</b><span>which changes are safe</span></a></li><li><a href="#api-internal-data-products-use"><b>Get teams to use it, and show the value</b><span>is it worth the money?</span></a></li><li><a href="#api-internal-data-products-data"><b>Run data as a product</b><span>an owner and a quality promise</span></a></li><li><a href="#api-internal-data-products-check"><b>Check that it worked</b><span>one number for each product</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#api-internal-data-products-layers">Is this API change safe to ship?</a></li><li><a href="#api-internal-data-products-window">How long must we keep the old version?</a></li><li><a href="#api-internal-data-products-jcurve">Is our internal platform worth it?</a></li><li><a href="#api-internal-data-products-product">Can people rely on this dataset?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="api-internal-data-products-change" data-screen-label="Change it without breaking callers"><div class="ps-inner">
+  <h2 class="ps-h2">Change it without breaking callers</h2>
+  <p class="fw-why">Callers are programs that use your API. A small change can stop them, so learn what is safe and how to retire old versions.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-two" data-entry="Three-layer compatibility test" id="api-internal-data-products-layers">
+      <h3 class="fw-card__name">Three-layer compatibility test</h3>
+      <p class="fw-src"><a href="https://google.aip.dev/180" target="_blank" rel="noopener">Google AIP-180, 2019</a></p>
+      <p>The callers' existing code must still <b>compile into a program</b> (source), <b>communicate</b> (wire) and <b>get what a reasonable developer expects</b> (semantic).</p>
+      <div class="ap-break"><span class="ap-lead">Breaking:</span><ul role="list"><li>removed or renamed field</li><li>changed type or default</li><li>new required request field</li></ul></div>
+      <p>A new <b>optional field</b> is safe if requests without it work as before.</p>
+      <p>A clean schema diff (same fields, same types) is <b>not proof</b>: IPv6 values, longer internet addresses, in an IPv4 text field are still text but break callers built for shorter ones.</p>
+      <figure class="fw-fig ap-fig " data-viz><svg class="ap-l" role="img" aria-label="Schematic: IPv6 values in an IPv4 text field still compile and communicate, but are not what a reasonable developer expects, and break callers." viewBox="0 0 690 156"><rect class="post" x="226" y="58" width="12" height="28" rx="2"/><rect class="post" x="226" y="122" width="12" height="28" rx="2"/><rect class="post" x="366" y="58" width="12" height="28" rx="2"/><rect class="post" x="366" y="122" width="12" height="28" rx="2"/><rect class="f-b" x="554" y="58" width="12" height="92" rx="2"/><path class="ln-a" d="M150 104H528"/><circle class="f-a" cx="302" cy="104" r="11"/><path class="w" d="M297.2 104.4l3.4 3.6l6.4 -7.4"/><circle class="f-a" cx="446" cy="104" r="11"/><path class="w" d="M441.2 104.4l3.4 3.6l6.4 -7.4"/><circle class="f-b" cx="534" cy="104" r="11"/><path class="w" d="M530 100l8 8M538 100l-8 8"/><rect class="box" x="1" y="75" width="149" height="58" rx="4"/><text x="75.5" y="100" class="s" text-anchor="middle">IPv6 values in an</text><text x="75.5" y="118" class="s" text-anchor="middle">IPv4 text field</text><text x="232" y="24" class="t" text-anchor="middle">source</text><text x="232" y="44" text-anchor="middle">compile</text><text x="372" y="24" class="t" text-anchor="middle">wire</text><text x="372" y="44" text-anchor="middle">communicate</text><text x="560" y="24" class="t" text-anchor="middle">semantic</text><text x="560" y="44" text-anchor="middle">what a reasonable developer expects</text><text x="580" y="109" class="b">break callers</text></svg><svg class="ap-s" role="img" aria-label="Schematic: IPv6 values in an IPv4 text field still compile and communicate, but are not what a reasonable developer expects, and break callers." viewBox="0 0 300 300"><rect class="box" x="1" y="1" width="298" height="34" rx="4"/><text x="150" y="23" class="s" text-anchor="middle">IPv6 values in an IPv4 text field</text><path class="ln-a" d="M28 35V212"/><rect class="post" x="0" y="66" width="16" height="12" rx="2"/><rect class="post" x="40" y="66" width="16" height="12" rx="2"/><rect class="post" x="0" y="142" width="16" height="12" rx="2"/><rect class="post" x="40" y="142" width="16" height="12" rx="2"/><rect class="f-b" x="0" y="234" width="56" height="12" rx="2"/><circle class="f-a" cx="28" cy="106" r="11"/><path class="w" d="M23.2 106.4l3.4 3.6l6.4 -7.4"/><circle class="f-a" cx="28" cy="182" r="11"/><path class="w" d="M23.2 182.4l3.4 3.6l6.4 -7.4"/><circle class="f-b" cx="28" cy="217" r="11"/><path class="w" d="M24 213l8 8M32 213l-8 8"/><text x="74" y="69" class="t">source</text><text x="74" y="88">compile</text><text x="74" y="145" class="t">wire</text><text x="74" y="164">communicate</text><text x="74" y="230" class="t">semantic</text><text x="74" y="249">what a reasonable</text><text x="74" y="266">developer expects</text><text x="74" y="290" class="b">break callers</text></svg><figcaption>Schematic</figcaption></figure>
+      <p><a href="https://www.hyrumslaw.com/" target="_blank" rel="noopener">Hyrum's Law</a>: with enough users, somebody depends on <b>every observable behavior</b>.</p>
+      <p class="fw-limit"><span><a href="https://docs.github.com/en/rest/about-the-rest-api/api-versions" target="_blank" rel="noopener">GitHub</a> lists a new value in a fixed list (enum) as non-breaking; Google asks for caution in responses. AI agent callers: →&nbsp;<a class="fw-ref" href="../../guide/calibration/index.html">Calibration guide</a>.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Consumer-driven contracts">
+      <h3 class="fw-card__name">Consumer-driven contracts</h3>
+      <p class="fw-src"><a href="https://martinfowler.com/articles/consumerDrivenContracts.html" target="_blank" rel="noopener">Ian Robinson, 2006</a></p>
+      <p>Each team that uses the API (consumer) states what it uses as <b>automated tests</b>; the team that owns it (provider) runs them in every build and <b>sees whom a change breaks</b>.</p>
+      <figure class="fw-fig ap-fig is-small" data-viz><svg role="img" aria-label="Schematic: three consumers, each with its own tests; the provider runs them in every build, and one consumer breaks." viewBox="0 -18 310 158"><text x="171" y="-4" class="s" text-anchor="middle">provider</text><rect class="box" x="96" y="8" width="150" height="128" rx="4"/><text x="0" y="34.5" class="s">consumer</text><path class="ln" d="M72 30H107"/><rect class="f-p" x="112" y="18" width="24" height="24" rx="3"/><path class="tick" d="M118.5 30.5l4 4.2l7 -8.4"/><rect class="f-p" x="143" y="18" width="24" height="24" rx="3"/><path class="tick" d="M149.5 30.5l4 4.2l7 -8.4"/><rect class="f-p" x="174" y="18" width="24" height="24" rx="3"/><path class="tick" d="M180.5 30.5l4 4.2l7 -8.4"/><rect class="f-p" x="205" y="18" width="24" height="24" rx="3"/><path class="tick" d="M211.5 30.5l4 4.2l7 -8.4"/><text x="0" y="76.5" class="s">consumer</text><path class="ln" d="M72 72H107"/><rect class="f-p" x="112" y="60" width="24" height="24" rx="3"/><path class="tick" d="M118.5 72.5l4 4.2l7 -8.4"/><rect class="f-p" x="143" y="60" width="24" height="24" rx="3"/><path class="tick" d="M149.5 72.5l4 4.2l7 -8.4"/><rect class="f-b" x="174" y="60" width="24" height="24" rx="3"/><path class="w" d="M181 67l10 10M191 67l-10 10"/><rect class="f-p" x="205" y="60" width="24" height="24" rx="3"/><path class="tick" d="M211.5 72.5l4 4.2l7 -8.4"/><text x="0" y="118.5" class="s">consumer</text><path class="ln" d="M72 114H107"/><rect class="f-p" x="112" y="102" width="24" height="24" rx="3"/><path class="tick" d="M118.5 114.5l4 4.2l7 -8.4"/><rect class="f-p" x="143" y="102" width="24" height="24" rx="3"/><path class="tick" d="M149.5 114.5l4 4.2l7 -8.4"/><rect class="f-p" x="174" y="102" width="24" height="24" rx="3"/><path class="tick" d="M180.5 114.5l4 4.2l7 -8.4"/><rect class="f-p" x="205" y="102" width="24" height="24" rx="3"/><path class="tick" d="M211.5 114.5l4 4.2l7 -8.4"/><text x="258" y="76.5" class="b">breaks</text></svg><figcaption>Schematic: the tests in one build</figcaption></figure>
+      <p>In public Java libraries (Maven Central), 2005–2018, most breaking changes hit code no client used; <b>7.9% of client projects</b> would break on the next release (<a href="https://arxiv.org/abs/2110.07889" target="_blank" rel="noopener">Ochoa et al., 2021</a>).</p>
+      <p class="fw-limit"><span>Fits one company or a closed group of known callers. For a public API, log use per field and caller (<span class="fw-ours">in our view</span>).</span></p>
+    </article>
+    <article class="fw-card ap-top" data-entry="Date-pinned versions + retirement clock">
+      <h3 class="fw-card__name">Date-pinned versions + retirement clock</h3>
+      <p class="fw-src"><a href="https://stripe.com/blog/api-versioning" target="_blank" rel="noopener">Stripe, Brandur Leach, 2017</a>; <a href="https://google.aip.dev/181" target="_blank" rel="noopener">Google AIP-181</a>; <a href="https://www.rfc-editor.org/rfc/rfc8594.html" target="_blank" rel="noopener">RFC 8594</a>, <a href="https://www.rfc-editor.org/rfc/rfc9745.html" target="_blank" rel="noopener" aria-label="RFC 9745">9745</a></p>
+      <div class="fw-cols fw-cols--wide"><div>
+      <p><b>Keep (pin) each account on the version of its first call</b>; put breaking changes only in a new dated version, never inside one.</p>
+      <p>Stripe: <b>almost 100</b> incompatible upgrades in six years; <a href="https://docs.stripe.com/api/versioning" target="_blank" rel="noopener"><b>two breaking releases yearly</b></a> since 2024.</p>
+      </div>
+      <figure class="fw-fig" data-viz role="img" aria-label="Schematic: each account stays on the version of its first call; a breaking change starts a new dated version; the old version goes through the four steps to retire, from launch to refused calls."><div class="ap-lanes">
+      <div class="ap-lane is-old" style="--l:0%;--r:8%"><span class="ap-lane__t">old version</span><span class="ap-lane__b"></span><i style="--x:9%"></i><i style="--x:15%"></i><i style="--x:21%"></i><i class="is-n" style="--x:0%"></i><i class="is-n" style="--x:52%"></i><i class="is-n" style="--x:70%"></i><i class="is-n" style="--x:92%"></i></div>
+      <div class="ap-lane" style="--l:28%;--r:0%"><span class="ap-lane__t">new dated version</span><span class="ap-lane__b"></span><i class="is-k"></i><i style="--x:35%"></i><i style="--x:43%"></i><i style="--x:52%"></i></div>
+      <div class="ap-lane" style="--l:60%;--r:0%"><span class="ap-lane__t is-end">new dated version</span><span class="ap-lane__b"></span><i class="is-k"></i><i style="--x:68%"></i><i style="--x:77%"></i><i style="--x:89%"></i></div>
+      </div><figcaption class="ap-lkey"><span>account at its first call</span><span class="is-b">breaking changes</span><span class="is-s">to retire</span><span class="is-n">Schematic</span></figcaption></figure>
+      </div>
+      <p class="ap-lead">To retire <span class="fw-ours">(our sequence)</span>:</p>
+      <ol class="ps-flow ap-steps" role="list"><li>publish at launch how long a version works</li><li>have engineers add Deprecation and Sunset HTTP headers (notes in each reply: outdated since, ends on)</li><li>contact owners of remaining callers</li><li>refuse calls</li></ol>
+      <p class="fw-limit"><span>Every live version costs upkeep; both headers are only hints.</span></p>
+    </article>
+    <div class="fw-card ap-more" data-entry="Date-pinned versions + retirement clock" id="api-internal-data-products-window">
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack ap-tab" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Policy page (read December 2026)</th><th scope="col" role="columnheader">Old version works<span class="ap-win__x" data-viz aria-hidden="true"><span>clock starts</span><span>2 years</span></span></th><th scope="col" role="columnheader">Then</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://shopify.dev/docs/api/usage/versioning" target="_blank" rel="noopener">Shopify, versioned APIs</a></th><td role="cell" data-th="Old version works"><b>12+ months</b> from release<span class="ap-win is-open is-rel" data-viz aria-hidden="true"><i style="--v:38%"></i><b></b></span><span class="ap-win__x" data-viz aria-hidden="true"><span>clock starts</span><span>2 years</span></span></td><td role="cell" data-th="Then">calls answered by oldest supported version</td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://docs.github.com/en/rest/about-the-rest-api/api-versions" target="_blank" rel="noopener">GitHub REST</a></th><td role="cell" data-th="Old version works"><b>24+ months</b> after the next version<span class="ap-win is-open" data-viz aria-hidden="true"><i style="--v:76%"></i><b></b></span><span class="ap-win__x" data-viz aria-hidden="true"><span>clock starts</span><span>2 years</span></span></td><td role="cell" data-th="Then">error 410 Gone</td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://developers.facebook.com/docs/graph-api/guides/versioning/" target="_blank" rel="noopener">Meta Graph API</a></th><td role="cell" data-th="Old version works"><b>2 years</b> after the next version<span class="ap-win" data-viz aria-hidden="true"><i style="--v:76%"></i><b></b></span><span class="ap-win__x" data-viz aria-hidden="true"><span>clock starts</span><span>2 years</span></span></td><td role="cell" data-th="Then">calls answered by next oldest version</td></tr>
+          <tr role="row"><th scope="row" role="rowheader"><a href="https://learn.microsoft.com/en-us/graph/versioning-and-support" target="_blank" rel="noopener">Microsoft Graph</a></th><td role="cell" data-th="Old version works"><b>24+ months</b> after deprecation notice<span class="ap-win is-open" data-viz aria-hidden="true"><i style="--v:76%"></i><b></b></span><span class="ap-win__x" data-viz aria-hidden="true"><span>clock starts</span><span>2 years</span></span></td><td role="cell" data-th="Then">retired</td></tr>
+        </tbody></table></div>
+      <p class="fw-limit"><span><b>Choose your own period</b> (above: 12+ to 24+ months), <span class="fw-ours">in our view</span> at least as long as the notice below; a contract or law may demand more. These periods do not replace notice: also tell customers early (<a class="fw-ref" href="../../guide/execution/index.html">Execution guide</a>: 6+ months before the last day for enterprise, 3+ for consumer). To leave a beta (test version), Google recommends <b>180 days</b> (<a href="https://google.aip.dev/185" target="_blank" rel="noopener">AIP&#8209;185</a>). Even an <b>announced version switch</b> (Shopify, Meta) can break unchanged callers; a silent one gives no warning.</span></p>
+    </div>
+    <article class="fw-card" data-entry="SLO as a ceiling">
+      <h3 class="fw-card__name">SLO as a ceiling</h3>
+      <p class="fw-src"><a href="https://research.google/pubs/site-reliability-engineering-how-google-runs-production-systems/" target="_blank" rel="noopener">Google SRE book, 2016</a></p>
+      <div class="fw-cols fw-cols--wide"><div>
+      <p class="ap-big">“<a href="https://sre.google/sre-book/service-level-objectives/" target="_blank" rel="noopener">Don't overachieve</a>”</p>
+<p class="fw-plain">A service level objective (SLO) is your reliability target.</p>
+      <p>If you run far above the published target, <b>callers build on the level they see</b>.</p>
+      <p>Google's Chubby service got a <b>planned outage in any quarter without a real miss</b> of the target, exposing hidden dependencies.</p>
+      </div>
+      <figure class="fw-fig ap-fig " data-viz><svg class="ap-l" role="img" aria-label="Schematic of three quarters: the service level runs far above the published SLO and callers build on it. The quarter with a real miss gets no planned outage; the two other quarters each get one." viewBox="0 0 590 196"><rect class="tint" x="2" y="34" width="586" height="70"/><text x="99.7" y="192" class="q" text-anchor="middle">quarter</text><text x="295" y="192" class="q" text-anchor="middle">quarter</text><path class="ax" d="M197.3 168V174"/><text x="490.3" y="192" class="q" text-anchor="middle">quarter</text><path class="ax" d="M392.7 168V174"/><path class="ax" d="M2 174H588"/><path class="ln" d="M2 34L2 34L24.6 37L47.2 32L69.9 36L92.5 34M122.5 34L122.5 34L141.2 36L159.9 31L178.6 35L197.3 34L197.3 34L220 36L242.6 31L265.2 35L287.8 34M317.8 34L317.8 34L336.5 37L355.2 32L374 36L392.7 34L392.7 34L415.3 37L437.9 32L460.5 36L483.1 34M513.1 34L513.1 34L531.9 36L550.6 31L569.3 35L588 34"/><path class="dash" d="M2 104H588"/><path class="ln-a dip" d="M92.5 34L100 140H115L122.5 34"/><path class="ln-b dip" d="M287.8 34L295.3 140H310.3L317.8 34"/><path class="ln-a dip" d="M483.1 34L490.6 140H505.6L513.1 34"/><text x="2" y="16" class="s">the level they see: callers build on it</text><text x="205" y="96" text-anchor="middle">published SLO</text><text x="107.5" y="159" class="a" text-anchor="middle">planned outage</text><text x="302.8" y="159" class="b" text-anchor="middle">real miss</text><text x="498.1" y="159" class="a" text-anchor="middle">planned outage</text></svg><svg class="ap-s" role="img" aria-label="Schematic of three quarters: the service level runs far above the published SLO and callers build on it. The quarter with a real miss gets no planned outage; the two other quarters each get one." viewBox="0 0 300 212"><rect class="tint" x="2" y="34" width="296" height="66"/><text x="51.3" y="208" class="q" text-anchor="middle">quarter</text><text x="150" y="208" class="q" text-anchor="middle">quarter</text><path class="ax" d="M100.7 184V190"/><text x="248.7" y="208" class="q" text-anchor="middle">quarter</text><path class="ax" d="M199.3 184V190"/><path class="ax" d="M2 190H298"/><path class="ln" d="M2 34L2 34L12.8 37L23.6 32L34.5 36L45.3 34M65.3 34L65.3 34L74.1 36L83 31L91.8 35L100.7 34L100.7 34L111.5 36L122.3 31L133.1 35L143.9 34M163.9 34L163.9 34L172.8 37L181.6 32L190.5 36L199.3 34L199.3 34L210.2 37L221 32L231.8 36L242.6 34M262.6 34L262.6 34L271.5 36L280.3 31L289.2 35L298 34"/><path class="dash" d="M2 100H298"/><path class="ln-a dip" d="M45.3 34L50.3 134H60.3L65.3 34"/><path class="ln-b dip" d="M143.9 34L148.9 134H158.9L163.9 34"/><path class="ln-a dip" d="M242.6 34L247.6 134H257.6L262.6 34"/><text x="2" y="16" class="s">the level they see: callers build on it</text><text x="105" y="77" text-anchor="middle">published</text><text x="105" y="93" text-anchor="middle">SLO</text><text x="55.3" y="153" class="a" text-anchor="middle">planned</text><text x="55.3" y="168" class="a" text-anchor="middle">outage</text><text x="153.9" y="153" class="b" text-anchor="middle">real miss</text><text x="252.6" y="153" class="a" text-anchor="middle">planned</text><text x="252.6" y="168" class="a" text-anchor="middle">outage</text></svg><figcaption>Schematic: service level by quarter</figcaption></figure>
+      </div>
+      <p class="fw-limit"><span>Internal service; warn callers first (<span class="fw-ours">in our view</span>).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="api-internal-data-products-use" data-screen-label="Get teams to use it, and show the value"><div class="ps-inner">
+  <h2 class="ps-h2">Get teams to use it, and show the value</h2>
+  <p class="fw-why">A platform is a set of tools that one team builds for the others. The first two cards are about getting teams to use it, the last two about whether it is worth the money.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third" data-entry="Time to first call, TTFC">
+      <h3 class="fw-card__name">Time to first call, TTFC</h3>
+      <p class="fw-src">described by <a href="https://blog.postman.com/the-most-important-api-metric-is-time-to-first-call/" target="_blank" rel="noopener">Postman, 2021</a>; <a href="https://blog.postman.com/improve-your-time-to-first-api-call-by-20x/" target="_blank" rel="noopener" aria-label="Postman test, 2023">test, 2023</a></p>
+      <p>A new developer's time, sign-up → <b>first successful call</b>, from logs or by watching developers try.</p>
+      <p>With a collection of ready-to-run requests: <b>1.7 to 56 times faster</b> than without.</p>
+      <figure class="ap-race" data-viz role="img" aria-label="Time from sign-up to first successful call: 1.7 to 56 times faster with a collection than without one."><div class="ap-race__r"><span>without a collection</span><span class="ap-race__t" style="--v:100%;--c:var(--ink-600)"><i></i></span></div><div class="ap-race__r"><span><b>1.7 times faster</b></span><span class="ap-race__t" style="--v:58.8%"><i></i></span></div><div class="ap-race__r"><span><b>56 times faster</b></span><span class="ap-race__t" style="--v:1.8%"><i></i></span></div><div class="ap-race__x"><span>sign-up</span><span>first successful call</span></div></figure>
+      <p>All tested APIs had documentation; <span class="fw-ours">in our view</span>, <b>try a runnable example before more pages</b>.</p>
+      <p class="fw-limit"><span>Vendor data, few APIs. A first call is not lasting use.</span></p>
+    </article>
+    <article class="fw-card is-two" data-entry="Platform adoption ladder">
+      <h3 class="fw-card__name">Platform adoption ladder</h3>
+      <p class="fw-src"><a href="https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/" target="_blank" rel="noopener">CNCF Platform Engineering Maturity Model</a>, <a href="https://tag-app-delivery.cncf.io/blog/announcing-the-platform-engineering-maturity-model/" target="_blank" rel="noopener" aria-label="CNCF announcement, 2023">2023</a></p>
+      <p class="fw-plain">How teams come to use a platform, in four levels:</p>
+      <ol class="ap-lad" role="list"><li><span class="ap-stage" style="--s:0"><span class="ap-pic"><svg viewBox="0 0 160 94" data-viz aria-hidden="true"><rect class="f-a" x="66" y="33" width="28" height="28" rx="3"/><path class="dash" d="M99 42L121 28"/><circle class="f-d" cx="128" cy="24" r="7"/><circle class="f-d" cx="22" cy="20" r="7"/><circle class="f-d" cx="34" cy="74" r="7"/><circle class="f-d" cx="120" cy="78" r="7"/></svg></span><i></i></span><span><strong>Erratic →</strong>(here and there)</span></li><li><span class="ap-stage" style="--s:1"><span class="ap-pic"><svg viewBox="0 0 160 94" data-viz aria-hidden="true"><rect class="f-a" x="66" y="33" width="28" height="28" rx="3"/><rect class="post" x="2" y="12" width="7" height="70" rx="2"/><path class="ln" d="M9 23L17 23"/><path class="f-d" d="M24 23L15 28L15 18Z"/><circle class="f-d" cx="31" cy="23" r="7"/><path class="ln" d="M41 24.5L58.1 35.3"/><path class="f-d" d="M64 39L53.7 38.4L59.1 30Z"/><path class="ln" d="M9 47L17 47"/><path class="f-d" d="M24 47L15 52L15 42Z"/><circle class="f-d" cx="31" cy="47" r="7"/><path class="ln" d="M41 47L57 47"/><path class="f-d" d="M64 47L55 52L55 42Z"/><path class="ln" d="M9 71L17 71"/><path class="f-d" d="M24 71L15 76L15 66Z"/><circle class="f-d" cx="31" cy="71" r="7"/><path class="ln" d="M41 69.5L58.1 58.7"/><path class="f-d" d="M64 55L59.1 64L53.7 55.6Z"/></svg></span><i></i></span><span><strong>Extrinsic push&nbsp;→</strong>(pushed by others). A mandate (an order) is only level 2.</span></li><li class="is-key"><span class="ap-stage" style="--s:2"><span class="ap-pic"><svg viewBox="0 0 160 94" data-viz aria-hidden="true"><rect class="f-a" x="66" y="33" width="28" height="28" rx="3"/><path class="ln-a" d="M30.1 19.9L52.7 30.9"/><path class="f-a" d="M59 34L47.8 34.1L52.2 25.1Z"/><circle class="f-d" cx="22" cy="16" r="7"/><path class="ln-a" d="M22.9 60.4L52.1 55.2"/><path class="f-a" d="M59 54L50 60.7L48.3 50.8Z"/><circle class="f-d" cx="14" cy="62" r="7"/><path class="ln-a" d="M129.9 19.9L107.3 30.9"/><path class="f-a" d="M101 34L107.8 25.1L112.2 34.1Z"/><circle class="f-d" cx="138" cy="16" r="7"/><path class="ln-a" d="M137.1 60.4L107.9 55.2"/><path class="f-a" d="M101 54L111.7 50.8L110 60.7Z"/><circle class="f-d" cx="146" cy="62" r="7"/></svg></span><i></i></span><span><strong>Intrinsic pull&nbsp;→</strong>(own wish). Level 3: <b>teams choose it</b> over building their own.</span></li><li><span class="ap-stage" style="--s:3"><span class="ap-pic"><svg viewBox="0 0 160 94" data-viz aria-hidden="true"><rect class="f-a" x="66" y="33" width="28" height="28" rx="3"/><path class="ln-a" d="M22 16L60 34"/><rect class="f-p2" x="35" y="19" width="12" height="12" rx="2"/><circle class="f-d" cx="22" cy="16" r="7"/><path class="ln-a" d="M14 62L60 54"/><rect class="f-p2" x="31" y="52" width="12" height="12" rx="2"/><circle class="f-d" cx="14" cy="62" r="7"/><path class="ln-a" d="M138 16L100 34"/><rect class="f-p2" x="113" y="19" width="12" height="12" rx="2"/><circle class="f-d" cx="138" cy="16" r="7"/><path class="ln-a" d="M146 62L100 54"/><rect class="f-p2" x="117" y="52" width="12" height="12" rx="2"/><circle class="f-d" cx="146" cy="62" r="7"/><path class="hole" d="M80 33V61M66 47H94"/></svg></span><i></i></span><span><strong>Participatory</strong>(users contribute)</span></li></ol>
+      <p class="ap-cap" data-viz>Schematic</p>
+      <p class="fw-limit"><span><b>Under a mandate, usage proves little</b>; count exception requests and workarounds (<span class="fw-ours">in our view</span>).</span></p>
+    </article>
+    <article class="fw-card" data-entry="Platform J-curve" id="api-internal-data-products-jcurve">
+      <h3 class="fw-card__name">Platform J-curve</h3>
+      <p class="fw-src"><a href="https://dora.dev/research/2024/dora-report/2024-dora-accelerate-state-of-devops-report.pdf" target="_blank" rel="noopener">DORA, Google's research on software delivery; nearly 3,000 professionals, 2024</a></p>
+      <div class="fw-cols"><div>
+      <p>Productivity by platform age: <b>early gains, a dip, recovery</b>.</p>
+      <figure class="fw-fig ap-fig " data-viz><svg class="ap-l" role="img" aria-label="Schematic curve of productivity by platform age: early gains, a dip, then recovery." viewBox="0 0 520 250"><defs><pattern id="api-internal-data-products-jl" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" class="h-b"/></pattern></defs><rect fill="url(#api-internal-data-products-jl)" x="156.8" y="26" width="170.3" height="198"/><path class="ax" d="M2 224H518M2 224V26"/><path class="ln-a big" d="M7 172C40 132 64 78 102 78C158 78 180 172 242 172C314 172 362 78 508 78"/><text x="79.4" y="18" class="t" text-anchor="middle">early gains</text><text x="241.9" y="18" class="t tb" text-anchor="middle">a dip</text><text x="422.5" y="18" class="t" text-anchor="middle">recovery</text><text x="2" y="244">platform age</text><path class="ax" d="M95 239.5H510"/><path class="f-q" d="M509 234.5L518 239.5L509 244.5Z"/><text x="11" y="215">productivity</text></svg><svg class="ap-s" role="img" aria-label="Schematic curve of productivity by platform age: early gains, a dip, then recovery." viewBox="0 0 300 196"><defs><pattern id="api-internal-data-products-js" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" class="h-b"/></pattern></defs><rect fill="url(#api-internal-data-products-js)" x="90.8" y="26" width="97.7" height="144"/><path class="ax" d="M2 170H298M2 170V26"/><path class="ln-a big" d="M5 136C24 107 37 66 59 66C92 66 104 136 140 136C181 136 209 66 292 66"/><text x="46.4" y="18" class="t" text-anchor="middle">early gains</text><text x="139.6" y="18" class="t tb" text-anchor="middle">a dip</text><text x="243.2" y="18" class="t" text-anchor="middle">recovery</text><text x="2" y="190">platform age</text><path class="ax" d="M95 185.5H290"/><path class="f-q" d="M289 180.5L298 185.5L289 190.5Z"/><text x="11" y="161">productivity</text></svg><figcaption>Schematic</figcaption></figure>
+      <p><b>Plan for the dip:</b> agree on it with the funder first (<span class="fw-ours">in our view</span>).</p>
+      </div><div>
+      <p>Users (89% of respondents) against non-users:</p>
+      <div class="ap-div__h" data-viz aria-hidden="true"><span>non-users</span></div>
+      <ul class="ap-div" role="list"><li><span>individual productivity</span><span class="ap-div__t" data-viz aria-hidden="true"><i style="--v:25%"></i></span><span class="n">+8%</span></li><li><span>team performance</span><span class="ap-div__t" data-viz aria-hidden="true"><i style="--v:31.3%"></i></span><span class="n">+10%</span></li><li><span>throughput (how fast changes ship)</span><span class="ap-div__t is-neg" data-viz aria-hidden="true"><i style="--v:25%"></i></span><span class="n">−8%</span></li><li><span>change stability (more failures and rework)</span><span class="ap-div__t is-neg" data-viz aria-hidden="true"><i style="--v:43.8%"></i></span><span class="n">−14%</span></li></ul>
+      <p class="ap-only">Where <b>compulsory for all tasks</b>: throughput −6% (base not stated).</p>
+      </div></div>
+      <p class="fw-limit"><span>Associations, not cause: unstable teams may be those building platforms.</span></p>
+    </article>
+    <article class="fw-card" data-entry="DX Core 4">
+      <h3 class="fw-card__name">DX Core 4</h3>
+      <p class="fw-src"><a href="https://getdx.com/research/measuring-developer-productivity-with-the-dx-core-4/" target="_blank" rel="noopener">Noda and Tacho, DX</a>, <a href="https://leaddev.com/reporting/dx-core-4-aims-to-unify-developer-productivity-frameworks" target="_blank" rel="noopener" aria-label="LeadDev report, 2024">2024</a></p>
+      <p>Four developer experience (DX) numbers, <b>read together:</b></p>
+      <ul class="ap-core" role="list"><li><span class="ap-pic"><svg viewBox="0 0 120 34" data-viz aria-hidden="true"><path class="ln" d="M6 8H112"/><path class="ln-a" d="M22 8C34 8 32 26 44 26H66C78 26 76 8 88 8"/><circle class="f-d" cx="6" cy="8" r="5"/><circle class="f-d" cx="112" cy="8" r="5"/><circle class="f-a" cx="47" cy="26" r="5"/><circle class="f-a" cx="64" cy="26" r="5"/></svg></span><strong>Diffs (pull requests, code changes) per engineer</strong>never tracked by person</li><li><span class="ap-pic"><svg viewBox="0 0 120 34" data-viz aria-hidden="true"><circle class="f-a" cx="7" cy="8" r="5.500"/><circle class="f-a" cx="24" cy="8" r="5.500"/><circle class="f-a" cx="41" cy="8" r="5.500"/><circle class="f-a" cx="58" cy="8" r="5.500"/><circle class="f-a" cx="75" cy="8" r="5.500"/><circle class="f-a" cx="92" cy="8" r="5.500"/><circle class="f-a" cx="109" cy="8" r="5.500"/><circle class="f-a" cx="7" cy="26" r="5.500"/><circle class="f-a" cx="24" cy="26" r="5.500"/><circle class="f-a" cx="41" cy="26" r="5.500"/><circle class="f-a" cx="58" cy="26" r="5.500"/><circle class="f-a" cx="75" cy="26" r="5.500"/><circle class="f-a" cx="92" cy="26" r="5.500"/><circle class="f-a" cx="109" cy="26" r="5.500"/></svg></span><strong>Developer Experience Index</strong>one score from 14 survey questions to developers</li><li><span class="ap-pic"><svg viewBox="0 0 120 34" data-viz aria-hidden="true"><rect class="f-p" x="0" y="4" width="24" height="24" rx="3"/><path class="tick" d="M6.5 16.5l4 4.2l7 -8.4"/><rect class="f-p" x="31" y="4" width="24" height="24" rx="3"/><path class="tick" d="M37.5 16.5l4 4.2l7 -8.4"/><rect class="f-b" x="62" y="4" width="24" height="24" rx="3"/><path class="w" d="M69 11l10 10M79 11l-10 10"/><rect class="f-p" x="93" y="4" width="24" height="24" rx="3"/><path class="tick" d="M99.5 16.5l4 4.2l7 -8.4"/></svg></span><strong>Change fail rate</strong>DORA metric, share of changes that fail; levels → <a class="fw-ref" href="../engineering-health/index.html">Debt, bugs, outages and rewrites</a></li><li><span class="ap-pic"><svg viewBox="0 0 120 34" data-viz aria-hidden="true"><rect class="f-t" x="1" y="6" width="118" height="20" rx="3"/><rect class="f-a" x="1" y="6" width="62" height="20" rx="3"/></svg></span><strong>% of time on new capabilities</strong></li></ul>
+      <p class="ap-cap" data-viz>Schematic</p>
+      <p><b>No targets or rewards on diffs.</b></p>
+      <p class="fw-limit"><span>Vendor framework, proprietary questions. Its <a href="https://getdx.com/research/the-one-number-you-need-to-increase-roi-per-engineer/" target="_blank" rel="noopener">13 minutes saved weekly per developer per index point</a> is a correlation on self-reported data.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="api-internal-data-products-data" data-screen-label="Run data as a product"><div class="ps-inner">
+  <h2 class="ps-h2">Run data as a product</h2>
+  <p class="fw-why">Other teams build reports and decisions on your data. As a product, it has an owner and a promise about its quality.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="Data as a product" id="api-internal-data-products-product">
+      <h3 class="fw-card__name">Data as a product</h3>
+      <p class="fw-src"><a href="https://martinfowler.com/articles/data-monolith-to-mesh.html" target="_blank" rel="noopener">Zhamak Dehghani, 2019</a>, <a href="https://martinfowler.com/articles/data-mesh-principles.html" target="_blank" rel="noopener" aria-label="Zhamak Dehghani, 2020">2020</a>; <a href="https://martinfowler.com/articles/designing-data-products.html" target="_blank" rel="noopener">Kiran Prakash, 2024</a></p>
+      <ul class="ap-tick" role="list"><li>one named owner</li><li>one domain (business area)</li><li>published SLOs</li></ul>
+      <p>If its job needs <b>more than two sentences</b>, it is probably ill-defined.</p>
+      <figure class="fw-fig ap-job" data-viz role="img" aria-label="Schematic: two sentences for its job stay above the line; more than two cross it, and the data product is probably ill-defined."><div class="ap-job__g"><span class="ap-job__l"><i></i><i style="width:82%"></i></span><span class="ap-job__k">two sentences</span></div><div class="ap-job__g is-x"><span class="ap-job__l"><i style="width:64%"></i></span><span class="ap-job__k">probably ill-defined</span></div><figcaption>Its job, schematic</figcaption></figure>
+      <p class="ap-lead">The owner answers for:</p>
+      <ul class="ap-ans" role="list"><li>data quality</li><li>user satisfaction (NPS, Net Promoter Score)</li><li>consumers' time to find and use it</li></ul>
+      <p class="fw-limit"><span>Practitioner principles, no outcome study.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Data contract">
+      <h3 class="fw-card__name">Data contract</h3>
+      <p class="fw-src"><a href="https://andrew-jones.com/blog/data-contracts/" target="_blank" rel="noopener">Andrew Jones, 2021</a></p>
+      <p>The producing team publishes a <b>versioned schema</b> (fields and types) <b>designed for consumers</b>, not a copy of its database tables, and <b>guards it like a customer API</b> (avoids breaking changes).</p>
+      <figure class="fw-fig ap-fig is-dc" data-viz><svg class="ap-l" role="img" aria-label="Schematic: the producing team publishes a versioned schema to its consumers; the direct way from its database tables to the consumers is closed." viewBox="0 0 500 178"><text x="74" y="18" class="s" text-anchor="middle">producing team</text><text x="460" y="18" class="s" text-anchor="middle">consumers</text><rect class="frame" x="1" y="30" width="146" height="82" rx="4"/><rect class="box" x="16" y="44" width="32" height="24" rx="2"/><path class="ax" d="M16 52H48M16 60H48M28 44V68"/><rect class="box" x="58" y="44" width="32" height="24" rx="2"/><path class="ax" d="M58 52H90M58 60H90M70 44V68"/><rect class="box" x="100" y="44" width="32" height="24" rx="2"/><path class="ax" d="M100 52H132M100 60H132M112 44V68"/><rect class="box" x="37" y="78" width="32" height="24" rx="2"/><path class="ax" d="M37 86H69M37 94H69M49 78V102"/><rect class="box" x="79" y="78" width="32" height="24" rx="2"/><path class="ax" d="M79 86H111M79 94H111M91 78V102"/><rect class="hot" x="210" y="30" width="120" height="82" rx="4"/><text x="270" y="66" class="t" text-anchor="middle">versioned</text><text x="270" y="88" class="t" text-anchor="middle">schema</text><path class="ln-a" d="M148 71H202"/><path class="f-a" d="M200 66L209 71L200 76Z"/><path class="ln-a" d="M331 71L441.2 45.6"/><path class="f-a" d="M448 44L440.4 50.9L438.1 41.2Z"/><circle class="f-d" cx="460" cy="44" r="8"/><path class="ln-a" d="M331 71L441 71"/><path class="f-a" d="M448 71L439 76L439 66Z"/><circle class="f-d" cx="460" cy="71" r="8"/><path class="ln-a" d="M331 71L441.2 96.4"/><path class="f-a" d="M448 98L438.1 100.8L440.4 91.1Z"/><circle class="f-d" cx="460" cy="98" r="8"/><path class="dash-b" d="M74 112V150H460V116"/><circle class="f-b" cx="270" cy="150" r="11"/><path class="w" d="M266 146l8 8M274 146l-8 8"/><text x="74" y="170" text-anchor="middle">its database tables</text><text x="496" y="170" class="b" text-anchor="end">not a copy</text></svg><svg class="ap-s" role="img" aria-label="Schematic: the producing team publishes a versioned schema to its consumers; the direct way from its database tables to the consumers is closed." viewBox="0 0 300 178"><text x="49" y="18" class="s" text-anchor="middle">producing team</text><text x="300" y="18" class="s" text-anchor="end">consumers</text><rect class="frame" x="1" y="30" width="96" height="82" rx="4"/><rect class="box" x="12" y="42" width="32" height="24" rx="2"/><path class="ax" d="M12 50H44M12 58H44M24 42V66"/><rect class="box" x="54" y="42" width="32" height="24" rx="2"/><path class="ax" d="M54 50H86M54 58H86M66 42V66"/><rect class="box" x="33" y="76" width="32" height="24" rx="2"/><path class="ax" d="M33 84H65M33 92H65M45 76V100"/><rect class="hot" x="126" y="30" width="88" height="82" rx="4"/><text x="170" y="66" class="t" text-anchor="middle">versioned</text><text x="170" y="88" class="t" text-anchor="middle">schema</text><path class="ln-a" d="M98 71H118"/><path class="f-a" d="M116 66L125 71L116 76Z"/><path class="ln-a" d="M215 71L257.9 47.4"/><path class="f-a" d="M264 44L258.5 52.7L253.7 44Z"/><circle class="f-d" cx="276" cy="44" r="8"/><path class="ln-a" d="M215 71L257 71"/><path class="f-a" d="M264 71L255 76L255 66Z"/><circle class="f-d" cx="276" cy="71" r="8"/><path class="ln-a" d="M215 71L257.9 94.6"/><path class="f-a" d="M264 98L253.7 98L258.5 89.3Z"/><circle class="f-d" cx="276" cy="98" r="8"/><path class="dash-b" d="M49 112V150H276V116"/><circle class="f-b" cx="170" cy="150" r="11"/><path class="w" d="M166 146l8 8M174 146l-8 8"/><text x="49" y="170" text-anchor="middle">database tables</text><text x="300" y="170" class="b" text-anchor="end">not a copy</text></svg><figcaption>Schematic</figcaption></figure>
+      <p class="fw-limit"><span>The producer does the work, others benefit; agree on capacity first (<span class="fw-ours">in our view</span>).</span></p>
+    </article>
+    <article class="fw-card" data-entry="Data downtime">
+      <h3 class="fw-card__name">Data downtime</h3>
+      <p class="fw-src"><a href="https://montecarlo.ai/blog-the-rise-of-data-downtime" target="_blank" rel="noopener">Barr Moses, Monte Carlo, about 2019</a></p>
+      <p class="fw-plain">How long your data is wrong or missing.</p>
+      <p class="fw-formula">incidents per period × (average time to detect + average time to resolve)</p>
+      <p class="fw-plain">Example (ours): 4 incidents in a month, found after 3 hours, fixed 5 hours later: 4 × (3 + 5) = 32 bad hours; resolution takes longer: speed it up first. Two incidents on the same data at the same time: count those hours once.</p>
+      <p><span class="fw-ours">In our view</span>:</p>
+      <ul class="ap-down" role="list"><li><span>many incidents</span><span class="ap-down__t" data-viz aria-hidden="true"><i class="d" style="--x:2%;--w:4%"></i><i class="r" style="--x:6%;--w:4%"></i><i class="d" style="--x:18%;--w:4%"></i><i class="r" style="--x:22%;--w:4%"></i><i class="d" style="--x:33%;--w:4%"></i><i class="r" style="--x:37%;--w:4%"></i><i class="d" style="--x:51%;--w:4%"></i><i class="r" style="--x:55%;--w:4%"></i><i class="d" style="--x:68%;--w:4%"></i><i class="r" style="--x:72%;--w:4%"></i><i class="d" style="--x:86%;--w:4%"></i><i class="r" style="--x:90%;--w:4%"></i></span><span>→ <b>prevent</b></span></li><li><span>slow detection</span><span class="ap-down__t" data-viz aria-hidden="true"><i class="d" style="--x:6%;--w:20%"></i><i class="r" style="--x:26%;--w:4%"></i><i class="d" style="--x:56%;--w:20%"></i><i class="r" style="--x:76%;--w:4%"></i></span><span>→ <b>monitor</b></span></li><li><span>slow resolution</span><span class="ap-down__t" data-viz aria-hidden="true"><i class="d" style="--x:6%;--w:4%"></i><i class="r" style="--x:10%;--w:20%"></i><i class="d" style="--x:56%;--w:4%"></i><i class="r" style="--x:60%;--w:20%"></i></span><span>→ <b>name owners, write runbooks</b> (repair guides)</span></li></ul>
+      <p class="ap-down__k" data-viz aria-hidden="true"><span class="d">time to detect</span><span>time to resolve</span><span class="z">Schematic: one line is one period</span></p>
+      <p class="fw-limit"><span>Vendor metric; detecting more incidents raises it (<span class="fw-ours">in our view</span>); average time to resolve varies a lot by chance (→ <a class="fw-ref" href="../engineering-health/index.html">Debt, bugs, outages and rewrites</a>).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="api-internal-data-products-check" data-screen-label="Check that it worked (in our view)"><div class="ps-inner">
+  <h2 class="ps-h2">Check that it worked <span class="fw-ours">(in our view)</span></h2>
+  <p class="fw-why">Shipping it does not prove that people followed. Take the one number for your kind of product.</p>
+  <div class="fw-grid">
+    <div class="fw-card ap-check"><h3 class="fw-card__name">API</h3><p>Callers still on the old version on its announced last day (<b>aim: zero</b>); an engineer can count them in the logs.</p><figure class="fw-fig ap-fig ap-chk" data-viz><svg role="img" aria-label="Schematic: callers fall to zero on the last day." viewBox="0 0 310 92"><path class="ax" d="M0 66H310"/><rect class="f-p2" x="2" y="20" width="26" height="46" rx="2"/><rect class="f-p2" x="40" y="26" width="26" height="40" rx="2"/><rect class="f-p2" x="78" y="33" width="26" height="33" rx="2"/><rect class="f-p2" x="116" y="41" width="26" height="25" rx="2"/><rect class="f-p2" x="154" y="49" width="26" height="17" rx="2"/><rect class="f-p2" x="192" y="56" width="26" height="10" rx="2"/><rect class="f-p2" x="230" y="61" width="26" height="5" rx="2"/><circle class="ring" cx="281" cy="66" r="6"/><text x="0" y="86">callers</text><text x="310" y="86" class="s" text-anchor="end">last day: zero</text></svg><figcaption>Schematic</figcaption></figure></div>
+    <div class="fw-card ap-check"><h3 class="fw-card__name">Platform</h3><p>% of teams <b>free to leave that stay</b>; under a mandate, exception requests and workarounds.</p><figure class="fw-fig ap-fig ap-chk" data-viz><svg role="img" aria-label="Schematic: of the teams free to leave, some stay and some leave." viewBox="0 0 310 92"><rect class="frame" x="1" y="6" width="214" height="60" rx="4"/><circle class="f-d" cx="30" cy="24" r="7"/><circle class="f-d" cx="82" cy="24" r="7"/><circle class="f-d" cx="134" cy="24" r="7"/><circle class="f-d" cx="186" cy="24" r="7"/><circle class="f-d" cx="30" cy="50" r="7"/><circle class="f-d" cx="82" cy="50" r="7"/><circle class="f-d" cx="134" cy="50" r="7"/><circle class="f-d" cx="186" cy="50" r="7"/><circle class="ring q" cx="262" cy="24" r="7"/><path class="dash" d="M219 24H246"/><path class="f-q" d="M243 19L252 24L243 29Z"/><circle class="ring q" cx="262" cy="50" r="7"/><path class="dash" d="M219 50H246"/><path class="f-q" d="M243 45L252 50L243 55Z"/><text x="0" y="86" class="s">stay</text><text x="262" y="86" text-anchor="middle">leave</text></svg><figcaption>Schematic</figcaption></figure></div>
+    <div class="fw-card ap-check"><h3 class="fw-card__name">Data</h3><p><b>Days from request</b> to first use.</p><figure class="fw-fig ap-fig ap-chk" data-viz><svg role="img" aria-label="Schematic: days from request to first use." viewBox="0 0 310 92"><path class="ln-a" d="M8 44H296"/><path class="ln-a" d="M44 37V51"/><path class="ln-a" d="M80 37V51"/><path class="ln-a" d="M116 37V51"/><path class="ln-a" d="M152 37V51"/><path class="ln-a" d="M188 37V51"/><path class="ln-a" d="M224 37V51"/><path class="ln-a" d="M260 37V51"/><circle class="f-d" cx="8" cy="44" r="8"/><rect class="f-a" x="-8" y="-8" width="16" height="16" rx="2" transform="translate(299 44) rotate(45)"/><text x="0" y="86" class="s">request</text><text x="155" y="86" text-anchor="middle">days</text><text x="310" y="86" class="s" text-anchor="end">first use</text></svg><figcaption>Schematic</figcaption></figure></div>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="api-internal-data-products-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Avoid the breaking change first; a new version comes last</p><p>This page explains dated versions. In his view versions confuse users, and each one adds endpoints (API addresses) to test and support. He accepts one when a change is worth that cost, never for neatness. One engineer's opinion.</p><blockquote>“In short, you should only use API versioning as a last resort.”</blockquote><figcaption><b>Sean Goedecke, software engineer</b> <a href="https://www.seangoedecke.com/good-api-design/" target="_blank" rel="noopener">seangoedecke.com, August 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Do not start an internal platform team too early</p><p>Her rough line is 50 or more engineers. Then consider one when several teams solve the same problem themselves, or growth creates a problem that needs its own team. Her judgment, not a measured limit.</p><blockquote>“you have 50 plus engineers. I don't think this is the kind of thing that you start when you are 10 engineers, right?”</blockquote><figcaption><b>Camille Fournier, former head of platform engineering, Two Sigma</b> <a href="https://www.youtube.com/watch?v=hZSh0rs20uI" target="_blank" rel="noopener">Lenny's Podcast, September 2024</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Start data contracts where teams want new data streams</p><p>Look first for a team that needs new data. At GoCardless, teams whose services use other services' data adopted most; analytics and data science teams came more slowly. His report after six months, on a vendor's blog.</p><blockquote>“our best adoption has come when teams want new data streams versus trying to migrate over services that are already in production.”</blockquote><figcaption><b>Andrew Jones, GoCardless</b> <a href="https://montecarlo.ai/blog-data-contracts" target="_blank" rel="noopener">Monte Carlo blog, July 2022</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="api-internal-data-products-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../plan-and-release/index.html"><span>The safe change needs a date:</span><b><span aria-hidden="true">→ </span>Slices, dates, go/no-go, releases.</b></a></li><li><a href="../engineering-health/index.html"><span>Changes often fail:</span><b><span aria-hidden="true">→ </span>Debt, bugs, outages and rewrites.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Build, run and connect”</p>
+    <ul class="fw-chips" role="list"><li><a href="../engineering-health/index.html">Debt, bugs, outages and rewrites</a></li><li><a href="../ai-design-and-own-use/index.html">AI feature design and own use</a></li><li><a href="../supplier-shock/index.html">Supplier shocks and lock-in</a></li><li><a href="../buy-partner-merge/index.html">Buy, partner, acquire, merge products</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: delivery</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/delivery.md">pro/delivery.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"API": ["application programming interface", "The agreed way for one program to ask another for data or actions, like a menu for ordering in a restaurant."], "compile into a program": ["turn the written code into software that runs", "If this step fails, the caller's developers cannot even start their software."], "wire": ["what travels between two programs", "The messages sent over the network. An old program must still be able to read them."], "semantic": ["about the meaning", "The reply arrives, but it must mean the same: a price in dollars must not quietly become cents."], "field": ["one named piece of data", "For example email or price in a customer record."], "type or default": ["kind of value, or value used when none is given", "Type: text, number, date. Default: a list shows 20 items unless the caller asks for more."], "required request field": ["data that each call must now send", "Old programs do not send it, so their calls fail."], "schema diff": ["comparison of the old and the new data description", "A tool lists which fields and types changed, as a text comparison marks changed lines."], "IPv6 values": ["the newer, longer internet addresses", "IPv4 is the older, shorter kind. A field or program made for it has no room for the longer ones and fails."], "observable behavior": ["anything that a caller can notice", "For example the order of a list or the words of an error message, even if nobody promised it."], "enum": ["fixed list of allowed values", "For example paid, unpaid. An old program that receives a new value, refunded, may stop."], "automated tests": ["checks that a computer runs by itself", "For example: the reply contains an email address. A failed check shows at once what a change breaks."], "public Java libraries": ["ready-made code that other programs use", "Java is a programming language; Maven Central is the public place where such code is shared."], "log use": ["record each call automatically", "The record shows which caller still uses which field, before you remove one."], "Deprecation and Sunset HTTP headers": ["two dated notes that a server adds to a reply", "RFCs are numbered documents with internet rules: 9745 defines Deprecation (outdated since), 8594 defines Sunset (ends on). Programs can read both."], "only hints": ["announcements that nothing enforces", "Programs may ignore them. That is why you also contact the owners of the calling programs."], "410 Gone": ["web error for: removed for good", "The call fails and brings no data. Shopify and Meta answer from another version instead."], "Chubby": ["a locking service inside Google", "Other Google programs ask it which of them may change shared data. Their owners began to assume that it never fails."], "hidden dependencies": ["programs that rely on you without your knowledge", "You learn of them when your service stops and they fail."], "exception requests and workarounds": ["signs that teams avoid the platform", "A team asks for permission not to use it, or quietly builds its own way around it."], "J-curve": ["a fall before the rise", "The line dips, then climbs, like the letter J. Example: a team is slower while it learns a new tool."], "Associations, not cause": ["numbers that occur together, not proof", "Perhaps unstable teams build platforms more often. Then the platform did not make them unstable, and less platform would not help."], "pull requests": ["proposed code changes", "A developer asks colleagues to check a change before it joins the shared code."], "Developer Experience Index": ["score for how well developers can work", "DX turns developers' answers about their daily work into one score; higher is better. An index point is one step on it."], "proprietary questions": ["questions that belong to the vendor", "The company DX keeps the exact wording to itself, so outsiders cannot check it."], "correlation": ["two numbers that rise or fall together", "It does not prove cause: ice cream sales and sunburn rise together, because of the sun."], "versioned schema": ["numbered description of the data", "It lists each field and its type. A change gets a new number, so users see that it changed."], "database tables": ["the team's own inner storage", "The team may rearrange them at any time; reports that read them directly would then break."], "retirement clock": ["time until an old version stops working", "When it starts depends on the company: at the release, at the next version or at the notice. See the table."], "change stability": ["how seldom changes cause trouble", "DORA counts changes that fail and the repair work that follows. Minus 14% means more of both, so lower is worse."], "free to leave": ["not forced to use the platform", "They may build or buy their own tool without asking. If they stay, the platform probably helps them."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metrics — North Star, AARRR, HEART & the AI stack — product-skill field guide</title>
-<meta name="description" content="Pick ONE metric framework and instrument it: a North Star with 3–5 movable inputs and paired guardrails, the AARRR funnel with Quick-Ratio growth accounting, HEART for feature UX, consumer-app retention bands, the L.E.K. value-driver tree, and the three-tier AI metric stack.">
+<meta name="description" content="Choose one main metric, the North Star, with 3–5 inputs and paired guardrails. Also: the AARRR stages with the Quick Ratio, HEART for one feature, retention bands for consumer apps, and three tiers of AI metrics.">
 <meta name="theme-color" content="#16130e">
 <meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Metrics — North Star, AARRR, HEART & the AI stack — product-skill">
-<meta property="og:description" content="Instrument ONE metric, not the table. Every metric is a proxy — pair a guardrail.">
+<meta property="og:description" content="Pick one main metric, and check that it still shows real value.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/topics.css">
 <link rel="stylesheet" href="../../assets/glossary.css">
 <link rel="stylesheet" href="../../tools/w/widgets.css">
 <style>
@@ -28,14 +29,15 @@
 .mx-tree__crown b { font-family: var(--serif); font-weight: 500; font-size: clamp(19px,2.2vw,24px); color: var(--on-dark); display: block; margin-top: 4px; }
 .mx-tree__spine { width: 2px; height: 26px; background: var(--hair-dark); }
 .mx-tree__bus { width: min(560px, 100%); height: 2px; background: var(--hair-dark); position: relative; }
-.mx-tree__leaves { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
-.mx-leaf { position: relative; border: 1px solid var(--hair-dark); border-radius: 8px; padding: 14px 10px; background: rgba(240,235,224,.03); }
-.mx-leaf::before { content: ""; position: absolute; left: 50%; top: -25px; width: 2px; height: 25px; background: var(--hair-dark); }
-.mx-leaf__n { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--accent-on-dark); }
-.mx-leaf__t { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--on-dark-70); margin-top: 4px; text-transform: uppercase; }
-.mx-tree__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 22px; }
-.mx-tree__ex { font-family: var(--mono); font-size: 11px; color: var(--on-dark-70); }
-.mx-tree__ex b { color: var(--on-dark); font-weight: 400; }
+.mx-tree__sum { display: block; margin-top: 4px; font-size: 15px; color: var(--on-dark-70); }
+.mx-tree__leaves { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; margin-top: 24px; }
+.mx-leaf { position: relative; border: 1px solid var(--hair-dark); border-radius: 8px; padding: 16px 16px 14px; background: rgba(240,235,224,.03); }
+.mx-leaf::before { content: ""; position: absolute; left: 50%; top: -25px; width: 2px; height: 24px; background: var(--hair-dark); }
+.mx-leaf + .mx-leaf::after { content: "×"; position: absolute; right: calc(100% + 8px); top: 42px; width: 20px; text-align: center; font-size: 24px; line-height: 1; color: var(--accent-on-dark); }
+.mx-leaf__t { font-size: 15px; line-height: 1.35; color: var(--on-dark-70); margin: 0; }
+.mx-leaf__v { font-family: var(--serif); font-size: 32px; line-height: 1.15; color: var(--on-dark); margin: 6px 0 10px; }
+.mx-leaf__g { margin: 0; padding-top: 10px; border-top: 1px dashed var(--hair-dark); font-size: 14px; line-height: 1.4; color: var(--on-dark-70); }
+.mx-leaf__g b { display: block; font-weight: 600; color: var(--accent-on-dark); }
 
 /* formula card (Quick Ratio) */
 .mx-formula {
@@ -55,17 +57,49 @@
 .mx-stage__k { font-family: var(--mono); font-size: 13px; font-weight: 700; color: #fff; width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; flex-shrink: 0; }
 .mx-stage__name { font-family: var(--serif); font-size: 18px; color: var(--ink-800); min-width: 118px; }
 .mx-stage__desc { font-size: 13.5px; color: var(--ink-600); line-height: 1.45; }
+.mx-stage__track { flex: 0 0 100%; padding-left: 44px; margin-top: -6px; font-size: 13.5px; line-height: 1.45; color: var(--ink-600); }
+.mx-stage__track b { color: var(--ink-800); }
+.mx-stage { flex-wrap: wrap; }
+@media (max-width: 560px) { .mx-stage__track { padding-left: 0; margin-top: 0; } }
 .mx-stage--resurrect { border-style: dashed; border-color: rgba(124,58,237,.5); background: rgba(124,58,237,.05); }
 
-/* benchmark bar */
-.mx-bench { display: flex; flex-direction: column; gap: 12px; }
-.mx-bar { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 14px; }
-.mx-bar__lab { font-family: var(--mono); font-size: 12px; color: var(--on-dark); }
-.mx-bar__track { display: flex; height: 22px; border-radius: 5px; overflow: hidden; border: 1px solid var(--hair-dark); }
-.mx-seg { display: grid; place-items: center; font-family: var(--mono); font-size: 10px; color: #fff; white-space: nowrap; }
-.mx-seg--weak { background: rgba(168,68,44,.55); }
-.mx-seg--decent { background: rgba(201,154,58,.6); }
-.mx-seg--strong { background: rgba(47,111,94,.7); }
+/* benchmark bars: one scale, 0 to 50%; darker to lighter = weak to strong */
+.mx-h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; margin: 0 0 10px; color: var(--on-dark); }
+.mx-bench { display: flex; flex-direction: column; gap: 14px; max-width: 760px; }
+.mx-key { display: flex; gap: 20px; margin: 0 0 2px 52px; font-size: 14px; color: var(--on-dark-70); }
+.mx-key span { display: inline-flex; align-items: center; gap: 7px; }
+.mx-key i { width: 14px; height: 14px; border-radius: 3px; }
+.mx-bar { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 4px 12px; }
+.mx-bar__lab { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--on-dark); }
+.mx-bar__track { display: flex; gap: 2px; height: 20px; }
+.mx-seg { display: block; box-sizing: border-box; }
+.mx-seg:first-child { border-radius: 4px 0 0 4px; } .mx-seg:last-child { border-radius: 0 4px 4px 0; }
+.mx-seg--weak { background: #57515f; }
+.mx-seg--decent { background: #7f56d9; }
+.mx-seg--strong { background: #c8b6ff; }
+.mx-bar__txt { grid-column: 2; margin: 0; font-size: 14px; line-height: 1.4; color: var(--on-dark-70); }
+.mx-bar--axis > div { display: flex; justify-content: space-between; border-top: 1px solid var(--hair-dark); padding-top: 5px; font-family: var(--mono); font-size: 12px; color: var(--on-dark-55); }
+
+/* HEART example */
+.mx-heart { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.45; color: var(--on-dark-70); }
+.mx-heart th, .mx-heart td { text-align: left; vertical-align: top; padding: 11px 18px 11px 0; border-top: 1px solid var(--hair-dark); font-weight: 400; }
+.mx-heart thead th { border-top: 0; padding-top: 0; font-size: 14px; color: var(--on-dark-55); }
+.mx-heart tbody th { font-weight: 600; color: var(--on-dark); white-space: nowrap; }
+.mx-heart tbody th span { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 10px; border-radius: 6px; background: rgba(124,58,237,.35); font-family: var(--mono); font-size: 13px; }
+.mx-heart td:last-child { color: var(--on-dark); }
+
+/* first step */
+.mx-first { max-width: 640px; margin: 26px 0 0; padding: 14px 20px; border-left: 3px solid var(--accent-on-dark); border-radius: 0 8px 8px 0; background: rgba(124,58,237,.18); font-size: 18px; line-height: 1.45; color: var(--on-dark); }
+.mx-first b { display: block; font-size: 14px; font-weight: 600; color: var(--accent-on-dark); }
+
+/* which one do you need */
+.mx-cap { margin: 0 0 10px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.mx-pick { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.mx-pick a { position: relative; display: flex; flex-direction: column; padding: 20px 46px 20px 20px; border: 1px solid var(--hair); border-radius: 10px; background: var(--cream-card); text-decoration: none; }
+.mx-pick span { display: block; font-size: 16px; line-height: 1.4; color: var(--ink-600); }
+.mx-pick b { display: block; margin-top: auto; padding-top: 8px; font-family: var(--serif); font-weight: 500; font-size: 23px; color: var(--accent-deep); }
+.mx-pick i { position: absolute; right: 18px; bottom: 20px; font-style: normal; font-size: 19px; color: var(--accent); }
+.mx-pick a:hover { border-color: var(--accent); }
 
 /* three-tier AI pyramid */
 .mx-pyr { display: flex; flex-direction: column; align-items: center; gap: 8px; }
@@ -78,9 +112,40 @@
 .mx-tier__owner { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-on-dark); }
 .mx-tier__desc { font-size: 13.5px; line-height: 1.5; color: var(--on-dark-70); margin: 6px 0 0; }
 @media (max-width: 620px) {
-  .mx-tree__leaves { grid-template-columns: repeat(2, 1fr); }
   .mx-tier--q, .mx-tier--x, .mx-tier--u { width: 100%; }
   .mx-stage { flex-wrap: wrap; }
+}
+/* the bus line joins the first and the last input, at every width */
+.mx-tree__bus { width: calc(66.67% + 25px); }
+.mx-leaf::before { margin-left: -1px; }
+/* cards: two or five in a grid fill the whole width */
+@media (min-width: 1000px) {
+  .ps-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ps-grid:has(> .ps-sector:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ps-grid:has(> .ps-sector:nth-child(5):last-child) > * { grid-column: span 2; }
+  .ps-grid:has(> .ps-sector:nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
+}
+.ps-sector__tag { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; letter-spacing: 0; text-transform: none; color: var(--ink-600); margin: 6px 0 0; }
+.ps-stat .ps-chip { margin-top: auto; }
+.ps-tf__cell--fix .ps-tf__tag::before { width: 5px; height: 9px; margin: 0 3px 0 2px; }
+.ps-rel { display: flex; flex-direction: column; align-items: flex-start; }
+.ps-rel .ps-rel__arrow { margin-top: auto; padding-top: 12px; }
+@media (min-width: 900px) {
+  .fw-voices.is-1 { grid-template-columns: minmax(0, 1fr); }
+  .fw-voices.is-1 .fw-voice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: 34px; }
+  .fw-voices.is-1 blockquote { grid-column: 2; grid-row: 1 / 3; align-self: start; margin-top: 0; }
+  .fw-voices.is-1 .fw-voice > p:not(.fw-voice__head) { margin-bottom: 16px; }
+  .fw-voices.is-1 figcaption { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .mx-tree__bus { display: none; }
+  .mx-tree__leaves { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 0; }
+  .mx-leaf { padding: 14px; }
+  .mx-leaf::before { display: none; }
+  .mx-leaf + .mx-leaf::after { right: auto; left: 0; top: -28px; width: 100%; }
+  .mx-leaf__v { margin: 2px 0 8px; }
+  .mx-key { margin-left: 0; }
+  .mx-bar__txt { grid-column: 1 / -1; }
 }
 </style>
 </head>
@@ -96,11 +161,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="../../start/index.html">Start</a>
       <a class="ps-door" href="../../guide/index.html" aria-current="page">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html">Topics</a>
       <a class="ps-door" href="../../pro/index.html">PRO</a>
       <a class="ps-door" href="../../templates/index.html">Templates</a>
       <a class="ps-door" href="../../tools/index.html">Tools</a>
       <a class="ps-door" href="../../reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -119,13 +185,15 @@
 <!-- ===== Right-side scroll-spy rail ===== -->
 <nav class="ps-rail" aria-label="On this page">
   <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#which" data-target="Which one?"><span class="ps-rail__label">Which one?</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Three rules"><span class="ps-rail__label">Three rules</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#north-star" data-target="North Star"><span class="ps-rail__label">North Star</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#aarrr" data-target="AARRR"><span class="ps-rail__label">AARRR</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#benchmarks" data-target="Benchmarks"><span class="ps-rail__label">HEART &amp; bands</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#benchmarks" data-target="Benchmarks"><span class="ps-rail__label">HEART, retention</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#judgment" data-target="Judgment"><span class="ps-rail__label">Judgment</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#value-tree" data-target="Value tree"><span class="ps-rail__label">Finance &amp; value</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#ai-stack" data-target="AI stack"><span class="ps-rail__label">AI stack</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
 </nav>
 
@@ -141,57 +209,69 @@
         <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#3b5bdb;"></span>Measurement</span>
       </div>
       <p class="ps-eyebrow" data-reveal>North Star · AARRR · HEART · AI stack</p>
-      <h1 class="ps-hero__oneliner" data-reveal>Instrument <em>one</em> metric, not the table — and every metric is a bet that it still tracks real value.</h1>
-      <p class="ps-hero__sub" data-reveal>A North Star is one value-delivery metric plus 3–5 movable inputs, each with a guardrail. Pick a framework and instrument it; don't dump the whole menu and call it measurement.</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Pick <em>one</em> main metric, and check that it still shows real value.</h1>
+      <p class="ps-hero__sub" data-reveal>This page helps you choose the main metric that shows whether your product gives people value. That metric is called the North Star. It has <span style="white-space:nowrap">3–5</span> inputs that your team can change.</p>
+      <p class="mx-first" data-reveal><b>First step</b> Write down, in one sentence, the moment when a user gets value from your product.</p>
 
-      <!-- Signature diagram: the North Star input tree -->
+      <!-- Signature diagram: a worked North Star with its inputs and guardrails -->
       <div class="ps-stage" data-reveal>
         <div class="mx-tree">
           <div class="mx-tree__crown">
-            <p class="ps-kicker">One value-delivery metric</p>
-            <b>North Star</b>
+            <p class="ps-kicker">North Star · example: Spotify</p>
+            <b>Time spent listening</b>
+            <span class="mx-tree__sum">about 58.1 billion minutes a week</span>
           </div>
           <div class="mx-tree__spine" aria-hidden="true"></div>
           <div class="mx-tree__bus" aria-hidden="true"></div>
           <div class="mx-tree__leaves" data-stagger="scale">
-            <div class="mx-leaf"><span class="mx-leaf__n">01</span><p class="mx-leaf__t">Movable input</p></div>
-            <div class="mx-leaf"><span class="mx-leaf__n">02</span><p class="mx-leaf__t">Movable input</p></div>
-            <div class="mx-leaf"><span class="mx-leaf__n">03</span><p class="mx-leaf__t">Movable input</p></div>
-            <div class="mx-leaf"><span class="mx-leaf__n">04</span><p class="mx-leaf__t">Movable input</p></div>
-          </div>
-          <div class="mx-tree__legend">
-            <span class="mx-tree__ex">Spotify = <b>time spent listening</b></span>
-            <span class="mx-tree__ex">Airbnb = <b>nights booked</b></span>
-            <span class="mx-tree__ex">Slack = <b>messages sent</b></span>
+            <div class="mx-leaf"><p class="mx-leaf__t">People who listen each week</p><p class="mx-leaf__v">220M</p><p class="mx-leaf__g"><b>Guardrail</b> New users still come back on day 7</p></div>
+            <div class="mx-leaf"><p class="mx-leaf__t">Sessions per person per week</p><p class="mx-leaf__v">11</p><p class="mx-leaf__g"><b>Guardrail</b> People do not skip more songs per session</p></div>
+            <div class="mx-leaf"><p class="mx-leaf__t">Minutes per session</p><p class="mx-leaf__v">24</p><p class="mx-leaf__g"><b>Guardrail</b> “Thumbs-down” per session does not go up</p></div>
           </div>
         </div>
-        <p class="ps-stage__cap">3–5 movable inputs — survivorship caveat: those look obvious only in hindsight.</p>
+        <p class="ps-stage__cap">Illustrative numbers. Multiply the three inputs and you get the North Star. Your team changes the inputs. A guardrail is a number that must not get worse.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHICH ONE ===== -->
+  <section class="ps-band ps-band--cream" id="which" data-screen-label="Which one?">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Choose</p>
+        <h2 class="ps-h2" data-reveal>Which one do you need?</h2>
+      </div>
+      <div class="mx-pick" data-stagger>
+        <a href="#north-star"><span>Does the whole product give value?</span><b>North Star</b><i aria-hidden="true">&darr;</i></a>
+        <a href="#aarrr"><span>Where do people drop out?</span><b>AARRR</b><i aria-hidden="true">&darr;</i></a>
+        <a href="#benchmarks"><span>Is one feature good to use?</span><b>HEART</b><i aria-hidden="true">&darr;</i></a>
+        <a href="#ai-stack"><span>Does an AI feature do its job?</span><b>AI stack</b><i aria-hidden="true">&darr;</i></a>
       </div>
     </div>
   </section>
 
   <!-- ===== CORE-3 ===== -->
-  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Three rules">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Above the fold</p>
-        <h2 class="ps-h2" data-reveal>The three moves that carry the measurement.</h2>
+        <p class="ps-eyebrow" data-reveal>Before you measure</p>
+        <h2 class="ps-h2" data-reveal>Three rules to keep in mind.</h2>
       </div>
       <div class="ps-takeaways" data-stagger>
         <div class="ps-take">
           <span class="ps-take__n">01</span>
-          <p class="ps-take__t">Instrument ONE metric, not the table.</p>
-          <p class="ps-take__b">Pick a single framework and wire it up — a North Star is one value-delivery metric plus 3–5 movable inputs. Don't dump the whole table.</p>
+          <p class="ps-take__t">One main metric, not a long list.</p>
+          <p class="ps-take__b">Choose one framework from this page and track it well. Do not track all of them.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">02</span>
-          <p class="ps-take__t">Every metric is a proxy — pair a guardrail.</p>
-          <p class="ps-take__b">Name how it could rise <em>while value falls</em>, then always ship a paired guardrail (what must NOT degrade). Goodhart: a North Star that becomes the target gets gamed.</p>
+          <p class="ps-take__t">Every metric can mislead. Add a guardrail.</p>
+          <p class="ps-take__b">Ask how the number could rise <em>while value falls</em>. Then add a second number that must not get worse. Goodhart's law: a metric that becomes the target gets gamed.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">03</span>
-          <p class="ps-take__t">Once the product acts, count jobs not events.</p>
-          <p class="ps-take__b">For agentic/AI features, measure jobs completed, not events fired. "Messages sent" rewards a chatbot that loops — track resolved-without-handoff and task success.</p>
+          <p class="ps-take__t">When an AI does the work, count finished jobs.</p>
+          <p class="ps-take__b">When people write the messages, “messages sent” can show value. When a chatbot writes them, it rewards a chatbot that loops. Count problems solved without a person.</p>
         </div>
       </div>
     </div>
@@ -208,27 +288,27 @@
 
       <div class="ps-grid" data-stagger>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Two-sided → two North Stars</h3><span class="ps-heur__src">canon</span></div>
-          <p class="ps-heur__body">Two-sided marketplaces need <b>TWO North Stars</b> — supply + demand liquidity. A single number hides the constrained side.</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">The exception: marketplaces</h3><span class="ps-heur__src">established</span></div>
+          <p class="ps-heur__body">A two-sided marketplace needs <b>two North Stars</b>: one for supply and one for demand (liquidity). A single number hides the side that is short.</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Proxy, re-validated</h3><span class="ps-heur__src">canon</span></div>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Proxy, re-validated</h3><span class="ps-heur__src">established</span></div>
           <p class="ps-heur__body">The North Star is a bet on value. <b>Re-validate quarterly</b> that it still correlates with retention/revenue — a metric that drifts from value silently misleads.</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Survivorship caveat</h3><span class="ps-heur__src">house</span></div>
-          <p class="ps-heur__body">Spotify's "time spent listening", Airbnb's "nights booked", Slack's "messages sent" look obvious <b>only in hindsight</b>. Derive yours from value delivered, not by analogy.</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Survivorship caveat</h3><span class="ps-heur__src">our view</span></div>
+          <p class="ps-heur__body">Spotify's "time spent listening", Airbnb's "nights booked", Slack's "messages sent" (people write them) look obvious <b>only in hindsight</b>. Derive yours from the value you deliver, not by analogy.</p>
         </article>
       </div>
 
-      <p class="ps-kicker" data-reveal style="margin:34px 0 14px;">Guardrail taxonomy · pair at least one</p>
+      <p class="ps-kicker" data-reveal style="margin:34px 0 14px;">Guardrails · add at least one</p>
       <div class="ps-grid" data-stagger="scale">
         <article class="ps-sector">
           <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#2f6f5e;">Q</span><h3 class="ps-sector__name">Quality / health</h3></div>
           <p class="ps-sector__tag">Does the core experience hold?</p>
         </article>
         <article class="ps-sector">
-          <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#c99a3a;">S</span><h3 class="ps-sector__name">Customer sentiment</h3></div>
+          <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#c99a3a;color:#16130e;">S</span><h3 class="ps-sector__name">Customer sentiment</h3></div>
           <p class="ps-sector__tag">Are users still glad they came?</p>
         </article>
         <article class="ps-sector">
@@ -252,17 +332,17 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>AARRR / Pirate Metrics · McClure</p>
-        <h2 class="ps-h2" data-reveal>The funnel — and the stage most teams forget.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Trace a retention problem <b>upstream</b> — it's often an Activation / time-to-value miss, not Acquisition. Pair any retention fix with a guardrail + North-Star input so you don't fix one stage while degrading another.</p>
+        <h2 class="ps-h2" data-reveal>Five stages, and one more that most teams forget.</h2>
+        <p class="ps-lead ps-measure" data-reveal>AARRR splits a customer's path into stages, so you can see where people drop out. Trace a retention problem <b>upstream</b> (to an earlier stage) — it's often an Activation / time-to-value miss, not Acquisition. Pair any retention fix with a guardrail + North-Star input so you don't fix one stage while degrading another.</p>
       </div>
 
       <div class="mx-funnel" data-stagger="left">
-        <div class="mx-stage"><span class="mx-stage__k" style="background:#d97757;">A</span><span class="mx-stage__name">Acquisition</span><span class="mx-stage__desc">Signups / downloads / MAU — <b>vanity</b> without what follows.</span></div>
-        <div class="mx-stage"><span class="mx-stage__k" style="background:#c99a3a;">A</span><span class="mx-stage__name">Activation</span><span class="mx-stage__desc">The "aha" within ~7 days — the real gate. <b>Value</b>, not vanity.</span></div>
-        <div class="mx-stage"><span class="mx-stage__k" style="background:#2f6f5e;">R</span><span class="mx-stage__name">Retention</span><span class="mx-stage__desc">Week-4 cohort retention — trace a leak here back <b>upstream</b>.</span></div>
-        <div class="mx-stage"><span class="mx-stage__k" style="background:#3b5bdb;">R</span><span class="mx-stage__name">Revenue</span><span class="mx-stage__desc">Where value gets captured — still <b>value</b>, not a headline.</span></div>
-        <div class="mx-stage"><span class="mx-stage__k" style="background:#7c3aed;">R</span><span class="mx-stage__name">Referral</span><span class="mx-stage__desc">Users bringing users — compounding, if the loop is real.</span></div>
-        <div class="mx-stage mx-stage--resurrect"><span class="mx-stage__k" style="background:#6d28d9;">R</span><span class="mx-stage__name">Resurrection</span><span class="mx-stage__desc">Win-back — <b>the often-missed stage</b>. Churned isn't gone forever.</span></div>
+        <div class="mx-stage"><span class="mx-stage__k" style="background:#d97757;color:#16130e;">A</span><span class="mx-stage__name">Acquisition</span><span class="mx-stage__desc">Signups / downloads / MAU — <b>vanity</b> without what follows.</span><span class="mx-stage__track"><b>Track:</b> signups by channel, cost to win a customer (CAC)</span></div>
+        <div class="mx-stage"><span class="mx-stage__k" style="background:#c99a3a;color:#16130e;">A</span><span class="mx-stage__name">Activation</span><span class="mx-stage__desc">The "aha" within ~7 days — the real gate. <b>Value</b>, not vanity.</span><span class="mx-stage__track"><b>Track:</b> share who finish onboarding, time to first value</span></div>
+        <div class="mx-stage"><span class="mx-stage__k" style="background:#2f6f5e;">R</span><span class="mx-stage__name">Retention</span><span class="mx-stage__desc">Week-4 cohort retention — trace a leak here back <b>upstream</b>.</span><span class="mx-stage__track"><b>Track:</b> retention curve by signup month, churn rate, DAU ÷ MAU</span></div>
+        <div class="mx-stage"><span class="mx-stage__k" style="background:#3b5bdb;">R</span><span class="mx-stage__name">Revenue</span><span class="mx-stage__desc">Where value gets captured — still <b>value</b>, not a headline.</span><span class="mx-stage__track"><b>Track:</b> free-to-paid conversion, revenue per user, lifetime value (LTV)</span></div>
+        <div class="mx-stage"><span class="mx-stage__k" style="background:#7c3aed;">R</span><span class="mx-stage__name">Referral</span><span class="mx-stage__desc">Users bringing users — compounding, if the loop is real.</span><span class="mx-stage__track"><b>Track:</b> invites sent per user, share of invites accepted</span></div>
+        <div class="mx-stage mx-stage--resurrect"><span class="mx-stage__k" style="background:#6d28d9;">+</span><span class="mx-stage__name">Resurrection</span><span class="mx-stage__desc">An extra stage, not one of the five letters: <b>win people back</b>. Users who left are not gone forever.</span><span class="mx-stage__track"><b>Track:</b> users back after a month away</span></div>
       </div>
 
       <div class="mx-formula" data-reveal>
@@ -285,36 +365,54 @@
   <section class="ps-band ps-band--dark" id="benchmarks" data-screen-label="Benchmarks">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>HEART · Google — and the bands</p>
-        <h2 class="ps-h2" data-reveal>Feature-level UX, and the numbers that anchor realism.</h2>
-        <p class="ps-lead ps-measure" data-reveal><b>HEART</b> — Happiness / Engagement / Adoption / Retention / Task-success — runs through Goals → Signals → Metrics at the feature/UX level, not the company level. Pick the 1–2 rows the feature actually moves.</p>
+        <p class="ps-eyebrow" data-reveal>HEART · Google</p>
+        <h2 class="ps-h2" data-reveal>Is this one feature good to use?</h2>
+        <p class="ps-lead ps-measure" data-reveal><b>HEART</b> looks at one feature, not at the whole company. Each row goes from a goal, to a signal you can see, to a number you track. Pick the 1–2 rows that your feature should change.</p>
       </div>
 
-      <div class="ps-grid" data-stagger style="margin-bottom:38px;">
+      <p class="mx-cap" data-reveal style="color:var(--on-dark-70);">Example (illustrative): “Saved Replies” for support agents</p>
+      <table class="mx-heart ps-stacktable" data-reveal>
+        <thead><tr><th scope="col">Row</th><th scope="col">Goal</th><th scope="col">Signal</th><th scope="col">Metric to reach</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span aria-hidden="true">H</span>Happiness</th><td data-th="Goal">Agents trust the suggestion</td><td data-th="Signal">Thumbs-up after use</td><td data-th="Metric to reach">70% or more positive</td></tr>
+          <tr><th scope="row"><span aria-hidden="true">E</span>Engagement</th><td data-th="Goal">It becomes part of the work</td><td data-th="Signal">Replies sent with the feature</td><td data-th="Metric to reach">3 or more per agent per day</td></tr>
+          <tr><th scope="row"><span aria-hidden="true">A</span>Adoption</th><td data-th="Goal">New agents pick it up</td><td data-th="Signal">Active agents who used it in the first week</td><td data-th="Metric to reach">40% or more</td></tr>
+          <tr><th scope="row"><span aria-hidden="true">R</span>Retention</th><td data-th="Goal">It lasts after the novelty</td><td data-th="Signal">Week-1 users who still use it in week 4</td><td data-th="Metric to reach">60% or more</td></tr>
+          <tr><th scope="row"><span aria-hidden="true">T</span>Task success</th><td data-th="Goal">Faster answers without mistakes</td><td data-th="Signal">Median handling time, and how many replies are edited before sending</td><td data-th="Metric to reach">20% less time, under 30% edited</td></tr>
+        </tbody>
+      </table>
+
+      <div class="ps-grid" data-stagger style="margin:26px 0 38px;">
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Goals → Signals → Metrics</h3><span class="ps-heur__src">Google</span></div>
-          <p class="ps-heur__body">Name the goal, find an observable signal, then define the metric. Alt lenses: HEART reads <b>feature-UX regression</b>; Hook / trigger-decay reads <b>habit loss</b>.</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">HEART or habit?</h3><span class="ps-heur__src">Google</span></div>
+          <p class="ps-heur__body">HEART shows when <b>a feature gets worse to use</b>. It does not show when a habit fades. For that, look at what still triggers people to come back (the Hook model).</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Counting-method drift</h3><span class="ps-heur__src">warning</span></div>
-          <p class="ps-heur__body">N-day vs rolling vs bracketed retention give <b>different curves</b>. Hold the definition fixed across benchmark comparisons and tool migrations, or you'll chase artifacts.</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Count the same way each time</h3><span class="ps-heur__src">warning</span></div>
+          <p class="ps-heur__body">Each way to count retention (N-day, rolling or bracketed) gives a <b>different curve</b>. Keep one definition when you compare with benchmarks or change tools.</p>
         </article>
       </div>
 
-      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:16px;">Consumer-app retention bands · directional, point-in-time — verify current; don't apply to B2B SaaS</p>
+      <h3 class="mx-h3" data-reveal>How many new users should still be there?</h3>
+      <p class="ps-body ps-measure" data-reveal style="margin:0 0 18px;">D1, D7 and D30 are day 1, day 7 and day 30 after sign-up. The bar shows the share of new users you still have. These bands are for consumer apps, not B2B SaaS. They give a direction only: check current ones.</p>
       <div class="mx-bench" data-stagger>
+        <p class="mx-key" aria-hidden="true"><span><i class="mx-seg--weak"></i>weak</span><span><i class="mx-seg--decent"></i>decent</span><span><i class="mx-seg--strong"></i>strong</span></p>
         <div class="mx-bar">
           <span class="mx-bar__lab">D1</span>
-          <div class="mx-bar__track"><span class="mx-seg mx-seg--weak" style="flex:2;">weak</span><span class="mx-seg mx-seg--decent" style="flex:2;">~25–40%+</span><span class="mx-seg mx-seg--strong" style="flex:1;">strong</span></div>
+          <div class="mx-bar__track" role="img" aria-label="D1: weak under 25%, decent about 25 to 40%, strong 40% or more."><span class="mx-seg mx-seg--weak" style="width:50%;"></span><span class="mx-seg mx-seg--decent" style="width:30%;"></span><span class="mx-seg mx-seg--strong" style="width:20%;"></span></div>
+          <p class="mx-bar__txt">weak under 25% · decent ~25–40% · strong 40%+</p>
         </div>
         <div class="mx-bar">
           <span class="mx-bar__lab">D7</span>
-          <div class="mx-bar__track"><span class="mx-seg mx-seg--weak" style="flex:3;">weak</span><span class="mx-seg mx-seg--decent" style="flex:2;">~10–20%+</span><span class="mx-seg mx-seg--strong" style="flex:1;">strong</span></div>
+          <div class="mx-bar__track" role="img" aria-label="D7: weak under 10%, decent about 10 to 20%, strong 20% or more."><span class="mx-seg mx-seg--weak" style="width:20%;"></span><span class="mx-seg mx-seg--decent" style="width:20%;"></span><span class="mx-seg mx-seg--strong" style="width:60%;"></span></div>
+          <p class="mx-bar__txt">weak under 10% · decent ~10–20% · strong 20%+</p>
         </div>
         <div class="mx-bar">
           <span class="mx-bar__lab">D30</span>
-          <div class="mx-bar__track"><span class="mx-seg mx-seg--weak" style="flex:4;">weak</span><span class="mx-seg mx-seg--decent" style="flex:2;">~5–10%+</span><span class="mx-seg mx-seg--strong" style="flex:1;">strong</span></div>
+          <div class="mx-bar__track" role="img" aria-label="D30: weak under 5%, decent about 5 to 10%, strong 10% or more."><span class="mx-seg mx-seg--weak" style="width:10%;"></span><span class="mx-seg mx-seg--decent" style="width:10%;"></span><span class="mx-seg mx-seg--strong" style="width:80%;"></span></div>
+          <p class="mx-bar__txt">weak under 5% · decent ~5–10% · strong 10%+</p>
         </div>
+        <div class="mx-bar mx-bar--axis" aria-hidden="true"><span></span><div><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%+</span></div></div>
       </div>
 
       <div class="ps-stats" data-stagger style="margin-top:26px;">
@@ -325,7 +423,7 @@
         </div>
         <div class="ps-stat">
           <span class="ps-stat__fig">≥40%</span>
-          <p class="ps-stat__label"><b>Sean Ellis PMF probe</b> — ≥40% of activated users "very disappointed" without the product signals product-market fit.</p>
+          <p class="ps-stat__label"><b>Sean Ellis PMF probe</b> — ≥40% of activated, recently active users (Superhuman: 2+ uses in two weeks) "very disappointed" without the product signals product-market fit. State the segment and the number of answers: 16 of 40 fits a true 26–55% (our 95% interval).</p>
           <span class="ps-chip ps-chip--directional" style="align-self:flex-start;">Directional · verify current</span>
         </div>
       </div>
@@ -336,8 +434,8 @@
   <section class="ps-band ps-band--cream" id="judgment" data-screen-label="Judgment">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Judgment that overrides the tables</p>
-        <h2 class="ps-h2" data-reveal>Two rules that outrank any metric menu.</h2>
+        <p class="ps-eyebrow" data-reveal>Judgment</p>
+        <h2 class="ps-h2" data-reveal>Two ways that a good number can be wrong.</h2>
       </div>
       <div class="ps-wall" data-stagger>
         <article class="ps-tf">
@@ -345,15 +443,15 @@
           <div class="ps-tf__split">
             <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">Engagement is up — because users are lost and clicking around. The number rose while value fell.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Name how it could rise while value falls, and always ship a paired guardrail (what must NOT degrade).</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Name how it could rise while value falls, and add a guardrail: a number that must not get worse.</p></div>
           </div>
         </article>
         <article class="ps-tf">
           <h3 class="ps-tf__name">Outcome-not-event<span class="ps-tf__gloss">agentic / AI</span></h3>
           <div class="ps-tf__split">
-            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">"Messages sent" rewards a chatbot that loops. Event volume becomes vanity the moment the product acts for the user.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--tell"><p class="ps-tf__tag">Tell</p><p class="ps-tf__text">A chatbot writes the messages, so “messages sent” goes up when it loops. When the product acts for the user, counting events shows nothing.</p></div>
             <div class="ps-tf__arrow" aria-hidden="true">&rarr;</div>
-            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Count jobs completed — resolved-without-handoff, task success, time-to-resolution.</p></div>
+            <div class="ps-tf__cell ps-tf__cell--fix"><p class="ps-tf__tag">Fix</p><p class="ps-tf__text">Count finished jobs: solved without a person, task success, time to a solution.</p></div>
           </div>
         </article>
       </div>
@@ -364,9 +462,9 @@
   <section class="ps-band ps-band--cream2" id="value-tree" data-screen-label="Value tree">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Aumayr · L.E.K. Key Value Drivers</p>
-        <h2 class="ps-h2" data-reveal>The finance metrics most PMs skip — and the tree that ranks them.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Exec and finance weigh these even when PMs don't. Then, to show a metric moves the business, decompose enterprise value into the operating drivers a team can move.</p>
+        <p class="ps-eyebrow" data-reveal>For later · finance</p>
+        <h2 class="ps-h2" data-reveal>How finance looks at your product.</h2>
+        <p class="ps-lead ps-measure" data-reveal>New to product work? Skip this section for now. You need it when you must show leaders that a metric changes the value of the business.</p>
       </div>
 
       <div class="ps-grid" data-stagger style="margin-bottom:36px;">
@@ -376,19 +474,19 @@
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Multi-level contribution margin</h3><span class="ps-heur__src">Aumayr</span></div>
-          <p class="ps-heur__body">The real <b>"is this worth shipping?"</b> number. Plus ROS / ROI / break-even point.</p>
+          <p class="ps-heur__body">The real <b>"is this worth shipping?"</b> number. Add return on sales (ROS), return on investment (ROI) and the break-even point.</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">PLC age-structure</h3><span class="ps-heur__src">Aumayr</span></div>
-          <p class="ps-heur__body">A portfolio skewed to <b>mature / decline</b> is hidden risk. Track satisfaction &amp; relationship-quality as metrics, not survey afterthoughts.</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Age of the portfolio</h3><span class="ps-heur__src">Aumayr</span></div>
+          <p class="ps-heur__body">Too many products in the <b>mature or decline</b> stage of their life cycle (PLC) is a hidden risk. Track satisfaction and relationship quality as metrics too.</p>
         </article>
       </div>
 
       <div class="ps-stage" style="border-color:var(--hair);background:var(--cream-card);" data-reveal>
-        <p class="ps-kicker" style="color:var(--ink-400);text-align:center;">L.E.K. value-driver tree · three steps</p>
+        <p class="mx-cap" style="color:var(--ink-600);text-align:center;">Three steps to find the metric that moves the business (L.E.K.)</p>
         <div class="mx-funnel" data-stagger style="margin-top:16px;">
           <div class="mx-stage"><span class="mx-stage__k" style="background:#3b5bdb;">1</span><span class="mx-stage__name">Map</span><span class="mx-stage__desc">Decompose enterprise value (NPV / operating profit) into drivers a team can move — <b>price, volume, mix, cost, capital, retention</b>.</span></div>
-          <div class="mx-stage"><span class="mx-stage__k" style="background:#c99a3a;">2</span><span class="mx-stage__name">Sensitivity</span><span class="mx-stage__desc">Perturb each by the same small %; <b>rank by sensitivity, not salience</b> — keep the steep ones.</span></div>
+          <div class="mx-stage"><span class="mx-stage__k" style="background:#c99a3a;color:#16130e;">2</span><span class="mx-stage__name">Sensitivity</span><span class="mx-stage__desc">Change each driver by the same small % and see how far value moves; <b>rank by sensitivity, not salience</b> (effect on value, not how much attention it gets) — keep the steep ones.</span></div>
           <div class="mx-stage"><span class="mx-stage__k" style="background:#2f6f5e;">3</span><span class="mx-stage__name">Controllability</span><span class="mx-stage__desc">Drop high-impact-but-<b>uncontrollable</b> factors (regulated price, commodity cost) — a risk to hedge, not a KPI to chase.</span></div>
         </div>
       </div>
@@ -397,7 +495,7 @@
         <span class="ps-trap__icon" aria-hidden="true">✓</span>
         <div>
           <p class="ps-trap__label">Two tests for a KPI</p>
-          <p class="ps-trap__body"><b>Significant value impact AND controllable.</b> The trap it catches: teams reward managers for metrics that barely move value. This is the finance-rooted complement to the North Star's <em>product</em> input tree.</p>
+          <p class="ps-trap__body"><b>Significant value impact AND controllable.</b> The trap it catches: teams reward managers for metrics that barely move value. The North Star does the same job from the <em>product</em> side.</p>
         </div>
       </div>
     </div>
@@ -407,7 +505,7 @@
   <section class="ps-band ps-band--dark" id="ai-stack" data-screen-label="AI stack">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>AI products · three-tier metric stack — house framing</p>
+        <p class="ps-eyebrow" data-reveal>AI products · our framing</p>
         <h2 class="ps-h2" data-reveal>Never report a single accuracy number.</h2>
         <p class="ps-lead ps-measure" data-reveal>Track three tiers, each with an owner. Quality is the leading indicator; experience is the point; unit economics is the constraint.</p>
       </div>
@@ -416,7 +514,7 @@
         <div class="mx-pyr" data-stagger="scale">
           <div class="mx-tier mx-tier--q">
             <div class="mx-tier__top"><span class="mx-tier__name">1 · Quality</span><span class="mx-tier__owner">leading indicator</span></div>
-            <p class="mx-tier__desc">Eval pass-rate on the golden set + failure-mode counts. Moves on every prompt / model swap.</p>
+            <p class="mx-tier__desc">Eval pass-rate (evals are repeatable tests of how well the AI does its job) on the golden set (a small, labeled set of test cases) + failure-mode counts. Moves on every prompt / model swap.</p>
           </div>
           <div class="mx-tier mx-tier--x">
             <div class="mx-tier__top"><span class="mx-tier__name">2 · Experience</span><span class="mx-tier__owner">did the job get done?</span></div>
@@ -441,12 +539,12 @@
   </section>
 
   <!-- ===== TRY IT (embedded tools) ===== -->
-  <section class="ps-band ps-band--cream" id="try-it" data-screen-label="Try it">
+  <section class="ps-band ps-band--cream2" id="try-it" data-screen-label="Try it">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Try it</p>
         <h2 class="ps-h2" data-reveal>Run your own growth accounting.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Two metrics instruments, live — the Quick Ratio gauge with its consumer-app retention bands, and the Sean Ellis PMF meter against the 40% bar.</p>
+        <p class="ps-lead ps-measure" data-reveal>Two small tools: the Quick Ratio with the retention bands, and the Sean Ellis PMF (product-market fit) meter with its 40% bar.</p>
       </div>
       <div class="tl-mount" data-tool="quickratio" data-reveal>
         <p class="tl-nojs"><b>The Quick Ratio gauge needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#quick-ratio">Tools page</a>.</p>
@@ -458,6 +556,14 @@
     </div>
   </section>
 
+  <section class="ps-band ps-band--cream fw-group" id="practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-1">
+    <figure class="fw-voice"><p class="fw-voice__head">Say your core value in words and in metrics</p><p>Write one line that says why people return every day, then give each part a metric shown to drive retention; Sellis calls this proof hard. Snap and Discord, both consumer apps, used it to judge roadmap ideas.</p><blockquote>“If it's just metrics, it's kind of meaningless to people. If it's just a phrase, it doesn't get actioned day to day”</blockquote><figcaption><b>Peter Sellis, former Head of Product at Discord</b> <a href="https://www.lennysnewsletter.com/p/90-minutes-of-unfiltered-product" target="_blank" rel="noopener">Lenny's Podcast, September 2026</a></figcaption></figure>
+  </div>
+</div></section>
+
   <!-- ===== RELATED ===== -->
   <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
     <div class="ps-inner">
@@ -466,6 +572,18 @@
         <h2 class="ps-h2" data-reveal>Where this connects.</h2>
       </div>
       <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../topics/tracking-and-diagnosis/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Tracking plans and metric drops</p>
+          <p class="ps-rel__desc">Why do two dashboards disagree?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../../topics/no-ab-proof/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Prove a change without A/B tests</p>
+          <p class="ps-rel__desc">It shipped to everyone; did it work?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
         <a class="ps-rel" href="../ai-native/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">AI-Native PM — Evals-as-QA</p>
@@ -475,7 +593,7 @@
         <a class="ps-rel" href="../pricing/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Pricing &amp; monetization</p>
-          <p class="ps-rel__desc">Unit economics and the cost-per-task envelope are a pricing decision too — where outcome pricing can invert margin when model cost exceeds price captured.</p>
+          <p class="ps-rel__desc">Unit economics and the cost-per-task envelope (your limit for the cost of one AI task) are a pricing decision too: outcome pricing loses money when model cost exceeds the price captured.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="../../tools/index.html#quick-ratio">
@@ -492,7 +610,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

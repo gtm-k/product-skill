@@ -4,37 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Growth, PLG & experimentation — product-skill field guide</title>
-<meta name="description" content="When product-led growth applies and why it's hybrid at scale, PQA over PQL account scoring, painted-door tests, free-to-paid and NRR benchmarks, and the experimentation-rigor pre-flight: OEC + guardrails, SRM-first, validity gate, invariant check, and when not to test.">
+<meta name="description" content="How a growth loop works, when product-led growth fits, why to score accounts (PQA) and not single users, fake-door tests, free-to-paid and NRR benchmarks, and ten checks before you trust an experiment.">
 <meta name="theme-color" content="#16130e">
 <meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Growth, PLG & experimentation — product-skill">
-<meta property="og:description" content="Score accounts not lone users; never leave a fake door live; and check SRM before you read any result.">
+<meta property="og:description" content="Build a loop in which users bring users. Then check that each change really worked.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/topics.css">
 <link rel="stylesheet" href="../../assets/glossary.css">
 <link rel="stylesheet" href="../../tools/w/widgets.css">
 <style>
 /* ===== Page-local: /guide/growth — prefixed .pg-growth-* only ===== */
 
-/* Signature: validity-gate pre-flight checklist flow (hero) */
-.pg-growth-preflight { display: flex; flex-direction: column; gap: 8px; }
-.pg-growth-gate {
-  display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start;
-  border: 1px solid var(--hair-dark); border-radius: 8px; padding: 13px 16px; background: rgba(240,235,224,.03);
+/* First step */
+.pg-growth-first { max-width: 640px; margin: 26px 0 0; padding: 14px 20px; border-left: 3px solid var(--accent-on-dark); border-radius: 0 8px 8px 0; background: rgba(124,58,237,.18); font-size: 18px; line-height: 1.45; color: var(--on-dark); }
+.pg-growth-first b { display: block; font-size: 14px; font-weight: 600; color: var(--accent-on-dark); }
+
+/* Signature: the growth loop */
+.pg-growth-loop { display: grid; gap: 28px 56px; align-items: center; }
+.pg-growth-loop svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.pg-growth-loop__t { font-family: var(--sans); font-size: 16px; fill: #c9c2b4; }
+.pg-growth-loop__t .is-n { font-size: 18px; font-weight: 600; fill: #f0ebe0; }
+.pg-growth-loop__t .is-k { font-family: var(--serif); font-size: 28px; fill: #f0ebe0; }
+.pg-growth-loop__h { margin: 0 0 20px; font-family: var(--serif); font-size: clamp(20px, 2.2vw, 26px); line-height: 1.3; color: var(--on-dark); }
+.pg-growth-loop__bars { margin: 0; display: grid; gap: 16px; }
+.pg-growth-loop__bars dt { font-size: 15px; color: var(--on-dark-70); }
+.pg-growth-loop__bars dd { margin: 4px 0 0; font-size: 16px; color: var(--on-dark-70); }
+.pg-growth-loop__bars dd b { font-weight: 600; color: var(--on-dark); }
+.pg-growth-loop__bars i { display: block; height: 14px; margin-bottom: 5px; border-radius: 0 4px 4px 0; background: #57515f; }
+.pg-growth-loop__bars .is-loop i { background: #a78bfa; }
+.pg-growth-loop__note { margin: 20px 0 0; font-size: 14.5px; color: var(--on-dark-70); }
+.pg-growth-loop__note a { color: var(--accent-on-dark); }
+@media (min-width: 860px) { .pg-growth-loop { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); } }
+
+/* Free to paid: ranges on one scale, 0 to 60% */
+.pg-growth-conv { margin-top: 0; }
+.pg-growth-conv h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(21px, 2.4vw, 27px); line-height: 1.2; color: var(--on-dark); }
+.pg-growth-conv__s { margin: 6px 0 16px; font-size: 15px; color: var(--on-dark-70); }
+.pg-growth-conv__key { display: flex; gap: 20px; margin: 0 0 16px; font-size: 14px; color: var(--on-dark-70); }
+.pg-growth-conv__key span { display: inline-flex; align-items: center; gap: 7px; }
+.pg-growth-conv__key i { width: 14px; height: 14px; border-radius: 3px; background: #7f56d9; }
+.pg-growth-conv i.is-great { background: #c8b6ff; }
+.pg-growth-conv__r { display: grid; gap: 5px 18px; margin-bottom: 16px; align-items: center; }
+.pg-growth-conv__l { font-size: 16px; font-weight: 600; color: var(--on-dark); }
+.pg-growth-conv__track { position: relative; display: block; height: 18px; border-radius: 4px; background: rgba(240,235,224,.07); }
+.pg-growth-conv__track i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: #7f56d9; }
+.pg-growth-conv__v { font-size: 15px; color: var(--on-dark-70); }
+.pg-growth-conv__v b { font-weight: 600; color: var(--on-dark); }
+.pg-growth-conv__axis { margin: 0; }
+.pg-growth-conv__axis > span:last-child { display: flex; justify-content: space-between; border-top: 1px solid var(--hair-dark); padding-top: 5px; }
+.pg-growth-conv__axis i { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--on-dark-55); }
+.pg-growth-conv__src { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 20px 0 0; }
+.pg-growth-two { margin-top: 22px; }
+@media (min-width: 760px) {
+  .pg-growth-conv__r { grid-template-columns: 180px minmax(0, 1fr); }
+  .pg-growth-conv__v { grid-column: 2; }
+  .pg-growth-two { grid-template-columns: 1fr 1fr; }
 }
-.pg-growth-gate__check {
-  width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid var(--fix);
-  display: grid; place-items: center; color: var(--fix); font-size: 13px; flex-shrink: 0;
-}
-.pg-growth-gate__t { font-family: var(--sans); font-weight: 600; font-size: 14.5px; color: var(--on-dark); margin: 0; }
-.pg-growth-gate__s { font-size: 12.5px; line-height: 1.45; color: var(--on-dark-70); margin: 3px 0 0; }
-.pg-growth-gate--go { background: rgba(47,111,94,.14); border-color: rgba(47,111,94,.5); }
-.pg-growth-gate--go .pg-growth-gate__check { background: var(--fix); color: #fff; }
-.pg-growth-gate--go .pg-growth-gate__t { color: #7fd8b8; font-family: var(--serif); font-weight: 500; font-size: 18px; }
 
 /* Metric pill row */
 .pg-growth-metrics { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
@@ -44,19 +75,24 @@
 }
 .pg-growth-metrics li.north { border-color: var(--accent); color: var(--accent-deep); background: rgba(124,58,237,.08); }
 
-/* Ten checks: the three checks that carry numbers or conditions get a wide card */
-@media (min-width: 768px) {
-  .pg-growth-checks { grid-template-columns: repeat(6, 1fr); }
-  .pg-growth-checks > * { grid-column: span 6; }
-  .pg-growth-checks > .is-half { grid-column: span 3; }
-  .pg-growth-checks > .is-wide .ps-rows > div { grid-template-columns: 178px 1fr; }
-}
-@media (min-width: 1000px) {
-  .pg-growth-checks > * { grid-column: span 2; }
-  .pg-growth-checks > .is-wide { grid-column: span 4; }
+/* Ten checks: a numbered list in three groups */
+.pg-growth-set { margin: 40px 0 6px; font-family: var(--serif); font-weight: 500; font-size: clamp(21px, 2.3vw, 26px); color: var(--accent-deep); }
+.pg-growth-checks { list-style: none; margin: 0; padding: 0; }
+.pg-growth-check { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px 16px; padding: 22px 0; border-top: 1px solid var(--hair); }
+.pg-growth-check__n { font-family: var(--serif); font-style: italic; font-size: 32px; line-height: 1; color: var(--accent); }
+.pg-growth-check__h h4 { margin: 0; font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.3; color: var(--ink-800); }
+.pg-growth-check__h p { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: var(--ink-400); }
+.pg-growth-check__b { grid-column: 2; font-size: 16px; line-height: 1.55; color: var(--ink-600); }
+.pg-growth-check__b p { margin: 0; max-width: 66ch; }
+.pg-growth-check__b b { color: var(--ink-800); }
+@media (min-width: 860px) {
+  .pg-growth-check { grid-template-columns: 48px 260px minmax(0, 1fr); gap: 10px 24px; }
+  .pg-growth-check__b { grid-column: 3; }
+  .pg-growth-check__b .ps-rows > div { grid-template-columns: 200px 1fr; }
 }
 .pg-growth-checks .ps-rows { margin: 0; border-bottom: 0; }
 .pg-growth-checks .ps-rows > div { padding: 12px 0; }
+.pg-growth-checks .ps-rows > div:first-child { padding-top: 0; border-top: 0; }
 .pg-growth-checks .ps-rows > div:last-child { padding-bottom: 0; }
 .pg-growth-checks dd > p { margin: 0; }
 .pg-growth-cap::first-letter { text-transform: uppercase; }
@@ -95,7 +131,8 @@
 }
 .pg-growth-all .pg-growth-rule { margin: 0 0 5px; font-family: var(--mono); font-size: 12px; line-height: 2.6; color: var(--ink-400); }
 .pg-growth-rule span { white-space: nowrap; color: var(--ink-800); background: rgba(124,58,237,.08); border-radius: 4px; padding: 4px 8px; }
-.pg-growth-stop { margin: 6px 0 0; padding-top: 14px; border-top: 1px solid var(--hair); display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: center; font-family: var(--serif); font-size: 16.5px; line-height: 1.25; color: var(--ink-800); }
+.pg-growth-check__b .pg-growth-stop { margin: 18px 0 0; max-width: none; }
+.pg-growth-stop { padding-top: 14px; border-top: 1px solid var(--hair); display: grid; grid-template-columns: 24px 1fr; gap: 14px; align-items: center; font-family: var(--serif); font-size: 16.5px; line-height: 1.25; color: var(--ink-800); }
 .pg-growth-stop::before { content: "✕"; content: "✕" / ""; border-color: var(--tell); color: var(--tell); }
 @media (min-width: 768px) {
   .pg-growth-all li { grid-template-columns: 24px 204px 1fr; }
@@ -108,6 +145,13 @@
 .pg-growth-live { max-width: 680px; margin: 10px 0 18px; }
 .pg-growth-live li::first-letter { text-transform: uppercase; }
 .pg-growth-live li { font-size: 16px; }
+/* the slanted f of the hero line needs room before the next word */
+.ps-hero__oneliner em { padding-right: .08em; }
+@media (min-width: 768px) { .pg-growth-plg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ps-stat__fig { font-size: clamp(32px, 3.4vw, 42px); white-space: nowrap; }
+.ps-stat > div:last-child { margin-top: auto; flex-direction: column; align-items: flex-start !important; }
+.ps-rel { display: flex; flex-direction: column; align-items: flex-start; }
+.ps-rel .ps-rel__arrow { margin-top: auto; padding-top: 12px; }
 </style>
 </head>
 <body>
@@ -122,11 +166,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="../../start/index.html">Start</a>
       <a class="ps-door" href="../../guide/index.html" aria-current="page">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html">Topics</a>
       <a class="ps-door" href="../../pro/index.html">PRO</a>
       <a class="ps-door" href="../../templates/index.html">Templates</a>
       <a class="ps-door" href="../../tools/index.html">Tools</a>
       <a class="ps-door" href="../../reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -145,10 +190,11 @@
 <!-- ===== Right-side scroll-spy rail ===== -->
 <nav class="ps-rail" aria-label="On this page">
   <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Three rules"><span class="ps-rail__label">Three rules</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#plg" data-target="PLG"><span class="ps-rail__label">PLG</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#benchmarks" data-target="Benchmarks"><span class="ps-rail__label">Benchmarks</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#experimentation" data-target="Experimentation"><span class="ps-rail__label">Experimentation</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
 </nav>
 
@@ -164,61 +210,63 @@
         <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#2f8f5e;"></span>Growth</span>
       </div>
       <p class="ps-eyebrow" data-reveal>Growth, PLG &amp; Experimentation</p>
-      <h1 class="ps-hero__oneliner" data-reveal>Growth is compounding loops and trustworthy experiments — and most of the discipline is <em>refusing to fool yourself</em> before you read the result.</h1>
-      <p class="ps-hero__sub" data-reveal>When product-led growth applies, why it's hybrid at scale, and the pre-flight gates that make an A/B result worth believing.</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Build a <em>loop</em> in which users bring users. Then check that each change really worked.</h1>
+      <p class="ps-hero__sub" data-reveal>Use this page to choose how your product grows, and to know when you can trust the result of an experiment.</p>
+      <p class="pg-growth-first" data-reveal><b>First step</b> Write down what a user of your product does or creates that brings in the next user.</p>
 
-      <!-- Signature diagram: validity-gate pre-flight -->
-      <div class="ps-stage" data-reveal>
-        <p class="ps-kicker" style="color:var(--accent-on-dark);margin-bottom:14px;">Experiment pre-flight · clear every gate before you infer</p>
-        <div class="pg-growth-preflight" data-stagger="left">
-          <div class="pg-growth-gate">
-            <span class="pg-growth-gate__check" aria-hidden="true">✓</span>
-            <div><p class="pg-growth-gate__t">OEC + guardrails set — before launch</p><p class="pg-growth-gate__s">One Overall Evaluation Criterion + guardrails that must not regress. Choose metrics first, never after peeking.</p></div>
-          </div>
-          <div class="pg-growth-gate">
-            <span class="pg-growth-gate__check" aria-hidden="true">✓</span>
-            <div><p class="pg-growth-gate__t">SRM check — split matches design?</p><p class="pg-growth-gate__s">Twyman's Law: a significantly deviating split or a too-good result is probably a bug. Debug, don't interpret.</p></div>
-          </div>
-          <div class="pg-growth-gate">
-            <span class="pg-growth-gate__check" aria-hidden="true">✓</span>
-            <div><p class="pg-growth-gate__t">Validity gate — balance, no confounds, decision rule locked</p><p class="pg-growth-gate__s">A/A or pre-period balance · no overlapping confounds · pre-commit win→X / flat→Y / loss→Z / unclear→redesign before unblinding.</p></div>
-          </div>
-          <div class="pg-growth-gate">
-            <span class="pg-growth-gate__check" aria-hidden="true">✓</span>
-            <div><p class="pg-growth-gate__t">Invariant check — the metric that should NOT move</p><p class="pg-growth-gate__s">If it shifts, you have an instrumentation / randomization bug, not a real effect.</p></div>
-          </div>
-          <div class="pg-growth-gate pg-growth-gate--go">
-            <span class="pg-growth-gate__check" aria-hidden="true">→</span>
-            <div><p class="pg-growth-gate__t">Only now — infer</p><p class="pg-growth-gate__s">Segment on static attributes only, and weigh practical against statistical significance.</p></div>
-          </div>
+      <!-- Signature diagram: a growth loop with the worked numbers of the calculator -->
+      <div class="ps-stage pg-growth-loop" data-reveal>
+        <svg viewBox="0 0 340 306" role="img" aria-label="A growth loop. 1,000 people sign up each week. They invite 2 people each. 8% of the invited people join too, and they invite people again. K is 0.16 new users for each user." data-viz>
+          <defs><marker id="pg-growth-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker></defs>
+          <g fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round">
+            <path d="M252 40C304 58 316 130 288 196" marker-end="url(#pg-growth-tip)"/>
+            <path d="M248 266C220 300 120 300 94 270" marker-end="url(#pg-growth-tip)"/>
+            <path d="M52 200C24 130 36 58 84 40" marker-end="url(#pg-growth-tip)"/>
+          </g>
+          <g fill="#241e33" stroke="#7c5cc9" stroke-width="1.5">
+            <rect x="88" y="8" width="164" height="62" rx="10"/><rect x="182" y="202" width="154" height="62" rx="10"/><rect x="4" y="202" width="154" height="62" rx="10"/>
+          </g>
+          <g text-anchor="middle" class="pg-growth-loop__t">
+            <text x="170" y="34">People sign up</text><text x="170" y="57" class="is-n">1,000 a week</text>
+            <text x="259" y="228">Each one invites</text><text x="259" y="251" class="is-n">2 people</text>
+            <text x="81" y="228">Of those, join</text><text x="81" y="251" class="is-n">8%</text>
+            <text x="170" y="128" class="is-k">K = 0.16</text><text x="170" y="152">new users</text><text x="170" y="172">for each user</text>
+          </g>
+        </svg>
+        <div class="pg-growth-loop__side">
+          <p class="pg-growth-loop__h">The people who join also invite people. So the loop turns again.</p>
+          <dl class="pg-growth-loop__bars">
+            <div><dt>Without the loop</dt><dd><i style="width:84%"></i><b>1,000</b> sign-ups a week</dd></div>
+            <div class="is-loop"><dt>With the loop</dt><dd><i style="width:100%"></i><b>about 1,190</b> sign-ups a week</dd></div>
+          </dl>
+          <p class="pg-growth-loop__note">Illustrative numbers. <a href="#try-it">Try your own numbers</a></p>
         </div>
-        <p class="ps-stage__cap">Kohavi / Tang / Xu · Trustworthy Online Controlled Experiments</p>
       </div>
     </div>
   </section>
 
   <!-- ===== CORE-3 ===== -->
-  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
+  <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Three rules">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Above the fold</p>
-        <h2 class="ps-h2" data-reveal>The three growth moves that matter most.</h2>
+        <p class="ps-eyebrow" data-reveal>Before you start</p>
+        <h2 class="ps-h2" data-reveal>Three rules to keep in mind.</h2>
       </div>
       <div class="ps-takeaways" data-stagger>
         <div class="ps-take">
           <span class="ps-take__n">01</span>
-          <p class="ps-take__t">Know when PLG applies — and that it's hybrid.</p>
-          <p class="ps-take__b">Use it when the product is the acquisition / activation / expansion engine. Pure PLG is rare at scale; winners layer PLG + sales-led + marketing-led and sequence them.</p>
+          <p class="ps-take__t">Build a loop, not only a funnel.</p>
+          <p class="ps-take__b">In a funnel, every new group of users starts from paid traffic. In a loop, the output of one turn is the input of the next.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">02</span>
-          <p class="ps-take__t">Score accounts, not lone users.</p>
-          <p class="ps-take__b">B2B buys at the account level — score Product-Qualified <b>Accounts</b> (usage per logo), not lone-user PQLs, or sales chases noise. And never leave a fake door live.</p>
+          <p class="ps-take__t">Score companies, not single users.</p>
+          <p class="ps-take__b">In B2B, a company buys, not one user. So measure how much each customer company uses the product. A company that uses it enough is a product-qualified <b>account</b> (PQA).</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">03</span>
-          <p class="ps-take__t">Check SRM before you read a result.</p>
-          <p class="ps-take__b">A split that deviates significantly from design is a broken test — debug, don't interpret. Any too-good result is probably an instrumentation bug (Twyman's Law).</p>
+          <p class="ps-take__t">Check the group sizes before you read a test result.</p>
+          <p class="ps-take__b">If the group sizes miss your plan by more than chance explains, the test is broken. This is called Sample Ratio Mismatch (SRM). Find the bug first.</p>
         </div>
       </div>
     </div>
@@ -229,36 +277,38 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Product-led growth</p>
-        <h2 class="ps-h2" data-reveal>Use it when the product is the engine.</h2>
-        <p class="ps-lead ps-measure" data-reveal>PLG needs low time-to-value, self-serve onboarding, freemium / trial, and a collaborative or viral use case. <b style="color:var(--ink-800);">Not</b> for high-touch, low-frequency, or compliance-gated buying.</p>
+        <h2 class="ps-h2" data-reveal>Use PLG when the product is the engine.</h2>
+        <p class="ps-lead ps-measure" data-reveal>In product-led growth (PLG), the product itself wins customers and grows their use. It needs low time-to-value, self-serve onboarding, freemium / trial, and a collaborative or viral use case. <b style="color:var(--ink-800);">Not</b> for high-touch, low-frequency, or compliance-gated buying.</p>
       </div>
 
-      <p class="ps-kicker" data-reveal style="margin-bottom:12px;">The metrics that matter — NRR is the PLG North Star</p>
+      <p class="ps-kicker" data-reveal style="margin-bottom:12px;">The metrics that matter</p>
       <ul class="pg-growth-metrics" data-stagger aria-label="PLG metrics">
-        <li>PQL</li>
+        <li>Product-qualified accounts (PQA)</li>
         <li>Time-to-value (TTV)</li>
         <li>Activation rate</li>
         <li>Free → paid conversion</li>
-        <li class="north">NRR · PLG North Star</li>
         <li>Expansion revenue</li>
+        <li class="north">Net revenue retention (NRR) · the PLG North Star</li>
       </ul>
 
-      <div class="ps-grid" data-stagger style="margin-top:34px;">
+      <p class="ps-body ps-measure" data-reveal style="margin:16px 0 0;">NRR compares the recurring revenue from last period's customers with what the same customers pay now. New customers do not count.</p>
+
+      <div class="ps-grid pg-growth-plg" data-stagger style="margin-top:34px;">
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Hybrid-PLG is the reality</h3><span class="ps-heur__src">Elena Verna</span></div>
-          <p class="ps-heur__body">Pure PLG is rare at scale — winners layer PLG + sales-led + marketing-led motions; <b>sequence them, don't pick one</b>. Build growth <b>loops</b> (output re-feeds input — Reforge) over one-shot funnels.</p>
+          <p class="ps-heur__body">Pure PLG is rare at scale. Winners layer product-led, sales-led and marketing-led growth: <b>sequence them, don't pick one</b>.</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">PQA &gt; PQL</h3><span class="ps-heur__src">Verna</span></div>
-          <p class="ps-heur__body">B2B buys at the <em>account</em> level — score Product-Qualified <b>Accounts</b> (usage aggregated per logo), not lone-user PQLs. <b>Ring-fence</b> product-led sales: reps only chase PQAs past a usage threshold, and don't cannibalize accounts that would self-convert.</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Use PQA, not PQL</h3><span class="ps-heur__src">Verna</span></div>
+          <p class="ps-heur__body">A product-qualified lead (PQL) is one user. It is a weaker signal, because the whole company decides to buy. Score the <b>account</b> (PQA) instead. Sales should contact only PQAs above a usage threshold, and leave alone the accounts that would buy without help.</p>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">PLG design principles</h3><span class="ps-heur__src">design</span></div>
-          <p class="ps-heur__body">Progressive disclosure, in-app education, <b>usage-based upgrade triggers</b>, and collaborative features that drive invites.</p>
+          <p class="ps-heur__body">Show features step by step, teach inside the product, <b>usage-based upgrade triggers</b>, and shared features that lead to invites.</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Painted-door test</h3><span class="ps-heur__src">fake-door</span></div>
-          <p class="ps-heur__body">Gauge demand before building — ship the entry point, count intent, then show &ldquo;coming soon.&rdquo; Cheap signal; <b>never leave it live</b> (trust cost).</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Fake-door test</h3><span class="ps-heur__src">also: painted door</span></div>
+          <p class="ps-heur__body">Before you build, show a button for the new feature and count the clicks. Then show &ldquo;coming soon&rdquo;. It is a cheap signal, but <b>never leave it live</b>: it costs trust.</p>
         </article>
       </div>
     </div>
@@ -269,23 +319,37 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Benchmarks</p>
-        <h2 class="ps-h2" data-reveal>Three numbers that anchor PLG realism.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Directional and point-in-time — cite them to calibrate expectations, then verify the current figure before you lean on it.</p>
+        <h2 class="ps-h2" data-reveal>Three benchmarks to compare with.</h2>
+        <p class="ps-lead ps-measure" data-reveal>They show a direction only. Check the current figure before you use one.</p>
       </div>
-      <div class="ps-stats" data-stagger>
-        <div class="ps-stat">
-          <span class="ps-stat__fig">3–5%</span>
-          <p class="ps-stat__label"><b>free → paid</b> within ~6 months, self-serve: standard freemium 3–5% good, <b>8–12%</b> great; no-card trial 4–6% / 10–15%; card-required trial 25–35% / 50–60%, but fewer signups.</p>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <span class="ps-stat__src">ChartMogul 2026</span>
-            <span class="ps-chip ps-chip--directional">Directional · verify current</span>
-          </div>
+      <div class="ps-stage pg-growth-conv" data-reveal>
+        <h3>How many free users start to pay?</h3>
+        <p class="pg-growth-conv__s">Free to paid, within ~6 months, self-serve</p>
+        <p class="pg-growth-conv__key" aria-hidden="true"><span><i></i>good</span><span><i class="is-great"></i>great</span></p>
+        <div class="pg-growth-conv__r">
+          <span class="pg-growth-conv__l">Standard freemium</span>
+          <span class="pg-growth-conv__track" aria-hidden="true"><i style="left:5.0%;width:3.3%"></i><i class="is-great" style="left:13.3%;width:6.7%"></i></span>
+          <span class="pg-growth-conv__v">good <b>3–5%</b> · great <b>8–12%</b></span>
         </div>
+        <div class="pg-growth-conv__r">
+          <span class="pg-growth-conv__l">Trial, no card needed</span>
+          <span class="pg-growth-conv__track" aria-hidden="true"><i style="left:6.7%;width:3.3%"></i><i class="is-great" style="left:16.7%;width:8.3%"></i></span>
+          <span class="pg-growth-conv__v">good <b>4–6%</b> · great <b>10–15%</b></span>
+        </div>
+        <div class="pg-growth-conv__r">
+          <span class="pg-growth-conv__l">Trial, card needed</span>
+          <span class="pg-growth-conv__track" aria-hidden="true"><i style="left:41.7%;width:16.7%"></i><i class="is-great" style="left:83.3%;width:16.7%"></i></span>
+          <span class="pg-growth-conv__v">good <b>25–35%</b> · great <b>50–60%</b>, but fewer sign-ups</span>
+        </div>
+        <div class="pg-growth-conv__r pg-growth-conv__axis" aria-hidden="true"><span></span><span><i>0%</i><i>20%</i><i>40%</i><i>60%</i></span></div>
+        <p class="pg-growth-conv__src"><span class="ps-stat__src">ChartMogul 2026</span> <span class="ps-chip ps-chip--directional">Directional · verify current</span></p>
+      </div>
+      <div class="ps-stats pg-growth-two" data-stagger>
         <div class="ps-stat">
           <span class="ps-stat__fig">&gt;100% / ~120%+</span>
-          <p class="ps-stat__label"><b>NRR</b> &gt;100% is healthy; <b>~120%+</b> best-in-class is a mid/high-ACV B2B bar. Band by price point first; cheap self-serve runs far lower.</p>
+          <p class="ps-stat__label"><b>NRR</b> (net revenue retention) &gt;100% is healthy; <b>~120%+</b> best-in-class is a mid/high-ACV (annual contract value) B2B bar. Band by price point first (compare with products at a similar price); cheap self-serve runs far lower.</p>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <span class="ps-stat__src">Net revenue retention</span>
+            
             <span class="ps-chip ps-chip--directional">Directional · verify current</span>
           </div>
         </div>
@@ -305,28 +369,33 @@
   <section class="ps-band ps-band--cream" id="experimentation" data-screen-label="Experimentation">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Experimentation rigor · Kohavi / Tang / Xu (MS EXP)</p>
+        <p class="ps-eyebrow" data-reveal>Experiments · Kohavi / Tang / Xu</p>
         <h2 class="ps-h2" data-reveal>Ten checks that make a result trustworthy.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The hero's pre-flight in full. Choose metrics first, gate before you infer, and know when a bet shouldn't be an A/B test at all.</p>
+        <p class="ps-lead ps-measure" data-reveal>An A/B test shows two versions to random groups of users. Start with checks 1–4. Do not trust a result before they pass. In fintech or healthcare, read check 9 first: the law decides if the test can run.</p>
       </div>
 
-      <div class="ps-grid pg-growth-checks" data-stagger>
-        <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">OEC + guardrails</h3><span class="ps-heur__src">before launch</span></div>
-          <p class="ps-heur__body">One <b>Overall Evaluation Criterion</b> (a short-term proxy that predicts long-term value) plus guardrail metrics that must not regress (latency, crashes, unsubs). Choose metrics first — never after peeking.</p>
-        </article>
-        <article class="ps-heur is-wide">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">SRM-first + Twyman's Law</h3><span class="ps-heur__src">triage</span></div>
-          <p class="ps-heur__body">Before reading any result, check</p>
+      <h3 class="pg-growth-set" data-reveal>Before you read a result</h3>
+      <ol class="pg-growth-checks" start="1" role="list" data-stagger>
+        <li class="pg-growth-check">
+          <span class="pg-growth-check__n">1</span>
+          <div class="pg-growth-check__h"><h4>Choose the main metric first</h4><p>OEC and guardrails</p></div>
+          <div class="pg-growth-check__b">
+          <p>Choose one <b>Overall Evaluation Criterion</b> (OEC): a short-term number that predicts long-term value. Add guardrails that must not get worse (latency, crashes, unsubscribes). Do this before launch, never after you have looked.</p>
+          </div>
+        </li>
+        <li class="pg-growth-check">
+          <span class="pg-growth-check__n">2</span>
+          <div class="pg-growth-check__h"><h4>Check the group sizes</h4><p>SRM</p></div>
+          <div class="pg-growth-check__b">
           <dl class="ps-rows">
             <div>
-              <dt>Sample Ratio Mismatch</dt>
-              <dd>a split that deviates significantly from design (e.g. 50/50) means a <b>broken test</b>; debug, don't interpret.</dd>
+              <dt>Sample Ratio Mismatch (SRM)</dt>
+              <dd>The groups should have the sizes that you planned, for example 50/50. A significant difference means a <b>broken test</b>. Find the bug; do not read the result.</dd>
             </div>
             <div>
-              <dt>Any too-good / surprising result</dt>
+              <dt>A result that looks too good (Twyman's Law)</dt>
               <dd>
-                <p>is probably an <b>instrumentation bug</b></p>
+                <p>It is probably a <b>tracking bug</b>.</p>
                 <ul class="pg-growth-lifts" role="list">
                   <li><span>UI-change lifts are typically</span> <b>&lt;1%</b></li>
                   <li><span>rarely</span> <b>&gt;2–3%</b></li>
@@ -335,40 +404,52 @@
               </dd>
             </div>
           </dl>
-        </article>
-        <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Novelty vs primacy</h3><span class="ps-heur__src">steady state</span></div>
-          <p class="ps-heur__body">Week-1 lift can be curiosity (fades) or learning (grows) — <b>date-segment</b> and trust the steady state, not the launch spike.</p>
-        </article>
-        <article class="ps-heur is-wide">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Validity gate before inference</h3><span class="ps-heur__src">pre-commit</span></div>
+          </div>
+        </li>
+        <li class="pg-growth-check">
+          <span class="pg-growth-check__n">3</span>
+          <div class="pg-growth-check__h"><h4>Watch a metric that should not move</h4><p>invariant metric</p></div>
+          <div class="pg-growth-check__b">
+          <p>Pick a number that the change should <b>not</b> move, for example a count earlier in the flow. If it moves, you have a tracking or randomization bug, not a real effect.</p>
+          </div>
+        </li>
+        <li class="pg-growth-check">
+          <span class="pg-growth-check__n">4</span>
+          <div class="pg-growth-check__h"><h4>Pass the validity gate</h4><p>three conditions</p></div>
+          <div class="pg-growth-check__b">
           <ul class="pg-growth-all" role="list">
-            <li><p class="pg-growth-all__t">A/A or <b>pre-period balance check</b></p> <span class="pg-growth-all__and">+</span></li>
-            <li><p class="pg-growth-all__t">no overlapping confounds</p> <p class="pg-growth-all__d">outage, holiday, price change, PR spike, campaign</p> <span class="pg-growth-all__and">+</span></li>
+            <li><p class="pg-growth-all__t">The groups were equal before the change: an A/A test (the same version for both) or a <b>pre-period balance check</b></p> <span class="pg-growth-all__and">+</span></li>
+            <li><p class="pg-growth-all__t">No other event could move the metric</p> <p class="pg-growth-all__d">outage, holiday, price change, PR spike, campaign</p> <span class="pg-growth-all__and">+</span></li>
             <li>
-              <p class="pg-growth-all__t"><b>pre-commit the decision rule before unblinding</b></p>
+              <p class="pg-growth-all__t"><b>You wrote down the decision rule before you saw the result</b></p>
               <div class="pg-growth-all__d">
                 <p class="pg-growth-rule"><span>win→X</span> / <span>flat→Y</span> / <span>loss→Z</span> / <span>unclear→redesign</span></p>
-                <p class="pg-growth-cap">read from the confidence interval against the smallest lift worth shipping, not the point estimate.</p>
+              <p class="pg-growth-cap">X, Y, Z: actions you choose.</p>
+                <p class="pg-growth-cap">Compare the confidence interval, not the point estimate, with the smallest lift worth shipping.</p>
               </div>
             </li>
           </ul>
           <p class="pg-growth-stop">A breached guardrail never ships.</p>
-        </article>
-        <article class="ps-heur is-half">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Static segments only</h3><span class="ps-heur__src">no fake wins</span></div>
-          <p class="ps-heur__body">Segment only on <b>static pre-treatment attributes</b> (country, device, signup cohort); slicing on post-treatment behavior re-introduces selection bias and invents fake wins.</p>
-        </article>
-        <article class="ps-heur is-half">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Invariant-metric check</h3><span class="ps-heur__src">should not move</span></div>
-          <p class="ps-heur__body">Watch a metric the change should <b>NOT</b> move (an upstream count, a control-surface event) — if it shifts, you have an instrumentation / randomization bug, not a real effect.</p>
-        </article>
-        <article class="ps-heur is-wide">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Practical vs statistical</h3><span class="ps-heur__src">effect size</span></div>
+          </div>
+        </li>
+      </ol>
+      <h3 class="pg-growth-set" data-reveal>When you read it</h3>
+      <ol class="pg-growth-checks" start="5" role="list" data-stagger>
+        <li class="pg-growth-check">
+          <span class="pg-growth-check__n">5</span>
+          <div class="pg-growth-check__h"><h4>Split by fixed facts only</h4><p>static segments</p></div>
+          <div class="pg-growth-check__b">
+          <p>Split results only by <b>facts from before the test</b> (country, device, sign-up cohort). A split by what people did during the test brings back selection bias and invents fake wins.</p>
+          </div>
+        </li>
+        <li class="pg-growth-check">
+          <span class="pg-growth-check__n">6</span>
+          <div class="pg-growth-check__h"><h4>Ask if the size matters</h4><p>practical vs statistical</p></div>
+          <div class="pg-growth-check__b">
           <dl class="ps-rows">
             <div>
               <dt>A statistically significant <em>tiny</em> lift</dt>
-              <dd>may not be worth shipping — judge it against the <b>next-best use of the slot</b>.</dd>
+              <dd>may not be worth shipping. Compare it with the <b>next-best use of the slot</b>.</dd>
             </div>
             <div>
               <dt>And p&lt;0.05 is not &ldquo;95% sure&rdquo;</dt>
@@ -381,40 +462,60 @@
               </dd>
             </div>
           </dl>
-        </article>
-        <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Multiple comparisons + SUTVA</h3><span class="ps-heur__src">networked</span></div>
-          <p class="ps-heur__body">Apply a <b>multiple-comparison correction</b> (Bonferroni / Benjamini-Hochberg) across many metrics, variants, or segments; in networked or marketplace products account for <b>interference / SUTVA</b> via cluster or switchback randomization.</p>
-        </article>
-        <article class="ps-heur is-half">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Regulatory guardrails gate the test</h3><span class="ps-heur__src">mandatory</span></div>
-          <p class="ps-heur__body">In fintech / healthcare experiments, compliance guardrails (consent, adverse-action, clinical-safety) are <b>not optional guardrail metrics — they gate the test</b>.</p>
-        </article>
-        <article class="ps-heur is-half">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Don't test everything</h3><span class="ps-heur__src">Tal Raviv</span></div>
-          <p class="ps-heur__body">Skip low-traffic, strategic / irreversible, or un-instrumentable bets — use judgment plus qualitative. State a <b>hypothesis</b> (the causal <em>why</em>), not just a prediction (the <em>what</em>).</p>
-        </article>
-      </div>
+          </div>
+        </li>
+        <li class="pg-growth-check">
+          <span class="pg-growth-check__n">7</span>
+          <div class="pg-growth-check__h"><h4>Wait for the lasting effect</h4><p>novelty vs primacy</p></div>
+          <div class="pg-growth-check__b">
+          <p>A lift in week 1 can be curiosity (it fades) or learning (it grows). <b>Read the result by date</b> and trust the steady state, not the launch spike.</p>
+          </div>
+        </li>
+        <li class="pg-growth-check">
+          <span class="pg-growth-check__n">8</span>
+          <div class="pg-growth-check__h"><h4>Correct for many comparisons</h4><p>and for linked users</p></div>
+          <div class="pg-growth-check__b">
+          <p>More comparisons mean more chance wins. Correct for them across metrics, variants and segments (<b>Bonferroni</b> or <b>Benjamini-Hochberg</b>). In a network or a marketplace, a change in one group can affect the other (<b>interference</b>, SUTVA): randomize by cluster, or switch the whole system on and off over time (switchback).</p>
+          </div>
+        </li>
+      </ol>
+      <h3 class="pg-growth-set" data-reveal>When a test is not enough</h3>
+      <ol class="pg-growth-checks" start="9" role="list" data-stagger>
+        <li class="pg-growth-check">
+          <span class="pg-growth-check__n">9</span>
+          <div class="pg-growth-check__h"><h4>Put the law first</h4><p>fintech, healthcare</p></div>
+          <div class="pg-growth-check__b">
+          <p>Consent, adverse-action and clinical-safety rules are <b>not optional metrics</b>. They decide if the test can run at all.</p>
+          </div>
+        </li>
+        <li class="pg-growth-check">
+          <span class="pg-growth-check__n">10</span>
+          <div class="pg-growth-check__h"><h4>Do not test everything</h4><p>Tal Raviv</p></div>
+          <div class="pg-growth-check__b">
+          <p>Skip bets with low traffic, bets you cannot undo, and bets you cannot track. Use judgment and qualitative evidence. If comparable customers are still waiting for the change, compare them with those who were offered it (our addition; weaker proof than a randomized test). Write a <b>hypothesis</b> (the causal <em>why</em>), not only a prediction (the <em>what</em>).</p>
+          </div>
+        </li>
+      </ol>
 
       <div class="ps-trap" style="margin-top:34px;" data-reveal>
         <span class="ps-trap__icon" aria-hidden="true">!</span>
         <div>
-          <p class="ps-trap__label">Calibration trap · significance isn't a green light</p>
-          <p class="ps-trap__body">A too-good result is probably a bug, and a statistically significant <b>tiny</b> lift may still lose to its opportunity cost. And on the PLG side: <b>never leave a painted / fake door live</b> — the trust cost outlasts the signal you gathered.</p>
+          <p class="ps-trap__label">Significant ≠ good</p>
+          <p class="ps-trap__body">A result that looks too good is probably a bug. A <b>tiny</b> lift can be statistically significant and still not be worth the slot.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===== TRY IT (embedded tool) ===== -->
-  <section class="ps-band ps-band--cream" id="try-it" data-screen-label="Try it">
+  <section class="ps-band ps-band--cream2" id="try-it" data-screen-label="Try it">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Try it</p>
         <h2 class="ps-h2" data-reveal>Model your own loop.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The growth-loop amplifier, live:</p>
+        <p class="ps-lead ps-measure" data-reveal>In a growth loop, the output feeds back in as new input, for example users who invite users. Enter your numbers in the growth-loop amplifier to see:</p>
         <ul class="ps-checklist pg-growth-live" role="list" data-reveal>
-          <li>a viral loop's <b>gain K</b> and its <b>1 ÷ (1 − K)</b> steady state for K &lt; 1 (K ≥ 1 is runaway: audit for fraud)</li>
+          <li>a viral loop's <b>gain K</b> and its <b>1 ÷ (1 − K)</b> steady state for K &lt; 1 (K ≥ 1 is runaway: audit for fraud).</li>
           <li>plus the engagement loop's <b>sustained active base</b>.</li>
         </ul>
         <p class="ps-body ps-measure" data-reveal>If you can't name what the output re-feeds, you have <b style="color:var(--ink-800);">a funnel pretending to be a loop</b>.</p>
@@ -426,6 +527,15 @@
     </div>
   </section>
 
+  <section class="ps-band ps-band--cream fw-group" id="practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-2">
+    <figure class="fw-voice"><p class="fw-voice__head">Make the product faster for the users you already have</p><p>After a failed 2018 redesign, Snap worked on speed for current users, mainly on Android; Sellis credits this with years of growth. He gives no Snap figures and ties the lesson to network products (more users, more value).</p><blockquote>“what we laser focused on after that was performance, particularly on Android, existing people who are already using the app just making it much, much faster”</blockquote><figcaption><b>Peter Sellis, ex-Head of Product, Discord; first Snapchat PM</b> <a href="https://www.lennysnewsletter.com/p/90-minutes-of-unfiltered-product" target="_blank" rel="noopener">Lenny's Podcast, September 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">When users ask for a setting, check its effect months later</p><p>With a time-ordered feed as the default, usage fell, Mosseri reports; over months, satisfaction in surveys fell too, though the choice may please at first. He gives no figures and says the business has an interest here.</p><blockquote>“you see not only does usage go down, overall sentiment goes down.”</blockquote><figcaption><b>Adam Mosseri, Head of Instagram</b> <a href="https://www.lennysnewsletter.com/p/adam-mosseri-ai-is-a-tailwind-for" target="_blank" rel="noopener">Lenny's Podcast, July 2026</a></figcaption></figure>
+  </div>
+</div></section>
+
   <!-- ===== RELATED ===== -->
   <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
     <div class="ps-inner">
@@ -434,6 +544,24 @@
         <h2 class="ps-h2" data-reveal>Where this connects.</h2>
       </div>
       <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../topics/behavioral-economics/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Behavioral economics for products</p>
+          <p class="ps-rel__desc">Why do they ask for it but not use it?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../../topics/activation-and-churn/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Activation, retention, churn and channels</p>
+          <p class="ps-rel__desc">Why do sign-ups not become active users?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../../topics/no-ab-proof/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Prove a change without A/B tests</p>
+          <p class="ps-rel__desc">It shipped to everyone; did it work?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
         <a class="ps-rel" href="../calibration/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Industry calibration &amp; base rates</p>
@@ -460,7 +588,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

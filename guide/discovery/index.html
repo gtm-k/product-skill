@@ -15,26 +15,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/topics.css">
 <link rel="stylesheet" href="../../assets/glossary.css">
 <link rel="stylesheet" href="../../tools/w/widgets.css">
 <style>
   /* ===== page-local: discovery (dv- prefix). No shared-file edits. ===== */
   /* Opportunity Solution Tree — the hero signature */
-  .dv-tree { display: flex; flex-direction: column; align-items: center; }
-  .dv-link { width: 1px; height: 24px; background: var(--on-dark-55); display: block; }
-  .dv-lvl { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
-  .dv-tag { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark-55); }
-  .dv-fan { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .dv-node { border: 1px solid var(--hair-dark); border-radius: 8px; padding: 11px 16px; background: rgba(240,235,224,.03);
-    font-size: 14px; line-height: 1.25; color: var(--on-dark); text-align: center; }
-  .dv-node--root { font-family: var(--serif); font-size: clamp(16px, 2vw, 20px); background: rgba(124,58,237,.14);
-    border-color: rgba(124,58,237,.4); padding: 14px 24px; }
-  .dv-node--hot { background: rgba(124,58,237,.14); border-color: rgba(124,58,237,.4); }
-  .dv-chip2 { font-family: var(--mono); font-size: 11px; letter-spacing: .03em; color: var(--accent-on-dark);
-    border: 1px solid rgba(124,58,237,.35); border-radius: 30px; padding: 6px 13px; background: rgba(124,58,237,.06); }
-
+  .dv-first { margin: 24px 0 0; max-width: 62ch; padding: 13px 18px; border-left: 3px solid var(--accent-on-dark); border-radius: 0 6px 6px 0; background: rgba(124,58,237,.16); font-size: 17px; line-height: 1.5; color: var(--on-dark); }
+  .dv-first a { color: var(--accent-on-dark); }
+  .dv-t { width: 100%; height: auto; overflow: visible; font-family: var(--sans); }
+  .dv-t-line path { fill: none; stroke: var(--on-dark-55); stroke-width: 1.4; }
+  .dv-t-way { fill: none; stroke: var(--accent-on-dark); stroke-width: 3; }
+  .dv-t-box { fill: #211d17; stroke: var(--hair-dark); }
+  .dv-t-hot { fill: #35245a; stroke: var(--accent-on-dark); stroke-width: 1.6; }
+  .dv-t text { fill: var(--on-dark); font-size: 15px; }
+  .dv-t .dv-t-root { font-family: var(--serif); font-size: 20px; }
+  .dv-t .dv-t-node { font-size: 16px; }
+  .dv-t .dv-t-lab { font-size: 15px; font-weight: 600; fill: var(--accent-on-dark); }
+  .dv-t .dv-t-name { font-size: 14px; font-weight: 600; }
+  .dv-t .dv-t-num { font-family: var(--mono); font-size: 13px; fill: var(--accent-on-dark); }
+  .dv-t .dv-t-sub { font-size: 13px; fill: #c4beb2; }
+  .dv-t--phone .dv-t-root { font-size: 17px; }
+  .dv-t--phone .dv-t-node { font-size: 14px; }
+  /* between phone and laptop the wide tree gets too small to read */
+  @media (min-width: 681px) and (max-width: 860px) {
+    #overview .ps-only-wide { display: none; }
+    #overview .ps-only-phone { display: block !important; max-width: 420px; margin: 0 auto; }
+  }
   /* long-form blocks (shared shape w/ strategy but dv-prefixed) */
   .dv-blocks { display: flex; flex-direction: column; gap: 20px; }
+  @media (min-width: 900px) { .dv-blocks--two { display: grid; grid-template-columns: 1fr 1fr; } }
   .dv-block { background: var(--cream-card); border: 1px solid var(--hair); border-radius: var(--radius); padding: 26px 26px; color: var(--ink-800); }
   .ps-band--dark .dv-block { background: #1c1913; border-color: var(--hair-dark); }
   .dv-block__src { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
@@ -44,7 +54,7 @@
   .dv-block__name em { font-style: italic; color: var(--accent); }
   .dv-block p { font-size: 14.5px; line-height: 1.6; color: var(--ink-600); margin: 0 0 12px; }
   .ps-band--dark .dv-block p { color: var(--on-dark-70); }
-.ps-band--dark .dv-block p.dv-skel { color: var(--ink-800); }
+.ps-band--dark .dv-block p.dv-skel { color: var(--on-dark); }
   .dv-block p:last-child { margin-bottom: 0; }
   .dv-block b { color: var(--ink-800); font-weight: 600; }
   .ps-band--dark .dv-block b { color: var(--on-dark); }
@@ -61,13 +71,6 @@
     background: var(--paper); border: 1px solid var(--hair); border-left: 3px solid var(--accent);
     border-radius: 0 6px 6px 0; padding: 16px 20px; margin: 4px 0 14px; }
   .dv-skel .fill { color: var(--accent-deep); font-style: italic; }
-
-  /* default ordering chain */
-  .dv-order { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .dv-order__step { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--ink-800);
-    background: var(--cream-card); border: 1px solid var(--hair); border-radius: 30px; padding: 7px 14px; }
-  .dv-order__step.hot { color: var(--accent-deep); border-color: rgba(124,58,237,.45); background: rgba(124,58,237,.08); }
-  .dv-order__arr { font-family: var(--mono); color: var(--ink-400); }
 
   /* cheapest-valid-test ladder table */
   .dv-tablewrap { overflow-x: auto; border: 1px solid var(--hair); border-radius: var(--radius); background: var(--cream-card); }
@@ -100,6 +103,20 @@
   .ps-band--dark .dv-force--against { border-left-color: #e0977c; }
   .ps-band--dark .dv-force--against .dv-force__k { color: #e0977c; }
   .ps-band--dark .dv-block .m { color: var(--on-dark); }
+
+  /* job-story strip in the dark band: same tone as its card */
+  .ps-band--dark .dv-skel { background: rgba(240,235,224,.05); border-color: var(--hair-dark); border-left-color: var(--accent-on-dark); }
+  .ps-band--dark .dv-skel .fill { color: var(--accent-on-dark); }
+
+  /* pointers: two cards, two columns; a source line that can be read */
+  @media (min-width: 760px) { #pointers .ps-grid { grid-template-columns: 1fr 1fr; } }
+  #pointers .ps-heur__src { font-size: 12px; }
+
+  @media (max-width: 680px) {
+    .dv-ladder { min-width: 0; }
+    .dv-ladder th, .dv-ladder td { padding: 12px 14px; }
+    .dv-ladder tbody th { font-size: 15.5px; width: 38%; }
+  }
 </style>
 </head>
 <body>
@@ -114,11 +131,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="../../start/index.html">Start</a>
       <a class="ps-door" href="../../guide/index.html" aria-current="page">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html">Topics</a>
       <a class="ps-door" href="../../pro/index.html">PRO</a>
       <a class="ps-door" href="../../templates/index.html">Templates</a>
       <a class="ps-door" href="../../tools/index.html">Tools</a>
       <a class="ps-door" href="../../reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -140,7 +158,8 @@
   <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#continuous" data-target="Continuous"><span class="ps-rail__label">Continuous</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#jtbd" data-target="JTBD"><span class="ps-rail__label">JTBD</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#pointers" data-target="Pointers"><span class="ps-rail__label">Pointers</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#pointers" data-target="Before you build"><span class="ps-rail__label">Before you build</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
 </nav>
 
@@ -156,46 +175,121 @@
         <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#0f766e;"></span>Discovery</span>
       </div>
       <p class="ps-eyebrow" data-reveal>Discovery · knowing what to build</p>
-      <h1 class="ps-hero__oneliner" data-reveal>Build is cheap; <em>knowing what to build</em> is the constraint — so discovery is a weekly habit, not a project sprint.</h1>
-      <p class="ps-hero__sub" data-reveal>The trio discovers together and keeps every solution laddered to a real outcome. Interview for stories, test the riskiest assumption first, and — for AI — treat "the model is good enough" as a bet you test on a golden set before any UI.</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Building is cheap. <em>Knowing what to build</em> is the hard part.</h1>
+      <p class="ps-hero__sub" data-reveal>Discovery means learning what customers need before you build. Make it a weekly habit, not a project.</p>
+      <p class="dv-first" data-reveal><b>First step this week:</b> talk to one customer and ask, “Tell me about the last time you…”. The <a href="../../pro/discovery/index.html#loop">interview guide</a> has the questions.</p>
 
       <!-- Signature diagram: the Opportunity Solution Tree -->
       <div class="ps-stage" data-reveal>
-        <div class="dv-tree" data-stagger>
-          <div class="dv-lvl">
-            <span class="dv-tag">Outcome</span>
-            <span class="dv-node dv-node--root">More new teams reach value in week 1</span>
-          </div>
-          <span class="dv-link" aria-hidden="true"></span>
-          <div class="dv-lvl">
-            <span class="dv-tag">Opportunities · needs / pains from interviews</span>
-            <div class="dv-fan">
-              <span class="dv-node">Setup friction</span>
-              <span class="dv-node dv-node--hot">Unclear first value</span>
-              <span class="dv-node">Invite drop-off</span>
-            </div>
-          </div>
-          <span class="dv-link" aria-hidden="true"></span>
-          <div class="dv-lvl">
-            <span class="dv-tag">Solutions</span>
-            <div class="dv-fan">
-              <span class="dv-node">Guided setup</span>
-              <span class="dv-node">Sample project</span>
-            </div>
-          </div>
-          <span class="dv-link" aria-hidden="true"></span>
-          <div class="dv-lvl">
-            <span class="dv-tag">Assumption tests · riskiest first</span>
-            <div class="dv-fan">
-              <span class="dv-chip2">Desirability</span>
-              <span class="dv-chip2">Viability</span>
-              <span class="dv-chip2">Feasibility</span>
-              <span class="dv-chip2">Usability</span>
-              <span class="dv-chip2">Ethical</span>
-            </div>
-          </div>
+        <div class="ps-widechart ps-only-wide" data-no-gloss>
+            <svg class="dv-t" viewBox="0 0 1000 470" role="img" aria-label="Opportunity Solution Tree, an example. Outcome: more new teams reach value in week 1. It has three opportunities: setup friction, unclear first value, invite drop-off. The team works on unclear first value. It has two solutions: guided setup and sample project. The team tests sample project, in this order: harm and legal, desirability, Model-Capability (AI only), viability, usability, feasibility.">
+            <g class="dv-t-line">
+            <path d="M595 68V100M345 130V100H845V130"/>
+            <path d="M595 182V214M470 246V214H595"/>
+            <path d="M252 366V332H937V366M387 366V332M524 366V332M661 366V332M798 366V332"/>
+            </g>
+            <path class="dv-t-way" d="M595 68V130M595 182V214H720V246M720 298V332"/>
+            <text class="dv-t-lab" x="0" y="36" text-anchor="start">Outcome</text>
+            <text class="dv-t-sub" x="0" y="55" text-anchor="start">one result to move</text>
+            <text class="dv-t-lab" x="0" y="152" text-anchor="start">Opportunities</text>
+            <text class="dv-t-sub" x="0" y="171" text-anchor="start">needs from interviews</text>
+            <text class="dv-t-lab" x="0" y="268" text-anchor="start">Solutions</text>
+            <text class="dv-t-sub" x="0" y="287" text-anchor="start">ideas for one need</text>
+            <text class="dv-t-lab" x="0" y="404" text-anchor="start">Tests</text>
+            <text class="dv-t-sub" x="0" y="423" text-anchor="start">in this order</text>
+            <rect class="dv-t-hot" x="395" y="12" width="400" height="56" rx="8"/>
+            <text class="dv-t-root" x="595" y="47" text-anchor="middle">More new teams reach value in week 1</text>
+            <rect class="dv-t-box" x="235" y="130" width="220" height="52" rx="8"/>
+            <text class="dv-t-node" x="345" y="161" text-anchor="middle">Setup friction</text>
+            <rect class="dv-t-hot" x="485" y="130" width="220" height="52" rx="8"/>
+            <text class="dv-t-node" x="595" y="161" text-anchor="middle">Unclear first value</text>
+            <rect class="dv-t-box" x="735" y="130" width="220" height="52" rx="8"/>
+            <text class="dv-t-node" x="845" y="161" text-anchor="middle">Invite drop-off</text>
+            <rect class="dv-t-box" x="360" y="246" width="220" height="52" rx="8"/>
+            <text class="dv-t-node" x="470" y="277" text-anchor="middle">Guided setup</text>
+            <rect class="dv-t-hot" x="610" y="246" width="220" height="52" rx="8"/>
+            <text class="dv-t-node" x="720" y="277" text-anchor="middle">Sample project</text>
+            <rect class="dv-t-box" x="190" y="366" width="125" height="96" rx="8"/>
+            <text class="dv-t-num" x="252.5" y="387" text-anchor="middle">1</text>
+            <text class="dv-t-name" x="252.5" y="408" text-anchor="middle">Harm and legal</text>
+            <text class="dv-t-sub" x="252.5" y="429" text-anchor="middle">it hurts no one</text>
+            <text class="dv-t-sub" x="252.5" y="447" text-anchor="middle">it breaks no law</text>
+            <rect class="dv-t-box" x="327" y="366" width="125" height="96" rx="8"/>
+            <text class="dv-t-num" x="389.5" y="387" text-anchor="middle">2</text>
+            <text class="dv-t-name" x="389.5" y="408" text-anchor="middle">Desirability</text>
+            <text class="dv-t-sub" x="389.5" y="429" text-anchor="middle">people</text>
+            <text class="dv-t-sub" x="389.5" y="447" text-anchor="middle">want it</text>
+            <rect class="dv-t-box" x="464" y="366" width="125" height="96" rx="8"/>
+            <text class="dv-t-num" x="526.5" y="387" text-anchor="middle">3</text>
+            <text class="dv-t-name" x="526.5" y="408" text-anchor="middle">Model-Capability</text>
+            <text class="dv-t-sub" x="526.5" y="429" text-anchor="middle">AI only: the model</text>
+            <text class="dv-t-sub" x="526.5" y="447" text-anchor="middle">is good enough</text>
+            <rect class="dv-t-box" x="601" y="366" width="125" height="96" rx="8"/>
+            <text class="dv-t-num" x="663.5" y="387" text-anchor="middle">4</text>
+            <text class="dv-t-name" x="663.5" y="408" text-anchor="middle">Viability</text>
+            <text class="dv-t-sub" x="663.5" y="429" text-anchor="middle">it works for</text>
+            <text class="dv-t-sub" x="663.5" y="447" text-anchor="middle">the business</text>
+            <rect class="dv-t-box" x="738" y="366" width="125" height="96" rx="8"/>
+            <text class="dv-t-num" x="800.5" y="387" text-anchor="middle">5</text>
+            <text class="dv-t-name" x="800.5" y="408" text-anchor="middle">Usability</text>
+            <text class="dv-t-sub" x="800.5" y="429" text-anchor="middle">people</text>
+            <text class="dv-t-sub" x="800.5" y="447" text-anchor="middle">can use it</text>
+            <rect class="dv-t-box" x="875" y="366" width="125" height="96" rx="8"/>
+            <text class="dv-t-num" x="937.5" y="387" text-anchor="middle">6</text>
+            <text class="dv-t-name" x="937.5" y="408" text-anchor="middle">Feasibility</text>
+            <text class="dv-t-sub" x="937.5" y="429" text-anchor="middle">we can</text>
+            <text class="dv-t-sub" x="937.5" y="447" text-anchor="middle">build it</text>
+            </svg>
         </div>
-        <p class="ps-stage__cap">Opportunity Solution Tree (Torres) — every solution ladders to a real outcome.</p>
+        <div class="ps-only-phone" data-no-gloss>
+            <svg class="dv-t dv-t--phone" viewBox="0 0 340 510" role="img" aria-label="Opportunity Solution Tree, an example. Outcome: more new teams reach value in week 1. It has three opportunities: setup friction, unclear first value, invite drop-off. The team works on unclear first value. It has two solutions: guided setup and sample project. The team tests sample project, in this order: harm and legal, desirability, Model-Capability (AI only), viability, usability, feasibility.">
+            <g class="dv-t-line">
+            <path d="M170 76V106M53 122V106H287V122"/>
+            <path d="M170 172V204M82 220V204H170"/>
+            </g>
+            <path class="dv-t-way" d="M170 76V122M170 172V204H258V220M258 260V296"/>
+            <text class="dv-t-lab" x="170" y="14" text-anchor="middle">Outcome</text>
+            <rect class="dv-t-hot" x="30" y="24" width="280" height="52" rx="8"/>
+            <text class="dv-t-root" x="170" y="46" text-anchor="middle">More new teams reach</text>
+            <text class="dv-t-root" x="170" y="65" text-anchor="middle">value in week 1</text>
+            <text class="dv-t-lab" x="0" y="98" text-anchor="start">Opportunities</text>
+            <rect class="dv-t-box" x="0" y="122" width="106" height="50" rx="8"/>
+            <text class="dv-t-node" x="53" y="143" text-anchor="middle">Setup</text>
+            <text class="dv-t-node" x="53" y="161" text-anchor="middle">friction</text>
+            <rect class="dv-t-hot" x="117" y="122" width="106" height="50" rx="8"/>
+            <text class="dv-t-node" x="170" y="143" text-anchor="middle">Unclear</text>
+            <text class="dv-t-node" x="170" y="161" text-anchor="middle">first value</text>
+            <rect class="dv-t-box" x="234" y="122" width="106" height="50" rx="8"/>
+            <text class="dv-t-node" x="287" y="143" text-anchor="middle">Invite</text>
+            <text class="dv-t-node" x="287" y="161" text-anchor="middle">drop-off</text>
+            <text class="dv-t-lab" x="0" y="196" text-anchor="start">Solutions</text>
+            <rect class="dv-t-box" x="0" y="220" width="164" height="40" rx="8"/>
+            <text class="dv-t-node" x="82" y="245" text-anchor="middle">Guided setup</text>
+            <rect class="dv-t-hot" x="176" y="220" width="164" height="40" rx="8"/>
+            <text class="dv-t-node" x="258" y="245" text-anchor="middle">Sample project</text>
+            <text class="dv-t-lab" x="0" y="284" text-anchor="start">Tests, in this order</text>
+            <rect class="dv-t-box" x="0" y="296" width="340" height="210" rx="8"/>
+            <text class="dv-t-num" x="20" y="320" text-anchor="middle">1</text>
+            <text class="dv-t-name" x="38" y="320" text-anchor="start">Harm and legal</text>
+            <text class="dv-t-sub" x="168" y="320" text-anchor="start">it is safe and allowed</text>
+            <text class="dv-t-num" x="20" y="353" text-anchor="middle">2</text>
+            <text class="dv-t-name" x="38" y="353" text-anchor="start">Desirability</text>
+            <text class="dv-t-sub" x="168" y="353" text-anchor="start">people want it</text>
+            <text class="dv-t-num" x="20" y="386" text-anchor="middle">3</text>
+            <text class="dv-t-name" x="38" y="386" text-anchor="start">Model-Capability</text>
+            <text class="dv-t-sub" x="168" y="386" text-anchor="start">AI only: good enough</text>
+            <text class="dv-t-num" x="20" y="419" text-anchor="middle">4</text>
+            <text class="dv-t-name" x="38" y="419" text-anchor="start">Viability</text>
+            <text class="dv-t-sub" x="168" y="419" text-anchor="start">it works for the business</text>
+            <text class="dv-t-num" x="20" y="452" text-anchor="middle">5</text>
+            <text class="dv-t-name" x="38" y="452" text-anchor="start">Usability</text>
+            <text class="dv-t-sub" x="168" y="452" text-anchor="start">people can use it</text>
+            <text class="dv-t-num" x="20" y="485" text-anchor="middle">6</text>
+            <text class="dv-t-name" x="38" y="485" text-anchor="start">Feasibility</text>
+            <text class="dv-t-sub" x="168" y="485" text-anchor="start">we can build it</text>
+            </svg>
+        </div>
+        <p class="ps-stage__cap">The Opportunity Solution Tree (Torres), with an example of ours. Pick one need, then one idea, then test it.</p>
       </div>
     </div>
   </section>
@@ -204,24 +298,24 @@
   <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Above the fold</p>
-        <h2 class="ps-h2" data-reveal>The three moves that keep discovery honest.</h2>
+        <p class="ps-eyebrow" data-reveal>The basics</p>
+        <h2 class="ps-h2" data-reveal>Three rules to keep in mind.</h2>
       </div>
       <div class="ps-takeaways" data-stagger>
         <div class="ps-take">
           <span class="ps-take__n">01</span>
-          <p class="ps-take__t">Discover as a weekly habit, as a trio.</p>
-          <p class="ps-take__b">PM + design + eng discover together — no sequential handoffs, so the people who build it hear the customer firsthand.</p>
+          <p class="ps-take__t">Listen together, as a trio.</p>
+          <p class="ps-take__b">The trio is product manager, designer and engineer. The people who build it hear the customer firsthand.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">02</span>
-          <p class="ps-take__t">Interview for stories, never for features.</p>
-          <p class="ps-take__b">"Tell me about the last time you…" — interview to discover opportunities, never to validate a solution you already picked, and never ask "what features do you want?"</p>
+          <p class="ps-take__t">Ask for stories, never for features.</p>
+          <p class="ps-take__b">Do not ask “what features do you want?”. Do not use the talk to prove an idea you already picked.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">03</span>
-          <p class="ps-take__t">Test the riskiest assumption first.</p>
-          <p class="ps-take__b">Split a solution into desirability / viability / feasibility / usability / ethical — and for AI, Model-Capability is a bet: golden-set eval before any UI.</p>
+          <p class="ps-take__t">Test the riskiest guess first.</p>
+          <p class="ps-take__b">Every solution is a bundle of guesses (assumptions). Find the one that could sink it, and test that one before you build.</p>
         </div>
       </div>
     </div>
@@ -232,70 +326,58 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Continuous discovery · Torres</p>
-        <h2 class="ps-h2" data-reveal>Trio, tree, interviews, and the riskiest-first gate.</h2>
+        <h2 class="ps-h2" data-reveal>From one talk to one tested guess.</h2>
       </div>
 
-      <div class="dv-blocks" data-stagger style="margin-bottom:32px;">
-        <article class="dv-block">
-          <p class="dv-block__src">Torres</p>
-          <h3 class="dv-block__name">The trio &amp; the tree</h3>
-          <p><b>Trio</b> (PM + design + eng) discovers together — no sequential handoffs; the people who build it hear the customer firsthand.</p>
-          <p><b>Opportunity Solution Tree:</b> outcome → opportunities (needs/pains from interviews) → solutions → assumption tests. Keeps the team honest that every solution ladders to a real outcome.</p>
-        </article>
-
+      <div class="dv-blocks dv-blocks--two" data-stagger style="margin-bottom:36px;">
         <article class="dv-block">
           <p class="dv-block__src">Torres · continuous interviewing</p>
-          <h3 class="dv-block__name">Interview to discover, weekly and story-based</h3>
-          <p class="dv-prompt">"Tell me about the last time you…" — for churn: "…opened the app and then stopped."</p>
-          <p>Interview to <em>discover</em> opportunities, never to validate a solution you already picked.</p>
-          <span class="dv-anti">never ask "what features do you want?"</span>
+          <h3 class="dv-block__name">Ask about the last time</h3>
+          <p class="dv-prompt">“Tell me about the last time you…”</p>
+          <p class="dv-prompt">To people who left: “…opened the app and then stopped.”</p>
+          <p>Do this every week. Each story shows you needs and pains. They become the opportunities in your tree.</p>
         </article>
 
         <article class="dv-block">
           <p class="dv-block__src">Torres · assumption testing</p>
-          <h3 class="dv-block__name">Split the solution, test the riskiest first</h3>
-          <p>Split a solution into <b>desirability / viability / feasibility / usability / ethical</b> assumptions; test the <b>riskiest first</b>. <b>+ Model-Capability</b> (AI only) — "the model is good enough for this job" is a <b>BET</b>; test it on a golden set before any UI. Distinct from feasibility (can we integrate?) and desirability (do users want AI here?).</p>
-          <p style="margin-bottom:10px;"><b>Default order when evidence is unclear:</b> serious harm and legal bars first (unresolved = blocker), then:</p>
-          <div class="dv-order" style="margin-bottom:16px;">
-            <span class="dv-order__step">Desirability</span><span class="dv-order__arr" aria-hidden="true">→</span>
-            <span class="dv-order__step hot">Model-Capability (AI)</span><span class="dv-order__arr" aria-hidden="true">→</span>
-            <span class="dv-order__step">Viability</span><span class="dv-order__arr" aria-hidden="true">→</span>
-            <span class="dv-order__step">Usability</span><span class="dv-order__arr" aria-hidden="true">→</span>
-            <span class="dv-order__step">Feasibility</span>
-          </div>
-          <p>For risky or irreversible bets, run a <b>written-first pre-mortem</b> (Klein; Doshi in PM) before ranking.</p>
+          <h3 class="dv-block__name">Test the guess that could sink the idea</h3>
+          <p>With AI there is one more guess, <b>Model-Capability</b>: “the model is good enough for this job”. Try the model on a golden set (a small, labeled set of test cases) <b>before</b> you design a screen. This check only tells you if the model can do the job at all.</p>
+          <p>Is the bet risky or hard to undo? First run a written <b>pre-mortem</b>: imagine it has failed and write down why (Klein; Doshi in PM).</p>
         </article>
       </div>
 
-      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Cheapest-valid-test ladder · per category</p>
+      <h3 class="ps-h3" data-reveal>The cheapest test for each guess, in this order</h3>
+      <p class="ps-body ps-measure" data-reveal style="margin:0 0 16px;">Test the riskiest guess first. Not sure which one that is? Go down this list. An open question about serious harm or the law stops the work until it is solved.</p>
       <div class="dv-tablewrap" data-reveal style="margin-bottom:32px;">
-        <table class="dv-ladder">
-          <thead><tr><th scope="col">Category</th><th scope="col">Cheapest valid test</th></tr></thead>
+        <table class="dv-ladder ps-stacktable">
+          <thead><tr><th scope="col">Guess</th><th scope="col">Cheapest valid test</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Desirability</th><td>story interviews / fake-door / concierge</td></tr>
-            <tr><th scope="row">Usability</th><td>5-user / first-click</td></tr>
-            <tr><th scope="row">Feasibility</th><td>spike / POC</td></tr>
-            <tr><th scope="row">Viability</th><td>WTP / unit-economics</td></tr>
-            <tr><th scope="row">Model-Capability</th><td>offline golden-set eval</td></tr>
-            <tr><th scope="row">Ethical</th><td>data audit; test varies</td></tr>
+            <tr><th scope="row">1 · Harm and legal (ethical)</th><td data-th="Cheapest valid test">depends on the harm: check the data you use (data audit), ask the people affected, watch them use a prototype; for the law, a compliance review</td></tr>
+            <tr><th scope="row">2 · Desirability</th><td data-th="Cheapest valid test">story interviews / fake-door (a button for a feature you haven't built yet, to count clicks) / concierge (you do the job by hand for the customer)</td></tr>
+            <tr><th scope="row">3 · Model-Capability (AI only)</th><td data-th="Cheapest valid test">run the model on a golden set, offline, before any screen exists</td></tr>
+            <tr><th scope="row">4 · Viability</th><td data-th="Cheapest valid test">ask what people would pay (willingness to pay), then check that each sale makes money (unit economics)</td></tr>
+            <tr><th scope="row">5 · Usability</th><td data-th="Cheapest valid test">5-user test / first-click test (where do people click first?)</td></tr>
+            <tr><th scope="row">6 · Feasibility</th><td data-th="Cheapest valid test">spike / POC (a quick build to see if it can work)</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="dv-blocks" data-stagger>
+      <div class="dv-blocks dv-blocks--two" data-stagger>
         <article class="dv-block">
-          <p class="dv-block__src">Context &amp; contrarian</p>
-          <h3 class="dv-block__name">Adapt the ritual to the situation</h3>
-          <p><em>Context-adapt:</em> enterprise B2B swaps weekly interviews for an advisory board / design partners; hardware/regulated raises feasibility &amp; compliance and makes tests slower.</p>
-          <p><em>Contrarian:</em> for small, low-risk, <em>reversible</em> features "shipping is the experiment" beats discovery theater (Type-2); and riskiest-first can pass each assumption individually yet fail as a whole — run an end-to-end <b>concierge / Wizard-of-Oz</b> before full build.</p>
+          <p class="dv-block__src">When the rules change</p>
+          <h3 class="dv-block__name">Fit the habit to your situation</h3>
+          <p><b>Enterprise B2B:</b> an advisory board or design partners (early customers who build with you) replace weekly interviews.</p>
+          <p><b>Hardware or a regulated product:</b> feasibility and compliance weigh more, and tests are slower.</p>
+          <p><b>A small, cheap, low-risk change you can undo:</b> ship it behind a flag (a switch that turns it off); “shipping is the experiment”. More research is then only for show.</p>
+          <p><b>A full build:</b> each guess can pass alone and the whole can still fail. First let people do the work by hand, end to end (a <b>concierge</b> or <b>Wizard-of-Oz</b> test).</p>
         </article>
 
         <article class="dv-block">
           <p class="dv-block__src">AI synthesis · Torres</p>
-          <h3 class="dv-block__name">AI is a second perspective, not the researcher</h3>
-          <p><b>Synthesize each interview yourself first, then run AI and compare</b> — each catches what the other missed (in two transcripts Torres reported, a 2025 Claude missed 7 of her 15 and 7 of her 19 opportunities, and added some she'd missed).</p>
-          <p>Disciplines: one interview per chat, then a fresh chat across interviews; split "do my research" prompts into narrow steps; run the <b>error-analysis loop</b> like eval traces; <b>verify every quote and AI-only find against the raw transcript.</b></p>
-          <p><b>Synthetic users = hypotheses, never evidence</b> (NN/g) — including an AI role-playing the customer. Fine for desk research and piloting an interview guide; never a passed assumption test or an opportunity on the OST. Label the output as simulated.</p>
+          <h3 class="dv-block__name">AI is a second reader, not the researcher</h3>
+          <p><b>Read each interview yourself first. Then run AI and compare.</b> Each catches what the other missed: in two transcripts Torres reported, a 2025 Claude missed 7 of her 15 and 7 of her 19 opportunities, and added some she'd missed.</p>
+          <p><b>How:</b> one interview per chat, small steps, then a fresh chat across interviews. Check every quote and every AI-only find against the raw transcript.</p>
+          <p><b>Synthetic users</b> (an AI that plays the customer) give you hypotheses, never evidence (NN/g). Use them to try out an interview guide, and label the output as simulated.</p>
         </article>
       </div>
     </div>
@@ -305,21 +387,21 @@
   <section class="ps-band ps-band--dark" id="jtbd" data-screen-label="JTBD">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>JTBD judgment · Christensen</p>
+        <p class="ps-eyebrow" data-reveal>Jobs to be done (JTBD) · Christensen</p>
         <h2 class="ps-h2" data-reveal>Frame the struggle, not the feature.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The job-story format, the Four Forces churn diagnostic, and the three things the models miss about competition, consumption, and what a need actually is.</p>
+        <p class="ps-lead ps-measure" data-reveal>People use a product to get a job done. Write the job down. Then ask what pushes people to switch, and what holds them back.</p>
       </div>
 
       <div class="dv-blocks" data-stagger style="margin-bottom:32px;">
         <article class="dv-block">
-          <p class="dv-block__src">Christensen · canon</p>
+          <p class="dv-block__src">Christensen</p>
           <h3 class="dv-block__name">The job-story format</h3>
           <p class="dv-skel">"When I <span class="fill">[situation]</span>, I want to <span class="fill">[motivation]</span>, so I can <span class="fill">[expected outcome]</span>"</p>
-          <p>Frame the struggle, not the feature. The three job types — <b>functional / emotional / social</b> — are canon.</p>
+          <p>A job has three sides: <b>functional</b> (get something done), <b>emotional</b> (how you feel), <b>social</b> (how others see you).</p>
         </article>
       </div>
 
-      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:14px;">Four Forces of Progress · Moesta &amp; Spiek · the churn "why" diagnostic</p>
+      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:14px;">Four Forces of Progress · Moesta &amp; Spiek · why people switch, or do not</p>
       <div class="dv-forces" data-stagger style="margin-bottom:16px;">
         <div class="dv-force dv-force--for">
           <p class="dv-force__k">Forces toward the switch</p>
@@ -335,42 +417,53 @@
       <div class="ps-trap" data-reveal style="margin-bottom:32px;">
         <span class="ps-trap__icon" aria-hidden="true">i</span>
         <div>
-          <p class="ps-trap__label">Read it as a churn diagnostic</p>
-          <p class="ps-trap__body"><b>Anxiety + inertia</b> are usually the dominant blockers for a <em>new</em> feature class, so <b>reduce friction, don't just add pull.</b></p>
+          <p class="ps-trap__label">Nobody starts with your new feature?</p>
+          <p class="ps-trap__body">For a <em>new</em> kind of feature, <b>anxiety and habit</b> are usually the strongest blockers. So <b>make the start easier; do not only add more appeal.</b> The same four forces also help you ask why people leave (churn).</p>
         </div>
       </div>
 
       <div class="dv-blocks" data-stagger>
         <article class="dv-block">
-          <p class="dv-block__src">What the models miss</p>
+          <p class="dv-block__src">Easy to get wrong</p>
           <h3 class="dv-block__name">Three judgment calls</h3>
-          <p><b>Competition is the outside-category alternative</b> — the Milkshake competes with bananas and boredom, not other shakes (Christensen). Frame the job around the <em>circumstance</em>, not the product category.</p>
-          <p><b>Consumption job ≠ purchase job</b> — design for the moment of use, not just the buy decision; churn hides in the consumption job.</p>
-          <p><b>Need = direction + metric + goal</b> (<span class="m">"cut time-to-first-invoice below a day"</span>), not a feature request — a disciplined need statement is solution-agnostic and measurable.</p>
+          <p><b>Your rival can be another kind of product.</b> A milkshake competes with bananas and boredom, not other shakes (Christensen). Ask about the situation, not the product category.</p>
+          <p><b>To buy and to use are two jobs.</b> Design for the moment of use, not only for the decision to buy. That is where churn hides.</p>
+          <p><b>Need = direction + metric + goal</b> (<span class="m">"cut time-to-first-invoice below a day"</span>), not a feature request. You can measure it, and it leaves the solution open.</p>
         </article>
       </div>
     </div>
   </section>
 
   <!-- ===== POINTERS ===== -->
-  <section class="ps-band ps-band--cream" id="pointers" data-screen-label="Pointers">
+  <section class="ps-band ps-band--cream" id="pointers" data-screen-label="Before you build">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Pointers</p>
-        <h2 class="ps-h2" data-reveal>Next measurable step, and the bar to fund.</h2>
+        <p class="ps-eyebrow" data-reveal>Before you build</p>
+        <h2 class="ps-h2" data-reveal>Two checks before you build.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Is the next step clear? Is the problem worth solving?</p>
       </div>
       <div class="ps-grid" data-stagger>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Product Kata</h3><span class="ps-heur__src">Perri</span></div>
-          <p class="ps-heur__body"><b>Direction → current state → target condition → obstacle → experiment.</b> Converts vague strategic intent into the next <em>measurable</em> step.</p>
-          <ul class="ps-heur__tells">
-            <li>Failure mode: skipping the target condition and jumping to a solution</li>
-          </ul>
+          <p class="ps-heur__body">Turns a vague plan into the next step that you can <em>measure</em>.</p>
+          <ol class="ps-flow ps-flow--stack" role="list">
+            <li><span class="ps-flow__t">Direction</span>Where do we want to go?</li>
+            <li><span class="ps-flow__t">Current state</span>Where are we now?</li>
+            <li><span class="ps-flow__t">Target condition</span>What is the next state we can measure?</li>
+            <li><span class="ps-flow__t">Obstacle</span>What is in the way?</li>
+            <li><span class="ps-flow__t">Experiment</span>What do we try first?</li>
+          </ol>
+          <p class="ps-heur__body"><b>Common mistake:</b> to skip the target condition and jump to a solution.</p>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Sharp-problem test</h3><span class="ps-heur__src">the Udezues</span></div>
-          <p class="ps-heur__body">Build only if the problem passes <em>all three</em>: <b>alternatives</b> (a trivial workaround → not sharp; none → probably not real), <b>prevalence</b> (how many, how often; shrinking → no), <b>value</b> (someone will pay).</p>
-          <p class="ps-heur__body">Once you have a solution, the <b>Zone-of-Benefit</b> bar — <b>~3× better</b> than the status quo on the dimension customers feel, to beat switching cost and inertia (a B2B-software heuristic). "I need this now" is a hint, not a pass. Any fail → keep discovering.</p>
+          <p class="ps-heur__body">Build only if the problem passes <em>all three</em>. If one fails, keep discovering.</p>
+          <dl class="ps-rows">
+            <div><dt>Alternatives</dt><dd>What do people do today? A trivial workaround: not sharp. Nothing at all: probably not a real problem.</dd></div>
+            <div><dt>Prevalence</dt><dd>How many people have it, and how often? If that number shrinks: no.</dd></div>
+            <div><dt>Value</dt><dd>Will someone pay? “I need this now” is a hint, not a pass.</dd></div>
+          </dl>
+          <p class="ps-heur__body"><b>When you have a solution:</b> it must be <b>~3× better</b> than what people use today, on the point they feel. Less does not beat the cost and habit of switching. This bar is called the Zone of Benefit, a rule of thumb for B2B software.</p>
           <span class="ps-chip ps-chip--directional" style="align-self:flex-start;margin-top:4px;">Directional</span>
         </article>
       </div>
@@ -378,12 +471,12 @@
   </section>
 
   <!-- ===== TRY IT (embedded tool) ===== -->
-  <section class="ps-band ps-band--cream" id="try-it" data-screen-label="Try it">
+  <section class="ps-band ps-band--cream2" id="try-it" data-screen-label="Try it">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Try it</p>
-        <h2 class="ps-h2" data-reveal>Score your own underserved outcomes.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The Ulwick opportunity score, live: importance plus the satisfaction gap — added, never multiplied. High-importance + high-satisfaction lands where it belongs, served rather than a target.</p>
+        <h2 class="ps-h2" data-reveal>Score your own list of needs.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Find the needs that matter a lot but are poorly met today (the Ulwick opportunity score).</p>
       </div>
       <div class="tl-mount" data-tool="odi" data-reveal>
         <p class="tl-nojs"><b>The opportunity scorer needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#odi">Tools page</a>.</p>
@@ -391,6 +484,16 @@
       <p style="margin-top:22px;"><a class="ps-rel__arrow" href="../../tools/index.html">All 13 tools &rarr;</a></p>
     </div>
   </section>
+
+  <section class="ps-band ps-band--cream fw-group" id="practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Build for the unplanned use you already see</p><p>Look for people who use your product for a job it was not designed for. Cherny saw data scientists analyze data in Claude Code, a coding tool. Our note: it tells you nothing about non-users.</p><blockquote>“it's just such a strong indicator that you should just build a product and people are going to like that.”</blockquote><figcaption><b>Boris Cherny, Head of Claude Code, Anthropic</b> <a href="https://www.lennysnewsletter.com/p/head-of-claude-code-what-happens" target="_blank" rel="noopener">Lenny's Podcast, February 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Look for a project the buyer cannot postpone</p><p>Ask which project on the buyer's list cannot wait, and why present tools fall short. In the quote, Snyder speaks as a buyer. His startup had daily test users but, he says, struggled for two years to sell.</p><blockquote>“it's great that your product solves our pain points, problems, offers a ton of value, but I'm not going to drop my priorities to buy it.”</blockquote><figcaption><b>Rob Snyder, author of The Power of Pull</b> <a href="https://www.lennysnewsletter.com/p/an-86-minute-guide-to-finding-pmf" target="_blank" rel="noopener">Lenny's Podcast, October 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Check if you can predict problems before support tickets show them</p><p>Like this page, Patton asks for at least weekly talks with users. His added test of enough: you see problems coming before support tickets report them. It is his rule of thumb, not a measured threshold.</p><blockquote>“the other test for enough is when you can predict problems before they show up in support tickets.”</blockquote><figcaption><b>Jeff Patton, product coach, author of User Story Mapping</b> <a href="https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what" target="_blank" rel="noopener">Lenny's Podcast, December 2026</a></figcaption></figure>
+  </div>
+</div></section>
 
   <!-- ===== RELATED ===== -->
   <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
@@ -400,22 +503,40 @@
         <h2 class="ps-h2" data-reveal>Where this connects.</h2>
       </div>
       <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../topics/incoming-requests/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Requests, surveys and PM time</p>
+          <p class="ps-rel__desc">Why does our request pile keep growing?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../../topics/behavioral-economics/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Behavioral economics for products</p>
+          <p class="ps-rel__desc">Why do they ask for it but not use it?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../../topics/stage-and-setting/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Zero to one, turnaround, public sector</p>
+          <p class="ps-rel__desc">Do we have product-market fit?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
         <a class="ps-rel" href="../prioritization/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Prioritization</p>
-          <p class="ps-rel__desc">The written-first pre-mortem and Type-1/Type-2 reversibility carry straight into how you rank — and when to kill rather than rank.</p>
+          <p class="ps-rel__desc">How to rank the ideas you found, and when to drop one.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="../heuristics/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Decision heuristics &amp; anti-patterns</p>
-          <p class="ps-rel__desc">The build-trap detector, the value-exchange check and Minimum Lovable &gt; Minimum Viable — beside the AI-era anti-patterns.</p>
+          <p class="ps-rel__desc">Quick rules for a hard call, and the mistakes teams make most.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
         <a class="ps-rel" href="../strategy/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Strategy</p>
-          <p class="ps-rel__desc">Discovery finds the opportunities; strategy decides which bets to make and what to say no to. The OST outcomes are the strategy's objectives.</p>
+          <p class="ps-rel__desc">Discovery finds the opportunities; strategy decides which bets to make and what to say no to.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
       </div>
@@ -426,7 +547,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

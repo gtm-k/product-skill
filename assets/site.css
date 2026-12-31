@@ -751,3 +751,79 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 .ps-swipe[hidden] { display: none; }
 [class$="tablewrap"]:focus-visible, .pp-triwrap:focus-visible, .pg-career-matrix__wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media print { .ps-swipe { display: none; } }
+
+/* ---- 5.0 layout repairs, shared by all pages ------------------------- */
+/* Hairlines: each cell draws its own line. A 1px grid gap can vanish when
+   the column width is a fraction, and empty cells showed as grey blocks. */
+.ps-takeaways, .hm-canon, .st-pro, .gl-list, .pg-org-cadence { background: transparent; }
+.ps-band--dark .ps-takeaways { background: transparent; }
+.ps-takeaways > *, .gl-list > * { box-shadow: 0 0 0 1px var(--hair); }
+.hm-canon > *, .st-pro > *, .pg-org-cadence > *, .ps-band--dark .ps-takeaways > * { box-shadow: 0 0 0 1px var(--hair-dark); }
+
+/* Captions that explain a figure are sentences: normal letters, readable size. */
+.ps-stage__cap {
+  font-family: var(--sans); font-size: 14px; line-height: 1.5; letter-spacing: 0;
+  text-transform: none; color: var(--on-dark-70); max-width: 70ch; margin-left: auto; margin-right: auto;
+}
+.ps-band--cream .ps-stage__cap, .ps-band--cream2 .ps-stage__cap { color: var(--ink-600); }
+[class$="block__src"] { text-transform: none !important; letter-spacing: .01em !important; font-size: 12px !important; line-height: 1.45; }
+
+/* Sentences with a bold or tappable word stay one sentence. */
+.hm-loop__repeat, .pi-paste__cap { display: block !important; }
+.pi-paste__cap::before { margin-right: 8px; }
+.ps-flextext { flex: 0 1 auto; min-width: 0; }
+
+/* Related cards: no lonely card in a second row. */
+@media (min-width: 1000px) {
+  .ps-related:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ps-related:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .ps-related:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; }
+  .ps-related:has(> :nth-child(6):last-child), .ps-related:has(> :nth-child(9):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Charts with words in them: on a phone they scroll at a readable size. */
+@media (max-width: 680px) {
+  .ps-widechart { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ps-widechart > svg { width: 640px !important; max-width: none !important; min-width: 640px; }
+}
+
+/* Tables on a phone: each row is a card, every cell says its column. */
+@media (max-width: 680px) {
+  .ps-stacktable { display: block; min-width: 0 !important; width: 100% !important; }
+  .ps-stacktable caption, .ps-stacktable tbody, .ps-stacktable tr { display: block; }
+  .ps-stacktable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ps-stacktable tbody tr { padding: 14px 16px 12px; border-top: 1px solid rgba(128, 120, 108, .45); }
+  .ps-stacktable tbody tr:first-child { border-top: 0; }
+  .ps-stacktable tbody th, .ps-stacktable tbody td { display: block; width: auto !important; border: 0 !important; padding: 0 0 8px !important; white-space: normal !important; text-align: left !important; font-size: 14px !important; }
+  .ps-stacktable tbody tr > :first-child { font-size: 16px !important; font-weight: 600; }
+  .ps-stacktable [data-th]::before { content: attr(data-th); display: block; margin-bottom: 1px; font-family: var(--sans); font-size: 12.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink-400); }
+  .ps-band--dark .ps-stacktable [data-th]::before { color: var(--on-dark-55); }
+  .ps-stacktable--pairs [data-th] { display: grid !important; grid-template-columns: 44% minmax(0, 1fr); gap: 10px; align-items: baseline; padding-bottom: 4px !important; }
+}
+
+/* One drawing for wide screens, one for the phone. */
+.ps-only-phone { display: none !important; }
+@media (max-width: 680px) { .ps-only-phone { display: block !important; } .ps-only-wide { display: none !important; } }
+
+/* The stressed word in a dark headline: the lighter violet reads better. */
+.ps-band--dark h1 em, .ps-hero h1 em { color: var(--accent-on-dark); }
+
+/* The dot bar at the right edge: the label of the present section lay over the cards.
+   The larger dot shows the place; the label comes on hover and focus. */
+@media (max-width: 1879px) { .ps-rail__item.active:not(:hover):not(:focus-visible) .ps-rail__label { opacity: 0; } }
+.ps-rail__item:focus-visible .ps-rail__label { opacity: 1; transform: translateY(-50%); }
+@media (max-width: 1239px) { .ps-rail { display: none; } }
+
+/* The search button in the header looks like the links beside it. */
+button.ps-door { background: none; border: 0; cursor: pointer; }
+button.ps-door:hover { background: rgba(26,23,18,.06); }
+
+/* Quote cards keep one form on every page. */
+.fw-voice { margin: 0 !important; }
+.fw-voice figcaption { display: block !important; margin-top: auto !important; font-size: 13.5px !important; color: var(--ink-600) !important; }
+.fw-voice > p.fw-voice__head { text-wrap: balance; }
+/* Long names of guides may wrap, also inside a phrase that is kept together. */
+.fw-ref { white-space: normal; }
+
+/* Link cards on the darker cream: the deep violet reads better. */
+.ps-band--cream2 .ps-rel__kick, .ps-band--cream2 .ps-rel__arrow { color: var(--accent-deep); }

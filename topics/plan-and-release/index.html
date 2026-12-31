@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slices, dates, go/no-go, releases — product-skill</title>
+<meta name="description" content="Your boss wants a date, and you have none yet. This page helps you give one you can defend, cut work when time runs short, and release with care.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Slices, dates, go/no-go, releases — product-skill">
+<meta property="og:description" content="Your boss wants a date, and you have none yet. This page helps you give one you can defend, cut work when time runs short, and release with care.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#plan-and-release .fw-card p.rl-lead { font-family: var(--serif); font-size: 20px; line-height: 1.35; color: var(--ink-800); margin: 2px 0 18px; text-wrap: balance; }
+#plan-and-release .rl-lead b { font-weight: 600; }
+#plan-and-release .rl-lines { list-style: none; margin: 2px 0 18px; padding: 0; display: grid; gap: 9px; font-size: 15px; line-height: 1.5; }
+#plan-and-release .rl-lines li { padding-left: 15px; border-left: 3px solid var(--accent); }
+#plan-and-release figure { margin: 4px 0 18px; }
+#plan-and-release figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin-top: 8px; }
+#plan-and-release .fw-voice { margin: 0; }
+#plan-and-release .fw-voice figcaption { font-size: 13.5px; color: var(--ink-600); margin-top: auto; }
+#plan-and-release .ps-flow--stack { font-size: 15px; margin: 4px 0 18px; }
+#plan-and-release .ps-flow--stack > li { padding-bottom: 18px; line-height: 1.45; }
+#plan-and-release .ps-flow--stack > li:last-child { padding-bottom: 0; }
+/* 500 runs, one dot each */
+#plan-and-release .rl-mc { --a: 34.375%; --b: 51.5625%; margin-top: 6px; }
+#plan-and-release .rl-mc__p { position: relative; padding-top: 44px; border-bottom: 2px solid var(--ink-800); }
+#plan-and-release .rl-mc svg { width: 100%; height: auto; }
+#plan-and-release .rl-mc path { fill: none; stroke-linecap: round; stroke-dasharray: 0 10; stroke-width: 8.2; }
+#plan-and-release .rl-mc .on { stroke: var(--accent); }
+#plan-and-release .rl-mc .late { stroke: var(--tell); }
+#plan-and-release .rl-mc .hole { stroke: var(--cream-card); stroke-width: 4.8; }
+#plan-and-release .rl-mc__s { display: none; }
+#plan-and-release .rl-mc__l { position: absolute; top: 0; bottom: 0; font-size: 13.5px; line-height: 1.35; color: var(--ink-600); }
+#plan-and-release .rl-mc__l b { display: block; font-size: 15px; }
+#plan-and-release .rl-mc__l--a { right: calc(100% - var(--a)); text-align: right; padding-right: 9px; border-right: 2px dashed var(--ink-800); }
+#plan-and-release .rl-mc__l--b { left: var(--b); padding-left: 9px; border-left: 2.5px solid var(--ink-800); }
+#plan-and-release .rl-mc__l--b b { color: var(--accent-deep); }
+#plan-and-release .rl-x { display: flex; justify-content: space-between; font-size: 12.5px; line-height: 1.4; color: var(--ink-400); margin-top: 5px; }
+/* two numbers, each with its own pair of bars */
+#plan-and-release .rl-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; margin: 4px 0 16px; }
+#plan-and-release .rl-two > div { display: flex; flex-direction: column; border-top: 2px solid var(--accent-deep); padding-top: 8px; }
+#plan-and-release .rl-two p { margin: auto 0 10px; font-size: 14px; line-height: 1.4; }
+#plan-and-release .rl-two p b { display: block; font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.05; letter-spacing: -.01em; margin-top: 3px; }
+#plan-and-release .rl-duo { display: grid; grid-template-columns: auto 1fr; gap: 6px 9px; align-items: center; margin: 0; font-size: 12.5px; line-height: 1.25; }
+#plan-and-release .rl-duo i { display: block; height: 12px; width: var(--v); background: var(--accent); border-radius: 0 4px 4px 0; }
+#plan-and-release .rl-duo i.is-ref { background: var(--ink-400); }
+/* age of open items against the expectation */
+#plan-and-release .rl-age { position: relative; padding-top: 30px; }
+#plan-and-release .rl-age__p { position: relative; display: grid; gap: 7px; padding: 10px 0; border-left: 2px solid var(--ink-800); }
+#plan-and-release .rl-age__p i { display: grid; align-items: center; justify-content: end; height: 21px; width: var(--v); background: #cbbdeb; border-radius: 0 4px 4px 0; padding-right: 9px; font-style: normal; font-size: 13px; line-height: 1; color: var(--ink-800); }
+#plan-and-release .rl-age__p i.is-hot { background: var(--accent); color: #fff; font-weight: 600; }
+#plan-and-release .rl-age__p i.is-late { background: repeating-linear-gradient(135deg, rgba(168,68,44,.42) 0 2px, transparent 2px 7px); outline: 1px solid var(--tell); outline-offset: -1px; }
+#plan-and-release .rl-age__l { position: absolute; left: 80%; top: 0; bottom: 51px; border-left: 2.5px solid var(--ink-800); }
+#plan-and-release .rl-age__l b { position: absolute; right: 9px; top: 0; white-space: nowrap; font-size: 13.5px; line-height: 1.4; }
+
+/* fixed time, cut scope: 8 weeks wide */
+#plan-and-release .rl-app { display: grid; grid-template-columns: 46px 1fr; gap: 6px 10px; align-items: center; font-size: 13.5px; line-height: 1.3; }
+#plan-and-release .rl-app__r { position: relative; display: grid; grid-template-columns: 75% 25%; align-items: end; }
+#plan-and-release .rl-app__r > * { display: grid; align-items: center; height: 40px; padding: 0 12px; }
+#plan-and-release .rl-app__h > * { height: auto; padding: 0 0 4px 8px; font-size: 13px; line-height: 1.25; }
+#plan-and-release .rl-app__h > :first-child { justify-content: end; padding: 0 8px 4px 0; font-size: 13.5px; }
+#plan-and-release .rl-app__t { background: var(--accent-deep); color: #fff; }
+#plan-and-release .rl-app__x { border: 2px dashed var(--ink-400); border-left: 0; }
+#plan-and-release .rl-app__s { background: #cbbdeb; color: var(--ink-800); }
+#plan-and-release .rl-app__c { background: repeating-linear-gradient(135deg, rgba(168,68,44,.42) 0 2px, transparent 2px 7px); border: 1px solid var(--tell); border-left: 0; }
+#plan-and-release .rl-app__c b { justify-self: start; background: var(--cream-card); border-radius: 3px; padding: 1px 6px; color: var(--tell); }
+#plan-and-release .rl-app__r::after { content: ""; position: absolute; left: calc(75% - 1.5px); top: -6px; bottom: 0; border-left: 3px solid var(--ink-800); }
+#plan-and-release .rl-app__h::after { top: 0; }
+#plan-and-release .rl-app figcaption { grid-column: 2; margin-top: 2px; }
+/* story map */
+#plan-and-release .rl-map { display: grid; grid-template-columns: 74px 1fr; gap: 8px 10px; align-items: center; font-size: 13.5px; line-height: 1.3; }
+#plan-and-release .rl-map__r { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 0 12px; }
+#plan-and-release .rl-map__r > i { display: block; height: 36px; background: var(--ink-800); border-radius: 3px; }
+#plan-and-release .rl-map__r > span { position: relative; display: grid; gap: 7px; align-content: start; }
+#plan-and-release .rl-map__r > span > i { display: block; height: 28px; border-radius: 3px; background: var(--paper); border: 1.5px solid var(--ink-400); }
+#plan-and-release .rl-map__r--1 { padding: 13px 10px; border: 2px solid var(--accent); border-radius: 4px; background: rgba(124,58,237,.08); }
+#plan-and-release .rl-map__r--1 > span > i { background: var(--accent); border-color: var(--accent); }
+#plan-and-release .rl-map__r--1::before { content: ""; position: absolute; left: 0; right: 0; top: 25.5px; border-top: 3px solid var(--accent); }
+#plan-and-release .rl-map__r--1::after { content: ""; position: absolute; right: -9px; top: 18px; border: 9px solid transparent; border-left: 12px solid var(--accent); border-right: 0; }
+#plan-and-release .rl-map__r--2 { padding: 10px; border: 2px dashed var(--ink-400); border-radius: 4px; }
+#plan-and-release .rl-map figcaption { grid-column: 1 / -1; margin-top: 2px; }
+#plan-and-release .rl-map b { font-size: 13.5px; }
+/* right and wrong cut, side by side */
+#plan-and-release .rl-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+#plan-and-release .rl-vs > div { border-top: 2px solid var(--accent-deep); padding-top: 10px; font-size: 13.5px; line-height: 1.35; }
+#plan-and-release .rl-vs > div.is-no { border-top-color: var(--tell); border-top-style: dashed; }
+#plan-and-release .rl-vs b { display: block; margin-bottom: 8px; color: var(--accent-deep); }
+#plan-and-release .rl-vs .is-no b { color: var(--tell); }
+#plan-and-release .rl-vs > div { display: flex; flex-direction: column; }
+#plan-and-release .rl-vs svg { width: 100%; height: auto; margin-top: auto; }
+#plan-and-release .rl-vs figcaption { grid-column: 1 / -1; margin-top: 0; }
+/* canary against control */
+#plan-and-release .rl-err { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+#plan-and-release .rl-err > div { display: flex; flex-direction: column; justify-content: flex-end; }
+#plan-and-release .rl-err__t { margin: 0; font-size: 14.5px; line-height: 1.3; }
+#plan-and-release .rl-err__p { position: relative; height: 178px; margin-top: 8px; border: solid var(--ink-400); border-width: 0 0 1px 1px; }
+#plan-and-release .rl-err__p svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#plan-and-release .rl-err__p path { fill: none; stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#plan-and-release .rl-err__p .o { stroke: var(--ink-400); stroke-dasharray: 5 4; }
+#plan-and-release .rl-err__p .n { stroke: var(--accent); stroke-width: 3; }
+#plan-and-release .rl-err figcaption { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 0; }
+#plan-and-release .rl-ln { display: inline-flex; align-items: center; gap: 7px; }
+#plan-and-release .rl-ln::before { content: ""; width: 22px; border-top: 3px solid var(--accent); }
+#plan-and-release .rl-ln.is-old::before { border-top: 2.5px dashed var(--ink-400); }
+#plan-and-release .rl-waf svg { width: 100%; height: auto; }
+#plan-and-release .rl-waf rect { fill: rgba(26,23,18,.11); }
+#plan-and-release .rl-waf .ca { fill: var(--accent); }
+#plan-and-release .rl-waf .er { fill: var(--tell); }
+#plan-and-release .rl-waf .x { stroke: #fff; stroke-width: 2; fill: none; }
+#plan-and-release .rl-waf .fr { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+#plan-and-release .rl-waf .fw-key { margin: 10px 0 0; font-size: 13.5px; }
+#plan-and-release .rl-waf .is-frame::before { box-sizing: border-box; background: none; border: 2px solid var(--accent); }
+#plan-and-release .rl-waf .is-x::before { content: "\00d7"; display: grid; place-items: center; background: var(--tell); color: #fff; font-size: 12px; line-height: 12px; }
+#plan-and-release .rl-waf figcaption { margin-top: 4px; }
+#plan-and-release .rl-more .ps-bars__v { min-width: 4ch; }
+#plan-and-release .rl-more .is-ref { background: var(--ink-400); }
+
+/* three levers, side by side */
+#plan-and-release .rl-stop th, #plan-and-release .rl-stop td { width: 29.6%; }
+#plan-and-release .rl-stop tr > :first-child { width: auto; }
+#plan-and-release .rl-stop thead th { padding-bottom: 12px; }
+#plan-and-release .rl-stop thead th:not(:first-child) { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.2; color: var(--ink-800); }
+#plan-and-release .rl-stop tbody th { font-family: var(--sans); font-weight: 600; font-size: 13px; line-height: 1.4; color: var(--ink-400); }
+#plan-and-release .rl-stop td, #plan-and-release .rl-stop tbody th { padding: 14px 26px 16px 0; }
+#plan-and-release .rl-stop tr > :last-child { padding-right: 0; }
+#plan-and-release .rl-stop td p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+#plan-and-release .rl-stop tbody tr:last-child > * { border-bottom: 0; padding-bottom: 2px; }
+#plan-and-release .rl-warn::before { content: "\26A0"; content: "\26A0" / "Limit:"; color: var(--tell); font-size: 15px; }
+#plan-and-release .rl-ph { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; font-size: 12.5px; line-height: 1.3; text-align: center; color: var(--ink-600); }
+#plan-and-release .rl-ph span { display: grid; grid-template-rows: 66px auto; align-items: end; gap: 3px; }
+#plan-and-release .rl-ph i { display: block; height: var(--h); background: var(--accent); border-radius: 3px 3px 0 0; }
+#plan-and-release .rl-hand i { background: repeating-linear-gradient(135deg, var(--accent) 0 3px, #cbbdeb 3px 6px); }
+#plan-and-release .rl-pick { display: grid; grid-template-columns: repeat(10, 14px); gap: 7px 9px; margin-top: 16px; }
+#plan-and-release .rl-pick i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink-400); }
+#plan-and-release .rl-pick i.is-in { background: var(--accent); border-color: var(--accent); }
+#plan-and-release .rl-cut { position: relative; height: 112px; margin-top: 10px; border-bottom: 2px solid var(--ink-800); }
+#plan-and-release .rl-cut svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 88px; }
+#plan-and-release .rl-cut .f { fill: var(--accent); }
+#plan-and-release .rl-cut__s { position: absolute; left: 44%; top: 0; bottom: 0; border-left: 2.5px solid var(--tell); font-size: 13px; line-height: 1.3; font-weight: 600; color: var(--tell); padding-left: 7px; }
+#plan-and-release .rl-cut__n { position: absolute; left: calc(44% + 10px); right: 0; font-size: 13px; line-height: 1.3; color: var(--ink-800); font-weight: 600; }
+#plan-and-release .rl-stop + figcaption, #plan-and-release .rl-cap { font-size: 13px !important; line-height: 1.45 !important; color: var(--ink-400); }
+#plan-and-release .rl-play { align-items: start; margin-top: 4px; }
+@media (max-width: 900px) {
+  #plan-and-release .rl-stop.fw-table, #plan-and-release .rl-stop.fw-table--stack { min-width: 0; }
+  #plan-and-release .rl-stop, #plan-and-release .rl-stop tbody, #plan-and-release .rl-stop tbody tr, #plan-and-release .rl-stop tbody th, #plan-and-release .rl-stop tbody td { display: block; width: auto; }
+  #plan-and-release .rl-stop thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #plan-and-release .rl-stop tbody tr { border-top: 2px solid var(--ink-800); padding: 12px 0 6px; }
+  #plan-and-release .rl-stop tbody tr:first-child { border-top: 0; padding-top: 0; }
+  #plan-and-release .rl-stop tbody tr > *, #plan-and-release .rl-stop tbody tr:last-child > * { border: 0; padding: 0 0 16px; }
+  #plan-and-release .rl-stop tbody th { font-size: 14px; padding-bottom: 8px; }
+  #plan-and-release .rl-stop td[data-th]::before { content: attr(data-th); display: block; font-family: var(--serif); font-weight: 500; font-size: 17.5px; line-height: 1.25; color: var(--ink-800); margin-bottom: 3px; }
+}
+/* the bigger the tier, the wider the box */
+#plan-and-release .rl-tier { list-style: none; margin: 2px 0 12px; padding: 0; display: grid; gap: 7px; }
+#plan-and-release .rl-tier li { display: grid; grid-template-columns: 148px 1fr; gap: 4px 12px; align-items: center; font-size: 14.5px; line-height: 1.35; }
+#plan-and-release .rl-tier span { display: grid; align-items: center; box-sizing: border-box; width: var(--w); min-width: max-content; min-height: 46px; padding: 9px 16px; border-radius: 0 5px 5px 0; background: rgba(124,58,237,.14); border-left: 4px solid var(--accent); color: var(--ink-800); }
+/* hit rate, 0 to 100% */
+#plan-and-release .rl-hit { margin: auto 0 18px; padding-top: 6px; font-size: 13.5px; line-height: 1.35; }
+#plan-and-release .rl-hit__a { display: block; width: max-content; margin-left: 85%; transform: translateX(-50%); color: var(--accent-deep); }
+#plan-and-release .rl-hit__a b { color: inherit; font-size: 16px; }
+#plan-and-release .rl-hit__t { position: relative; height: 22px; margin: 10px 0 9px; border-radius: 4px; background: var(--sh-track); }
+#plan-and-release .rl-hit__t i { position: absolute; top: -4px; bottom: -4px; width: 10px; border-radius: 3px; background: var(--ink-400); }
+#plan-and-release .rl-hit__t i.is-low { left: calc(50% - 5px); }
+#plan-and-release .rl-hit__t i.is-aim { left: calc(85% - 7px); width: 14px; top: -7px; bottom: -7px; background: var(--accent); }
+#plan-and-release .rl-hit__t i.is-end { right: 0; background: var(--tell); }
+#plan-and-release .rl-hit__t i.is-chance { left: 70%; right: 0; top: 0; bottom: 0; width: auto; border-radius: 0 4px 4px 0; }
+#plan-and-release .rl-hit__t i.is-chance, #plan-and-release .rl-hit .is-chance::before { background: repeating-linear-gradient(135deg, rgba(124,58,237,.5) 0 2px, #cbbdeb 2px 7px); }
+#plan-and-release .rl-hit__x { position: relative; height: 40px; }
+#plan-and-release .rl-hit__x span { position: absolute; top: 0; left: 0; }
+#plan-and-release .rl-hit__x b { display: block; font-size: 14.5px; }
+#plan-and-release .rl-hit__x .at50 { left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+#plan-and-release .rl-hit__x .at100 { left: auto; right: 0; text-align: right; }
+#plan-and-release .rl-hit .fw-key { margin: 14px 0 0; font-size: 13.5px; }
+@media (max-width: 680px) {
+  #plan-and-release .rl-map { grid-template-columns: 1fr; gap: 4px; }
+  #plan-and-release .rl-map__r { gap: 6px; }
+  #plan-and-release .rl-vs { gap: 10px 14px; }
+  #plan-and-release .rl-err { gap: 10px 16px; }
+}
+
+#plan-and-release .rl-mcw { margin-top: 2px; }
+@media (min-width: 860px) { #plan-and-release .rl-mcw { grid-template-columns: 4fr 7fr; } #plan-and-release .rl-mcw .rl-mc { margin-bottom: 14px; } #plan-and-release .rl-sp > div { display: flex; flex-direction: column; } #plan-and-release .rl-sp figure { margin-top: auto; } }
+#plan-and-release .rl-tl { display: grid; grid-template-columns: 4fr 5fr; row-gap: 6px; font-size: 13.5px; line-height: 1.35; position: relative; margin-top: 0; }
+#plan-and-release .rl-tl__g { grid-column: 1; text-align: center; }
+#plan-and-release .rl-tl__b { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: 4fr 5fr; height: 22px; align-items: center; }
+#plan-and-release .rl-tl__b i { height: 10px; }
+#plan-and-release .rl-tl__b .is-gap { background: repeating-linear-gradient(135deg, var(--ink-400) 0 2px, transparent 2px 6px); }
+#plan-and-release .rl-tl__b .is-go { background: var(--accent); }
+#plan-and-release .rl-tl__b span { position: absolute; top: 1px; width: 20px; height: 20px; }
+#plan-and-release .rl-tl__b .p1 { left: 0; border-radius: 50%; background: var(--cream-card); border: 3px solid var(--ink-400); }
+#plan-and-release .rl-tl__b .p2 { left: calc(44.444% - 10px); background: var(--accent-deep); transform: rotate(45deg); border-radius: 3px; }
+#plan-and-release .rl-tl__b .p3 { right: 0; background: var(--accent-deep); border-radius: 3px; }
+#plan-and-release .rl-tl__t { grid-row: 3; }
+#plan-and-release .rl-tl__t.is-mid { grid-column: 1 / -1; margin-left: 44.444%; transform: translateX(-50%); justify-self: start; text-align: center; }
+#plan-and-release .rl-tl__t.is-end { grid-column: 2; justify-self: end; }
+#plan-and-release .rl-tl figcaption { grid-column: 1 / -1; margin-top: 2px; }
+#plan-and-release .rl-more { row-gap: 7px; }
+#plan-and-release .rl-more .ps-bars__row { grid-template-columns: 1fr auto; gap: 3px 12px; }
+#plan-and-release .rl-more .ps-bars__row > :first-child { grid-column: 1 / -1; }
+#plan-and-release .rl-stop tbody tr:last-child td { padding-bottom: 14px; }
+#plan-and-release .fw-card p.rl-cap { margin: 0; border-top: 1px solid var(--hair); padding-top: 10px; }
+@media (min-width: 901px) { #plan-and-release .rl-stop tr:nth-child(-n+2) td p { min-height: 3em; } }
+@media (min-width: 901px) and (max-width: 1140px) { #plan-and-release .rl-stop tbody tr:nth-child(2) td p { min-height: 4.5em; } }
+
+#plan-and-release .rl-tl__t { grid-column: 1; }
+#plan-and-release .rl-tl__t.is-mid { grid-column: 1 / -1; }
+#plan-and-release .rl-tl__t.is-end { grid-column: 2; }
+#plan-and-release .rl-map { margin-right: 9px; }
+@media (min-width: 860px) { #plan-and-release .rl-mcw .ps-flow--stack { margin: 8px 0 26px; } #plan-and-release .rl-mcw .ps-flow--stack > li { padding-bottom: 30px; } #plan-and-release .rl-mcw .ps-flow--stack > li:last-child { padding-bottom: 0; } }
+
+#plan-and-release .fw-card p.rl-cap2 { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin: -2px 0 14px; }
+
+@media (max-width: 680px) {
+  #plan-and-release .rl-tl, #plan-and-release .rl-tl__b { grid-template-columns: 1fr 1fr; }
+  #plan-and-release .rl-tl__b .p2 { left: calc(50% - 10px); }
+  #plan-and-release .rl-tl__t.is-mid { margin-left: 50%; }
+}
+
+@media (max-width: 680px) { #plan-and-release .rl-mc__p { padding-top: 64px; } }
+@media (max-width: 500px) {
+  #plan-and-release .rl-mc { --a: 34.783%; --b: 52.174%; }
+  #plan-and-release .rl-mc__p { padding-top: 106px; }
+  #plan-and-release .rl-mc__w { display: none; }
+  #plan-and-release .rl-mc svg.rl-mc__s { display: block; }
+}
+
+#plan-and-release .rl-cut__n { bottom: 50px; }
+#plan-and-release .rl-cut__n.is-span { left: calc(44% + 7px); padding-bottom: 12px; text-align: center; }
+#plan-and-release .rl-cut__n.is-span::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px; border: solid var(--ink-800); border-width: 0 2px 2px; }
+#plan-and-release .rl-three { grid-template-columns: repeat(3, 1fr); }
+#plan-and-release .rl-cap { text-wrap: pretty; }
+@media (min-width: 681px) and (max-width: 900px) {
+  #plan-and-release .rl-stop tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
+  #plan-and-release .rl-stop tbody td { display: grid; grid-row: 2 / span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
+  #plan-and-release .rl-stop tbody th { grid-column: 1 / -1; }
+  #plan-and-release .rl-pick { gap: 7px 4px; align-content: start; }
+  #plan-and-release .rl-waf svg { max-width: 480px; }
+}
+@media (max-width: 1039px) {
+  #plan-and-release .rl-tier > li { grid-template-columns: 1fr; gap: 3px; }
+  #plan-and-release .rl-tier > li + li { margin-top: 6px; }
+}
+@media (max-width: 680px) {
+  #plan-and-release .rl-tier span { padding: 9px 10px; }
+  #plan-and-release .rl-three { gap: 12px; }
+  #plan-and-release .rl-three b { font-size: 26px; }
+  #plan-and-release .rl-stop tbody tr > *, #plan-and-release .rl-stop tbody tr:last-child > * { padding-bottom: 14px; }
+}
+@media (max-width: 480px) { #plan-and-release .rl-tl__t.is-mid { max-width: 104px; } }
+@media (max-width: 375px) {
+  #plan-and-release .rl-tl__t.is-mid { max-width: 84px; }
+  #plan-and-release .rl-app { grid-template-columns: 38px 1fr; gap: 6px 8px; }
+  #plan-and-release .rl-app__h > :last-child { padding-left: 6px; font-size: 12.5px; }
+  #plan-and-release .rl-two { gap: 14px 16px; }
+  #plan-and-release .rl-two p b { font-size: 25px; white-space: nowrap; }
+}
+#plan-and-release .rl-can { display: grid; gap: 4px 28px; }
+#plan-and-release .rl-can > * { min-width: 0; }
+#plan-and-release .rl-can > .fw-formula { margin-bottom: 14px; }
+@media (min-width: 860px) { #plan-and-release .rl-can { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; } #plan-and-release .rl-can figure { grid-column: 2; grid-row: 1 / 3; } #plan-and-release .rl-can > .fw-formula { align-self: start; margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#plan-and-release-date" data-target="Give a date"><span class="ps-rail__label">Give a date</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#plan-and-release-cut" data-target="Cut scope, not the date"><span class="ps-rail__label">Cut scope, not the date</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#plan-and-release-decide" data-target="Decide go, no-go or stop"><span class="ps-rail__label">Decide go, no-go or stop</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#plan-and-release-check" data-target="Tell users, then check"><span class="ps-rail__label">Tell users, then check</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#plan-and-release-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#plan-and-release-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="plan-and-release">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#decide">Decide and plan</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Slices, dates, go/no-go, releases</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Your boss wants a date, and you have none yet. This page helps you give one you can defend, cut work when time runs short, and release with care.</p></div>
+  <p class="fw-start"><b>Start here:</b> Count the work items your team finished in each of the last 7–25 weeks. They feed your first forecast (second card).</p></div>
+  <ol class="fw-path" role="list" data-viz aria-label="The parts of this page, in order"><li><a href="#plan-and-release-date"><b>Give a date</b><span>when to promise one</span></a></li><li><a href="#plan-and-release-cut"><b>Cut scope, not the date</b><span>which parts to cut</span></a></li><li><a href="#plan-and-release-decide"><b>Decide go, no-go or stop</b><span>who decides, what to watch</span></a></li><li><a href="#plan-and-release-check"><b>Tell users, then check</b><span>how many dates held</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#plan-and-release-date">When will it be done?</a></li><li><a href="#plan-and-release-scope">The date slips: cut, extend or stop?</a></li><li><a href="#plan-and-release-split">How do I split a story?</a></li><li><a href="#plan-and-release-approve">Who approves the release?</a></li><li><a href="#plan-and-release-recall">Can we recall a bad build?</a></li><li><a href="#plan-and-release-tell">How big should the announcement be?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="plan-and-release-date" data-screen-label="Give a date"><div class="ps-inner">
+  <h2 class="ps-h2">Give a date</h2>
+  <p class="fw-why">Others plan around the date you name. These cards show when to promise one, and how to forecast it from past work.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="High-integrity commitment">
+      <h3 class="fw-card__name">High-integrity commitment</h3>
+      <p class="fw-src"><a href="https://www.svpg.com/managing-commitments-in-an-agile-team/" target="_blank" rel="noopener">Marty Cagan, SVPG, 2012</a></p>
+      <div class="fw-cols">
+        <div><p>Ask for discovery time to check value (customers want it), usability, feasibility (you can build it) and business viability (it works for the business), <b>then promise what ships and when</b>.</p>
+          <p class="rl-lead">Asked today, <b>name the day you will commit</b> <span class="fw-ours">(our view)</span>.</p></div>
+        <figure class="rl-tl" data-viz role="img" aria-label="Schematic: asked today, you take discovery time, then comes the day you will commit, and then the date when it ships."><span class="rl-tl__g">discovery time</span><div class="rl-tl__b"><i class="is-gap"></i><i class="is-go"></i><span class="p1"></span><span class="p2"></span><span class="p3"></span></div><span class="rl-tl__t">asked today</span><span class="rl-tl__t is-mid"><b>the day you will commit</b></span><span class="rl-tl__t is-end">it ships</span><figcaption>Schematic</figcaption></figure>
+      </div>
+      <p class="fw-limit"><span>Keep these few; the roadmap stays undated (→ <a class="fw-ref" href="../../guide/org/index.html">Org guide</a>).</span></p>
+    </article>
+    <article class="fw-card" data-entry="Monte Carlo throughput forecast">
+      <h3 class="fw-card__name">Monte Carlo throughput forecast</h3>
+      <p class="fw-src"><a href="https://github.com/FocusedObjective/FocusedObjective.Resources/raw/master/Spreadsheets/Throughput%20Forecaster.xlsx" target="_blank" rel="noopener">Troy Magennis, Throughput Forecaster sheet</a>, 2015, updated 2021</p>
+      <div class="fw-cols rl-mcw">
+        <div><p class="fw-plain">This sheet runs through your backlog (items left) <b>500 times</b>, at the speed of random past weeks.</p>
+          <ol class="ps-flow ps-flow--stack" role="list"><li>Enter the items left, choose “Data”, add items finished per week (throughput) for <b>7–25 recent weeks</b>.</li><li>Quote the date <b>85% of runs meet</b> (convention).</li></ol>
+          <p class="rl-lead">Backlog ÷ average throughput: often only <b>about 50% odds</b>.</p>
+          <p class="fw-plain">Example (ours): 20 items left ÷ 5 a week = 4 weeks, a date you could miss about half the time.</p></div>
+        <figure class="rl-mc" data-viz role="img" aria-label="Schematic: 500 runs of the backlog, one dot for each run, from an early to a late finish. Backlog ÷ average throughput gives a date with about 50% odds. 85% of runs meet the later date: quote that date."><div class="rl-mc__p"><span class="rl-mc__l rl-mc__l--a">backlog ÷ average throughput<b>about 50% odds</b></span><span class="rl-mc__l rl-mc__l--b">quote the date<b>85% of runs meet</b></span><svg class="rl-mc__w" viewBox="0 0 640 210" aria-hidden="true"><path class="on" d="M5 205v-0.01M25 205v-10M35 205v-0.01M45 205v-10M55 205v-30M65 205v-30M75 205v-50M85 205v-60M95 205v-80M105 205v-100M115 205v-110M125 205v-140M135 205v-140M145 205v-170M155 205v-170M165 205v-190M175 205v-200M185 205v-200M195 205v-200M205 205v-200M215 205v-200M225 205v-200M235 205v-190M245 205v-180M255 205v-170M265 205v-160M275 205v-150M285 205v-140M295 205v-130M305 205v-120M315 205v-100M325 205v-100"/><path class="late" d="M335 205v-80M345 205v-70M355 205v-70M365 205v-50M375 205v-50M385 205v-40M395 205v-40M405 205v-30M415 205v-20M425 205v-20M435 205v-20M445 205v-10M455 205v-10M465 205v-10M475 205v-0.01M485 205v-0.01M495 205v-0.01M505 205v-0.01M515 205v-0.01M525 205v-0.01M545 205v-0.01M575 205v-0.01M635 205v-0.01"/><path class="hole" d="M335 205v-80M345 205v-70M355 205v-70M365 205v-50M375 205v-50M385 205v-40M395 205v-40M405 205v-30M415 205v-20M425 205v-20M435 205v-20M445 205v-10M455 205v-10M465 205v-10M475 205v-0.01M485 205v-0.01M495 205v-0.01M505 205v-0.01M515 205v-0.01M525 205v-0.01M545 205v-0.01M575 205v-0.01M635 205v-0.01"/></svg><svg class="rl-mc__s" viewBox="0 0 460 300" aria-hidden="true"><path class="on" d="M5 295v-0.01M15 295v-0.01M25 295v-10M35 295v-30M45 295v-40M55 295v-70M65 295v-100M75 295v-130M85 295v-170M95 295v-190M105 295v-230M115 295v-250M125 295v-270M135 295v-280M145 295v-290M155 295v-280M165 295v-280M175 295v-260M185 295v-240M195 295v-220M205 295v-200M215 295v-180M225 295v-160M235 295v-130"/><path class="late" d="M245 295v-120M255 295v-100M265 295v-80M275 295v-70M285 295v-50M295 295v-40M305 295v-40M315 295v-20M325 295v-20M335 295v-20M345 295v-10M355 295v-0.01M365 295v-0.01M375 295v-0.01M385 295v-0.01M395 295v-0.01M415 295v-0.01M455 295v-0.01"/><path class="hole" d="M245 295v-120M255 295v-100M265 295v-80M275 295v-70M285 295v-50M295 295v-40M305 295v-40M315 295v-20M325 295v-20M335 295v-20M345 295v-10M355 295v-0.01M365 295v-0.01M375 295v-0.01M385 295v-0.01M395 295v-0.01M415 295v-0.01M455 295v-0.01"/></svg></div><div class="rl-x"><span>early finish</span><span>late finish</span></div><figcaption>One dot = one of 500 runs, schematic</figcaption></figure>
+      </div>
+      <p class="fw-limit"><span>Enter the split rate (pieces per item), or the date is too early.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Schedule bands p10, p50, p90">
+      <h3 class="fw-card__name">Schedule bands p10, p50, p90</h3>
+      <p class="fw-src"><a href="https://www.toddlittleweb.com/Papers/Little%20Cone%20of%20Uncertainty.pdf" target="_blank" rel="noopener">Todd Little, IEEE Software, 2006</a></p>
+      <p class="fw-plain">How long projects took against their first estimate:</p>
+      <p class="fw-formula">actual time ÷ first estimate</p>
+      <p>106 software projects at one company, 1999–2002:</p>
+      <div class="rl-two">
+        <div><p>median (p50, half stay below)<b>1.8</b></p><div class="rl-duo" data-viz aria-hidden="true"><span>estimate</span><i class="is-ref" style="--v:55.6%"></i><span>actual</span><i style="--v:100%"></i></div></div>
+        <div><p>p90 (90% stay below; p10: 10%)<b>3.25× p10</b></p><div class="rl-duo" data-viz aria-hidden="true"><span>p10</span><i class="is-ref" style="--v:30.8%"></i><span>p90</span><i style="--v:100%"></i></div></div>
+      </div>
+      <p>Even late in a project, the time left was, in proportion, <b>about as uncertain as at the start</b>: the relative band did not narrow. So <b>keep giving two dates</b>, p50 and p90 (<span class="fw-ours">our view</span>).</p>
+      <p><span class="fw-ours">In our view</span>: <b>multiply new estimates by your finished projects’ p50 and p90 ratios</b> (→ <a class="fw-ref" href="../business-case/index.html">Business case, forecast and budget</a>).</p>
+      <p class="fw-plain">Example (ours): with ratios 1.5 (p50) and 2 (p90), an estimated 10 weeks become 15 at even odds, 20 at 90%.</p>
+      <p class="fw-limit"><span>These estimates were often targets; at another company, p50 was 1.1, p90 1.7.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Service level expectation and work item age">
+      <h3 class="fw-card__name">Service level expectation and work item age</h3>
+      <p class="fw-src"><a href="https://kanbanguides.org/english/" target="_blank" rel="noopener">The Kanban Guide, 2025</a></p>
+      <p class="fw-plain">How long one work item should take:</p>
+      <p class="fw-formula">SLE = a number of days + the share of past items finished in that time (cycle time: start to finish), e.g. 85% within eight days.</p>
+      <p class="fw-plain">Example (ours): 17 of your last 20 items took eight days or less: 17 ÷ 20 = 85%.</p>
+      <p><b>Compare each open item’s age</b> (time since start) <b>with it;</b> act before it misses.</p>
+      <figure class="rl-age" data-viz role="img" aria-label="Schematic: the age of five open items against a line at eight days. Three are far from the line. One is close to it: act now, before it misses. One is past the line."><span class="rl-age__l"><b>85% within eight days</b></span><div class="rl-age__p"><i style="--v:17%"></i><i style="--v:34%"></i><i style="--v:48%"></i><i class="is-hot" style="--v:73%">act before it misses</i><i class="is-late" style="--v:93%"></i></div><div class="rl-x"><span>age 0</span><span>older</span></div><figcaption>One bar = one open item, schematic</figcaption></figure>
+      <p class="fw-limit"><span>Forecasts one item, not a release.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="plan-and-release-cut" data-screen-label="Cut scope, not the date"><div class="ps-inner">
+  <h2 class="ps-h2">Cut scope, not the date</h2>
+  <p class="fw-why">Scope is how much you build. When the date slips, these cards help you choose which parts (slices) to cut.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="Appetite and circuit breaker" id="plan-and-release-scope">
+      <h3 class="fw-card__name">Appetite and circuit breaker</h3>
+      <p class="fw-src"><a href="https://www.ryansinger.co/" target="_blank" rel="noopener">Ryan Singer</a>, <a href="https://basecamp.com/shapeup/1.2-chapter-03" target="_blank" rel="noopener">Shape Up, 2019</a></p>
+      <p><b>Fix the time first</b> (the appetite: 1–2 or 6 weeks), <b>then cut scope to fit</b>.</p>
+      <figure class="rl-app" data-viz role="img" aria-label="Schematic with 6 weeks: the time is fixed and ends at the deadline. The scope is longer than the time, so the part past the deadline is cut. Rarely, a couple of weeks are added."><span></span><div class="rl-app__r rl-app__h"><span><b>deadline</b></span><span>rarely, a couple of weeks</span></div><span>time</span><div class="rl-app__r"><span class="rl-app__t">6 weeks, fixed</span><span class="rl-app__x"></span></div><span>scope</span><div class="rl-app__r"><span class="rl-app__s"></span><span class="rl-app__c"><b>cut</b></span></div><figcaption>Schematic</figcaption></figure>
+      <ul class="rl-lines" role="list"><li>Unfinished at the deadline: <b><a href="https://basecamp.com/shapeup/2.2-chapter-08" target="_blank" rel="noopener">no extension by default</a></b> (the circuit breaker); rework the plan before you bet more time.</li><li>Rarely, <a href="https://basecamp.com/shapeup/3.5-chapter-14" target="_blank" rel="noopener">add a couple of weeks</a> for must-haves with no unsolved problem (only building is left). Ask: “Could we ship without this?”</li><li>Judge “good enough” against what customers have today.</li></ul>
+      <p class="fw-limit"><span>One company’s practice. Not for contractual or legal dates (<span class="fw-ours">our view</span>; →&nbsp;<a class="fw-ref" href="../../guide/prioritization/index.html">Prioritization guide</a>, MoSCoW: must, should, could, won’t have).</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="User story map">
+      <h3 class="fw-card__name">User story map</h3>
+      <p class="fw-src"><a href="https://www.jpattonassociates.com/wp-content/uploads/2015/01/patton_story_mapping_bettersw_1109.pdf" target="_blank" rel="noopener">Jeff Patton, Better Software, 2009</a></p>
+      <p>A map of the work: activities (what users do) left to right, detailed stories (user tasks) below, <b>release slices across</b>.</p>
+      <figure class="rl-map" data-viz role="img" aria-label="Schematic story map: five activities from left to right, detailed stories below each one, and two release slices across. The user’s whole journey runs through the first slice only."><span>activities</span><div class="rl-map__r"><i></i><i></i><i></i><i></i><i></i></div><b>first slice</b><div class="rl-map__r rl-map__r--1"><span><i></i></span><span><i></i><i></i></span><span><i></i></span><span><i></i><i></i></span><span><i></i></span></div><span>second slice</span><div class="rl-map__r rl-map__r--2"><span><i></i><i></i></span><span><i></i></span><span><i></i><i></i></span><span><i></i></span><span><i></i><i></i></span></div><figcaption>Schematic: the arrow is the user’s whole journey</figcaption></figure>
+      <p class="rl-lead"><b>Test:</b> tell your top-priority user’s <b>whole journey with only the first slice</b>.</p>
+      <p>If you need the second, the release is too thin.</p>
+      <p class="fw-limit"><span>The map cannot name the top user; business strategy must.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Story-splitting patterns" id="plan-and-release-split">
+      <h3 class="fw-card__name">Story-splitting patterns</h3>
+      <p class="fw-src"><a href="https://www.humanizingwork.com/the-humanizing-work-guide-to-splitting-user-stories/" target="_blank" rel="noopener">Richard Lawrence, Peter Green, Humanizing Work, 2020</a></p>
+      <div class="fw-cols rl-sp">
+        <div>
+          <p>Split a story by <b>operation</b> (create, change, delete), <b>business rule, data or input method</b>, not by architecture layer (screen, database).</p>
+          <figure class="rl-vs" data-viz role="img" aria-label="Schematic: a slice by operation goes through all layers. A slice by architecture layer is only one layer."><div><b>by operation</b><svg viewBox="0 0 220 91" aria-hidden="true"><rect x="0" y="0" width="220" height="27" rx="3" fill="rgba(26,23,18,.1)"/><rect x="0" y="32" width="220" height="27" rx="3" fill="rgba(26,23,18,.1)"/><rect x="0" y="64" width="220" height="27" rx="3" fill="rgba(26,23,18,.1)"/><rect x="66" y="-1" width="42" height="93" rx="3" fill="var(--accent)"/></svg></div><div class="is-no"><b>not by architecture layer</b><svg viewBox="0 0 220 91" aria-hidden="true"><defs><pattern id="plan-and-release-h1" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff" fill-opacity="0"/><rect width="3" height="7" fill="var(--tell)"/></pattern></defs><rect x="0" y="0" width="220" height="27" rx="3" fill="rgba(26,23,18,.1)"/><rect x="0" y="32" width="220" height="27" rx="3" fill="rgba(26,23,18,.1)"/><rect x="0" y="64" width="220" height="27" rx="3" fill="rgba(26,23,18,.1)"/><rect x="0" y="32" width="220" height="27" rx="3" fill="url(#plan-and-release-h1)"/><rect x=".75" y="32.75" width="218.5" height="25.5" rx="3" fill="none" stroke="var(--tell)" stroke-width="1.5"/></svg></div><figcaption>Schematic</figcaption></figure>
+        </div>
+        <div>
+          <p>Workflow: build the <b>simple end-to-end case first</b>, not step by step.</p>
+          <figure class="rl-vs" data-viz role="img" aria-label="Schematic with four steps: the simple case goes from the first step to the end; the steps between them come later. Step by step, the work stops before the end."><div><b>simple end-to-end case first</b><svg viewBox="0 0 220 91" aria-hidden="true"><rect x="1" y="17" width="40" height="56" rx="3" fill="var(--accent)"/><rect x="51" y="17" width="40" height="56" rx="3" fill="var(--cream-card)" stroke="var(--ink-400)" stroke-width="2" stroke-dasharray="4 4"/><rect x="101" y="17" width="40" height="56" rx="3" fill="var(--cream-card)" stroke="var(--ink-400)" stroke-width="2" stroke-dasharray="4 4"/><rect x="151" y="17" width="40" height="56" rx="3" fill="var(--accent)"/><path d="M40 45H202" stroke="var(--accent)" stroke-width="7"/><path d="M200 33L219 45L200 57Z" fill="var(--accent)"/></svg></div><div class="is-no"><b>not step by step</b><svg viewBox="0 0 220 91" aria-hidden="true"><path d="M90 45H202" stroke="var(--ink-400)" stroke-width="2" stroke-dasharray="4 4"/><rect x="1" y="17" width="40" height="56" rx="3" fill="rgba(26,23,18,.1)"/><rect x="1" y="17" width="40" height="56" rx="3" fill="url(#plan-and-release-h1)"/><rect x="1.75" y="17.75" width="38.5" height="54.5" rx="3" fill="none" stroke="var(--tell)" stroke-width="1.5"/><rect x="51" y="17" width="40" height="56" rx="3" fill="rgba(26,23,18,.1)"/><rect x="51" y="17" width="40" height="56" rx="3" fill="url(#plan-and-release-h1)"/><rect x="51.75" y="17.75" width="38.5" height="54.5" rx="3" fill="none" stroke="var(--tell)" stroke-width="1.5"/><rect x="101" y="17" width="40" height="56" rx="3" fill="var(--cream-card)" stroke="var(--ink-400)" stroke-width="2" stroke-dasharray="4 4"/><rect x="151" y="17" width="40" height="56" rx="3" fill="var(--cream-card)" stroke="var(--ink-400)" stroke-width="2" stroke-dasharray="4 4"/><path d="M201 35L217 45L201 55Z" fill="var(--cream-card)" stroke="var(--ink-400)" stroke-width="2"/></svg></div><figcaption>Schematic</figcaption></figure>
+        </div>
+      </div>
+      <p class="rl-lead"><b>Choose the split that lets you throw a slice away:</b> your cut when the date slips <span class="fw-ours">(our view)</span>.</p>
+      <p class="fw-limit"><span>Complex work: build one or two slices, learn, repeat.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="plan-and-release-decide" data-screen-label="Decide go, no-go or stop"><div class="ps-inner">
+  <h2 class="ps-h2">Decide go, no-go or stop</h2>
+  <p class="fw-why">Go means release, no-go means wait, stop means halt midway. Know who decides, what to watch and what you can take back.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-two" data-entry="Canary against a control">
+      <h3 class="fw-card__name">Canary against a control</h3>
+      <p class="fw-src"><a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">Google SRE Workbook, 2018</a></p>
+      <p>Send a small traffic share (canary) to the new version; <b>compare its error rate with that of the old one</b> (control) <b>over the same period</b>. Far higher: <b>roll back</b> (undo); similar: <b>widen</b>.</p>
+      <figure class="rl-err" data-viz role="img" aria-label="Schematic: error rate of the old and the new version over the same period. If the new one is far higher, roll back. If the two are similar, widen."><div><p class="rl-err__t"><b>far higher: roll back</b></p><div class="rl-err__p"><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M0.0 68.8L18.8 75.7L37.5 79.3L56.3 78.1L75.0 83.4L93.8 78.1L112.5 75.0L131.3 71.7L150.0 70.7L168.8 64.1L187.5 63.8L206.3 69.7L225.0 68.6L243.8 70.6L262.5 76.8L281.3 83.1L300.0 80.1"/><path class="n" d="M0.0 18.3L18.8 28.7L37.5 33.1L56.3 27.3L75.0 37.3L93.8 25.3L112.5 28.8L131.3 25.9L150.0 24.1L168.8 15.4L187.5 13.4L206.3 22.8L225.0 22.3L243.8 25.4L262.5 32.2L281.3 35.0L300.0 30.4"/></svg></div></div><div><p class="rl-err__t"><b>similar: widen</b></p><div class="rl-err__p"><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="M0.0 68.8L18.8 75.7L37.5 79.3L56.3 78.1L75.0 83.4L93.8 78.1L112.5 75.0L131.3 71.7L150.0 70.7L168.8 64.1L187.5 63.8L206.3 69.7L225.0 68.6L243.8 70.6L262.5 76.8L281.3 83.1L300.0 80.1"/><path class="n" d="M0.0 64.8L18.8 73.6L37.5 71.1L56.3 76.9L75.0 81.5L93.8 73.1L112.5 74.7L131.3 64.9L150.0 66.6L168.8 65.3L187.5 61.4L206.3 66.7L225.0 63.8L243.8 71.0L262.5 72.8L281.3 80.6L300.0 79.5"/></svg></div></div><figcaption><span class="rl-ln">new version</span><span class="rl-ln is-old">old one</span><span>Error rate over the same period, schematic</span></figcaption></figure>
+      <div class="rl-can">
+        <p class="fw-formula">Added errors = canary share × extra failure rate (canary − control): 5% × 20% = 1%.</p>
+        <figure class="rl-waf" data-viz role="img" aria-label="All traffic as squares of 1% each: the canary share is 5%, and an extra 20% of it fails, so the added errors are 1%."><svg viewBox="0 0 326 84" aria-hidden="true"><rect class="fr" x=".9" y=".9" width="18.2" height="82.2" rx="3.5"/><rect class="ca" x="3.5" y="3.5" width="13" height="13" rx="2"/><rect class="ca" x="3.5" y="19.5" width="13" height="13" rx="2"/><rect class="ca" x="3.5" y="35.5" width="13" height="13" rx="2"/><rect class="ca" x="3.5" y="51.5" width="13" height="13" rx="2"/><rect class="er" x="3.5" y="67.5" width="13" height="13" rx="2"/><rect x="25" y="3.5" width="13" height="13" rx="2"/><rect x="25" y="19.5" width="13" height="13" rx="2"/><rect x="25" y="35.5" width="13" height="13" rx="2"/><rect x="25" y="51.5" width="13" height="13" rx="2"/><rect x="25" y="67.5" width="13" height="13" rx="2"/><rect x="41" y="3.5" width="13" height="13" rx="2"/><rect x="41" y="19.5" width="13" height="13" rx="2"/><rect x="41" y="35.5" width="13" height="13" rx="2"/><rect x="41" y="51.5" width="13" height="13" rx="2"/><rect x="41" y="67.5" width="13" height="13" rx="2"/><rect x="57" y="3.5" width="13" height="13" rx="2"/><rect x="57" y="19.5" width="13" height="13" rx="2"/><rect x="57" y="35.5" width="13" height="13" rx="2"/><rect x="57" y="51.5" width="13" height="13" rx="2"/><rect x="57" y="67.5" width="13" height="13" rx="2"/><rect x="73" y="3.5" width="13" height="13" rx="2"/><rect x="73" y="19.5" width="13" height="13" rx="2"/><rect x="73" y="35.5" width="13" height="13" rx="2"/><rect x="73" y="51.5" width="13" height="13" rx="2"/><rect x="73" y="67.5" width="13" height="13" rx="2"/><rect x="89" y="3.5" width="13" height="13" rx="2"/><rect x="89" y="19.5" width="13" height="13" rx="2"/><rect x="89" y="35.5" width="13" height="13" rx="2"/><rect x="89" y="51.5" width="13" height="13" rx="2"/><rect x="89" y="67.5" width="13" height="13" rx="2"/><rect x="105" y="3.5" width="13" height="13" rx="2"/><rect x="105" y="19.5" width="13" height="13" rx="2"/><rect x="105" y="35.5" width="13" height="13" rx="2"/><rect x="105" y="51.5" width="13" height="13" rx="2"/><rect x="105" y="67.5" width="13" height="13" rx="2"/><rect x="121" y="3.5" width="13" height="13" rx="2"/><rect x="121" y="19.5" width="13" height="13" rx="2"/><rect x="121" y="35.5" width="13" height="13" rx="2"/><rect x="121" y="51.5" width="13" height="13" rx="2"/><rect x="121" y="67.5" width="13" height="13" rx="2"/><rect x="137" y="3.5" width="13" height="13" rx="2"/><rect x="137" y="19.5" width="13" height="13" rx="2"/><rect x="137" y="35.5" width="13" height="13" rx="2"/><rect x="137" y="51.5" width="13" height="13" rx="2"/><rect x="137" y="67.5" width="13" height="13" rx="2"/><rect x="153" y="3.5" width="13" height="13" rx="2"/><rect x="153" y="19.5" width="13" height="13" rx="2"/><rect x="153" y="35.5" width="13" height="13" rx="2"/><rect x="153" y="51.5" width="13" height="13" rx="2"/><rect x="153" y="67.5" width="13" height="13" rx="2"/><rect x="169" y="3.5" width="13" height="13" rx="2"/><rect x="169" y="19.5" width="13" height="13" rx="2"/><rect x="169" y="35.5" width="13" height="13" rx="2"/><rect x="169" y="51.5" width="13" height="13" rx="2"/><rect x="169" y="67.5" width="13" height="13" rx="2"/><rect x="185" y="3.5" width="13" height="13" rx="2"/><rect x="185" y="19.5" width="13" height="13" rx="2"/><rect x="185" y="35.5" width="13" height="13" rx="2"/><rect x="185" y="51.5" width="13" height="13" rx="2"/><rect x="185" y="67.5" width="13" height="13" rx="2"/><rect x="201" y="3.5" width="13" height="13" rx="2"/><rect x="201" y="19.5" width="13" height="13" rx="2"/><rect x="201" y="35.5" width="13" height="13" rx="2"/><rect x="201" y="51.5" width="13" height="13" rx="2"/><rect x="201" y="67.5" width="13" height="13" rx="2"/><rect x="217" y="3.5" width="13" height="13" rx="2"/><rect x="217" y="19.5" width="13" height="13" rx="2"/><rect x="217" y="35.5" width="13" height="13" rx="2"/><rect x="217" y="51.5" width="13" height="13" rx="2"/><rect x="217" y="67.5" width="13" height="13" rx="2"/><rect x="233" y="3.5" width="13" height="13" rx="2"/><rect x="233" y="19.5" width="13" height="13" rx="2"/><rect x="233" y="35.5" width="13" height="13" rx="2"/><rect x="233" y="51.5" width="13" height="13" rx="2"/><rect x="233" y="67.5" width="13" height="13" rx="2"/><rect x="249" y="3.5" width="13" height="13" rx="2"/><rect x="249" y="19.5" width="13" height="13" rx="2"/><rect x="249" y="35.5" width="13" height="13" rx="2"/><rect x="249" y="51.5" width="13" height="13" rx="2"/><rect x="249" y="67.5" width="13" height="13" rx="2"/><rect x="265" y="3.5" width="13" height="13" rx="2"/><rect x="265" y="19.5" width="13" height="13" rx="2"/><rect x="265" y="35.5" width="13" height="13" rx="2"/><rect x="265" y="51.5" width="13" height="13" rx="2"/><rect x="265" y="67.5" width="13" height="13" rx="2"/><rect x="281" y="3.5" width="13" height="13" rx="2"/><rect x="281" y="19.5" width="13" height="13" rx="2"/><rect x="281" y="35.5" width="13" height="13" rx="2"/><rect x="281" y="51.5" width="13" height="13" rx="2"/><rect x="281" y="67.5" width="13" height="13" rx="2"/><rect x="297" y="3.5" width="13" height="13" rx="2"/><rect x="297" y="19.5" width="13" height="13" rx="2"/><rect x="297" y="35.5" width="13" height="13" rx="2"/><rect x="297" y="51.5" width="13" height="13" rx="2"/><rect x="297" y="67.5" width="13" height="13" rx="2"/><rect x="313" y="3.5" width="13" height="13" rx="2"/><rect x="313" y="19.5" width="13" height="13" rx="2"/><rect x="313" y="35.5" width="13" height="13" rx="2"/><rect x="313" y="51.5" width="13" height="13" rx="2"/><rect x="313" y="67.5" width="13" height="13" rx="2"/><path class="x" d="M6 70l8 8m0-8l-8 8"/></svg><ul class="fw-key fw-key--row" role="list"><li class="is-frame"><span>canary share 5%</span></li><li class="is-x"><span>added errors 1%</span></li></ul><figcaption>One square = 1% of traffic</figcaption></figure>
+        <div><p>Release <b>settings</b> (configuration) in stages too (skipped before two <a href="https://blog.cloudflare.com/fail-small-resilience-plan/" target="_blank" rel="noopener">Cloudflare outages, late 2025</a>).</p>
+          <p>Release freeze (releases paused) → <a class="fw-ref" href="../engineering-health/index.html">Debt, bugs, outages and rewrites</a>.</p></div>
+      </div>
+      <p class="fw-limit"><span>A handful of requests is no signal.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Peer review over approval boards" id="plan-and-release-approve">
+      <h3 class="fw-card__name">Peer review over approval boards</h3>
+      <p class="fw-src"><a href="https://dora.dev/capabilities/streamlining-change-approval/" target="_blank" rel="noopener">DORA</a>, <a href="https://dora.dev/research/2019/dora-report/2019-dora-accelerate-state-of-devops-report.pdf" target="_blank" rel="noopener">State of DevOps, 2019</a></p>
+      <p>No evidence that formal external review (from outside the team) goes with fewer failed changes; respondents who had it were <b>2.6× more likely to be low performers</b>.</p>
+      <figure class="ps-bars rl-more" data-viz><div class="ps-bars__row"><span>formal external review</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:100%"></span></span><span class="ps-bars__v">2.6×</span></div><div class="ps-bars__row"><span>without it</span><span class="ps-bars__track"><span class="ps-bars__fill is-ref" style="--v:38.5%"></span></span><span class="ps-bars__v"></span></div><figcaption>How likely to be low performers</figcaption></figure>
+      <ul class="rl-lines" role="list"><li>Use <b>peer review at check-in</b> (a colleague checks code), automated tests and extra scrutiny for high risk.</li><li>A launch needs <b>one named approver</b> <span class="fw-ours">(our view)</span>.</li><li>Keep sign-offs that regulation, contract or safety requires; ask lawyers about segregation of duties (a second person approves).</li></ul>
+      <p class="fw-limit"><span>Survey, not proof of cause; change approval only.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Store rollouts: halt is not rollback" id="plan-and-release-recall">
+      <h3 class="fw-card__name">Store rollouts: halt is not rollback</h3>
+      <p class="fw-src"><a href="https://support.google.com/googleplay/android-developer/answer/6346149" target="_blank" rel="noopener">Google</a> and <a href="https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases/" target="_blank" rel="noopener">Apple</a> documentation, 2026</p>
+      <p class="fw-plain">A halt stops the spread; a rollback restores the old version.</p>
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack rl-stop" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lever</th><th scope="col" role="columnheader">App Store phased release</th><th scope="col" role="columnheader">Google Play staged rollout</th><th scope="col" role="columnheader">Server-side flag</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">How it widens</th>
+            <td role="cell" data-th="App Store phased release"><p>1/2/5/10/20/50/100% of auto-update users, <b>days 1–7</b></p><div class="rl-ph" data-viz aria-hidden="true"><span><i style="--h:1%"></i>1</span><span><i style="--h:2%"></i>2</span><span><i style="--h:5%"></i>5</span><span><i style="--h:10%"></i>10</span><span><i style="--h:20%"></i>20</span><span><i style="--h:50%"></i>50</span><span><i style="--h:100%"></i>100%</span></div></td>
+            <td role="cell" data-th="Google Play staged rollout"><p><b>You raise the %;</b> updates only</p><div class="rl-ph rl-hand" data-viz aria-hidden="true"><span><i style="--h:6%"></i></span><span><i style="--h:6%"></i></span><span><i style="--h:18%"></i></span><span><i style="--h:18%"></i></span><span><i style="--h:40%"></i></span><span><i style="--h:40%"></i></span><span><i style="--h:74%"></i></span></div></td>
+            <td role="cell" data-th="Server-side flag"><p><b>An on/off switch on your server:</b> you choose who gets it</p><div class="rl-pick" data-viz aria-hidden="true"><i></i><i></i><i class="is-in"></i><i></i><i></i><i class="is-in"></i><i></i><i class="is-in"></i><i></i><i></i><i></i><i class="is-in"></i><i></i><i></i><i class="is-in"></i><i></i><i></i><i></i><i class="is-in"></i><i></i><i class="is-in"></i><i></i><i></i><i class="is-in"></i><i></i><i></i><i class="is-in"></i><i></i><i></i><i></i></div></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">What a stop does</th>
+            <td role="cell" data-th="App Store phased release"><p><b>Pauses</b>, up to 30 days in total</p><div class="rl-cut" data-viz aria-hidden="true"><svg viewBox="0 0 100 88" preserveAspectRatio="none"><path class="f" d="M0 88V78H11V68H22V56H33V42H100V88Z"/></svg><span class="rl-cut__s">stop</span><span class="rl-cut__n is-span">up to 30 days</span></div></td>
+            <td role="cell" data-th="Google Play staged rollout"><p><b>No more users get it</b>; those who have it keep it until you ship a fixed version</p><div class="rl-cut" data-viz aria-hidden="true"><svg viewBox="0 0 100 88" preserveAspectRatio="none"><path class="f" d="M0 88V78H11V68H22V56H33V42H100V88Z"/></svg><span class="rl-cut__s">stop</span><span class="rl-cut__n">those who have it keep it</span></div></td>
+            <td role="cell" data-th="Server-side flag"><p><b>Turns the feature off <a href="https://firebase.google.com/docs/remote-config" target="_blank" rel="noopener">without an update</a></b></p><div class="rl-cut" data-viz aria-hidden="true"><svg viewBox="0 0 100 88" preserveAspectRatio="none"><path class="f" d="M0 88V42H44C54 44 62 84 82 88Z"/></svg><span class="rl-cut__s">stop</span><span class="rl-cut__n">a stop can lag</span></div></td></tr>
+          <tr role="row"><th scope="row" role="rowheader" class="rl-warn"></th>
+            <td role="cell" data-th="App Store phased release"><p>Anyone can download it by hand</p></td>
+            <td role="cell" data-th="Google Play staged rollout"><p><a href="https://support.google.com/googleplay/android-developer/answer/16285429?hl=en" target="_blank" rel="noopener">Halt at 100%</a> works, but late</p></td>
+            <td role="cell" data-th="Server-side flag"><p><a href="https://firebase.google.com/docs/remote-config/android/get-started" target="_blank" rel="noopener">Default in Firebase</a> (Google’s app platform): the app checks at most once per 12 hours, so a stop can lag; add the real-time listener</p></td></tr>
+        </tbody></table><p class="rl-cap" data-viz>Height = share of users who get it; filled dot = a user who gets it. Schematic, except App Store days 1–7.</p></div>
+      <div class="fw-cols rl-play">
+        <div><p><a href="https://developer.android.com/topic/performance/vitals" target="_blank" rel="noopener">Play may show an app less</a> once</p>
+          <ul class="fw-nums rl-three" role="list"><li><b>1.09%</b> of the app’s daily users have a user-perceived crash,</li><li><b>0.47%</b> a user-perceived freeze (ANR, app not responding), or</li><li><b>8%</b> for either on one phone model</li></ul>
+          <p>(28-day average; <a href="https://support.google.com/googleplay/android-developer/answer/9844486?hl=en" target="_blank" rel="noopener">sooner after a spike</a>).</p></div>
+        <p class="rl-lead"><span class="fw-ours">In our view</span>: <b>risky mobile code without a flag is a one-way door</b> (no way back from phones that have it); at each step, compare the new version’s daily crash and freeze rates with the old version’s; far higher: halt.</p>
+      </div>
+      <p class="fw-limit"><span>Firebase Crashlytics (crash reports) shows both crash-free users and crash-free sessions; Play counts users.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="plan-and-release-check" data-screen-label="Tell users, then check"><div class="ps-inner">
+  <h2 class="ps-h2">Tell users, then check</h2>
+  <p class="fw-why">First tell users: the more people notice the change, the bigger the announcement. Then count how many of your dates held, to see if they are too tight or too loose.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="Announcement tiers" id="plan-and-release-tell">
+      <h3 class="fw-card__name">Announcement tiers</h3>
+      <p class="fw-src"><a href="https://posthog.com/handbook/marketing/product-announcements" target="_blank" rel="noopener">PostHog handbook</a>, read December 2026</p>
+      <p><b>Size the news by how many users notice.</b></p>
+      <ul class="rl-tier" role="list"><li><b>New product:</b><span style="--w:100%">page and launch plan</span></li><li><b>Most users, or action needed:</b><span style="--w:86%">email, blog, in-app pop-up</span></li><li><b>Some, but not the majority:</b><span style="--w:72%;min-width:0">changelog (list of changes) and in-app note</span></li><li><b>Few (most notice nothing):</b><span style="--w:58%">weekly changelog line</span></li></ul>
+      <p class="rl-cap2" data-viz>Wider box = bigger announcement, schematic</p>
+      <p class="fw-limit"><span>One company’s guideline, without percentages.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Date hit rate">
+      <h3 class="fw-card__name">Date hit rate</h3>
+      <p class="fw-src"><span class="fw-ours">in our view</span></p>
+      <p class="fw-formula">dates met ÷ dates given at 85%.</p>
+      <p class="fw-plain">Example (ours): 17 of 20 dates met: 17 ÷ 20 = 85%.</p>
+      <p><b>Aim for 85%</b>, the odds you gave: near 50% you probably quote averages; near 100%, you may pad (add spare time).</p>
+      <figure class="rl-hit" data-viz role="img" aria-label="Scale of the date hit rate: near 50% you probably quote averages, 85% is the aim, near 100% you may pad. A band around the aim shows chance alone on 20 dates with true 85% odds: 14–20 met."><span class="rl-hit__a"><b>85%</b> aim</span><div class="rl-hit__t"><i class="is-chance"></i><i class="is-low"></i><i class="is-aim"></i><i class="is-end"></i></div><div class="rl-hit__x"><span><b>0%</b></span><span class="at50"><b>50%</b>you quote averages</span><span class="at100"><b>100%</b>you pad</span></div><ul class="fw-key" role="list"><li class="is-chance"><span>14–20 met: chance alone on 20 dates with true 85% odds</span></li></ul></figure>
+      <p class="fw-limit"><span>On 20 dates with true 85% odds, chance alone gives 14–20 met (95% range, rarely fewer).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="plan-and-release-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Late scope cuts can remove what made the work worthwhile</p><p>This page says to cut scope to fit the deadline. Singer, the method's author, adds that cutting the core late disappoints everyone, and almost no team can bear to cancel. Settle that core before work starts.</p><blockquote>“we can't just cut off what we agreed to that made this thing valuable.”</blockquote><figcaption><b>Ryan Singer, creator of Shape Up, formerly at 37signals</b> <a href="https://www.youtube.com/watch?v=GF-yUANql0c" target="_blank" rel="noopener">Lenny's Podcast, March 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Have a rough version working after 10% of the time</p><p>Use it to test your main assumption inside the company; a mistake found at 80% moves the date. Yu credits skilled engineers who accept a rough first version; Linear's staff also use the product daily.</p><blockquote>“by the time 10% of it has passed, you have a workable solution.”</blockquote><figcaption><b>Nan Yu, Head of Product, Linear</b> <a href="https://www.youtube.com/watch?v=nTr21kgCFF4" target="_blank" rel="noopener">Lenny's Podcast, January 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Answer an imposed date with options and their risks</p><p>He asks which approaches fit the date, then lets his manager choose between plans with different risks. He speaks only for organizations he has worked in. He thinks only small, well-understood work can be estimated accurately.</p><blockquote>“I go back to my manager with a risk assessment, not with a concrete estimate.”</blockquote><figcaption><b>Sean Goedecke, staff software engineer</b> <a href="https://www.seangoedecke.com/how-i-estimate-work/" target="_blank" rel="noopener">seangoedecke.com, January 2026</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="plan-and-release-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../exec-updates/index.html"><span>You must report a slipped date:</span><b><span aria-hidden="true">→ </span>Executive updates and bad news.</b></a></li><li><a href="../no-ab-proof/index.html"><span>You ask if the release worked:</span><b><span aria-hidden="true">→ </span>Prove a change without A/B tests.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Decide and plan”</p>
+    <ul class="fw-chips" role="list"><li><a href="../stakeholders/index.html">Stakeholders and decision rights</a></li><li><a href="../yearly-plan/index.html">Yearly plan and hiring freeze</a></li><li><a href="../business-case/index.html">Business case, forecast and budget</a></li><li><a href="../incoming-requests/index.html">Requests, surveys and PM time</a></li><li><a href="../exec-updates/index.html">Executive updates and bad news</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: delivery</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/delivery.md">pro/delivery.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"work items": ["pieces of work on the team’s list", "Example: “add a date filter to search”. Many teams call them tickets or stories."], "discovery time": ["days or weeks to test the idea before building", "Talk to customers, show a sketch, and ask engineers and the business what is possible."], "Monte Carlo": ["a forecast from many random runs", "The computer plays the future hundreds of times, with different luck each time, and counts how often each date is met."], "throughput": ["items finished per week", "The team finished 4, 6 and 5 items in three weeks: its average throughput is 5 a week."], "random past weeks": ["weeks picked by chance from your own record", "Past weeks: 3, 5 and 7 items. One run draws 5, 3, 7, 5: 20 items done in four weeks."], "Data": ["a setting in the sheet", "With “Data” the sheet uses the weekly counts you enter. With “Estimate” it uses your guess instead."], "convention": ["what many teams use", "85% is a common middle: at 50% you miss every second date, at 99% the date is very late."], "split rate": ["pieces per item once work starts", "From your last release (our view): pieces finished ÷ items first listed. 30 ÷ 20 = 1.5, so 20 new items mean 30 pieces."], "p10, p50, p90": ["places in a list sorted from low to high", "Of 100 projects, 10 stay below p10, 50 below p50 and 90 below p90. So p90 is the cautious value."], "relative band": ["uncertainty compared with the time left", "If 10 weeks left could become 20, then 2 weeks left could still become 4."], "SLE": ["service level expectation", "A forecast for one item, such as “85 of 100 items are done within eight days”."], "cycle time": ["how long one item took, from start to finish", "Started Monday morning, finished Thursday evening: four days."], "circuit breaker": ["the work stops when the time is up", "Like the fuse at home, which cuts the power before damage is done. Here it stops a project from running on."], "appetite": ["how much time the idea is worth to you", "An estimate asks how long it takes. An appetite says how long you are willing to spend: “two weeks, not more”."], "release slices": ["rows of stories that ship together", "Example for a shop: slice one has search, cart and payment, so a buyer can finish. Slice two adds reviews."], "business rule": ["a condition that the product must follow", "Example: members get a discount, students a bigger one. Build the member rule first, the student rule later."], "architecture layer": ["one technical level of the product", "The screen, the program logic and the database are layers. One layer alone gives the user nothing."], "canary": ["a small first group that gets the new version", "Miners took a canary along as an early warning. Here a few users meet the new version first."], "control": ["the old version, used to compare", "Both run at the same time. If 2% of requests fail on both, the new version is no worse."], "Added errors": ["extra failures across all traffic", "Of 1,000 requests, 50 go to the canary (5%). Of these, 10 fail (20%). 10 of 1,000 is 1%."], "low performers": ["teams that release slowly and fail more often", "The survey compares teams by how often and how fast they release, and how often a release causes trouble."], "rollback": ["back to the old version", "A halt only stops new users from getting the bad version. Those who have it keep it until a fix ships."], "switch on your server": ["a feature flag, or server-side flag", "The app asks your server: “show the new checkout?” You answer no, and it disappears without a new download."], "so a stop can lag": ["stopping may take hours to reach everyone", "You switch off at 9 a.m. A phone that checked at 8 a.m. may check again only at 8 p.m."], "real-time listener": ["an open line from the app to the server", "The app hears of a change at once and does not wait 12 hours. Engineers add it to the code."], "ANR": ["app not responding", "The screen is stuck: taps do nothing, and Android asks the user to wait or to close the app."], "one-way door": ["a step that is hard or impossible to undo", "A halt does not remove the bad version from phones. With a flag, you can still switch the feature off."], "sessions": ["single visits to the app", "One user opens the app three times and it crashes once: one of three sessions, but one of one user."], "approval boards": ["groups that must approve a change", "People from outside the team, often called a change advisory board (CAB), who say yes or no before a change goes live."], "segregation of duties": ["the author cannot approve alone", "A common legal demand: someone other than the author must approve a change, so that nobody controls it alone."], "user-perceived crash": ["a crash that the user probably noticed", "Example: the app closes while on the screen. Crashes that nobody sees are in the logs but do not count here."], "auto-update users": ["people whose phones update apps by themselves", "On day 1, Apple updates a random 1% of them. Others can get the new version by hand at any time."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

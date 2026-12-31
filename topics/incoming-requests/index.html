@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requests, surveys and PM time — product-skill</title>
+<meta name="description" content="Everyone wants something from a product manager, and most of it sounds urgent. This page helps you see which requests matter, ask questions that get true answers, and keep time for your own work.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Requests, surveys and PM time — product-skill">
+<meta property="og:description" content="Everyone wants something from a product manager, and most of it sounds urgent. This page helps you see which requests matter, ask questions that get true answers, and keep time for your own work.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#incoming-requests .ir-hatch, #incoming-requests .ir-key li.is-fail:not(.is-text)::before { background: repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.42) 3px 6px); }
+#incoming-requests .ir-dim { position: relative; display: block; height: 18px; font-size: 12.5px; line-height: 18px; color: var(--ink-600); text-align: center; }
+#incoming-requests .ir-dim::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; border-top: 1px solid var(--ink-400); }
+#incoming-requests .ir-dim::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 10px; border: solid var(--ink-400); border-width: 0 1px; }
+#incoming-requests .ir-dim span { position: relative; z-index: 1; background: var(--cream-card); padding: 0 8px; }
+#incoming-requests .ir-range .ps-bars__row { grid-template-columns: 172px 1fr auto; }
+#incoming-requests .ir-range .ps-bars__v { min-width: 12ch; }
+#incoming-requests .ir-range .ps-bars__fill { margin-left: var(--l); border-radius: 4px; }
+#incoming-requests .ir-range .is-ax { font-size: 12.5px; line-height: 1; color: var(--ink-400); }
+#incoming-requests .ir-ends { display: flex; justify-content: space-between; }
+#incoming-requests .ir-fan { margin: 4px 0 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
+#incoming-requests .ir-fan__c { border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); padding: 11px 12px 12px; font-size: 13.5px; line-height: 1.3; color: var(--ink-800); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+#incoming-requests .ir-fan__c.is-out { background: none; border-style: dashed; color: var(--ink-400); }
+#incoming-requests .ir-fan__c.is-fan { border: 2px solid var(--accent); background: rgba(124,58,237,.08); padding: 10px 11px 11px; }
+#incoming-requests .ir-who { display: grid; grid-template-columns: repeat(4, 16px); gap: 6px; }
+#incoming-requests .ir-who i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--ink-400); }
+#incoming-requests .ir-who i.is-y { background: var(--accent); border-color: var(--accent); }
+#incoming-requests .ir-fan__dn { height: 22px; position: relative; }
+#incoming-requests .ir-fan__dn::before { content: ""; position: absolute; left: 50%; top: 0; height: 15px; border-left: 2px solid var(--accent); margin-left: -1px; }
+#incoming-requests .ir-fan__dn::after { content: ""; position: absolute; left: 50%; bottom: 0; margin-left: -6px; border: 6px solid transparent; border-top: 8px solid var(--accent); border-bottom: 0; }
+#incoming-requests .ir-fan__dn.is-none::before, #incoming-requests .ir-fan__dn.is-none::after { content: none; }
+#incoming-requests .ir-fan__l { font-size: 13.5px; align-self: center; color: var(--ink-800); text-align: right; }
+#incoming-requests .ir-fan__road { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+#incoming-requests .ir-fan__road span { background: var(--accent-deep); color: #fff; font-size: 13px; line-height: 1.3; padding: 9px 10px; text-align: center; border-radius: 4px 0 0 4px; display: grid; place-items: center; }
+#incoming-requests .ir-fan__road span + span { border-radius: 0 4px 4px 0; }
+#incoming-requests .ir-fan figcaption { grid-column: 1 / -1; margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--ink-400); display: flex; align-items: center; gap: 8px; }
+#incoming-requests .ir-fan figcaption::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex: none; }
+#incoming-requests .ir-conf { list-style: none; margin: 4px 0 18px; padding: 0; font-size: 15px; line-height: 1.45; }
+#incoming-requests .ir-conf li, #incoming-requests .ir-conf__h { display: grid; grid-template-columns: minmax(0, 36%) 1fr 64px; gap: 0 20px; align-items: center; }
+#incoming-requests .ir-conf li { padding: 9px 0; border-top: 1px solid var(--hair); overflow: hidden; }
+#incoming-requests .ir-conf__h { padding-bottom: 8px; color: var(--ink-400); font-size: 13.5px; }
+#incoming-requests .ir-conf__h p { margin: 0; font-size: 13.5px; }
+#incoming-requests .ir-conf .n { font-family: var(--mono); font-size: 14px; color: var(--ink-800); }
+#incoming-requests .ir-conf__t { position: relative; display: block; height: 14px; background: var(--sh-track); border-radius: 0 4px 4px 0; }
+#incoming-requests .ir-conf__t i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); background: var(--accent); border-radius: 0 4px 4px 0; }
+#incoming-requests .ir-conf__t i + i { left: var(--l); background: repeating-linear-gradient(135deg, var(--accent) 0 2px, rgba(124,58,237,.3) 2px 6px); }
+#incoming-requests .ir-conf__t::after { content: ""; position: absolute; left: 50%; top: -40px; bottom: -40px; border-left: 2px dashed var(--tell); }
+#incoming-requests .ir-conf__cut { padding-top: 9px; font-size: 12.5px; line-height: 1.3; color: var(--tell); text-align: center; font-weight: 600; }
+#incoming-requests .ir-stack .ps-pair__side { grid-column: 1 / -1; }
+#incoming-requests .ir-pts { margin: 14px 0 0; max-width: 500px; }
+#incoming-requests .ir-pts > div { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); }
+#incoming-requests .ir-pts > div::before { content: ""; position: absolute; left: 7.14%; right: 7.14%; top: 8px; border-top: 1.5px solid var(--ink-400); }
+#incoming-requests .ir-pts span { position: relative; display: grid; justify-items: center; align-content: start; gap: 7px; font-size: 13px; line-height: 1.2; text-align: center; color: var(--ink-800); }
+#incoming-requests .ir-pts i { width: 17px; height: 17px; border-radius: 50%; border: 2px solid var(--accent-deep); background: var(--paper); }
+#incoming-requests .ir-pts em { font-style: normal; width: min-content; }
+#incoming-requests .ir-pts figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin-top: 8px; }
+#incoming-requests .ir-bias { margin: 6px 0 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+#incoming-requests .ir-bias > div { border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); padding: 11px 13px 14px; }
+#incoming-requests .ir-bias > div.is-hot { border: 2px solid var(--tell); padding: 10px 12px 13px; }
+#incoming-requests .ir-bias__t { display: block; font-size: 13.5px; line-height: 1.3; color: var(--ink-800); margin-bottom: 11px; }
+#incoming-requests .ir-crowd { display: grid; grid-template-columns: repeat(6, 14px); justify-content: space-between; gap: 8px 0; }
+#incoming-requests .ir-crowd i { width: 14px; height: 14px; border-radius: 50%; }
+#incoming-requests .ir-crowd i:nth-child(n+13):nth-child(-n+18) { margin-top: 9px; }
+#incoming-requests .ir-crowd .a { background: var(--accent); }
+#incoming-requests .ir-crowd .b { border: 2px solid var(--ink-600); }
+#incoming-requests .ir-crowd i:not([class]) { background: radial-gradient(circle, rgba(26,23,18,.28) 0 1.8px, transparent 2.4px); }
+#incoming-requests .ir-bias figcaption { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; color: var(--ink-400); display: flex; flex-wrap: wrap; gap: 2px 18px; }
+#incoming-requests .ir-k { display: inline-flex; align-items: center; gap: 7px; }
+#incoming-requests .ir-k::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+#incoming-requests .ir-k.is-o::before { background: none; border: 2px solid var(--ink-600); box-sizing: border-box; }
+#incoming-requests .ir-k.is-n::before { width: 4px; height: 4px; background: rgba(26,23,18,.34); }
+#incoming-requests .ir-tab th:nth-child(1) { width: 15%; }
+#incoming-requests .ir-tab th:nth-child(2) { width: 26%; }
+#incoming-requests .ir-tab th:nth-child(3) { width: 34%; }
+#incoming-requests .ir-tab td, #incoming-requests .ir-tab tbody th { padding: 16px 28px 16px 0; }
+#incoming-requests .ir-tab tr > :last-child { padding-right: 0; }
+#incoming-requests .ir-tab p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+#incoming-requests .ir-tab tbody tr:last-child > * { border-bottom: 0; }
+#incoming-requests .ir-tab tbody th.is-same { line-height: 1.5; }
+#incoming-requests .ir-tab .is-same { font-family: var(--sans); font-size: 14.5px; font-weight: 400; color: var(--ink-400); }
+#incoming-requests .ir-tab .ps-bars__track { height: 10px; margin-top: 9px; }
+#incoming-requests .ir-tab .ir-ends { font-size: 12.5px; line-height: 1.3; color: var(--ink-400); margin-top: 5px; }
+#incoming-requests .ir-lv { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#incoming-requests .ir-lv li, #incoming-requests .ir-lv__h { display: grid; grid-template-columns: 118px 1fr; gap: 14px; align-items: center; }
+#incoming-requests .ir-lv__h { margin-top: 5px; }
+#incoming-requests .ir-lv__t { position: relative; display: block; height: 10px; background: var(--sh-track); border-radius: 4px; }
+#incoming-requests .ir-lv__t i { position: absolute; left: var(--l); right: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 0 4px 4px 0; }
+#incoming-requests .ir-lv__t i.is-dot { right: auto; width: 14px; height: 14px; margin: -2px 0 0 -7px; border-radius: 50%; border: 3px solid var(--ink-800); background: var(--cream-card); }
+#incoming-requests .ir-five { display: grid; gap: 14px 40px; }
+#incoming-requests .ir-five > * { min-width: 0; }
+#incoming-requests .ir-five svg { width: 100%; max-width: 660px; height: auto; }
+#incoming-requests .ir-five text { font-family: var(--sans); font-size: 14px; fill: var(--ink-600); }
+#incoming-requests .ir-five text.a, #incoming-requests .ir-five text.b, #incoming-requests .ir-five text.s { font-weight: 600; font-size: 16px; fill: var(--ink-800); }
+#incoming-requests .ir-five text.a { fill: var(--accent-deep); }
+#incoming-requests .ir-five text.b { fill: var(--tell); }
+#incoming-requests .ir-five .gl { stroke: var(--ink-400); stroke-width: 1; stroke-dasharray: 2 4; }
+#incoming-requests .ir-five .ax { fill: none; stroke: var(--ink-800); stroke-width: 1.5; }
+#incoming-requests .ir-five .cv { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#incoming-requests .ir-five .pt { fill: var(--accent); stroke: var(--cream-card); stroke-width: 2; }
+#incoming-requests .ir-five .hl { fill: none; stroke: var(--cream-card); stroke-width: 6; }
+#incoming-requests .ir-five .cap { stroke: var(--tell); stroke-width: 3; }
+#incoming-requests .ir-five .dm { fill: var(--ink-800); stroke: var(--cream-card); stroke-width: 2; }
+#incoming-requests .ir-act { border-top: 1px solid var(--hair); margin-top: 18px; padding-top: 16px; }
+#incoming-requests .ir-curve figcaption { margin: 0 0 8px; }
+#incoming-requests .ir-nw { white-space: nowrap; }
+#incoming-requests .ir-svg-s { display: none; }
+#incoming-requests .ir-rounds { max-width: 440px; display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; }
+#incoming-requests .ir-rounds span { flex: 1; display: flex; justify-content: space-between; border: 1px solid var(--hair); background: var(--paper); border-radius: 4px; padding: 12px 11px; }
+#incoming-requests .ir-rounds i { width: 13px; height: 13px; border-radius: 50%; background: var(--accent); }
+#incoming-requests .ir-rounds em { font-style: normal; font-size: 13px; line-height: 1; color: var(--ink-800); border-bottom: 1.5px solid var(--ink-400); padding: 0 1px 4px; }
+#incoming-requests .ps-flow.ir-sus { grid-template-columns: 3fr 8fr 3fr; }
+#incoming-requests .ir-sus code { font-family: var(--mono); font-size: 14px; line-height: 1.55; color: var(--ink-800); }
+#incoming-requests .ir-task { margin: 14px 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+#incoming-requests .ir-task__c { position: relative; border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); padding: 18px 14px 15px; display: grid; gap: 5px; font-size: 12.5px; line-height: 1.35; color: var(--ink-400); align-content: start; }
+#incoming-requests .ir-task__c.is-hot { border: 2px solid var(--tell); padding: 17px 13px 14px; }
+#incoming-requests .ir-task__c strong { font-family: var(--serif); font-weight: 500; font-size: 17.5px; line-height: 1.2; color: var(--ink-800); margin-bottom: 4px; }
+#incoming-requests .ir-task__c em { position: absolute; left: 10px; top: -10px; font-style: normal; font-weight: 600; font-size: 12.5px; line-height: 18px; color: var(--tell); background: var(--cream-card); padding: 0 6px; }
+#incoming-requests .ir-pay { display: block; height: 12px; width: var(--v); background: var(--accent); border-radius: 0 4px 4px 0; }
+#incoming-requests .ir-due { position: relative; display: block; height: 12px; }
+#incoming-requests .ir-due::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; border-top: 2px solid rgba(26,23,18,.2); }
+#incoming-requests .ir-due::after { content: ""; position: absolute; left: var(--v); top: -1px; height: 14px; border-left: 4px solid var(--ink-800); }
+#incoming-requests .is-hot .ir-due::after { border-color: var(--tell); }
+#incoming-requests .ir-task figcaption, #incoming-requests .ir-weeks figcaption, #incoming-requests .ir-three figcaption { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#incoming-requests .ir-weeks { margin: 4px 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
+#incoming-requests .ir-week__t { display: block; font-size: 14px; line-height: 1.3; color: var(--ink-800); font-weight: 600; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 3px solid var(--fix); }
+#incoming-requests .is-no > .ir-week__t { border-bottom-color: var(--tell); }
+#incoming-requests .ir-week__g { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+#incoming-requests .ir-week__g i { height: 28px; border-radius: 3px; background: var(--accent); }
+#incoming-requests .ir-week__g .is-r { background: repeating-linear-gradient(135deg, var(--ink-600) 0 2px, #cfc9bb 2px 6px); }
+#incoming-requests .ir-week__g .is-b { background: linear-gradient(90deg, var(--accent) 0 var(--a, 18%), transparent 0 calc(var(--a, 18%) + 18%), var(--accent) 0 calc(var(--a, 18%) + 44%), transparent 0 calc(var(--a, 18%) + 62%), var(--accent) 0), repeating-linear-gradient(135deg, var(--ink-600) 0 2px, #cfc9bb 2px 6px); }
+#incoming-requests .ir-week__g .is-b:nth-child(3n+2) { --a: 23%; }
+#incoming-requests .ir-week__g .is-b:nth-child(3n) { --a: 13%; }
+#incoming-requests .ir-weeks .fw-key { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; font-size: 13.5px; }
+#incoming-requests .ir-weeks .fw-key .is-r::before { background: repeating-linear-gradient(135deg, var(--ink-600) 0 2px, #cfc9bb 2px 5px); }
+#incoming-requests .ir-three { display: grid; gap: 26px 40px; }
+#incoming-requests .ir-three > * { min-width: 0; display: flex; flex-direction: column; }
+#incoming-requests .ir-three p { margin: 0 0 14px; }
+#incoming-requests .ir-m { margin: auto 0 0; }
+#incoming-requests .ir-m__p { height: 132px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: end; border-bottom: 2px solid var(--ink-800); }
+#incoming-requests .ir-m__p span { display: grid; grid-template-rows: var(--o) var(--f); gap: 2px; align-self: end; }
+#incoming-requests .ir-oth { background: rgba(26,23,18,.17); }
+#incoming-requests .ir-m__x { display: block; font-size: 12.5px; line-height: 1.4; color: var(--ink-400); text-align: right; margin-top: 5px; }
+#incoming-requests .ir-one { display: grid; gap: 6px; }
+#incoming-requests .ir-one__b { display: flex; gap: 2px; height: 72px; }
+#incoming-requests .ir-one__b i { display: block; width: var(--v); }
+#incoming-requests .ir-one .ir-dim { width: var(--v); }
+#incoming-requests .ir-leg { list-style: none; margin: 18px 0 4px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 13.5px; line-height: 1.45; color: var(--ink-600); }
+#incoming-requests .ir-key li { display: inline-flex; align-items: center; gap: 8px; }
+#incoming-requests .ir-key li.is-text { color: var(--ink-400); }
+#incoming-requests .ir-key li:not(.is-text)::before { content: ""; width: 13px; height: 13px; border-radius: 3px; background: rgba(26,23,18,.17); }
+@media (min-width: 1040px) { #incoming-requests .ir-five { grid-template-columns: 5fr 7fr; } }
+@media (min-width: 860px) { #incoming-requests .ir-three { grid-template-columns: 1fr 1fr 1fr; } }
+@media (min-width: 760px) and (max-width: 1039px) { #incoming-requests .fw-grid > .is-half { grid-column: span 12; } }
+@media (max-width: 1039px) {
+  #incoming-requests .ir-lv__h { display: block; }
+  #incoming-requests .ir-lv__h > :empty { display: none; }
+  #incoming-requests .ir-lv li { grid-template-columns: 1fr; gap: 5px; }
+}
+@media (min-width: 1040px) and (max-width: 1200px) {
+  #incoming-requests .ir-five text { font-size: 15.5px; }
+  #incoming-requests .ir-five text.a, #incoming-requests .ir-five text.b, #incoming-requests .ir-five text.s { font-size: 17.5px; }
+  #incoming-requests .ir-rounds i { width: 11px; height: 11px; }
+}
+@media (max-width: 680px) {
+  #incoming-requests .ir-range .ps-bars__row { grid-template-columns: 1fr auto; gap: 4px 12px; }
+  #incoming-requests .ir-range .ps-bars__track, #incoming-requests .ir-range .is-ax .ir-ends { grid-column: 1 / -1; grid-row: 2; }
+  #incoming-requests .ir-range .is-ax .ir-ends { grid-row: 1; }
+  #incoming-requests .ir-range .is-ax > span:not(.ir-ends) { display: none; }
+  #incoming-requests .ir-fan { gap: 0 8px; }
+  #incoming-requests .ir-fan__c, #incoming-requests .ir-fan__c.is-fan { padding: 9px 7px; font-size: 12.5px; }
+  #incoming-requests .ir-who { grid-template-columns: repeat(4, 13px); gap: 5px; }
+  #incoming-requests .ir-who i { width: 13px; height: 13px; }
+  #incoming-requests .ir-conf li, #incoming-requests .ir-conf__h { grid-template-columns: 1fr; gap: 6px; }
+  #incoming-requests .ir-conf .n { order: 2; }
+  #incoming-requests .ir-conf__t { order: 3; }
+  #incoming-requests .ir-conf__cut { padding: 0; }
+  #incoming-requests .ir-conf__t::after { top: -4px; bottom: -4px; }
+  #incoming-requests .ir-pts > div { grid-template-columns: 1fr; gap: 7px; }
+  #incoming-requests .ir-pts > div::before { left: 8px; right: auto; top: 9px; bottom: 9px; border-top: 0; border-left: 1.5px solid var(--ink-400); }
+  #incoming-requests .ir-pts span { grid-template-columns: 17px 1fr; gap: 10px; align-items: center; justify-items: start; text-align: left; }
+  #incoming-requests .ir-pts em { width: auto; }
+  #incoming-requests .ir-bias { gap: 8px; }
+  #incoming-requests .ir-bias > div, #incoming-requests .ir-bias > div.is-hot { padding: 8px 7px 10px; }
+  #incoming-requests .ir-bias__t { font-size: 12.5px; min-height: 2.6em; }
+  #incoming-requests .ir-crowd { grid-template-columns: repeat(6, 9px); gap: 5px 0; }
+  #incoming-requests .ir-crowd i { width: 9px; height: 9px; }
+  #incoming-requests .ir-tab td, #incoming-requests .ir-tab tbody th { padding: 0 0 12px; }
+  #incoming-requests .ir-tab th[data-th]::before { content: attr(data-th); display: block; font-family: var(--sans); font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--ink-400); margin-bottom: 2px; }
+  #incoming-requests .fw-table.ir-tab tbody tr > :nth-child(n) { width: auto; }
+  #incoming-requests .ir-svg-l { display: none; }
+  #incoming-requests .ir-svg-s { display: block; }
+  #incoming-requests .ps-flow.ir-sus { grid-template-columns: 1fr; }
+  #incoming-requests .ir-rounds { gap: 5px; }
+  #incoming-requests .ir-rounds span { padding: 9px 6px; }
+  #incoming-requests .ir-rounds i { width: 9px; height: 9px; }
+  #incoming-requests .ir-task { grid-template-columns: 1fr; gap: 12px; }
+  #incoming-requests .ir-weeks { gap: 10px 16px; }
+  #incoming-requests .ir-week__t { display: grid; align-items: end; min-height: 48px; }
+  #incoming-requests .fw-table.ir-tab td, #incoming-requests .fw-table.ir-tab tbody th { display: grid; grid-template-columns: 92px 1fr; gap: 0 12px; }
+  #incoming-requests .fw-table.ir-tab td > *, #incoming-requests .fw-table.ir-tab .ir-lv__h { grid-column: 2; min-width: 0; }
+  #incoming-requests .fw-table.ir-tab td::before, #incoming-requests .fw-table.ir-tab th::before { margin: 2px 0 0; }
+
+}
+#incoming-requests .ir-five .ir-svg-s { max-width: 400px; }
+@media (max-width: 370px) {
+  #incoming-requests .ir-fan { margin-left: -16px; margin-right: -16px; gap: 0 6px; }
+  #incoming-requests .ir-fan__c, #incoming-requests .ir-fan__c.is-fan { padding: 8px 5px; font-size: 12px; }
+  #incoming-requests .ir-who { gap: 4px; }
+  #incoming-requests .ir-rounds span { padding: 9px 4px; }
+  #incoming-requests .ir-rounds i { width: 8px; height: 8px; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#incoming-requests-sort" data-target="Sort the pile"><span class="ps-rail__label">Sort the pile</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#incoming-requests-survey" data-target="Ask so that the answer is true"><span class="ps-rail__label">Ask so that the answer is true</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#incoming-requests-score" data-target="Pick the score"><span class="ps-rail__label">Pick the score</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#incoming-requests-test" data-target="Test with few users"><span class="ps-rail__label">Test with few users</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#incoming-requests-time" data-target="Protect the time"><span class="ps-rail__label">Protect the time</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#incoming-requests-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#incoming-requests-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#incoming-requests-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="incoming-requests">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#decide">Decide and plan</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Requests, surveys and PM time</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Everyone wants something from a product manager, and most of it sounds urgent. This page helps you see which requests matter, ask questions that get true answers, and keep time for your own work.</p></div>
+  <p class="fw-start"><b>Start here:</b> Take last month's requests and tag each one as value demand or failure demand (first card). If many are failures, find their causes. <span class="fw-ours">In our view</span>, first fix the cause with the most requests or harm, then rank features.</p></div>
+  <ol class="fw-path" role="list" data-viz aria-label="The parts of this page, in order"><li><a href="#incoming-requests-sort"><b>Sort the pile</b><span>which requests matter</span></a></li><li><a href="#incoming-requests-survey"><b>Ask so that the answer is true</b><span>before you act on answers</span></a></li><li><a href="#incoming-requests-score"><b>Pick the score</b><span>one number to follow</span></a></li><li><a href="#incoming-requests-test"><b>Test with few users</b><span>see where they get stuck</span></a></li><li><a href="#incoming-requests-time"><b>Protect the time</b><span>a fixed place for your own work</span></a></li><li><a href="#incoming-requests-measure"><b>Measure it</b><span>see if this works</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#incoming-requests-failure">Why does our request pile keep growing?</a></li><li><a href="#incoming-requests-confidence">How much is my boss's opinion worth?</a></li><li><a href="#incoming-requests-survey">Can I trust these survey answers?</a></li><li><a href="#incoming-requests-score">NPS, satisfaction or effort score?</a></li><li><a href="#incoming-requests-five">Are five test users enough?</a></li><li><a href="#incoming-requests-urgency">Everything is urgent: what comes first?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="incoming-requests-sort" data-screen-label="Sort the pile"><div class="ps-inner">
+  <h2 class="ps-h2">Sort the pile</h2>
+  <p class="fw-why">The pile is every request that reaches you: support tickets, sales asks, ideas from your boss. Sort it before you rank it, so that the loudest request does not win by default.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" id="incoming-requests-failure" data-entry="Failure demand vs value demand">
+      <h3 class="fw-card__name">Failure demand vs value demand</h3>
+      <p class="fw-src"><a href="https://beyondcommandandcontrol.com/john-seddon-and-the-vanguard-method/" target="_blank" rel="noopener">John Seddon, Vanguard</a>; idea 1989, book 2003</p>
+      <p class="fw-plain">Some requests are part of normal use, others exist only because something went wrong. <b>Tag every request at intake.</b></p>
+      <div class="ps-pair">
+        <div class="ps-pair__side ps-pair__side--yes"><p class="ps-pair__t">Value demand:</p><p>what the product exists to do.</p></div>
+        <div class="ps-pair__side ps-pair__side--no"><p class="ps-pair__t">Failure demand:</p><p>caused by something not done, or done wrong.</p></div>
+      </div>
+      <p><span class="fw-ours">In our view</span>, <b>count the failure share before votes</b>: a top “feature request” can be one old defect.</p>
+      <p><a href="https://beyondcommandandcontrol.com/library/case-studies/failure-demand-some-typical-volumes/" target="_blank" rel="noopener">Vanguard reports</a> 30–60% of demand in financial services, up to 70–90% in telecoms, police and councils (service contacts, no dataset).</p>
+      <figure class="ps-bars ir-range" data-viz aria-hidden="true"><div class="ps-bars__row"><span>financial services</span><span class="ps-bars__track"><span class="ps-bars__fill ir-hatch" style="--l:30%;--v:30%"></span></span><span class="ps-bars__v">30–60%</span></div><div class="ps-bars__row"><span>telecoms, police, councils</span><span class="ps-bars__track"><span class="ps-bars__fill ir-hatch" style="--l:70%;--v:20%"></span></span><span class="ps-bars__v">up to 70–90%</span></div><div class="ps-bars__row is-ax"><span>failure share of demand</span><span class="ir-ends"><span>0%</span><span>100%</span></span><span class="ps-bars__v"></span></div></figure>
+      <p class="fw-limit"><span>A missing capability can fit both tags. <span class="fw-ours">Our test</span>: <b>would this request exist if everything had worked?</b> If not, it is failure demand. Write down your choice.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Very-disappointed request filter">
+      <h3 class="fw-card__name">Very-disappointed request filter</h3>
+      <p class="fw-src"><a href="https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/" target="_blank" rel="noopener">Rahul Vohra, Superhuman, 2018</a>; question by Sean Ellis, → <a class="fw-ref" href="../../guide/metrics/index.html">Metrics guide</a></p>
+      <p class="fw-plain">A way to choose whose requests you follow.</p>
+      <p>Ask users with 2+ uses in two weeks how disappointed they would be without the product.</p>
+      <p>The “very disappointed” are your <b>fans</b>: note the main benefit they name. Set aside the “not disappointed”. <b>Count only requests from “somewhat disappointed” users who value that benefit too.</b></p>
+      <figure class="ir-fan" data-viz role="img" aria-label="Schematic with three groups of users. The not disappointed are set aside. Of the somewhat disappointed, only those who value the main benefit count; their requests get half the roadmap. What the very disappointed fans love gets the other half.">
+        <div class="ir-fan__c is-out"><span>“not disappointed”</span><div class="ir-who"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="ir-fan__c"><span>“somewhat disappointed”</span><div class="ir-who"><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="ir-fan__c is-fan"><span>“very disappointed” (fans)</span><div class="ir-who"><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i></div></div>
+        <div class="ir-fan__dn is-none"></div><div class="ir-fan__dn"></div><div class="ir-fan__dn"></div>
+        <span class="ir-fan__l">the roadmap</span><div class="ir-fan__road"><span>half: those requests</span><span>half: what fans love</span></div>
+        <figcaption>value the main benefit (schematic)</figcaption>
+      </figure>
+      <p>Half the roadmap serves those requests, half what fans love.</p>
+      <p class="fw-limit"><span>One founder's account, no control group. In B2B (selling to companies) the user may not be the buyer.</span></p>
+    </article>
+    <article class="fw-card" id="incoming-requests-confidence" data-entry="Confidence Meter">
+      <h3 class="fw-card__name">Confidence Meter</h3>
+      <p class="fw-src"><a href="https://itamargilad.com/the-tool-that-will-help-you-choose-better-product-ideas/" target="_blank" rel="noopener">Itamar Gilad, 2018</a></p>
+      <p class="fw-plain">ICE ranks ideas: impact × confidence × ease. This scale keeps a guess from getting a high confidence score.</p>
+      <p><b>Set the C in ICE by evidence</b>, 0–10.</p>
+      <div class="ir-conf"><div class="ir-conf__h"><p>In his example, each number is the whole C: do not add them up.</p><span class="ir-dim" data-viz aria-hidden="true"><span>0–10</span></span></div>
+        <ul class="ir-conf" role="list" style="margin:0"><li><span>Opinion (yours, your boss's, the industry's):</span><span class="ir-conf__t" data-viz aria-hidden="true"><i style="--v:1%"></i></span><span class="n">0.1</span></li><li><span>Your opinion plus a handful of customer requests:</span><span class="ir-conf__t" data-viz aria-hidden="true"><i style="--v:5%"></i></span><span class="n">0.5</span></li><li><span>After estimates and a vote by hundreds of customers (third place to first):</span><span class="ir-conf__t" data-viz aria-hidden="true"><i style="--v:10%"></i><i style="--l:10%;--v:5%"></i></span><span class="n">1–1.5</span></li><li><span>After a mostly positive user study:</span><span class="ir-conf__t" data-viz aria-hidden="true"><i style="--v:25%"></i><i style="--l:25%;--v:5%"></i></span><span class="n">2.5–3</span></li><li><span>After a very good 200-customer trial:</span><span class="ir-conf__t" data-viz aria-hidden="true"><i style="--v:65%"></i></span><span class="n">6.5</span></li></ul>
+        <div class="ir-conf__h" data-viz data-no-gloss aria-hidden="true"><span></span><span class="ir-conf__cut">RICE 50% cut</span></div>
+      </div>
+      <p class="fw-plain">Example (ours): impact 8 × ease 5 = 40. Times 0.1 for an opinion: 4. Times 6.5 after that trial: 260.</p>
+      <p class="fw-limit"><span>The author's judgment. In this guide, RICE, a similar score, drops ideas below 50% confidence (→ <a class="fw-ref" href="../../guide/prioritization/index.html">Prioritization guide</a>). <b>Do not apply that cut here</b>: even the user study fails it.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="incoming-requests-survey" data-screen-label="Ask so that the answer is true"><div class="ps-inner">
+  <h2 class="ps-h2">Ask so that the answer is true</h2>
+  <p class="fw-why">A survey gives you a number even when the question is bad. Check the answers before you act on them.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="Construct-specific questions">
+      <h3 class="fw-card__name">Construct-specific questions</h3>
+      <p class="fw-src"><a href="https://web.stanford.edu/dept/communication/faculty/krosnick/docs/2009/2009_handbook_krosnick.pdf" target="_blank" rel="noopener">Krosnick &amp; Presser, review, 2009 draft</a></p>
+      <p class="fw-plain">Ask about the thing itself, not whether people agree with a statement about it.</p>
+      <div class="ps-pair ir-stack">
+        <div class="ps-pair__side ps-pair__side--no"><p class="ps-pair__t">Not “do you agree that X is easy?”</p></div>
+        <div class="ps-pair__side ps-pair__side--yes"><p class="ps-pair__t">But “how easy or hard is X?”</p><p>About 7 points, each labeled in words.</p><figure class="ir-pts" data-viz role="img" aria-label="Schematic of a scale of 7 points. Each point has its words, from very hard to very easy."><div><span><i></i><em>very hard</em></span><span><i></i><em>hard</em></span><span><i></i><em>slightly hard</em></span><span><i></i><em>neither</em></span><span><i></i><em>slightly easy</em></span><span><i></i><em>easy</em></span><span><i></i><em>very easy</em></span></div><figcaption>Schematic</figcaption></figure></div>
+      </div>
+      <p>Average <b>yes-bias: about 10%</b> (10 studies: 52% agreed with a claim, only 42% rejected its opposite). Reversed items (opposite statements) do not repair it.</p>
+      <p class="fw-limit"><span>General survey research, not in-product prompts. New wording ends your trend line.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Response rate is not the quality test">
+      <h3 class="fw-card__name">Response rate is not the quality test</h3>
+      <p class="fw-src"><a href="https://doi.org/10.1093/poq/nfn011" target="_blank" rel="noopener">Groves &amp; Peytcheva, 2008</a>; 59 studies, 1978–2005</p>
+      <p class="fw-plain">A survey is biased when the people who do not answer would have answered differently. The rate alone does not show bias.</p>
+      <p><b>More answers can add bias</b>, if from groups that already answer (<a href="https://aspe.hhs.gov/sites/default/files/private/pdf/255531/Decliningresponserates.pdf" target="_blank" rel="noopener">Mathematica, US federal surveys, 2016</a>).</p>
+      <figure class="ir-bias" data-viz role="img" aria-label="Schematic: everyone invited holds two groups of the same size. The answerers come mostly from one group. More answers from that same group make the mix even less like everyone invited.">
+        <div><span class="ir-bias__t">everyone invited</span><div class="ir-crowd"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></div></div><div><span class="ir-bias__t">answerers</span><div class="ir-crowd"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="is-hot"><span class="ir-bias__t">more answers</span><div class="ir-crowd"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <figcaption><span class="ir-k">groups that already answer</span><span class="ir-k is-o">other groups</span><span class="ir-k is-n">no answer</span><span>Schematic</span></figcaption>
+      </figure>
+      <p><span class="fw-ours">In our view</span>: <b>compare answerers with everyone invited</b> on facts you hold (plan, time as a customer, usage). If they differ, report per group. Need one number? <b>Weight each group by its share of everyone invited</b>, and show the groups too.</p>
+      <p class="fw-plain">Example (ours): 40% of everyone invited pays, but 70% of answerers: report payers separately.</p>
+      <p class="fw-limit"><span>Method studies, not product surveys. Bias differs per question.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="incoming-requests-score" data-screen-label="Pick the score"><div class="ps-inner">
+  <h2 class="ps-h2">Pick the score</h2>
+  <p class="fw-why">A score turns many answers into one number that you can follow over time. Choose it by your question: will customers stay, or can they use the product? In the table, r shows how closely the score and staying go together: 0 is no link, 1 is a perfect link.</p>
+  <div class="fw-grid">
+    <div class="fw-card">
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack ir-tab" role="table"><thead><tr role="row"><th scope="col">Your question</th><th scope="col">Score</th><th scope="col">Result</th><th scope="col">Measured on</th></tr></thead><tbody>
+        <tr role="row"><th scope="row" role="rowheader" data-th="Your question">Will customers stay?</th><td role="cell" data-th="Score"><p><b>Satisfaction:</b> % answering <span class="ir-nw">6–7 of 7</span></p></td><td role="cell" data-th="Result"><p>best score tested <span class="ir-nw">(r = 0.18)</span></p><div data-viz aria-hidden="true"><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:18%"></span></span><span class="ir-ends"><span>r = 0</span><span>perfect link</span></span></div></td><td role="cell" data-th="Measured on"><p>1,375 ratings of 93 Dutch consumer firms, 2010; still customers in 2012 (self-reported)</p></td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="is-same" data-th="Your question">same</th><td role="cell" data-th="Score"><p><b>NPS</b> (Net Promoter Score), how likely to recommend, <span class="ir-nw">0–10:</span> <span class="ir-nw">% 9–10</span> minus <span class="ir-nw">% 0–6</span></p></td><td role="cell" data-th="Result"><p>almost as good <span class="ir-nw">(r = 0.17)</span></p><div data-viz aria-hidden="true"><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:17%"></span></span></div></td><td role="cell" data-th="Measured on"><p class="is-same">same</p></td></tr>
+        <tr role="row"><th scope="row" role="rowheader" class="is-same" data-th="Your question">same</th><td role="cell" data-th="Score"><p><b>Customer Effort Score</b> (<a href="https://hbr.org/2010/07/stop-trying-to-delight-your-customers" target="_blank" rel="noopener">Dixon, Freeman &amp; Toman, 2010</a>)</p></td><td role="cell" data-th="Result"><p>alone “little to no predictive power”; also last among the 282 who had contacted the firm</p></td><td role="cell" data-th="Measured on"><p class="is-same">same</p></td></tr>
+        <tr role="row"><th scope="row" role="rowheader" data-th="Your question">Is it usable?</th><td role="cell" data-th="Score"><p><b>SUS</b> (System Usability Scale), 0–100</p></td><td role="cell" data-th="Result"><ul class="ir-lv" role="list"><li><span>average 68</span><span class="ir-lv__t" data-viz aria-hidden="true"><i class="is-dot" style="--l:68%"></i></span></li><li><span>top 30% from 73</span><span class="ir-lv__t" data-viz aria-hidden="true"><i style="--l:73%"></i></span></li><li><span>top 10% from 80</span><span class="ir-lv__t" data-viz aria-hidden="true"><i style="--l:80%"></i></span></li></ul><div class="ir-lv__h" data-viz aria-hidden="true"><span></span><span class="ir-dim"><span>0–100</span></span></div></td><td role="cell" data-th="Measured on"><p>500 studies, Jeff Sauro, via <a href="https://www.nngroup.com/articles/measuring-perceived-usability/" target="_blank" rel="noopener">NN/g, 2018</a></p></td></tr>
+      </tbody></table></div>
+      <p class="fw-limit"><span>Rows 1–3: <a href="https://pure.rug.nl/ws/files/17052354/In_press_version_IJRM.pdf" target="_blank" rel="noopener">de Haan, Verhoef &amp; Wiesel, 2015</a>. These links are weak; <b>time as a customer did as well</b> <span class="ir-nw">(r = 0.20)</span>. <span class="fw-ours">In our view</span>, <b>read a score per group, not per account</b>. The best score differed per industry; no B2B firms.</span></p>
+    </div>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="incoming-requests-test" data-screen-label="Test with few users"><div class="ps-inner">
+  <h2 class="ps-h2">Test with few users</h2>
+  <p class="fw-why">Watch a few people use the product and you see where they get stuck, before you build more. See how many you need, and what so few cannot tell you.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="incoming-requests-five" data-entry="Five-user curve and its spread">
+      <h3 class="fw-card__name">Five-user curve and its spread</h3>
+      <p class="fw-src"><a href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/" target="_blank" rel="noopener">Nielsen &amp; Landauer, 1993</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/14587545/" target="_blank" rel="noopener">Faulkner, 2003</a></p>
+      <div class="ir-five">
+        <div>
+          <p class="fw-formula">share of problems found = <span class="ir-nw">1 − (1 − L)^users.</span></p>
+          <p>L, the share of problems one user reveals, averaged 31% in Nielsen's projects, so <b>five users find about 85%</b>.</p>
+          <p class="fw-plain">Example (ours): L is 30%, so one user misses 70%; two miss <span class="ir-nw">0.7 × 0.7 = 49%</span> and find 51%.</p>
+          <p>In Faulkner's 60-user test, <b>sets of five found 55–99%</b>; the worst set of 20 found 95%.</p>
+          <div class="ir-act"><p><b>Run three rounds of five</b>, fixing between them (Nielsen).</p>
+          <div class="ir-rounds" data-viz aria-hidden="true"><span><i></i><i></i><i></i><i></i><i></i></span><em>fixing</em><span><i></i><i></i><i></i><i></i><i></i></span><em>fixing</em><span><i></i><i></i><i></i><i></i><i></i></span></div></div>
+        </div>
+        <figure class="fw-fig ir-curve" data-viz><figcaption>Share of problems found</figcaption><svg class="ir-svg-l" viewBox="0 0 640 318" role="img" aria-label="Curve of the share of problems found by users: one user 31%, five users about 85%, then nearly flat. At five users a bar shows sets of five at 55–99%. The worst set of 20 found 95%."><defs><pattern id="ir-h1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#a8442c" fill-opacity=".16"/><rect width="2" height="6" fill="#a8442c"/></pattern></defs><path class="gl" d="M50 16H626.8"/><text x="42" y="21" text-anchor="end">100%</text><text x="42" y="290" text-anchor="end">0%</text><text x="78" y="308" text-anchor="middle">one</text><text x="190" y="308" text-anchor="middle">five</text><text x="400" y="308" text-anchor="middle">users</text><text x="610" y="308" text-anchor="middle">20</text><rect x="180" y="18.7" width="20" height="118.8" fill="url(#ir-h1)"/><path class="cap" d="M176 18.7h28M176 137.5h28"/><path class="hl" d="M50 286L64 240.3L78 202.3L92 170.8L106 144.5L120 122.8L134 104.7L148 89.7L162 77.2L176 66.8L190 58.2L204 51.1L218 45.1L232 40.2L246 36.1L260 32.7L274 29.9L288 27.5L302 25.6L316 24L330 22.6L344 21.5L358 20.6L372 19.8L386 19.1L400 18.6L414 18.2L428 17.8L442 17.5L456 17.2L470 17L484 16.9L498 16.7L512 16.6L526 16.5L540 16.4L554 16.3L568 16.3L582 16.2L596 16.2L610 16.2"/><path class="cv" d="M50 286L64 240.3L78 202.3L92 170.8L106 144.5L120 122.8L134 104.7L148 89.7L162 77.2L176 66.8L190 58.2L204 51.1L218 45.1L232 40.2L246 36.1L260 32.7L274 29.9L288 27.5L302 25.6L316 24L330 22.6L344 21.5L358 20.6L372 19.8L386 19.1L400 18.6L414 18.2L428 17.8L442 17.5L456 17.2L470 17L484 16.9L498 16.7L512 16.6L526 16.5L540 16.4L554 16.3L568 16.3L582 16.2L596 16.2L610 16.2"/><path class="ax" d="M50 16V286H626.8M78 286v6M190 286v6M610 286v6"/><circle class="pt" cx="78" cy="202.3" r="5.5"/><circle class="pt" cx="190" cy="58.2" r="7"/><path class="dm" d="M610 22l7.5 7.5l-7.5 7.5l-7.5 -7.5z"/><text class="a" x="92" y="214.3">31%</text><text x="92" y="232.3">one user</text><text class="a" x="214" y="72.7">about 85%</text><text x="214" y="90.7">five users in Nielsen's projects</text><text class="b" x="214" y="131.5">55–99%</text><text x="214" y="149.5">sets of five in Faulkner's test</text><text class="s" x="617" y="59.5" text-anchor="end">95%</text><text x="617" y="77.5" text-anchor="end">worst set of 20</text></svg><svg class="ir-svg-s" viewBox="0 0 300 330" role="img" aria-label="Curve of the share of problems found by users: one user 31%, five users about 85%, then nearly flat. At five users a bar shows sets of five at 55–99%. The worst set of 20 found 95%."><defs><pattern id="ir-h2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#a8442c" fill-opacity=".16"/><rect width="2" height="6" fill="#a8442c"/></pattern></defs><path class="gl" d="M40 20H287.2"/><text x="35" y="25" text-anchor="end">100%</text><text x="35" y="300" text-anchor="end">0%</text><text x="52" y="318" text-anchor="middle">one</text><text x="100" y="318" text-anchor="middle">five</text><text x="190" y="318" text-anchor="middle">users</text><text x="280" y="318" text-anchor="middle">20</text><rect x="93" y="22.8" width="14" height="121.4" fill="url(#ir-h2)"/><path class="cap" d="M89 22.8h22M89 144.2h22"/><path class="hl" d="M40 296L46 249.3L52 210.4L58 178.2L64 151.4L70 129.2L76 110.7L82 95.3L88 82.6L94 72L100 63.2L106 55.9L112 49.8L118 44.7L124 40.6L130 37.1L136 34.2L142 31.8L148 29.8L154 28.1L160 26.8L166 25.6L172 24.7L178 23.9L184 23.2L190 22.7L196 22.2L202 21.8L208 21.5L214 21.3L220 21.1L226 20.9L232 20.7L238 20.6L244 20.5L250 20.4L256 20.3L262 20.3L268 20.2L274 20.2L280 20.2"/><path class="cv" d="M40 296L46 249.3L52 210.4L58 178.2L64 151.4L70 129.2L76 110.7L82 95.3L88 82.6L94 72L100 63.2L106 55.9L112 49.8L118 44.7L124 40.6L130 37.1L136 34.2L142 31.8L148 29.8L154 28.1L160 26.8L166 25.6L172 24.7L178 23.9L184 23.2L190 22.7L196 22.2L202 21.8L208 21.5L214 21.3L220 21.1L226 20.9L232 20.7L238 20.6L244 20.5L250 20.4L256 20.3L262 20.3L268 20.2L274 20.2L280 20.2"/><path class="ax" d="M40 20V296H287.2M52 296v6M100 296v6M280 296v6"/><circle class="pt" cx="52" cy="210.4" r="5.5"/><circle class="pt" cx="100" cy="63.2" r="7"/><path class="dm" d="M280 26.299999999999997l7.5 7.5l-7.5 7.5l-7.5 -7.5z"/><text class="a" x="63" y="224.4">31%</text><text x="63" y="240.4">one user</text><text class="a" x="116" y="98.7">about 85%</text><text x="116" y="114.7">five users</text><text class="b" x="116" y="148.2">55–99%</text><text x="116" y="164.2">sets of five</text><text class="s" x="287" y="61.8" text-anchor="end">95%</text><text x="287" y="77.8" text-anchor="end">worst set of 20</text></svg></figure>
+      </div>
+      <p class="fw-limit"><span>Five users can stop a design (→ <a class="fw-ref" href="../../pro/discovery/index.html#tests">Discovery PRO guide: assumption tests</a>), never pass it or give a success rate.</span></p>
+    </article>
+    <article class="fw-card" data-entry="System Usability Scale (SUS)">
+      <h3 class="fw-card__name">System Usability Scale (SUS)</h3>
+      <p class="fw-src"><a href="https://digital.ahrq.gov/sites/default/files/docs/survey/systemusabilityscale%2528sus%2529_comp%255B1%255D.pdf" target="_blank" rel="noopener">John Brooke, 1986</a></p>
+      <p class="fw-plain">A short survey that gives usability one number.</p>
+      <ol class="ps-flow ir-sus" role="list"><li><b>Ten numbered statements</b>, each rated 1–5, after the session.</li><li><code>Score per person = 2.5 × (20 + <span class="ir-nw">odd-item total</span> − <span class="ir-nw">even-item total).</span></code></li><li><b>Average at least <span class="ir-nw">20–30</span> users.</b></li></ol>
+      <p class="fw-plain">Example (ours): odd statements (1, 3, 5, 7, 9) total 25, even ones 15: <span class="ir-nw">2.5 × (20 + 25 − 15)</span> = 75.</p>
+      <p class="fw-limit"><span><b>68 is average, not a pass or a percentage.</b> SUS itself asks agree/disagree: keep its exact wording, or 68 no longer applies.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="incoming-requests-time" data-screen-label="Protect the time"><div class="ps-inner">
+  <h2 class="ps-h2">Protect the time</h2>
+  <p class="fw-why">Requests never stop, so your own work needs a fixed place in the week. These cards show why urgent work tends to win, and how to protect the rest.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" id="incoming-requests-urgency" data-entry="Mere urgency effect">
+      <h3 class="fw-card__name">Mere urgency effect</h3>
+      <p class="fw-src"><a href="https://doi.org/10.1093/jcr/ucy008" target="_blank" rel="noopener">Zhu, Yang &amp; Hsee, 2018</a>, five experiments; <a href="https://doi.org/10.1093/jcr/ucag026" target="_blank" rel="noopener">independent replication 2026</a>, <span class="ir-nw">n = 2,374:</span> effect held, weaker with controls</p>
+      <p><b>A false deadline</b> on the task that <b>pays less</b> makes people more likely to choose it.</p>
+      <figure class="ir-task" data-viz role="img" aria-label="Schematic of two tasks. One pays less and has a near deadline; even a false deadline makes people more likely to choose it. The other one pays more and has a later deadline.">
+        <div class="ir-task__c is-hot"><em>more likely with a false deadline</em><strong>pays less</strong><span>payoff</span><span class="ir-pay" style="--v:34%"></span><span>deadline</span><span class="ir-due" style="--v:14%"></span></div><div class="ir-task__c"><strong>pays more</strong><span>payoff</span><span class="ir-pay" style="--v:100%"></span><span>deadline</span><span class="ir-due" style="--v:88%"></span></div>
+        <figcaption>Schematic</figcaption>
+      </figure>
+      <p>Seeing payoffs while choosing weakened it in one experiment (<a href="https://www.newswise.com/articles/misperceptions-of-deadlines-can-have-negative-influenceon-daily-decision-making,-johns-hopkins-researcher-shows" target="_blank" rel="noopener">press release</a>). <span class="fw-ours">In our view</span>, <b>write each request's payoff first, then its deadline</b>.</p>
+      <p class="fw-limit"><span>Experiments, not PM work. A real cost of delay still counts.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Polarized time">
+      <h3 class="fw-card__name">Polarized time</h3>
+      <p class="fw-src"><a href="https://sre.google/sre-book/dealing-with-interrupts/" target="_blank" rel="noopener">Dave O'Connor, Google SRE Book, 2016</a></p>
+      <p>Each day a person does <b>requests or project work, never both</b>. One owner at a time, ideally for a week, takes all interrupts and plans no project work.</p>
+      <figure class="ir-weeks" data-viz role="img" aria-label="Schematic of two weeks; a row is a person, a column is a day. Never: requests cut into the project work of every person, every day. Instead: one owner takes all requests, and the days of the other people hold only project work.">
+        <div class="is-no"><span class="ir-week__t">Never: both each day</span><div class="ir-week__g"><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i><i class="is-b"></i></div></div>
+        <div><span class="ir-week__t">One owner takes all interrupts</span><div class="ir-week__g"><i class="is-r"></i><i class="is-r"></i><i class="is-r"></i><i class="is-r"></i><i class="is-r"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <ul class="fw-key" role="list"><li class="is-r"><span>requests</span></li><li style="--k:var(--accent)"><span>project work</span></li></ul>
+        <figcaption>Schematic: a row is a person, a column is a day</figcaption>
+      </figure>
+      <p class="fw-limit"><span>Written for on-call engineers; <span class="fw-ours">in our view</span>, a lone PM can try half-days. To pick tasks for project time, use LNO: leverage, neutral, overhead (→ <a class="fw-ref" href="../../guide/prioritization/index.html">Prioritization guide</a>).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="incoming-requests-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">To see if this works, follow the requests that exist only because something went wrong.</p>
+  <div class="fw-grid">
+    <div class="fw-card">
+      <div class="ir-three">
+        <div><p><b>Failure requests per month, by cause:</b> count, and share of new requests (<span class="fw-ours">in our view</span>).</p>
+          <figure class="ir-m ir-one" data-viz role="img" aria-label="Schematic of the new requests in one month. The failure requests are one part of them, split by cause."><span class="ir-dim" style="--v:42%"><span>count, by cause</span></span><div class="ir-one__b"><i class="ir-hatch" style="--v:20%"></i><i class="ir-hatch" style="--v:13%"></i><i class="ir-hatch" style="--v:9%"></i><i class="ir-oth" style="--v:58%"></i></div><span class="ir-dim" style="--v:100%"><span>new requests</span></span></figure></div>
+        <div><p>The <b>share also falls when other requests grow</b>.</p>
+          <figure class="ir-m" data-viz role="img" aria-label="Schematic by month: the count of failure requests stays the same, other requests grow, and so the failure share falls."><div class="ir-m__p"><span style="--o:24px;--f:34px"><i class="ir-oth"></i><i class="ir-hatch"></i></span><span style="--o:38px;--f:34px"><i class="ir-oth"></i><i class="ir-hatch"></i></span><span style="--o:54px;--f:34px"><i class="ir-oth"></i><i class="ir-hatch"></i></span><span style="--o:72px;--f:34px"><i class="ir-oth"></i><i class="ir-hatch"></i></span><span style="--o:90px;--f:34px"><i class="ir-oth"></i><i class="ir-hatch"></i></span></div><span class="ir-m__x">month</span></figure></div>
+        <div><p>If <b>all requests fall</b>, check that users did not give up.</p>
+          <figure class="ir-m" data-viz role="img" aria-label="Schematic by month: failure requests and other requests fall together, and so the failure share stays the same."><div class="ir-m__p"><span style="--o:80px;--f:46px"><i class="ir-oth"></i><i class="ir-hatch"></i></span><span style="--o:64px;--f:38px"><i class="ir-oth"></i><i class="ir-hatch"></i></span><span style="--o:50px;--f:29px"><i class="ir-oth"></i><i class="ir-hatch"></i></span><span style="--o:35px;--f:20px"><i class="ir-oth"></i><i class="ir-hatch"></i></span><span style="--o:22px;--f:13px"><i class="ir-oth"></i><i class="ir-hatch"></i></span></div><span class="ir-m__x">month</span></figure></div>
+      </div>
+      <ul class="ir-leg ir-key" role="list" data-viz><li class="is-fail">failure requests</li><li>other requests</li><li class="is-text">Schematic</li></ul>
+    </div>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="incoming-requests-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-2">
+    <figure class="fw-voice"><p class="fw-voice__head">Give sales a fixed share of engineering time each quarter</p><p>Let the sales leader rank requests inside that share, review it together every week, and state the cost of a mid-quarter swap. Lemkin's advice is for business software; 10% is his example, and he gives no result figures.</p><blockquote>“Every quarter, give your head of sales a certain budget, whether it's story points or 10% of the pie chart”</blockquote><figcaption><b>Jason Lemkin, founder of SaaStr and software investor</b> <a href="https://www.lennysnewsletter.com/p/building-a-world-class-sales-org" target="_blank" rel="noopener">Lenny's Podcast, February 2024</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Start with one protected hour a week for research</p><p>This page suggests half-days for a lone product manager; Perri starts smaller. She adds a fixed weekly hour for requests that are not urgent. This is advice to a director with a ticket backlog, not a measured result.</p><blockquote>“Even like one hour per week of dedicated user research or strategic thinking is better than none.”</blockquote><figcaption><b>Melissa Perri, host of the Product Thinking podcast</b> <a href="https://productinstitute.com/resources/podcast/escaping-the-reactive-trap" target="_blank" rel="noopener">Product Thinking, September 2025</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="incoming-requests-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../plan-and-release/index.html"><span>You know which requests matter:</span><b><span aria-hidden="true">→ </span>Slices, dates, go/no-go, releases.</b></a></li><li><a href="../engineering-health/index.html"><span>Too many failures in the pile:</span><b><span aria-hidden="true">→ </span>Debt, bugs, outages and rewrites.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Decide and plan”</p>
+    <ul class="fw-chips" role="list"><li><a href="../stakeholders/index.html">Stakeholders and decision rights</a></li><li><a href="../yearly-plan/index.html">Yearly plan and hiring freeze</a></li><li><a href="../business-case/index.html">Business case, forecast and budget</a></li><li><a href="../plan-and-release/index.html">Slices, dates, go/no-go, releases</a></li><li><a href="../exec-updates/index.html">Executive updates and bad news</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: people</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/people.md">pro/people.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"value demand": ["Value demand", "Requests that the product is there for. Example: “We want to add two more users.”"], "failure demand": ["Failure demand", "Requests that exist only because something went wrong. Example: “Where is my order?” or “I cannot log in.”"], "main benefit": ["Main benefit", "The one thing that users say helps them most. At Superhuman, an email app, it was speed."], "Half the roadmap": ["Half the roadmap", "The roadmap is the plan of what the team builds next. Half of that work goes to these requests."], "control group": ["Control group", "Similar people who did not get the change. Without them you cannot tell whether the change made the difference."], "ICE": ["Impact, Confidence, Ease", "Give each idea three scores and multiply them; the highest result comes first. Low confidence pulls the result down."], "RICE": ["Reach, Impact, Confidence, Effort", "Reach × impact × confidence ÷ effort. Reach is how many users an idea touches. Confidence is a percentage here, not 0–10."], "Construct-specific": ["Construct-specific question", "The construct is what you want to measure, for example ease. The question and its answers name exactly that."], "yes-bias": ["Yes-bias", "Some people say “I agree” to almost any statement, so agreement looks higher than it is."], "in-product prompts": ["In-product prompts", "Short questions that appear while people use the product, such as “How was this call?”"], "trend line": ["Trend line", "Your results over time, drawn as a line. After a change in the question, old and new results no longer compare."], "Response rate": ["Response rate", "Share of invited people who answer. Example: 200 of 1,000 invited people answer: 20%."], "self-reported": ["Self-reported", "The customers said it themselves in a second survey. Nobody checked it in the records of the firms."], "NPS": ["Net Promoter Score", "Shows whether promoters (9–10) outnumber detractors (0–6). Example: 50% answer 9–10 and 20% answer 0–6: 50 − 20 = 30."], "r = 0.17": ["A weak link", "Close to 0: a high score today says only a little about whether this customer stays."], "Customer Effort Score": ["Customer Effort Score", "Asks customers how much effort it took to get their problem solved. Less effort is better."], "predictive power": ["Predictive power", "How well a score today tells you who will still be a customer later."], "SUS": ["System Usability Scale", "Odd statements praise, such as “I thought the system was easy to use”; even ones criticize. 1: disagree, 5: agree."], "per account": ["Per account", "For one single customer. One customer's score says little; the average of a group says more."], "success rate": ["Success rate", "Share of users who finish a task. With five users, one person more or less changes it by 20 points."], "Mere urgency effect": ["Mere urgency effect", "People act as if an urgent task had its own appeal, whatever it brings. So a deadline can beat a better payoff."], "controls": ["Controls", "Extra conditions in a study that rule out other explanations for the result."], "request's payoff": ["Payoff", "What you gain if you do the request, such as more sales, fewer complaints or hours saved."], "cost of delay": ["Cost of delay", "What you lose by waiting. Example: a feature worth $1,000 a week comes four weeks late: $4,000."], "interrupts": ["Interrupts", "Unplanned work that wants an answer now, such as a support question in chat."], "on-call engineers": ["On-call engineers", "Engineers whose turn it is to answer when a system fails, also at night."], "LNO": ["Leverage, Neutral, Overhead", "Leverage tasks bring far more than their effort: do them well. Neutral: about equal. Overhead: less, so do them fast."], "6–7 of 7": ["6–7 of 7", "The two best answers on a scale from 1 to 7, where 7 is the most satisfied."], "third place to first": ["Third place to first", "A vote shows that customers want an idea, so confidence grows a little: third place gets 1, the winner 1.5."], "Weight": ["Weight", "Count each group at its real size. Example, 40% payers: 0.4 × their score + 0.6 × the others' score."], "n = 2,374": ["Number of people", "n is how many people took part in a study, here 2,374."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

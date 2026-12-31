@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI-Native PM — Evals-as-QA, MVQ, AIPDL & the mode fork — product-skill field guide</title>
+<title>AI-Native PM — evals, quality bar and lifecycle — product-skill field guide</title>
 <meta name="description" content="The PM-owned QA discipline for LLM features: analyze→measure→improve from real traces, error analysis, golden sets, validated LLM judges, MVQ guardrails, the AI product lifecycle, and the generative-vs-agentic classification that sets eval, metric, price and guardrail.">
 <meta name="theme-color" content="#16130e">
 <meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI-Native PM — Evals-as-QA — product-skill">
-<meta property="og:description" content="Analyze → measure → improve, NOT test-first. The eval suite IS the spec.">
+<meta property="og:description" content="Set the bar before launch. After launch, repeat: analyze, measure, improve.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/topics.css">
 <link rel="stylesheet" href="../../assets/glossary.css">
 <style>
 /* ===== page-local: ai-native signatures (ai- prefix) ===== */
@@ -129,6 +130,46 @@
 /* regulation dates */
 .ai-when { margin: 0 0 clamp(28px, 3.4vw, 40px); }
 .ai-when .ps-time { margin: 0; }
+
+/* phone: every stacked cell of the fork says which mode it belongs to */
+@media (max-width: 640px) {
+  .ai-fork__cell:nth-child(-n+3) { display: none; }
+  .ai-fork__cell:nth-child(4) { border-top: 0; }
+  .ai-fork__rowh { background: var(--paper); color: var(--ink-800); }
+  .ai-fork__cell:nth-child(n+5):not(.ai-fork__rowh)::before { display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 17px; line-height: 1.25; }
+  .ai-fork__cell:nth-child(3n+2)::before { content: "Generative"; color: #3b5bdb; }
+  .ai-fork__cell:nth-child(3n)::before { content: "Agentic"; color: var(--accent-deep); }
+}
+/* check mark that reads as a check, not as a drop-down arrow */
+.ps-tf__cell--fix .ps-tf__tag::before { width: 5px; height: 10px; margin: 0 3px 2px 2px; transform: rotate(45deg); }
+/* links on the related cards stand on one line */
+.ps-rel { display: flex; flex-direction: column; align-items: flex-start; }
+.ps-rel .ps-rel__arrow { margin-top: auto; padding-top: 12px; }
+/* first step */
+.ai-first { margin: 24px 0 0; max-width: 62ch; padding: 13px 18px; border-left: 3px solid var(--accent-on-dark); border-radius: 0 6px 6px 0; background: rgba(124,58,237,.16); font-size: 17px; line-height: 1.5; color: var(--on-dark); }
+.ai-first a { color: var(--accent-on-dark); }
+/* hero: two decisions before launch, then the loop */
+.ai-phase { margin: 0 0 10px; font-family: var(--serif); font-size: 19px; line-height: 1.25; color: var(--on-dark); }
+.ai-before { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ai-down { margin: 10px 0; text-align: center; font-size: 22px; line-height: 1; color: var(--accent-on-dark); }
+.ai-node__d { font-size: 14px; }
+.ai-loop__return p { font-size: 14.5px; }
+@media (max-width: 720px) { .ai-before { grid-template-columns: 1fr; gap: 10px; } }
+/* ten answers, two misses */
+.ai-ten { display: grid; grid-template-columns: repeat(10, minmax(0, 26px)); gap: 6px; margin: 6px 0 2px; }
+.ai-ten i { height: 26px; border-radius: 5px; background: var(--fix); }
+.ai-ten i.is-miss { background: none; border: 2px solid var(--tell); display: grid; place-items: center; font-style: normal; font-size: 14px; line-height: 1; color: var(--tell); }
+.ai-ten__cap { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-600); }
+/* rule of two */
+.ai-two { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; list-style: none; margin: 6px 0; padding: 0; }
+.ai-two li { border: 1px solid rgba(168,68,44,.45); border-radius: 8px; background: rgba(168,68,44,.06); padding: 12px 8px; text-align: center; font-size: 14px; line-height: 1.35; color: var(--ink-800); }
+@media (max-width: 480px) { .ai-two { grid-template-columns: 1fr; } }
+/* the judge has five steps */
+.ai-card--wide .ps-flow.ai-five { grid-template-columns: 1fr; }
+@media (min-width: 480px) { .ai-card--wide .ps-flow.ai-five { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .ai-card--wide .ps-flow.ai-five { grid-template-columns: repeat(5, 1fr); } }
+.ai-fork__cell { font-size: 14.5px; }
+.ai-fork__cell.ai-fork__rowh { font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
 </style>
 </head>
 <body>
@@ -143,11 +184,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="../../start/index.html">Start</a>
       <a class="ps-door" href="../../guide/index.html" aria-current="page">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html">Topics</a>
       <a class="ps-door" href="../../pro/index.html">PRO</a>
       <a class="ps-door" href="../../templates/index.html">Templates</a>
       <a class="ps-door" href="../../tools/index.html">Tools</a>
       <a class="ps-door" href="../../reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -167,12 +209,13 @@
 <nav class="ps-rail" aria-label="On this page">
   <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#evals" data-target="Evals"><span class="ps-rail__label">Evals-as-QA</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#mvq" data-target="MVQ"><span class="ps-rail__label">MVQ</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#aipdl" data-target="AIPDL"><span class="ps-rail__label">AIPDL</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#mode-fork" data-target="Mode fork"><span class="ps-rail__label">The mode</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#mvq" data-target="MVQ"><span class="ps-rail__label">The bar</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#evals" data-target="Evals"><span class="ps-rail__label">Evals</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#aipdl" data-target="AIPDL"><span class="ps-rail__label">Lifecycle</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#regulation" data-target="Regulation"><span class="ps-rail__label">Regulation</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#bottleneck" data-target="Bottleneck"><span class="ps-rail__label">Bottleneck</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#mode-fork" data-target="Mode fork"><span class="ps-rail__label">Gen vs agentic</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
 </nav>
 
@@ -187,26 +230,33 @@
         <span>AI-Native PM</span>
         <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#7c3aed;"></span>AI-Native</span>
       </div>
-      <p class="ps-eyebrow" data-reveal>Evals-as-QA · MVQ · AIPDL · the mode fork</p>
-      <h1 class="ps-hero__oneliner" data-reveal>When building is cheap, proving it <em>works</em> becomes the constraint — and the eval suite is the spec.</h1>
-      <p class="ps-hero__sub" data-reveal>Knowing <em>what</em> to build and proving it works is the scarce input. Read this for any LLM-backed feature. Evals convert "the model is good enough" from a bet into measured evidence.</p>
+      <p class="ps-eyebrow" data-reveal>AI-native product work</p>
+      <h1 class="ps-hero__oneliner" data-reveal>When building is cheap, the hard part is to prove that it <em>works</em>.</h1>
+      <p class="ps-hero__sub" data-reveal>Read this for any feature that uses an AI model. You prove it with evals: repeatable tests of how well the AI does its job.</p>
+      <p class="ai-first" data-reveal><b>First step:</b> name the mode. Does your feature write something that a person reviews, or does it act on its own? <a href="#mode-fork">Compare the two</a>.</p>
 
-      <!-- Signature diagram: the eval loop -->
+      <!-- Signature diagram: before launch, then the eval loop -->
       <div class="ps-stage" data-reveal>
+        <p class="ai-phase">Before launch: decide two things</p>
+        <div class="ai-before" data-stagger>
+          <div class="ai-node"><p class="ai-node__t">The mode</p><p class="ai-node__d">Generative or agentic. It sets your tests, metric, price and guardrails.</p></div>
+          <div class="ai-node"><p class="ai-node__t">The bar</p><p class="ai-node__d">How good is good enough, and which hard limits do you already know?</p></div>
+        </div>
+        <p class="ai-down" aria-hidden="true">↓</p>
+        <p class="ai-phase">Launch a thin version, then repeat these three</p>
         <div class="ai-loop">
           <div class="ai-loop__row" data-stagger>
-            <div class="ai-node"><span class="ai-node__k">Step 1</span><p class="ai-node__t">Analyze</p><p class="ai-node__d">Ship thin, collect real traces, read ≥30 by hand first — error analysis.</p></div>
+            <div class="ai-node"><p class="ai-node__t">Analyze</p><p class="ai-node__d">Read ≥30 real answers by hand, and sort the failures.</p></div>
             <div class="ai-loop__arw" aria-hidden="true">&rarr;</div>
-            <div class="ai-node ai-node--measure"><span class="ai-node__k">Step 2</span><p class="ai-node__t">Measure</p><p class="ai-node__d">Build evaluators ONLY for observed failure modes — not before.</p></div>
+            <div class="ai-node ai-node--measure"><p class="ai-node__t">Measure</p><p class="ai-node__d">Write evals only for the failures you saw.</p></div>
             <div class="ai-loop__arw" aria-hidden="true">&rarr;</div>
-            <div class="ai-node"><span class="ai-node__k">Step 3</span><p class="ai-node__t">Improve</p><p class="ai-node__d">Fix the failure mode; add production failures as regression cases.</p></div>
+            <div class="ai-node"><p class="ai-node__t">Improve</p><p class="ai-node__d">Fix the failure, and keep it as a test case.</p></div>
           </div>
           <div class="ai-loop__return">
             <span class="k" aria-hidden="true">&#8635;</span>
-            <p><b>Re-run every change.</b> NOT test-first — the failure surface is ~infinite, so the spec is discovered from data, not authored upfront.</p>
+            <p><b>Run the evals again at every change.</b> An AI can fail in almost endless ways, so real answers tell you what to test.</p>
           </div>
         </div>
-        <p class="ps-stage__cap">Analyze → measure → improve · the eval loop the PM owns</p>
       </div>
     </div>
   </section>
@@ -215,25 +265,128 @@
   <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Above the fold</p>
-        <h2 class="ps-h2" data-reveal>The three moves that carry AI-native judgment.</h2>
+        <p class="ps-eyebrow" data-reveal>Keep in mind</p>
+        <h2 class="ps-h2" data-reveal>Three rules for AI features.</h2>
       </div>
       <div class="ps-takeaways" data-stagger>
         <div class="ps-take">
           <span class="ps-take__n">01</span>
-          <p class="ps-take__t">Analyze → measure → improve, not test-first.</p>
-          <p class="ps-take__b">The failure surface is ~infinite; don't write evals before seeing failures. Ship thin, read real traces, then build evaluators only for observed failure modes.</p>
+          <p class="ps-take__t">Before launch, set only the bar and the hard limits.</p>
+          <p class="ps-take__b">The bar says how good is good enough. Hard limits are rules you already know: never name a competitor, always return valid JSON.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">02</span>
-          <p class="ps-take__t">Error analysis IS the job.</p>
-          <p class="ps-take__b">~60–80% of dev time goes to error analysis and evals (directional). The PM owns the failure taxonomy and "what good means" — name one benevolent-dictator labeler (you or a domain expert).</p>
+          <p class="ps-take__t">Read real answers before you write evals.</p>
+          <p class="ps-take__b">Ship thin, read what the AI did, then test only the failures you saw. This order is analyze → measure → improve, not test-first.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">03</span>
-          <p class="ps-take__t">Name the mode before you match the tools.</p>
-          <p class="ps-take__b">Generative (artifact a human reviews) vs agentic (multi-step actions). Misclassifying agentic as generative is the root of "the demo worked but it loops/forgets in prod."</p>
+          <p class="ps-take__t">Error analysis is the job.</p>
+          <p class="ps-take__b">~60–80% of dev time goes to error analysis and evals (directional). Name one person, you or a domain expert, who has the last word on what “good” means.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GENERATIVE VS AGENTIC ===== -->
+  <section class="ps-band ps-band--cream" id="mode-fork" data-screen-label="Mode fork">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Before launch · the mode</p>
+        <h2 class="ps-h2" data-reveal>Does it write for a person, or act on its own?</h2>
+        <p class="ps-lead ps-measure" data-reveal><b>Generative:</b> it makes something that a person reviews. <b>Agentic:</b> it takes several steps toward a result, with less review. The mode decides the rest of this table.</p>
+      </div>
+
+      <div class="ai-fork" data-reveal>
+        <div class="ai-fork__cell ai-fork__rowh"></div>
+        <div class="ai-fork__cell ai-fork__colh gen">Generative</div>
+        <div class="ai-fork__cell ai-fork__colh agent">Agentic</div>
+
+        <div class="ai-fork__cell ai-fork__rowh">What it does</div>
+        <div class="ai-fork__cell">Writes a <b>draft, summary or answer</b> that a person reviews.</div>
+        <div class="ai-fork__cell"><b>Plans, calls tools and acts</b> for the user.</div>
+
+        <div class="ai-fork__cell ai-fork__rowh">Evals</div>
+        <div class="ai-fork__cell"><b>Score the answer</b> (see <a href="#evals">Evals</a>).</div>
+        <div class="ai-fork__cell"><b>Grade the end state first:</b> is the booking in the database, not “I booked it”.</div>
+
+        <div class="ai-fork__cell ai-fork__rowh">Metric</div>
+        <div class="ai-fork__cell">Share of answers that pass.</div>
+        <div class="ai-fork__cell"><b>Jobs completed</b>, not events fired.</div>
+
+        <div class="ai-fork__cell ai-fork__rowh">Price</div>
+        <div class="ai-fork__cell">A price per user (seat) can still work.</div>
+        <div class="ai-fork__cell"><b>By use or by result.</b> Charge per result only if you can show your product caused it.</div>
+
+        <div class="ai-fork__cell ai-fork__rowh">Guardrail</div>
+        <div class="ai-fork__cell">A person reviews the answer before it lands.</div>
+        <div class="ai-fork__cell"><b>Tighter limits, and a person on high-stakes steps.</b> It can do more damage.</div>
+      </div>
+
+      <div class="ps-trap" style="margin-top:26px;" data-reveal>
+        <span class="ps-trap__icon" aria-hidden="true">!</span>
+        <div>
+          <p class="ps-trap__label">If you get this wrong</p>
+          <p class="ps-trap__body">An agentic feature that is treated as generative is the root of <b>“the demo worked, but it loops or forgets in prod”</b> (in live use).</p>
+        </div>
+      </div>
+
+      <p class="ps-kicker" data-reveal style="margin:36px 0 12px;">Only for agentic features</p>
+      <div class="ps-grid ai-grid2" data-stagger>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">One good run is not enough</h3></div>
+          <p class="ps-heur__body">Repeat each task. If users need it right every time, count it only when all tries succeed (<b>pass^k</b>), not the best of them. For example, with 75% per try, if the tries are independent:</p>
+          <figure class="ps-bars" data-viz>
+            <div class="ps-bars__row"><span>1 try</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:75%"></span></span><span class="ps-bars__v">75%</span></div>
+            <div class="ps-bars__row"><span>All 3 of 3</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:42%"></span></span><span class="ps-bars__v">≈ 42%</span></div>
+          </figure>
+          <p class="ps-heur__body">To explain a failure, read the path and the tool calls (<b>trajectory + tool-call evals</b>): loops, wrong tool. Don't require one exact path, but fail any skipped approval.</p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">The Rule of Two</h3><span class="ps-heur__src">Meta, OWASP</span></div>
+          <p class="ps-heur__body">The minimum check: does one session combine all three of these?</p>
+          <ul class="ai-two" role="list"><li>Untrusted input</li><li>Sensitive systems or data</li><li>Power to change things or send them out</li></ul>
+          <p class="ps-heur__body">If yes, <b>drop one, or a person approves each action.</b> Test that person with planted bad actions: paid testers caught 13.6% in a 2026 Anthropic test. Assume that prompt injection (hidden orders in the input) succeeds.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MVQ ===== -->
+  <section class="ps-band ps-band--cream2" id="mvq" data-screen-label="MVQ">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Before launch · the bar</p>
+        <h2 class="ps-h2" data-reveal>Set the quality bar.</h2>
+        <p class="ps-lead ps-measure" data-reveal>How good is good enough? Decide it for each feature, before users see it, and write down the hard limits you already know. The three levels are Marily Nika's MVQ, <b>Minimum Viable Quality</b>.</p>
+      </div>
+      <div class="ai-mvq" data-stagger="scale">
+        <div class="ai-mvq__tier ai-mvq__tier--no">
+          <p class="ai-mvq__lab">Do-not-ship</p>
+          <p class="ai-mvq__b">Breaks a hard limit or erodes trust.</p>
+        </div>
+        <div class="ai-mvq__tier ai-mvq__tier--ok">
+          <p class="ai-mvq__lab">Acceptable</p>
+          <p class="ai-mvq__b">Ships with a fallback, or with a person who checks.</p>
+        </div>
+        <div class="ai-mvq__tier ai-mvq__tier--delight">
+          <p class="ai-mvq__lab">Delight</p>
+          <p class="ai-mvq__b">The bar you aim to raise toward across versions.</p>
+        </div>
+      </div>
+
+      <div class="ps-grid ai-grid2" data-stagger style="margin-top:22px;">
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Rule of thumb: the line is thin</h3></div>
+          <p class="ps-heur__body">Right <b>~8–9/10 with no retry feels magical</b>. But <b>~1-in-5 visible misses erodes trust</b>.</p>
+          <div class="ai-ten" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-miss">✕</i><i class="is-miss">✕</i></div>
+          <p class="ai-ten__cap">8 of 10 right is already 1 miss in 5.</p>
+          <p class="ps-heur__body">So what counts is whether users <b>see</b> the miss. Directional, not a standard.</p>
+        </article>
+        <article class="ps-heur">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Cost and rhythm</h3><span class="ps-heur__src">Nika</span></div>
+          <p class="ps-heur__body">Set the <b>cost per task</b> you can accept before you start. After launch, look at real outputs in a <b>weekly failure-mode review</b>.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -242,63 +395,65 @@
   <section class="ps-band ps-band--cream" id="evals" data-screen-label="Evals">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Evals-as-QA · the AI-era QA discipline the PM owns</p>
-        <h2 class="ps-h2" data-reveal>The eval suite IS the spec — vibe-checks don't survive production.</h2>
+        <p class="ps-eyebrow" data-reveal>After launch · analyze, measure, improve</p>
+        <h2 class="ps-h2" data-reveal>The eval suite is the spec. “Looks good to me” is not.</h2>
         <p class="ps-lead ps-measure" data-reveal>"The model is good enough for this job" is a <b>bet</b>. Evals convert it to measured evidence and catch the day a prompt tweak or model swap silently breaks it.</p>
         <dl class="ps-rows ai-notes" data-reveal>
-          <div><dt>Some swaps are the vendor's, not yours</dt><dd>GA models get retired on notice from ~6 months down to none (point-in-time — check your vendor), and a retired ID may route to a successor with no error. <b class="ai-notes__do">So also run the golden set on a schedule, and roadmap the migration.</b></dd></div>
-          <div><dt>Exception</dt><dd>Hard known constraints (never names a competitor, valid JSON) you assert up front.</dd></div>
+          <div><dt>When to write evals</dt><dd>After the first real answers, and only for failures you saw. <b class="ai-notes__do">The one exception: the hard limits. Check those from day one.</b></dd></div>
+          <div><dt>When to run them</dt><dd>At every change, <b>and on a schedule</b>. Your vendor can also swap the model: released models get retired on notice from ~6 months down to none (this changes, so check your vendor), and a retired model ID may route to a successor with no error. <b class="ai-notes__do">Put the move to the next model on your roadmap.</b></dd></div>
         </dl>
       </div>
 
-      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Error analysis IS the job · ~60–80% of dev time goes to error analysis and evals (directional)</p>
+      <p class="ps-kicker" data-reveal style="margin-bottom:8px;">Error analysis, step by step</p>
+      <p class="ps-body" data-reveal style="margin:0 0 16px;">A trace is the saved record of one AI run.</p>
       <div class="ai-steps" data-stagger>
         <div class="ai-step">
           <span class="ai-step__n">01</span>
-          <p class="ai-step__t">~100+ traces</p>
+          <p class="ai-step__t">Collect real answers</p>
           <p class="ai-step__b">Pool ~100+ <b>diverse</b> traces from real usage.</p>
         </div>
         <div class="ai-step">
           <span class="ai-step__n">02</span>
-          <p class="ai-step__t">Open coding</p>
-          <p class="ai-step__b">A domain expert free-text notes the <b>FIRST thing that went wrong</b>, ≥30 by hand before any AI suggests failures (early guesses anchor you). Then an agent may flag likely repeats; you accept or reject each.</p>
+          <p class="ai-step__t">Note what went wrong</p>
+          <p class="ai-step__b">A domain expert notes the <b>first thing that went wrong</b> in free text (open coding), ≥30 by hand before any AI suggests failures: early guesses anchor you. Then an agent may flag likely repeats; you accept or reject each.</p>
         </div>
         <div class="ai-step">
           <span class="ai-step__n">03</span>
-          <p class="ai-step__t">Axial coding</p>
-          <p class="ai-step__b">Cluster notes into a named failure taxonomy + counts (illustrative: hallucination / refusal / format-break / edge-case / demographic-skew). <b>Stop at saturation (≥100 reviewed and new traces add no category).</b></p>
+          <p class="ai-step__t">Sort the notes</p>
+          <p class="ai-step__b">Put the notes into named groups and count them (axial coding). Illustrative: hallucination, refusal, format-break, edge-case, demographic-skew. <b>Stop at saturation (≥100 reviewed and new traces add no category).</b></p>
         </div>
         <div class="ai-step">
           <span class="ai-step__n">04</span>
-          <p class="ai-step__t">Targeted evals</p>
-          <p class="ai-step__b">Build a metric only for categories that hurt — these become <b>targeted evals</b>. Then 10–20 fresh traces/week.</p>
+          <p class="ai-step__t">Write targeted evals</p>
+          <p class="ai-step__b">Build a metric only for the groups that hurt. Then read 10–20 fresh traces/week.</p>
         </div>
       </div>
 
       <div class="ps-grid ai-grid3" data-stagger style="margin-top:34px;">
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Golden set</h3><span class="ps-heur__src">canon</span></div>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Golden set</h3></div>
           <p class="ps-heur__body">Small, curated, labeled inputs + pass/fail. <b>Add production failures as regression cases</b>; run costly never-failing ones less, unless critical.</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Offline vs online</h3><span class="ps-heur__src">EDDOps</span></div>
-          <p class="ps-heur__body"><b>Offline (CI):</b> golden set + cheap assertions on every change. <b>Online (prod):</b> sample live traces, reference-free judges.</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Offline vs online</h3></div>
+          <p class="ps-heur__body"><b>Offline (CI):</b> golden set + cheap assertions on every change <b>and on a schedule</b>. <b>Online (prod):</b> sample live traces, reference-free judges.</p>
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Three Gulfs</h3><span class="ps-heur__src">Shankar &amp; Husain</span></div>
           <p class="ps-heur__body"><b>Comprehension</b> (you can't read all your data), <b>Specification</b> (intent → prompt is lossy), <b>Generalization</b> (works on seen inputs, fails on unseen).</p>
         </article>
         <article class="ps-heur ai-card--wide">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">LLM-as-judge — validate the judge</h3><span class="ps-heur__src">canon</span></div>
-          <p class="ps-heur__body"><b>Binary pass/fail + written critique, NOT 1–5 Likert</b> (adjacent points are noise). It has an error rate:</p>
-          <ol class="ps-flow" role="list">
+          <div class="ps-heur__top"><h3 class="ps-heur__name">An AI can be the judge, if you check the judge</h3></div>
+          <p class="ps-heur__body">An LLM-as-judge is an AI prompt that marks each answer. Let it say <b>pass or fail with a written reason, not 1–5 points</b> (adjacent points are noise). It makes errors too, so:</p>
+          <ol class="ps-flow ai-five" role="list">
             <li><span class="ps-flow__t">Build one per failure mode</span></li>
-            <li><span class="ps-flow__t">Hand-label 100–200 traces each</span>Seek 30–50 passes and 30–50 failures in both dev and test.</li>
-            <li><span class="ps-flow__t">Tune on dev</span></li>
-            <li><span class="ps-flow__t">Then report TPR and TNR once</span>From an untouched test split.</li>
+            <li><span class="ps-flow__t">Hand-label 150–200 traces each</span>Seek 30–50 passes and 30–50 failures in both dev and test.</li>
+            <li><span class="ps-flow__t">Tune on dev</span>Dev: traces for improving the judge.</li>
+            <li><span class="ps-flow__t">Set the pass bar</span>Let the stakes decide. No single fixed % is canonical.</li>
+            <li><span class="ps-flow__t">Then report TPR and TNR once</span>From an untouched test split: traces kept aside.</li>
           </ol>
           <dl class="ps-rows ai-cols ai-cols--4">
-            <div class="is-wide"><dt>Set the pass bar by stakes before that run</dt><dd>No single fixed % is canonical. Below it, <b>rework it</b> (prompt, model, small panel) and use a fresh test split, or <b>keep humans on that check</b>.</dd></div>
+            <div class="is-wide"><dt>The judge is below the bar?</dt><dd><b>Rework it</b> (prompt, model, small panel) and use a fresh test split, or <b>keep humans on that check</b>.</dd></div>
             <div><dt>Freeze its model version</dt><dd>Re-validate when it or the prompt changes.</dd></div>
             <div><dt>Watch</dt><dd>position / verbosity / self-preference bias.</dd></div>
           </dl>
@@ -308,8 +463,8 @@
       <div class="ps-trap" style="margin-top:30px;" data-reveal>
         <span class="ps-trap__icon" aria-hidden="true">!</span>
         <div>
-          <p class="ps-trap__label">PM owns the taxonomy — and the warnings</p>
-          <p class="ps-trap__body">The PM owns the failure taxonomy and "what good means" (differs per persona) — name one <b>benevolent-dictator labeler</b> (you or a domain expert); hand harness/CI to eng. <b>100% pass = system not challenged</b> (regression checks excepted); off-the-shelf "helpfulness" judges = vanity. <em>"Evals are the new PRD"</em> (Braintrust; Mercor's Foody) is useful folklore — the spec is discovered from data.</p>
+          <p class="ps-trap__label">Your part as the PM</p>
+          <p class="ps-trap__body">You own the list of failures and what “good” means for each persona. One person has the last word (the <b>benevolent dictator</b>). Engineering owns the test setup (harness, CI). <b>100% pass = system not challenged</b> (regression checks excepted), and ready-made “helpfulness” judges are vanity. <em>“Evals are the new PRD”</em> (Braintrust; Mercor's Foody) is useful folklore: evals do become the spec, but you discover it from data.</p>
         </div>
       </div>
 
@@ -319,59 +474,13 @@
     </div>
   </section>
 
-  <!-- ===== MVQ ===== -->
-  <section class="ps-band ps-band--cream2" id="mvq" data-screen-label="MVQ">
-    <div class="ps-inner">
-      <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>AI product sense + MVQ guardrails · Marily Nika</p>
-        <h2 class="ps-h2" data-reveal>Set a Minimum Viable Quality bar per feature.</h2>
-      </div>
-      <div class="ai-mvq" data-stagger="scale">
-        <div class="ai-mvq__tier ai-mvq__tier--no">
-          <p class="ai-mvq__lab">Do-not-ship</p>
-          <p class="ai-mvq__b">Fails a hard constraint or erodes trust.</p>
-        </div>
-        <div class="ai-mvq__tier ai-mvq__tier--ok">
-          <p class="ai-mvq__lab">Acceptable</p>
-          <p class="ai-mvq__b">Ships with fallback / human-in-loop.</p>
-        </div>
-        <div class="ai-mvq__tier ai-mvq__tier--delight">
-          <p class="ai-mvq__lab">Delight</p>
-          <p class="ai-mvq__b">The bar you aim to raise toward across versions.</p>
-        </div>
-      </div>
-
-      <div class="ps-grid" data-stagger style="margin-top:22px;">
-        <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Rule of thumb</h3><span class="ps-heur__src">directional</span></div>
-          <p class="ps-heur__body">An answer that's right <b>~8–9/10 with no retry feels magical</b>; <b>~1-in-5 visible misses erodes trust</b>. Directional, not a standard.</p>
-          <span class="ps-chip ps-chip--directional" style="align-self:flex-start;margin-top:4px;">Directional</span>
-        </article>
-        <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Cost + cadence</h3><span class="ps-heur__src">Nika</span></div>
-          <p class="ps-heur__body">Define a <b>cost-per-task envelope</b> up front and run a <b>weekly failure-mode review</b> on real outputs.</p>
-        </article>
-        <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Attribution</h3><span class="ps-heur__src">note</span></div>
-          <p class="ps-heur__body">MVQ is <b>Nika's framework, not Meta's</b>.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== AIPDL ===== -->
   <section class="ps-band ps-band--dark" id="aipdl" data-screen-label="AIPDL">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>AIPDL · Nika (O'Reilly 2025)</p>
-        <h2 class="ps-h2" data-reveal>A six-stage lifecycle, plus our addition: deployment ≠ completion.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Models drift, inputs shift, failures surface only in production — so run <b>monitor &amp; iterate as a stage, not an afterthought</b>.</p>
-        <p class="ai-arch" data-reveal><b>Three AI-PM archetypes</b> (Nika &amp; Granados, Wiley 2025):</p>
-        <dl class="ps-rows ai-cols" data-reveal>
-          <div><dt>AI-Experiences</dt><dd>User-facing AI features</dd></div>
-          <div><dt>AI-Builder</dt><dd>The underlying models and systems</dd></div>
-          <div><dt>AI-Enhanced</dt><dd>Uses AI to do PM work, whatever the product</dd></div>
-        </dl>
+        <p class="ps-eyebrow" data-reveal>The whole life of an AI feature</p>
+        <h2 class="ps-h2" data-reveal>Six stages, and a seventh that never ends.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Models drift, inputs shift, and some failures show only in live use. So <b>deployment ≠ completion</b>: we add “monitor &amp; iterate” to the six stages of Nika's AIPDL, her AI product development lifecycle (O'Reilly 2025).</p>
       </div>
 
       <div class="ai-timeline" data-stagger="left">
@@ -386,23 +495,32 @@
 
       <div class="ps-grid ai-grid2" data-stagger style="margin-top:34px;">
         <article class="ps-heur ai-card--wide">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Model-Capability is its own bet</h3><span class="ps-heur__src">D/V/F</span></div>
-          <p class="ps-heur__body">AI-adapted Desirability / Viability / Feasibility (base = IDEO / Tim Brown). Add <b>Model-Capability</b> as its own bet, not a part of Feasibility; test the riskiest first, and if unclear use the §Discovery order.</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Four bets to check before you design</h3></div>
+          <p class="ps-heur__body">The classic three (IDEO / Tim Brown), plus <b>Model-Capability</b> as its own bet. Test the riskiest first. If that is unclear, use the default order on the <a href="../discovery/index.html#continuous">Discovery page</a>.</p>
           <dl class="ps-rows ai-cols ai-cols--4">
             <div><dt>Desirability</dt><dd>Do users want AI <em>in this job</em> (not novelty)?</dd></div>
-            <div class="is-own"><dt>Model-Capability</dt><dd>Does the model clear the quality bar (set by the customer's Job to Be Done) on a golden set, <em>before</em> you commit design?</dd></div>
+            <div class="is-own"><dt>Model-Capability</dt><dd><b>Can the model do it at all?</b> Try it against your bar (set by the customer's Job to Be Done) on a golden set, a few labeled examples. This is a first check, not your eval suite.</dd></div>
             <div><dt>Viability</dt><dd>Does margin survive token cost at scale?</dd></div>
             <div><dt>Feasibility</dt><dd>Can we integrate it?</dd></div>
           </dl>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Quality ceiling across versions</h3><span class="ps-heur__src">lifecycle</span></div>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Quality ceiling across versions</h3></div>
           <p class="ps-heur__body">V1 launches with a <b>quality ceiling</b> needing human-in-the-loop fallbacks; later versions may run autonomously. Early adopters tolerate imperfection, mainstream users expect near-perfection — so <b>raise confidence thresholds across versions</b>. Set expectations on the V1 ceiling up front: an <b>optics deliverable</b>, not just an eng note.</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">Shadow mode + metrics</h3><span class="ps-heur__src">rollout</span></div>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">Shadow mode + metrics</h3></div>
           <p class="ps-heur__body">Before flag → internal → live-cohort, run AI <b>silently alongside humans</b> — outputs hidden, real actions disabled, logged data protected — to gather at-scale eval data. Non-generative ML uses classification metrics — <b>precision, recall, F1, ROC-AUC</b>. For clinical/regulated features, add a <b>demographic bias / fairness evaluation</b> across segments.</p>
         </article>
+      </div>
+
+      <div style="margin-top:44px;">
+        <p class="ai-arch" data-reveal><b>Three kinds of AI PM</b> (Nika &amp; Granados, Wiley 2025):</p>
+        <dl class="ps-rows ai-cols" data-reveal>
+          <div><dt>AI-Experiences</dt><dd>User-facing AI features</dd></div>
+          <div><dt>AI-Builder</dt><dd>The underlying models and systems</dd></div>
+          <div><dt>AI-Enhanced</dt><dd>Uses AI to do PM work, whatever the product</dd></div>
+        </dl>
       </div>
     </div>
   </section>
@@ -413,11 +531,11 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>AI regulation · as of Dec 2026</p>
         <h2 class="ps-h2" data-reveal>Classify the use case and your role at discovery.</h2>
-        <p class="ps-lead ps-measure" data-reveal><b>Not legal advice;</b> check scope and exceptions with counsel. The two US laws cover automated decisions on lending, hiring, housing, education or health care, from <b>1 Jan 2027</b>.</p>
+        <p class="ps-lead ps-measure" data-reveal><b>Not legal advice;</b> check scope and exceptions with counsel. The two US laws cover automated decisions on lending, hiring, housing, education or health care. Most of their duties start on <b>1 Jan 2027</b>; one in California already applies.</p>
       </div>
       <figure class="ai-when" data-viz data-reveal aria-label="Timeline of the AI rules: what already applies, then the duties that start on 1 Jan 2027, 2 Dec 2027 and 2 Aug 2028">
         <ol class="ps-time" role="list">
-          <li class="is-now"><span class="ps-time__when">Already applies</span><p><b>EU:</b> Art. 50.<br><b>California:</b> risk assessment before new processing.</p></li>
+          <li class="is-now"><span class="ps-time__when">Already applies</span><p><b>EU:</b> tell users they talk to an AI, mark AI-made content (Art. 50).<br><b>California:</b> risk assessment before new processing.</p></li>
           <li><span class="ps-time__when">1 Jan 2027</span><p><b>California ADMT, Colorado SB 26-189:</b> automated decisions on lending, hiring, housing, education or health care.</p></li>
           <li><span class="ps-time__when">2 Dec 2027</span><p><b>EU high-risk duties:</b> Annex III uses (hiring, credit scoring…).</p></li>
           <li><span class="ps-time__when">2 Aug 2028</span><p><b>EU high-risk duties:</b> AI that is, or is a safety component of, a product needing third-party assessment.</p></li>
@@ -425,11 +543,11 @@
       </figure>
       <div class="ps-grid" data-stagger>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">EU AI Act</h3><span class="ps-heur__src">EU</span></div>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">EU AI Act</h3></div>
           <p class="ps-heur__body"><b>Art. 50 already applies:</b> providers tell users they are talking to an AI (unless obvious) and machine-mark generated content; deployers disclose deepfakes. High-risk duties start <b>2 Dec 2027</b> (Annex III uses: hiring, credit scoring…) and <b>2 Aug 2028</b> (AI that is, or is a safety component of, a product needing third-party assessment, incl. many medical devices).</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">California ADMT</h3><span class="ps-heur__src">from 1 Jan 2027</span></div>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">California ADMT</h3><span class="ps-heur__src">mostly from 1 Jan 2027</span></div>
           <p class="ps-heur__body"><b>Out of scope only if,</b> in the original decision, a reviewer who understands the output weighs other evidence and can change it. <b>In scope:</b> notice before use, access, opt-out; a human appeal can replace only the opt-out. (Its risk assessment before new processing already applies.)</p>
         </article>
         <article class="ps-heur">
@@ -444,8 +562,8 @@
   <section class="ps-band ps-band--cream" id="bottleneck" data-screen-label="Bottleneck">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>PM-as-bottleneck · discovery matters more as build cheapens</p>
-        <h2 class="ps-h2" data-reveal>Learning-velocity beats shipping-velocity.</h2>
+        <p class="ps-eyebrow" data-reveal>What this means for your own job</p>
+        <h2 class="ps-h2" data-reveal>Learn fast before you ship fast.</h2>
         <p class="ps-lead ps-measure" data-reveal>As code gets cheap, the scarce input becomes <em>which problem</em> — shipping fast is vanity if you're shipping the wrong thing.</p>
       </div>
       <div class="ps-wall" data-stagger>
@@ -469,50 +587,15 @@
     </div>
   </section>
 
-  <!-- ===== GENERATIVE VS AGENTIC ===== -->
-  <section class="ps-band ps-band--cream2" id="mode-fork" data-screen-label="Mode fork">
-    <div class="ps-inner">
-      <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Generative vs agentic · name the mode, then match everything</p>
-        <h2 class="ps-h2" data-reveal>The classification that sets eval, metric, price and guardrail.</h2>
-        <p class="ps-lead ps-measure" data-reveal>A feature is <b>generative</b> when it produces an artifact a human reviews; <b>agentic</b> when it takes multi-step actions toward an outcome with less review. The mode forks everything downstream.</p>
-      </div>
-
-      <div class="ai-fork" data-reveal>
-        <div class="ai-fork__cell ai-fork__rowh"></div>
-        <div class="ai-fork__cell ai-fork__colh gen">Generative</div>
-        <div class="ai-fork__cell ai-fork__colh agent">Agentic</div>
-
-        <div class="ai-fork__cell ai-fork__rowh">What it is</div>
-        <div class="ai-fork__cell">Produces an <b>artifact a human reviews</b> — draft, summary, answer.</div>
-        <div class="ai-fork__cell"><b>Multi-step actions</b> toward an outcome with less review — plans, calls tools, acts for the user.</div>
-
-        <div class="ai-fork__cell ai-fork__rowh">Eval</div>
-        <div class="ai-fork__cell">Output quality + human-in-loop. Score the artifact — golden set, LLM-as-judge on outputs (§Evals-as-QA as written).</div>
-        <div class="ai-fork__cell">Scoring the final string isn't enough. <b>Grade the end state first</b> (is the booking in the database, not "I booked it"), then use <b>trajectory + tool-call evals</b> to explain failures (loops, wrong tool) — don't require one exact path, but fail any skipped approval. Repeat each task: if users need it right every time, report <b>pass^k</b> (all k succeed: 75% per try ≈ 42% at k=3), not best-of-k.</div>
-
-        <div class="ai-fork__cell ai-fork__rowh">Metric</div>
-        <div class="ai-fork__cell">Output-quality pass-rate.</div>
-        <div class="ai-fork__cell"><b>Jobs completed, not events fired</b> (outcome-not-event).</div>
-
-        <div class="ai-fork__cell ai-fork__rowh">Price</div>
-        <div class="ai-fork__cell">Seats can still work.</div>
-        <div class="ai-fork__cell">The seat weakens; <b>attribution decides consumption vs outcome</b>.</div>
-
-        <div class="ai-fork__cell ai-fork__rowh">Guardrail</div>
-        <div class="ai-fork__cell">Human reviews the artifact before it lands.</div>
-        <div class="ai-fork__cell">More autonomy = bigger blast radius → <b>tighter guardrails + human-fallback on high-stakes steps</b>. <b>Rule of Two (Meta, OWASP) as floor:</b> within one session, untrusted input + sensitive systems/data + power to change state or send externally → a human approves each action, or drop one; assume prompt injection succeeds.</div>
-      </div>
-
-      <div class="ps-trap" style="margin-top:26px;" data-reveal>
-        <span class="ps-trap__icon" aria-hidden="true">!</span>
-        <div>
-          <p class="ps-trap__label">The root cause of "worked in the demo"</p>
-          <p class="ps-trap__body"><b>Misclassifying an agentic feature as generative is the root of "the demo worked but it loops / forgets in prod."</b></p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section class="ps-band ps-band--cream2 fw-group" id="practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Build mostly what works now, and leave room for better models</p><p>This page asks you to test early if the model can do the job (see the four bets above). Doshi would also build a part that only nearly works and a part that waits for better models; she says the exact numbers can change.</p><blockquote>“what you want to do is actually build such that 60% of what you've built works now and your prototype is at least functional.”</blockquote><figcaption><b>Tulsee Doshi, Head of Product, Gemini (Google)</b> <a href="https://www.lennysnewsletter.com/p/what-it-actually-takes-to-build-frontier" target="_blank" rel="noopener">Lenny's Podcast, November 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Watch what users do, not only their thumbs up or down</p><p>When you cannot read every conversation, use signals such as a regenerated answer to choose which to read. Users annoyed by wrong AI code reviews may switch the tool off. He also keeps evals, and gives no figures.</p><blockquote>“if you don't like the answer, sometimes customers don't give you thumbs down, but actually regenerate the answer.”</blockquote><figcaption><b>Kiriti Badam, works on Codex at OpenAI</b> <a href="https://www.youtube.com/watch?v=z7T1pCxgvlA" target="_blank" rel="noopener">Lenny's Podcast, January 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">List what users need to get done, then place agents</p><p>Snap did this to organize its own AI work. It listed jobs such as adding close friends or setting up ads, then saw where agents fit and where teams with AI tools did; Spiegel gives no figures.</p><blockquote>“it became very clear where we could use agents, where we needed to be very focused in terms of building cross-functional teams around those jobs”</blockquote><figcaption><b>Evan Spiegel, CEO and co-founder of Snap</b> <a href="https://www.lennysnewsletter.com/p/snapchat-ceo-why-distribution-is" target="_blank" rel="noopener">Lenny's Podcast, April 2026</a></figcaption></figure>
+  </div>
+</div></section>
 
   <!-- ===== RELATED ===== -->
   <section class="ps-band ps-band--cream" id="related" data-screen-label="Related">
@@ -522,6 +605,18 @@
         <h2 class="ps-h2" data-reveal>Where this connects.</h2>
       </div>
       <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../topics/ai-design-and-own-use/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">AI feature design and own use</p>
+          <p class="ps-rel__desc">Is the model good enough? What can AI do for you?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../../topics/supplier-shock/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Supplier shocks and lock-in</p>
+          <p class="ps-rel__desc">How much notice do we get?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
         <a class="ps-rel" href="../metrics/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">Metrics — the three-tier AI stack</p>
@@ -548,7 +643,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

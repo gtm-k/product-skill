@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt, bugs, outages and rewrites — product-skill</title>
+<meta name="description" content="Engineers want time to repair poor code (debt), sales wants features, and last night the product was down. This page helps you decide what comes first, and what to do in an outage.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Debt, bugs, outages and rewrites — product-skill">
+<meta property="og:description" content="Engineers want time to repair poor code (debt), sales wants features, and last night the product was down. This page helps you decide what comes first, and what to do in an outage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#engineering-health .eh-say { font-family: var(--serif); font-size: 21px; line-height: 1.32; color: var(--ink-800); margin: 2px 0 16px; }
+#engineering-health .eh-say b { font-weight: 600; color: var(--accent-deep); }
+#engineering-health .eh-lab { font-size: 13px; line-height: 1.3; color: var(--ink-600); }
+#engineering-health .fw-card figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin-top: 8px; }
+/* survey table */
+#engineering-health .eh-dora caption { text-align: left; font-size: 14px; line-height: 1.45; color: var(--ink-600); padding: 6px 0 12px; }
+#engineering-health .eh-dora .eh-grp td { padding: 12px 0 5px; border-bottom: 1px solid var(--ink-400); font-size: 13px; font-weight: 600; color: var(--accent-deep); }
+#engineering-health .eh-dora tr > :last-child { padding-right: 0; }
+@media (max-width: 680px) {
+  #engineering-health .eh-dora caption { display: block; }
+  #engineering-health .eh-dora tbody tr { display: grid; grid-template-columns: 5fr 6fr; gap: 0 18px; border-top: 1px solid var(--hair); padding: 12px 0 6px; }
+  #engineering-health .eh-dora tbody th, #engineering-health .eh-dora tr.eh-grp td { grid-column: 1 / -1; }
+  #engineering-health .eh-dora tr.eh-grp { border-top: 0; border-bottom: 2px solid var(--ink-800); padding: 10px 0 0; }
+  #engineering-health .eh-dora tr.eh-grp td { border: 0; padding: 0 0 5px; }
+  #engineering-health .eh-dora tr.eh-grp + tr { border-top: 0; }
+}
+#engineering-health .eh-dora tbody tr:last-child > * { border-bottom: 0; }
+/* interest: one bar per change */
+#engineering-health .eh-chg { margin: 0 0 16px; }
+#engineering-health .eh-chg__h { display: flex; justify-content: space-between; gap: 14px; font-size: 14px; line-height: 1.35; color: var(--ink-600); margin: 0 0 8px; }
+#engineering-health .eh-chg__h b.is-pay { color: var(--accent-deep); }
+#engineering-health .eh-chg__r { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; height: 48px; border-bottom: 2px solid var(--ink-800); margin: 0 0 16px; }
+#engineering-health .eh-chg__r i { justify-self: center; width: 16px; height: 46px; border-radius: 3px 3px 0 0; background: repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.22) 3px 6px) top / 100% 26px no-repeat, linear-gradient(var(--ink-400), var(--ink-400)) bottom / 100% 20px no-repeat; }
+#engineering-health .eh-chg .fw-key { margin: -4px 0 0; font-size: 13px; }
+#engineering-health .eh-code { border-top: 1px solid var(--hair); padding-top: 16px; margin-top: 2px; }
+@media (max-width: 480px) { #engineering-health .eh-code .fw-nums { grid-template-columns: 1fr; gap: 0; } #engineering-health .eh-code .fw-nums li { display: grid; grid-template-columns: 86px 1fr; gap: 10px; align-items: center; border-top: 1px solid var(--hair); padding: 9px 0; } #engineering-health .eh-code .fw-nums b { margin: 0; } }
+/* error budget over four weeks */
+#engineering-health .eh-burn { margin: 2px 0 16px; }
+#engineering-health .eh-burn__p { position: relative; height: 212px; margin-top: 5px; border-left: 1px solid var(--ink-400); border-bottom: 2px solid var(--ink-800); }
+#engineering-health .eh-burn__p svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#engineering-health .eh-burn__halt { position: absolute; left: 70%; right: 0; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(168,68,44,.32) 0 2px, transparent 2px 8px); border-left: 1.5px solid var(--tell); display: grid; place-items: center; }
+#engineering-health .eh-burn__halt b { background: var(--cream-card); color: var(--tell); font-size: 15px; line-height: 1.2; padding: 3px 9px; border-radius: 3px; }
+#engineering-health .eh-burn__ship { position: absolute; left: 13%; top: 56%; color: var(--accent-deep); font-size: 15px; line-height: 1.2; }
+#engineering-health .eh-burn__inc { position: absolute; left: 34%; top: 14%; height: 32%; width: 8px; border: solid var(--ink-800); border-width: 1.5px 1.5px 1.5px 0; }
+#engineering-health .eh-burn__t { position: absolute; left: calc(34% + 16px); width: 30%; top: 15%; font-size: 13px; line-height: 1.3; color: var(--ink-800); }
+#engineering-health .eh-burn__x { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
+#engineering-health .eh-burn__x::before, #engineering-health .eh-burn__x::after { content: ""; flex: 1; border-top: 1px solid var(--ink-400); }
+/* price of the next nine */
+#engineering-health .eh-three { display: grid; gap: 10px 38px; }
+@media (min-width: 720px) { #engineering-health .eh-three { grid-template-columns: 1fr 1fr; } #engineering-health .eh-three > :first-child { grid-column: 1 / -1; } }
+@media (min-width: 1040px) { #engineering-health .eh-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } #engineering-health .eh-three > :first-child { grid-column: auto; } }
+#engineering-health .eh-three > * { min-width: 0; }
+#engineering-health .eh-three .ps-bars { margin: 2px 0 16px; }
+#engineering-health .eh-three .ps-bars__row { grid-template-columns: 52px 1fr auto; }
+/* dependencies in a chain */
+#engineering-health .eh-chain { display: flex; align-items: flex-start; justify-content: space-between; margin: 2px 0 18px; max-width: 470px; }
+#engineering-health .eh-chain span { text-align: center; font-size: 12.5px; line-height: 1.35; color: var(--ink-600); }
+#engineering-health .eh-chain span b { display: block; font-family: var(--mono); font-weight: 400; font-size: 13.5px; line-height: 1; padding: 11px 7px; margin-bottom: 5px; border: 1px solid var(--ink-400); border-radius: 4px; background: var(--paper); }
+#engineering-health .eh-chain span:last-child b { border: 2px solid var(--tell); padding: 10px 6px; color: var(--tell); font-weight: 700; }
+#engineering-health .eh-chain i { font-style: normal; font-family: var(--mono); font-size: 15px; line-height: 36px; color: var(--ink-400); }
+#engineering-health .eh-chain s { display: none; }
+@media (max-width: 380px) { /* the result goes under the chain */
+  #engineering-health .eh-chain { flex-wrap: wrap; justify-content: flex-start; gap: 8px 5px; }
+  #engineering-health .eh-chain s { display: block; flex: 0 0 100%; }
+  #engineering-health .eh-chain span b { font-size: 12.5px; padding: 11px 4px; }
+  #engineering-health .eh-chain span:last-child b { padding: 10px 7px; }
+}
+/* two bug policies */
+#engineering-health .eh-who { font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1; }
+#engineering-health .eh-two { margin-bottom: 4px; }
+#engineering-health .eh-two > div { display: flex; flex-direction: column; border-top: 2px solid var(--accent); padding-top: 12px; }
+#engineering-health .eh-two figure { margin: auto 0 14px; }
+#engineering-health .eh-two .ps-bars__v { min-width: 8ch; } /* one width for both values, so both bars share one scale */
+#engineering-health .eh-cyc { display: grid; grid-template-columns: 44fr 28fr 48fr 10fr 46fr; gap: 6px 3px; font-size: 12.5px; line-height: 1.2; color: var(--ink-600); }
+#engineering-health .eh-cyc span { display: grid; place-items: center; text-align: center; min-height: 38px; background: var(--sh-track); border-radius: 3px; }
+#engineering-health .eh-cyc span.is-gap { background: none; }
+#engineering-health .eh-cyc i { justify-self: center; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+#engineering-health .eh-cyc i.is-cr { border-radius: 1px; background: var(--tell); transform: rotate(45deg); }
+#engineering-health .eh-cyc i.is-no { visibility: hidden; }
+#engineering-health .eh-two .fw-key { margin: 8px 0 0; font-size: 13px; }
+#engineering-health .eh-two .fw-key li::before { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+#engineering-health .eh-two .fw-key li.is-cr::before { border-radius: 1px; background: var(--tell); transform: rotate(45deg); }
+#engineering-health .eh-two figcaption { margin-top: 4px; }
+/* capacity in squares */
+#engineering-health .eh-cap { margin: 2px 0 14px; max-width: 420px; }
+#engineering-health .eh-cap__r { display: grid; grid-template-columns: 1fr 34px; gap: 8px; align-items: center; font-family: var(--mono); font-size: 13px; line-height: 1; color: var(--ink-800); margin-bottom: 8px; }
+#engineering-health .eh-cap__r > :last-child { text-align: right; }
+#engineering-health .eh-sq { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; }
+#engineering-health .eh-sq i { aspect-ratio: 1; border-radius: 2px; background: var(--sh-track); }
+#engineering-health .eh-sq .a { background: var(--ink-600); }
+#engineering-health .eh-sq .m { background: none; border: 1.5px dashed var(--ink-600); }
+#engineering-health .eh-sq .k1 { background: var(--accent-deep); }
+#engineering-health .eh-sq .k2 { background: repeating-linear-gradient(135deg, rgba(255,255,255,.4) 0 2px, transparent 2px 5px), #7455c6; }
+#engineering-health .eh-sq .k3 { background: #cbbdeb; border: 1px solid var(--accent-deep); }
+#engineering-health .eh-cap figcaption { margin: 0; }
+/* strangler fig: one slice, three stages */
+#engineering-health .eh-fig { margin: 6px 0 20px; }
+#engineering-health .eh-fig__l { display: grid; grid-template-columns: repeat(8, 1fr); margin-bottom: 5px; }
+#engineering-health .eh-fig__l span:nth-child(1) { grid-column: 1 / 3; }
+#engineering-health .eh-fig__l span:nth-child(2) { grid-column: 3 / 4; justify-self: center; white-space: nowrap; font-weight: 600; color: var(--ink-800); }
+#engineering-health .eh-fig__l span:nth-child(3) { grid-column: 4 / 9; justify-self: end; }
+#engineering-health .eh-fig__s { display: grid; grid-template-columns: repeat(8, 1fr); }
+#engineering-health .eh-fig__s i { height: 34px; margin: 0 2px; border-radius: 3px; background: var(--accent); }
+#engineering-health .eh-fig__s i.is-old { background: repeating-linear-gradient(135deg, rgba(107,100,86,.75) 0 2px, transparent 2px 7px); border: 1px solid var(--ink-400); }
+#engineering-health .eh-fig__s i.is-now { margin: 0; border-radius: 3px 3px 0 0; border: 2px solid var(--accent); border-bottom: 0; background: linear-gradient(90deg, transparent 50%, var(--accent) 50%), repeating-linear-gradient(135deg, rgba(107,100,86,.75) 0 2px, transparent 2px 7px); }
+#engineering-health .eh-fig__z { height: 30px; background: rgba(124,58,237,.08); clip-path: polygon(25% 0, 37.5% 0, 100% 100%, 0 100%); }
+#engineering-health .eh-stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 64px; counter-reset: st; background: rgba(124,58,237,.08); border-radius: 0 0 var(--radius) var(--radius); padding: 8px 24px 22px; }
+#engineering-health .eh-stage__t { counter-increment: st; font-family: var(--serif); font-size: 19px !important; line-height: 1.2 !important; color: var(--ink-800); margin: 0 0 12px !important; }
+#engineering-health .eh-stage__t::before { content: counter(st); font-family: var(--mono); font-size: 12px; color: var(--accent-deep); margin-right: 8px; }
+#engineering-health .eh-stage { position: relative; }
+#engineering-health .eh-stage + .eh-stage::before { content: ""; position: absolute; left: -32px; top: 4px; bottom: 0; border-left: 1px solid rgba(124,58,237,.35); }
+#engineering-health .eh-stage svg { width: 100%; height: auto; }
+#engineering-health .eh-stage text { font-family: var(--sans); font-size: 12.5px; font-weight: 600; text-anchor: middle; }
+#engineering-health .eh-stage .old { fill: url(#eh-hatch); stroke: var(--ink-400); }
+#engineering-health .eh-stage .gone { fill: none; stroke: var(--ink-400); stroke-width: 1.5; stroke-dasharray: 5 5; }
+#engineering-health .eh-stage .new { fill: var(--accent); stroke: var(--accent); }
+#engineering-health .eh-stage .to { fill: var(--ink-800); stroke: #f0ebf2; stroke-width: 7px; stroke-linejoin: round; paint-order: stroke; }
+#engineering-health .eh-stage .tg { fill: var(--ink-400); font-weight: 400; text-decoration: line-through; }
+#engineering-health .eh-stage .tn { fill: #fff; }
+#engineering-health .eh-stage .u { fill: var(--ink-800); }
+#engineering-health .eh-stage .ar { stroke: var(--accent-deep); stroke-width: 2; }
+#engineering-health .eh-stage .ah { fill: var(--accent-deep); }
+@media (max-width: 1000px) { /* one stage under the other: the labels stay readable */
+  #engineering-health .eh-stages { grid-template-columns: 1fr; gap: 22px; padding: 10px 14px 18px; }
+  #engineering-health .eh-stage + .eh-stage::before { display: none; }
+  #engineering-health .eh-stage svg { max-width: 330px; }
+}
+@media (max-width: 380px) { #engineering-health .eh-stage text { font-size: 14.5px; } }
+@media (min-width: 560px) and (max-width: 1000px) { #engineering-health .eh-stage { display: grid; grid-template-columns: 190px minmax(0, 330px); gap: 20px; align-items: center; } #engineering-health .eh-stage__t { margin: 0 !important; } }
+/* severity */
+#engineering-health .eh-sev { display: grid; gap: 0 34px; margin-bottom: 4px; }
+#engineering-health .eh-sev p { margin: 0 0 12px; }
+#engineering-health .eh-sev__r p { border-top: 1px solid var(--hair); padding-top: 12px; }
+@media (min-width: 860px) {
+  #engineering-health .eh-sev { grid-template-columns: 13fr 4fr 10fr; }
+  #engineering-health .eh-sev__up { position: relative; margin: 2px 0 16px -20px; padding-left: 22px; display: grid; align-content: center; }
+  #engineering-health .eh-sev__up p { margin: 0; }
+  #engineering-health .eh-sev__up::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 0; border-left: 2px solid var(--tell); }
+  #engineering-health .eh-sev__up::after { content: ""; position: absolute; left: -1px; top: 0; border: 6px solid transparent; border-top: 0; border-bottom: 10px solid var(--tell); }
+}
+/* postmortem rules */
+#engineering-health .eh-rules { list-style: none; margin: 0 0 14px; padding: 0; border-bottom: 1px solid var(--hair); font-size: 15px; line-height: 1.5; }
+#engineering-health .eh-rules li { border-top: 1px solid var(--hair); padding: 9px 0; }
+/* what the simulation showed */
+#engineering-health .eh-sim { margin: 2px 0 16px; }
+#engineering-health .eh-sim__p { position: relative; height: 118px; margin-top: 4px; border-bottom: 2px solid var(--ink-800); }
+#engineering-health .eh-sim__p > * { position: absolute; inset: 0; }
+#engineering-health .eh-sim__p svg { width: 100%; height: 100%; overflow: visible; }
+#engineering-health .eh-sim__l { background: rgba(124,58,237,.12); }
+#engineering-health .eh-sim__w { background: repeating-linear-gradient(135deg, rgba(168,68,44,.75) 0 3px, rgba(168,68,44,.18) 3px 7px); }
+#engineering-health .eh-sim__p b { left: 65%; top: 12px; font-size: 13.5px; line-height: 1.3; color: var(--tell); }
+#engineering-health .eh-sim__x { position: relative; display: flex; justify-content: space-between; margin-top: 6px; }
+#engineering-health .eh-sim__x span:nth-child(2) { position: absolute; left: 48.6%; transform: translateX(-50%); }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#engineering-health-slow" data-target="Find what slows you down"><span class="ps-rail__label">Find what slows you down</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#engineering-health-rules" data-target="Agree the rule before the argument"><span class="ps-rail__label">Agree the rule before the argument</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#engineering-health-rewrite" data-target="Replace without stopping"><span class="ps-rail__label">Replace without stopping</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#engineering-health-incident" data-target="Run the incident, then learn"><span class="ps-rail__label">Run the incident, then learn</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#engineering-health-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#engineering-health-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="engineering-health">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#build">Build, run and connect</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Debt, bugs, outages and rewrites</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Engineers want time to repair poor code (debt), sales wants features, and last night the product was down. This page helps you decide what comes first, and what to do in an outage.</p></div>
+  <p class="fw-start"><b>Start here:</b> Ask your engineers which poor code they change most often. Repair that first; poor code that rarely changes can stay (second card).</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#engineering-health-slow"><b>Find what slows you down</b><span>slow releases, or poor code</span></a></li><li><a href="#engineering-health-rules"><b>Agree the rule before the argument</b><span>when releases stop, what gets fixed</span></a></li><li><a href="#engineering-health-rewrite"><b>Replace without stopping</b><span>a rewrite, done in pieces</span></a></li><li><a href="#engineering-health-incident"><b>Run the incident, then learn</b><span>what to do in an outage</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#engineering-health-slow">Is debt slowing our delivery?</a></li><li><a href="#engineering-health-budget">Features or stability first?</a></li><li><a href="#engineering-health-uptime">Is more uptime worth the cost?</a></li><li><a href="#engineering-health-bugs">Which bugs do we fix now?</a></li><li><a href="#engineering-health-rewrite">Must features stop for a rewrite?</a></li><li><a href="#engineering-health-severity">How bad is this outage?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="engineering-health-slow" data-screen-label="Find what slows you down"><div class="ps-inner">
+  <h2 class="ps-h2">Find what slows you down</h2>
+  <p class="fw-why">Before you ask for repair time, find where time goes: into slow releases, or poor code that slows every change.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="DORA five metrics">
+      <h3 class="fw-card__name">DORA five metrics</h3>
+      <p class="fw-src"><a href="https://dora.dev/guides/dora-metrics/" target="_blank" rel="noopener">DevOps Research and Assessment, Google</a>; since 2014, fifth metric 2024</p>
+      <p class="fw-plain">How fast (<b>throughput</b>, first three rows) and how safely (<b>instability</b>, last two) new code goes live.</p>
+      <p>Track each service against its own past. <b>Fix the largest bottleneck</b>; smaller changes help both.</p>
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack eh-dora" role="table">
+        <caption><a href="https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf" target="_blank" rel="noopener">DORA survey 2025</a>: 4,867 respondents in total, self-reported</caption>
+        <thead role="rowgroup"><tr role="row"><td role="cell" style="border-bottom:2px solid var(--ink-800)"></td><th scope="col" role="columnheader">Middle answer (our reading)</th><th scope="col" role="columnheader" style="width:38%">Best answer, % who gave it</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr class="eh-grp" data-viz aria-hidden="true"><td colspan="3">Throughput</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Change lead time, commit (saved code) to live</th><td role="cell" data-th="Middle answer (our reading)">1–7 days</td><td role="cell" data-th="Best answer, % who gave it">under 1 hour: <span class="n">9.4%</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:9.4%"></span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Deployment (release) frequency</th><td role="cell" data-th="Middle answer (our reading)">weekly to monthly</td><td role="cell" data-th="Best answer, % who gave it">several a day: <span class="n">16.2%</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:16.2%"></span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Failed-deployment recovery time</th><td role="cell" data-th="Middle answer (our reading)">1–24 hours</td><td role="cell" data-th="Best answer, % who gave it">under 1 hour: <span class="n">21.3%</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:21.3%"></span></span></td></tr>
+          <tr class="eh-grp" data-viz aria-hidden="true"><td colspan="3">Instability</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Change fail rate (undone or urgently repaired)</th><td role="cell" data-th="Middle answer (our reading)">8–16%</td><td role="cell" data-th="Best answer, % who gave it">up to 2%: <span class="n">8.5%</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:8.5%"></span></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Rework rate (unplanned bug-fix deployments)</th><td role="cell" data-th="Middle answer (our reading)">8–16%</td><td role="cell" data-th="Best answer, % who gave it">up to 2%: <span class="n">6.9%</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:6.9%"></span></span></td></tr>
+        </tbody></table></div>
+      <p class="fw-limit"><span>Easily gamed as a goal; shows delivery, not value (→ <a class="fw-ref" href="../../guide/heuristics/index.html">Anti-patterns guide</a>).</span></p>
+    </article>
+    <article class="fw-card" data-entry="Interest test for debt">
+      <h3 class="fw-card__name">Interest test for debt</h3>
+      <p class="fw-src">metaphor <a href="http://c2.com/doc/oopsla92.html" target="_blank" rel="noopener">Ward Cunningham, 1992</a>; test <a href="https://martinfowler.com/bliki/TechnicalDebt.html" target="_blank" rel="noopener">Martin Fowler, 2019</a></p>
+      <div class="fw-cols">
+        <div>
+          <p class="fw-plain">Poor code is like a debt: its interest is the extra effort per change.</p>
+          <p class="fw-plain">Example (<span class="fw-ours">ours</span>): a change takes 2 days in clean code, 5 in poor: 3 days of interest. Ten changes: 30 days.</p>
+          <p class="eh-say">Repair (pay down) poor code that changes often; leave poor but stable code.</p>
+          <p><span class="fw-ours">In our view</span>, start with poor code that next quarter’s roadmap touches and argue from <b>missed dates</b>, not ugly code.</p>
+        </div>
+        <figure class="eh-chg" data-viz role="img" aria-label="Schematic. Poor but stable code changes rarely, so little interest is paid: leave it. Poor code that changes often pays interest at every change: pay it down.">
+          <p class="eh-chg__h"><span>poor but stable code</span><b>leave</b></p>
+          <div class="eh-chg__r"><s></s><s></s><i></i><s></s><s></s><s></s><s></s><s></s><i></i><s></s><s></s><s></s></div>
+          <p class="eh-chg__h"><span>poor code that changes often</span><b class="is-pay">pay down</b></p>
+          <div class="eh-chg__r"><i></i><i></i><i></i><i></i><s></s><i></i><i></i><i></i><i></i><s></s><i></i><i></i></div>
+          <ul class="fw-key fw-key--row" role="list"><li style="--k:var(--ink-400)"><span>effort per change</span></li><li style="--k:repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.22) 3px 6px)"><span>interest, the extra effort</span></li></ul>
+          <figcaption>Schematic: one bar per change</figcaption>
+        </figure>
+      </div>
+      <div class="fw-cols eh-code">
+        <p>“Code Red” (<a href="https://arxiv.org/abs/2203.04374" target="_blank" rel="noopener">Tornhill &amp; Borg, 2022</a>; 39 codebases, 30,737 files): the <b>350 worst-rated files</b> had</p>
+        <ul class="fw-nums" role="list"><li><b>15×</b> the defects per file of healthy ones</li><li><b>124%</b> more development time per issue</li><li><b>9×</b> the maximum time</li></ul>
+      </div>
+      <p class="fw-limit"><span>Vendor score (CodeScene), correlation only.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="engineering-health-rules" data-screen-label="Agree the rule before the argument"><div class="ps-inner">
+  <h2 class="ps-h2">Agree the rule before the argument</h2>
+  <p class="fw-why">Features and repairs need the same people. Agree in advance when releases stop, which bugs get fixed and how much time repairs get.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="engineering-health-budget" data-entry="Error budget policy">
+      <h3 class="fw-card__name">Error budget policy</h3>
+      <p class="fw-src">Google Site Reliability Engineering (SRE); <a href="https://sre.google/workbook/error-budget-policy/" target="_blank" rel="noopener">example by Steven Thurgood, 2018</a></p>
+      <div class="fw-cols">
+        <div>
+          <p class="fw-plain">How much failure you accept before releases stop.</p>
+          <p class="fw-formula">budget = 1 − SLO (service level objective, your reliability target)</p>
+          <p>A 99.9% SLO allows <b>1,000 errors</b> per 1,000,000 requests.</p>
+          <dl class="ps-rows"><div><dt>Budget left</dt><dd><b>Ship.</b></dd></div><div><dt>Whole budget spent in the four weeks up to today</dt><dd><b>Halt all releases</b> except P0 (top priority) and security fixes until the SLO is met again.</dd></div><div><dt>One incident over 20% of that budget</dt><dd>Postmortem (written review) with a P0 action.</dd></div></dl>
+        </div>
+        <figure class="eh-burn" data-viz><div><span class="eh-lab">budget left</span>
+        <div class="eh-burn__p"><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Schematic: the budget falls over four weeks. While budget is left, ship. One incident takes over 20% of it. When it is spent, halt releases."><path d="M0 0L10 5L20 8L30 14L32 46L42 52L52 66L62 82L70 100L0 100Z" fill="rgba(124,58,237,.12)"/><path d="M0 0L10 5L20 8L30 14L32 46L42 52L52 66L62 82L70 100" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><b class="eh-burn__ship">ship</b><span class="eh-burn__inc"></span><span class="eh-burn__t">one incident over 20%</span><span class="eh-burn__halt"><b>halt</b></span></div></div>
+        <div class="eh-burn__x eh-lab">four weeks</div><figcaption>Schematic</figcaption></figure>
+      </div>
+      <p class="fw-limit"><span><span class="fw-ours">In our view</span>, without prior sign-off the freeze is only a request.</span></p>
+    </article>
+    <article class="fw-card" id="engineering-health-uptime" data-entry="Price of the next nine">
+      <h3 class="fw-card__name">Price of the next nine</h3>
+      <p class="fw-src"><a href="https://sre.google/sre-book/embracing-risk/" target="_blank" rel="noopener">Google SRE book, 2016</a></p>
+      <div class="eh-three">
+        <div>
+          <p class="eh-say">On $1M revenue, 99.9% → 99.99% uptime (one more nine) is worth <b>$900</b>; fund it only if it costs less.</p>
+          <p>Compare both <b>for the same period</b>, such as a year (<span class="fw-ours">ours</span>).</p>
+          <p class="fw-formula">value = revenue × availability gained</p>
+        </div>
+        <div>
+          <p><b>Hard dependencies</b> (services you cannot run without) <b>multiply</b> if they fail independently: a 99.99% service on two 99.99% dependencies gives 99.97% (<a href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html" target="_blank" rel="noopener">AWS</a>), so you never get above your weakest dependency: <b>look at that one before you pay for more uptime</b> <span class="fw-ours">(our view)</span>.</p>
+          <div class="eh-chain" data-viz aria-hidden="true"><span><b>99.99%</b>service</span><i>×</i><span><b>99.99%</b>dependency</span><i>×</i><span><b>99.99%</b>dependency</span><s></s><i>=</i><span><b>99.97%</b></span></div>
+        </div>
+        <div>
+          <p>99.9% allows 43.2 minutes down a month, 99.99% 4.32 (<a href="https://sre.google/sre-book/availability-table/" target="_blank" rel="noopener">SRE availability table</a>).</p>
+          <figure class="ps-bars" data-viz aria-hidden="true"><div class="ps-bars__row"><span>99.9%</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:100%"></span></span><span class="ps-bars__v">43.2 min</span></div><div class="ps-bars__row"><span>99.99%</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:10%"></span></span><span class="ps-bars__v">4.32 min</span></div></figure>
+        </div>
+      </div>
+      <p class="fw-limit"><span>Assumes equal requests; ignores lost customers and contract penalties.</span></p>
+    </article>
+    <article class="fw-card is-two" id="engineering-health-bugs" data-entry="Zero-bugs policy, or Shape Up triage">
+      <h3 class="fw-card__name">Zero-bugs policy, or Shape Up triage</h3>
+      <p class="fw-src"><a href="https://linear.app/now/zero-bugs-policy" target="_blank" rel="noopener">Linear, 2025</a>; <a href="https://basecamp.com/shapeup/2.2-chapter-08" target="_blank" rel="noopener">Ryan Singer, Basecamp, 2019</a></p>
+      <p class="fw-plain">Two companies’ ways to sort bugs by urgency (triage).</p>
+      <div class="fw-cols eh-two">
+        <div><p><b class="eh-who">Linear</b> first cleared about 175 open bugs, other projects paused; now it <b>fixes or rejects every new one</b>: 48 hours for high priority, 7 days for the rest, no backlog (waiting list).</p>
+          <figure class="ps-bars" data-viz aria-hidden="true"><div class="ps-bars__row"><span>high priority</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:28.57%"></span></span><span class="ps-bars__v">48 hours</span></div><div class="ps-bars__row"><span>the rest</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:100%"></span></span><span class="ps-bars__v">7 days</span></div></figure></div>
+        <div><p><b class="eh-who">Shape Up</b> lets <b>only a crisis interrupt</b>; other bugs wait for the break between cycles (fixed work periods) or the yearly bug cycle, or compete for the next cycle.</p>
+          <figure data-viz aria-hidden="true"><div class="eh-cyc"><i class="is-cr"></i><i></i><i></i><i class="is-no"></i><i></i><span>cycle</span><span>break</span><span>next cycle</span><span class="is-gap">…</span><span>yearly bug cycle</span></div><ul class="fw-key fw-key--row" role="list"><li class="is-cr"><span>a crisis</span></li><li><span>other bugs</span></li></ul><figcaption>Schematic</figcaption></figure></div>
+      </div>
+      <p><span class="fw-ours">In our view</span>, <b>argue from user pain</b>, not “early fixes are cheaper”: in 171 projects (2006–2014, <a href="https://arxiv.org/abs/1609.04886" target="_blank" rel="noopener">Menzies et al.</a>), later fixes did not take consistently more effort (pre-delivery bugs, one development process).</p>
+      <p class="fw-limit"><span>Two single-company practices, no outcome data.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Headroom">
+      <h3 class="fw-card__name">Headroom</h3>
+      <p class="fw-src">eBay practice; <a href="https://www.svpg.com/engineering-wants-to-rewrite/" target="_blank" rel="noopener">Marty Cagan, SVPG, 2007</a></p>
+      <p class="fw-plain">Give engineering <b>20% of capacity</b> for upkeep <b>before you plan features</b>, 30% or more in bad shape (<span class="fw-ours">our sign</span>: poor code slows most changes).</p>
+      <p class="fw-plain">Example (<span class="fw-ours">ours</span>): in a two-week sprint, 5 people have 50 working days; 10 go to upkeep.</p>
+      <figure class="eh-cap" data-viz aria-hidden="true"><div class="eh-cap__r"><span class="eh-sq"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>20%</span></div><div class="eh-cap__r"><span class="eh-sq"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="m"></i><i class="m"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>30%</span></div><figcaption>One square is 5% of capacity.</figcaption></figure>
+      <p>John DeWyze (<a href="https://shopify.engineering/technical-debt-25-percent-rule" target="_blank" rel="noopener">Shopify, 2023</a>) proposes <b>25%</b>:</p>
+      <figure class="eh-cap" data-viz aria-hidden="true"><div class="eh-cap__r"><span class="eh-sq"><i class="k1"></i><i class="k1"></i><i class="k2"></i><i class="k2"></i><i class="k3"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>25%</span></div></figure>
+      <ul class="fw-key" role="list"><li><span>10% in code being changed</span></li><li class="is-2"><span>10% repairs on the team’s list</span></li><li class="is-3"><span>5% only to plan large debt, then pitched to leaders (→ <a class="fw-ref" href="../../guide/prioritization/index.html">Prioritization guide</a>).</span></li></ul>
+      <p class="fw-limit"><span>Rules of thumb.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="engineering-health-rewrite" data-screen-label="Replace without stopping"><div class="ps-inner">
+  <h2 class="ps-h2">Replace without stopping</h2>
+  <p class="fw-why">A rewrite builds an old system again in new code. Do it in pieces, so that the product keeps running.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="Strangler Fig with expand-migrate-contract">
+      <h3 class="fw-card__name">Strangler Fig with expand-migrate-contract</h3>
+      <p class="fw-src"><a href="https://martinfowler.com/bliki/OriginalStranglerFigApplication.html" target="_blank" rel="noopener">Martin Fowler, 2004</a>; <a href="https://martinfowler.com/bliki/ParallelChange.html" target="_blank" rel="noopener">Joshua Kerievsky, 2006</a></p>
+      <p class="fw-plain">Like a fig that overgrows a tree, new code replaces the old, <b>one slice at a time</b>.</p>
+      <p>Expand (support old and new), migrate users, contract (shrink: delete the old).</p>
+      <p class="fw-plain">Example (<span class="fw-ours">ours</span>): build a new checkout beside the old, move customers, delete the old.</p>
+      <figure class="eh-fig" data-viz>
+        <div aria-hidden="true"><div class="eh-fig__l eh-lab"><span>new</span><span>one slice</span><span>old</span></div><div class="eh-fig__s"><i></i><i></i><i class="is-now"></i><i class="is-old"></i><i class="is-old"></i><i class="is-old"></i><i class="is-old"></i><i class="is-old"></i></div><div class="eh-fig__z"></div></div>
+        <div class="eh-stages">
+        <div class="eh-stage"><p class="eh-stage__t">Expand</p><svg viewBox="0 0 240 74" role="img" aria-label="Expand: the old and the new slice both run, all users are on the old one."><defs><pattern id="eh-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="7" fill="#6b6456" fill-opacity=".6"/></pattern></defs>
+          <rect class="old" x="1" y="27" width="104" height="44" rx="4"/><text class="to" x="53" y="53.5">old</text><rect class="new" x="135" y="27" width="104" height="44" rx="4"/><text class="tn" x="187" y="53.5">new</text>
+          <g class="u"><circle cx="13" cy="8" r="3.7"/><path d="M7 20a6 6.6 0 0 1 12 0z"/><circle cx="29" cy="8" r="3.7"/><path d="M23 20a6 6.6 0 0 1 12 0z"/><circle cx="45" cy="8" r="3.7"/><path d="M39 20a6 6.6 0 0 1 12 0z"/><circle cx="61" cy="8" r="3.7"/><path d="M55 20a6 6.6 0 0 1 12 0z"/><circle cx="77" cy="8" r="3.7"/><path d="M71 20a6 6.6 0 0 1 12 0z"/><circle cx="93" cy="8" r="3.7"/><path d="M87 20a6 6.6 0 0 1 12 0z"/></g></svg></div>
+        <div class="eh-stage"><p class="eh-stage__t">Migrate users</p><svg viewBox="0 0 240 74" role="img" aria-label="Migrate users: users move from the old slice to the new one.">
+          <rect class="old" x="1" y="27" width="104" height="44" rx="4"/><text class="to" x="53" y="53.5">old</text><rect class="new" x="135" y="27" width="104" height="44" rx="4"/><text class="tn" x="187" y="53.5">new</text>
+          <g class="u"><circle cx="13" cy="8" r="3.7"/><path d="M7 20a6 6.6 0 0 1 12 0z"/><circle cx="29" cy="8" r="3.7"/><path d="M23 20a6 6.6 0 0 1 12 0z"/><circle cx="45" cy="8" r="3.7"/><path d="M39 20a6 6.6 0 0 1 12 0z"/><circle cx="195" cy="8" r="3.7"/><path d="M189 20a6 6.6 0 0 1 12 0z"/><circle cx="211" cy="8" r="3.7"/><path d="M205 20a6 6.6 0 0 1 12 0z"/><circle cx="227" cy="8" r="3.7"/><path d="M221 20a6 6.6 0 0 1 12 0z"/></g><path class="ar" d="M66 14H168"/><path class="ah" d="M176 14l-10-5v10z"/></svg></div>
+        <div class="eh-stage"><p class="eh-stage__t">Contract</p><svg viewBox="0 0 240 74" role="img" aria-label="Contract: the old slice is deleted, all users are on the new one.">
+          <rect class="gone" x="1" y="27" width="104" height="44" rx="4"/><text class="tg" x="53" y="53.5">old</text><rect class="new" x="135" y="27" width="104" height="44" rx="4"/><text class="tn" x="187" y="53.5">new</text>
+          <g class="u"><circle cx="147" cy="8" r="3.7"/><path d="M141 20a6 6.6 0 0 1 12 0z"/><circle cx="163" cy="8" r="3.7"/><path d="M157 20a6 6.6 0 0 1 12 0z"/><circle cx="179" cy="8" r="3.7"/><path d="M173 20a6 6.6 0 0 1 12 0z"/><circle cx="195" cy="8" r="3.7"/><path d="M189 20a6 6.6 0 0 1 12 0z"/><circle cx="211" cy="8" r="3.7"/><path d="M205 20a6 6.6 0 0 1 12 0z"/><circle cx="227" cy="8" r="3.7"/><path d="M221 20a6 6.6 0 0 1 12 0z"/></g></svg></div>
+        </div>
+        <figcaption>Schematic</figcaption></figure>
+      <div class="fw-cols">
+        <p><b>Refuse “same as the old system” as a spec</b> (what to build); it rebuilds unused features (<a href="https://martinfowler.com/articles/patterns-legacy-displacement/feature-parity.html" target="_blank" rel="noopener">Cartwright, Horn &amp; Lewis, 2021</a>; rare exceptions, for single parts: screens that experts use at high speed by keyboard, fixed calculations).</p>
+        <p>Rewrite estimates are often <b>wildly optimistic</b> (<a href="https://www.svpg.com/engineering-wants-to-rewrite/" target="_blank" rel="noopener">Cagan</a>).</p>
+      </div>
+      <p class="fw-limit"><span>Essays, no outcome data. Without the contract step you may end worse off; <b>put deletion in scope</b>.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="engineering-health-incident" data-screen-label="Run the incident, then learn"><div class="ps-inner">
+  <h2 class="ps-h2">Run the incident, then learn</h2>
+  <p class="fw-why">An incident is an outage or similar sudden problem. Judge how bad it is, tell customers, then change what caused it.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="engineering-health-severity" data-entry="Severity ladder and triggers">
+      <h3 class="fw-card__name">Severity ladder and triggers</h3>
+      <p class="fw-src"><a href="https://docs.pagerduty.com/ops-guides/incident-response-guide/severity-levels" target="_blank" rel="noopener">PagerDuty docs</a>; <a href="https://sre.google/sre-book/managing-incidents/" target="_blank" rel="noopener">Google SRE, 2016</a></p>
+      <p class="fw-plain">SEV is severity (how bad); 1 is worst.</p>
+      <div class="eh-sev">
+        <ol class="fw-ladder" role="list">
+          <li style="--c:var(--tell);--w:14px"><b>SEV-1</b><span>a critical failure for a large number of customers, a severe one long enough to break your contract (SLA), or exposed customer data: tell the public and executives (→ <a class="fw-ref" href="../legal-duties-triage/index.html">Which legal duties apply</a>)</span></li>
+          <li style="--c:var(--tell);--w:10px"><b>SEV-2</b><span>many customers blocked</span></li>
+          <li style="--c:var(--disc-calibration);--w:7px"><b>SEV-3</b><span>minor customer impact</span></li>
+          <li style="--w:5px"><b>SEV-4</b><span>no effect on use</span></li>
+          <li style="--w:3px"><b>SEV-5</b><span>cosmetic</span></li>
+        </ol>
+        <div class="eh-sev__up"><p><b>Unsure: take the more severe.</b></p></div>
+        <div class="eh-sev__r">
+          <p><b>Declare an incident</b> if it needs a second team, customers see it, or an hour’s analysis fails.</p>
+          <p><b>Tell customers</b> the effect and a workaround, never a fix time (<a href="https://docs.pagerduty.com/ops-guides/incident-response-guide/customer-liaison" target="_blank" rel="noopener">PagerDuty, customer liaison</a>).</p>
+        </div>
+      </div>
+      <p class="fw-plain">Example (<span class="fw-ours">ours</span>): most customers cannot upload files: SEV-2. A few cannot: SEV-3. One report is slow: SEV-4. A wrong icon: SEV-5.</p>
+      <p class="fw-limit"><span><b>Before an incident, set each level’s limit</b> (% of customers affected); the source gives no number.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Blameless postmortem">
+      <h3 class="fw-card__name">Blameless postmortem</h3>
+      <p class="fw-src"><a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener">Google SRE, 2016</a>, <a href="https://sre.google/workbook/postmortem-culture/" target="_blank" rel="noopener">2018</a></p>
+      <p class="fw-plain">A written review after an incident.</p>
+      <ul class="eh-rules" role="list"><li><b>Set triggers in advance</b>, such as any data loss or a rollback (release undone).</li><li><b>Name causes, not people.</b></li><li>Each action gets <b>one owner</b>, a ticket and its own priority.</li></ul>
+      <p>In thousands of <a href="https://sre.google/workbook/postmortem-analysis/" target="_blank" rel="noopener">Google postmortems (2010–2017)</a>, code releases triggered 37% of outages, configuration (settings) pushes 31%; <span class="fw-ours">in our view</span>, <b>review configuration like code</b>.</p>
+      <figure class="fw-fig" data-viz aria-hidden="true"><div class="fw-split"><span style="--v:37%">37%</span><span class="is-2" style="--v:31%">31%</span><span class="is-rest" style="--v:32%"></span></div><ul class="fw-key fw-key--row" role="list"><li><span>code releases</span></li><li class="is-2"><span>configuration pushes</span></li><li class="is-rest"><span>other triggers</span></li></ul></figure>
+      <p class="fw-limit"><span>One company’s mix.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="MTTR is too noisy for a goal">
+      <h3 class="fw-card__name">MTTR is too noisy for a goal</h3>
+      <p class="fw-src"><a href="https://sre.google/static/pdf/IncidentMeticsInSre.pdf" target="_blank" rel="noopener">Štěpán Davidovič, Google SRE, 2021</a></p>
+      <p class="fw-plain">MTTR, mean time to recover, moves a lot by chance.</p>
+      <p>With incident duration cut 10% in simulation, it <b>looked worse in 20–40% of runs</b> (three companies, 103–609 incidents each, 2019). Medians (middle values) did not help.</p>
+      <figure class="eh-sim" data-viz><span class="eh-lab">mean time to recover, all runs</span>
+        <div class="eh-sim__p"><div class="eh-sim__l" style="clip-path:polygon(0% 100%,0% 98.5%,2.5% 97.6%,5% 96.2%,7.5% 94.2%,10% 91.4%,12.5% 87.6%,15% 82.6%,17.5% 76.4%,20% 69%,22.5% 60.5%,25% 51.2%,27.5% 41.4%,30% 31.9%,32.5% 23.2%,35% 16%,37.5% 10.8%,40% 8.3%,42.5% 8.5%,45% 11.4%,47.5% 16.8%,48.6% 19.9%,48.6% 100%)"></div><div class="eh-sim__w" style="clip-path:polygon(48.6% 100%,48.6% 19.9%,50% 24.3%,52.5% 33.2%,55% 42.8%,57.5% 52.5%,60% 61.7%,62.5% 70.1%,65% 77.4%,67.5% 83.4%,70% 88.1%,72.5% 91.8%,75% 94.5%,77.5% 96.4%,80% 97.8%,82.5% 98.6%,85% 99.2%,87.5% 99.5%,90% 99.7%,92.5% 99.9%,95% 99.9%,97.5% 100%,100% 100%,100% 100%)"></div><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Schematic: spread of the simulated runs after a real cut of 10%. Most runs show a shorter mean time to recover, but 20–40% of runs show a longer one."><polyline points="0,98.5 2.5,97.6 5,96.2 7.5,94.2 10,91.4 12.5,87.6 15,82.6 17.5,76.4 20,69 22.5,60.5 25,51.2 27.5,41.4 30,31.9 32.5,23.2 35,16 37.5,10.8 40,8.3 42.5,8.5 45,11.4 47.5,16.8 48.6,19.9 50,24.3 52.5,33.2 55,42.8 57.5,52.5 60,61.7 62.5,70.1 65,77.4 67.5,83.4 70,88.1 72.5,91.8 75,94.5 77.5,96.4 80,97.8 82.5,98.6 85,99.2 87.5,99.5 90,99.7 92.5,99.9 95,99.9 97.5,100 100,100" fill="none" stroke="#56503f" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M48.6 0V100" stroke="#1a1712" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/></svg><b>looked worse:<br>20–40% of runs</b></div>
+        <div class="eh-sim__x eh-lab"><span>shorter</span><span>no change</span><span>longer</span></div><figcaption>Schematic</figcaption></figure>
+      <p><b>Measure the step you changed</b>, such as detection. DORA recovery time shares this weakness (<span class="fw-ours">in our view</span>).</p>
+      <p class="fw-limit"><span>Exceptions: very many similar incidents, dramatic cuts.</span></p>
+    </article>
+    <article class="fw-card fw-card--note" data-entry="Did the debt work pay?">
+      <h3 class="fw-card__name">Did the debt work pay?</h3>
+      <p><span class="fw-ours">In our view</span>: compare development time per issue, <b>a quarter before and after</b>, in <b>fixed</b> and <b>untouched</b> poor code (→ <a class="fw-ref" href="../no-ab-proof/index.html">Prove a change without A/B tests</a>).</p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="engineering-health-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Count the reasons why users have a bad day</p><p>At Stripe, software writes a record (log line) when a user probably met a problem, such as an error page or late payout. Chart the reasons, then choose which to remove. Use it when unsure what to measure.</p><blockquote>“make a user having a bad day chart, emit a log line and count it as a bar chart”</blockquote><figcaption><b>Jeff Weinstein, product lead at Stripe</b> <a href="https://www.youtube.com/watch?v=qbZQjprTnrU" target="_blank" rel="noopener">Lenny's Podcast, July 2024</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Stop new features when customer measures are in the red</p><p>Ramp tracked support load, satisfaction scores and tickets from confused customers for each team. Past the limit, a team had to fix these before it shipped new features. He gives no limit values and no measured result.</p><blockquote>“the moment that these things are under the red, you can't ship new features”</blockquote><figcaption><b>Geoff Charles, then VP of Product at Ramp</b> <a href="https://www.youtube.com/watch?v=aNJDZ_RzTVk" target="_blank" rel="noopener">Lenny's Podcast, August 2023</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">A rewrite in pieces has a cost too: temporary code</p><p>This page advises rewriting in pieces. Sumner moved his tool to a new language in one go, using his employer's AI. He changed little behavior and had tests independent of the old code: 19 known faults, since fixed.</p><blockquote>“An incremental rewrite adds temporary code that you hope gets deleted eventually, and would be painful in the short-medium term.”</blockquote><figcaption><b>Jarred Sumner, creator of Bun; works at Anthropic</b> <a href="https://bun.com/blog/bun-in-rust" target="_blank" rel="noopener">Bun blog, July 2026</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="engineering-health-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../exec-updates/index.html"><span>Leaders ask about the outage:</span><b><span aria-hidden="true">→ </span>Executive updates and bad news.</b></a></li><li><a href="../plan-and-release/index.html"><span>Repairs need dates:</span><b><span aria-hidden="true">→ </span>Slices, dates, go/no-go, releases.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Build, run and connect”</p>
+    <ul class="fw-chips" role="list"><li><a href="../api-internal-data-products/index.html">APIs, internal tools, data products</a></li><li><a href="../ai-design-and-own-use/index.html">AI feature design and own use</a></li><li><a href="../supplier-shock/index.html">Supplier shocks and lock-in</a></li><li><a href="../buy-partner-merge/index.html">Buy, partner, acquire, merge products</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: delivery</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/delivery.md">pro/delivery.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"debt": ["Technical debt", "Quick or untidy code from the past. It saved time then, but it makes later changes slower."], "DORA": ["DevOps Research and Assessment", "A research team at Google. It asks software teams how fast and how safely they release, and publishes the answers."], "each service": ["One part of the product that runs by itself", "Example: the login is one service, the payment is another."], "bottleneck": ["The slowest step", "It holds up all other steps. Example: every release waits two days for the one person who tests."], "Change lead time": ["The time from saved code to customers", "Example: a developer saves a change on Monday and customers have it on Wednesday: two days."], "Failed-deployment recovery time": ["The time to repair a bad release", "Example: a release breaks the login at 2:00 and it works again at 3:00: one hour."], "Change fail rate": ["The share of bad releases", "Example: you had to undo or quickly repair 2 of 20 releases: 10%."], "Rework rate": ["The share of releases that only repair", "Example: 3 of 20 releases were unplanned and only fixed bugs: 15%."], "gamed": ["Made to look good", "Example: a team splits one release into five, so the number rises but customers get nothing more."], "correlation": ["Two things appear together", "This does not prove that one causes the other. Example: ice cream sales and sunburn rise together."], "Error budget": ["The failures you accept in advance", "Example: 1,000 failed requests in four weeks. One outage with 300 of them uses 30% of the budget."], "SRE": ["Site Reliability Engineering", "The work of keeping a website or app running. Google gave it this name; many companies use it now."], "SLO": ["Service level objective", "The target for how often the product must work. Example: 99.9% of page views load without an error."], "requests": ["Questions from an app to the server", "Example: each time a customer opens a page, the app sends one or more requests."], "uptime": ["The share of time that the product works", "Example: at 99% uptime, a product is down about 7 hours a month."], "availability gained": ["New uptime minus old uptime", "Here: 99.99% − 99.9% = 0.09%, and 0.09% of $1M is $900."], "Shape Up": ["The way of working at Basecamp", "Teams build for six weeks (one cycle), then have two weeks without planned work, then start the next cycle."], "yearly bug cycle": ["One work period only for bugs", "Once a year the whole team repairs bugs for one full cycle and builds nothing new."], "compete for the next cycle": ["Ask for a place in the next work period", "Leaders choose the work before each cycle. A big bug is one candidate beside the new features."], "Headroom": ["Time kept free for repairs", "You take this time out of the plan first, like savings on payday, and plan features with the rest."], "capacity": ["The working days of the team", "Count people × working days in the period that you plan, minus vacation."], "sprint": ["A short, fixed work period", "Many software teams plan their work for two weeks at a time and call this a sprint."], "upkeep": ["Work that keeps the product healthy", "Repairs, updates and tidier code. Customers do not see it, like an oil change for a car."], "Strangler Fig": ["A way to replace old software bit by bit", "The name comes from a plant that grows around a tree until it has taken the tree’s place."], "expand-migrate-contract": ["Add the new, move users, remove the old", "“Contract” means “become smaller” here, not a legal paper."], "workaround": ["Another way to the same goal", "Example: the app is down, so customers can order by phone."], "MTTR": ["Mean time to recover", "Add the length of all outages and divide by their number. Example: 10, 20 and 60 minutes give 30."], "detection": ["Noticing the outage", "The time from the start of the problem until somebody on your team knows about it."], "maximum time": ["The time of the slowest issue (task) in a file", "In the worst-rated files, the slowest issue took on average nine times as long as in healthy files."], "A/B tests": ["Tests with two groups made by chance", "One group of customers gets the change, the other does not; then you compare the two."], "until the SLO is met again": ["When releases may start again", "Look back four weeks from today. When the failures in that time fit the budget again, you may release."], "SLA": ["Service level agreement", "The promise in the customer’s contract, such as 99.9% uptime a month, and what you pay if you miss it."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>
