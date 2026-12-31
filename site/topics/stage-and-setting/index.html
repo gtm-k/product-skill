@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero to one, turnaround, public sector — product-skill</title>
+<meta name="description" content="You take over a product with few customers, no growth, or no aim to earn money. This page helps you name the situation, choose work that fits, and check the result.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zero to one, turnaround, public sector — product-skill">
+<meta property="og:description" content="You take over a product with few customers, no growth, or no aim to earn money. This page helps you name the situation, choose work that fits, and check the result.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+/* svg text and lines, shared by every chart here */
+#stage-and-setting svg { width: 100%; height: auto; }
+#stage-and-setting svg text { font-family: var(--sans); font-size: 14px; fill: var(--ink-400); }
+#stage-and-setting svg .s { fill: var(--ink-800); font-weight: 600; }
+#stage-and-setting svg .p { fill: var(--accent-deep); font-weight: 600; }
+#stage-and-setting svg .n { fill: var(--tell); font-weight: 600; }
+#stage-and-setting svg .big { font-family: var(--serif); font-size: 27px; font-weight: 500; fill: var(--ink-800); }
+#stage-and-setting .ax { stroke: var(--ink-400); stroke-width: 1; }
+#stage-and-setting .cost { stroke: var(--ink-800); stroke-width: 2; }
+#stage-and-setting .drop { stroke: var(--ink-400); stroke-width: 1.2; stroke-dasharray: 3 4; }
+#stage-and-setting .rev { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#stage-and-setting .rev.is-lost { stroke-width: 2; stroke-dasharray: 2 6; }
+#stage-and-setting .rev.is-3n { stroke: var(--ink-800); stroke-width: 2.5; }
+#stage-and-setting .cash { fill: rgba(124,58,237,.14); }
+#stage-and-setting .cash.is-out { fill: url(#stage-and-setting-hatch); }
+#stage-and-setting .ht { stroke: rgba(168,68,44,.42); stroke-width: 3; }
+#stage-and-setting .stop { stroke: var(--tell); stroke-width: 2.5; }
+#stage-and-setting .tag { fill: var(--cream-card); }
+#stage-and-setting .dot { fill: var(--accent-deep); stroke: var(--cream-card); stroke-width: 2; }
+#stage-and-setting .ss-r3 svg { max-width: 360px; }
+#stage-and-setting .fill { fill: rgba(124,58,237,.08); }
+#stage-and-setting .old { fill: none; stroke: var(--ink-400); stroke-width: 1.5; }
+#stage-and-setting .old.is-b { stroke-dasharray: 5 4; }
+#stage-and-setting .ss-cap { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin: 8px 0 0; }
+/* STARS: first letters spell the name */
+#stage-and-setting .ss-stars { list-style: none; margin: 0 0 16px; padding: 0; border-top: 1px solid var(--hair); }
+#stage-and-setting .ss-stars li { border-bottom: 1px solid var(--hair); padding: 3px 0 4px; font-size: 15px; line-height: 1.5; }
+#stage-and-setting .ss-stars li::first-letter { font-family: var(--serif); font-size: 23px; font-weight: 500; color: var(--accent-deep); }
+#stage-and-setting .ss-one { grid-template-columns: 1fr; gap: 10px; }
+/* default alive or dead */
+#stage-and-setting .ss-ad { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; margin: 6px 0 18px; }
+#stage-and-setting .ss-ad > div { min-width: 0; }
+#stage-and-setting .ss-ad p.ss-ad__t { font-family: var(--serif); font-size: 19px; line-height: 1.2; color: var(--ink-800); margin: 0 0 4px; border-top: 2px solid var(--accent-deep); padding-top: 9px; }
+#stage-and-setting .ss-ad p.ss-ad__t.is-dead { border-top: 2px dashed var(--tell); }
+#stage-and-setting .ss-ad figcaption { grid-column: 1 / -1; font-size: 13px; color: var(--ink-400); }
+#stage-and-setting .fw-formula + .fw-formula { margin-top: -6px; }
+#stage-and-setting p.ss-ln { margin: -4px 0 14px; }
+/* Superhuman: each score on its own track, with the mark at 40% */
+#stage-and-setting .ps-flow.ss-steps { margin-bottom: 26px; }
+@media (min-width: 860px) { #stage-and-setting .ss-sh { grid-template-columns: 7fr 5fr; gap: 14px 44px; } }
+@media (min-width: 681px) { #stage-and-setting .ps-flow.ss-sci { grid-template-columns: 5fr 4fr 4fr 5fr; } }
+#stage-and-setting .ss-score { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+#stage-and-setting .ss-score li { font-size: 14px; line-height: 1.45; }
+#stage-and-setting .ss-score span.k { display: block; font-size: 14px; color: var(--ink-400); margin-bottom: 5px; }
+#stage-and-setting .ss-score b.v { display: block; font-family: var(--serif); font-weight: 500; font-size: 36px; line-height: 1.1; letter-spacing: -.01em; }
+#stage-and-setting .ss-tr { position: relative; display: block; height: 12px; border-radius: 4px; background: var(--sh-track); margin: 24px 0 10px; }
+#stage-and-setting .ss-tr i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); background: var(--accent); border-radius: 0 4px 4px 0; }
+#stage-and-setting .ss-tr em { position: absolute; left: 40%; top: -5px; bottom: -5px; border-left: 2px solid var(--ink-800); }
+#stage-and-setting .ss-tr em small { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); font-style: normal; font-size: 12.5px; line-height: 1.3; color: var(--ink-600); white-space: nowrap; }
+#stage-and-setting .ss-ci { position: relative; height: 34px; border-radius: 4px; background: var(--sh-track); margin-top: 26px; }
+#stage-and-setting .ss-ci i { position: absolute; left: 26%; width: 29%; top: 0; bottom: 0; border-radius: 3px; background: repeating-linear-gradient(135deg, rgba(168,68,44,.42) 0 3px, rgba(168,68,44,.16) 3px 8px); border: solid var(--tell); border-width: 0 2px; }
+#stage-and-setting .ss-ci em { position: absolute; left: calc(40% - 7px); top: 10px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink-800); border: 2px solid var(--cream-card); }
+#stage-and-setting .ss-ci small { position: absolute; left: 40%; bottom: calc(100% + 3px); transform: translateX(-50%); font-size: 13px; font-weight: 600; color: var(--ink-800); white-space: nowrap; }
+#stage-and-setting .ss-ci b { position: absolute; left: calc(55% + 10px); top: 7px; font-size: 14px; line-height: 20px; white-space: nowrap; }
+#stage-and-setting .ss-x { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-400); margin-top: 4px; }
+/* the two-way ladder */
+#stage-and-setting .ss-lad { margin: 4px 0 22px; }
+#stage-and-setting .ss-lad .st { fill: rgba(124,58,237,.07); }
+#stage-and-setting .ss-lad .s2 { fill: rgba(124,58,237,.11); }
+#stage-and-setting .ss-lad .s3 { fill: rgba(124,58,237,.17); }
+#stage-and-setting .ss-lad .s4 { fill: rgba(124,58,237,.23); }
+#stage-and-setting .ss-lad .tr, #stage-and-setting .ss-lad .ri { stroke: var(--accent-deep); stroke-width: 2.5; stroke-linecap: square; }
+#stage-and-setting .ss-lad .nm { font-family: var(--serif); font-size: 21px; font-weight: 500; fill: var(--ink-800); }
+#stage-and-setting .ss-lad .wk { fill: var(--accent-deep); font-weight: 600; font-size: 15.5px; }
+#stage-and-setting .ss-lad .q { font-size: 13px; fill: var(--ink-400); font-weight: 400; }
+#stage-and-setting .ss-lad .up, #stage-and-setting .ss-lad .dn, #stage-and-setting .ss-lad .dh { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke: var(--accent-deep); }
+#stage-and-setting .ss-lad .dn, #stage-and-setting .ss-lad .dh { stroke: var(--tell); }
+#stage-and-setting .ss-lad .dn { stroke-dasharray: 4 5; }
+#stage-and-setting .ss-lad .ss-s { display: none; max-width: 380px; margin: 0 auto; }
+#stage-and-setting .ss-lad figcaption { margin-top: 8px; }
+/* short forms of the table, said in plain words above it */
+#stage-and-setting .ss-def { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 10px 24px; font-size: 14px; line-height: 1.45; }
+#stage-and-setting .ss-def li { border-top: 1px solid var(--hair); padding-top: 8px; }
+#stage-and-setting .ss-def b { display: block; color: var(--ink-800); }
+@media (min-width: 600px) { #stage-and-setting .ss-def { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) { #stage-and-setting .ss-def { grid-template-columns: repeat(4, 1fr); } }
+#stage-and-setting .ss-lv td, #stage-and-setting .ss-lv tbody th { padding-top: 12px; padding-bottom: 12px; }
+#stage-and-setting .ss-lv tbody th { white-space: nowrap; }
+#stage-and-setting .ss-lv .w, #stage-and-setting .ss-lv thead th:last-child { padding-left: 16px; }
+#stage-and-setting .ss-lv td.w { background: rgba(124,58,237,.08); font-weight: 600; color: var(--ink-800); }
+#stage-and-setting .ss-burn { position: relative; display: block; height: 8px; width: 100px; border-radius: 3px; background: var(--sh-track); margin-top: 6px; }
+#stage-and-setting .ss-burn i { position: absolute; top: 0; bottom: 0; left: var(--l); width: var(--v); background: var(--accent); border-radius: 3px; }
+/* difference from controls, one scale from -5 to +10 points */
+#stage-and-setting .ss-diff { margin: 2px 0 16px; position: relative; }
+#stage-and-setting .ss-diff__r { display: grid; grid-template-columns: 166px 1fr 48px; gap: 12px; align-items: center; min-height: 38px; font-size: 14px; line-height: 1.3; color: var(--ink-600); }
+#stage-and-setting .ss-diff__p { position: relative; height: 38px; }
+#stage-and-setting .ss-diff__p::before { content: ""; position: absolute; left: 33.33%; top: 0; bottom: 0; border-left: 2px solid var(--ink-800); }
+#stage-and-setting .ss-diff__p i { position: absolute; top: 11px; height: 16px; left: var(--l); width: var(--v); background: var(--accent); border-radius: 0 4px 4px 0; }
+#stage-and-setting .ss-diff__p i.is-less { border-radius: 4px 0 0 4px; background: repeating-linear-gradient(135deg, var(--ink-400) 0 3px, rgba(107,100,86,.35) 3px 6px); }
+#stage-and-setting .ss-diff__v { font-family: var(--mono); font-size: 14px; color: var(--ink-800); text-align: right; white-space: nowrap; }
+#stage-and-setting .ss-diff__v span { margin-right: -.1em; }
+#stage-and-setting .ss-diff__h { min-height: 0; }
+#stage-and-setting .ss-diff__h .ss-diff__p { height: 20px; }
+#stage-and-setting .ss-diff__h .ss-diff__p::before { content: none; }
+#stage-and-setting .ss-diff__h .ss-diff__p span { position: absolute; left: 33.33%; transform: translateX(-50%); font-size: 13px; color: var(--ink-400); }
+#stage-and-setting .ss-diff figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin-top: 6px; }
+@media (min-width: 1040px) { #stage-and-setting .ss-diff__r:not(.ss-diff__h) .ss-diff__p { height: 52px; } #stage-and-setting .ss-diff__p i { top: 16px; height: 20px; } }
+/* first two copies */
+#stage-and-setting .ss-ask { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 5px; }
+#stage-and-setting .ss-ask li { border-left: 3px solid var(--accent); padding: 2px 0 2px 11px; }
+#stage-and-setting .ss-copy .ps-bars__row { grid-template-columns: 84px 1fr auto; }
+#stage-and-setting .ss-copy { gap: 12px; }
+#stage-and-setting .ss-copy .ps-bars__track { display: flex; background: none; border-radius: 0; height: 24px; }
+#stage-and-setting .ss-copy .ps-bars__track i { display: block; width: 90.9%; background: #cbbdeb; border-right: 2px solid var(--ink-800); }
+#stage-and-setting .ss-copy .ps-bars__track i + i { width: 2.73%; background: var(--accent-deep); border: 0; }
+#stage-and-setting .ss-copy .ps-bars__v { min-width: 10ch; }
+/* what recovery rose and fell with */
+#stage-and-setting .ss-rec { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 14px; margin: 0; text-align: center; font-size: 14px; line-height: 1.3; color: var(--ink-800); }
+#stage-and-setting .ss-rec span { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; }
+#stage-and-setting .ss-rec span::after { content: ""; width: 34px; height: 34px; background: var(--fix); clip-path: polygon(50% 0, 100% 48%, 68% 48%, 68% 100%, 32% 100%, 32% 48%, 0 48%); }
+#stage-and-setting .ss-rec span { grid-column: span 2; }
+#stage-and-setting .ss-rec span.dn { grid-column: span 3; }
+#stage-and-setting .ss-rec em { grid-column: 1 / -1; font-style: normal; border-top: 2px solid var(--ink-800); margin: 4px 0; height: 0; position: relative; }
+#stage-and-setting .ss-rec em b { position: absolute; left: 0; top: -11px; background: var(--cream-card); padding-right: 10px; font-size: 13px; line-height: 20px; }
+#stage-and-setting .ss-rec .dn { justify-content: flex-end; flex-direction: column-reverse; }
+#stage-and-setting .ss-rec .dn::after { background: var(--tell); transform: rotate(180deg); }
+/* strategic triangle */
+#stage-and-setting .ss-tri { list-style: none; margin: 2px 0 16px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; font-family: var(--serif); font-size: 18px; line-height: 1.25; color: var(--ink-800); }
+#stage-and-setting .ss-tri li { text-wrap: balance; }
+#stage-and-setting .ss-tri li:nth-child(1) { grid-column: 1 / -1; text-align: center; }
+#stage-and-setting .ss-tri li:nth-child(3) { grid-row: 3; grid-column: 1; }
+#stage-and-setting .ss-tri li:nth-child(4) { grid-row: 3; grid-column: 2; text-align: right; }
+#stage-and-setting .ss-tri li.ss-tri__f { grid-row: 2; grid-column: 1 / -1; padding: 6px 0; }
+#stage-and-setting .ss-tri svg { max-width: 340px; margin: 0 auto; }
+#stage-and-setting .ss-tri path { fill: rgba(124,58,237,.09); stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+#stage-and-setting .ss-tri circle { fill: var(--accent-deep); }
+/* four KPIs */
+#stage-and-setting .ss-kpi { list-style: none; margin: 0 0 16px; padding: 0; border-top: 1px solid var(--hair); }
+#stage-and-setting .ss-kpi li { display: grid; grid-template-columns: 188px 1fr; gap: 2px 14px; align-items: baseline; border-bottom: 1px solid var(--hair); padding: 9px 0; font-family: var(--mono); font-size: 14px; line-height: 1.5; color: var(--ink-800); }
+#stage-and-setting .ss-kpi b { font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.25; }
+#stage-and-setting .ss-comp p { margin: 0; font-size: 13px; line-height: 1.3; color: var(--ink-800); text-align: center; }
+#stage-and-setting .ss-comp__t { width: 74%; }
+#stage-and-setting .ss-comp__t::after, #stage-and-setting .ss-comp__u::before { content: ""; display: block; height: 7px; border: 1.5px solid var(--ink-800); border-bottom: 0; margin: 4px 0 5px; }
+#stage-and-setting .ss-comp__u::before { border-bottom: 1.5px solid var(--ink-800); border-top: 0; margin: 5px 0 4px; }
+#stage-and-setting .ss-comp__b { display: flex; height: 42px; border-radius: 4px; overflow: hidden; background: var(--sh-track); }
+#stage-and-setting .ss-comp__b i { display: grid; place-items: center; text-align: center; width: 48%; font-style: normal; font-size: 12.5px; line-height: 1.2; color: var(--ink-800); background: var(--accent-deep); }
+#stage-and-setting .ss-comp__b i + i { width: 26%; border-left: 2px solid var(--cream-card); background: repeating-linear-gradient(135deg, rgba(124,58,237,.16) 0 3px, transparent 3px 9px), #cbbdeb; }
+/* evidence levels */
+#stage-and-setting .ss-ev li { grid-template-columns: 20px 1fr; font-size: 15px; padding-top: 9px; padding-bottom: 9px; }
+#stage-and-setting .ss-ev b.k { font-size: 16px; }
+#stage-and-setting .ss-ev li.is-hot { border: 2px solid var(--accent); background: rgba(124,58,237,.08); padding: 9px 13px 9px 27px; }
+#stage-and-setting .ss-ev li p b { font-family: var(--sans); font-size: inherit; }
+#stage-and-setting .ss-ev li p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.45; }
+/* doer and payer */
+#stage-and-setting .ss-pick { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.4; }
+#stage-and-setting .ss-pick li { border-top: 1px solid var(--hair); padding: 6px 0 0; color: var(--ink-800); }
+#stage-and-setting .ss-pick li.is-un { border-top: 1.5px dashed var(--ink-400); font-style: italic; color: var(--ink-600); }
+/* check it worked */
+#stage-and-setting .ss-ok { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 32px; }
+#stage-and-setting .ss-ok li { font-size: 15px; line-height: 1.5; min-width: 0; }
+#stage-and-setting .ss-ok strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.2; color: var(--ink-800); margin: 0 0 4px; border-top: 2px solid var(--accent-deep); padding-top: 10px; }
+#stage-and-setting .ss-ok .ss-f { display: block; margin-top: auto; padding-top: 14px; }
+#stage-and-setting .ss-ok li { display: flex; flex-direction: column; }
+#stage-and-setting .ss-ok li p { margin: 0; }
+#stage-and-setting .ss-nw { white-space: nowrap; }
+@media (min-width: 760px) and (max-width: 1039px) { #stage-and-setting .fw-grid > .is-third { grid-column: span 12; } #stage-and-setting .ss-tri { width: 480px; margin-left: auto; margin-right: auto; } #stage-and-setting .ss-r3c { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto auto 1fr; column-gap: 34px; } #stage-and-setting .ss-r3c > * { grid-column: 1; } #stage-and-setting .ss-r3c > .ss-r3 { grid-column: 2; grid-row: 1 / -1; margin: 0; } #stage-and-setting .ss-one { grid-template-columns: 1fr 1fr; } }
+#stage-and-setting .ss-lad .ss-s .wk, #stage-and-setting .ss-lad .ss-s text { font-size: 14px; }
+#stage-and-setting .ss-lad .ss-s .nm { font-size: 18px; }
+@media (max-width: 1039px) { #stage-and-setting .ss-lad .ss-l .wk { font-size: 18px; } #stage-and-setting .ss-lad .ss-l .q { font-size: 16px; } #stage-and-setting .ss-lad .ss-l .nm { font-size: 24px; } #stage-and-setting .ss-rec em { margin: 13px 0; } }
+@media (min-width: 760px) { #stage-and-setting .ss-dp { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 681px) and (max-width: 1039px) { #stage-and-setting .ss-ok svg text { font-size: 17.5px; } }
+@media (max-width: 370px) { #stage-and-setting :is(.ss-ad, .ss-r3, .ss-ok) svg text:not(.big) { font-size: 16px; } }
+@media (max-width: 900px) { #stage-and-setting .ss-lad .ss-l { display: none; } #stage-and-setting .ss-lad .ss-s { display: block; } }
+@media (min-width: 681px) and (max-width: 860px) { #stage-and-setting .ss-ad svg text { font-size: 16px; } }
+@media (max-width: 680px) {
+  #stage-and-setting .ss-ad { grid-template-columns: 1fr; gap: 16px; }
+  #stage-and-setting .ss-score { grid-template-columns: 1fr; gap: 20px; }
+  #stage-and-setting .fw-table--stack.ss-lv tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  #stage-and-setting .ss-lv tbody th, #stage-and-setting .ss-lv td.w, #stage-and-setting .ss-lv td[colspan] { grid-column: 1 / -1; }
+  #stage-and-setting .fw-table--stack.ss-lv tbody th { font-size: 20px; }
+  #stage-and-setting .fw-table--stack.ss-lv tbody td.w { padding: 7px 12px 8px; }
+  #stage-and-setting .ss-diff__r { grid-template-columns: 96px 1fr 46px; gap: 8px; }
+  #stage-and-setting .ss-kpi li { grid-template-columns: 1fr; }
+  #stage-and-setting .ss-ok { grid-template-columns: 1fr; }
+  #stage-and-setting .ps-flow { gap: 10px; }
+  #stage-and-setting .ps-flow > li { padding: 10px 0 0 22px; }
+  #stage-and-setting .ps-flow > li::before { position: absolute; left: 0; top: 12px; margin: 0; }
+  #stage-and-setting .fw-table--stack.ss-lv tbody tr { padding-bottom: 18px; }
+  #stage-and-setting .fw-table--stack.ss-lv td, #stage-and-setting .fw-table--stack.ss-lv tbody th { padding: 0 0 10px; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stage-and-setting-name" data-target="Name the situation"><span class="ps-rail__label">Name the situation</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stage-and-setting-zero" data-target="Zero to one: find fit, or stop"><span class="ps-rail__label">Zero to one: find fit, or stop</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stage-and-setting-turnaround" data-target="Turnaround: find the lever"><span class="ps-rail__label">Turnaround: find the lever</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stage-and-setting-public" data-target="Public sector and non-profit: replace revenue"><span class="ps-rail__label">Public sector and non-profit: replace revenue</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stage-and-setting-check" data-target="Check it worked"><span class="ps-rail__label">Check it worked</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stage-and-setting-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#stage-and-setting-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="stage-and-setting">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#people">People and special settings</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Zero to one, turnaround, public sector</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> You take over a product with few customers, no growth, or no aim to earn money. This page helps you name the situation, choose work that fits, and check the result.</p></div>
+  <p class="fw-start"><b>Start here:</b> Give your product one of the five names in the first card. Start-up: read Zero to one. Turnaround or realignment (growth has stopped or users leave): read Turnaround. Public service or charity: read Public and non-profit.</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#stage-and-setting-name"><b>Name the situation</b><span>which of five names fits</span></a></li><li><a href="#stage-and-setting-zero"><b>Zero to one</b><span>do people need the product?</span></a></li><li><a href="#stage-and-setting-turnaround"><b>Turnaround</b><span>find what helps most</span></a></li><li><a href="#stage-and-setting-public"><b>Public and non‑profit</b><span>other measures, and proof</span></a></li><li><a href="#stage-and-setting-check"><b>Check it worked</b><span>your sign of success</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#stage-and-setting-cash">Will our cash last?</a></li><li><a href="#stage-and-setting-pmf">Do we have product-market fit?</a></li><li><a href="#stage-and-setting-pivot">Pivot or stop?</a></li><li><a href="#stage-and-setting-restart">How do we restart growth?</a></li><li><a href="#stage-and-setting-measure">What should a public service measure?</a></li><li><a href="#stage-and-setting-funder">Will a funder believe our results?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="stage-and-setting-name" data-screen-label="Name the situation"><div class="ps-inner">
+  <h2 class="ps-h2">Name the situation</h2>
+  <p class="fw-why">New products and troubled ones need different work. Name yours, then check if your money lasts.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third" data-entry="STARS">
+      <h3 class="fw-card__name">STARS</h3>
+      <p class="fw-src"><a href="https://www.imd.org/ibyimd/leadership/why-you-must-move-fast-to-get-the-right-team-in-place/" target="_blank" rel="noopener">Michael Watkins</a>, <em>The First 90 Days</em>; <a href="https://hbr.org/2009/01/picking-the-right-transition-strategy" target="_blank" rel="noopener">HBR, 2009</a></p>
+      <p class="fw-plain">Five business situations, by first letter:</p>
+      <ul class="ss-stars" role="list"><li>Start-up (new)</li><li>Turnaround (in crisis)</li><li>Accelerated growth (growing fast)</li><li>Realignment (drifting into trouble)</li><li>Sustaining success (doing well)</li></ul>
+      <p><span class="fw-ours">In our view</span>, <b>label each product, not the company.</b></p>
+      <div class="ps-pair ss-one">
+        <div class="ps-pair__side"><p class="ps-pair__t">Turnaround:</p><p>people see the crisis, so <b>act fast</b>.</p></div>
+        <div class="ps-pair__side"><p class="ps-pair__t">Realignment:</p><p>people may deny the trouble, so <b>show evidence first</b>.</p></div>
+      </div>
+      <p class="fw-limit"><span>Advice, no outcome data.</span></p>
+    </article>
+    <article class="fw-card is-two" id="stage-and-setting-cash" data-entry="Default alive or default dead">
+      <h3 class="fw-card__name">Default alive or default dead</h3>
+      <p class="fw-src"><a href="https://paulgraham.com/aord.html" target="_blank" rel="noopener">Paul Graham, 2015</a></p>
+      <p>With flat costs and recent revenue growth, <b>do you reach profit before cash runs out?</b></p>
+      <figure class="ss-ad" data-viz>
+        <div><p class="ss-ad__t">Default alive</p>
+          <svg viewBox="0 18 336 202" role="img" aria-label="Default alive: revenue reaches flat costs after n months, before the cash is used. After that point comes profit. Schematic.">
+            <path class="cash" d="M10.0 139.3L17.5 137.6L25.0 135.8L32.5 133.9L40.0 132.0L47.5 130.0L55.1 128.0L62.6 125.8L70.1 123.7L77.6 121.4L85.1 119.1L92.6 116.7L100.1 114.2L107.6 111.7L115.1 109.0L122.6 106.3L130.1 103.5L137.6 100.6L145.2 97.6L152.7 94.5L160.2 91.3L167.7 88.1L175.2 84.7L175.2 84.7L10.0 84.7Z"/><line class="ax" x1="10" y1="194" x2="328" y2="194"/><line class="cost" x1="10" y1="84.7" x2="328" y2="84.7"/>
+            <line class="drop" x1="175.2" y1="84.7" x2="175.2" y2="194"/>
+            <path class="rev" d="M10.0 139.3L17.5 137.6L25.0 135.8L32.4 133.9L39.9 132.0L47.4 130.0L54.9 128.0L62.4 125.9L69.8 123.7L77.3 121.5L84.8 119.2L92.3 116.8L99.8 114.3L107.2 111.8L114.7 109.2L122.2 106.5L129.7 103.7L137.2 100.8L144.7 97.8L152.1 94.7L159.6 91.6L167.1 88.3L174.6 84.9L182.1 81.5L189.5 77.9L197.0 74.2L204.5 70.4L212.0 66.4L219.5 62.4L226.9 58.2L234.4 53.8L241.9 49.4L249.4 44.7L256.9 40.0L264.3 35.1L271.8 30.0"/><circle class="dot" cx="175.2" cy="84.7" r="6"/>
+            <text class="s" x="10" y="75.7">costs</text><text class="s" x="53.2" y="107.6">cash</text><text class="s" x="60.0" y="150.3">revenue</text>
+            <text class="p" x="262.1" y="70.5">profit</text><text class="s" x="175.2" y="212" text-anchor="middle">n</text><text x="328" y="212" text-anchor="end">months</text></svg></div>
+        <div><p class="ss-ad__t is-dead">Default dead</p>
+          <svg viewBox="0 18 336 202" role="img" aria-label="Default dead: with slow growth, cash = 0 comes before revenue reaches the flat costs. Schematic.">
+            <defs><pattern id="stage-and-setting-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="ht" x1="0" y1="0" x2="0" y2="7"/></pattern></defs>
+            <path class="cash is-out" d="M10.0 139.3L17.6 138.8L25.3 138.2L32.9 137.7L40.5 137.1L48.2 136.6L55.8 136.0L63.4 135.4L71.0 134.8L78.7 134.2L86.3 133.6L93.9 133.0L101.6 132.4L109.2 131.8L116.8 131.2L124.5 130.6L132.1 129.9L139.7 129.3L139.7 84.7L10.0 84.7Z"/><line class="ax" x1="10" y1="194" x2="328" y2="194"/><line class="cost" x1="10" y1="84.7" x2="328" y2="84.7"/>
+            <path class="rev" d="M10.0 139.3L17.6 138.8L25.3 138.2L32.9 137.7L40.5 137.1L48.2 136.6L55.8 136.0L63.4 135.4L71.0 134.8L78.7 134.2L86.3 133.6L93.9 133.0L101.6 132.4L109.2 131.8L116.8 131.2L124.5 130.6L132.1 129.9L139.7 129.3"/><path class="rev is-lost" d="M139.7 129.3L147.3 128.6L154.8 128.0L162.3 127.3L169.8 126.7L177.4 126.0L184.9 125.4L192.4 124.7L200.0 124.0L207.5 123.3L215.0 122.6L222.6 121.9L230.1 121.2L237.6 120.5L245.2 119.8L252.7 119.0L260.2 118.3L267.8 117.5L275.3 116.8L282.8 116.0L290.3 115.3L297.9 114.5L305.4 113.7L312.9 112.9L320.5 112.1L328.0 111.3"/>
+            <line class="stop" x1="139.7" y1="68.7" x2="139.7" y2="194"/>
+            <text class="s" x="10" y="75.7">costs</text><rect class="tag" x="45.2" y="93.6" width="40" height="19" rx="3"/><text class="s" x="53.2" y="107.6">cash</text>
+            <text class="s" x="155.4" y="148.1">revenue, slow growth</text><text class="n" x="139.7" y="61.7" text-anchor="middle">cash = 0</text><text x="328" y="212" text-anchor="end">months</text></svg></div>
+        <figcaption>Schematic</figcaption>
+      </figure>
+      <p class="fw-formula">Months to profit: n = ln(costs ÷ revenue) ÷ ln(1 + growth), all monthly, <span class="ss-nw">10% = 0.1;</span> round up.</p>
+      <p class="fw-formula">Alive if your cash covers <b>the sum of the monthly losses</b> (costs − revenue) until revenue reaches costs (<span class="fw-ours">ours</span>).</p>
+      <p class="ss-cap ss-ln">In spreadsheets, ln is LN.</p>
+      <p class="fw-plain">Example (ours): costs $121K, revenue $100K, growth 10%: n = 2; losses $21K, then $11K: <b>you need $32K</b>. The formula needs a loss, some revenue and growth above zero. With a loss and no growth, or falling revenue, you are default dead; with a profit, you are already alive.</p>
+      <p><b>Write down plan B and its switch date.</b> Slow growth usually means a weak product; hiring rarely helps.</p>
+      <p class="fw-limit"><span>Too hopeful: cloud firms' growth usually slows (→ <a class="fw-ref" href="../business-case/index.html">Business case, forecast and budget</a>).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="stage-and-setting-zero" data-screen-label="Zero to one: find fit, or stop"><div class="ps-inner">
+  <h2 class="ps-h2">Zero to one: find fit, or stop</h2>
+  <p class="fw-why">Zero to one leads from an idea to a product people need. Product-market fit (PMF) means they would miss it. Test before building more.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="stage-and-setting-pmf" data-entry="Superhuman PMF engine">
+      <h3 class="fw-card__name">Superhuman PMF engine</h3>
+      <p class="fw-src"><a href="https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/" target="_blank" rel="noopener">Rahul Vohra, 2018</a>, on Sean Ellis's 40% test, → <a class="fw-ref" href="../../guide/metrics/index.html">Metrics guide</a></p>
+      <p class="fw-plain">Ask: “How would you feel if you could no longer use the product?” The score is the share who answer “very disappointed”; <b>40% passes</b>. Below it, do not pay for growth yet (<span class="fw-ours">ours</span>).</p>
+      <ol class="ps-flow ss-steps" role="list">
+        <li><b>Survey users active at least twice in two weeks</b>, once each; about 40 answers give a direction.</li>
+        <li><b>Narrow to the roles</b> that answer “very disappointed”.</li>
+        <li><b>Split the roadmap</b> (→ <a class="fw-ref" href="../incoming-requests/index.html">Requests, surveys and PM time</a>).</li>
+      </ol>
+      <div class="fw-cols ss-sh">
+        <ol class="ss-score" role="list">
+          <li><span class="k">Superhuman's score:</span><b class="v">22%</b><span class="ss-tr" data-viz aria-hidden="true"><i style="--v:22%"></i><em><small>40% test</small></em></span>(100–200 users to ask)</li>
+          <li><span class="k">then</span><b class="v">33%</b><span class="ss-tr" data-viz aria-hidden="true"><i style="--v:33%"></i><em><small>40% test</small></em></span>by narrowing alone (<span class="fw-ours">our view</span>: name the group)</li>
+          <li><span class="k">then</span><b class="v">58%</b><span class="ss-tr" data-viz aria-hidden="true"><i style="--v:58%"></i><em><small>40% test</small></em></span>after three quarters of product work.</li>
+        </ol>
+        <figure class="fw-fig" data-viz><div class="ss-ci"><i></i><em></em><small>40% from 40 answers</small><b>true 26–55%</b></div><div class="ss-x"><span>0%</span><span>100%</span></div><figcaption>95% interval</figcaption></figure>
+      </div>
+      <p class="fw-limit"><span>40% from 40 answers fits true scores of <span class="ss-nw">26–55%</span> (95% interval, <span class="fw-ours">ours</span>). After narrowing, 50% from 18 answers fits <span class="ss-nw">29–71%</span>: <b>ask more people in that group</b> (<span class="fw-ours">ours</span>).</span></p>
+    </article>
+    <article class="fw-card" data-entry="Levels of Product-Market Fit">
+      <h3 class="fw-card__name">Levels of Product-Market Fit</h3>
+      <p class="fw-src"><a href="https://www.firstround.com/pmf/levels" target="_blank" rel="noopener">First Round</a>; <a href="https://www.lennysnewsletter.com/p/a-framework-for-finding-product-market" target="_blank" rel="noopener">Lenny's Newsletter, 2024</a></p>
+      <p>A <b>two-way ladder</b> (you can slip back); <b>work on your row's last column</b>.</p>
+      <figure class="fw-fig ss-lad" data-viz><svg class="ss-l" viewBox="0 0 1066 238" role="img" aria-label="A two-way ladder of four levels. Work on next: 1 Nascent, satisfaction; 2 Developing, demand; 3 Strong, efficiency; 4 Extreme, new product, market or buyer. Schematic."><rect class="st" x="0.0" y="190" width="266.5" height="46"/><line class="tr" x1="0.0" y1="190" x2="266.5" y2="190"/><text class="nm" x="18.0" y="220">1 Nascent</text><text class="wk" x="206" y="172" text-anchor="end">Satisfaction</text><path class="up" d="M220.5 182V144M214.5 151L220.5 143L226.5 151"/><path class="dn" d="M246.5 144V180"/><path class="dh" d="M240.5 174L246.5 182L252.5 174"/><rect class="st s2" x="266.5" y="142" width="266.5" height="94"/><line class="tr" x1="266.5" y1="142" x2="533.0" y2="142"/><line class="ri" x1="266.5" y1="141" x2="266.5" y2="190"/><text class="nm" x="284.5" y="172">2 Developing</text><text class="wk" x="472.5" y="121" text-anchor="end">Demand</text><path class="up" d="M487.0 134V96M481.0 103L487.0 95L493.0 103"/><path class="dn" d="M513.0 96V132"/><path class="dh" d="M507.0 126L513.0 134L519.0 126"/><rect class="st s3" x="533.0" y="94" width="266.5" height="142"/><line class="tr" x1="533.0" y1="94" x2="799.5" y2="94"/><line class="ri" x1="533.0" y1="93" x2="533.0" y2="142"/><text class="nm" x="551.0" y="124">3 Strong</text><text class="wk" x="739" y="73" text-anchor="end">Efficiency</text><path class="up" d="M753.5 86V48M747.5 55L753.5 47L759.5 55"/><path class="dn" d="M779.5 48V84"/><path class="dh" d="M773.5 78L779.5 86L785.5 78"/><rect class="st s4" x="799.5" y="46" width="266.5" height="190"/><line class="tr" x1="799.5" y1="46" x2="1066.0" y2="46"/><line class="ri" x1="799.5" y1="45" x2="799.5" y2="94"/><text class="nm" x="817.5" y="76">4 Extreme</text><text class="wk" x="817.5" y="33">New product, market or buyer</text><text class="q" x="206" y="152" text-anchor="end">work on next</text></svg><svg class="ss-s" viewBox="0 0 304 274" role="img" aria-label="A two-way ladder of four levels. Work on next: 1 Nascent, satisfaction; 2 Developing, demand; 3 Strong, efficiency; 4 Extreme, new product, market or buyer. Schematic."><rect class="st" x="0" y="210" width="302" height="62"/><line class="tr" x1="0" y1="210" x2="302" y2="210"/><text class="nm" x="12" y="235">1 Nascent</text><text x="12" y="256"><tspan class="q">work on next: </tspan><tspan class="wk">Satisfaction</tspan></text><path class="up" d="M14 202V162M9 168L14 161L19 168"/><path class="dn" d="M32 162V200"/><path class="dh" d="M27 195L32 202L37 195"/><rect class="st s2" x="46" y="148" width="256" height="62"/><line class="tr" x1="46" y1="148" x2="302" y2="148"/><line class="ri" x1="46" y1="147" x2="46" y2="210"/><text class="nm" x="58" y="173">2 Developing</text><text x="58" y="194"><tspan class="wk">Demand</tspan></text><path class="up" d="M60 140V100M55 106L60 99L65 106"/><path class="dn" d="M78 100V138"/><path class="dh" d="M73 133L78 140L83 133"/><rect class="st s3" x="92" y="86" width="210" height="62"/><line class="tr" x1="92" y1="86" x2="302" y2="86"/><line class="ri" x1="92" y1="85" x2="92" y2="148"/><text class="nm" x="104" y="111">3 Strong</text><text x="104" y="132"><tspan class="wk">Efficiency</tspan></text><path class="up" d="M106 78V38M101 44L106 37L111 44"/><path class="dn" d="M124 38V76"/><path class="dh" d="M119 71L124 78L129 71"/><rect class="st s4" x="138" y="4" width="164" height="82"/><line class="tr" x1="138" y1="4" x2="302" y2="4"/><line class="ri" x1="138" y1="3" x2="138" y2="86"/><text class="nm" x="150" y="29">4 Extreme</text><text class="wk" x="150" y="50">New product,</text><text class="wk" x="150" y="68">market or buyer</text></svg><figcaption>Schematic</figcaption></figure>
+      <ul class="ss-def" role="list"><li><b>ARR:</b> annual recurring revenue.</li><li><b>NRR:</b> net revenue retention, the same customers' revenue, <span class="ss-nw">now ÷ before.</span></li><li><b>Regretted churn:</b> good customers lost.</li><li><b>Burn multiple:</b> cash burned ÷ net new ARR (won minus lost; it must be above zero).</li></ul>
+      <p class="fw-plain">Example (ours): burn $2M, win $1.5M ARR, lose $0.5M: <span class="ss-nw">2 ÷ (1.5 − 0.5) = 2×.</span></p>
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack ss-lv" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Level</th><th scope="col" role="columnheader">Customers</th><th scope="col" role="columnheader">ARR</th><th scope="col" role="columnheader">NRR</th><th scope="col" role="columnheader">Regretted churn</th><th scope="col" role="columnheader">Burn multiple</th><th scope="col" role="columnheader">Work on next</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">1 Nascent</th><td role="cell" data-th="Customers"><span class="n">3–5</span></td><td role="cell" data-th="ARR"><span class="n">up to $500K</span></td><td role="cell" colspan="2" data-th="NRR, regretted churn">too early</td><td role="cell" data-th="Burn multiple">n/a</td><td role="cell" class="w" data-th="Work on next">Satisfaction</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">2 Developing</th><td role="cell" data-th="Customers"><span class="n">5–25</span></td><td role="cell" data-th="ARR"><span class="n">$500K–5M</span></td><td role="cell" data-th="NRR"><span class="n">100%+</span></td><td role="cell" data-th="Regretted churn"><span class="n">10–20%</span></td><td role="cell" data-th="Burn multiple"><span class="n">up to 5×</span><span class="ss-burn" data-viz aria-hidden="true"><i style="--l:0%;--v:100%"></i></span></td><td role="cell" class="w" data-th="Work on next">Demand</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">3 Strong</th><td role="cell" data-th="Customers"><span class="n">25–100</span></td><td role="cell" data-th="ARR"><span class="n">$5–25M</span></td><td role="cell" data-th="NRR"><span class="n">&gt;110%</span></td><td role="cell" data-th="Regretted churn"><span class="n">&lt;10%</span></td><td role="cell" data-th="Burn multiple"><span class="n">1–3×</span><span class="ss-burn" data-viz aria-hidden="true"><i style="--l:20%;--v:40%"></i></span></td><td role="cell" class="w" data-th="Work on next">Efficiency</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">4 Extreme</th><td role="cell" data-th="Customers"><span class="n">100+</span></td><td role="cell" data-th="ARR"><span class="n">$25M+</span></td><td role="cell" data-th="NRR"><span class="n">&gt;120%</span></td><td role="cell" data-th="Regretted churn"><span class="n">&lt;10%</span>, listed as “churn”</td><td role="cell" data-th="Burn multiple"><span class="n">0–1×</span><span class="ss-burn" data-viz aria-hidden="true"><i style="--l:0%;--v:20%"></i></span></td><td role="cell" class="w" data-th="Work on next">New product, market or buyer</td></tr>
+        </tbody></table></div>
+      <p><a href="https://www.lennysnewsletter.com/p/a-framework-for-finding-product-market" target="_blank" rel="noopener" title="Lenny's Newsletter: A framework for finding product-market fit">Six months of low usage</a>, easy replacement or no shared favorite feature: <b>probably stuck at level 1</b>. Change target user, problem, promise or product.</p>
+      <p class="fw-limit"><span>One investor's benchmarks for sales-led B2B firms (salespeople sell to businesses), method unpublished; looser on burn than investor David Sacks (→ <a class="fw-ref" href="../business-case/index.html">Business case, forecast and budget</a>).</span></p>
+    </article>
+    <article class="fw-card is-two" id="stage-and-setting-pivot" data-entry="Scientific approach to pivot or stop">
+      <h3 class="fw-card__name">Scientific approach to pivot or stop</h3>
+      <p class="fw-src"><a href="https://ideas.repec.org/a/bla/stratm/v45y2024i6p1209-1237.html" target="_blank" rel="noopener">Camuffo, Gambardella and others</a>, <a href="https://doi.org/10.1287/mnsc.2018.3249" target="_blank" rel="noopener">2020</a>, <a href="https://openaccess.city.ac.uk/id/eprint/32437/8/Strategic%20Management%20Journal%20-%202024%20-%20Camuffo%20-%20A%20scientific%20approach%20to%20entrepreneurial%20decision%E2%80%90making%20Large%E2%80%90scale.pdf" target="_blank" rel="noopener">2024</a></p>
+      <ol class="ps-flow ss-sci" role="list"><li>Write why the idea creates value.</li><li>List what must be true.</li><li><b>Set a pass mark</b> (<span class="fw-ours">our step</span>).</li><li>Test, then continue, change direction (pivot) or stop.</li></ol>
+      <p>Four randomized trials, 759 start-ups and small firms, Italy and London: 34% stopped overall, founders trained this way <b>9.8 points more often</b> than others with standard training (2020 trial alone: too small to tell). More made <b>exactly one radical pivot</b> (new promise or customer group: +8.3 points), fewer over two (−3.7 points).</p>
+      <figure class="ss-diff" data-viz>
+        <div class="ss-diff__r ss-diff__h"><span></span><div class="ss-diff__p"><span>others</span></div><span></span></div>
+        <div class="ss-diff__r"><span>stopped</span><div class="ss-diff__p"><i style="--l:33.33%;--v:65.33%"></i></div><span class="ss-diff__v"><span>+</span>9.8</span></div>
+        <div class="ss-diff__r"><span>exactly one radical pivot</span><div class="ss-diff__p"><i style="--l:33.33%;--v:55.33%"></i></div><span class="ss-diff__v">+8.3</span></div>
+        <div class="ss-diff__r"><span>over two</span><div class="ss-diff__p"><i class="is-less" style="--l:8.67%;--v:24.67%"></i></div><span class="ss-diff__v">−3.7</span></div>
+        <figcaption>Points more or fewer than others with standard training</figcaption>
+      </figure>
+      <p class="fw-limit"><span>Founders, not product teams; no proof that stopping was right.</span></p>
+    </article>
+    <article class="fw-card is-third ss-r3c" data-entry="Rule of three">
+      <h3 class="fw-card__name">Rule of three</h3>
+      <p class="fw-src"><a href="https://jhanley.biostat.mcgill.ca/Reprints/If_Nothing_Goes_1983.pdf" target="_blank" rel="noopener">Hanley and Lippman-Hand, <em>JAMA</em>, 1983</a>; → <a class="fw-ref" href="../rivals-and-deals/index.html">Rivals, win/loss and deals</a></p>
+      <p>Losing 0 of 10 design partners (early customers) proves little; <b>true churn may still be up to 26%</b> (95% bound):</p>
+      <p class="fw-formula">1 − 0.05^(1/n).</p>
+      <figure class="fw-fig ss-r3" data-viz><svg viewBox="0 16 320 222" role="img" aria-label="The 95% bound on true churn by number of partners: 26% at 10. Above 30 partners it is 3/n.">
+          <path class="fill" d="M16.9 27.8L19.4 44.6L21.9 61.8L24.3 77.1L26.8 90.2L29.3 101.3L31.7 110.7L34.2 118.7L36.7 125.7L39.1 131.7L41.6 137.0L44.1 141.6L46.5 145.8L49.0 149.5L51.5 152.8L53.9 155.8L56.4 158.5L58.9 161.0L61.3 163.3L66.3 167.3L71.2 170.7L76.1 173.7L81.1 176.2L86.0 178.5L90.9 180.5L95.9 182.3L100.8 183.9L105.7 185.4L110.7 186.7L115.6 187.9L120.5 189.0L125.5 190.1L130.4 191.0L135.3 191.9L140.3 192.7L145.2 193.4L150.1 194.1L155.1 194.8L160.0 195.4L160.0 194.4L169.9 195.6L179.7 196.7L189.6 197.7L199.5 198.5L209.3 199.3L219.2 200.0L229.1 200.6L238.9 201.2L248.8 201.8L258.7 202.2L268.5 202.7L278.4 203.1L288.3 203.5L298.1 203.9L308.0 204.2L308.0 214L16.9 214Z"/>
+          <line class="ax" x1="12" y1="214" x2="308" y2="214"/><line class="drop" x1="61.3" y1="163.3" x2="61.3" y2="214"/><line class="drop" x1="160.0" y1="143.4" x2="160.0" y2="214"/>
+          <path class="rev" d="M16.9 27.8L19.4 44.6L21.9 61.8L24.3 77.1L26.8 90.2L29.3 101.3L31.7 110.7L34.2 118.7L36.7 125.7L39.1 131.7L41.6 137.0L44.1 141.6L46.5 145.8L49.0 149.5L51.5 152.8L53.9 155.8L56.4 158.5L58.9 161.0L61.3 163.3L66.3 167.3L71.2 170.7L76.1 173.7L81.1 176.2L86.0 178.5L90.9 180.5L95.9 182.3L100.8 183.9L105.7 185.4L110.7 186.7L115.6 187.9L120.5 189.0L125.5 190.1L130.4 191.0L135.3 191.9L140.3 192.7L145.2 193.4L150.1 194.1L155.1 194.8L160.0 195.4"/><path class="rev is-3n" d="M160.0 194.4L169.9 195.6L179.7 196.7L189.6 197.7L199.5 198.5L209.3 199.3L219.2 200.0L229.1 200.6L238.9 201.2L248.8 201.8L258.7 202.2L268.5 202.7L278.4 203.1L288.3 203.5L298.1 203.9L308.0 204.2"/><circle class="dot" cx="61.3" cy="163.3" r="6"/>
+          <text class="big" x="72.3" y="154.3">26%</text><text x="34.7" y="41.5">true churn, 95% bound</text><text class="s" x="168.0" y="155.4">3/n</text>
+          <text class="s" x="61.3" y="232" text-anchor="middle">10</text><text class="s" x="160.0" y="232" text-anchor="middle">30</text><text x="308" y="232" text-anchor="end">partners (n)</text></svg></figure>
+      <p>Above <span class="ss-nw">n = 30</span> partners: <b>3/n</b>.</p>
+      <p class="fw-limit"><span><span class="fw-ours">Churn use is ours</span>; assumes independent, typical partners.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="stage-and-setting-turnaround" data-screen-label="Turnaround: find the lever"><div class="ps-inner">
+  <h2 class="ps-h2">Turnaround: find the lever</h2>
+  <p class="fw-why">Growth has stopped or users leave. The lever is the change that helps most; find it before you copy others.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" id="stage-and-setting-restart" data-entry="User-state model for stalled growth">
+      <h3 class="fw-card__name">User-state model for stalled growth</h3>
+      <p class="fw-src"><a href="https://www.lennysnewsletter.com/p/how-duolingo-reignited-user-growth" target="_blank" rel="noopener">Jorge Mazal, Duolingo, 2023</a>; → <a class="fw-ref" href="../activation-and-churn/index.html">Activation, retention, churn and channels</a></p>
+      <ol class="ps-flow" role="list"><li><b>Before you copy a tactic</b>, simulate which user-state rate (such as new users staying) moves daily users most. <b>Choose work that raises this rate.</b></li><li>For each tactic you copy, ask <ul class="ss-ask" role="list"><li>why it works there,</li><li>why it might fail here,</li><li>what to adapt.</li></ul></li></ol>
+      <p>Duolingo skipped this twice: a limit on tries, copied from a game, left <b>retention</b> (users who return) <b>unchanged</b>; a reward for inviting friends, copied from Uber, raised <b>new users by only 3%</b>.</p>
+      <figure class="ps-bars ss-copy" data-viz>
+        <div class="ps-bars__row"><span>retention</span><span class="ps-bars__track"><i></i></span><span class="ps-bars__v">unchanged</span></div>
+        <div class="ps-bars__row"><span>new users</span><span class="ps-bars__track"><i></i><i></i></span><span class="ps-bars__v">3% more</span></div>
+        <figcaption>First two copies (line = before)</figcaption>
+      </figure>
+      <p class="fw-limit"><span>One consumer app.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Retrench, then recover">
+      <h3 class="fw-card__name">Retrench, then recover</h3>
+      <p class="fw-src"><a href="https://doi.org/10.1002/smj.4250130404" target="_blank" rel="noopener">Robbins and Pearce, 1992</a></p>
+      <p>Cut costs and assets, then rebuild. <b>Disputed:</b> on the same 32 US textile firms, <a href="https://doi.org/10.1002/smj.4250150506" target="_blank" rel="noopener">Barker and Mone (1994)</a> found “little evidence” that turnaround needs cuts; <a href="https://doi.org/10.1002/smj.4250150507" target="_blank" rel="noopener">Robbins and Pearce disagreed</a>.</p>
+      <p>In 1990s packaged software, a growing market, recovery rose with new products, alliances and acquisitions, and <b>fell with asset cuts and product withdrawals</b> (<a href="https://doi.org/10.1002/smj.2050" target="_blank" rel="noopener">Ndofor and others, 2013</a>).</p>
+      <figure class="fw-fig" data-viz><div class="ss-rec" role="img" aria-label="Recovery rose with new products, alliances and acquisitions. It fell with asset cuts and product withdrawals. Schematic."><span>new products</span><span>alliances</span><span>acquisitions</span><em><b>recovery</b></em><span class="dn">asset cuts</span><span class="dn">product withdrawals</span></div><figcaption>Schematic</figcaption></figure>
+      <p><span class="fw-ours">In our view</span>, <b>name what each cut funds</b>.</p>
+      <p class="fw-limit"><span>Association, not proven cause, from abstracts; weaker firms may cut more.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="stage-and-setting-public" data-screen-label="Public sector and non-profit: replace revenue"><div class="ps-inner">
+  <h2 class="ps-h2">Public sector and non-profit: replace revenue</h2>
+  <p class="fw-why">Public services and charities do not exist to earn money. They need other measures, and proof for funders.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third" data-entry="Strategic triangle">
+      <h3 class="fw-card__name">Strategic triangle</h3>
+      <p class="fw-src"><a href="https://www.hks.harvard.edu/sites/default/files/centers/mrcbg/programs/cri/files/workingpaper_3_moore_khagram.pdf" target="_blank" rel="noopener" title="Moore and Khagram, On Creating Public Value, 2004">Mark Moore</a>, <em>Creating Public Value</em>, 1995</p>
+      <p><b>Align three answers before you build:</b></p>
+      <ul class="ss-tri" role="list"><li>What public value (who gains what)?</li><li class="ss-tri__f" data-viz aria-hidden="true"><svg viewBox="0 0 308 156"><path d="M154 10L294 146H14Z"/><circle cx="154" cy="10" r="7"/><circle cx="14" cy="146" r="7"/><circle cx="294" cy="146" r="7"/></svg></li><li>Whose legitimacy and support (who must agree)?</li><li>Which operational capacity (whose staff and systems can run it)?</li></ul>
+      <p><b>User satisfaction is not enough:</b> citizens, taxpayers and elected representatives judge the value.</p>
+      <p class="fw-limit"><span>Diagnostic only.</span></p>
+    </article>
+    <article class="fw-card is-two" id="stage-and-setting-measure" data-entry="GOV.UK four service KPIs">
+      <h3 class="fw-card__name">GOV.UK four service KPIs</h3>
+      <p class="fw-src"><a href="https://www.gov.uk/service-manual/measuring-success/data-you-must-publish" target="_blank" rel="noopener">Government Digital Service, 2021</a>; <a href="https://www.gov.uk/service-manual/service-standard/point-10-define-success-publish-performance-data" target="_blank" rel="noopener">mandatory for UK central government</a></p>
+      <ul class="ss-kpi" role="list"><li><b>cost per transaction</b><span>= all-channel cost ÷ completed transactions</span></li><li><b>completion</b><span>= completed ÷ started digital transactions</span></li><li><b>digital take-up</b><span>= completed digital ÷ all-channel transactions</span></li><li><b>user satisfaction</b><span>= percentage from <span class="ss-nw">five-point</span> ratings</span></li></ul>
+      <p class="fw-plain">Example (ours): 800 start online, 600 finish; 400 finish by phone; total cost £5,000: £5 each, completion 75%, take-up 60%.</p>
+      <p><b>Measure the old service first.</b> A refused application is a completed transaction.</p>
+      <figure class="fw-fig ss-comp" data-viz><div role="img" aria-label="Completion = completed ÷ started digital transactions. A refused application is a completed transaction. Schematic."><p class="ss-comp__t">completed</p><div class="ss-comp__b"><i></i><i>refused application</i></div><p class="ss-comp__u">started digital transactions</p></div><figcaption>Schematic</figcaption></figure>
+      <p class="fw-limit"><span>A minimum, no pass marks.</span></p>
+    </article>
+    <article class="fw-card is-half" id="stage-and-setting-funder" data-entry="Nesta Standards of Evidence">
+      <h3 class="fw-card__name">Nesta Standards of Evidence</h3>
+      <p class="fw-src"><a href="https://media.nesta.org.uk/documents/standards_of_evidence.pdf" target="_blank" rel="noopener">Puttick and Ludlow, 2012</a>, after Project Oracle</p>
+      <p class="fw-plain">Five levels of evidence:</p>
+      <ol class="fw-ladder ss-ev" role="list">
+        <li style="--w:3px"><b class="k">1</b><span>logical case</span></li>
+        <li class="is-hot" style="--w:6px;--c:var(--accent-deep)"><b class="k">2</b><div>users changed, cause unproven<p><b>A before/after survey reaches only level 2.</b></p></div></li>
+        <li style="--w:9px"><b class="k">3</b><span>control or comparison group shows cause</span></li>
+        <li style="--w:12px"><b class="k">4</b><span>independent teams confirm it</span></li>
+        <li style="--w:15px"><b class="k">5</b><span>manuals and systems repeat it</span></li>
+      </ol>
+      <p><b>Ask which level and scale the funder needs</b> (<span class="fw-ours">ours</span>): another scale, Maryland, differs at levels 3–5 (→ <a class="fw-ref" href="../no-ab-proof/index.html">Prove a change without A/B tests</a>).</p>
+      <p class="fw-limit"><span>Grades evidence, not how much changed.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Doer and payer at scale">
+      <h3 class="fw-card__name">Doer and payer at scale</h3>
+      <p class="fw-src"><a href="https://ssir.org/articles/entry/the_doer_and_the_payer_a_simple_approach_to_scale" target="_blank" rel="noopener">Starr and Hattendorf, Mulago, 2015</a>; <a href="https://ssir.org/articles/entry/big_enough_simple_enough_cheap_enough" target="_blank" rel="noopener">Starr, 2019</a></p>
+      <p class="fw-plain">To reach many people, <b>pick one doer</b> (delivers) <b>and one payer</b> (funds).</p>
+      <div class="ps-pair ss-dp">
+        <div class="ps-pair__side"><p class="ps-pair__t">Doer:</p><ul class="ss-pick" role="list"><li>government</li><li>NGOs (charities)</li><li>businesses</li><li class="is-un">rarely you</li></ul></div>
+        <div class="ps-pair__side"><p class="ps-pair__t">Payer:</p><ul class="ss-pick" role="list"><li>customers</li><li>philanthropy</li><li>government</li><li class="is-un">foreign aid (“mostly gone for now”, <a href="https://ssir.org/articles/entry/big-aid-is-over" target="_blank" rel="noopener">Starr, 2025</a>)</li></ul></div>
+      </div>
+      <p>Is it <b>big enough</b>, <b>simple enough</b> for that doer, <b>cheap enough</b> against that payer's spend today? If no such doer delivers anything as complex, simplify.</p>
+      <p class="fw-plain">Example (ours): a reading app: schools (doer) already run harder programs; parents (payer) already pay more for tutors.</p>
+      <p class="fw-limit"><span>Funder's checklist, no outcome data.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="stage-and-setting-check" data-screen-label="Check it worked"><div class="ps-inner">
+  <h2 class="ps-h2">Check it worked</h2>
+  <p class="fw-why">Pick your sign of success before starting.</p>
+  <div class="fw-grid">
+    <div class="fw-card">
+      <p><span class="fw-ours">In our view</span>:</p>
+      <ul class="ss-ok" role="list">
+        <li><strong>Zero to one</strong><p>Newer sign-up groups (cohorts) <b>keep a larger share of users</b> long-term (→ <a class="fw-ref" href="../../pro/metrics/index.html#accounting">Metrics PRO guide: growth accounting</a>).</p><span class="ss-f" data-viz><svg viewBox="0 0 300 126" role="img" aria-label="Retention: newer cohorts keep a larger share of users long-term. Schematic."><line class="ax" x1="8" y1="104" x2="292" y2="104"/><path class="old" d="M8.0 12.0L22.2 38.5L36.4 56.7L50.6 69.2L64.8 77.8L79.0 83.7L93.2 87.7L107.4 90.5L121.6 92.4L135.8 93.7L150.0 94.6L164.2 95.3L178.4 95.7L192.6 96.0L206.8 96.2L221.0 96.3L235.2 96.4L249.4 96.5L263.6 96.5L277.8 96.6L292.0 96.6"/><path class="old" d="M8.0 12.0L22.2 35.0L36.4 50.8L50.6 61.7L64.8 69.2L79.0 74.3L93.2 77.8L107.4 80.3L121.6 81.9L135.8 83.1L150.0 83.9L164.2 84.4L178.4 84.8L192.6 85.0L206.8 85.2L221.0 85.3L235.2 85.4L249.4 85.5L263.6 85.5L277.8 85.5L292.0 85.6"/><path class="rev" d="M8.0 12.0L22.2 26.4L36.4 36.3L50.6 43.1L64.8 47.8L79.0 51.0L93.2 53.2L107.4 54.7L121.6 55.7L135.8 56.4L150.0 56.9L164.2 57.3L178.4 57.5L192.6 57.7L206.8 57.8L221.0 57.8L235.2 57.9L249.4 57.9L263.6 57.9L277.8 58.0L292.0 58.0"/><text class="p" x="292" y="48" text-anchor="end">newer cohorts</text><text x="34" y="16">retention</text><text x="292" y="79" text-anchor="end">older</text><text x="292" y="121" text-anchor="end">time</text></svg></span></li>
+        <li><strong>Turnaround or realignment</strong><p><b>Active users grow again</b> (whole company: default alive).</p><span class="ss-f" data-viz><svg viewBox="0 0 300 126" role="img" aria-label="Turnaround or realignment: active users grow again. Schematic."><line class="ax" x1="8" y1="104" x2="292" y2="104"/><path class="old" d="M8 74H112"/><path class="drop" d="M112 74H292"/><path class="rev" d="M112 74C160 74 190 60 220 44S268 20 292 14"/><circle class="dot" cx="112" cy="74" r="5.5"/><text class="p" x="194" y="34" text-anchor="end">active users</text><text x="292" y="121" text-anchor="end">time</text></svg></span></li>
+        <li><strong>Public service</strong><p><b>Cost per transaction falls</b>, completion and satisfaction hold.</p><span class="ss-f" data-viz><svg viewBox="0 0 300 126" role="img" aria-label="Public service: completion and satisfaction hold while cost per transaction falls. Schematic."><line class="ax" x1="8" y1="104" x2="292" y2="104"/><path class="old" d="M8 28H292"/><path class="old is-b" d="M8 38H292"/><path class="rev" d="M8 54C90 58 130 84 292 92"/><text class="s" x="292" y="20" text-anchor="end">completion, satisfaction</text><text class="p" x="292" y="66" text-anchor="end">cost per transaction</text><text x="292" y="121" text-anchor="end">time</text></svg></span></li>
+      </ul>
+      <p class="ss-cap" data-viz>Schematic</p>
+    </div>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="stage-and-setting-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Report a new product by customer gates, not active users</p><p>Inside a large company, set three gates: 10 customers have their problem solved, 100 prove it in varied settings, 1,000 manage without your help. The numbers are one Atlassian team's choice, not a standard.</p><blockquote>“we've got 10, 100, 1,000, and then people can understand exactly where we're at there, and the types of questions we're trying to answer”</blockquote><figcaption><b>Tanguy Crusson, Head of Jira Product Discovery, Atlassian</b> <a href="https://www.youtube.com/watch?v=cZqpqb5qR5A" target="_blank" rel="noopener">Lenny's Podcast, June 2024</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Agree on a learning period before you promise growth</p><p>When newer customer groups look weaker than older ones, test new levers instead of tuning old ones. Slack did this in its self-service business; Weiss says growth in new paying customers later doubled. One company's own account.</p><blockquote>“We had to say for the next six months, we're probably not going to drive any impact at all. It's only going to be about learning.”</blockquote><figcaption><b>Noah Weiss, Chief Product Officer at Slack</b> <a href="https://www.youtube.com/watch?v=XrRlVOWe5GE" target="_blank" rel="noopener">Lenny's Podcast, July 2023</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Open a public service in waves, not all at once</p><p>Direct File, the US tax agency's free filing service (closed in 2025), opened to staff, then in short public windows, then to everyone eligible. The first filer's bug was fixed before the public arrived. The team's own account.</p><blockquote>“the first filer encountered a bug that would have been catastrophic had the product been widely available”</blockquote><figcaption><b>Merici Vinton, former Deputy of Direct File at the IRS, with two co-authors</b> <a href="https://www.ischool.berkeley.edu/sites/default/files/vinton_report_5.pdf" target="_blank" rel="noopener">UC Berkeley Executive Fellowship in Applied Technology Policy, February 2026</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream fw-group" id="stage-and-setting-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../activation-and-churn/index.html"><span>Users leave:</span><b><span aria-hidden="true">→ </span>Activation, retention, churn and channels.</b></a></li><li><a href="../no-ab-proof/index.html"><span>Funders want proof:</span><b><span aria-hidden="true">→ </span>Prove a change without A/B tests.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “People and special settings”</p>
+    <ul class="fw-chips" role="list"><li><a href="../people-and-career/index.html">Hire, coach and promote PMs</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: product-types</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/product-types.md">pro/product-types.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"STARS": ["Start-up, Turnaround, Accelerated growth, Realignment, Sustaining success", "Five situations that a business or product can be in. Each needs different first steps."], "Default alive or default dead": ["Does your money last?", "Alive: on today's path you reach profit before cash runs out. Dead: cash runs out first."], "flat costs": ["Costs that stay the same each month", "The test assumes no hiring and no extra spending. To test a hire, add the monthly salary to costs."], "ln": ["Natural logarithm", "A standard key on calculators. Here it turns growth into time: the months until revenue reaches costs."], "switch date": ["The day you move to plan B", "For example: if revenue is below $80K on June 1, we cut costs."], "Sean Ellis's 40% test": ["A survey test for product-market fit", "Ellis compared nearly a hundred start-ups: those that struggled to grow almost always scored below 40%."], "Split the roadmap": ["Share out the building time", "Half on what fans love, half on what holds back “somewhat disappointed” users who want the same main benefit."], "95% interval": ["The likely range", "Few answers give a rough result: here the real score may be 26%, 55% or anything between."], "ARR": ["Annual recurring revenue", "Subscription income that repeats each year. Ten customers at $1,000 a month make $120,000 ARR."], "NRR": ["Net revenue retention", "What the same customers pay now, compared with before. They paid $100K, now $110K: 110%. Over 100% means they grow."], "Regretted churn": ["Losing customers you wanted to keep", "A good customer leaves: it counts. One that never fitted your product leaves: it does not."], "Burn multiple": ["Cash spent for each new dollar of yearly revenue", "2× means $2 of cash burned for each $1 gained. Lower is better."], "net new ARR": ["New yearly revenue minus lost yearly revenue", "Win $1.5M and lose $0.5M: net new ARR is $1M."], "randomized trials": ["Fair tests in which chance picks the groups", "A draw decides which founders get the new training and which the standard one. Then both groups are compared."], "9.8 points": ["Percentage points: one share minus another", "For example 20% stop in one group and 29.8% in the other."], "radical pivot": ["A big change of direction", "The firm changes its promise or its customers, for example from students to schools. A new feature alone does not count."], "design partners": ["Early customers who help shape the product", "For example ten clinics that use it first and tell you what is missing."], "true churn": ["The share that would leave in the long run", "Ten partners are too few to show it: 0 can leave by luck."], "95% bound": ["A limit that is rarely wrong", "If you used this rule many times, the true number would stay under it about 95 times in 100."], "user-state rate": ["Share of users who move between states", "States of daily users: new, current, back after 7–29 days, back after 30+. The Activation page shows how to simulate."], "simulate": ["Try it in a spreadsheet first", "Raise one rate a little, keep the others the same, and see how daily users change."], "Association": ["Two things that happen together", "This does not prove that one causes the other."], "operational capacity": ["What it takes to run the service", "Answer with names: which team runs it each day, with which skills, systems and money, and what is missing."], "KPIs": ["Key performance indicators", "The few numbers a team tracks to see if a service works."], "transaction": ["One task that a user does with the service", "For example one passport application. A user can start it and never finish it."], "control or comparison group": ["Similar people who do not get the service", "If your users improve more than they do, the service is the likely cause."], "independent teams": ["Evaluators from outside", "For example a university that did not build the service and gains nothing from a good result."], "manuals": ["Written step-by-step guides", "With them, a new team in another town can run the service the same way without asking you."], "Maryland": ["Maryland Scientific Methods Scale, for proof of cause", "It also runs from 1 to 5. Level 3 needs a comparison group there too; at level 5, chance picks the groups."], "cohorts": ["Groups of users who signed up in the same period", "For example all who joined in May. Compare the share still active after three months with that of the June group."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

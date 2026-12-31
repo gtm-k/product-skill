@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire, coach and promote PMs — product-skill</title>
+<meta name="description" content="Your team needs a product manager (PM), the one you have struggles, or you want the job yourself. This page shows how to choose on evidence, what to coach first, and how to prepare.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hire, coach and promote PMs — product-skill">
+<meta property="og:description" content="Your team needs a product manager (PM), the one you have struggles, or you want the job yourself. This page shows how to choose on evidence, what to coach first, and how to prepare.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#people-and-career .fw-card p.pc-lead { font-family: var(--serif); font-size: 21px; line-height: 1.3; color: var(--ink-800); margin: 2px 0 10px; text-wrap: balance; }
+#people-and-career .pc-lead b { font-weight: 600; }
+#people-and-career .fw-group .ps-h2 { text-wrap: balance; }
+#people-and-career .fw-card__name + p:not(.fw-src) { margin-top: 10px; }
+/* keys under a figure */
+#people-and-career figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#people-and-career .fw-voice figcaption { font-size: 13.5px; color: var(--ink-600); }
+#people-and-career .pc-k { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-600); white-space: nowrap; }
+#people-and-career .pc-k::before { content: ""; width: 13px; height: 13px; border-radius: 3px; box-sizing: border-box; flex: none; }
+#people-and-career .pc-k--dot::before { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-800); }
+#people-and-career .pc-k--one::before { border: 2px solid var(--accent); background: #cbbdeb; }
+#people-and-career .pc-k--have::before, #people-and-career .pc-k--dbl::before { background: var(--accent); }
+#people-and-career .pc-k--gap::before { background: repeating-linear-gradient(135deg, var(--tell) 0 2px, transparent 2px 5px); border: 1px solid var(--tell); }
+#people-and-career .pc-k--need::before { width: 4px; height: 15px; border-radius: 0; background: var(--ink-800); }
+#people-and-career .pc-k--base::before { background: repeating-linear-gradient(135deg, var(--ink-400) 0 2px, transparent 2px 5px); border: 1px solid var(--ink-400); }
+/* score sheet */
+#people-and-career .pc-sheet { margin: 2px 0 16px; display: grid; grid-template-columns: 92px 1fr; gap: 6px 12px; align-items: center; font-size: 13px; line-height: 1.35; color: var(--ink-600); }
+#people-and-career .pc-sheet__x { grid-column: 2; }
+#people-and-career .pc-sheet__x::after { content: " \2192"; content: " \2192" / ""; color: var(--ink-400); }
+#people-and-career .pc-sheet__y { text-align: right; }
+#people-and-career .pc-sheet__g { display: grid; gap: 4px; }
+#people-and-career .pc-sheet__r { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+#people-and-career .pc-sheet__r i { height: 25px; border: 1px solid rgba(26,23,18,.2); border-radius: 3px; background: var(--paper); display: flex; align-items: center; justify-content: center; gap: 4px; }
+#people-and-career .pc-sheet__r i.is-opt { border-style: dashed; background: none; }
+#people-and-career .pc-sheet__r i.is-one { border: 2px solid var(--accent); background: #cbbdeb; }
+#people-and-career .pc-sheet__r u { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-800); }
+#people-and-career .pc-sheet figcaption { grid-column: 2; display: flex; flex-wrap: wrap; gap: 3px 18px; margin-top: 4px; }
+/* interview signals: 1998 estimate, 2022 mean, 10th percentile */
+#people-and-career .fw-tablewrap { margin-bottom: 10px; }
+#people-and-career .pc-val th, #people-and-career .pc-val tbody th { vertical-align: middle; }
+#people-and-career .pc-val thead th { vertical-align: bottom; }
+#people-and-career .pc-val thead .is-now, #people-and-career .pc-val thead .is-p10, #people-and-career .pc-val thead .is-old { text-align: right; color: var(--ink-600); width: 12%; }
+#people-and-career .pc-val thead .is-old { width: 14%; padding-right: 14px; }
+#people-and-career .pc-val tbody th { width: 23%; padding: 13px 16px 13px 14px; font-size: 18px; }
+#people-and-career .pc-val thead .pc-val__c { padding-left: 14px; }
+#people-and-career .pc-val td.n { text-align: right; vertical-align: middle; font-size: 15px; line-height: 20px; }
+#people-and-career .pc-val td.is-now { font-size: 18px; font-weight: 700; }
+#people-and-career .pc-val tfoot td { border: 0; padding-top: 0; padding-bottom: 0; }
+#people-and-career .pc-val td.pc-ax { padding: 0 18px 0 0; }
+#people-and-career .pc-ax span { display: flex; justify-content: space-between; padding-left: calc(14.286% - 4px); font-size: 13px; line-height: 20px; color: var(--ink-600); }
+#people-and-career .pc-ax i { font-style: normal; }
+#people-and-career .pc-val td.is-old { padding-right: 14px; }
+#people-and-career .pc-val .is-top { background: rgba(124,58,237,.07); }
+#people-and-career .pc-val .is-top th { box-shadow: inset 4px 0 0 var(--accent); }
+#people-and-career .pc-val tbody tr:last-child > * { border-bottom: 0; }
+#people-and-career .pc-val thead .is-now::before, #people-and-career .pc-val thead .is-p10::before, #people-and-career .pc-val thead .is-old::before, #people-and-career .pc-val td.n[data-th]::before { content: ""; display: inline-block; box-sizing: border-box; margin-right: 7px; }
+#people-and-career .pc-val thead .is-now::before { width: 14px; height: 14px; border-radius: 50%; background: var(--accent-deep); vertical-align: -2px; }
+#people-and-career .pc-val thead .is-old::before { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--ink-400); vertical-align: -2px; }
+#people-and-career .pc-val thead .is-p10::before { width: 3px; height: 15px; background: var(--tell); vertical-align: -3px; }
+#people-and-career .pc-val td.pc-db { padding: 0 18px 0 0; vertical-align: middle; background: linear-gradient(var(--ink-400), var(--ink-400)) calc(14.286% - 3px) 0 / 1.5px 100% no-repeat; }
+#people-and-career .pc-db__t { position: relative; display: block; height: 24px; }
+#people-and-career .pc-db__t i { position: absolute; box-sizing: border-box; }
+#people-and-career .pc-db__t .fall { left: var(--l); width: calc(var(--r) - var(--l)); top: 9px; height: 6px; background: #cbbdeb; }
+#people-and-career .pc-db__t .low { left: var(--l); width: calc(var(--r) - var(--l)); top: 11px; height: 2px; background: var(--tell); }
+#people-and-career .pc-db__t .p10 { left: calc(var(--l) - 1.5px); width: 3px; top: 3px; height: 18px; background: var(--tell); }
+#people-and-career .pc-db__t .old { left: calc(var(--l) - 8px); width: 16px; height: 16px; top: 4px; border-radius: 50%; background: var(--cream-card); border: 2.5px solid var(--ink-400); }
+#people-and-career .pc-db__t .now { left: calc(var(--l) - 10px); width: 20px; height: 20px; top: 2px; border-radius: 50%; background: var(--accent-deep); border: 2px solid var(--cream-card); }
+/* gap sheet */
+#people-and-career .pc-gap { margin: 6px 0 16px; }
+#people-and-career .pc-gap__g { position: relative; display: grid; gap: 5px; padding: 30px 98px 0 0; }
+#people-and-career .pc-gap__r { display: grid; grid-template-columns: 158px 1fr; gap: 12px; align-items: center; }
+#people-and-career .pc-gap__n { font-size: 13.5px; line-height: 1.25; color: var(--ink-800); }
+#people-and-career .pc-gap__c { position: relative; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+#people-and-career .pc-gap__c i { height: 29px; border-radius: 2px; box-sizing: border-box; }
+#people-and-career .pc-gap__c .is-have { background: var(--accent); }
+#people-and-career .pc-gap__c .is-gap { background: repeating-linear-gradient(135deg, var(--tell) 0 2px, transparent 2px 6px); border: 1px solid var(--tell); }
+#people-and-career .pc-gap__c .is-no { border: 1px solid var(--hair); background: var(--paper); }
+#people-and-career .pc-gap__c .is-need { position: relative; }
+#people-and-career .pc-gap__c .is-need::after { content: ""; position: absolute; right: -4px; top: -4px; bottom: -4px; width: 4px; background: var(--ink-800); }
+#people-and-career .pc-gap__c .is-next { position: relative; }
+#people-and-career .pc-gap__c .is-next::after { content: ""; position: absolute; right: -3px; top: -4px; bottom: -4px; border-left: 3px dotted var(--ink-800); }
+#people-and-career .pc-gap__c b { position: absolute; bottom: calc(100% + 8px); right: calc(100% - var(--k) * 10%); font-size: 13px; line-height: 1; white-space: nowrap; color: var(--ink-800); }
+#people-and-career .pc-gap__c .is-sr { right: auto; left: calc(var(--k) * 10%); transform: translateX(-50%); font-weight: 400; color: var(--ink-600); }
+#people-and-career .pc-gap__top { position: absolute; right: 80px; top: 30px; height: 97px; width: 8px; border: solid var(--ink-800); border-width: 1.5px 1.5px 1.5px 0; }
+#people-and-career .pc-gap__l { position: absolute; right: 0; top: 68px; width: 72px; font-size: 13.5px; line-height: 20px; font-weight: 600; color: var(--ink-800); white-space: nowrap; }
+#people-and-career .pc-k--next::before { width: 0; height: 15px; border-left: 3px dotted var(--ink-800); border-radius: 0; }
+#people-and-career .pc-gap .pc-k--top { display: none; }
+#people-and-career .pc-k--top::before { width: 7px; height: 14px; border: solid var(--ink-800); border-width: 1.5px 1.5px 1.5px 0; border-radius: 0; }
+#people-and-career .pc-gap figcaption { display: flex; flex-wrap: wrap; gap: 3px 18px; margin-top: 10px; }
+/* svg text */
+#people-and-career svg text { font-family: var(--sans); font-size: 14px; fill: var(--ink-600); }
+#people-and-career svg .s { fill: var(--ink-800); font-weight: 600; }
+#people-and-career svg .b { fill: var(--tell); font-weight: 600; }
+#people-and-career svg .a { fill: var(--accent-deep); font-weight: 600; }
+#people-and-career .pc-clock svg, #people-and-career .pc-bell svg { width: 100%; max-width: 440px; height: auto; }
+#people-and-career .pc-clock .tk { fill: var(--accent); }
+#people-and-career .pc-clock .ax { stroke: var(--ink-800); stroke-width: 1.5; }
+#people-and-career .pc-clock .gd { stroke: var(--ink-400); stroke-width: 1; stroke-dasharray: 2 3; fill: none; }
+#people-and-career .pc-clock .ok { fill: var(--fix); }
+#people-and-career .pc-clock .ck { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#people-and-career .pc-clock .no { fill: none; stroke: var(--tell); stroke-width: 1.5; stroke-dasharray: 5 3; }
+/* situation, behavior, impact */
+#people-and-career .fw-card p.pc-sbi { font-family: var(--serif); font-size: 20px; line-height: 1.5; color: var(--ink-800); margin: 2px 0 14px; text-wrap: wrap; }
+#people-and-career .pc-nb { white-space: nowrap; }
+#people-and-career .pc-l { display: inline-grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: var(--accent-deep); color: #fff; font-family: var(--mono); font-size: 13px; line-height: 1; margin-right: 6px; vertical-align: 2px; }
+#people-and-career .pc-say { display: grid; gap: 18px; margin: 2px 0 22px; }
+#people-and-career .fw-card .pc-say p { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; line-height: 1.4; }
+#people-and-career .pc-say q { flex: none; position: relative; quotes: "\201C" "\201D"; padding: 9px 14px 10px; border: 2px solid var(--fix); border-radius: 14px; background: var(--paper); font-family: var(--serif); font-size: 18.5px; line-height: 1.25; color: var(--ink-800); }
+#people-and-career .pc-say q i { position: absolute; left: 20px; bottom: -8px; width: 12px; height: 12px; box-sizing: border-box; background: var(--paper); border: solid var(--fix); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#people-and-career .pc-say .is-no q { border-color: var(--tell); border-style: dashed; }
+#people-and-career .pc-say .is-no q i { border-color: var(--tell); }
+/* feedback: curve and wedge */
+#people-and-career .pc-bell .neg { fill: url(#pc-hatch); }
+#people-and-career .pc-bell .hb { fill: rgba(168,68,44,.10); }
+#people-and-career .pc-bell .hl { fill: rgba(168,68,44,.55); }
+#people-and-career .pc-bell .pos { fill: rgba(124,58,237,.14); }
+#people-and-career .pc-bell .ln { fill: none; stroke: var(--ink-800); stroke-width: 2; }
+#people-and-career .pc-bell .ax { fill: none; stroke: var(--ink-800); stroke-width: 1.5; }
+#people-and-career .pc-bell .av { fill: none; stroke: var(--accent-deep); stroke-width: 2; stroke-dasharray: 5 4; }
+#people-and-career .pc-fb { gap: 0; }
+#people-and-career .pc-fb > .fw-fig { margin: 0 0 16px; }
+#people-and-career .pc-wedge { margin: 12px 0 14px; }
+#people-and-career .pc-wedge__b { position: relative; height: 48px; }
+#people-and-career .pc-wedge__b i, #people-and-career .pc-wedge__b u { position: absolute; inset: 0; background: rgba(124,58,237,.14); clip-path: polygon(0 0, 100% 80%, 100% 100%, 0 100%); }
+#people-and-career .pc-wedge__b u { background: var(--accent); clip-path: polygon(0 0, 100% 80%, 100% calc(80% + 4px), 0 4px); }
+#people-and-career .pc-wedge__b span { position: absolute; left: 12px; bottom: 7px; color: var(--accent-deep); font-weight: 600; font-size: 13.5px; line-height: 1.2; }
+#people-and-career .pc-wedge__e { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; line-height: 20px; color: var(--ink-600); }
+#people-and-career .pc-wedge__x { display: flex; align-items: center; gap: 10px; font-size: 13.5px; line-height: 20px; color: var(--ink-600); border-top: 1.5px solid var(--ink-800); padding-top: 5px; }
+#people-and-career .pc-wedge__x i { flex: 1; border-top: 1.5px solid var(--ink-400); position: relative; }
+#people-and-career .pc-wedge__x .is-end::after { content: ""; position: absolute; right: 0; top: -5px; width: 7px; height: 7px; border: solid var(--ink-400); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+/* Peter Principle: each pair has its own scale */
+#people-and-career .pc-pp { margin: 6px 0 16px; display: grid; grid-template-columns: 1fr 34px 1fr; gap: 10px 8px; }
+#people-and-career .pc-pp__c { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid var(--ink-800); }
+#people-and-career .pc-pp__c::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(106px * var(--b)); border-top: 1.5px dashed var(--ink-800); }
+#people-and-career .pc-col b { display: block; height: 24px; font-size: 13.5px; line-height: 20px; text-align: center; white-space: nowrap; }
+#people-and-career .pc-col div { height: 106px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+#people-and-career .pc-col i { display: block; width: 58px; height: var(--h); box-sizing: border-box; }
+#people-and-career .pc-pp figure { margin: 0; }
+#people-and-career .pc-pp figure figcaption { margin-top: 7px; font-size: 13.5px; line-height: 1.35; text-align: center; color: var(--ink-600); }
+#people-and-career .pc-pp__a { align-self: center; text-align: center; font-size: 24px; color: var(--ink-400); }
+#people-and-career .fw-card p.pc-pp__k { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 3px 18px; margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#people-and-career .is-base i { background: repeating-linear-gradient(135deg, var(--ink-400) 0 2px, transparent 2px 7px); border: 1px solid var(--ink-400); border-bottom: 0; }
+#people-and-career .is-dbl i { background: var(--accent); }
+#people-and-career .is-base b { font-weight: 400; color: var(--ink-600); }
+/* promote or hire outside */
+#people-and-career .pc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; margin: 2px 0 18px; }
+#people-and-career .fw-card .pc-two p { margin: 0; border-top: 2px solid var(--accent); padding-top: 10px; }
+#people-and-career .pc-who { font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1; }
+#people-and-career .pc-move { display: grid; grid-template-columns: 1fr 236px; gap: 10px 22px; align-items: center; margin: auto 0; padding-bottom: 14px; }
+#people-and-career .pc-move p { margin: 0; }
+#people-and-career .pc-arrows { margin: 0; }
+#people-and-career .pc-arrows svg { width: 236px; height: auto; overflow: visible; }
+#people-and-career .pc-arrows .go { stroke: var(--accent); stroke-width: 4; fill: none; }
+#people-and-career .pc-arrows .gh, #people-and-career .pc-arrows circle { fill: var(--accent); }
+#people-and-career .pc-arrows circle { fill: var(--ink-800); }
+#people-and-career .pc-arrows .bo { stroke: var(--tell); stroke-width: 3; stroke-dasharray: 6 5; }
+#people-and-career .pc-arrows .bx { stroke: var(--tell); stroke-width: 3.5; stroke-linecap: round; }
+/* promotion packet */
+#people-and-career .fw-card p.pc-ltop { margin: 0 0 4px; }
+#people-and-career .pc-form { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+#people-and-career .pc-form--one { grid-template-columns: 1fr; margin-bottom: 14px; }
+#people-and-career .pc-form.pc-iv { margin: 0 0 16px; align-content: start; }
+#people-and-career .pc-form.pc-iv li { padding: 14px 0; line-height: 1.5; color: var(--ink-600); }
+#people-and-career .pc-form.pc-iv li:first-child { padding-top: 0; }
+#people-and-career .pc-form.pc-iv li:last-child { border-bottom: 0; }
+#people-and-career .pc-form li { border-bottom: 1px solid var(--hair); padding: 7px 0; font-size: 15px; line-height: 1.4; color: var(--ink-800); }
+#people-and-career .pc-docs { list-style: none; counter-reset: d; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+#people-and-career .pc-docs li { counter-increment: d; font-size: 14px; line-height: 1.4; }
+#people-and-career .pc-docs svg { height: 124px; max-width: 100%; width: auto; margin-bottom: 8px; }
+#people-and-career .pc-docs span::before { content: counter(d); font-family: var(--mono); font-size: 12px; color: var(--accent-deep); display: block; }
+#people-and-career .pc-docs .pg { fill: var(--paper); stroke: var(--ink-400); stroke-width: 1.5; }
+#people-and-career .pc-docs .fd { fill: none; stroke: var(--ink-400); stroke-width: 1.5; }
+#people-and-career .pc-docs .hd { fill: var(--accent); }
+#people-and-career .pc-docs .tx { fill: var(--ink-400); }
+#people-and-career .pc-docs .bl { stroke: var(--ink-400); stroke-width: 1; stroke-dasharray: 2 2; }
+#people-and-career .pc-docs .ed { stroke: var(--tell); stroke-width: 2; fill: none; }
+#people-and-career .pc-docs .cm { fill: var(--paper); stroke: var(--tell); stroke-width: 1.5; }
+#people-and-career .pc-docs .fx { fill: #cbbdeb; stroke: var(--accent); stroke-width: 1.5; }
+#people-and-career .pc-docs .ar { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+/* rubric: every score must reach the line */
+#people-and-career .pc-rub { position: relative; margin: 2px 0 0; padding-top: 20px; }
+#people-and-career .pc-rub ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+#people-and-career .pc-rub li { display: grid; grid-template-columns: 146px 1fr; gap: 12px; align-items: center; font-size: 14.5px; line-height: 1.3; color: var(--ink-800); }
+#people-and-career .pc-rub__t { height: 20px; background: var(--sh-track); border-radius: 2px; }
+#people-and-career .pc-rub__t i { display: block; height: 100%; width: var(--v); background: var(--accent); border-radius: 0 3px 3px 0; }
+#people-and-career .pc-rub__t .is-low { background: repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.35) 3px 7px); }
+#people-and-career .pc-rub__h { position: absolute; left: 158px; right: 0; top: 0; bottom: -3px; pointer-events: none; }
+#people-and-career .pc-rub__h i { position: absolute; left: 60%; top: 0; bottom: 0; border-left: 2px dashed var(--ink-800); padding-left: 6px; font-style: normal; font-size: 13px; line-height: 14px; font-weight: 600; color: var(--ink-800); }
+#people-and-career .fw-card p.pc-rub__f { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin: 8px 0 14px; }
+/* Project Oxygen */
+#people-and-career .pc-oxy { margin: 12px 0 16px; }
+#people-and-career .pc-oxy__t { position: relative; height: 74px; }
+#people-and-career .pc-oxy__t small { display: block; font-family: var(--sans); font-weight: 400; font-size: 13px; line-height: 18px; letter-spacing: 0; color: var(--ink-600); }
+#people-and-career .pc-oxy__t::before { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 4px; border-radius: 2px; background: var(--sh-track); }
+#people-and-career .pc-oxy__t i { position: absolute; left: calc(var(--l) - 8px); bottom: 0; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; }
+#people-and-career .pc-oxy__t i.a { border: 3px solid var(--accent-deep); background: var(--cream-card); }
+#people-and-career .pc-oxy__t i.b { background: var(--accent-deep); }
+#people-and-career .pc-oxy__t b { position: absolute; bottom: 22px; font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1; }
+#people-and-career .pc-oxy__t b.a { right: calc(100% - var(--l)); text-align: right; }
+#people-and-career .pc-oxy__t b.b { left: var(--l); }
+#people-and-career .pc-oxy__x { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-400); margin-top: 3px; }
+/* a question that separates, and one that does not */
+#people-and-career .pc-sep { margin: 4px 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 26px; font-size: 13px; line-height: 1.3; }
+#people-and-career .pc-sep b { font-size: 13.5px; }
+#people-and-career .pc-sep__p { display: grid; grid-template-columns: 42px 1fr; gap: 0 6px; margin: 6px 0 4px; color: var(--ink-600); }
+#people-and-career .pc-sep__p svg { grid-column: 2; grid-row: 1 / 3; width: 100%; height: auto; }
+#people-and-career .pc-sep__p .y1 { grid-row: 1; padding-top: 8px; }
+#people-and-career .pc-sep__p .y2 { grid-row: 2; align-self: end; padding-bottom: 8px; }
+#people-and-career .pc-sep .x { display: block; padding-left: 48px; color: var(--ink-600); }
+#people-and-career .pc-sep .ax { fill: none; stroke: var(--ink-800); stroke-width: 1.5; }
+#people-and-career .pc-sep circle { fill: var(--accent); }
+#people-and-career .pc-sep rect { fill: var(--cream-card); stroke: var(--tell); stroke-width: 2.5; }
+#people-and-career .pc-sep .is-rev b { color: var(--tell); }
+#people-and-career .pc-sep figcaption { grid-column: 1 / -1; }
+@media (max-width: 1000px) {
+  #people-and-career .pc-move { grid-template-columns: 1fr; }
+  #people-and-career .pc-docs { grid-template-columns: 1fr 1fr; }
+  #people-and-career .pc-pp { grid-template-columns: 1fr 18px 1fr; gap: 10px 4px; }
+  #people-and-career .pc-col b { font-size: 12.5px; }
+  #people-and-career .pc-col i { width: 44px; }
+  #people-and-career .pc-oxy__t b { font-size: 19px; }
+  #people-and-career .pc-sep { gap: 14px 14px; }
+  #people-and-career .pc-sep .x { padding-left: 0; text-align: right; }
+}
+@media (min-width: 681px) { #people-and-career .pc-fb { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 0 34px; } #people-and-career .pc-fb > .pc-bell { grid-column: 2; grid-row: 1 / 3; align-self: center; } }
+@media (min-width: 760px) and (max-width: 1039px) { #people-and-career .fw-grid > .is-third { grid-column: span 6; } }
+@media (min-width: 760px) and (max-width: 1000px) { #people-and-career .pc-docs svg { height: 92px; } }
+@media (min-width: 681px) and (max-width: 859px) { #people-and-career .pc-val tbody th { font-size: 16.5px; width: 26%; } #people-and-career .pc-form.pc-iv { margin-bottom: 0; } }
+@media (max-width: 680px) {
+  #people-and-career .pc-val, #people-and-career .pc-val tbody { display: block; }
+  #people-and-career .fw-tablewrap .fw-table.pc-val { min-width: 0; }
+  #people-and-career .pc-val thead { display: block; }
+  #people-and-career .pc-val thead tr { display: flex; flex-wrap: wrap; gap: 4px 14px; border-bottom: 2px solid var(--ink-800); padding: 0 0 9px; }
+  #people-and-career .pc-val thead .is-now, #people-and-career .pc-val thead .is-p10, #people-and-career .pc-val thead .is-old { display: block; width: auto; padding: 0; border: 0; text-align: left; }
+  #people-and-career .pc-val thead .pc-val__c { display: block; flex: 1 0 100%; padding: 0 0 4px; border: 0; }
+  #people-and-career .pc-val tbody tr { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 12px; padding: 11px 10px 10px; border-bottom: 1px solid var(--hair); }
+  #people-and-career .pc-val tbody tr.is-top { box-shadow: inset 4px 0 0 var(--accent); padding-left: 14px; }
+  #people-and-career .pc-val tbody tr:not(.is-top) { padding-left: 14px; }
+  #people-and-career .pc-val tbody th, #people-and-career .pc-val td.pc-db { grid-column: 1 / -1; width: auto; padding: 0; border: 0; }
+  #people-and-career .pc-val .is-top th { box-shadow: none; }
+  #people-and-career .pc-val td.n { padding: 0; border: 0; text-align: left; white-space: normal; }
+  #people-and-career .pc-val td.n[data-th]::before { width: 11px; height: 11px; border-radius: 50%; }
+  #people-and-career .pc-val td.is-now[data-th]::before { background: var(--accent-deep); }
+  #people-and-career .pc-val td.is-old[data-th]::before { border: 2px solid var(--ink-400); }
+  #people-and-career .pc-val td.is-p10[data-th]::before { width: 3px; height: 13px; border-radius: 0; background: var(--tell); vertical-align: -2px; }
+  #people-and-career .pc-val td.is-now { font-size: 16px; }
+  #people-and-career .pc-val tfoot { display: block; padding: 0 10px 0 14px; }
+  #people-and-career .pc-val tfoot tr, #people-and-career .pc-val tfoot td.pc-ax { display: block; padding: 0; }
+  #people-and-career .pc-val tfoot td:not(.pc-ax) { display: none; }
+  #people-and-career .pc-db__t { margin: 2px 0; }
+  #people-and-career .pc-val td.pc-db { background-position-x: calc(14.286% - .5px); }
+  #people-and-career .pc-sheet { grid-template-columns: auto auto; gap: 6px 0; }
+  #people-and-career .pc-sheet__y { text-align: left; order: -2; }
+  #people-and-career .pc-sheet__y::before { content: "\2193\00a0"; content: "\2193\00a0" / ""; color: var(--ink-400); }
+  #people-and-career .pc-sheet__x { grid-column: auto; order: -1; text-align: right; }
+  #people-and-career .pc-sheet__g, #people-and-career .pc-sheet figcaption { grid-column: 1 / -1; }
+  #people-and-career .pc-gap__g { padding-right: 18px; padding-top: 0; }
+  #people-and-career .pc-gap__l { display: none; }
+  #people-and-career .pc-gap__top { right: 0; top: 40px; height: 137px; }
+  #people-and-career .pc-gap .pc-k--top { display: inline-flex; }
+  #people-and-career .pc-gap__c b { font-size: 12.5px; }
+  #people-and-career .pc-gap__r { grid-template-columns: 1fr; gap: 3px; }
+  #people-and-career .pc-gap__r:first-child .pc-gap__c { margin-top: 20px; }
+  #people-and-career .pc-form { gap: 0 16px; }
+  #people-and-career .pc-rub li { grid-template-columns: 128px 1fr; }
+  #people-and-career .pc-rub__h { left: 140px; }
+  #people-and-career .pc-form.pc-iv { margin-bottom: 4px; }
+}
+@media (max-width: 480px) {
+  #people-and-career .pc-col b { height: 40px; line-height: 17px; white-space: normal; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; box-sizing: border-box; }
+  #people-and-career .pc-col b { max-width: 54px; margin: 0 auto; text-align: center; }
+  #people-and-career .pc-two { grid-template-columns: 1fr; }
+}
+@media (max-width: 374px) {
+  #people-and-career .pc-sheet__r u { width: 7px; height: 7px; }
+  #people-and-career .pc-sheet__r i { gap: 2px; }
+  #people-and-career svg text { font-size: 15.5px; }
+  #people-and-career .pc-say q { font-size: 16.5px; padding: 8px 11px 9px; }
+  #people-and-career .pc-say p { gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#people-and-career-hire" data-target="Hire on evidence"><span class="ps-rail__label">Hire on evidence</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#people-and-career-coach" data-target="Coach to competence"><span class="ps-rail__label">Coach to competence</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#people-and-career-promote" data-target="Promote, get promoted, get hired"><span class="ps-rail__label">Promote, get promoted, get hired</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#people-and-career-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#people-and-career-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#people-and-career-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="people-and-career">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#people">People and special settings</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Hire, coach and promote PMs</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Your team needs a product manager (PM), the one you have struggles, or you want the job yourself. This page shows how to choose on evidence, what to coach first, and how to prepare.</p></div>
+  <p class="fw-start"><b>Start here:</b> Rate one PM, or yourself, skill by skill: the level the role needs, then today’s level (first coaching card). Work on the top three gaps.</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#people-and-career-hire"><b>Hire on evidence</b><span>score every candidate the same way</span></a></li><li><a href="#people-and-career-coach"><b>Coach to competence</b><span>find and close skill gaps</span></a></li><li><a href="#people-and-career-promote"><b>Promote, get promoted, get hired</b><span>decide, or prepare yourself</span></a></li><li><a href="#people-and-career-measure"><b>Measure it</b><span>shows if it worked</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#people-and-career-signals">Which interview signals predict performance?</a></li><li><a href="#people-and-career-gaps">How do I coach a struggling PM?</a></li><li><a href="#people-and-career-outside">Promote or hire outside?</a></li><li><a href="#people-and-career-packet">How do I get promoted?</a></li><li><a href="#people-and-career-rubric">How do I pass product sense interviews?</a></li><li><a href="#people-and-career-measure">Is my coaching working?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="people-and-career-hire" data-screen-label="Hire on evidence"><div class="ps-inner">
+  <h2 class="ps-h2">Hire on evidence</h2>
+  <p class="fw-why">Evidence means scoring every candidate the same way, so that a pleasant talk does not decide.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="Structured interview">
+      <h3 class="fw-card__name">Structured interview</h3>
+      <p class="fw-src"><a href="https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/guide.pdf" target="_blank" rel="noopener">US Office of Personnel Management, 2008</a></p>
+      <div class="fw-cols">
+        <ul class="pc-form pc-form--one pc-iv" role="list">
+          <li>Every candidate gets the <b>same questions in the same order</b>.</li>
+          <li>Test <b>4–6 competencies</b> (skills) on <b>one scale</b> of 5–7 levels, with agreed behavior examples per level.<br>Example (ours): “Describe a time data changed your plan.” Lowest level: names no data; highest: names data, decision and result.</li>
+          <li>2–3 interviewers <b>score alone, straight after</b>, then agree one score per competency.</li>
+        </ul>
+        <figure class="pc-sheet" data-viz role="img" aria-label="Schematic: one row per competency, 4–6 rows; one scale of 5–7 levels. Three interviewers score alone, then agree one score in each row."><span class="pc-sheet__x">one scale, 5–7 levels</span><span class="pc-sheet__y">4–6 competencies</span><div class="pc-sheet__g"><div class="pc-sheet__r"><i></i><i></i><i></i><i class="is-one"><u></u><u></u></i><i><u></u></i><i class="is-opt"></i><i class="is-opt"></i></div><div class="pc-sheet__r"><i></i><i><u></u></i><i class="is-one"><u></u></i><i></i><i><u></u></i><i class="is-opt"></i><i class="is-opt"></i></div><div class="pc-sheet__r"><i></i><i></i><i></i><i></i><i class="is-one"><u></u><u></u><u></u></i><i class="is-opt"></i><i class="is-opt"></i></div><div class="pc-sheet__r"><i></i><i></i><i><u></u></i><i class="is-one"><u></u><u></u></i><i></i><i class="is-opt"></i><i class="is-opt"></i></div><div class="pc-sheet__r"><i class="is-opt"></i><i class="is-opt"></i><i class="is-opt"></i><i class="is-opt"></i><i class="is-opt"></i><i class="is-opt"></i><i class="is-opt"></i></div><div class="pc-sheet__r"><i class="is-opt"></i><i class="is-opt"></i><i class="is-opt"></i><i class="is-opt"></i><i class="is-opt"></i><i class="is-opt"></i><i class="is-opt"></i></div></div><figcaption><span class="pc-k pc-k--dot">score alone</span><span class="pc-k pc-k--one">then agree one score</span><span>Schematic</span></figcaption></figure>
+      </div>
+      <p class="fw-limit"><span>Not PM-specific. Interviews, like tests, can carry legal risk: ask a local lawyer about adverse impact, when groups the law protects fail more often (AI screens: <span class="pc-nb">→ <a class="fw-ref" href="../../guide/ai-native/index.html">AI-native guide</a></span>).</span></p>
+    </article>
+    <article class="fw-card" id="people-and-career-signals" data-entry="Revised selection validities">
+      <h3 class="fw-card__name">Revised selection validities</h3>
+      <p class="fw-src"><a href="https://doi.org/10.1037/apl0000994" target="_blank" rel="noopener">Sackett, Zhang, Berry, Lievens, 2022</a>; table: six of 25 predictors, <a href="https://static1.squarespace.com/static/5dd4c2c45ccc387bd8ffb210/t/64fc6585cdab061b3887be16/1694262661826/Revisiting_the_design_of_selection_systems_in_light_of_new_findings_regarding_the_validity_of_widely_used_predictors.pdf" target="_blank" rel="noopener">2023 update</a></p>
+      <p class="fw-plain">The table shows how closely hiring signals go with job performance (validity). 0 is no link, 1 a perfect link. The 10th percentile is the low end: one result in ten is weaker. The higher it is, the safer the signal. The 1998 values are the older estimate.</p>
+      <p class="fw-plain">Example (ours, if scores and performance follow a bell curve together): of two candidates, the higher scorer does better in about 64 of 100 cases at .42, 56 at .19, 50 at 0.</p>
+      <p class="pc-lead"><span class="fw-ours">In our view</span>, <b>base your hiring on the top three rows</b> and drop years-of-experience filters.</p>
+      <p>Skip knowledge and work sample tests (a trial piece of the job) for trainee roles.</p>
+      <div class="fw-tablewrap"><table class="fw-table pc-val" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" colspan="2" class="pc-val__c">Correlation with job performance, corrected for data limits (many studies combined, not PM-specific)</th><th scope="col" role="columnheader" class="is-now">Mean, 2022</th><th scope="col" role="columnheader" class="is-p10">10th percentile</th><th scope="col" role="columnheader" class="is-old"><a href="https://doi.org/10.1037/0033-2909.124.2.262" target="_blank" rel="noopener">Schmidt and Hunter, 1998</a></th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row" class="is-top"><th scope="row" role="rowheader">Structured interview</th><td role="cell" class="pc-db"><span class="pc-db__t" data-viz aria-hidden="true"><i class="fall" style="--l:74.29%;--r:87.14%"></i><i class="low" style="--l:40.00%;--r:74.29%"></i><i class="p10" style="--l:40.00%"></i><i class="old" style="--l:87.14%"></i><i class="now" style="--l:74.29%"></i></span></td><td role="cell" class="n is-now" data-th="Mean, 2022">.42</td><td role="cell" class="n is-p10" data-th="10th percentile">.18</td><td role="cell" class="n is-old" data-th="Schmidt and Hunter, 1998">.51</td></tr>
+          <tr role="row" class="is-top"><th scope="row" role="rowheader">Job knowledge test</th><td role="cell" class="pc-db"><span class="pc-db__t" data-viz aria-hidden="true"><i class="fall" style="--l:71.43%;--r:82.86%"></i><i class="low" style="--l:47.14%;--r:71.43%"></i><i class="p10" style="--l:47.14%"></i><i class="old" style="--l:82.86%"></i><i class="now" style="--l:71.43%"></i></span></td><td role="cell" class="n is-now" data-th="Mean, 2022">.40</td><td role="cell" class="n is-p10" data-th="10th percentile">.23</td><td role="cell" class="n is-old" data-th="Schmidt and Hunter, 1998">.48</td></tr>
+          <tr role="row" class="is-top"><th scope="row" role="rowheader">Work sample test</th><td role="cell" class="pc-db"><span class="pc-db__t" data-viz aria-hidden="true"><i class="fall" style="--l:61.43%;--r:91.43%"></i><i class="low" style="--l:44.29%;--r:61.43%"></i><i class="p10" style="--l:44.29%"></i><i class="old" style="--l:91.43%"></i><i class="now" style="--l:61.43%"></i></span></td><td role="cell" class="n is-now" data-th="Mean, 2022">.33</td><td role="cell" class="n is-p10" data-th="10th percentile">.21</td><td role="cell" class="n is-old" data-th="Schmidt and Hunter, 1998">.54</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Cognitive ability test <small>(21st-century studies: .22, <a href="https://doi.org/10.1037/apl0001159" target="_blank" rel="noopener">Sackett and others, 2024</a>)</small></th><td role="cell" class="pc-db"><span class="pc-db__t" data-viz aria-hidden="true"><i class="fall" style="--l:58.57%;--r:87.14%"></i><i class="low" style="--l:32.86%;--r:58.57%"></i><i class="p10" style="--l:32.86%"></i><i class="old" style="--l:87.14%"></i><i class="now" style="--l:58.57%"></i></span></td><td role="cell" class="n is-now" data-th="Mean, 2022">.31</td><td role="cell" class="n is-p10" data-th="10th percentile">.13</td><td role="cell" class="n is-old" data-th="Schmidt and Hunter, 1998">.51</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Unstructured interview</th><td role="cell" class="pc-db"><span class="pc-db__t" data-viz aria-hidden="true"><i class="fall" style="--l:41.43%;--r:68.57%"></i><i class="low" style="--l:12.86%;--r:41.43%"></i><i class="p10" style="--l:12.86%"></i><i class="old" style="--l:68.57%"></i><i class="now" style="--l:41.43%"></i></span></td><td role="cell" class="n is-now" data-th="Mean, 2022">.19</td><td role="cell" class="n is-p10" data-th="10th percentile">−.01</td><td role="cell" class="n is-old" data-th="Schmidt and Hunter, 1998">.38</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Years of experience</th><td role="cell" class="pc-db"><span class="pc-db__t" data-viz aria-hidden="true"><i class="fall" style="--l:24.29%;--r:40.00%"></i><i class="low" style="--l:4.29%;--r:24.29%"></i><i class="p10" style="--l:4.29%"></i><i class="old" style="--l:40.00%"></i><i class="now" style="--l:24.29%"></i></span></td><td role="cell" class="n is-now" data-th="Mean, 2022">.07</td><td role="cell" class="n is-p10" data-th="10th percentile">−.07</td><td role="cell" class="n is-old" data-th="Schmidt and Hunter, 1998">.18</td></tr>
+        </tbody><tfoot aria-hidden="true" data-viz><tr><td></td><td class="pc-ax"><span><i>0</i><i>stronger link →</i></span></td><td colspan="3"></td></tr></tfoot></table></div>
+      <p class="fw-limit"><span>At the low end (.18), structured interviews are no better than the average unstructured one (.19). Critics want larger corrections (<a href="https://doi.org/10.1037/apl0001078" target="_blank" rel="noopener">Oh, Le, Roth, 2023</a>).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="people-and-career-coach" data-screen-label="Coach to competence"><div class="ps-inner">
+  <h2 class="ps-h2">Coach to competence</h2>
+  <p class="fw-why">Competent means good enough for the role. Find the skill gaps and learn to talk about them.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-two" id="people-and-career-gaps" data-entry="PM coaching gap analysis">
+      <h3 class="fw-card__name">PM coaching gap analysis</h3>
+      <p class="fw-src"><a href="https://www.svpg.com/coaching-tools-the-assessment/" target="_blank" rel="noopener">Marty Cagan, SVPG, 2019</a></p>
+      <p>Rate each skill (such as customer knowledge, data, strategy, leadership; our list: → <a class="fw-ref" href="../../guide/career/index.html">Career guide</a>) <b>twice, <span class="pc-nb">1–10</span></b>: the level the role needs, then today’s level. <b>Coach the top three gaps first</b>; review weekly.</p>
+      <figure class="pc-gap" data-viz role="img" aria-label="Schematic: five skills (stakeholder management, customer knowledge, data, strategy, leadership) rated 1–10, today’s level and the level the role needs. The top three gaps are marked: coach these first. For stakeholder management the need is 7 for PMs and 9 for senior PMs."><div class="pc-gap__g"><div class="pc-gap__r is-top"><span class="pc-gap__n">stakeholder management</span><span class="pc-gap__c"><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-gap"></i><i class="is-gap"></i><i class="is-gap"></i><i class="is-gap is-need"></i><i class="is-no"></i><i class="is-no is-next"></i><i class="is-no"></i><b style="--k:7">7 for PMs</b><b class="is-sr" style="--k:9">9 for senior PMs</b></span></div><div class="pc-gap__r is-top"><span class="pc-gap__n">customer knowledge</span><span class="pc-gap__c"><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-gap"></i><i class="is-gap"></i><i class="is-gap is-need"></i><i class="is-no"></i><i class="is-no"></i></span></div><div class="pc-gap__r is-top"><span class="pc-gap__n">data</span><span class="pc-gap__c"><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-gap"></i><i class="is-gap is-need"></i><i class="is-no"></i><i class="is-no"></i><i class="is-no"></i><i class="is-no"></i></span></div><div class="pc-gap__r"><span class="pc-gap__n">strategy</span><span class="pc-gap__c"><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-gap is-need"></i><i class="is-no"></i></span></div><div class="pc-gap__r"><span class="pc-gap__n">leadership</span><span class="pc-gap__c"><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-have"></i><i class="is-have is-need"></i><i class="is-no"></i><i class="is-no"></i><i class="is-no"></i><i class="is-no"></i><i class="is-no"></i></span></div><span class="pc-gap__top"></span><span class="pc-gap__l">coach first</span></div><figcaption><span class="pc-k pc-k--have">today’s level</span><span class="pc-k pc-k--gap">gap</span><span class="pc-k pc-k--need">the level the role needs</span><span class="pc-k pc-k--next">the next level</span><span class="pc-k pc-k--top">coach first</span><span>Schematic; only 7 and 9 are Cagan’s</span></figcaption></figure>
+      <p>Target for stakeholder management (working with people who have a say, such as department heads): 7 for PMs, 9 for senior PMs. Gaps closed? Enter the next level’s targets: <b>the sheet becomes a promotion plan</b>.</p>
+      <p class="fw-limit"><span>One manager’s judgment; compare the PM’s own rating.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="New-PM coaching clock">
+      <h3 class="fw-card__name">New-PM coaching clock</h3>
+      <p class="fw-src"><a href="https://www.svpg.com/coaching-tools-the-one-on-one/" target="_blank" rel="noopener">Cagan, 2019</a></p>
+      <p>A one-to-one (1:1) talk of <b>at least 30 minutes every week</b>; 2–3 a week, or daily, <b>until a new PM is competent</b>, normally within <span class="pc-nb">2–3 months</span>.</p>
+      <p>If not within 3–6 months, Cagan says, help them find a more suitable job.</p>
+      <figure class="fw-fig pc-clock" data-viz><svg viewBox="0 0 310 126" role="img" aria-label="Schematic, six months: 2–3 a week until competent, normally within 2–3 months, then every week. If not within 3–6 months, a more suitable job.">
+        <text x="0" y="14" class="s">2–3 a week</text><text x="134.3" y="14" class="s">every week</text>
+        <g class="tk"><rect x="1.0" y="24" width="2.4" height="34"/><rect x="7.0" y="24" width="2.4" height="34"/><rect x="12.9" y="24" width="2.4" height="34"/><rect x="16.9" y="24" width="2.4" height="34"/><rect x="20.9" y="24" width="2.4" height="34"/><rect x="24.8" y="24" width="2.4" height="34"/><rect x="30.8" y="24" width="2.4" height="34"/><rect x="36.8" y="24" width="2.4" height="34"/><rect x="40.7" y="24" width="2.4" height="34"/><rect x="44.7" y="24" width="2.4" height="34"/><rect x="48.7" y="24" width="2.4" height="34"/><rect x="54.7" y="24" width="2.4" height="34"/><rect x="60.6" y="24" width="2.4" height="34"/><rect x="64.6" y="24" width="2.4" height="34"/><rect x="68.6" y="24" width="2.4" height="34"/><rect x="72.5" y="24" width="2.4" height="34"/><rect x="78.5" y="24" width="2.4" height="34"/><rect x="84.5" y="24" width="2.4" height="34"/><rect x="88.4" y="24" width="2.4" height="34"/><rect x="92.4" y="24" width="2.4" height="34"/><rect x="96.4" y="24" width="2.4" height="34"/><rect x="102.3" y="24" width="2.4" height="34"/><rect x="108.3" y="24" width="2.4" height="34"/><rect x="112.3" y="24" width="2.4" height="34"/><rect x="116.3" y="24" width="2.4" height="34"/><rect x="120.2" y="24" width="2.4" height="34"/><rect x="126.2" y="24" width="2.4" height="34"/><rect x="132.2" y="24" width="2.4" height="34"/><rect x="144.1" y="24" width="2.4" height="34"/><rect x="156.0" y="24" width="2.4" height="34"/><rect x="167.9" y="24" width="2.4" height="34"/><rect x="179.8" y="24" width="2.4" height="34"/><rect x="191.8" y="24" width="2.4" height="34"/><rect x="203.7" y="24" width="2.4" height="34"/><rect x="215.6" y="24" width="2.4" height="34"/><rect x="227.5" y="24" width="2.4" height="34"/><rect x="239.5" y="24" width="2.4" height="34"/><rect x="251.4" y="24" width="2.4" height="34"/><rect x="263.3" y="24" width="2.4" height="34"/><rect x="275.2" y="24" width="2.4" height="34"/><rect x="287.2" y="24" width="2.4" height="34"/><rect x="299.1" y="24" width="2.4" height="34"/></g>
+        <path class="ax" d="M0 64H310"/><path class="gd" d="M103.3 64V78M155 64V78M309.5 64V78"/>
+        <rect class="ok" x="103.3" y="78" width="51.7" height="44" rx="2"/><path class="ck" d="M118.5 100.5l7.5 7.5 14-15"/><text x="94" y="97" text-anchor="end">2–3 months</text><text x="94" y="114" class="s" text-anchor="end">competent</text>
+        <rect class="no" x="156" y="79" width="153" height="42" rx="2"/><text x="166" y="97">if not, 3–6 months</text><text x="166" y="114" class="s">a more suitable job</text>
+      </svg><figcaption>Schematic; one line is one 1:1</figcaption></figure>
+      <p class="fw-limit"><span>Rule of thumb. First ask human resources and a lawyer: rules differ by place.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Situation–Behavior–Impact, SBI">
+      <h3 class="fw-card__name">Situation–Behavior–Impact, SBI</h3>
+      <p class="fw-src"><a href="https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/" target="_blank" rel="noopener">Center for Creative Leadership</a></p>
+      <p class="fw-plain">Give feedback without a verdict.</p>
+      <p class="pc-sbi">Name <span class="pc-nb"><span class="pc-l" data-viz aria-hidden="true">S</span><b>the moment</b>,</span> <span class="pc-nb"><span class="pc-l" data-viz aria-hidden="true">B</span><b>the behavior</b></span> you saw and <span class="pc-nb"><span class="pc-l" data-viz aria-hidden="true">I</span><b>its effect</b>.</span></p>
+      <p class="fw-plain">Example (ours): “In today’s review (moment), you interrupted me twice (behavior), so I could not finish the budget (effect).”</p>
+      <div class="pc-say"><p><q>You interrupted me<i></i></q> is behavior;</p><p class="is-no"><q>you were rude<i></i></q> is a verdict.</p></div>
+      <p>The center’s extension, SBII, then <b>asks about intent</b>.</p>
+      <p class="fw-limit"><span>Supporting research is the center’s own.</span></p>
+    </article>
+    <article class="fw-card is-two" data-entry="Feedback can lower performance">
+      <h3 class="fw-card__name">Feedback can lower performance</h3>
+      <p class="fw-src"><a href="https://doi.org/10.1037/0033-2909.119.2.254" target="_blank" rel="noopener">Kluger, DeNisi, 1996</a></p>
+      <div class="fw-cols pc-fb">
+        <p>Across 607 effect sizes (measured results), <b>feedback helped on average</b> (.41 standard deviations; one is the typical distance from average), but <b>over <span class="pc-nb">one-third</span> of attempts lowered performance</b>.</p>
+        <figure class="fw-fig pc-bell" data-viz><svg viewBox="0 10 320 190" role="img" aria-label="Schematic curve of effect sizes: the average is .41, right of 0; over one-third of the area is left of 0, where performance is lowered.">
+            <defs><pattern id="pc-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" class="hb"/><rect width="2.4" height="7" class="hl"/></pattern></defs>
+            <path class="neg" d="M0.0 176.1L3.0 175.8L5.9 175.4L8.9 175.0L11.8 174.6L14.8 174.0L17.7 173.4L20.7 172.7L23.6 172.0L26.6 171.1L29.5 170.2L32.5 169.2L35.4 168.0L38.4 166.7L41.3 165.3L44.3 163.8L47.2 162.1L50.2 160.2L53.1 158.2L56.1 156.1L59.0 153.8L62.0 151.3L64.9 148.6L67.9 145.7L70.8 142.7L73.8 139.5L76.7 136.2L79.7 132.6L82.6 128.9L85.6 125.1L88.5 121.1L91.5 117.0L94.4 112.8L97.4 108.4L100.3 104.0L103.3 99.6L106.2 95.1L109.2 90.6L112.1 86.1L115.1 81.6L118.0 77.3L121.0 73.0L123.9 68.8L126.9 64.8L129.8 61.0L132.8 57.4L135.7 54.0L138.7 50.9L141.6 48.1L141.6 178L0 178Z"/><path class="pos" d="M141.6 48.1L145.4 45.0L149.1 42.4L152.8 40.4L156.5 39.0L160.2 38.2L163.9 38.0L167.7 38.5L171.4 39.5L175.1 41.2L178.8 43.4L182.5 46.2L186.2 49.6L189.9 53.3L193.7 57.6L197.4 62.2L201.1 67.1L204.8 72.3L208.5 77.6L212.2 83.2L216.0 88.8L219.7 94.5L223.4 100.1L227.1 105.7L230.8 111.2L234.5 116.6L238.3 121.8L242.0 126.7L245.7 131.5L249.4 136.0L253.1 140.2L256.8 144.1L260.5 147.8L264.3 151.2L268.0 154.3L271.7 157.2L275.4 159.8L279.1 162.1L282.8 164.2L286.6 166.1L290.3 167.7L294.0 169.2L297.7 170.5L301.4 171.6L305.1 172.6L308.9 173.5L312.6 174.2L316.3 174.8L320.0 175.4L320 178L141.6 178Z"/>
+            <path class="ln" d="M0.0 176.1L6.7 175.3L13.3 174.3L20.0 172.9L26.7 171.1L33.3 168.8L40.0 165.9L46.7 162.4L53.3 158.1L60.0 152.9L66.7 146.9L73.3 140.0L80.0 132.2L86.7 123.6L93.3 114.3L100.0 104.5L106.7 94.4L113.3 84.3L120.0 74.4L126.7 65.1L133.3 56.7L140.0 49.6L146.7 44.0L153.3 40.2L160.0 38.2L166.7 38.3L173.3 40.3L180.0 44.3L186.7 50.0L193.3 57.2L200.0 65.6L206.7 74.9L213.3 84.8L220.0 95.0L226.7 105.1L233.3 114.9L240.0 124.1L246.7 132.7L253.3 140.4L260.0 147.3L266.7 153.3L273.3 158.3L280.0 162.6L286.7 166.1L293.3 169.0L300.0 171.2L306.7 173.0L313.3 174.4L320.0 175.4"/><path class="ax" d="M0 178H320M141.6 178V26"/><path class="av" d="M163.1 178V26"/>
+            <text x="170.1" y="24" class="s">.41 on average</text><text x="141.6" y="195" text-anchor="middle">0</text>
+            <text x="0" y="60" class="b">over one-third</text><text x="0" y="78" class="b">lowered</text><text x="0" y="96" class="b">performance</text><text x="320" y="96" text-anchor="end" class="a">helped</text>
+          </svg><figcaption>Schematic curve of the effect sizes</figcaption></figure>
+        <div>
+          <p>The effect falls as <b>attention moves from task to self</b>. <span class="fw-ours">In our view</span>: comment on the plan or decision, not the person.</p>
+          <figure class="fw-fig pc-wedge" data-viz role="img" aria-label="Schematic: the effect falls as attention moves from task to self. In our view, the plan or decision is on the task side, the person on the self side."><div class="pc-wedge__b"><i></i><u></u><span>effect</span></div><div class="pc-wedge__x"><b>task</b><i></i><span>attention</span><i class="is-end"></i><b>self</b></div><div class="pc-wedge__e"><span class="fw-ours">the plan or decision</span><span class="fw-ours">the person</span></div><figcaption>Schematic; in italics, our view</figcaption></figure>
+        </div>
+      </div>
+      <p class="fw-limit"><span>We read only the summary; not PM-specific.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="people-and-career-promote" data-screen-label="Promote, get promoted, get hired"><div class="ps-inner">
+  <h2 class="ps-h2">Promote, get promoted, get hired</h2>
+  <p class="fw-why">Is someone ready for the next job? The first two cards help you decide, the last two prepare you.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="Peter Principle, measured">
+      <h3 class="fw-card__name">Peter Principle, measured</h3>
+      <p class="fw-src">Peter, Hull, 1969; test: <a href="http://danielle.li/assets/docs/PromotionsAndThePeterPrinciple.pdf" target="_blank" rel="noopener">Benson, Li, Shue, 2019</a></p>
+      <p class="pc-lead">The principle says that people are promoted until they reach a job they do badly.</p>
+      <p>For sales workers at 131 US firms, <span class="pc-nb">2005–2011</span>, double the prior sales went with a <b>32% higher</b> monthly chance of promotion (base 0.23%), then <b>6.1% lower</b> sales per person managed.</p>
+      <div class="pc-pp"><figure data-viz role="img" aria-label="Monthly chance of promotion: double the prior sales is 32% higher than the base of 0.23%."><div class="pc-pp__c" style="--b:.7576"><div class="pc-col is-base"><b>base 0.23%</b><div><i style="--h:75.76%"></i></div></div><div class="pc-col is-dbl"><b>32% higher</b><div><i style="--h:100%"></i></div></div></div><figcaption>monthly chance of promotion</figcaption></figure><span class="pc-pp__a" data-viz aria-hidden="true">→</span><figure data-viz role="img" aria-label="Then sales per person managed: double the prior sales is 6.1% lower than the base."><div class="pc-pp__c" style="--b:1"><div class="pc-col is-base"><b>base</b><div><i style="--h:100%"></i></div></div><div class="pc-col is-dbl"><b>6.1% lower</b><div><i style="--h:93.9%"></i></div></div></div><figcaption>sales per person managed</figcaption></figure><p class="pc-pp__k" data-viz aria-hidden="true"><span class="pc-k pc-k--dbl">double the prior sales</span><span class="pc-k pc-k--base">base</span><span>Each pair has its own scale</span></p></div>
+      <p><span class="fw-ours">In our view</span>: <b>ask for proof of managing</b>, such as a PM they coached, and reward top delivery another way.</p>
+      <p class="fw-limit"><span>Sales, not PMs; 6.1% is borderline <span class="pc-nb">(p &lt; .10:</span> perhaps chance); promotion also rewards results.</span></p>
+    </article>
+    <article class="fw-card is-half" id="people-and-career-outside" data-entry="Promote or hire outside">
+      <h3 class="fw-card__name">Promote or hire outside</h3>
+      <p class="fw-src"><a href="https://faculty.wharton.upenn.edu/wp-content/uploads/2012/03/Paying_More_ASQ_edits_FINAL.pdf" target="_blank" rel="noopener">Matthew Bidwell, 2011</a></p>
+      <p>At one US investment banking arm, 2003–2009:</p>
+      <div class="pc-two"><p><b class="pc-who">Promoted people</b> got <b>better performance ratings</b> for two years and left less often than outside hires in similar jobs.</p><p><b class="pc-who">Outside hires</b> started on about <b>18% more pay</b>, had more experience and were promoted faster.</p></div>
+      <div class="pc-move"><p>People who moved up a level and into a new unit (such as a department) at the same time did worse than others who moved inside the firm. <span class="fw-ours">In our view</span>, by analogy: <b>change level or product area, not both</b>.</p>
+      <figure class="pc-arrows" data-viz><svg viewBox="0 0 236 146" role="img" aria-label="Schematic, in our view: from today’s job, one arrow up to change level, one arrow right to change product area; the diagonal, both at once, is crossed out."><path class="go" d="M22 126V38M22 126H128"/><path class="gh" d="M22 24l-8 15h16zM142 126l-15-8v16z"/><path class="bo" d="M28 120L104 51"/><path class="bx" d="M106 38l14 14M120 38l-14 14"/><circle cx="22" cy="126" r="8"/><text x="0" y="14" class="s">level</text><text x="150" y="131" class="s">product area</text><text x="132" y="50" class="b">not both</text></svg><figcaption>Schematic, <span class="fw-ours">in our view</span></figcaption></figure></div>
+      <p class="fw-limit"><span>Mainly one firm; Bidwell expects a smaller gap where promotion changes the work more.</span></p>
+    </article>
+    <article class="fw-card is-half" id="people-and-career-packet" data-entry="Promotion packet as a plan">
+      <h3 class="fw-card__name">Promotion packet as a plan</h3>
+      <p class="fw-src"><a href="https://staffeng.com/guides/promo-packets/" target="_blank" rel="noopener">Will Larson, staffeng.com</a></p>
+      <p class="fw-plain">Your written case for promotion.</p>
+      <p class="pc-ltop"><b>Start long before you are ready.</b> List:</p>
+      <ul class="pc-form" role="list"><li>Projects with goal and impact</li><li>Organization gains</li><li>People mentored</li><li>Glue work (holding teams together)</li><li>Advocates</li><li>Gaps</li></ul>
+      <ol class="pc-docs" role="list"><li><svg viewBox="0 0 100 104" data-viz aria-hidden="true" focusable="false"><path class="pg" d="M4 3H58L72 17V101H4Z"/><path class="fd" d="M58 3V17H72"/><rect class="hd" x="12" y="20" width="12" height="4"/><path class="bl" d="M29 24H64"/><rect class="hd" x="12" y="33" width="12" height="4"/><path class="bl" d="M29 37H64"/><rect class="hd" x="12" y="46" width="12" height="4"/><path class="bl" d="M29 50H64"/><rect class="hd" x="12" y="59" width="12" height="4"/><path class="bl" d="M29 63H64"/><rect class="hd" x="12" y="72" width="12" height="4"/><path class="bl" d="M29 76H64"/><rect class="hd" x="12" y="85" width="12" height="4"/><path class="bl" d="M29 89H64"/></svg><span>Show your manager <b>the empty packet</b>.</span></li><li><svg viewBox="0 0 100 104" data-viz aria-hidden="true" focusable="false"><path class="pg" d="M4 3H58L72 17V101H4Z"/><path class="fd" d="M58 3V17H72"/><rect class="hd" x="12" y="20" width="12" height="4"/><rect class="tx" x="29" y="20" width="26" height="4"/><rect class="hd" x="12" y="33" width="12" height="4"/><rect class="tx" x="29" y="33" width="28" height="4"/><rect class="hd" x="12" y="46" width="12" height="4"/><rect class="tx" x="29" y="46" width="36" height="4"/><rect class="hd" x="12" y="59" width="12" height="4"/><rect class="tx" x="29" y="59" width="24" height="4"/><rect class="hd" x="12" y="72" width="12" height="4"/><rect class="tx" x="29" y="72" width="32" height="4"/><rect class="hd" x="12" y="85" width="12" height="4"/><path class="bl" d="M29 89H64"/></svg><span>Draft it.</span></li><li><svg viewBox="0 0 100 104" data-viz aria-hidden="true" focusable="false"><path class="pg" d="M4 3H58L72 17V101H4Z"/><path class="fd" d="M58 3V17H72"/><rect class="hd" x="12" y="20" width="12" height="4"/><rect class="tx" x="29" y="20" width="26" height="4"/><rect class="hd" x="12" y="33" width="12" height="4"/><rect class="tx" x="29" y="33" width="28" height="4"/><rect class="hd" x="12" y="46" width="12" height="4"/><rect class="tx" x="29" y="46" width="36" height="4"/><rect class="hd" x="12" y="59" width="12" height="4"/><rect class="tx" x="29" y="59" width="24" height="4"/><rect class="hd" x="12" y="72" width="12" height="4"/><rect class="tx" x="29" y="72" width="32" height="4"/><rect class="hd" x="12" y="85" width="12" height="4"/><path class="bl" d="M29 89H64"/><path class="ed" d="M27 35H60M27 61H55"/><path class="cm" d="M77 27H97V41H86L82 46V41H77ZM77 53H97V67H86L82 72V67H77Z"/></svg><span>Let peers edit.</span></li><li><svg viewBox="0 0 100 104" data-viz aria-hidden="true" focusable="false"><path class="pg" d="M4 3H58L72 17V101H4Z"/><path class="fd" d="M58 3V17H72"/><rect class="hd" x="12" y="20" width="12" height="4"/><rect class="tx" x="29" y="20" width="26" height="4"/><rect class="hd" x="12" y="33" width="12" height="4"/><rect class="tx" x="29" y="33" width="28" height="4"/><rect class="hd" x="12" y="46" width="12" height="4"/><rect class="tx" x="29" y="46" width="36" height="4"/><rect class="hd" x="12" y="59" width="12" height="4"/><rect class="tx" x="29" y="59" width="24" height="4"/><rect class="hd" x="12" y="72" width="12" height="4"/><rect class="tx" x="29" y="72" width="32" height="4"/><rect class="hd" x="12" y="85" width="12" height="4"/><rect class="fx" x="28" y="82" width="37" height="10" rx="2"/><path class="ar" d="M98 87H72M79 81l-7 6 7 6"/></svg><span>Then ask your manager <b>which projects close gaps</b>.</span></li></ol>
+      <p class="fw-limit"><span>Written for Staff engineers (above senior); <span class="fw-ours">in our view</span>, it suits PMs too.</span></p>
+    </article>
+    <article class="fw-card is-half" id="people-and-career-rubric" data-entry="Product sense interview rubric">
+      <h3 class="fw-card__name">Product sense interview rubric</h3>
+      <p class="fw-src"><a href="https://www.lennysnewsletter.com/p/the-definitive-guide-to-mastering" target="_blank" rel="noopener">Ben Erez, Lenny’s Newsletter, 2025</a></p>
+      <p class="fw-plain">You design or improve a product aloud.</p>
+      <p>Five scores: <b>pass each; strengths do not offset weaknesses</b>.</p>
+      <div class="pc-rub"><span class="pc-rub__h" data-viz aria-hidden="true"><i>pass</i></span><ul role="list"><li><span>Communication</span><span class="pc-rub__t" data-viz aria-hidden="true"><i style="--v:88%"></i></span></li><li><span>Product motivation <span class="pc-nb">(its purpose)</span></span><span class="pc-rub__t" data-viz aria-hidden="true"><i style="--v:72%"></i></span></li><li><span>Segment <span class="pc-nb">(which users)</span></span><span class="pc-rub__t" data-viz aria-hidden="true"><i style="--v:80%"></i></span></li><li><span>Problem</span><span class="pc-rub__t" data-viz aria-hidden="true"><i class="is-low" style="--v:40%"></i></span></li><li><span>Solution</span><span class="pc-rub__t" data-viz aria-hidden="true"><i style="--v:94%"></i></span></li></ul></div>
+      <p class="pc-rub__f" data-viz>Schematic: one score below the line, no pass</p>
+      <p>Rank <b>segments</b> by reach and unmet need, <b>problems</b> by severity and frequency, <b>solutions</b> by impact and effort.</p>
+      <p>For take-home cases, <a href="https://www.lennysnewsletter.com/cp/194308203" target="_blank" rel="noopener">Nikhyl Singhal’s summary of three hiring managers (The Skip, 2026)</a> puts depth of research and response to challenge first; crisp frameworks are “table stakes at best and red flags at worst”: the minimum everyone shows, or a warning sign.</p>
+      <p class="fw-limit"><span>A coach’s rule of thumb.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="people-and-career-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">Did coaching and hiring work? Ask the team, and check interview scores against later ratings.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="Project Oxygen upward survey">
+      <h3 class="fw-card__name">Project Oxygen upward survey</h3>
+      <p class="fw-src">Google; <a href="https://hbr.org/2013/12/how-google-sold-its-engineers-on-management" target="_blank" rel="noopener">Garvin, HBR, 2013</a></p>
+      <p>Twice a year the team rates its manager on <b>observable behavior</b>, such as actionable feedback and clear goals, <b>outside performance reviews</b>.</p>
+      <p>Google’s median favorable score (half score higher) <b>rose from 83% to 88%</b>, 2010–2012, most among the lowest scorers.</p>
+      <figure class="pc-oxy" data-viz role="img" aria-label="Median favorable score on a scale from 0% to 100%: from 83% to 88%, 2010–2012."><div class="pc-oxy__t"><i class="a" style="--l:83%"></i><i class="b" style="--l:88%"></i><b class="a" style="--l:83%"><small>from</small>83%</b><b class="b" style="--l:88%"><small>to</small>88%</b></div><div class="pc-oxy__x"><span>0%</span><span>100%</span></div><figcaption>Median favorable score, 2010–2012</figcaption></figure>
+      <p class="fw-limit"><span>Opinions, no comparison group; no proven effect on sales or productivity.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Our test">
+      <h3 class="fw-card__name">Our test</h3>
+      <p>For coaching, share of <b>top-three gaps closed</b> by the agreed date.</p>
+      <p class="fw-plain">Example (ours): two of three gaps closed: 2 ÷ 3 = 67%.</p>
+      <p>For hires, set interview scores beside six-month gap ratings; <b>review questions that never separate strong from weak hires</b>.</p>
+      <figure class="pc-sep" data-viz role="img" aria-label="Schematic: two interview questions. In the first, strong hires had high interview scores and weak ones low. In the second, strong and weak had the same scores: review it."><div><b>separate</b><div class="pc-sep__p"><span class="y1">strong</span><span class="y2">weak</span><svg viewBox="0 0 150 96" aria-hidden="true" focusable="false"><path class="ax" d="M1 2V94H148"/><circle cx="92" cy="24" r="5.5"/><circle cx="112" cy="16" r="5.5"/><circle cx="130" cy="28" r="5.5"/><rect x="17" y="69" width="10" height="10" rx="1" transform="rotate(45 22 74)"/><rect x="35" y="77" width="10" height="10" rx="1" transform="rotate(45 40 82)"/><rect x="51" y="65" width="10" height="10" rx="1" transform="rotate(45 56 70)"/></svg></div><span class="x">interview scores →</span></div><div class="is-rev"><b>never separate: review</b><div class="pc-sep__p"><span class="y1">strong</span><span class="y2">weak</span><svg viewBox="0 0 150 96" aria-hidden="true" focusable="false"><path class="ax" d="M1 2V94H148"/><circle cx="62" cy="24" r="5.5"/><circle cx="84" cy="16" r="5.5"/><circle cx="104" cy="27" r="5.5"/><rect x="59" y="69" width="10" height="10" rx="1" transform="rotate(45 64 74)"/><rect x="77" y="77" width="10" height="10" rx="1" transform="rotate(45 82 82)"/><rect x="97" y="66" width="10" height="10" rx="1" transform="rotate(45 102 71)"/></svg></div><span class="x">interview scores →</span></div><figcaption>Schematic; one mark is one hire, strong or weak by six-month gap rating</figcaption></figure>
+      <p class="fw-limit"><span>Few hires; rejected people are never rated: a hint, not a statistic.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="people-and-career-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">First check that the person knows what you expect</p><p>Before the skill rating, ask what the person thinks the job is and which number they own. If you differ, explain it again. She says of teams in general: sometimes a huge help, in plenty of cases not.</p><blockquote>“I always start with, "Does this person actually know what you expect of them?" If not, go back to step one.”</blockquote><figcaption><b>Molly Graham, leader of the Glue Club leadership community</b> <a href="https://www.youtube.com/watch?v=twzLDx9iers" target="_blank" rel="noopener">Lenny's Podcast, January 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Do not hire only for the fewest weaknesses</p><p>In his example, two senior candidates both average 3 of 4: one split the panel, one got all threes. HubSpot later took the first type and, he says, hired better. No figures; it also halved the interview panel.</p><blockquote>“Almost every time we hired the three out of four, the person with the least amount of weaknesses.”</blockquote><figcaption><b>Brian Halligan, co-founder and former CEO of HubSpot; CEO coach at Sequoia</b> <a href="https://www.youtube.com/watch?v=3UyitfSbY6c" target="_blank" rel="noopener">Lenny's Podcast, February 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Prove that your project landed, not only launched</p><p>For the main project in your promotion packet, show usage one or two months after launch, not only the first peak. Choose it 12–18 months ahead. His view from senior promotion meetings at one large tech company.</p><blockquote>“Landing is when you look at that same graph one or two months later and the usage has persisted and is still climbing”</blockquote><figcaption><b>Tom Leung, PM coach; works at a large tech company</b> <a href="https://firesidepm.substack.com/p/what-actually-gets-pms-promoted-in" target="_blank" rel="noopener">Fireside Product Management, August 2026</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="people-and-career-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../stakeholders/index.html"><span>The gap is stakeholder management:</span><b><span aria-hidden="true">→ </span>Stakeholders and decision rights.</b></a></li><li><a href="../yearly-plan/index.html"><span>Hiring is frozen:</span><b><span aria-hidden="true">→ </span>Yearly plan and hiring freeze.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “People and special settings”</p>
+    <ul class="fw-chips" role="list"><li><a href="../stage-and-setting/index.html">Zero to one, turnaround, public sector</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: people</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/people.md">pro/people.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"10th percentile": ["the low end: one in ten is lower", "Line up 100 results from low to high: ten lie below this value. It shows how weak the signal can be."], "validity": ["how well a signal predicts job performance", "If people who score high in the interview also do well in the job, the interview has high validity."], "older estimate": ["why the 1998 numbers are higher", "The 2022 authors say the 1998 numbers were adjusted upward too much. That is why their own values are lower."], "adverse impact": ["a test that shuts out one group more than others", "Example: 60 of 100 men pass, but only 30 of 100 women. The test may be unfair, even without intent."], "Correlation": ["how closely two things go together", "0 is no link, 1 a perfect link; below 0, one falls as the other rises. Height and shoe size go together."], "corrected for data limits": ["adjusted upward for gaps in the studies", "Studies see only hired people, and job ratings are inexact. Both hide part of the link, so researchers adjust the number upward."], "Cognitive ability test": ["a test of thinking skills", "Example: number, word and logic puzzles with a time limit."], "Unstructured interview": ["a free talk without fixed questions", "Each candidate gets different questions, so the answers are hard to compare."], "1:1": ["one-to-one talk", "A private, regular talk between a manager and one team member."], "effect sizes": ["how much something changed, on one common scale", "Typing speed and sales use different units. A common scale lets researchers average the results of many studies."], "standard deviations": ["a unit for how spread out scores are", "If most people score 60 to 80 around an average of 70, one is about 10 points; .41 is about 4."], "from task to self": ["from the work to the person", "“The plan lacks a date” is about the task. “You are careless” makes people think about themselves."], "monthly chance of promotion": ["how likely a promotion is in one month", "0.23% is about 2 in 1,000 workers. 32% higher is about 3 in 1,000."], "p \u003c .10": ["a p-value below .10: weak proof", "If there were no real effect, luck alone would give a result this big in fewer than 10 of 100 studies."], "Glue work": ["work that keeps teams running", "Often unseen: notes, onboarding, solving quarrels. List what you did and its effect: “new hires start two weeks sooner”."], "Staff engineers": ["very experienced engineers, above senior", "An engineering level, not a PM one. The usual steps are junior, mid-level, senior, Staff; Staff engineers guide several teams."], "Product sense": ["a feel for what makes a product good", "Interviewers test it with tasks such as “design an alarm clock for deaf people”."], "rubric": ["a score sheet", "A fixed list of what is scored, so that every candidate is judged on the same points."], "reach and unmet need": ["how many people, and how badly they lack it", "Example: compare two million users with a small problem and ten thousand with a painful one."], "take-home cases": ["tasks you solve at home for an interview", "Example: “write a one-page plan to win back lost customers”, then defend it in a talk."], "crisp frameworks": ["neat, ready-made ways to structure an answer", "Example: reciting the steps of a known method instead of thinking about this case."], "table stakes": ["the minimum to take part", "In poker, you must put down money to join the game. It lets you play; it does not make you win."], "upward survey": ["the team rates its manager", "In a performance review the manager rates you. Here you rate the manager, so that the manager can learn."], "actionable feedback": ["advice you can act on", "Not “be clearer”, but “put the decision in the first line of your email”."], "median favorable score": ["the score of the manager in the middle of the list", "Each manager gets a share of good answers. Line up all managers by it: half score higher, half lower."], "comparison group": ["similar people without the change", "Without one, you cannot tell if the survey helped or if scores would have risen anyway."], "six-month gap ratings": ["skill gaps, rated six months after the start", "Rate each skill 1–10, needed and real, as in the gap analysis. Small gaps mean a strong hire."], "predictors": ["hiring signals", "Anything known before you hire that may tell how well someone will work, such as a test score."], "larger corrections": ["adjusting the numbers further upward", "The critics say the 2022 authors adjusted too little for gaps in the studies, so their numbers would be too low."], "AI screens": ["AI that helps choose candidates", "Software that reads applications or scores interviews and helps decide who goes further. Some places set extra duties for it."], "promotion changes the work": ["the higher job has different tasks", "Example: a seller becomes a manager of sellers. Then, Bidwell expects, the ratings of promoted people and outside hires lie closer together."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

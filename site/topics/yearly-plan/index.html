@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yearly plan and hiring freeze — product-skill</title>
+<meta name="description" content="Next year&#x27;s plan is due, and hiring is frozen: open roles stay empty for now. This page helps you agree on a plan with leaders and teams, count the people you have, and choose which work stops.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Yearly plan and hiring freeze — product-skill">
+<meta property="og:description" content="Next year&#x27;s plan is due, and hiring is frozen: open roles stay empty for now. This page helps you agree on a plan with leaders and teams, count the people you have, and choose which work stops.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+/* the W: thick strokes go down from leaders, thin strokes come back up from teams */
+#yearly-plan .yp-w { margin: 6px 0 14px; counter-reset: w; }
+#yearly-plan .yp-w__lane { position: relative; height: 46px; background: var(--paper); border: 1px solid var(--hair); border-radius: 4px; }
+#yearly-plan .yp-w__lane b { position: absolute; left: 14px; top: 0; line-height: 44px; font-family: var(--serif); font-weight: 500; font-size: 18px; }
+#yearly-plan .yp-w__back { position: absolute; left: 50.6%; right: 2%; top: 22px; bottom: -1px; border: 2px dashed var(--tell); border-bottom: 0; text-align: center; font-size: 14px; line-height: 20px; color: var(--ink-800); }
+#yearly-plan .yp-w__back span { position: relative; top: -12px; background: var(--paper); padding: 0 10px; white-space: nowrap; }
+#yearly-plan .yp-w__back::after { content: ""; position: absolute; left: -7px; bottom: 0; border: 6px solid transparent; border-top: 9px solid var(--tell); border-bottom: 0; }
+#yearly-plan .yp-w__lane.is-low .yp-w__back { left: 24.6%; right: 24.6%; top: -1px; bottom: 22px; border: 2px dashed var(--tell); border-top: 0; }
+#yearly-plan .yp-w__lane.is-low .yp-w__back span { top: 10px; }
+#yearly-plan .yp-w__lane.is-low .yp-w__back::after { top: 0; bottom: auto; border: 6px solid transparent; border-bottom: 9px solid var(--tell); border-top: 0; }
+#yearly-plan .yp-w__m { position: relative; }
+#yearly-plan .yp-w__m svg { width: 100%; height: auto; }
+#yearly-plan .yp-w__m svg.yp-w__s { display: none; }
+#yearly-plan .yp-w .dn { fill: var(--accent-deep); }
+#yearly-plan .yp-w .up { fill: var(--ink-600); }
+#yearly-plan .yp-w__m i { counter-increment: w; position: absolute; top: calc(50% - 15px); left: calc(var(--x) - 15px); }
+#yearly-plan .yp-w__m i::before, #yearly-plan .ps-flow.yp-pass > li::before { content: counter(w); width: 30px; height: 30px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-style: normal; font-size: 14px; line-height: 1; color: var(--ink-800); background: var(--cream-card); border: 2px solid var(--accent-deep); }
+#yearly-plan .yp-w__m i:nth-of-type(even)::before, #yearly-plan .ps-flow.yp-pass > li:nth-child(even)::before { border-color: var(--ink-600); }
+#yearly-plan .ps-flow.yp-pass { counter-reset: w; grid-template-columns: repeat(4, 1fr); gap: 14px 24px; margin: 0 0 22px; }
+#yearly-plan .ps-flow.yp-pass > li { counter-increment: w; border-top: 0; padding: 0; display: grid; grid-template-columns: 30px 1fr; gap: 0 12px; align-content: start; font-size: 15px; }
+#yearly-plan .ps-flow.yp-pass > li::before { grid-row: 1 / 3; margin: 0; }
+#yearly-plan .yp-pass .ps-flow__t { font-size: 20px; margin: 2px 0 3px; }
+#yearly-plan .yp-aim > div { display: grid; grid-template-columns: 116px 1fr; gap: 18px; align-items: center; margin-bottom: 14px; }
+#yearly-plan .yp-aim p { margin: 0; }
+#yearly-plan .yp-bets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+#yearly-plan .yp-bets i { height: 20px; border-radius: 3px; background: var(--accent); }
+#yearly-plan .yp-bets i.is-max { background: none; border: 2px dashed var(--ink-400); }
+#yearly-plan .yp-chg { display: flex; height: 20px; border-radius: 3px; background: var(--sh-track); overflow: hidden; }
+#yearly-plan .yp-chg i { width: 5%; background: var(--accent); }
+#yearly-plan .yp-chg i + i { background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 4px); }
+/* one plan, two versions */
+#yearly-plan .yp-op { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 92px; }
+#yearly-plan .yp-op > li { position: relative; display: flex; flex-direction: column; font-size: 15px; line-height: 1.58; }
+#yearly-plan .yp-op p { margin: 0 0 14px; }
+#yearly-plan .yp-stack { margin: auto 0 0; display: grid; gap: 4px; font-size: 13.5px; line-height: 1.2; }
+#yearly-plan .yp-stack span { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding: 0 12px; border-radius: 3px; background: #cbbdeb; color: var(--ink-800); }
+#yearly-plan .yp-stack .is-base { min-height: 74px; background: var(--accent-deep); color: #fff; }
+#yearly-plan .yp-stack .is-cut { background: repeating-linear-gradient(135deg, rgba(168,68,44,.3) 0 2px, transparent 2px 8px); border: 1.5px dashed var(--tell); }
+#yearly-plan .yp-stack .is-cut :is(b, i) { font-style: normal; background: var(--cream-card); padding: 2px 7px; margin: 0 -7px; border-radius: 3px; }
+#yearly-plan .yp-stack__n { font-family: var(--serif); font-size: 18px; color: var(--ink-800); padding-bottom: 3px; }
+#yearly-plan .yp-turn { position: absolute; left: -84px; width: 76px; bottom: 74px; text-align: center; font-size: 13px; line-height: 1.3; color: var(--ink-600); }
+#yearly-plan .yp-turn::after { content: ""; display: block; height: 16px; margin-top: 6px; background: var(--ink-600); clip-path: polygon(0 40%, calc(100% - 12px) 40%, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, calc(100% - 12px) 60%, 0 60%); }
+#yearly-plan .yp-cap, #yearly-plan .fw-fig figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin: 8px 0 0; }
+#yearly-plan .fw-card p.yp-cap { font-size: 13px; line-height: 1.45; margin: 0 0 14px; }
+/* three jobs, three numbers */
+#yearly-plan .yp-ne { list-style: none; margin: 2px 0 18px; padding: 0; display: grid; gap: 14px; }
+#yearly-plan .yp-ne li { position: relative; background: var(--paper); border: 1px solid var(--hair); border-left: 3px solid var(--accent-deep); border-radius: 0 6px 6px 0; padding: 12px 14px; font-size: 14.5px; line-height: 1.4; }
+#yearly-plan .yp-ne b { display: block; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.2; margin-bottom: 2px; }
+#yearly-plan .yp-ne li + li::before { content: "≠"; content: "≠" / ""; position: absolute; right: 18px; top: -23px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--ink-400); background: var(--cream-card); color: var(--ink-800); font-size: 18px; line-height: 1; }
+/* an open role counts late; leavers count now */
+#yearly-plan .yp-twin { flex: 1; }
+#yearly-plan .yp-twin > div { display: flex; flex-direction: column; }
+#yearly-plan .yp-year { margin: 2px 0 16px; display: flex; flex-direction: column; flex: 1; justify-content: flex-end; }
+#yearly-plan .yp-late__x { display: grid; grid-template-columns: 4fr 4fr 5fr; gap: 0 3px; font-size: 13px; line-height: 1.3; color: var(--ink-600); margin-top: 5px; }
+#yearly-plan .yp-late__x span { border-left: 1.5px solid var(--ink-400); padding-left: 6px; }
+#yearly-plan .yp-late figcaption { font-size: 13px; color: var(--ink-400); margin-bottom: 8px; order: -1; }
+#yearly-plan .yp-year__p b { grid-column: 1 / 9; display: grid; place-items: center; border: 1.5px dashed var(--ink-400); border-bottom: 0; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.2; }
+#yearly-plan .yp-year__p { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; height: 196px; border-bottom: 2px solid var(--ink-800); }
+#yearly-plan .yp-year__p i { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; background: repeating-linear-gradient(135deg, rgba(168,68,44,.55) 0 2px, transparent 2px 6px); }
+#yearly-plan .yp-year__p i::after { content: ""; height: var(--k); background: var(--accent); border-top: 2px solid var(--cream-card); }
+#yearly-plan .yp-year__x { display: flex; justify-content: space-between; font-size: 13px; line-height: 1.3; color: var(--ink-600); margin-top: 5px; }
+#yearly-plan .yp-year .fw-key { margin: 0 0 8px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 2px 16px; }
+#yearly-plan .yp-year .fw-key li:first-child::before { background: repeating-linear-gradient(135deg, rgba(168,68,44,.55) 0 2px, transparent 2px 5px); }
+#yearly-plan .yp-year .fw-key li + li::before { background: var(--accent); }
+/* the org chart is the split */
+#yearly-plan .yp-org svg { width: 100%; max-width: 380px; height: auto; }
+#yearly-plan .yp-org text { font-family: var(--sans); font-size: 13px; fill: var(--ink-800); }
+#yearly-plan .yp-org .root { fill: var(--paper); stroke: var(--ink-400); }
+#yearly-plan .yp-org .ln { fill: none; stroke: var(--ink-400); stroke-width: 1.5; }
+#yearly-plan .yp-org .a { fill: var(--accent-deep); }
+#yearly-plan .yp-org .b { fill: url(#yp-h); }
+#yearly-plan .yp-org .un text { fill: #fff; }
+#yearly-plan .yp-org .un text.dk { fill: var(--ink-800); }
+#yearly-plan .yp-org .un rect { fill: #cbbdeb; }
+/* one dot = one of 100 people */
+#yearly-plan .yp-blk { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; margin: 2px 0 16px; }
+#yearly-plan .yp-blk > div { display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; line-height: 1.35; }
+#yearly-plan .yp-blk strong { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.05; color: var(--ink-800); }
+#yearly-plan .yp-blk svg { width: 100%; max-width: 164px; height: auto; margin: auto 0 0; padding-top: 6px; }
+#yearly-plan .yp-blk path { fill: none; stroke: var(--accent); stroke-width: 8.6; stroke-linecap: round; stroke-dasharray: 0 11; }
+#yearly-plan .yp-blk .off { stroke: rgba(26,23,18,.16); }
+/* team size: a row is a team, a person is an engineer */
+#yearly-plan .yp-team { display: grid; gap: 20px; margin: 10px 0 26px; }
+#yearly-plan .yp-team div { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; font-size: 13.5px; line-height: 1.35; }
+#yearly-plan .yp-team b { display: block; font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.2; }
+#yearly-plan .yp-team svg { width: 100%; height: auto; }
+#yearly-plan .yp-team use { fill: var(--accent); stroke: var(--accent); stroke-width: 1.6; }
+#yearly-plan .yp-team use.is-open { fill: none; stroke: var(--tell); stroke-dasharray: 3 2; }
+#yearly-plan .yp-team figcaption { margin: -8px 0 0; }
+#yearly-plan .yp-team use.is-to { fill: #cbbdeb; }
+/* zero base: four frames, one per step */
+#yearly-plan .ps-flow.yp-zb { grid-template-columns: repeat(4, 1fr); gap: 18px 24px; margin: 2px 0 10px; }
+#yearly-plan .yp-zb > li { display: grid; grid-template-rows: auto 1fr auto; font-size: 15px; }
+#yearly-plan .yp-zb svg { width: 100%; max-width: 250px; height: auto; margin: 12px auto 4px; }
+#yearly-plan .yp-zb text { font-family: var(--sans); font-size: 13.5px; fill: var(--ink-600); }
+#yearly-plan .yp-zb .u1 { fill: var(--accent-deep); }
+#yearly-plan .yp-zb .u2 { fill: url(#yp-h); }
+#yearly-plan .yp-zb .no { fill: none; stroke: var(--ink-400); stroke-dasharray: 4 3; }
+#yearly-plan .yp-zb .job { fill: var(--paper); stroke: var(--ink-800); stroke-width: 2; }
+#yearly-plan .yp-zb .way { fill: none; stroke: var(--ink-400); stroke-width: 1.5; stroke-dasharray: 5 4; }
+#yearly-plan .yp-zb .way.is-on { stroke: var(--accent-deep); stroke-width: 4; stroke-dasharray: none; }
+#yearly-plan .yp-zb .hd { fill: var(--accent-deep); }
+#yearly-plan .yp-zb .hd2 { fill: var(--ink-400); }
+#yearly-plan .yp-zb .ax { stroke: var(--ink-400); stroke-width: 1.5; }
+#yearly-plan .yp-zb .today { stroke: var(--ink-800); stroke-width: 1.5; stroke-dasharray: 4 3; }
+#yearly-plan .yp-zb .bucket { fill: var(--paper); stroke: var(--hair); }
+#yearly-plan .yp-zb .cut { stroke: var(--tell); stroke-width: 2.5; }
+/* the second column starts where the second column above it starts */
+#yearly-plan .yp-lim > span { display: grid; gap: 6px 34px; }
+@media (min-width: 860px) { #yearly-plan .yp-lim > span { grid-template-columns: calc(50% - 30px) 1fr; } #yearly-plan .yp-zb ~ .yp-lim > span { grid-template-columns: calc(50% - 35px) 1fr; } }
+/* reallocation: two dots per bet, the bar between them is what moved */
+#yearly-plan .yp-move { margin: 2px 0 16px; display: grid; gap: 8px; font-size: 13.5px; }
+#yearly-plan .yp-move__r { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; }
+#yearly-plan .yp-move__t { position: relative; height: 18px; }
+#yearly-plan .yp-move__t::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--sh-track); }
+#yearly-plan .yp-move__t i { position: absolute; }
+#yearly-plan .yp-move__t .d { left: calc(min(var(--l), var(--t)) * 2%); width: calc((max(var(--l), var(--t)) - min(var(--l), var(--t))) * 2%); top: 4px; height: 10px; background: repeating-linear-gradient(135deg, var(--accent) 0 2px, #cbbdeb 2px 6px); }
+#yearly-plan .yp-dot { width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; background: var(--accent-deep); }
+#yearly-plan .yp-dot.is-last { background: var(--cream-card); border: 3px solid var(--accent-deep); }
+#yearly-plan .yp-move__t .yp-dot { top: 1px; left: calc(var(--p) * 2% - 8px); }
+#yearly-plan .yp-move__k { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 13px; color: var(--ink-600); }
+#yearly-plan .yp-move__k span { display: inline-flex; align-items: center; gap: 7px; }
+#yearly-plan .yp-move__k .d { width: 26px; height: 10px; background: repeating-linear-gradient(135deg, var(--accent) 0 2px, #cbbdeb 2px 6px); }
+/* reallocation: where on the scale */
+#yearly-plan .yp-zone { margin: 2px 0 16px; }
+#yearly-plan .yp-zone__p { position: relative; display: grid; grid-template-columns: 17% 1fr 24%; height: 158px; border-bottom: 2px solid var(--ink-800); }
+#yearly-plan .yp-zone__p i { background: rgba(26,23,18,.2); clip-path: inset(92% 0 0 0); }
+#yearly-plan .yp-zone__p b { position: absolute; right: calc(24% + 10px); bottom: 10px; font-size: 14px; line-height: 1.3; color: #fff; text-align: right; }
+#yearly-plan .yp-zone__p i + i { position: relative; background: linear-gradient(90deg, #cbbdeb, var(--accent) 48%); clip-path: polygon(0 92%, 100% 8%, 100% 100%, 0 100%); }
+#yearly-plan .yp-zone__p i:nth-of-type(3) { clip-path: none; border-left: 1.5px dashed var(--ink-400); background: repeating-linear-gradient(135deg, var(--sh-track) 0 2px, transparent 2px 9px); }
+#yearly-plan .yp-zone__x { display: grid; grid-template-columns: 17% 1fr 24%; font-size: 13px; line-height: 1.3; color: var(--ink-600); margin-top: 6px; }
+#yearly-plan .yp-zone__x span { padding: 0 6px 0 0; }
+#yearly-plan .yp-zone__x span + span { padding: 0 8px; }
+#yearly-plan .yp-zone__x span:nth-child(2) { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; align-content: start; }
+#yearly-plan .yp-zone__x span:nth-child(2)::after { content: ""; height: 11px; background: var(--ink-400); clip-path: polygon(0 45%, calc(100% - 9px) 45%, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, calc(100% - 9px) 55%, 0 55%); }
+@media (min-width: 681px) { #yearly-plan .yp-twin { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) { #yearly-plan .yp-stack span { min-height: 44px; } #yearly-plan .yp-stack .is-base { min-height: 104px; } #yearly-plan .yp-turn { bottom: 110px; } }
+@media (min-width: 681px) and (max-width: 1039px) {
+  #yearly-plan .ps-flow.yp-zb { grid-template-columns: 1fr 1fr; }
+  #yearly-plan .yp-ne { grid-template-columns: repeat(3, 1fr); gap: 34px; }
+  #yearly-plan .yp-ne li + li::before { right: auto; left: -35px; top: calc(50% - 15px); }
+  #yearly-plan .yp-org svg { max-width: 460px; }
+  #yearly-plan .yp-org text { font-size: 10.5px; }
+}
+@media (max-width: 859px) { #yearly-plan .ps-flow.yp-pass { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) {
+  #yearly-plan .yp-w__m svg.yp-w__l { display: none; }
+  #yearly-plan .yp-w__m svg.yp-w__s { display: block; }
+  #yearly-plan .yp-w__m i { top: calc(50% - 12px); left: calc(var(--x) - 12px); }
+  #yearly-plan .yp-w__m i::before { width: 24px; height: 24px; font-size: 12.5px; }
+  #yearly-plan .yp-w__lane b { font-size: 16px; left: 8px; }
+  #yearly-plan .yp-w__back { font-size: 12.5px; }
+  #yearly-plan .yp-w__back span { padding: 0 4px; }
+  #yearly-plan .ps-flow.yp-pass { grid-template-columns: 1fr; gap: 12px; }
+  #yearly-plan .yp-zone__p b { width: min-content; }
+  #yearly-plan .yp-op { grid-template-columns: 1fr; gap: 14px; }
+  #yearly-plan .yp-turn { position: static; width: auto; display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 10px; margin: 0 0 12px; }
+  #yearly-plan .yp-turn::after { width: 26px; margin: 0; transform: rotate(90deg); }
+  #yearly-plan .ps-flow.yp-zb { grid-template-columns: 1fr; }
+  #yearly-plan .yp-aim > div { grid-template-columns: 84px 1fr; gap: 14px; }
+  #yearly-plan .yp-team { gap: 14px; margin: 4px 0 18px; }
+  #yearly-plan .yp-team div { grid-template-columns: 78px 1fr; gap: 10px; }
+  #yearly-plan .yp-late { margin-top: 4px; }
+  #yearly-plan .yp-year__p { height: 136px; }
+}
+@media (max-width: 380px) { #yearly-plan .yp-org text { font-size: 15px; } }
+#yearly-plan .yp-nb { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#yearly-plan-rounds" data-target="Run the planning rounds"><span class="ps-rail__label">Run the planning rounds</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#yearly-plan-capacity" data-target="Count the capacity you have"><span class="ps-rail__label">Count the capacity you have</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#yearly-plan-stop" data-target="Choose what stops"><span class="ps-rail__label">Choose what stops</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#yearly-plan-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#yearly-plan-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#yearly-plan-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="yearly-plan">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#decide">Decide and plan</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Yearly plan and hiring freeze</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Next year's plan is due, and hiring is frozen: open roles stay empty for now. This page helps you agree on a plan with leaders and teams, count the people you have, and choose which work stops.</p></div>
+  <p class="fw-start"><b>Start here:</b> Count the people in your team today, and count each open role as zero (see <a href="#yearly-plan-freeze">Open roles are not capacity</a> below). Then list the work that this team cannot do next year.</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#yearly-plan-rounds"><b>Run the planning rounds</b><span>how leaders and teams agree</span></a></li><li><a href="#yearly-plan-capacity"><b>Count the capacity you have</b><span>before you promise a project</span></a></li><li><a href="#yearly-plan-stop"><b>Choose what stops</b><span>make room for something new</span></a></li><li><a href="#yearly-plan-measure"><b>Measure it</b><span>did you make new choices?</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#yearly-plan-rounds">How do we run annual planning?</a></li><li><a href="#yearly-plan-freeze">Hiring is frozen: what is still real?</a></li><li><a href="#yearly-plan-stop">What do we stop?</a></li><li><a href="#yearly-plan-copy">Did we just copy last year?</a></li></ul></div>
+  <p class="fw-use__note">To split capacity (your team's time) between kinds of work → <a class="fw-ref" href="../../pro/strategy/index.html#allocate">Strategy PRO guide: budget buckets</a>.</p>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="yearly-plan-rounds" data-screen-label="Run the planning rounds"><div class="ps-inner">
+  <h2 class="ps-h2">Run the planning rounds</h2>
+  <p class="fw-why">The yearly plan says what teams will do next year and with how much money. Know the rounds between leaders and teams, so that your proposal comes in time.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="W Framework">
+      <h3 class="fw-card__name">W Framework</h3>
+      <p class="fw-src"><a href="https://review.firstround.com/the-secret-to-a-great-planning-process-lessons-from-airbnb-and-eventbrite/" target="_blank" rel="noopener">Rachitsky &amp; Gilbreth, First Round Review, 2019</a></p>
+      <p class="fw-plain">The plan goes between leaders and teams in <b>four passes</b>; drawn with leaders above and teams below, the path is a W.</p>
+      <figure class="yp-w" data-viz role="img" aria-label="The passes draw a W: Context goes from leaders to teams, Plans from teams to leaders, Integration from leaders to teams, Buy-in from teams to leaders. If leaders and teams drift apart at buy-in, return to pass two or three."><div class="yp-w__lane"><b>leaders</b><div class="yp-w__back"><span>return to pass three</span></div></div><div class="yp-w__m"><svg class="yp-w__l" viewBox="0 0 1066 190" aria-hidden="true"><polygon class="dn" points="16.7,12.7 216.0,169.6 207.7,180.2 248.0,184.0 234.9,145.7 226.5,156.3 27.3,-0.7"/><polygon class="up" points="277.8,188.4 502.2,19.6 507.6,26.8 518.0,4.0 493.2,7.6 498.6,14.8 274.2,183.6"/><polygon class="dn" points="543.0,12.8 757.6,170.7 749.6,181.6 790.0,184.0 775.6,146.1 767.6,157.0 553.0,-0.8"/><polygon class="up" points="819.9,188.3 1028.7,20.1 1034.4,27.1 1044.0,4.0 1019.3,8.5 1025.0,15.5 816.1,183.7"/></svg><svg class="yp-w__s" viewBox="0 0 300 150" aria-hidden="true"><polygon class="dn" points="3.9,6.8 56.8,130.2 50.8,132.8 68.0,145.0 71.0,124.1 65.0,126.7 12.1,3.2"/><polygon class="up" points="81.8,146.8 140.5,16.7 145.0,18.7 144.0,4.0 132.3,13.0 136.8,15.0 78.2,145.2"/><polygon class="dn" points="151.9,6.9 208.4,130.5 202.5,133.2 220.0,145.0 222.5,124.1 216.6,126.8 160.1,3.1"/><polygon class="up" points="233.8,146.8 288.8,16.8 293.4,18.7 292.0,4.0 280.5,13.3 285.1,15.2 230.2,145.2"/></svg><i style="--x:12.7%"></i><i style="--x:37.2%"></i><i style="--x:62.8%"></i><i style="--x:87.3%"></i></div><div class="yp-w__lane is-low"><b>teams</b><div class="yp-w__back"><span>return to pass two</span></div></div></figure>
+      <ol class="ps-flow yp-pass" role="list"><li><span class="ps-flow__t">Context</span><span>Leaders share the strategy.</span></li><li><span class="ps-flow__t">Plans</span><span>Teams propose projects, with impact, resources and risks.</span></li><li><span class="ps-flow__t">Integration</span><span>Leaders make one plan, fund or cut projects, and record why.</span></li><li><span class="ps-flow__t">Buy-in</span><span>Teams confirm the plan.</span></li></ol>
+      <div class="fw-cols yp-aim"><div><div class="yp-bets" data-viz aria-hidden="true"><i></i><i></i><i></i><i class="is-max"></i><i class="is-max"></i></div><p>Aim for <b>3 bets</b> (the big projects of the year), <b>max 5</b>.</p></div><div><div class="yp-chg" data-viz aria-hidden="true"><i></i><i></i></div><p>It is normal that <b>5–10% of the plan changes at buy-in</b>; if leaders and teams drift apart, return to pass two or three.</p></div></div>
+      <p class="fw-limit"><span>Experience at two companies; for firms above ~25 people.</span></p>
+    </article>
+    <article class="fw-card is-two" data-entry="OP1 and OP2">
+      <h3 class="fw-card__name">OP1 and OP2</h3>
+      <p class="fw-src">Amazon; <a href="https://workingbackwards.com/concepts/amazon-operating-cadence/" target="_blank" rel="noopener">Bryar &amp; Carr</a>, authors of <i>Working Backwards</i>, 2021</p>
+      <p class="fw-plain">One yearly plan, <b>written twice</b>: first as a proposal, then corrected with real results.</p>
+      <ol class="yp-op" role="list"><li><p><b>Each team writes an operating plan (OP1):</b> a baseline (the work needed to reach the leaders' target), plus extra initiatives in priority order.</p><div class="yp-stack" data-viz aria-hidden="true"><div class="yp-stack__n">OP1</div><span class="is-base">baseline</span><span>extra initiatives</span><span></span><span></span><span>lowest-ranked</span></div></li><li><p>In January, <b>fourth-quarter results turn it into OP2</b>, the plan of record (the final, official one). If results fall short, <b>cut the lowest-ranked extras first</b> (<span class="fw-ours">our inference</span>).</p><div class="yp-turn" data-viz aria-hidden="true">fourth-quarter results</div><div class="yp-stack" data-viz aria-hidden="true"><div class="yp-stack__n">OP2</div><span class="is-base">baseline</span><span>extra initiatives</span><span></span><span></span><span class="is-cut"><i>lowest-ranked</i> <b>cut</b></span></div></li></ol>
+      <p class="yp-cap" data-viz>Schematic: OP2 if results fall short</p>
+      <p class="fw-limit"><span>Insider account; planning runs June to January.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Target ≠ forecast ≠ allocation">
+      <h3 class="fw-card__name">Target ≠ forecast ≠ allocation</h3>
+      <p class="fw-src"><a href="https://businessagility.institute/learn/an-introduction-to-beyond-budgeting/594" target="_blank" rel="noopener">Bjarte Bogsnes, Beyond Budgeting</a>, talk posted 2021</p>
+      <p class="fw-plain">These are three different jobs, and <b>one budget number does all three badly</b>.</p>
+      <ul class="yp-ne" role="list"><li><b>Target:</b> what we want.</li><li><b>Forecast:</b> what we expect.</li><li><b>Allocation:</b> best use of scarce money and people.</li></ul>
+      <p><b>Run three processes, three numbers:</b> if people expect their forecast to come back as the target for their bonus, they change the number they send.</p>
+      <p class="fw-plain">Example (ours): leaders set the target once (1,000 new customers), teams update the forecast monthly (800), leaders allocate per project (3 engineers).</p>
+      <p class="fw-limit"><span>Practitioner argument, no study.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="yearly-plan-capacity" data-screen-label="Count the capacity you have"><div class="ps-inner">
+  <h2 class="ps-h2">Count the capacity you have</h2>
+  <p class="fw-why">Capacity is how much work your teams can do with the people and money they have. Count it before you promise a project.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-two" id="yearly-plan-freeze" data-entry="Open roles are not capacity">
+      <h3 class="fw-card__name">Open roles are not capacity</h3>
+      <p class="fw-src">Katkar, Notion; Zhang, Linktree; <a href="https://review.firstround.com/annual-planning-sucks-a-cpo-cro-cfo-and-coo-share-advice-on-how-to-make-it-better/" target="_blank" rel="noopener">First Round Review, 2024</a></p>
+      <p class="fw-plain">An open role is a job with nobody in it yet.</p>
+      <div class="fw-cols yp-twin"><div><p>Count it as <b>zero until somebody is hired and has learned the job</b> (ramp time).</p><p>Approve <b>few hires early in the year, more later</b>.</p><p>Ask each team what it cannot do; a short list warns that the team may be too optimistic.</p><figure class="yp-year yp-late" data-viz role="img" aria-label="Schematic: an open role is zero until hire and in ramp time; then it is capacity."><div class="yp-year__p"><b>zero</b><i style="--k:100%"></i><i style="--k:100%"></i><i style="--k:100%"></i><i style="--k:100%"></i><i style="--k:100%"></i></div><div class="yp-late__x"><span>until hire</span><span>ramp time</span><span>capacity</span></div><figcaption>Schematic</figcaption></figure></div>
+      <div><p>In a freeze, <b>subtract a year of leavers too</b> (<span class="fw-ours">our view</span>), because nobody replaces them; the result is your team at the end of the year.</p><p>US information-sector quits averaged 1.3% of employees a month in 2025 (<a href="https://www.bls.gov/news.release/jolts.t22.htm" target="_blank" rel="noopener">BLS, Bureau of Labor Statistics</a>), about 15% a year (<span class="fw-ours">our arithmetic</span>).</p><figure class="yp-year" data-viz role="img" aria-label="Employees in a freeze, a bar a month for a year at 1.3% quits a month: about 15% are leavers at the end."><ul class="fw-key" role="list"><li>leavers, about 15%</li><li>employees</li></ul><div class="yp-year__p"><i style="--k:100.0%"></i><i style="--k:98.7%"></i><i style="--k:97.4%"></i><i style="--k:96.2%"></i><i style="--k:94.9%"></i><i style="--k:93.7%"></i><i style="--k:92.4%"></i><i style="--k:91.2%"></i><i style="--k:90.1%"></i><i style="--k:88.9%"></i><i style="--k:87.7%"></i><i style="--k:86.6%"></i><i style="--k:85.5%"></i></div><div class="yp-year__x"><span>freeze</span><span>a year</span></div></figure></div></div>
+      <p class="fw-limit"><span>Two firms' practice; use your own quit rate.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Partition dependence">
+      <h3 class="fw-card__name">Partition dependence</h3>
+      <p class="fw-src"><a href="https://doi.org/10.1002/smj.966" target="_blank" rel="noopener">Bardolet, Fox &amp; Lovallo, Strategic Management Journal, 2011</a></p>
+      <p class="fw-plain">The org chart (the partition of a company into units) shapes who gets money: each business unit tends toward <b>an equal share</b>.</p>
+      <p class="fw-plain">Example (ours): a unit split into three tends to get three shares, not one.</p>
+      <figure class="fw-fig yp-org" data-viz><svg viewBox="0 0 308 172" role="img" aria-label="Schematic: with one org chart a business unit gets half of the money. When the org chart shows it as three units, an equal share for each business unit gives it more."><defs><pattern id="yp-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#cbbdeb"/><rect width="2" height="7" fill="#7455c6"/></pattern></defs><rect class="root" x="120" y="1" width="68" height="22" rx="3"/><text x="154" y="16.5" text-anchor="middle">money</text><path class="ln" d="M154 23V33M76.5 33H231.5M76.5 33V43M231.5 33V43"/><rect class="a" x="0.0" y="43" width="153.0" height="30" rx="2"/><rect class="b" x="155.0" y="43" width="153.0" height="30" rx="2"/><rect class="root" x="120" y="97" width="68" height="22" rx="3"/><text x="154" y="112.5" text-anchor="middle">money</text><path class="ln" d="M154 119V129M37.8 129H270.3M37.8 129V139M115.3 129V139M192.8 129V139M270.3 129V139"/><rect class="a" x="0.0" y="139" width="75.5" height="30" rx="2"/><rect class="a" x="77.5" y="139" width="75.5" height="30" rx="2"/><rect class="a" x="155.0" y="139" width="75.5" height="30" rx="2"/><rect class="b" x="232.5" y="139" width="75.5" height="30" rx="2"/><g class="un"><text x="76.5" y="63" text-anchor="middle">business unit</text><rect x="181" y="48" width="101" height="20" rx="3"/><text class="dk" x="231.5" y="63" text-anchor="middle">business unit</text><text x="37.6" y="159" text-anchor="middle">unit</text><text x="115.1" y="159" text-anchor="middle">unit</text><text x="192.6" y="159" text-anchor="middle">unit</text><rect x="249" y="144" width="42" height="20" rx="3"/><text class="dk" x="270" y="159" text-anchor="middle">unit</text></g></svg><figcaption>Schematic: same company, two org charts</figcaption></figure>
+      <p><span class="fw-ours">Our counter</span>: <b>write down what each bet needs before you show the chart</b>; split the money by team and by bet; compare.</p>
+      <p class="fw-limit"><span>Company divisions, not product teams; from the abstract, which does not say how strong the effect is.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="yearly-plan-stop" data-screen-label="Choose what stops"><div class="ps-inner">
+  <h2 class="ps-h2">Choose what stops</h2>
+  <p class="fw-why">What stops is work (projects, features, tasks), not people. When nobody new joins, stopping old work makes room for something new.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="Subtraction neglect">
+      <h3 class="fw-card__name">Subtraction neglect</h3>
+      <p class="fw-src"><a href="https://doi.org/10.1038/s41586-021-03380-y" target="_blank" rel="noopener">Adams et al., Nature, 2021</a></p>
+      <p class="fw-plain">To improve something, people tend to add; they <b>miss the option to remove</b>.</p>
+      <p>In a lab task (<a href="https://behavioralscientist.org/subtract-why-getting-to-less-can-mean-thinking-more/" target="_blank" rel="noopener">Klotz, 2021</a>), 61% removed a block when told that removing is free, 41% without that hint.</p>
+      <figure class="yp-blk" data-viz aria-hidden="true"><div><strong>61%</strong>told that removing is free<svg viewBox="0 0 109 109" aria-hidden="true"><path d="M5 5H105M5 16H105M5 27H105M5 38H105M5 49H105M5 60H105M5 71H6"/><path class="off" d="M16 71H105M5 82H105M5 93H105M5 104H105"/></svg></div><div><strong>41%</strong>without that hint<svg viewBox="0 0 109 109" aria-hidden="true"><path d="M5 5H105M5 16H105M5 27H105M5 38H105M5 49H6"/><path class="off" d="M16 49H105M5 60H105M5 71H105M5 82H105M5 93H105M5 104H105"/></svg></div></figure>
+      <p>So run a <b>"what we stop" pass before new requests</b>: each team lists its work and marks what can end; leaders decide (<span class="fw-ours">our inference</span>).</p>
+      <p class="fw-limit"><span>Not tested on budgets.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Team-size floor">
+      <h3 class="fw-card__name">Team-size floor</h3>
+      <p class="fw-src"><a href="https://lethain.com/sizing-engineering-teams/" target="_blank" rel="noopener">Will Larson, 2018</a></p>
+      <p class="fw-plain">The floor is the smallest size at which a team still works as a team.</p>
+      <p>In steady state (normal times), plan <b>6–8 engineers per team</b>; plan 8 if one engineer and a backup must be on duty at all hours to fix failures (two-tier 24/7 <span class="yp-nb">on-call</span>).</p>
+      <p class="fw-plain">Example (ours): 14 engineers today make 2 teams of 7, not 4 small ones; in a freeze with 15% leavers, about 12 remain at the end of the year, still 2 teams of 6.</p>
+      <figure class="yp-team" data-viz role="img" aria-label="Engineers per team: under 4 is not a team, here with open roles that stay empty; 6–8 is steady state."><div><span><b>under 4</b>not a team</span><svg viewBox="0 0 229 25" aria-hidden="true"><defs><g id="yp-p"><circle cx="13" cy="6.4" r="4.6"/><path d="M3.5 23.2c0-6.4 4-9.4 9.5-9.4s9.5 3 9.5 9.4z"/></g></defs><use href="#yp-p" x="0"/><use href="#yp-p" x="29"/><use href="#yp-p" x="58"/><use href="#yp-p" x="87" class="is-open"/><use href="#yp-p" x="116" class="is-open"/><use href="#yp-p" x="145" class="is-open"/></svg></div><div><span><b>6–8</b>steady state</span><svg viewBox="0 0 229 25" aria-hidden="true"><use href="#yp-p" x="0"/><use href="#yp-p" x="29"/><use href="#yp-p" x="58"/><use href="#yp-p" x="87"/><use href="#yp-p" x="116"/><use href="#yp-p" x="145"/><use href="#yp-p" x="174" class="is-to"/><use href="#yp-p" x="203" class="is-to"/></svg></div><figcaption class="yp-cap">Dashed: open roles that stay empty</figcaption></figure>
+      <p>Teams shrink when open roles stay empty: <b>under 4 is not a team</b>, so merge it or stop its work (<span class="fw-ours">our step</span>).</p>
+      <p class="fw-limit"><span>One author's rule of thumb; <a href="https://review.firstround.com/annual-planning-sucks-a-cpo-cro-cfo-and-coo-share-advice-on-how-to-make-it-better/" target="_blank" rel="noopener">Linear's project teams</a> are often 2–4 people.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Zero-base decision packages">
+      <h3 class="fw-card__name">Zero-base decision packages</h3>
+      <p class="fw-src"><a href="https://www.dmagazine.com/publications/d-magazine/1976/october/yesterday-tl-tomorrow-the-us/" target="_blank" rel="noopener">Peter Pyhrr, Texas Instruments, 1969</a>; <a href="https://www.govinfo.gov/content/pkg/GAOREPORTS-AIMD-97-46/html/GAOREPORTS-AIMD-97-46.htm" target="_blank" rel="noopener">review by GAO, the US government's audit office, 1997</a></p>
+      <p class="fw-plain"><b>Start each budget from zero</b>, not from last year's number: every unit (a team or department) makes its case again.</p>
+      <ol class="ps-flow yp-zb" role="list"><li><span>Per unit, compare ways to do the job.</span><div data-viz><svg viewBox="0 0 240 142" role="img" aria-label="Schematic: a unit has several ways to do the job; one is taken."><rect class="u1" x="4" y="50" width="42" height="42" rx="3"/><text x="25" y="112" text-anchor="middle">unit</text><circle class="job" cx="211" cy="71" r="21"/><text x="211" y="112" text-anchor="middle">job</text><path class="way" d="M50 60C90 8 150 8 188 56"/><path class="way is-on" d="M50 71H176"/><polygon class="hd" points="188,71 174,63 174,79"/><path class="way" d="M50 82C90 134 150 134 188 86"/><text x="119" y="63" text-anchor="middle">ways</text></svg></div></li><li><span>Then <b>price several funding levels</b> (packages), one below today's, each with its expected results.</span><div data-viz><svg viewBox="0 0 240 142" role="img" aria-label="Schematic: per unit, several packages, one below today's funding."><text x="0" y="51">unit</text><text x="0" y="115">unit</text><rect class="u1" x="34" y="26" width="96" height="13" rx="2"/><rect class="u1" x="34" y="42" width="134" height="13" rx="2"/><rect class="u1" x="34" y="58" width="180" height="13" rx="2"/><rect class="u2" x="34" y="90" width="72" height="13" rx="2"/><rect class="u2" x="34" y="106" width="134" height="13" rx="2"/><rect class="u2" x="34" y="122" width="160" height="13" rx="2"/><path class="today" d="M168 20V140"/><text x="168" y="12" text-anchor="middle">today's funding</text></svg></div></li><li><span><b>Rank packages across units</b>, but compare core work only with core, growth with growth, new bets with new bets (<span class="fw-ours">our rule</span>).</span><div data-viz><svg viewBox="0 0 240 142" role="img" aria-label="Schematic: the core work packages of the units ranked in one list."><rect class="bucket" x="58" y="19" width="124" height="121" rx="4"/><text x="120" y="12" text-anchor="middle">core work</text><rect class="u1" x="68" y="28" width="104" height="13" rx="2"/><rect class="u2" x="68" y="45.6" width="104" height="13" rx="2"/><rect class="u1" x="68" y="63.2" width="104" height="13" rx="2"/><rect class="u2" x="68" y="80.80000000000001" width="104" height="13" rx="2"/><rect class="u1" x="68" y="98.4" width="104" height="13" rx="2"/><rect class="u2" x="68" y="116" width="104" height="13" rx="2"/><path class="ax" d="M40 28V128"/><polygon class="hd2" points="40,20 35,31 45,31"/><text x="40" y="12" text-anchor="middle">first</text></svg></div></li><li><span>Fund the <a href="https://www.leg.state.nv.us/Division/Research/Publications/Bkground/BP79-06.pdf" target="_blank" rel="noopener"><b>most important first</b></a>.</span><div data-viz><svg viewBox="0 0 240 142" role="img" aria-label="Schematic: the most important core work packages are funded; the packages below the line are not."><rect class="bucket" x="58" y="19" width="124" height="121" rx="4"/><rect class="u1" x="68" y="28" width="104" height="13" rx="2"/><rect class="u2" x="68" y="45.6" width="104" height="13" rx="2"/><rect class="u1" x="68" y="63.2" width="104" height="13" rx="2"/><rect class="u2" x="68" y="80.80000000000001" width="104" height="13" rx="2"/><rect class="no" x="68" y="98.4" width="104" height="13" rx="2"/><rect class="no" x="68" y="116" width="104" height="13" rx="2"/><path class="cut" d="M12 95.7H196"/><text x="14" y="88">fund</text><text x="120" y="12" text-anchor="middle">core work</text></svg></div></li></ol>
+      <p class="yp-cap" data-viz>Schematic</p>
+      <p class="fw-plain">Example (ours): a support team's packages: $600,000, email only; $1 million (today), phone too; $1.2 million, weekends too.</p>
+      <p class="fw-limit yp-lim"><span><span>From 1977, many US federal agencies set the low level at an arbitrary share, generally <b><span class="yp-nb">75–90%</span> of current funding</b>, which "precluded genuine zero-basing" (ruled out a real start from zero); one study estimated <b>229% more <span class="yp-nb">first-year</span> paperwork</b>.</span><span><a href="https://review.firstround.com/annual-planning-sucks-a-cpo-cro-cfo-and-coo-share-advice-on-how-to-make-it-better/" target="_blank" rel="noopener">Zhang</a> of Linktree calls staffing scenarios (one plan per possible team size) wasteful: use them <b>only when the budget is really cut or when you ask for more people</b> (<span class="fw-ours">our view</span>; → <a class="fw-ref" href="../business-case/index.html">Business case, forecast and budget</a>).</span></span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="yearly-plan-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">The new plan can still be last year's plan with a new date. One number tells you if you made new choices.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="yearly-plan-copy" data-entry="Reallocation rate">
+      <h3 class="fw-card__name">Reallocation rate</h3>
+      <p class="fw-src"><a href="https://ideas.repec.org/a/bla/stratm/v41y2020i8p1365-1380.html" target="_blank" rel="noopener">Lovallo et al., Strategic Management Journal, 2020</a></p>
+      <p class="fw-plain">The share of the budget that moved from one bet or product area to another since last year.</p>
+      <div class="fw-cols"><div><p><span class="fw-ours">Our version</span>:</p><p class="fw-formula">add up |share this year − share last year| over all bets or areas, divide by 2.</p><p>The upright lines mean: ignore a minus sign.</p><p class="fw-plain">Example (ours): one bet goes from 40% to 25%, one from 10% to 25%, the rest stay: (15 + 15) ÷ 2 = 15%.</p><figure class="yp-move" data-viz role="img" aria-label="Schematic: four bets, each with its share last year and its share this year; the bar between the two is what moved."><div class="yp-move__r"><span>bet</span><span class="yp-move__t"><i class="d" style="--l:40;--t:25"></i><i class="yp-dot is-last" style="--p:40"></i><i class="yp-dot" style="--p:25"></i></span></div><div class="yp-move__r"><span>bet</span><span class="yp-move__t"><i class="d" style="--l:30;--t:30"></i><i class="yp-dot is-last" style="--p:30"></i><i class="yp-dot" style="--p:30"></i></span></div><div class="yp-move__r"><span>bet</span><span class="yp-move__t"><i class="d" style="--l:20;--t:20"></i><i class="yp-dot is-last" style="--p:20"></i><i class="yp-dot" style="--p:20"></i></span></div><div class="yp-move__r"><span>bet</span><span class="yp-move__t"><i class="d" style="--l:10;--t:25"></i><i class="yp-dot is-last" style="--p:10"></i><i class="yp-dot" style="--p:25"></i></span></div><div class="yp-move__k"><span><i class="yp-dot is-last"></i>share last year</span><span><i class="yp-dot"></i>share this year</span><span><i class="d"></i>reallocation</span><span>Schematic</span></div></figure><p><b>Near 0%: you copied last year.</b></p></div>
+      <div><p>In several thousand firms over 18 years, <b>more reallocation went with higher profitability</b>, except the most extreme shifts.</p><figure class="yp-zone" data-viz role="img" aria-label="Schematic: near 0% you copied last year; more reallocation went with higher profitability; the most extreme shifts are the exception."><div class="yp-zone__p"><i></i><i></i><i></i><b>higher profitability</b></div><div class="yp-zone__x"><span>near 0%</span><span>more reallocation</span><span>except the most extreme shifts</span></div><figcaption class="yp-cap">Schematic</figcaption></figure></div></div>
+      <p class="fw-limit yp-lim"><span><span>Correlation, not proof of cause, across business units; from the abstract.</span><span><a href="https://lethain.com/planning/" target="_blank" rel="noopener">Larson (2023)</a> warns engineering leaders against frequent changes. <span class="fw-ours">Our view</span>: <b>review every <span class="yp-nb">6–12</span> months</b> (→ <a class="fw-ref" href="../../pro/strategy/index.html#portfolio">Strategy PRO guide: project mix</a>), <b>then hold the split</b>.</span></span></p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="yearly-plan-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Agree now what each checkpoint result will change</p><p>Start with a cautious plan, and write down which number opens a role and which lowers the plan. Mansuri's advice was for founders' revenue plans in the 2022 downturn; using it for open roles is our step.</p><blockquote>“in advance so that there's no debate about what to do when you actually get there”</blockquote><figcaption><b>Sahil Mansuri, CEO and founder, Bravado</b> <a href="https://www.youtube.com/watch?v=pYZ0S7a72po" target="_blank" rel="noopener">Lenny's Podcast, December 2022</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Find work several teams rank second or third, with no owner</p><p>At Whatnot, leaders list every six months what the company must get done, then name one accountable person for each item. Verrilli regularly moves about 20 product managers between topics; with fixed teams this is harder (our view).</p><blockquote>“there's this thing that's second or third priority in a bunch of different teams' roadmaps. That feels really important. Who owns that?”</blockquote><figcaption><b>Tom Verrilli, Chief Product Officer, Whatnot</b> <a href="https://www.lennysnewsletter.com/p/this-cpo-regrets-that-product-management" target="_blank" rel="noopener">Lenny's Podcast, August 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Agree on a product strategy before the planning season starts</p><p>Settle the strategy with everybody earlier in the year. By his own report, Doshi's plan for Stripe Connect then took about three days; many peers spent four to six weeks. You still have to divide people between teams.</p><blockquote>“a real product strategy that I had gotten alignment on with everybody, my planning for this major product for Stripe took me like three days”</blockquote><figcaption><b>Shreyas Doshi, advisor and coach, former Stripe product leader</b> <a href="https://www.lennysnewsletter.com/p/shreyas-doshi-live" target="_blank" rel="noopener">Lenny's Podcast, October 2024</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="yearly-plan-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../plan-and-release/index.html"><span>The plan is agreed and work starts:</span><b><span aria-hidden="true">→ </span>Slices, dates, go/no-go, releases.</b></a></li><li><a href="../business-case/index.html"><span>You need money for one bet:</span><b><span aria-hidden="true">→ </span>Business case, forecast and budget.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Decide and plan”</p>
+    <ul class="fw-chips" role="list"><li><a href="../stakeholders/index.html">Stakeholders and decision rights</a></li><li><a href="../business-case/index.html">Business case, forecast and budget</a></li><li><a href="../plan-and-release/index.html">Slices, dates, go/no-go, releases</a></li><li><a href="../incoming-requests/index.html">Requests, surveys and PM time</a></li><li><a href="../exec-updates/index.html">Executive updates and bad news</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: commercial</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/commercial.md">pro/commercial.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"open roles": ["Jobs with nobody in them yet", "Example: your team has 6 people and 2 open roles. Plan with 6, not with 8."], "W Framework": ["Planning in four steps, shaped like a W", "The plan goes down from leaders to teams, up, down again and up again, like the strokes of a W."], "Integration": ["Putting the parts together", "Leaders combine the lists of all teams into one plan that fits the money and the people available."], "Buy-in": ["Agreement to support a plan", "The people who must do the work say yes to it. Example: the design team agrees to the June date."], "OP1 and OP2": ["Operating plan, version 1 and version 2", "Amazon's names for the two versions of one yearly plan: the first proposal, then the corrected version in January."], "operating plan": ["A team's plan for one year", "It says what the team will do, which results it expects, and which people and money it needs."], "baseline": ["The basic plan, before any extras", "Example: keep the app running and reach the sales target. A new version for tablets is an extra."], "extra initiatives": ["Projects on top of the basic plan", "Work that is done only if there is money and time for it. The most useful one stands first."], "fourth-quarter results": ["Numbers for the last three months of the year", "What the company really sold and spent from October to December, if its year starts in January."], "plan of record": ["The final, official plan", "The one version that everybody follows. If an older document says something else, the plan of record counts."], "Target ≠ forecast ≠ allocation": ["Three numbers that are not the same", "The sign ≠ means: is not the same as. Allocation means: which project gets which money and people."], "ramp time": ["Time to learn a new job", "The weeks or months before a new person works at full speed. Example: hired in March, fully useful in June."], "information-sector quits": ["People who chose to leave", "Workers in US software, media and telecom companies who left by their own choice, not because they were dismissed."], "quit rate": ["Share of people who leave by choice", "Example: 3 of 30 people leave in a year. That is 10% a year."], "Partition dependence": ["The way you divide changes the result", "A partition is a division into parts. A company with four units tends toward equal shares, even if one needs more."], "business unit": ["A part of a company with its own products", "It has its own boss and budget. Example: the truck division of a car company."], "Subtraction neglect": ["Forgetting that you can remove things", "Example: a form gets new questions every year, and nobody thinks of deleting the old ones."], "Zero-base decision packages": ["Budget options that start from zero", "Each package is one option for a team: an amount of money and the results that it buys."], "core work": ["Work on today's product", "Core keeps today's product healthy. Growth wins more customers for it. New bets test ideas that may fail."], "new bets": ["Projects that may fail", "They get their own money, so a new idea does not compete with repairs of today's product."], "arbitrary share": ["A percentage picked without a reason", "Example: every team must show a plan at 80% of its budget, whatever its work needs."], "steady state": ["Normal times: no build-up, no split now", "Larson lets a team grow to 8–10 engineers right before he splits it. Do not plan 9 or 10 all year (our view)."], "on-call": ["On duty to repair failures", "One engineer must answer when the product breaks, also at 3 a.m. A product without night repairs does not need it."], "Reallocation rate": ["Share of the budget that moved", "0% means the same split as last year. 50% means that half of the budget now goes to other bets or areas."], "profitability": ["How much profit a company makes for its size", "Example: company A keeps $10 of every $100 of sales, company B keeps $5. A is more profitable."], "Correlation": ["Two things that change together", "One need not cause the other. Example: ice cream sales and sunburn both rise in summer."], "abstract": ["The short summary of a study", "It stands at the top of a research paper. The statement here rests on this summary, not on the full paper."], "hold the split": ["Keep the division of money unchanged", "Do not move money between projects again before the next review."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

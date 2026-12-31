@@ -78,8 +78,8 @@
     container.appendChild(head);
     var note = el("p", "tl-panel__note");
     note.appendChild(document.createTextNode(
-      "Build the market from the segments up: how many accounts, what share you can reach, what share of those you can realistically win, and the annual price."));
-    note.appendChild(el("span", "tl-illus", "illustrative segments"));
+      "Build the market from the segments up: how many accounts, what share you can reach, what share of those you can realistically win, and the annual price. Type your own names and numbers."));
+    note.appendChild(el("span", "tl-illus", "illustrative example"));
     container.appendChild(note);
 
     var scroll = el("div", "tl-scroll");
@@ -89,9 +89,15 @@
       headr.appendChild(el("span", "tl-tbl__h", h[0]));
     });
     table.appendChild(headr);
-    rows.forEach(function (r) {
+    rows.forEach(function (r, idx) {
       var row = el("div", "tl-tbl__row");
-      row.appendChild(el("span", "tl-tbl__name", r.name));
+      var nameIn = document.createElement("input");
+      nameIn.type = "text";
+      nameIn.className = "tl-input tl-input--name";
+      nameIn.value = r.name;
+      nameIn.setAttribute("aria-label", "Name of row " + (idx + 1));
+      nameIn.addEventListener("input", function () { r.name = nameIn.value; });
+      row.appendChild(nameIn);
       FIELDS.forEach(function (f) {
         var input = document.createElement("input");
         input.type = "number"; input.className = "tl-input tl-input--num";
@@ -99,7 +105,7 @@
         input.min = "0"; input.step = "1";
         if (f === "reach" || f === "obtain") input.max = "100";
         input.setAttribute("inputmode", "decimal");
-        input.setAttribute("aria-label", labelFor(f) + " for " + r.name);
+        input.setAttribute("aria-label", labelFor(f) + " for row " + (idx + 1));
         input.addEventListener("input", function () {
           r[f] = (f === "reach" || f === "obtain") ? clampPct(input.value) : clampNum(input.value);
           render();
@@ -130,17 +136,18 @@
       ["b", "Calibration trap: "],
       ["t", "bottom-up, "],
       ["em", "not"],
-      ["t", " a top-down % of a headline figure — “1% of a $10B market” is a wish, not a plan. Size TAM/SAM/SOM in step 1 of the entry sequence."]
+      ["t", " a top-down % of a headline figure — “1% of a $10B market” is a wish, not a plan."]
     ]);
     container.appendChild(trap);
 
-    var preset = el("button", "tl-preset", "Try the worked segments");
+    var preset = el("button", "tl-preset", "Reset to the example");
     preset.type = "button";
     preset.addEventListener("click", function () {
-      rows.forEach(function (r, idx) { var b = BOOK[idx]; FIELDS.forEach(function (f) { r[f] = b[f]; }); });
+      rows.forEach(function (r, idx) { var b = BOOK[idx]; r.name = b.name; FIELDS.forEach(function (f) { r[f] = b[f]; }); });
       var rowEls = container.querySelectorAll(".tl-tbl__row:not(.tl-tbl__row--head)");
       Array.prototype.forEach.call(rowEls, function (rowEl, idx) {
-        var ins = rowEl.querySelectorAll("input");
+        rowEl.querySelector(".tl-input--name").value = rows[idx].name;
+        var ins = rowEl.querySelectorAll('input[type="number"]');
         FIELDS.forEach(function (f, fi) { ins[fi].value = String(rows[idx][f]); });
       });
       render();

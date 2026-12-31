@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/topics.css">
 <link rel="stylesheet" href="../../assets/glossary.css">
 <link rel="stylesheet" href="../../tools/w/widgets.css">
 <style>
@@ -68,7 +69,32 @@
 .pr-matrix__yl { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-400); text-align: center; }
 .pr-matrix__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .pr-matrix__xl { grid-column: 2; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-400); text-align: center; margin-top: 6px; }
-@media (max-width: 640px) { .pr-quad, .pr-matrix__grid { grid-template-columns: 1fr; } .pr-tiers { gap: 8px; } }
+@media (max-width: 640px) {
+  .pr-quad { grid-template-columns: 1fr; }
+  .pr-tiers { gap: 8px; }
+  .pr-tier__note { line-height: 1.4; min-height: 2.8em; } /* two lines for each note, so all bars stand on one line */
+  .pr-matrix { grid-template-columns: 18px minmax(0, 1fr); gap: 6px; }
+  .pr-matrix__grid .pr-cell { padding: 14px 12px; }
+  .pr-matrix__grid .pr-cell__t { font-size: 16px; line-height: 1.25; }
+}
+/* Killers: a cross, not a check mark */
+.pr-no li::before { content: "✕"; top: 0; width: auto; height: auto; border: 0; transform: none; font-size: 13px; color: var(--tell); }
+.pr-rules { margin: 0 0 30px; }
+  .ps-related .ps-rel { display: flex; flex-direction: column; }
+  .ps-related .ps-rel__arrow { margin-top: auto; padding-top: 14px; }
+  /* the one first step of the page */
+  .pr-first { max-width: 640px; margin: 26px 0 0; padding: 14px 20px; border-left: 3px solid var(--accent-on-dark); border-radius: 0 8px 8px 0; background: rgba(167,139,250,.11); }
+  .pr-first p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--on-dark); }
+  .pr-first p.pr-first__new { margin-bottom: 4px; font-size: 15px; color: var(--on-dark-70); }
+  .pr-first a { color: var(--accent-on-dark); }
+  /* tier bars: Better, the price you test, is the strong one and says so */
+  .pr-tier--g .pr-tier__bar, .pr-tier--best .pr-tier__bar { opacity: .38; }
+  .pr-tier--b .pr-tier__bar { opacity: 1; }
+  .pr-tier--b .pr-tier__name { font-weight: 600; color: var(--accent-deep); }
+  .pr-tier__note { font-size: 13px; }
+  .pr-cell__go { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-600); }
+  .pr-cell__go a, .pr-link { color: var(--accent-deep); }
+  #triage, #value-2x2 { scroll-margin-top: 90px; }
 </style>
 </head>
 <body>
@@ -83,11 +109,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="../../start/index.html">Start</a>
       <a class="ps-door" href="../../guide/index.html" aria-current="page">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html">Topics</a>
       <a class="ps-door" href="../../pro/index.html">PRO</a>
       <a class="ps-door" href="../../templates/index.html">Templates</a>
       <a class="ps-door" href="../../tools/index.html">Tools</a>
       <a class="ps-door" href="../../reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -106,11 +133,14 @@
 <!-- ===== Right-side scroll-spy rail ===== -->
 <nav class="ps-rail" aria-label="On this page">
   <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Core moves</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#moves" data-target="Core moves"><span class="ps-rail__label">Three rules</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#wtp" data-target="WTP"><span class="ps-rail__label">WTP</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#evc" data-target="EVC"><span class="ps-rail__label">EVC &amp; tiers</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#packaging" data-target="Packaging"><span class="ps-rail__label">Packaging</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#ai-pricing" data-target="AI pricing"><span class="ps-rail__label">AI &amp; post-launch</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#ai-pricing" data-target="AI pricing"><span class="ps-rail__label">AI pricing</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#after-launch" data-target="After launch"><span class="ps-rail__label">After launch</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#try-it" data-target="Try it"><span class="ps-rail__label">Try it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#related" data-target="Related"><span class="ps-rail__label">Related</span><span class="ps-rail__dot"></span></a>
 </nav>
 
@@ -125,9 +155,12 @@
         <span>Pricing</span>
         <span class="ps-disc" style="margin-left:6px;"><span class="ps-disc__dot" style="background:#2f6f5e;"></span>Monetization</span>
       </div>
-      <p class="ps-eyebrow" data-reveal>Price before product · WTP · EVC · Good/Better/Best</p>
-      <h1 class="ps-hero__oneliner" data-reveal>Price is a product decision, not a finance afterthought — <em>no WTP evidence, no spec.</em></h1>
-      <p class="ps-hero__sub" data-reveal>Have the willingness-to-pay conversation during design, not after launch. WTP decides what you build, for whom, and the model — not the reverse. The value ceiling is the EVC.</p>
+      <p class="ps-eyebrow" data-reveal>Pricing · price before product</p>
+      <h1 class="ps-hero__oneliner" data-reveal>Price is a product decision, not a finance afterthought: <em>ask buyers before you build.</em></h1>
+      <p class="ps-hero__sub" data-reveal>Willingness to pay (WTP) is what a buyer would pay for your product. It decides what you build, for whom, and how you charge. The ceiling is the EVC (economic value to customer): what the product is worth to the buyer.</p>
+      <div class="pr-first" data-reveal>
+        <p><b>First step:</b> ask buyers in your target segment <a href="#wtp">three price questions</a>.</p>
+      </div>
 
       <!-- Signature diagram: EVC formula -->
       <div class="ps-stage" data-reveal>
@@ -145,7 +178,6 @@
           </div>
           <p class="pr-evc__capture" data-reveal>Test a premium of <b>~10–25%</b> of the differentiation value over the alternative, not of total EVC — a starting range; WTP decides.</p>
         </div>
-        <p class="ps-stage__cap">EVC = next-best-alternative price + value of differentiation &minus; switching cost</p>
       </div>
     </div>
   </section>
@@ -154,8 +186,8 @@
   <section class="ps-band ps-band--cream2" id="moves" data-screen-label="Core moves">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Above the fold</p>
-        <h2 class="ps-h2" data-reveal>The three moves that carry monetization.</h2>
+        <p class="ps-eyebrow" data-reveal>Before you set a price</p>
+        <h2 class="ps-h2" data-reveal>Three rules to keep in mind.</h2>
       </div>
       <div class="ps-takeaways" data-stagger>
         <div class="ps-take">
@@ -166,12 +198,12 @@
         <div class="ps-take">
           <span class="ps-take__n">02</span>
           <p class="ps-take__t">Read the distribution, not the average.</p>
-          <p class="ps-take__b">The 3-question WTP script surfaces where the wall is. A bimodal spread means two segments hiding in one average — find the wall, then tier to it.</p>
+          <p class="ps-take__b">The 3-question WTP script shows the wall: the price where buyers walk away. A bimodal spread (answers that cluster around two prices) means two segments hiding in one average. Find the wall of each, then set a tier for each.</p>
         </div>
         <div class="ps-take">
           <span class="ps-take__n">03</span>
-          <p class="ps-take__t">Cap at EVC; test ~10–25% of the differentiation value.</p>
-          <p class="ps-take__b">The value ceiling is next-best-alternative price + differentiation value − switching cost. Test that ~10–25% as a premium over the alternative — not a share of total EVC, not a markup on cost. WTP decides.</p>
+          <p class="ps-take__t">The EVC is the ceiling, not the price.</p>
+          <p class="ps-take__b">Test a price a little above the next-best alternative, and leave the buyer the rest of the value. Do not take a share of the total EVC, and do not add a markup to your cost. WTP decides.</p>
         </div>
       </div>
     </div>
@@ -181,22 +213,22 @@
   <section class="ps-band ps-band--cream" id="wtp" data-screen-label="WTP">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Willingness to pay · Ramanujam</p>
+        <p class="ps-eyebrow" data-reveal>Willingness to pay (WTP) · Ramanujam</p>
         <h2 class="ps-h2" data-reveal>Three questions — and read the distribution.</h2>
         <p class="ps-lead ps-measure" data-reveal>For the target segment, ask what price is acceptable, expensive, and prohibitive. The average hides the answer; the <b>shape</b> of the responses is the answer.</p>
       </div>
 
       <div class="ps-grid" data-stagger style="margin-bottom:30px;">
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">(a) Acceptable</h3><span class="ps-heur__src">WTP script</span></div>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">(a) Acceptable</h3></div>
           <p class="ps-heur__body">What price feels fair for the value on offer?</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">(b) Expensive</h3><span class="ps-heur__src">WTP script</span></div>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">(b) Expensive</h3></div>
           <p class="ps-heur__body">What price is <b>starting to feel expensive</b> — the point they'd hesitate?</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">(c) Prohibitive</h3><span class="ps-heur__src">WTP script</span></div>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">(c) Prohibitive</h3></div>
           <p class="ps-heur__body">What price is <b>prohibitive</b> — where they walk away entirely?</p>
         </article>
       </div>
@@ -205,7 +237,7 @@
         <span class="ps-trap__icon" aria-hidden="true">!</span>
         <div>
           <p class="ps-trap__label">Bimodal = two segments</p>
-          <p class="ps-trap__body">A <b>bimodal spread = two segments hiding in one average</b>. Find the wall, then tier to it. Deeper toolkit — name it, don't run it here: Gabor-Granger, conjoint / MaxDiff, full Van Westendorp PSM (see PRO: pricing).</p>
+          <p class="ps-trap__body">A <b>bimodal spread = two segments hiding in one average</b>. Find the wall of each, then set a tier for each. To go deeper, the <a href="../../pro/pricing/index.html" style="color:var(--accent-deep);">PRO Pricing page</a> runs Gabor-Granger, conjoint / MaxDiff and the full Van Westendorp PSM.</p>
         </div>
       </div>
     </div>
@@ -217,34 +249,34 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Value ceiling &amp; tier architecture</p>
         <h2 class="ps-h2" data-reveal>Good / Better / Best, anchored to the value.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Good/Better/Best uses anchoring + decoy / center-stage psychology to position a new tier against its neighbors. Rough inter-tier price ratio ~<b>1 : 2.5–3 : 5</b>.</p>
+        <p class="ps-lead ps-measure" data-reveal>Good/Better/Best means three versions at three prices. Best comes first, as the anchor: its high price makes the middle one look reasonable. <b>Better is the default, and the price you test.</b> Rough price ratio ~<b>1 : 2.5–3 : 5</b>. Use a decoy tier only sparingly, never deceptively.</p>
       </div>
 
       <div class="ps-stage" style="border-color:var(--hair);background:var(--cream-card);" data-reveal>
         <div class="pr-tiers" data-stagger="scale">
+          <div class="pr-tier pr-tier--best">
+            <span class="pr-tier__mult">5&times;</span>
+            <div class="pr-tier__bar" aria-hidden="true"></div>
+            <span class="pr-tier__name">Best</span>
+            <span class="pr-tier__note">the anchor: listed first</span>
+          </div>
+          <div class="pr-tier pr-tier--b">
+            <span class="pr-tier__mult">2.5&ndash;3&times;</span>
+            <div class="pr-tier__bar" aria-hidden="true"></div>
+            <span class="pr-tier__name">Better</span>
+            <span class="pr-tier__note">the default: the price you test</span>
+          </div>
           <div class="pr-tier pr-tier--g">
             <span class="pr-tier__mult">1&times;</span>
             <div class="pr-tier__bar" aria-hidden="true"></div>
             <span class="pr-tier__name">Good</span>
             <span class="pr-tier__note">the "1" in the ratio</span>
           </div>
-          <div class="pr-tier pr-tier--b">
-            <span class="pr-tier__mult">2.5&ndash;3&times;</span>
-            <div class="pr-tier__bar" aria-hidden="true"></div>
-            <span class="pr-tier__name">Better</span>
-            <span class="pr-tier__note">center-stage target</span>
-          </div>
-          <div class="pr-tier pr-tier--best">
-            <span class="pr-tier__mult">5&times;</span>
-            <div class="pr-tier__bar" aria-hidden="true"></div>
-            <span class="pr-tier__name">Best</span>
-            <span class="pr-tier__note">price anchor</span>
-          </div>
         </div>
-        <p class="ps-stage__cap">Inter-tier price ratio ~1 : 2.5&ndash;3 : 5</p>
+        <p class="ps-stage__cap">Put in your own numbers: <a class="pr-link" href="#try-it">the calculator</a></p>
       </div>
 
-      <p class="ps-kicker" data-reveal style="margin:34px 0 14px;">Feature triage · Leaders / Fillers / Killers (Ramanujam)</p>
+      <p class="ps-kicker" id="triage" data-reveal style="margin:34px 0 14px;">Feature triage · Leaders / Fillers / Killers (Ramanujam)</p>
       <div class="ps-grid" data-stagger>
         <article class="ps-sector">
           <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#2f6f5e;">L</span><h3 class="ps-sector__name">Leaders</h3></div>
@@ -259,7 +291,7 @@
         <article class="ps-sector">
           <div class="ps-sector__head"><span class="ps-sector__glyph" aria-hidden="true" style="background:#a8442c;">K</span><h3 class="ps-sector__name">Killers</h3></div>
           <p class="ps-sector__tag">Reduce WTP when bundled in</p>
-          <ul class="ps-checklist"><li>Unwanted bloat. <b>Never bundle a Leader with a Killer.</b></li></ul>
+          <ul class="ps-checklist pr-no"><li>Unwanted bloat. <b>Never bundle a Leader with a Killer.</b></li></ul>
         </article>
       </div>
     </div>
@@ -270,15 +302,16 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Diagnose before you launch</p>
-        <h2 class="ps-h2" data-reveal>Four ways monetization fails — and how to package around them.</h2>
+        <h2 class="ps-h2" data-reveal>Four ways pricing goes wrong, and what to check.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Monetization is how your product earns money. Packaging is what goes in each plan and what you charge for.</p>
       </div>
 
       <p class="ps-kicker" data-reveal style="margin-bottom:14px;">4 monetization failure types (Ramanujam)</p>
       <div class="pr-quad" data-stagger="scale" style="margin-bottom:38px;">
-        <div class="pr-cell"><p class="pr-cell__t">Feature shock</p><p class="pr-cell__b">Over-stuffed, <b>value buried</b>.</p></div>
-        <div class="pr-cell"><p class="pr-cell__t">Minivation</p><p class="pr-cell__b">Too timid, <b>underprices</b>.</p></div>
-        <div class="pr-cell"><p class="pr-cell__t">Hidden gem</p><p class="pr-cell__b">Latent blockbuster <b>never shipped</b>.</p></div>
-        <div class="pr-cell"><p class="pr-cell__t">Undead</p><p class="pr-cell__b">Launched but <b>nobody wanted it</b>.</p></div>
+        <div class="pr-cell"><p class="pr-cell__t">Feature shock</p><p class="pr-cell__b">Over-stuffed, <b>value buried</b>.</p><p class="pr-cell__go">Check with: <a href="#triage">Leaders / Fillers / Killers</a></p></div>
+        <div class="pr-cell"><p class="pr-cell__t">Minivation</p><p class="pr-cell__b">Too timid, <b>underprices</b>.</p><p class="pr-cell__go">Check with: <a href="#wtp">the three price questions</a></p></div>
+        <div class="pr-cell"><p class="pr-cell__t">Hidden gem</p><p class="pr-cell__b">Latent blockbuster <b>never shipped</b>.</p><p class="pr-cell__go">Check with: <a href="#value-2x2">the feature value 2×2</a></p></div>
+        <div class="pr-cell"><p class="pr-cell__t">Undead</p><p class="pr-cell__b">Launched but <b>nobody wanted it</b>.</p><p class="pr-cell__go">Check with: <a href="#moves">rule 01, no WTP evidence, no spec</a></p></div>
       </div>
 
       <div class="ps-grid pr-grid--debate" data-stagger style="margin-bottom:38px;">
@@ -288,20 +321,21 @@
         </article>
         <article class="ps-heur">
           <div class="ps-heur__top"><h3 class="ps-heur__name">Value-based &gt; cost-plus</h3><span class="ps-heur__src">basics</span></div>
-          <p class="ps-heur__body">Tier by persona / usage; usage-based to align price with consumption. Aumayr <b>target costing</b> — work back from market price to allowable cost.</p>
+          <p class="ps-heur__body">Start from value, not cost: <b>target costing</b> (Aumayr) works back from the market price to the allowable cost. Tier by persona / usage; use usage-based prices to align price with consumption.</p>
         </article>
         <article class="ps-heur">
-          <div class="ps-heur__top"><h3 class="ps-heur__name">The "SSO tax" debate</h3><span class="ps-heur__src">survivorship</span></div>
-          <p class="ps-heur__body">Gating SSO / enterprise security behind a premium tier is legitimate <b>only moving up-market</b>.</p>
-          <div class="ps-pair pr-debate">
-            <div class="ps-pair__side"><p class="ps-pair__t">Our view</p><p>For SMB products "SSO is table-stakes" is mostly <b>survivorship bias</b>.</p></div>
-            <div class="ps-pair__side"><p class="ps-pair__t">NSA/CISA guidance disagrees</p><p><b>Include SSO in every plan</b> sold to businesses, at no extra cost (not law; see <em>Secure by Demand</em>).</p></div>
-          </div>
-          <p class="ps-heur__body">For government or security-led buyers, <b>put it in the base tier</b>.</p>
+          <div class="ps-heur__top"><h3 class="ps-heur__name">SSO: include it, or charge for it?</h3><span class="ps-heur__src">the "SSO tax" debate</span></div>
+          <p class="ps-heur__body">SSO (single sign-on) is one login for all of a company's tools. The answer depends on who buys:</p>
+          <dl class="ps-rows">
+            <div><dt>Small businesses</dt><dd>Our view: <b>not a must</b>. The claim that everyone expects it ("table-stakes") is mostly survivorship bias.</dd></div>
+            <div><dt>Moving up-market</dt><dd>You may put it in a <b>premium tier</b>. Only here is that legitimate.</dd></div>
+            <div><dt>Government or security-led buyers</dt><dd>Put it in the <b>base tier</b>.</dd></div>
+          </dl>
+          <p class="ps-heur__body">US cyber guidance disagrees with charging at all: <b>include SSO in every plan</b> sold to businesses, at no extra cost (not law: NSA/CISA IAM paper, 2023; CISA <em>Secure by Demand</em>, 2024).</p>
         </article>
       </div>
 
-      <p class="ps-kicker" data-reveal style="margin-bottom:14px;">Feature value 2×2 (Campbell) · WTP × breadth-of-appeal</p>
+      <p class="ps-kicker" id="value-2x2" data-reveal style="margin-bottom:14px;">Feature value 2×2 (Campbell) · WTP × breadth-of-appeal</p>
       <div class="pr-matrix" data-reveal>
         <div class="pr-matrix__yl" aria-hidden="true">WTP · low &rarr; high</div>
         <div>
@@ -321,44 +355,52 @@
   <section class="ps-band ps-band--dark" id="ai-pricing" data-screen-label="AI pricing">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Outcome &amp; AI pricing · post-launch instrumentation</p>
+        <p class="ps-eyebrow" data-reveal>Only for products with AI</p>
         <h2 class="ps-h2" data-reveal>Agents weaken the seat; assistants mostly don't.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Price by autonomy × attribution (Ramanujam): human-in-loop &rarr; seat, + usage once value is provable; autonomous &rarr; consumption; outcome <b>only</b> if the result is observable, attributable to you and contractible (Bain, 2026). Enterprise default: committed allowance + overage, not an open meter. Then instrument the tiers so you learn whether the new packaging actually expanded revenue.</p>
+        <p class="ps-lead ps-measure" data-reveal>No AI in your product? Go on to <a href="#after-launch" style="color:var(--accent-on-dark);">After launch</a>. A seat is a price per user; it fits less well when an agent, not a person, does the work. Price by autonomy × attribution (Ramanujam): how much the AI does alone, and whether the result is clearly yours.</p>
       </div>
+
+      <dl class="ps-rows pr-rules" data-reveal>
+        <div><dt>Human in the loop</dt><dd><b>seat</b>, plus usage once value is provable</dd></div>
+        <div><dt>Autonomous</dt><dd><b>consumption</b> (per run, output or token)</dd></div>
+        <div><dt>Outcome pricing</dt><dd><b>only</b> if the result is observable, attributable to you and contractible (Bain, 2026)</dd></div>
+        <div><dt>Enterprise default</dt><dd>committed allowance + overage, not an open meter</dd></div>
+      </dl>
 
       <div class="ps-trap" style="margin-bottom:30px;" data-reveal>
         <span class="ps-trap__icon" aria-hidden="true">!</span>
         <div>
           <p class="ps-trap__label">Margin-inversion caveat</p>
-          <p class="ps-trap__body">Inference / token cost is variable COGS — <b>pure outcome pricing inverts margin when model cost &gt; price captured</b>. Hold a <b>cost envelope per task</b>. Re-test pricing at least quarterly (directional) and on every major packaging or model-cost change.</p>
+          <p class="ps-trap__body">Inference / token cost is variable COGS — <b>pure outcome pricing inverts margin when model cost &gt; price captured</b>. Hold a <b>cost envelope per task</b>.</p>
         </div>
       </div>
 
-      <p class="ps-kicker" data-reveal style="color:var(--on-dark-55);margin-bottom:16px;">Post-launch instrumentation · track these</p>
-      <div class="ps-stats" data-stagger>
-        <div class="ps-stat">
-          <span class="ps-stat__fig">NRR</span>
-          <p class="ps-stat__label">Net revenue retention — plus <b>tier mix / attach rate</b> and <b>win rate by tier</b>.</p>
-        </div>
-        <div class="ps-stat">
-          <span class="ps-stat__fig">Cycle</span>
-          <p class="ps-stat__label"><b>Sales-cycle-length guardrail</b> — don't let a new tier slow deals.</p>
-        </div>
-        <div class="ps-stat">
-          <span class="ps-stat__fig">Δ mix</span>
-          <p class="ps-stat__label"><b>Cannibalization / cohort-migration check</b> — confirm a new tier <em>expands</em> revenue rather than relocating existing revenue.</p>
-        </div>
+    </div>
+  </section>
+
+  <!-- ===== AFTER LAUNCH ===== -->
+  <section class="ps-band ps-band--cream" id="after-launch" data-screen-label="After launch">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>After launch · every product</p>
+        <h2 class="ps-h2" data-reveal>Check that the new price earns more.</h2>
       </div>
+      <dl class="ps-rows" data-reveal>
+        <div><dt>Net revenue retention (NRR)</dt><dd>plus <b>tier mix / attach rate</b> and <b>win rate by tier</b></dd></div>
+        <div><dt>Length of the sales cycle</dt><dd>the guardrail: don't let a new tier slow deals</dd></div>
+        <div><dt>New revenue, or only moved?</dt><dd>confirm that a new tier <em>expands</em> revenue rather than relocating existing revenue (cannibalization / cohort-migration check). <a class="pr-link" href="../../pro/pricing/index.html#cohort">How to measure it</a></dd></div>
+        <div><dt>Re-test the price</dt><dd>on new buyers at least quarterly (directional) and on every major packaging or model-cost change. Raise prices for existing subscribers less often (App Store, Dec 2026: a large rise, a second rise within 12 months, or a rise in some regions needs subscriber consent).</dd></div>
+      </dl>
     </div>
   </section>
 
   <!-- ===== TRY IT (embedded tool) ===== -->
-  <section class="ps-band ps-band--cream" id="try-it" data-screen-label="Try it">
+  <section class="ps-band ps-band--cream2" id="try-it" data-screen-label="Try it">
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Try it</p>
         <h2 class="ps-h2" data-reveal>Set your own price ceiling.</h2>
-        <p class="ps-lead ps-measure" data-reveal>The EVC calculator, live: next-best alternative plus the value of your differentiation, minus switching cost — then test a share of the differentiation value as your premium and lay out Good / Better / Best.</p>
+        <p class="ps-lead ps-measure" data-reveal>Enter three numbers to see the ceiling, the price band to test, and three tiers. <b>Better is the price to test</b>; Good and Best follow from the price ratio. A tier above the ceiling needs its own EVC check.</p>
       </div>
       <div class="tl-mount" data-tool="evc" data-reveal>
         <p class="tl-nojs"><b>The EVC calculator needs JavaScript to run.</b> Run it on the <a href="../../tools/index.html#evc">Tools page</a>.</p>
@@ -366,6 +408,14 @@
       <p style="margin-top:22px;"><a class="ps-rel__arrow" href="../../tools/index.html">All 13 tools &rarr;</a></p>
     </div>
   </section>
+
+  <section class="ps-band ps-band--cream fw-group" id="practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-1">
+    <figure class="fw-voice"><p class="fw-voice__head">Sell more of what the buyer values, not savings</p><p>Savings are a valid pitch but cap the price, Jason Cohen argues. In his simplified story, the same ad tool earns $5,000 a month pitched as half the cost, $40,000 as twice the leads. He admits some exaggeration.</p><blockquote>“sell more of what the company values like growth. It doesn't have to be growth.”</blockquote><figcaption><b>Jason Cohen, four-time founder, including WP Engine</b> <a href="https://www.youtube.com/watch?v=8xLquwfx6p0" target="_blank" rel="noopener">Lenny's Podcast, January 2026</a></figcaption></figure>
+  </div>
+</div></section>
 
   <!-- ===== RELATED ===== -->
   <section class="ps-band ps-band--cream2" id="related" data-screen-label="Related">
@@ -375,6 +425,18 @@
         <h2 class="ps-h2" data-reveal>Where this connects.</h2>
       </div>
       <div class="ps-related" data-stagger>
+        <a class="ps-rel" href="../../topics/price-changes/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Price rises, discounts and billing</p>
+          <p class="ps-rel__desc">How many customers can a rise lose?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
+        <a class="ps-rel" href="../../topics/behavioral-economics/index.html">
+          <span class="ps-rel__kick">Topic</span>
+          <p class="ps-rel__name">Behavioral economics for products</p>
+          <p class="ps-rel__desc">Why do they ask for it but not use it?</p>
+          <span class="ps-rel__arrow">Open &rarr;</span>
+        </a>
         <a class="ps-rel" href="../gtm/index.html">
           <span class="ps-rel__kick">Field Guide</span>
           <p class="ps-rel__name">GTM — positioning &amp; launch</p>
@@ -387,12 +449,6 @@
           <p class="ps-rel__desc">The cost-per-successful-task envelope from the three-tier AI metric stack is the same envelope that stops outcome pricing from inverting margin.</p>
           <span class="ps-rel__arrow">Read &rarr;</span>
         </a>
-        <a class="ps-rel" href="../../tools/index.html#evc">
-          <span class="ps-rel__kick">Tools</span>
-          <p class="ps-rel__name">EVC calculator + G/B/B</p>
-          <p class="ps-rel__desc">Enter the alternative, differentiation value and switching cost — get the EVC ceiling, the premium range (~10–25% of the differentiation value), and the Good/Better/Best tier ratios.</p>
-          <span class="ps-rel__arrow">Open &rarr;</span>
-        </a>
       </div>
     </div>
   </section>
@@ -401,7 +457,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v4.3</a> · CC BY-SA 4.0</p>
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
 </footer>
 
 <script src="../../assets/vendor/gsap.min.js"></script>

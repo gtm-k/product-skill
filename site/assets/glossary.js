@@ -230,7 +230,7 @@
   ],
   "G/B/B": [
     "Good, Better, Best",
-    "Three-tier packaging using anchoring and decoy psychology."
+    "Three-tier packaging using anchoring and center-stage psychology; a decoy tier only sparingly, never deceptively."
   ],
   "BEP": [
     "Break-Even Point",
@@ -345,6 +345,15 @@
     "The function that scales product-team practice."
   ]
 };
+
+  /* words that only this page explains (topic pages) */
+  var own = document.getElementById("ps-gloss-page");
+  if (own) {
+    try {
+      var add = JSON.parse(own.textContent);
+      for (var word in add) { if (Object.prototype.hasOwnProperty.call(add, word)) TERMS[word] = add[word]; }
+    } catch (e) { /* the page still reads well without them */ }
+  }
 
   var main = document.querySelector("main");
   if (!main) return;
@@ -470,8 +479,10 @@
   var used = Object.create(null);
 
   function makeBtn(term) {
-    var b = document.createElement("button");
-    b.type = "button";
+    // not a <button>: a button is one box, so the comma after it would wrap alone
+    var b = document.createElement("ps-term");
+    b.setAttribute("role", "button");
+    b.tabIndex = 0;
     b.className = "ps-gloss";
     b.setAttribute("aria-expanded", "false");
     b.setAttribute("aria-label", term + " \u2014 " + TERMS[term][0]);
@@ -479,6 +490,9 @@
     b.setAttribute("data-gloss", TERMS[term][1]);
     b.textContent = term;
     b.addEventListener("click", function (e) { e.preventDefault(); openPop(b); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPop(b); }
+    });
     return b;
   }
 
@@ -502,6 +516,14 @@
       last = h.index + h.term.length;
     }
     if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    // In a flex or grid box each piece would become its own column: keep the
+    // sentence together in one span.
+    if (/flex|grid/.test(getComputedStyle(node.parentNode).display)) {
+      var whole = document.createElement("span");
+      whole.className = "ps-flextext";
+      whole.appendChild(frag);
+      frag = whole;
+    }
     node.parentNode.replaceChild(frag, node);
   }
 

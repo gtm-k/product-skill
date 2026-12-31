@@ -1,6 +1,10 @@
 ===== BEGIN PRO: POSITIONING =====
 Load when: deriving positioning end-to-end (the full Dunford 5 components), validating a statement, building an insight-led sales pitch, picking a market category, handling buyer≠user, or planning a de-risked launch. Base §GTM gives the pointers; this is the worked depth. Attributions: Dunford (*Obviously Awesome* — the 5-component method; *Sales Pitch* — insight-led pitch), Moore (*Crossing the Chasm* — beachhead, whole-product), Biddle (DHM hard-to-copy test), Dixon & McKenna (*The JOLT Effect* — 40–60% no-decision, indecision/FOMU), Perri (launch = risk reduction), Yien via Rachitsky (explained non-goals + problem sign-off, in the §Templates PRD).
 
+**Also in this module, and only here:** Rivals, win/loss and deals.
+
+**Contents:** 1. Positioning is deliberate, not inherited · 2. The Dunford 5-component derivation · 3. The "so what?" ladder + frame stress-tests · 4. Validation battery · 5. Pick the category · 6. The one-line statement + buyer ≠ user · 7. The sales pitch build · 8. The real B2B enemy is indecision · 9. Launch = risk reduction, not a date · 10. Keep positioning alive in the org · Rivals, win/loss and deals · From practice.
+
 ## 1. Positioning is deliberate, not inherited
 - **Default positioning is an accident of history** (Dunford): you named the product against the alternatives that existed the week you started, and never revisited it. The job is to *choose* the frame that makes your value obvious — not to describe the product.
 - Positioning ≠ messaging ≠ narrative. **Positioning** = what it IS and for whom (PM owns). **Messaging** = how to say it (Marketing owns). **Narrative** = how to tell it in context (Sales owns). Misnaming positioning as "a tagline problem" sends you to copywriting when the frame itself is wrong.
@@ -117,5 +121,90 @@ Success metric (adoption/retained value, NOT ship-count) + guardrails = [____]
 - **Deal-breaker escalation:** when the CRO escalates, make opportunity cost visible — *"Here's what we'd deprioritize to do this; want that trade?"* Score one-off-vs-generalizable × deal value vs. maintenance/opp-cost × reversibility → build / yes-with-conditions / no-with-alternative.
 - **Aumayr split (mature orgs):** **Strategic PM** owns market strategy, pricing, positioning; **Operational PM** owns backlog and delivery — don't let positioning become an afterthought squeezed between sprints.
 
-Regulatory note: in fintech/healthcare, claims in positioning and launch copy are **compliance-gated** (substantiation, fair-balance, adverse-action rules) — legal review is a mandatory launch gate, and an unsubstantiated benefit claim can block the launch outright.
+Regulatory note: in the US, every objective ad claim needs a reasonable basis before it runs, in most sectors (FTC; banks, federal credit unions and some carriers answer to other regulators). In fintech/healthcare, claims in positioning and launch copy are also **compliance-gated** (substantiation and fair-balance rules) — find out which approvals the rules ask for, plan a legal review before launch, and an unsubstantiated benefit claim can block the launch outright.
+
+---
+
+## Rivals, win/loss and deals
+
+In short: You lost a deal to a rival, and the seller blames the price. This page helps you find the real reason, decide when to answer a rival, and judge bids and pilots.
+
+Start here: Ask a buyer you lost about 90 days ago what decided it, and who ranked first before they met you (first two cards).
+
+Use when: Why do we lose to this rival? · A rival moved: do we answer? · What goes on a battlecard? · Bid on this RFP? · Did the pilot pass? · Are we beating this rival more often?
+
+### Find out why you lose
+
+Win/loss is the study of finished deals: why buyers chose you or a rival. Without the buyer's own answer, you may fix the wrong thing.
+
+**Win/loss by buyer interview** (common practice; sampling: Klue, 2025; → §GTM, go-to-market): interview the buyer, not your seller, to test Sales' loss reasons. Per group of similar deals: 10+ interviews, half wins, half losses, about 90 days after the decision. Fewer interviews, or older deals (memory fades), give only a hint (ours). Klue expects about 60% of won and 30% of lost buyers to accept; in our view, invite twice as many losses. In 954 closed deals, sales-call recordings missed 77% of the reasons buyers named (Clozd, read in 2026). ⚠️ Both vendors sell interviews; Clozd shows no method.
+
+**Pre-contact favorite** (6sense, 2025): 94% of buying groups ranked vendors before first contact, then bought from that favorite 77% of the time (about 4,000 buyers, three regions). In our view, ask lost buyers: "Which vendor ranked first before you met us?" If a rival did, count the loss apart: it is weak proof that price decided, and a battlecard (notes on a rival, for the seller) often comes too late. Try to be known before first contact (ours). ⚠️ Vendor press release; another line says 80%. The favorite may just fit best.
+
+### Rank rivals, then hold or answer
+
+A rival cuts its price and your team wants to react today. First see which rivals cost you most, then answer or hold (do nothing yet).
+
+**Competitor Coefficient** (Conor Bond, Crayon, 2023): share of your deals where rival X appears ÷ share of those you win (win rate); higher = bigger threat. Crayon's made-up example: 50% of deals ÷ 5% win rate = 10; ÷ 10% = 5. ⚠️ Vendor formula; it overreacts to low win rates: the score doubles, but losses per 100 deals go from 45 to 47.5. In our view, a doubled score alone is no alarm: rank by deals lost too; write battlecards for the top few.
+
+**Three questions on a rival's reaction** (Coyne and Horn, HBR, 2009): answer these before your move. (1) Will it react: does it see your move, feel threatened, can it answer in time? (2) Which options will it consider? Usually fewer than four: what it did last time, a copy of your product, a price match. (3) Which looks best on simple, short-term measures? 17% of companies surveyed did not react to a rival's major move. ⚠️ Abstract only; no sample size.
+
+**Hold or answer** (our table, three sources):
+
+|Rival's move |Default answer |Source |⚠️|
+|---|---|---|---|
+|Price promotion or ad burst |Hold first. No reaction was most common and often sound; firms that hit back often used ineffective tools. Answer if buyers you lose start to name the promotion (ours). |Steenkamp and others, 2005: top-3 brands, 400+ Dutch supermarket categories |Abstract and 2002 draft read; not software sold to businesses.|
+|Low-cost entrant |Neither ignore it nor start a price war. Differentiate (be clearly different; works only sometimes), or run a low-cost unit, if it and your main business help each other. If not, sell solutions (product plus service) or become low-cost. |Nirmalya Kumar, HBR, 2006 |Abstract only; company cases.|
+|Large firm eyes your niche |Could the niche add 10%+ to that firm's revenue? At $500M–1B, that is $50–100M (our arithmetic). Below that, expect no attempt. |Jason Cohen, 2024, rule of thumb |Fails if that firm bundles your function free (→ §Strategy).|
+
+### Arm the seller
+
+The seller, not you, is in the room when a buyer names a rival. Give them a short card whose claims are legal.
+
+**Fact, Impact, Act battlecard** (Klue, 2023): one sentence of fact about the rival; why it helps you win, and with which buyers; the seller's move: a question, a demo, a customer story, or what not to say. In our view, add source, date and owner. ⚠️ Vendor template, no results shown.
+
+**Comparative-claim test** (EU Directive 2006/114/EC, Article 4; checked December 2026): ads that compare you with a rival must meet all eight conditions. Among them: the comparison does not mislead or denigrate, and "objectively compares one or more material, relevant, verifiable and representative features". Ask a lawyer: is a hand-picked feature "representative"? Does a seller's slide count as advertising? Which national rules apply? ⚠️ EU only.
+
+### Decide on the bid and the pilot
+
+The next deal may bring an RFP (request for proposal, a formal invitation to bid) or a pilot (a trial before the purchase). Set your rule first.
+
+**RFP go/no-go with PWin** (bid-industry practice; Loopio version, 2026): default to no bid. Decline if you miss a must-have. Score each success factor 1–10. PWin (win probability) in % = 10 × the sum of (score × weight). The × 10, and weights that total 100%, are our scaling. Example (ours): fit 10 × 50% = 5, price 2 × 50% = 1; sum 6 × 10 = 60%. Loopio's bands: above 70% strong, 50–70% weigh the bid cost, below 50% long shot: keep the default, no bid (ours). ⚠️ A self-score, not a probability (our view): do not compare it with the 39% of RFPs that teams win on average (Loopio, 1,500+ teams, 2026; 45% over 2019–2026). In our view, reset the bands from your own past bids.
+
+**Traffic-light pass marks** (Avery and others, *BMJ Open*, 2017, for clinical trials): before the pilot, set bands per measure: green go, amber amend, red stop. Example (ours): pilot users active each week: 50%+ go, 30% to under 50% amend, below 30% stop. The authors advise targets for new participants per site per month, not a total by a date: sites start late. In our view, do the same for new pilot users; agree on the bands and a fix for each amber result with the buyer. ⚠️ Expert advice, untested on commercial pilots.
+
+**Rule of three for clean pilots** (explained by Hanley and Lippman-Hand, *JAMA*, 1983; origin unknown): how many clean (failure-free) runs are enough? 0 failures in n runs (n = number of runs, 30+) still allows a true failure rate up to 3/n (95% confidence). Example (ours): a product that fails 1 run in 100 still shows 30 clean runs about 3 times in 4. 30 clean runs: up to 10%. In our view, runs needed = 3 ÷ the failure rate the buyer accepts: 3 ÷ 0.01 = 300 for 1%. ⚠️ Needs independent, realistic runs; one failure raises 3/n to about 4.7/n (ours).
+
+### Measure it
+
+One number shows if this works: how often you win against each rival.
+
+**Head-to-head win rate** (Dave Kellogg, 2025): work on rivals exists to raise this number. Our formula: won ÷ (won + lost) where rival X was present; leave out no-decisions (the buyer chose nobody) and count them apart (→ §GTM). Example (ours): 5 won, 5 lost, 2 no-decisions: 5 ÷ 10 = 50%. ⚠️ Show the deal count: 5 wins in 10 fits any true rate from 24% to 76% (our 95% likely range, by Wilson's formula).
+
+### From practice
+
+What people who do this work say about it, in their own words.
+
+- Let an AI agent reread the record of lost deals. The seller blamed price for Vercel's biggest loss that quarter. An agent read messages, emails and calls; Grosser concluded the team had not shown the value. Economic buyer: budget holder. One deal; still interview buyers. “it said actually you lost because you never really got in touch with an economic buyer” Jeanne DeWitt Grosser, COO at Vercel, Lenny's Podcast, November 2025.
+
+- Ask for the commitment date before the pilot starts. For big-company deals, ask your main contact when the contract could be signed and who must be involved. If the commitment is another quarter away, she would delay the pilot. Her rule of thumb, no figures. “if this is a successful pilot, how far out are we from a commitment from you guys?” Jen Abel, GM of Enterprise Sales at State Affairs, Lenny's Podcast, August 2026.
+
+- Learn from the deals you win, not only rescue calls. PMs get pulled into lost causes with poor-fit buyers, while good-fit deals close without them, so their picture of a good customer is skewed. Her remedy, for positioning work: hear from Sales what works in most deals. “I have worked with companies where product teams become over-exposed to bad deals and under-exposed to good ones.” April Dunford, positioning consultant, author of Obviously Awesome, Lenny's Newsletter, March 2026.
+
+### Where to go next
+
+You lost on price: → Price rises, discounts and billing. The new customer must stay: → Activation, retention, churn and channels.
+
+---
+
+## From practice: the everyday subjects
+
+What people who do this work say about subjects of the base file, in their own words.
+
+### Go-to-market
+
+- Ask for the sale before you offer a pilot. Our PRO positioning module uses pilots to reassure hesitant buyers. Snyder, who helps early startups, accepts one only if the buyer's process needs it. He has yet to see design partners, early users who advise you, help. “you recruit a design partner who "buys into your vision for the product," and they give a bunch of feedback and never buy from you.” Rob Snyder, author of The Power of Pull, Lenny's Podcast, October 2026.
+- Rewrite your message when you enter a new region. By the time Apple pushed the iPod into Europe, its US message spoke to late buyers. In Europe it had not taken off, and people adopted technology later. Fadell's recollection; he gives no sales figures. “We ran the same marketing as we were doing in the US in Europe. And the thing is it didn't resonate with the early adopters.” Tony Fadell, co-creator of iPod and iPhone, Nest founder, Lenny's Podcast, June 2026.
+
+In “From practice”, “this page” means the section on that subject. The quotes belong to the people quoted and to their publishers; the CC BY-SA license does not cover them.
 ===== END PRO: POSITIONING =====

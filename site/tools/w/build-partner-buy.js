@@ -91,8 +91,8 @@
     container.appendChild(head);
     var note = el("p", "tl-panel__note");
     note.appendChild(document.createTextNode(
-      "Weight each criterion, then score how well each path delivers it (1-5). The weighted totals surface the call — the last row is yours to rename."));
-    note.appendChild(el("span", "tl-illus", "illustrative weights"));
+      "Weight each criterion, then score how well each path delivers it (1–5). A high score is always good: 5 on cost or risk means low cost or low risk. You can rename the last row."));
+    note.appendChild(el("span", "tl-illus", "illustrative example"));
     container.appendChild(note);
 
     var scroll = el("div", "tl-scroll");
@@ -159,7 +159,7 @@
     ]);
     container.appendChild(trap);
 
-    var preset = el("button", "tl-preset", "Try the worked matrix");
+    var preset = el("button", "tl-preset", "Reset to the example");
     preset.type = "button";
     preset.addEventListener("click", function () {
       criteria.forEach(function (c, idx) { var b = BOOK[idx]; c.name = b.name; c.weight = b.weight; c.build = b.build; c.partner = b.partner; c.buy = b.buy; });

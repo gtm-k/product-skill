@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rivals, win/loss and deals — product-skill</title>
+<meta name="description" content="You lost a deal to a rival, and the seller blames the price. This page helps you find the real reason, decide when to answer a rival, and judge bids and pilots.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rivals, win/loss and deals — product-skill">
+<meta property="og:description" content="You lost a deal to a rival, and the seller blames the price. This page helps you find the real reason, decide when to answer a rival, and judge bids and pilots.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#rivals-and-deals .ps-h2 { text-wrap: balance; }
+#rivals-and-deals .fw-card i { font-style: normal; }
+#rivals-and-deals .fw-card figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin-top: 9px; }
+/* invited and accepted: one dot is one buyer; ten won, twenty lost */
+#rivals-and-deals .rd-inv { margin: 6px 0 16px; max-width: 440px; display: grid; grid-template-columns: 34px minmax(0, 6fr) minmax(0, 4fr) 44px; gap: 0 8px; align-items: center; font-size: 13.5px; line-height: 1.3; color: var(--ink-600); }
+#rivals-and-deals .rd-inv__h { grid-column: 2; font-size: 13px; color: var(--ink-800); font-weight: 600; justify-self: center; white-space: nowrap; padding-bottom: 6px; }
+#rivals-and-deals .rd-inv__k { grid-column: 2 / -1; display: flex; gap: 18px; font-size: 13px; color: var(--ink-400); margin-top: 9px; }
+#rivals-and-deals .rd-inv__k span { display: inline-flex; align-items: center; gap: 7px; }
+#rivals-and-deals .rd-dots { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); justify-items: center; padding: 10px 0; }
+#rivals-and-deals .rd-inv__n { grid-column: 1; }
+#rivals-and-deals .rd-dots.is-won { padding: 11px 0 15px; }
+#rivals-and-deals .rd-dots.is-l1 { padding: 15px 0 6px; }
+#rivals-and-deals .rd-dots.is-l2 { padding: 6px 0 9px; }
+#rivals-and-deals .rd-inv .is-l1:not(.rd-inv__a) { padding-bottom: 8px; }
+#rivals-and-deals .is-both { grid-row: span 2; }
+#rivals-and-deals .rd-inv__m { grid-column: 2; border: 2px solid transparent; border-width: 0 2px; }
+#rivals-and-deals .rd-dots i, #rivals-and-deals .rd-inv__k i { box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink-400); }
+#rivals-and-deals .rd-dots i.is-y, #rivals-and-deals .rd-inv__k i.is-y { background: var(--accent); border-color: var(--accent); }
+#rivals-and-deals .rd-dots i { width: min(16px, 88%); height: auto; aspect-ratio: 1; }
+#rivals-and-deals .rd-inv__a { background: rgba(124,58,237,.08); border: 2px solid var(--accent); border-width: 0 2px; align-self: stretch; align-content: start; }
+#rivals-and-deals .rd-inv__a.is-top { border-top-width: 2px; border-radius: 4px 4px 0 0; }
+#rivals-and-deals .rd-inv__a.is-end { border-bottom-width: 2px; border-radius: 0 0 4px 4px; }
+#rivals-and-deals .rd-inv__v { font-family: var(--mono); font-size: 13.5px; color: var(--ink-800); text-align: right; }
+#rivals-and-deals .fw-card p.rd-lead + .fw-cols { margin-top: 6px; }
+/* what buyers named against what the recordings hold */
+#rivals-and-deals .rd-gap { margin: 6px 0 16px; font-size: 13.5px; line-height: 1.35; color: var(--ink-600); }
+#rivals-and-deals .rd-gap__b { display: flex; height: 46px; margin: 6px 0 18px; border-radius: 4px; overflow: hidden; }
+#rivals-and-deals .rd-gap__b i { background: var(--accent); width: var(--v); }
+#rivals-and-deals .rd-gap__b span { flex: 1; display: grid; place-items: center; box-sizing: border-box; border: 2px dashed var(--tell); border-left: 0; border-radius: 0 4px 4px 0; font-size: 13.5px; font-weight: 600; color: var(--tell); }
+/* the ranking stands before you meet */
+#rivals-and-deals .rd-pre { list-style: none; margin: 4px 0 16px; padding: 0; }
+#rivals-and-deals .rd-pre li { position: relative; display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: center; padding: 8px 0 8px 28px; font-size: 14px; line-height: 1.35; color: var(--ink-600); }
+#rivals-and-deals .rd-pre li::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; border-left: 2px solid var(--accent); }
+#rivals-and-deals .rd-pre li:first-child::before { top: 50%; }
+#rivals-and-deals .rd-pre li:last-child::before { bottom: 50%; }
+#rivals-and-deals .rd-pre li::after { content: ""; box-sizing: border-box; position: absolute; left: 1px; top: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+#rivals-and-deals .rd-pre b { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -.01em; }
+#rivals-and-deals .rd-pre .is-meet { display: flex; gap: 12px; padding-top: 5px; padding-bottom: 5px; font-weight: 600; font-size: 13.5px; color: var(--ink-800); }
+#rivals-and-deals .rd-pre .is-meet::after { border-radius: 2px; transform: rotate(45deg) scale(.86); background: var(--cream-card); border: 3px solid var(--ink-800); }
+#rivals-and-deals .rd-pre .is-meet i { flex: 1; border-top: 2px dashed var(--ink-400); }
+/* two views of the same two rivals */
+#rivals-and-deals .rd-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 30px; margin: 4px 0 16px; }
+#rivals-and-deals .rd-bar { margin: 0; font-size: 13.5px; line-height: 1.35; color: var(--ink-600); }
+#rivals-and-deals .rd-bar figcaption { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--hair); font-weight: 600; color: var(--ink-800); }
+#rivals-and-deals .rd-bar__r { display: flex; justify-content: space-between; align-items: baseline; }
+#rivals-and-deals .rd-bar__r span + span { font-family: var(--mono); font-size: 14px; color: var(--ink-800); }
+#rivals-and-deals .rd-bar > i { display: block; height: 14px; width: var(--v); background: var(--accent); border-radius: 0 3px 3px 0; margin: 3px 0 9px; }
+#rivals-and-deals .rd-bar.is-lost > i { background: repeating-linear-gradient(135deg, var(--tell) 0 4px, rgba(168,68,44,.62) 4px 7px); }
+/* three questions in order; the numbers are part of the text */
+#rivals-and-deals .rd-q { counter-reset: none; margin: 4px 0 16px; }
+#rivals-and-deals .rd-q > li { font-size: 15px; line-height: 1.5; padding-bottom: 21px; }
+#rivals-and-deals .rd-q > li::before { content: none; }
+#rivals-and-deals .rd-q__n { position: absolute; left: -13px; top: -1px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-family: var(--mono); font-size: 12px; }
+#rivals-and-deals .rd-q .ps-flow__t { font-size: 18px; }
+#rivals-and-deals .rd-q > li:last-child { padding-bottom: 4px; }
+#rivals-and-deals .fw-card .rd-q p.rd-base { font-size: 15px; line-height: 1.5; margin: 9px 0 8px; }
+#rivals-and-deals .rd-17 { height: 26px; margin: 0 0 6px; }
+/* move and answer */
+#rivals-and-deals .rd-tab { margin: 0; }
+#rivals-and-deals .fw-tablewrap { margin-bottom: 0; }
+#rivals-and-deals .rd-tab td, #rivals-and-deals .rd-tab tbody th { padding-top: 18px; padding-bottom: 18px; }
+#rivals-and-deals .rd-tab tbody th { font-size: 20px; line-height: 1.2; text-wrap: balance; }
+#rivals-and-deals .rd-tab tbody tr:last-child > * { border-bottom: 0; padding-bottom: 4px; }
+#rivals-and-deals .rd-tab td.rd-q2 { font-size: 13.5px; line-height: 1.5; }
+#rivals-and-deals .rd-tab td > p { margin: 0; font-size: 14.5px; line-height: 1.5; max-width: 60ch; }
+#rivals-and-deals .rd-tab td > .rd-lead, #rivals-and-deals .fw-card p.rd-lead { font-family: var(--serif); font-size: 20px; line-height: 1.25; color: var(--ink-800); margin: 0 0 6px; }
+#rivals-and-deals .rd-lead + .fw-formula { margin-top: 8px; }
+#rivals-and-deals .rd-warn::before { content: "\26A0"; content: "\26A0" / "Limit:"; color: var(--tell); font-size: 15px; }
+#rivals-and-deals .rd-opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+#rivals-and-deals .rd-opts li { border-left: 3px solid var(--accent); padding: 1px 0 1px 12px; font-size: 14.5px; line-height: 1.45; }
+#rivals-and-deals .rd-rev { margin: 10px 0 2px; max-width: 420px; }
+#rivals-and-deals .rd-rev__b { display: grid; grid-template-columns: 10fr 1fr; gap: 3px; height: 26px; font-size: 13px; line-height: 26px; color: var(--ink-600); }
+#rivals-and-deals .rd-rev__b span { background: var(--sh-track); border-radius: 4px 0 0 4px; padding-left: 11px; }
+#rivals-and-deals .rd-rev__b i { background: var(--accent); border-radius: 0 4px 4px 0; }
+#rivals-and-deals .rd-rev__l { display: block; text-align: right; font-size: 13px; line-height: 1.4; color: var(--ink-800); margin-top: 3px; }
+/* the battlecard, drawn as the card it becomes */
+#rivals-and-deals .rd-bc { border: 1px solid var(--ink-400); border-radius: var(--radius); overflow: hidden; background: var(--paper); box-shadow: var(--shadow); margin: 6px 0 20px; }
+#rivals-and-deals .rd-bc__r { display: grid; grid-template-columns: 100px 1fr; align-items: stretch; border-bottom: 1px solid var(--hair); }
+#rivals-and-deals .rd-bc__l { background: var(--accent-deep); color: #fff; font-family: var(--serif); font-size: 21px; line-height: 1.2; padding: 15px 0 15px 16px; border-bottom: 1px solid rgba(255,255,255,.28); margin-bottom: -1px; }
+#rivals-and-deals .rd-bc__r p { margin: 0; padding: 16px 16px 15px; font-size: 15px; line-height: 1.5; color: var(--ink-800); }
+#rivals-and-deals .rd-bc__f { padding: 13px 16px 16px; }
+#rivals-and-deals .rd-bc__f p { margin: 0 0 16px; font-size: 14.5px; }
+#rivals-and-deals .rd-slots { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+#rivals-and-deals .rd-slots span { border-top: 1px dashed var(--ink-400); padding-top: 4px; font-size: 13px; line-height: 1.3; color: var(--ink-400); }
+/* eight conditions, every box ticked; no line, because they have no order */
+#rivals-and-deals .rd-eight { display: flex; gap: 9px; margin: 2px 0 14px; }
+#rivals-and-deals .rd-eight i { position: relative; box-sizing: border-box; width: 26px; height: 26px; border: 2px solid var(--accent-deep); border-radius: 4px; background: rgba(124,58,237,.08); }
+#rivals-and-deals .rd-eight i::after { content: ""; box-sizing: border-box; position: absolute; left: 7px; top: 2px; width: 8px; height: 14px; border: solid var(--accent-deep); border-width: 0 3px 3px 0; transform: rotate(42deg); }
+#rivals-and-deals .rd-ask2 { border-left-color: var(--ink-400); }
+#rivals-and-deals .rd-ask2 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+#rivals-and-deals .rd-ask2 li { font-size: 14.5px; line-height: 1.45; }
+#rivals-and-deals .rd-ask2.ps-pair__side { margin: 2px 0 16px; }
+#rivals-and-deals .rd-ask2 .ps-pair__t { font-family: var(--serif); font-size: 17.5px; line-height: 1.2; color: var(--ink-800); margin: 0 0 7px; }
+/* score bands on one 0 to 100% scale */
+#rivals-and-deals .rd-zone { list-style: none; margin: 2px 0 16px; padding: 0; display: grid; grid-template-columns: 50fr 20fr 30fr; gap: 3px; font-family: var(--serif); font-size: 17.5px; line-height: 1.2; color: var(--ink-800); }
+#rivals-and-deals .rd-zone li::before { content: ""; display: block; height: 30px; margin-bottom: 8px; background: var(--c); }
+#rivals-and-deals .rd-zone li:first-child::before { border-radius: 4px 0 0 4px; }
+#rivals-and-deals .rd-zone li:last-child::before { border-radius: 0 4px 4px 0; }
+#rivals-and-deals .rd-zone .is-low::before { background: repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.25) 3px 7px); }
+#rivals-and-deals .rd-zone b { display: block; font-family: var(--mono); font-weight: 400; font-size: 13px; line-height: 1.4; margin-bottom: 2px; }
+/* lights: color, shape and word */
+#rivals-and-deals .rd-light { list-style: none; margin: 2px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+#rivals-and-deals .rd-light li { display: grid; grid-template-columns: 26px 1fr; gap: 0 10px; align-items: center; background: var(--paper); border: 1px solid var(--hair); border-radius: 4px; padding: 10px 12px; font-size: 13.5px; line-height: 1.3; }
+#rivals-and-deals .rd-light svg { width: 26px; height: 26px; }
+#rivals-and-deals .rd-light b { display: block; font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.15; }
+/* sites that start late */
+#rivals-and-deals .rd-sites { margin: 4px 0 16px; font-size: 13px; line-height: 1.3; color: var(--ink-600); }
+#rivals-and-deals .rd-sites__g { position: relative; display: grid; gap: 5px; padding: 0 0 0; margin-right: 58px; border-right: 2px solid var(--ink-800); }
+#rivals-and-deals .rd-sites__r { display: grid; grid-template-columns: 34px repeat(7, 1fr); gap: 4px; align-items: center; padding-right: 4px; }
+#rivals-and-deals .rd-sites__r i { height: 15px; border-radius: 2px; background: var(--accent); }
+#rivals-and-deals .rd-sites__r i.is-0 { background: none; border-bottom: 2px dotted var(--ink-400); border-radius: 0; height: 8px; align-self: start; }
+#rivals-and-deals .rd-sites__d { position: absolute; left: calc(100% + 9px); top: 0; white-space: nowrap; color: var(--ink-800); font-weight: 600; }
+/* rule of three: the curve is 3/n */
+@media (min-width: 860px) { #rivals-and-deals .rd-three { align-items: start; } #rivals-and-deals .rd-iv { align-self: center; } }
+#rivals-and-deals .fw-card p.rd-say { font-family: var(--serif); font-size: 28px; line-height: 1.24; letter-spacing: -.01em; color: var(--ink-800); margin: 12px 0 16px; text-wrap: balance; }
+#rivals-and-deals .rd-nw { white-space: nowrap; }
+#rivals-and-deals .rd-cv { margin: 0 0 16px; }
+#rivals-and-deals .rd-cv__y { font-size: 13px; color: var(--ink-600); margin: 0 0 6px; }
+#rivals-and-deals .rd-cv__p { position: relative; height: 250px; margin: 0 0 24px 40px; border-left: 1px solid var(--ink-400); border-bottom: 1px solid var(--ink-400); }
+#rivals-and-deals .rd-cv__p svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#rivals-and-deals .rd-cv__p > * { position: absolute; font-size: 13px; line-height: 1.3; }
+#rivals-and-deals .rd-cv .t { font-family: var(--mono); color: var(--ink-600); }
+#rivals-and-deals .rd-cv .ty { right: calc(100% + 7px); transform: translateY(-50%); }
+#rivals-and-deals .rd-cv .tx { top: calc(100% + 5px); transform: translateX(-50%); }
+#rivals-and-deals .rd-cv i { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--tell); border: 2px solid var(--cream-card); box-sizing: border-box; }
+#rivals-and-deals .rd-cv b { font-size: 14.5px; }
+#rivals-and-deals .rd-cv__p > .rd-cv__e { right: 4%; bottom: calc(8.7% + 14px); }
+#rivals-and-deals .rd-cv figcaption { margin-top: 0; }
+/* one result, many true rates */
+#rivals-and-deals .rd-iv { position: relative; margin: 4px 0 18px; padding-top: 46px; font-size: 13.5px; line-height: 1.3; color: var(--ink-600); }
+#rivals-and-deals .rd-iv figcaption { position: absolute; left: 0; top: 23px; margin: 0; color: var(--ink-600); }
+#rivals-and-deals .rd-iv__t::after { content: ""; position: absolute; left: calc(50% - 1px); top: -9px; bottom: 0; border-left: 2px solid var(--ink-800); }
+#rivals-and-deals .rd-iv__t { position: relative; height: 30px; border-radius: 4px; background: var(--sh-track); }
+#rivals-and-deals .rd-iv__t > i { position: absolute; left: 24%; width: 52%; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(124,58,237,.42) 0 3px, rgba(124,58,237,.26) 3px 8px); border: 2px solid var(--accent); border-width: 0 3px; box-sizing: border-box; }
+#rivals-and-deals .rd-iv__d { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: grid; justify-items: center; gap: 5px; color: var(--ink-800); font-weight: 600; white-space: nowrap; }
+#rivals-and-deals .rd-iv__d span { display: flex; gap: 3px; }
+#rivals-and-deals .rd-iv__d span i { box-sizing: border-box; width: 11px; height: 11px; border-radius: 2px; border: 2px solid var(--ink-800); }
+#rivals-and-deals .rd-iv__d span i.is-w { background: var(--ink-800); }
+#rivals-and-deals .rd-iv__x { position: relative; height: 22px; margin-top: 5px; font-family: var(--mono); font-size: 13px; }
+#rivals-and-deals .rd-iv__x span { position: absolute; }
+#rivals-and-deals .rd-iv__x b { position: absolute; transform: translateX(-50%); font-weight: 400; font-size: 14.5px; }
+@media (min-width: 760px) and (max-width: 1039px) { #rivals-and-deals .fw-grid > .is-half { grid-column: span 12; } }
+@media (max-width: 680px) {
+  #rivals-and-deals .rd-tab td.rd-lim { display: grid; grid-template-columns: 18px 1fr; gap: 8px; }
+  #rivals-and-deals .rd-tab td.rd-lim::before { content: "\26A0"; content: "\26A0" / "Limit:"; color: var(--tell); }
+  #rivals-and-deals .rd-tab tbody tr:first-child { border-top: 0; padding-top: 0; }
+  #rivals-and-deals .rd-tab tbody tr:last-child, #rivals-and-deals .rd-tab tbody tr:last-child > .rd-lim { padding-bottom: 0; }
+  #rivals-and-deals .rd-tab td, #rivals-and-deals .rd-tab tbody th, #rivals-and-deals .rd-tab tbody tr:last-child > * { padding-top: 0; padding-bottom: 11px; }
+}
+@media (max-width: 480px) {
+  #rivals-and-deals .rd-two { gap: 14px 18px; }
+  #rivals-and-deals .rd-bc__r { grid-template-columns: 82px 1fr; }
+  #rivals-and-deals .rd-bc__l { font-size: 19px; padding-left: 12px; }
+  #rivals-and-deals .rd-light { gap: 6px; }
+  #rivals-and-deals .rd-light li { grid-template-columns: 1fr; gap: 6px; padding: 10px; }
+  #rivals-and-deals .rd-cv__p { height: 230px; margin-left: 36px; }
+  #rivals-and-deals .rd-cv__p > .rd-cv__e { right: 0; bottom: calc(8.7% + 22px); }
+  #rivals-and-deals .fw-card p.rd-say { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#rivals-and-deals-lose" data-target="Find out why you lose"><span class="ps-rail__label">Find out why you lose</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#rivals-and-deals-rank" data-target="Rank rivals, then hold or answer"><span class="ps-rail__label">Rank rivals, then hold or answer</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#rivals-and-deals-arm" data-target="Arm the seller"><span class="ps-rail__label">Arm the seller</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#rivals-and-deals-decide" data-target="Decide on the bid and the pilot"><span class="ps-rail__label">Decide on the bid and the pilot</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#rivals-and-deals-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#rivals-and-deals-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#rivals-and-deals-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="rivals-and-deals">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#grow">Grow, price and win</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Rivals, win/loss and deals</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> You lost a deal to a rival, and the seller blames the price. This page helps you find the real reason, decide when to answer a rival, and judge bids and pilots.</p></div>
+  <p class="fw-start"><b>Start here:</b> Ask a buyer you lost about 90 days ago what decided it, and who ranked first before they met you (first two cards).</p></div>
+  <ol class="fw-path" role="list" data-viz aria-label="The parts of this page, in order"><li><a href="#rivals-and-deals-lose"><b>Find out why you lose</b><span>the buyer’s own answer</span></a></li><li><a href="#rivals-and-deals-rank"><b>Rank rivals, then hold or answer</b><span>which rivals cost you most</span></a></li><li><a href="#rivals-and-deals-arm"><b>Arm the seller</b><span>a short card on the rival</span></a></li><li><a href="#rivals-and-deals-decide"><b>Decide on the bid and the pilot</b><span>set your rule first</span></a></li><li><a href="#rivals-and-deals-measure"><b>Measure it</b><span>how often you win</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#rivals-and-deals-lose">Why do we lose to this rival?</a></li><li><a href="#rivals-and-deals-answer">A rival moved: do we answer?</a></li><li><a href="#rivals-and-deals-battlecard">What goes on a battlecard?</a></li><li><a href="#rivals-and-deals-bid">Bid on this RFP?</a></li><li><a href="#rivals-and-deals-pilot">Did the pilot pass?</a></li><li><a href="#rivals-and-deals-win-rate">Are we beating this rival more often?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="rivals-and-deals-lose" data-screen-label="Find out why you lose"><div class="ps-inner">
+  <h2 class="ps-h2">Find out why you lose</h2>
+  <p class="fw-why">Win/loss is the study of finished deals: why buyers chose you or a rival. Without the buyer’s own answer, you may fix the wrong thing.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-two" data-entry="Win/loss by buyer interview">
+      <h3 class="fw-card__name">Win/loss by buyer interview</h3>
+      <p class="fw-src">common practice; sampling: <a href="https://klue.com/blog/sourcing-win-loss-interviews" target="_blank" rel="noopener">Klue, 2025</a>; →&nbsp;<a class="fw-ref" href="../../guide/gtm/index.html">GTM guide</a>, go-to-market</p>
+      <p class="rd-lead">Interview the buyer, not your seller, to test Sales’ loss reasons.</p>
+      <div class="fw-cols">
+        <div>
+          <p>Per group of similar deals: <b>10+ interviews, half wins, half losses</b>, about 90 days after the decision. Fewer interviews, or older deals (memory fades), give only a hint (<span class="fw-ours">ours</span>). Klue expects about 60% of won and 30% of lost buyers to accept; <span class="fw-ours">in our view</span>, invite twice as many losses.</p>
+          <figure class="rd-inv" data-viz aria-hidden="true"><span class="rd-inv__h">half wins, half losses</span>
+            <span class="rd-inv__n">won</span><span class="rd-dots rd-inv__a is-top is-won" style="--n:6"><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i></span><span class="rd-dots is-won" style="--n:4"><i></i><i></i><i></i><i></i></span><span class="rd-inv__v">60%</span>
+            <span class="rd-inv__n is-both">lost</span><span class="rd-dots rd-inv__a is-end is-l1" style="--n:6"><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i><i class="is-y"></i></span><span class="rd-dots is-l1" style="--n:4"><i></i><i></i><i></i><i></i></span><span class="rd-inv__v is-both">30%</span>
+            <span class="rd-dots rd-inv__m is-l2" style="--n:6"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="rd-dots is-l2" style="--n:4"><i></i><i></i><i></i><i></i></span>
+            <span class="rd-inv__k"><span><i></i>invite</span><span><i class="is-y"></i>accept</span></span></figure>
+        </div>
+        <div>
+          <p>In 954 closed deals, sales-call recordings <b>missed 77% of the reasons</b> buyers named (<a href="https://www.clozd.com/blog/sales-calls-and-customer-interviews-better-together" target="_blank" rel="noopener">Clozd, read in 2026</a>).</p>
+          <figure class="rd-gap" data-viz aria-hidden="true">reasons buyers named<div class="rd-gap__b"><i style="--v:100%"></i></div>in the sales-call recordings<div class="rd-gap__b"><i style="--v:23%"></i><span>77% missed</span></div></figure>
+        </div>
+      </div>
+      <p class="fw-limit"><span>Both vendors sell interviews; Clozd shows no method.</span></p>
+    </article>
+    <article class="fw-card is-third" data-entry="Pre-contact favorite">
+      <h3 class="fw-card__name">Pre-contact favorite</h3>
+      <p class="fw-src"><a href="https://6sense.com/newsroom/the-timeline-for-influencing-b2b-buyers-is-shrinking-insights-from-6senses-2025-buyer-experience-report/" target="_blank" rel="noopener">6sense, 2025</a></p>
+      <p>94% of buying groups <b>ranked vendors before first contact</b>, then bought from that favorite 77% of the time (about 4,000 buyers, three regions).</p>
+      <ul class="rd-pre" data-viz aria-hidden="true"><li><b>94%</b><span>ranked vendors</span></li><li class="is-meet">first contact<i></i></li><li><b>77%</b><span>bought from that favorite</span></li></ul>
+      <p><span class="fw-ours">In our view</span>, ask lost buyers: “Which vendor ranked first before you met us?” If a rival did, <b>count the loss apart</b>: it is weak proof that price decided, and a battlecard (notes on a rival, for the seller) often comes too late. Try to be known before first contact (<span class="fw-ours">ours</span>).</p>
+      <p class="fw-limit"><span>Vendor press release; another line says 80%. The favorite may just fit best.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="rivals-and-deals-rank" data-screen-label="Rank rivals, then hold or answer"><div class="ps-inner">
+  <h2 class="ps-h2">Rank rivals, then hold or answer</h2>
+  <p class="fw-why">A rival cuts its price and your team wants to react today. First see which rivals cost you most, then answer or hold (do nothing yet).</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="Competitor Coefficient">
+      <h3 class="fw-card__name">Competitor Coefficient</h3>
+      <p class="fw-src"><a href="https://www.crayon.co/blog/competitor-coefficient" target="_blank" rel="noopener">Conor Bond, Crayon, 2023</a></p>
+      <p class="fw-formula">share of your deals where rival X appears ÷ share of those you win (win rate)</p>
+      <p><b>Higher = bigger threat.</b> Crayon’s made-up example: 50% of deals ÷ 5% win rate = 10; ÷&nbsp;10%&nbsp;=&nbsp;5.</p>
+      <div class="rd-two">
+        <figure class="rd-bar" data-viz><figcaption>Competitor Coefficient</figcaption><div class="rd-bar__r"><span>5% win rate</span><span>10</span></div><i style="--v:100%"></i><div class="rd-bar__r"><span>10% win rate</span><span>5</span></div><i style="--v:50%"></i></figure>
+        <figure class="rd-bar is-lost" data-viz><figcaption>Losses per 100 deals</figcaption><div class="rd-bar__r"><span>5% win rate</span><span>47.5</span></div><i style="--v:100%"></i><div class="rd-bar__r"><span>10% win rate</span><span>45</span></div><i style="--v:94.7%"></i></figure>
+      </div>
+      <p><span class="fw-ours">In our view</span>, a doubled score alone is no alarm: <b>rank by deals lost too</b>; write battlecards for the top few.</p>
+      <p class="fw-limit"><span>Vendor formula; it overreacts to low win rates: the score doubles, but losses per 100 deals go from 45 to 47.5.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Three questions on a rival's reaction">
+      <h3 class="fw-card__name">Three questions on a rival’s reaction</h3>
+      <p class="fw-src"><a href="https://hbr.org/2009/04/predicting-your-competitors-reaction" target="_blank" rel="noopener">Coyne and Horn, HBR, 2009</a></p>
+      <p class="fw-plain">Answer these before your move.</p>
+      <ol class="ps-flow ps-flow--stack rd-q" role="list">
+        <li><span class="rd-q__n">1</span><span class="ps-flow__t">Will it react?</span>Does it see your move, feel threatened, can it answer in time?
+          <p class="rd-base"><b>17%</b> of companies surveyed <b>did not react</b> to a rival’s major move.</p>
+          <div class="fw-split rd-17" data-viz aria-hidden="true"><span style="--v:17%">17%</span><span class="is-rest" style="--v:83%"></span></div></li>
+        <li><span class="rd-q__n">2</span><span class="ps-flow__t">Which options will it consider?</span>Usually <b>fewer than four</b>: what it did last time, a copy of your product, a price match.</li>
+        <li><span class="rd-q__n">3</span><span class="ps-flow__t">Which looks best on simple, short-term measures?</span></li>
+      </ol>
+      <p class="fw-limit"><span><a href="https://store.hbr.org/product/predicting-your-competitor-s-reaction/R0904H" target="_blank" rel="noopener">Abstract only</a>; no sample size.</span></p>
+    </article>
+    <article class="fw-card" id="rivals-and-deals-answer" data-entry="Hold or answer">
+      <h3 class="fw-card__name">Hold or answer</h3>
+      <p class="fw-src"><span class="fw-ours">our table</span>, three sources</p>
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack rd-tab" role="table" aria-label="Rival’s move and default answer">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" style="width:19%">Rival’s move</th><th scope="col" role="columnheader" style="width:46%">Default answer</th><th scope="col" role="columnheader" style="width:17%">Source</th><th scope="col" role="columnheader" class="rd-warn"></th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Price promotion or ad burst</th>
+            <td role="cell" data-th="Default answer"><p class="rd-lead">Hold first.</p><p>No reaction was most common and often sound; firms that hit back often used ineffective tools. <b>Answer if buyers you lose start to name the promotion</b> (<span class="fw-ours">ours</span>).</p></td>
+            <td role="cell" class="rd-q2" data-th="Source"><a href="https://ideas.repec.org/a/inm/ormksc/v24y2005i1p35-54.html" target="_blank" rel="noopener">Steenkamp and others, 2005</a>: top-3 brands, 400+ Dutch supermarket categories</td>
+            <td role="cell" class="rd-q2 rd-lim"><span>Abstract and <a href="https://repub.eur.nl/pub/175/erimrs20020306112058.pdf" target="_blank" rel="noopener">2002 draft</a> read; not software sold to businesses.</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Low-cost entrant</th>
+            <td role="cell" data-th="Default answer"><p class="rd-lead">Neither ignore it nor start a price war.</p><ul class="rd-opts" role="list"><li><b>Differentiate</b> (be clearly different; works only sometimes).</li><li>Or <b>run a low-cost unit</b>, if it and your main business help each other.</li><li>If not, <b>sell solutions</b> (product plus service) or <b>become low-cost</b>.</li></ul></td>
+            <td role="cell" class="rd-q2" data-th="Source"><a href="https://hbr.org/2006/12/strategies-to-fight-low-cost-rivals" target="_blank" rel="noopener">Nirmalya Kumar, HBR, 2006</a></td>
+            <td role="cell" class="rd-q2 rd-lim"><span><a href="https://store.hbr.org/product/strategies-to-fight-low-cost-rivals/R0612F" target="_blank" rel="noopener">Abstract only</a>; company cases.</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Large firm eyes your niche</th>
+            <td role="cell" data-th="Default answer"><p class="rd-lead">Could the niche add 10%+ to that firm’s revenue?</p><p>At $500M–1B, that is $50–100M (<span class="fw-ours">our arithmetic</span>). Below that, <b>expect no attempt</b>.</p>
+              <div class="rd-rev" data-viz aria-hidden="true"><div class="rd-rev__b"><span>that firm’s revenue</span><i></i></div><span class="rd-rev__l">the niche: 10%+</span></div></td>
+            <td role="cell" class="rd-q2" data-th="Source"><a href="https://longform.asmartbear.com/startup-beats-incumbent/" target="_blank" rel="noopener">Jason Cohen, 2024</a>, rule of thumb</td>
+            <td role="cell" class="rd-q2 rd-lim"><span>Fails if that firm bundles your function free (→&nbsp;<a class="fw-ref" href="../../guide/strategy/index.html">Strategy guide</a>).</span></td></tr>
+        </tbody></table></div>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="rivals-and-deals-arm" data-screen-label="Arm the seller"><div class="ps-inner">
+  <h2 class="ps-h2">Arm the seller</h2>
+  <p class="fw-why">The seller, not you, is in the room when a buyer names a rival. Give them a short card whose claims are legal.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" id="rivals-and-deals-battlecard" data-entry="Fact, Impact, Act battlecard">
+      <h3 class="fw-card__name">Fact, Impact, Act battlecard</h3>
+      <p class="fw-src"><a href="https://klue.com/blog/fact-impact-act-the-battlecard-framework-you-need-to-be-using" target="_blank" rel="noopener">Klue, 2023</a></p>
+      <div class="rd-bc">
+        <div class="rd-bc__r"><span class="rd-bc__l" data-viz>Fact</span><p>One sentence of fact about the rival.</p></div>
+        <div class="rd-bc__r"><span class="rd-bc__l" data-viz>Impact</span><p>Why it <b>helps you win</b>, and with which buyers.</p></div>
+        <div class="rd-bc__r"><span class="rd-bc__l" data-viz>Act</span><p><b>The seller’s move</b>: a question, a demo, a customer story, or what not to say.</p></div>
+        <div class="rd-bc__f"><p><span class="fw-ours">In our view</span>, add source, date and owner.</p><div class="rd-slots" data-viz aria-hidden="true"><span>source</span><span>date</span><span>owner</span></div></div>
+      </div>
+      <p class="fw-limit"><span>Vendor template, no results shown.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Comparative-claim test">
+      <h3 class="fw-card__name">Comparative-claim test</h3>
+      <p class="fw-src"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32006L0114" target="_blank" rel="noopener">EU Directive 2006/114/EC, Article 4</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32006L0114" target="_blank" rel="noopener">checked December 2026</a></p>
+      <p class="fw-plain">Ads that compare you with a rival must meet <b>all eight conditions</b>.</p>
+      <div class="rd-eight" data-viz aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p>Among them: the comparison does not mislead or denigrate, and “objectively compares one or more <b>material, relevant, verifiable and representative</b> features”.</p>
+      <div class="ps-pair__side rd-ask2"><p class="ps-pair__t">Ask a lawyer:</p><ul role="list"><li>Is a hand-picked feature “representative”?</li><li>Does a seller’s slide count as advertising?</li><li>Which national rules apply?</li></ul></div>
+      <p class="fw-limit"><span>EU only.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="rivals-and-deals-decide" data-screen-label="Decide on the bid and the pilot"><div class="ps-inner">
+  <h2 class="ps-h2">Decide on the bid and the pilot</h2>
+  <p class="fw-why">The next deal may bring an RFP (request for proposal, a formal invitation to bid) or a pilot (a trial before the purchase). Set your rule first.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" id="rivals-and-deals-bid" data-entry="RFP go/no-go with PWin">
+      <h3 class="fw-card__name">RFP go/no-go with PWin</h3>
+      <p class="fw-src"><a href="https://www.shipleywins.com/blogs/probability-of-win-mystery-and-magic" target="_blank" rel="noopener">bid-industry practice</a>; <a href="https://loopio.com/blog/go-no-go-decision/" target="_blank" rel="noopener">Loopio version, 2026</a></p>
+      <p class="rd-lead">Default to no bid.</p><p>Decline if you miss a must-have.</p>
+      <p>Score each success factor 1–10.</p>
+      <p class="fw-formula">PWin (win probability) in&nbsp;%&nbsp;= 10&nbsp;× the sum of (score&nbsp;×&nbsp;weight)</p>
+      <p>The × 10, and weights that total 100%, are <span class="fw-ours">our scaling</span>.</p>
+      <p class="fw-plain">Example (ours): fit 10 × 50% = 5, price 2 × 50% = 1; sum 6 × 10 = 60%.</p>
+      <p>Loopio’s bands:</p>
+      <ul class="rd-zone" role="list"><li class="is-low"><b>below 50%</b>long shot: keep&nbsp;the&nbsp;default, no&nbsp;bid&nbsp;(<span class="fw-ours">ours</span>)</li><li style="--c:var(--disc-calibration)"><b>50–70%</b>weigh the bid cost</li><li style="--c:var(--fix)"><b>above 70%</b>strong</li></ul>
+      <p><span class="fw-ours">In our view</span>, reset the bands <b>from your own past bids</b>.</p>
+      <p class="fw-limit"><span>A self-score, not a probability (<span class="fw-ours">our view</span>): do not compare it with the 39% of RFPs that teams win on average (<a href="https://loopio.com/blog/rfp-statistics-win-rates/" target="_blank" rel="noopener">Loopio, 1,500+ teams, 2026</a>; 45% over 2019–2026).</span></p>
+    </article>
+    <article class="fw-card is-half" id="rivals-and-deals-pilot" data-entry="Traffic-light pass marks">
+      <h3 class="fw-card__name">Traffic-light pass marks</h3>
+      <p class="fw-src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5318608/" target="_blank" rel="noopener">Avery and others, <em>BMJ Open</em>, 2017</a>, for clinical trials</p>
+      <p><b>Before the pilot</b>, set bands per measure:</p>
+      <ul class="rd-light" role="list">
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" style="fill:var(--fix)"/></svg><span>green <b>go</b></span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2L25.500 24H0.500Z" style="fill:var(--disc-calibration)"/></svg><span>amber <b>amend</b></span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M8 1H18L25 8V18L18 25H8L1 18V8Z" style="fill:var(--tell)"/></svg><span>red <b>stop</b></span></li></ul>
+      <p class="fw-plain">Example (ours): pilot users active each week: 50%+ go, 30% to under 50% amend, below 30% stop.</p>
+      <p>The authors advise targets for new participants <b>per site per month</b>, not a total by a date: sites start late.</p>
+      <figure class="rd-sites" data-viz aria-hidden="true"><div class="rd-sites__g"><div class="rd-sites__r"><span>site</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="rd-sites__r"><span>site</span><i class="is-0"></i><i class="is-0"></i><i></i><i></i><i></i><i></i><i></i></div><div class="rd-sites__r"><span>site</span><i class="is-0"></i><i class="is-0"></i><i class="is-0"></i><i></i><i></i><i></i><i></i></div><div class="rd-sites__r"><span>site</span><i class="is-0"></i><i class="is-0"></i><i class="is-0"></i><i class="is-0"></i><i class="is-0"></i><i></i><i></i></div><span class="rd-sites__d">a date</span></div><figcaption>Schematic: sites by month</figcaption></figure>
+      <p><span class="fw-ours">In our view</span>, do the same for new pilot users; agree on the bands and <b>a fix for each amber result</b> with the buyer.</p>
+      <p class="fw-limit"><span>Expert advice, untested on commercial pilots.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Rule of three for clean pilots">
+      <div class="fw-cols fw-cols--wide rd-three">
+        <div>
+          <h3 class="fw-card__name">Rule of three for clean pilots</h3>
+          <p class="fw-src">explained by <a href="https://jhanley.biostat.mcgill.ca/Reprints/If_Nothing_Goes_1983.pdf" target="_blank" rel="noopener">Hanley and Lippman-Hand, <em>JAMA</em>, 1983</a>; origin unknown</p>
+          <p class="fw-plain">How many clean (failure-free) runs are enough?</p>
+          <p class="rd-say">0 failures in n runs (n = number of runs, 30+) still allows a true failure rate <b class="rd-nw">up to 3/n</b> (95% confidence).</p>
+          <p class="fw-plain">Example (ours): a product that fails 1 run in 100 still shows 30 clean runs about 3 times in 4.</p>
+          <p>30 clean runs: <b>up to 10%</b>.</p>
+          <p class="fw-formula"><span class="fw-ours">In our view</span>, runs needed = 3 ÷ the failure rate the buyer accepts: <span class="rd-nw">3 ÷ 0.01 = 300</span> for 1%.</p>
+        </div>
+        <figure class="rd-cv" data-viz><p class="rd-cv__y">true failure rate</p><div class="rd-cv__p" role="img" aria-label="Curve of 3/n: 0 failures in 30 clean runs still allows a true failure rate up to 10%, in 300 runs up to 1%.">
+          <svg viewBox="0 0 330 115" preserveAspectRatio="none" aria-hidden="true"><path d="M30 15L31 18.23L32 21.25L33 24.09L34 26.76L35 29.29L36 31.67L37 33.92L38 36.05L39 38.08L40 40L41 41.83L42 43.57L43 45.23L44 46.82L45 48.33L46 49.78L47 51.17L48 52.5L49 53.78L50 55L51 56.18L52 57.31L53 58.4L54 59.44L55 60.45L56 61.43L57 62.37L58 63.28L59 64.15L60 65L63 67.38L66 69.55L69 71.52L72 73.33L75 75L78 76.54L81 77.96L84 79.29L87 80.52L90 81.67L93 82.74L96 83.75L99 84.7L102 85.59L105 86.43L108 87.22L111 87.97L114 88.68L117 89.36L120 90L130 91.92L140 93.57L150 95L160 96.25L170 97.35L180 98.33L190 99.21L200 100L210 100.71L220 101.36L230 101.96L240 102.5L250 103L260 103.46L270 103.89L280 104.29L290 104.66L300 105L310 105.32L320 105.63L330 105.91L330 115L30 115Z" style="fill:var(--tell)" fill-opacity=".13"/><path d="M0 15H30M0 105H300M30 15V115M300 105V115" fill="none" style="stroke:var(--ink-400)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><path d="M30 15L31 18.23L32 21.25L33 24.09L34 26.76L35 29.29L36 31.67L37 33.92L38 36.05L39 38.08L40 40L41 41.83L42 43.57L43 45.23L44 46.82L45 48.33L46 49.78L47 51.17L48 52.5L49 53.78L50 55L51 56.18L52 57.31L53 58.4L54 59.44L55 60.45L56 61.43L57 62.37L58 63.28L59 64.15L60 65L63 67.38L66 69.55L69 71.52L72 73.33L75 75L78 76.54L81 77.96L84 79.29L87 80.52L90 81.67L93 82.74L96 83.75L99 84.7L102 85.59L105 86.43L108 87.22L111 87.97L114 88.68L117 89.36L120 90L130 91.92L140 93.57L150 95L160 96.25L170 97.35L180 98.33L190 99.21L200 100L210 100.71L220 101.36L230 101.96L240 102.5L250 103L260 103.46L270 103.89L280 104.29L290 104.66L300 105L310 105.32L320 105.63L330 105.91" fill="none" style="stroke:var(--tell)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+          <span class="t ty" style="top:13.04%">10%</span><span class="t ty" style="top:91.3%">1%</span>
+          <span class="t tx" style="left:9.09%">30</span><span class="t tx" style="left:90.9%">300</span><span class="tx" style="left:50%">clean runs</span>
+          <i style="left:9.09%;top:13.04%"></i><i style="left:90.9%;top:91.3%"></i>
+          <span style="left:calc(9.09% + 14px);top:calc(13.04% - 10px)"><b>30 clean runs:</b> up to 10%</span>
+          <span class="rd-cv__e"><b>300 runs:</b> up to 1%</span>
+        </div><figcaption>Shaded: true failure rate that 0 failures still allows</figcaption></figure>
+      </div>
+      <p class="fw-limit"><span>Needs independent, realistic runs; one failure raises 3/n to <span class="rd-nw">about 4.7/n</span> (<span class="fw-ours">ours</span>).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="rivals-and-deals-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">One number shows if this works: how often you win against each rival.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="rivals-and-deals-win-rate" data-entry="Head-to-head win rate">
+      <h3 class="fw-card__name">Head-to-head win rate</h3>
+      <p class="fw-src"><a href="https://www.kellblog.com/your-competitive-analyst-should-not-be-named-harvey-balls/" target="_blank" rel="noopener">Dave Kellogg, 2025</a></p>
+      <div class="fw-cols">
+        <div>
+          <p class="rd-lead">Work on rivals exists to raise this number.</p>
+          <p class="fw-formula"><span class="fw-ours">Our formula</span>: won ÷ (won + lost) where rival X was present</p>
+          <p><b>Leave out no-decisions</b> (the buyer chose nobody) and count them apart (→&nbsp;<a class="fw-ref" href="../../guide/gtm/index.html">GTM guide</a>).</p>
+          <p class="fw-plain">Example (ours): 5 won, 5 lost, 2 no-decisions: 5&nbsp;÷&nbsp;10&nbsp;=&nbsp;50%.</p>
+        </div>
+        <figure class="rd-iv" data-viz aria-hidden="true"><figcaption>True rate</figcaption><div class="rd-iv__d">5 wins in 10<span><i class="is-w"></i><i class="is-w"></i><i class="is-w"></i><i class="is-w"></i><i class="is-w"></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="rd-iv__t"><i></i></div><div class="rd-iv__x"><span style="left:0">0%</span><b style="left:24%">24%</b><b style="left:76%">76%</b><span style="right:0">100%</span></div></figure>
+      </div>
+      <p class="fw-limit"><span><b>Show the deal count</b>: 5 wins in 10 fits any true rate from 24% to 76% (our 95% likely range, by <a href="https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval" target="_blank" rel="noopener">Wilson’s formula</a>).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="rivals-and-deals-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Let an AI agent reread the record of lost deals</p><p>The seller blamed price for Vercel's biggest loss that quarter. An agent read messages, emails and calls; Grosser concluded the team had not shown the value. Economic buyer: budget holder. One deal; still interview buyers.</p><blockquote>“it said actually you lost because you never really got in touch with an economic buyer”</blockquote><figcaption><b>Jeanne DeWitt Grosser, COO at Vercel</b> <a href="https://www.youtube.com/watch?v=RmnWHz8HD74" target="_blank" rel="noopener">Lenny's Podcast, November 2025</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Ask for the commitment date before the pilot starts</p><p>For big-company deals, ask your main contact when the contract could be signed and who must be involved. If the commitment is another quarter away, she would delay the pilot. Her rule of thumb, no figures.</p><blockquote>“if this is a successful pilot, how far out are we from a commitment from you guys?”</blockquote><figcaption><b>Jen Abel, GM of Enterprise Sales at State Affairs</b> <a href="https://www.lennysnewsletter.com/p/how-to-close-100k-1m-deals-step-by" target="_blank" rel="noopener">Lenny's Podcast, August 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Learn from the deals you win, not only rescue calls</p><p>PMs get pulled into lost causes with poor-fit buyers, while good-fit deals close without them, so their picture of a good customer is skewed. Her remedy, for positioning work: hear from Sales what works in most deals.</p><blockquote>“I have worked with companies where product teams become over-exposed to bad deals and under-exposed to good ones.”</blockquote><figcaption><b>April Dunford, positioning consultant, author of Obviously Awesome</b> <a href="https://www.lennysnewsletter.com/p/a-guide-to-advanced-b2b-positioning" target="_blank" rel="noopener">Lenny's Newsletter, March 2026</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream fw-group" id="rivals-and-deals-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../price-changes/index.html"><span>You lost on price:</span><b><span aria-hidden="true">→ </span>Price rises, discounts and billing.</b></a></li><li><a href="../activation-and-churn/index.html"><span>The new customer must stay:</span><b><span aria-hidden="true">→ </span>Activation, retention, churn and channels.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Grow, price and win”</p>
+    <ul class="fw-chips" role="list"><li><a href="../behavioral-economics/index.html">Behavioral economics for products</a></li><li><a href="../activation-and-churn/index.html">Activation, retention, churn and channels</a></li><li><a href="../price-changes/index.html">Price rises, discounts and billing</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: positioning</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/positioning.md">pro/positioning.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"buying groups": ["The people who choose a product together", "In one company: for example the future user, the boss who pays, and the IT and legal checkers."], "vendors": ["Firms that sell a product or service", "Seen from the buyer, you and each of your rivals are vendors."], "first contact": ["The first talk between a buyer and a seller", "For example a call or a demo. The favorite is the vendor that buyers rank first before it."], "press release": ["News that a firm writes about itself", "Nobody outside the firm has checked it, so trust its numbers less."], "battlecard": ["A short card about one rival, for the seller", "For example: one fact about the rival, why it helps you win, and what the seller should say or do."], "Competitor Coefficient": ["A threat score for one rival", "It is high when you meet the rival often and seldom win. Only a first hint."], "losses per 100 deals": ["Deals lost to rival X in every 100 you work on", "X is in 50 of them. At a 5% win rate you win 2.5 and lose 47.5."], "short-term measures": ["Numbers that move within weeks or months", "For example this quarter's sales, not customers who stay for years."], "Price promotion": ["A price cut for a short time", "For example 20% off until Sunday."], "Low-cost entrant": ["A new rival that sells much cheaper", "Its whole business is built for low cost, like a budget airline."], "price war": ["Rivals cut prices again and again", "You cut, they cut, you cut again. Each sale then earns less."], "niche": ["A small, special part of a market", "For example booking software only for dentists. No size is fixed; here, compare it with the big firm's revenue."], "rule of thumb": ["A rough rule from experience", "Good for a first guess, not an exact result."], "bundles your function free": ["Gives your feature away inside a bigger product", "For example an office suite adds free video calls, so buyers stop paying for a separate video tool."], "Abstract": ["The short summary at the start of a study", "The full text was not read, so details may be missing."], "denigrate": ["Make a rival look bad", "For example: “their product is junk”."], "representative": ["Typical, not a rare exception", "In everyday words: the feature gives a fair picture of the whole product. Ask a lawyer for the legal sense."], "go/no-go": ["The choice to bid or not to bid", "Go: you write the offer. No-go: you say no politely and save the time."], "PWin": ["Probability of winning", "Your own guess, in percent. Things that matter more to the buyer count for more in it."], "success factor": ["Something that helps you win this bid", "For example a good fit with the request, a fair price, or a happy customer in the same field."], "weight": ["How much one factor counts", "Its share of 100%. If price decides half of the choice, price gets 50%."], "clinical trials": ["Medical studies with patients", "They test if a treatment works and is safe, often in several hospitals at once."], "per measure": ["For each number you track", "For example weekly use and error rate each get their own green, amber and red."], "per site": ["For each place that takes part", "In a medical study a site is, for example, one hospital. In your pilot it may be one office."], "95% confidence": ["How safe the statement is", "If you used this rule on many pilots, it would hold in about 95 of 100."], "true failure rate": ["How often it would fail over very many runs", "A short pilot can miss a rare fault by luck, so 0 failures does not mean 0%."], "independent, realistic runs": ["Separate runs under real conditions", "One run does not affect the next, and each looks like normal daily use."], "true rate": ["Your win rate over very many deals", "Ten deals are few: after 5 wins it may be 24%, 76% or anything between. More deals narrow it."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

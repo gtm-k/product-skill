@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI feature design and own use — product-skill</title>
+<meta name="description" content="Your boss wants AI in the product, and colleagues say it saves time. This page helps you decide when it is good enough, what people check, and which tasks to hand over.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI feature design and own use — product-skill">
+<meta property="og:description" content="Your boss wants AI in the product, and colleagues say it saves time. This page helps you decide when it is good enough, what people check, and which tasks to hand over.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#ai-design-and-own-use .fw-fig, #ai-design-and-own-use .fw-card figure { margin-left: 0; margin-right: 0; }
+#ai-design-and-own-use .fw-card figcaption, #ai-design-and-own-use .ad-cap { font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#ai-design-and-own-use .ad-lead { font-family: var(--serif); font-size: 22px; line-height: 1.32; color: var(--ink-800); text-wrap: balance; }
+#ai-design-and-own-use .fw-card p.ad-lead { font-size: 22px; line-height: 1.32; margin: 2px 0 14px; }
+#ai-design-and-own-use .ad-curve { margin: 0 0 14px; }
+#ai-design-and-own-use .ad-curve__plot { position: relative; height: 262px; margin: 22px 8px 26px 46px; border-left: 1px solid var(--ink-400); border-bottom: 1px solid var(--ink-400); }
+#ai-design-and-own-use .ad-curve__plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#ai-design-and-own-use .ad-curve__plot .cv { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#ai-design-and-own-use .ad-curve__plot .ar { fill: rgba(124,58,237,.07); }
+#ai-design-and-own-use .ad-curve__plot .gd { fill: none; stroke: var(--ink-400); stroke-width: 1.25; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+#ai-design-and-own-use .ad-curve__d { position: absolute; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: var(--cream-card); border: 3px solid var(--accent-deep); }
+#ai-design-and-own-use .ad-curve__d.is-on { background: var(--accent-deep); }
+#ai-design-and-own-use .ad-curve__n { position: absolute; transform: translate(-100%, -100%); padding: 0 9px 5px 0; font-family: var(--serif); font-size: 22px; line-height: 1; color: var(--ink-800); }
+#ai-design-and-own-use .ad-curve__n.is-on { font-size: 32px; color: var(--accent-deep); }
+#ai-design-and-own-use .ad-curve__c { position: absolute; bottom: 12px; padding-right: 11px; text-align: right; font-size: 13px; line-height: 1.35; color: var(--ink-600); text-wrap: balance; }
+#ai-design-and-own-use .ad-curve__c.is-on { color: var(--ink-800); font-weight: 600; }
+#ai-design-and-own-use .ad-curve__x { position: absolute; top: calc(100% + 6px); transform: translateX(-50%); font-family: var(--mono); font-size: 13px; line-height: 1.2; color: var(--ink-600); }
+#ai-design-and-own-use .ad-curve__y { position: absolute; right: calc(100% + 7px); font-family: var(--mono); font-size: 12.5px; line-height: 1; color: var(--ink-400); }
+#ai-design-and-own-use .ad-steps { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 0 14px; }
+#ai-design-and-own-use .ad-steps li { position: relative; border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); padding: 12px 12px 14px; font-size: 14px; line-height: 1.4; min-height: 152px; margin-bottom: var(--up, 0); }
+#ai-design-and-own-use .ad-steps li b { display: block; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.2; margin-bottom: 2px; }
+#ai-design-and-own-use .ad-steps svg { width: 100%; height: 56px; margin-bottom: 6px; }
+#ai-design-and-own-use .ad-steps__up { position: absolute; left: 24px; right: -14px; bottom: 100%; height: 34px; }
+#ai-design-and-own-use .ad-steps__up::before { content: ""; position: absolute; left: 0; right: 7px; bottom: 0; height: 12px; border: 2px solid var(--accent-deep); border-width: 2px 0 0 2px; }
+#ai-design-and-own-use .ad-steps__up::after { content: ""; position: absolute; right: 0; bottom: 6px; border: 5px solid transparent; border-left: 8px solid var(--accent-deep); border-right: 0; }
+#ai-design-and-own-use .ad-steps__up span { position: absolute; left: 0; bottom: 15px; font-size: 12.5px; line-height: 1.2; color: var(--accent-deep); font-weight: 600; white-space: nowrap; }
+#ai-design-and-own-use .ad-curve figcaption { padding-left: 46px; }
+#ai-design-and-own-use .ad-first { border: 1px solid var(--hair); border-radius: 4px; background: var(--paper); padding: 11px 16px; text-align: center; }
+#ai-design-and-own-use .fw-card p.ad-first { margin: 2px 0 0; }
+#ai-design-and-own-use .ad-fork { height: 30px; width: 50%; margin: 0 auto; position: relative; }
+#ai-design-and-own-use .ad-fork::before { content: ""; position: absolute; left: 50%; top: 0; height: 15px; border-left: 1.5px solid var(--ink-400); }
+#ai-design-and-own-use .ad-fork::after { content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 15px; border: 1.5px solid var(--ink-400); border-bottom: 0; }
+#ai-design-and-own-use .fw-card > .ps-pair.ad-two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+#ai-design-and-own-use .ad-div { position: relative; display: block; height: 42px; }
+#ai-design-and-own-use .ad-div::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px solid var(--ink-800); }
+#ai-design-and-own-use .ad-div i { position: absolute; top: 9px; height: 24px; left: 50%; width: var(--v); background: var(--accent); border-radius: 0 3px 3px 0; }
+#ai-design-and-own-use .ad-div i.is-neg { left: auto; right: 50%; border-radius: 3px 0 0 3px; background: repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.55) 3px 6px); }
+#ai-design-and-own-use .ad-div b { position: absolute; top: 0; line-height: 42px; left: calc(50% + var(--v) + 7px); font-family: var(--mono); font-weight: 400; font-size: 13px; }
+#ai-design-and-own-use .ad-div b.is-neg { left: auto; right: calc(50% + var(--v) + 7px); }
+#ai-design-and-own-use .ad-scale { position: relative; margin: 4px 0 18px; padding-left: 50px; }
+#ai-design-and-own-use .ad-scale__z { border-radius: 4px; overflow: hidden; }
+#ai-design-and-own-use .fw-card .ad-scale__z p { box-sizing: border-box; margin: 0; padding: 14px 14px; height: var(--h); font-size: 14px; line-height: 1.3; background: var(--sh-track); }
+#ai-design-and-own-use .ad-scale__z b { display: block; font-family: var(--serif); font-weight: 500; font-size: 23px; line-height: 1.15; margin-top: 1px; }
+#ai-design-and-own-use .ad-scale__z p + p { border-top: 2px solid var(--ink-800); }
+#ai-design-and-own-use .fw-card .ad-scale__z p.is-ask { background: #cbbdeb; color: var(--ink-800); }
+#ai-design-and-own-use .fw-card .ad-scale__z p.is-act { background: var(--accent-deep); color: #fff; }
+#ai-design-and-own-use .ad-scale__z p.is-act b { color: #fff; }
+#ai-design-and-own-use .ad-scale__y { position: absolute; left: 0; width: 43px; text-align: right; font-size: 13px; line-height: 16px; color: var(--ink-400); }
+#ai-design-and-own-use .ad-scale__y.t { color: var(--ink-800); font-weight: 600; margin-top: -8px; }
+#ai-design-and-own-use .ad-scale__s { position: absolute; right: 0; top: 0; height: 104px; width: 122px; color: #fff; font-size: 12.5px; line-height: 1.3; }
+#ai-design-and-own-use .ad-scale__s span { position: absolute; right: 12px; left: 22px; bottom: 9px; }
+#ai-design-and-own-use .ad-scale__s i { position: absolute; left: 0; right: 0; top: 38px; border-top: 2px dashed #fff; }
+#ai-design-and-own-use .ad-scale__s i::before { content: ""; position: absolute; left: 8px; top: 7px; height: 57px; border-left: 2px solid #fff; }
+#ai-design-and-own-use .ad-scale__s i::after { content: ""; position: absolute; left: 4px; top: 1px; border: 5px solid transparent; border-bottom: 8px solid #fff; border-top: 0; }
+#ai-design-and-own-use .fw-card p.ad-tight { margin-bottom: 8px; }
+#ai-design-and-own-use .ad-q { font-family: var(--serif); font-size: 19px; line-height: 1.2; color: var(--accent-deep); }
+#ai-design-and-own-use .ad-hedge { margin: 2px 0 16px; }
+#ai-design-and-own-use .ad-hedge__k { display: flex; flex-wrap: wrap; gap: 3px 16px; font-size: 13px; line-height: 1.4; color: var(--ink-600); margin-bottom: 8px; }
+#ai-design-and-own-use .ad-hedge__k span { display: inline-flex; align-items: center; gap: 6px; }
+#ai-design-and-own-use .ad-hedge__k span::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--accent-deep); background: var(--cream-card); }
+#ai-design-and-own-use .ad-hedge__k .is-on::before { background: var(--accent-deep); }
+#ai-design-and-own-use .ad-hedge__k .is-ref::before { width: 0; height: 14px; border-radius: 0; border: 0; border-left: 3px solid var(--tell); }
+#ai-design-and-own-use .ad-hedge__r { display: grid; grid-template-columns: 92px 1fr; gap: 0 12px; font-size: 14px; line-height: 1.3; color: var(--ink-800); }
+#ai-design-and-own-use .ad-hedge__r > span:first-child { padding-top: 21px; }
+#ai-design-and-own-use .ad-tr { position: relative; display: block; height: 52px; }
+#ai-design-and-own-use .ad-tr::before { content: ""; position: absolute; left: 0; right: 0; top: 29px; height: 2px; background: var(--sh-track); }
+#ai-design-and-own-use .ad-tr i { position: absolute; }
+#ai-design-and-own-use .ad-tr .ln { left: var(--l); width: var(--w); top: 28px; height: 4px; background: #a78bda; }
+#ai-design-and-own-use .ad-tr .d { left: var(--l); top: 23px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 3px solid var(--accent-deep); background: var(--cream-card); }
+#ai-design-and-own-use .ad-tr .d.is-on { background: var(--accent-deep); }
+#ai-design-and-own-use .ad-tr .rf { left: var(--l); top: 18px; height: 30px; margin-left: -1.5px; border-left: 3px solid var(--tell); }
+#ai-design-and-own-use .ad-tr b { position: absolute; top: 2px; left: calc(var(--l) - 7px); font-family: var(--mono); font-weight: 400; font-size: 13px; line-height: 1.2; }
+#ai-design-and-own-use .ad-tr b.is-l { left: auto; right: calc(100% - var(--l) - 7px); }
+#ai-design-and-own-use .ad-tr b.is-rf { top: 33px; left: calc(var(--l) + 9px); color: var(--tell); }
+#ai-design-and-own-use .ad-hedge__x { display: flex; justify-content: space-between; margin-left: 104px; font-size: 12.5px; color: var(--ink-400); }
+#ai-design-and-own-use .ad-time .ps-bars__row { grid-template-columns: 1fr; gap: 3px; }
+#ai-design-and-own-use .ad-time .ps-bars__track { height: 26px; }
+#ai-design-and-own-use .ad-time .ps-bars__fill { color: #fff; font-family: var(--mono); font-size: 13px; line-height: 26px; padding-left: 10px; white-space: nowrap; }
+#ai-design-and-own-use .ad-time .is-own { background: var(--ink-600); }
+#ai-design-and-own-use .ad-lean { display: grid; gap: 14px 34px; }
+@media (min-width: 640px) { #ai-design-and-own-use .ad-lean { grid-template-columns: 1fr 1fr; } }
+#ai-design-and-own-use .ad-lean .ps-bars { margin: 0 0 12px; }
+#ai-design-and-own-use .ad-lean > div { display: flex; flex-direction: column; }
+#ai-design-and-own-use .ad-lean .ps-bars { margin-top: auto; }
+#ai-design-and-own-use .ad-surv .is-base { background: var(--ink-400); }
+#ai-design-and-own-use .ad-surv .ps-bars__row { grid-template-columns: 1fr auto; gap: 3px 12px; }
+#ai-design-and-own-use .ad-surv .ps-bars__track { grid-column: 1 / -1; grid-row: 2; }
+#ai-design-and-own-use .ad-surv .ps-bars__v { min-width: 0; }
+#ai-design-and-own-use .ad-gapcols { display: grid; gap: 10px 44px; }
+@media (min-width: 900px) { #ai-design-and-own-use .ad-gapcols { grid-template-columns: 4fr 7fr; align-items: center; } }
+#ai-design-and-own-use .ad-gap { margin: 6px 0 18px; }
+#ai-design-and-own-use .ad-gap__x { position: relative; height: 24px; margin-left: 92px; font-size: 13px; line-height: 1.3; color: var(--ink-400); }
+#ai-design-and-own-use .ad-gap__x span { position: absolute; top: 0; }
+#ai-design-and-own-use .ad-gap__x .z { left: 50%; transform: translateX(-50%); color: var(--ink-800); font-weight: 600; }
+#ai-design-and-own-use .ad-gap__r { display: grid; grid-template-columns: 80px 1fr; gap: 0 12px; align-items: center; }
+#ai-design-and-own-use .ad-gap__r > span:first-child { font-family: var(--serif); font-size: 21px; line-height: 1.2; color: var(--ink-800); }
+#ai-design-and-own-use .ad-gap__t { position: relative; display: block; height: 54px; }
+#ai-design-and-own-use .ad-gap__t::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px solid var(--ink-800); }
+#ai-design-and-own-use .ad-gap__t i { position: absolute; top: 7px; bottom: 7px; display: grid; align-items: center; font-style: normal; font-weight: 600; font-size: 16px; line-height: 1.1; color: #fff; padding: 0 14px; }
+#ai-design-and-own-use .ad-gap__t .is-f { right: 50%; width: var(--v); background: var(--accent-deep); border-radius: 4px 0 0 4px; }
+#ai-design-and-own-use .ad-gap__t .is-e { right: 50%; width: var(--v); background: #cbbdeb; color: var(--ink-800); border-radius: 4px 0 0 4px; }
+#ai-design-and-own-use .ad-gap__t .is-l { left: 50%; width: var(--v); background-color: var(--tell); background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.13) 0 2px, transparent 2px 8px); border-radius: 0 4px 4px 0; text-align: right; }
+#ai-design-and-own-use .ad-gap__b { position: relative; margin-left: 92px; height: 38px; }
+#ai-design-and-own-use .ad-gap__b i { position: absolute; left: calc(50% - var(--a)); right: calc(50% - var(--c)); top: 2px; height: 11px; border: 2px solid var(--ink-800); border-top: 0; }
+#ai-design-and-own-use .ad-gap__b b { position: absolute; left: calc(50% - var(--a)); right: calc(50% - var(--c)); top: 17px; text-align: center; font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.2; }
+#ai-design-and-own-use .ad-tab td, #ai-design-and-own-use .ad-tab tbody th { padding: 18px 26px 18px 0; }
+#ai-design-and-own-use .ad-tab tr > :last-child { padding-right: 0; }
+#ai-design-and-own-use .ad-tab th:nth-child(1) { width: 19%; }
+#ai-design-and-own-use .ad-tab th:nth-child(2) { width: 41%; }
+#ai-design-and-own-use .ad-tab th:nth-child(3) { width: 21%; }
+#ai-design-and-own-use .ad-tab tbody tr:last-child > * { border-bottom: 0; padding-bottom: 4px; }
+#ai-design-and-own-use .ad-warn::before { content: "\26A0"; content: "\26A0" / "Limit"; color: var(--tell); font-size: 15px; }
+#ai-design-and-own-use .ad-fx { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px 18px; font-size: 14.5px; line-height: 1.4; }
+#ai-design-and-own-use .ad-fx--3 { grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 28px; }
+#ai-design-and-own-use .ad-fx--3 b, #ai-design-and-own-use .ad-fx--2 b { display: block; font-family: var(--serif); font-weight: 500; font-size: 23px; line-height: 1.15; }
+#ai-design-and-own-use .ad-fx--2 { grid-template-columns: 1fr 1fr; }
+#ai-design-and-own-use .ad-fx--b li { display: grid; grid-template-columns: 88px 1fr; gap: 0 10px; align-items: baseline; }
+#ai-design-and-own-use .ad-fx--b .ps-bars__track { display: flex; grid-column: 1 / -1; margin-top: 3px; height: 10px; }
+#ai-design-and-own-use .ad-fx--b .ps-bars__fill { flex: none; box-sizing: border-box; border-radius: 0; }
+#ai-design-and-own-use .ad-fx--b .is-lost { border-left: 1px solid var(--cream-card); background: repeating-linear-gradient(135deg, var(--tell) 0 3px, rgba(168,68,44,.55) 3px 6px); }
+#ai-design-and-own-use .ad-fx__l { display: block; margin-bottom: 4px; }
+#ai-design-and-own-use .fw-card > .ps-pair.ad-test { margin-top: 8px; margin-bottom: 4px; }
+#ai-design-and-own-use .ad-fx .is-rev { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+#ai-design-and-own-use .ad-nb { white-space: nowrap; }
+#ai-design-and-own-use .ad-two .ps-pair__side { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; padding: 16px 16px 15px; }
+#ai-design-and-own-use .fw-card .ad-two .ps-pair__side p.ad-fix { margin-top: 0; padding-top: 12px; font-size: 14.5px; line-height: 1.4; }
+#ai-design-and-own-use .ad-fix b { font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.2; color: var(--accent-deep); margin-left: 3px; white-space: nowrap; }
+#ai-design-and-own-use .ad-syn { margin: 2px 0 16px; }
+#ai-design-and-own-use .ad-syn__g { position: relative; padding: 18px 16px 16px; border-top: 1px solid var(--hair); }
+#ai-design-and-own-use .ad-syn__g.is-3 { background: rgba(124,58,237,.07); border-top: 2px solid var(--accent-deep); }
+#ai-design-and-own-use .fw-card p.ad-syn__t { font-size: 14px; line-height: 1.4; color: var(--ink-600); margin: 0; }
+#ai-design-and-own-use .ad-syn__r { display: grid; grid-template-columns: 172px 1fr; gap: 0 12px; align-items: center; font-size: 14.5px; line-height: 1.35; color: var(--ink-800); }
+#ai-design-and-own-use .ad-syn ul { list-style: none; margin: 0; padding: 0; }
+#ai-design-and-own-use .ad-syn li.ad-syn__r { color: var(--ink-600); }
+#ai-design-and-own-use .ad-syn li > span:first-child { padding-left: 14px; }
+#ai-design-and-own-use .ad-syn__x { padding: 0 16px 6px; font-size: 13px; color: var(--ink-400); }
+#ai-design-and-own-use .ad-syn__d { display: grid; grid-template-columns: 1fr 1fr; }
+#ai-design-and-own-use .ad-syn__d span:first-child { text-align: right; padding-right: 10px; }
+#ai-design-and-own-use .ad-syn__d span:last-child { padding-left: 10px; }
+#ai-design-and-own-use .ad-syn figcaption { margin-top: 7px; padding-left: 16px; }
+#ai-design-and-own-use .ad-syn li .ad-div { height: 38px; }
+#ai-design-and-own-use .ad-syn li .ad-div i { top: 11px; height: 16px; }
+#ai-design-and-own-use .ad-syn li .ad-div b { line-height: 38px; }
+#ai-design-and-own-use .ad-sq { margin: 4px 0 16px; }
+#ai-design-and-own-use .ad-sq__w { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; margin-bottom: 9px; }
+#ai-design-and-own-use .ad-sq__i { display: grid; grid-template-columns: 108px 1fr; gap: 10px 12px; align-items: start; }
+#ai-design-and-own-use .ad-sq svg { display: block; width: 100%; height: auto; }
+#ai-design-and-own-use .ad-sq .on { fill: var(--accent-deep); }
+#ai-design-and-own-use .ad-sq .off { fill: none; stroke: rgba(26,23,18,.26); stroke-width: 1.2; }
+#ai-design-and-own-use .fw-card .ad-sq p { margin: 0; font-size: 14px; line-height: 1.35; }
+#ai-design-and-own-use .ad-sq b { display: block; font-family: var(--serif); font-weight: 500; font-size: 25px; line-height: 1.1; margin-bottom: 3px; white-space: nowrap; }
+#ai-design-and-own-use .ad-time .ps-bars__track { position: relative; }
+#ai-design-and-own-use .ad-half { position: absolute; left: 50%; top: 0; padding-left: 10px; font-size: 13px; line-height: 26px; font-weight: 600; color: var(--ink-800); white-space: nowrap; }
+#ai-design-and-own-use .ad-tabcard .fw-tablewrap { margin: 0; }
+#ai-design-and-own-use .ad-tab thead th { font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.2; color: var(--ink-800); padding-bottom: 11px; }
+#ai-design-and-own-use .ad-tab .ad-warn::before { font-size: 17px; }
+@media (min-width: 680px) { #ai-design-and-own-use .ad-ln { display: block; } }
+@media (min-width: 681px) { #ai-design-and-own-use .ad-syn__g::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% + 92px); border-left: 1.5px solid var(--ink-800); } #ai-design-and-own-use .ad-syn .ad-div::before { content: none; } #ai-design-and-own-use .ad-gap__b i::before { content: ""; position: absolute; left: -2px; bottom: 100%; height: 63px; border-left: 2px dotted var(--ink-400); } }
+@media (min-width: 1040px) { #ai-design-and-own-use .fw-card .ad-two .ps-pair__side p.ad-fix { padding-top: 32px; } #ai-design-and-own-use .fw-grid > .ad-5 { grid-column: span 5; } #ai-design-and-own-use .fw-grid > .ad-7 { grid-column: span 7; } }
+@media (min-width: 760px) and (max-width: 879px) { #ai-design-and-own-use .ad-sq .ad-sq__i { grid-template-columns: minmax(0, 1fr); } #ai-design-and-own-use .ad-sq svg { width: 84px; } }
+@media (min-width: 880px) and (max-width: 1039px) { #ai-design-and-own-use .ad-sq .ad-sq__i { grid-template-columns: minmax(0, 84px) 100px; gap: 10px; } #ai-design-and-own-use .ad-sq b { font-size: 21px; } }
+@media (min-width: 1040px) and (max-width: 1239px) { #ai-design-and-own-use .ad-sq__i { grid-template-columns: 84px 1fr; gap: 10px; } #ai-design-and-own-use .ad-sq b { font-size: 21px; } }
+@media (max-width: 1039px) {
+#ai-design-and-own-use .ad-sq__i { grid-template-columns: minmax(0, 150px); }
+#ai-design-and-own-use .ad-two .ad-fix b { font-size: 16.5px; margin-left: 0; }
+#ai-design-and-own-use .fw-card .ad-two .ps-pair__side { padding: 14px 12px; }
+}
+@media (max-width: 1099px) {
+#ai-design-and-own-use .ad-steps { grid-template-columns: 1fr; gap: 18px; }
+#ai-design-and-own-use .ad-steps li { min-height: 0; display: grid; grid-template-columns: 96px 1fr; gap: 0 14px; align-items: center; padding: 10px 14px; }
+#ai-design-and-own-use .ad-steps svg { margin: 0; }
+#ai-design-and-own-use .ad-steps svg { height: 46px; }
+#ai-design-and-own-use .ad-steps li { margin-bottom: 0; }
+#ai-design-and-own-use .ad-steps__up { left: 40px; right: auto; bottom: auto; top: 100%; height: 18px; width: 140px; }
+#ai-design-and-own-use .ad-steps__up::before { height: 9px; bottom: auto; top: 0; border-width: 0 0 0 2px; }
+#ai-design-and-own-use .ad-steps__up::after { right: auto; left: -4px; bottom: auto; top: 9px; border: 5px solid transparent; border-top: 8px solid var(--accent-deep); border-bottom: 0; }
+#ai-design-and-own-use .ad-steps__up span { left: 14px; bottom: auto; top: 1px; }
+}
+@media (max-width: 1039px) { #ai-design-and-own-use .ad-fx--3 { grid-template-columns: repeat(2, auto); } #ai-design-and-own-use .ad-fx .is-rev { grid-column: 1 / -1; } }
+@media (max-width: 680px) {
+#ai-design-and-own-use .ad-hedge__r { grid-template-columns: 1fr; }
+#ai-design-and-own-use .ad-hedge__r > span:first-child { padding-top: 6px; }
+#ai-design-and-own-use .ad-hedge__x { margin-left: 0; }
+#ai-design-and-own-use .ad-gap__r { grid-template-columns: 1fr; }
+#ai-design-and-own-use .ad-gap__x, #ai-design-and-own-use .ad-gap__b { margin-left: 0; }
+#ai-design-and-own-use .ad-gap__t i { font-size: 14px; padding: 0 9px; }
+#ai-design-and-own-use .ad-gap__t { height: 44px; }
+#ai-design-and-own-use .ad-tab th, #ai-design-and-own-use .ad-tab tbody th { width: auto !important; }
+#ai-design-and-own-use .ad-tab td.ad-lim { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 13.5px; }
+#ai-design-and-own-use .ad-tab td.ad-lim::before { content: "\26A0"; content: "\26A0" / "Limit"; color: var(--tell); }
+#ai-design-and-own-use .fw-card > .ps-pair.ad-two { gap: 8px; }
+#ai-design-and-own-use .fw-card .ad-two .ps-pair__side { padding: 12px 9px 12px 10px; }
+#ai-design-and-own-use .fw-card .ad-syn figcaption { padding-left: 12px; }
+#ai-design-and-own-use .ad-syn li > span:first-child { padding-left: 8px; }
+#ai-design-and-own-use .fw-table--stack.ad-tab tbody tr:last-child, #ai-design-and-own-use .fw-table--stack.ad-tab tbody tr:last-child > .ad-lim { padding-bottom: 0; }
+#ai-design-and-own-use .ad-tab td, #ai-design-and-own-use .ad-tab tbody th { padding: 0 0 10px; }
+#ai-design-and-own-use .ad-tab tbody tr:last-child > * { padding-bottom: 10px; }
+#ai-design-and-own-use .ad-tab tbody tr > .ad-lim { padding-bottom: 0; }
+#ai-design-and-own-use .ad-tab tbody th { font-size: 19px; }
+#ai-design-and-own-use .ad-tab tbody tr:first-child { border-top: 0; padding-top: 0; }
+#ai-design-and-own-use .ad-curve__c { padding: 0 8px; font-size: 12.5px; }
+#ai-design-and-own-use .ad-syn__r { grid-template-columns: 1fr; padding-top: 4px; }
+#ai-design-and-own-use .ad-syn__g { padding-left: 12px; padding-right: 12px; }
+#ai-design-and-own-use .ad-syn__x { padding: 0 12px 6px; }
+#ai-design-and-own-use .ad-syn__x > span:first-child { display: none; }
+}
+@media (max-width: 380px) { #ai-design-and-own-use .ad-half { font-size: 12.5px; padding-left: 7px; } }
+@media (max-width: 345px) {
+#ai-design-and-own-use .ad-half { display: none; }
+#ai-design-and-own-use .ad-time .ps-bars__fill { font-size: 12px; padding-left: 6px; }
+#ai-design-and-own-use .fw-card .ad-two .ad-fix b { font-size: 15px; }
+#ai-design-and-own-use .ad-sq b { font-size: 22px; }
+}
+/* the chart takes the free height of its card, so no empty area stays beside a taller neighbour */
+@media (min-width: 1040px) {
+  #ai-design-and-own-use .ad-syn { flex: 1; display: flex; flex-direction: column; }
+  #ai-design-and-own-use .ad-syn__g { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-evenly; }
+  #ai-design-and-own-use .ad-syn__g.is-3 { flex-grow: 2; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#ai-design-and-own-use-bar" data-target="Set the bar and the shape"><span class="ps-rail__label">Set the bar and the shape</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#ai-design-and-own-use-role" data-target="Set the user&#x27;s role"><span class="ps-rail__label">Set the user's role</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#ai-design-and-own-use-delegate" data-target="Delegate your own work"><span class="ps-rail__label">Delegate your own work</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#ai-design-and-own-use-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#ai-design-and-own-use-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#ai-design-and-own-use-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="ai-design-and-own-use">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#build">Build, run and connect</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">AI feature design and own use</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Your boss wants AI in the product, and colleagues say it saves time. This page helps you decide when it is good enough, what people check, and which tasks to hand over.</p></div>
+  <p class="fw-start"><b>Start here:</b> For a task you repeat this week, let a coin decide each time: AI or no AI. Time it, rework included (card: Your test).</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#ai-design-and-own-use-bar"><b>Set the bar and the shape</b><span>how often it must be right</span></a></li><li><a href="#ai-design-and-own-use-role"><b>Set the user's role</b><span>what people check</span></a></li><li><a href="#ai-design-and-own-use-delegate"><b>Delegate your own work</b><span>hand over what pays off</span></a></li><li><a href="#ai-design-and-own-use-measure"><b>Measure it</b><span>count hours and mistakes</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#ai-design-and-own-use-break-even">Is the model good enough?</a></li><li><a href="#ai-design-and-own-use-workflow">Workflow or agent?</a></li><li><a href="#ai-design-and-own-use-synergy">Must a person check?</a></li><li><a href="#ai-design-and-own-use-act-ask">Act, ask or stay silent?</a></li><li><a href="#ai-design-and-own-use-equation">Which tasks go to AI?</a></li><li><a href="#ai-design-and-own-use-measure">Does AI save time?</a></li></ul></div>
+  <p class="fw-use__note">Evals (tests of AI answers), MVQ (minimum viable quality), Rule of Two (when an agent needs approval), AI law → <a class="fw-ref" href="../../guide/ai-native/index.html">AI-native guide</a>.</p>
+</div></div>
+<div class="ps-band ps-band--cream fw-group" id="ai-design-and-own-use-bar" data-screen-label="Set the bar and the shape"><div class="ps-inner">
+  <h2 class="ps-h2">Set the bar and the shape</h2>
+  <p class="fw-why">The bar is how often the AI must be right; the shape is how freely it works. Below the bar, the feature costs more than it brings.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="ai-design-and-own-use-break-even" data-entry="Break-even accuracy">
+      <h3 class="fw-card__name">Break-even accuracy</h3>
+      <p class="fw-src"><a href="https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy" target="_blank" rel="noopener">OpenAI, accuracy guide</a>, undated; formula: our algebra</p>
+      <div class="fw-cols fw-cols--wide">
+        <div>
+          <p class="fw-plain">The lowest accuracy that pays off.</p>
+          <p class="fw-formula">C ÷ (V + C).</p>
+          <p><b>V</b>: value per success; <b>C</b>: average cost per failure.</p>
+          <p>Customer-support example: success +$20, failure <span class="ad-nb">−$40</span>, but <b>5% of failures lose the customer</b> <span class="ad-nb">(−$1,000)</span>. Bar: <b>81.5%</b>.</p>
+          <p>Our arithmetic: C is $88 <span class="ad-nb">(95% × $40</span> <span class="ad-nb">+ 5% × $1,000)</span>; <span class="ad-nb">88 ÷ (20 + 88) = 81.5%</span>. Without lost customers the bar is 66.7%.</p>
+          <p class="ad-lead"><b>Price the rare failure first.</b></p>
+        </div>
+        <figure class="ad-curve" data-viz>
+          <div class="ad-curve__plot">
+            <svg role="img" aria-label="Break-even accuracy by average cost per failure, at success +$20: 66.7% for failure −$40, without lost customers; 81.5% where C is $88, 5% of failures lose the customer" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="ar" d="M0.00 100.00L0.83 95.24L1.67 90.91L2.50 86.96L3.33 83.33L4.17 80.00L5.00 76.92L5.83 74.07L6.67 71.43L7.50 68.97L8.33 66.67L9.17 64.52L10.00 62.50L10.83 60.61L11.67 58.82L12.50 57.14L13.33 55.56L14.17 54.05L15.00 52.63L15.83 51.28L16.67 50.00L20.00 45.45L23.33 41.67L26.67 38.46L30.00 35.71L33.33 33.33L36.67 31.25L40.00 29.41L43.33 27.78L46.67 26.32L50.00 25.00L53.33 23.81L56.67 22.73L60.00 21.74L63.33 20.83L66.67 20.00L70.00 19.23L73.33 18.52L76.67 17.86L80.00 17.24L83.33 16.67L86.67 16.13L90.00 15.63L93.33 15.15L96.67 14.71L100.00 14.29L100 100L0 100Z"/><path class="gd" d="M0 33.33H33.33V100"/><path class="gd" d="M0 18.52H73.33V100"/><path class="cv" d="M0.00 100.00L0.83 95.24L1.67 90.91L2.50 86.96L3.33 83.33L4.17 80.00L5.00 76.92L5.83 74.07L6.67 71.43L7.50 68.97L8.33 66.67L9.17 64.52L10.00 62.50L10.83 60.61L11.67 58.82L12.50 57.14L13.33 55.56L14.17 54.05L15.00 52.63L15.83 51.28L16.67 50.00L20.00 45.45L23.33 41.67L26.67 38.46L30.00 35.71L33.33 33.33L36.67 31.25L40.00 29.41L43.33 27.78L46.67 26.32L50.00 25.00L53.33 23.81L56.67 22.73L60.00 21.74L63.33 20.83L66.67 20.00L70.00 19.23L73.33 18.52L76.67 17.86L80.00 17.24L83.33 16.67L86.67 16.13L90.00 15.63L93.33 15.15L96.67 14.71L100.00 14.29"/></svg>
+            <span aria-hidden="true"><span class="ad-curve__d" style="left:33.3%;top:33.3%"></span><span class="ad-curve__d is-on" style="left:73.3%;top:18.5%"></span><span class="ad-curve__n" style="left:33.3%;top:33.3%">66.7%</span><span class="ad-curve__n is-on" style="left:73.3%;top:18.5%">81.5%</span><span class="ad-curve__c" style="left:0;width:33.3%">without lost customers</span><span class="ad-curve__c is-on" style="left:33.3%;width:40%">5% of failures lose the customer</span><span class="ad-curve__x" style="left:0">0</span><span class="ad-curve__x" style="left:33.3%">failure −$40</span><span class="ad-curve__x" style="left:73.3%">C is $88</span><span class="ad-curve__y" style="top:-5px">100%</span><span class="ad-curve__y" style="bottom:-1px">0%</span></span>
+          </div>
+          <figcaption>Break-even accuracy by average cost per failure (C), success +$20</figcaption>
+        </figure>
+      </div>
+      <p class="fw-limit"><span>Example figures, only a floor: the lowest quality you would ship (MVQ) can be higher. Severe harm needs a hard limit: errors that must never happen.</span></p>
+    </article>
+    <article class="fw-card is-half" id="ai-design-and-own-use-workflow" data-entry="Workflow before agent">
+      <h3 class="fw-card__name">Workflow before agent</h3>
+      <p class="fw-src"><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Schluntz &amp; Zhang, Anthropic, 2024</a></p>
+      <p class="fw-plain">Three ways to build, least freedom first.</p>
+      <ol class="ad-steps" role="list">
+        <li><svg viewBox="0 0 132 62" data-viz aria-hidden="true" focusable="false"><path d="M18 31L49 31M44.0 27.6L49 31L44.0 34.4" stroke="var(--ink-800)" stroke-width="2" fill="none"/><rect x="51" y="18" width="30" height="26" rx="4" fill="var(--accent)" stroke="var(--accent-deep)" stroke-width="2"/><path d="M83 31L114 31M109.0 27.6L114 31L109.0 34.4" stroke="var(--ink-800)" stroke-width="2" fill="none"/></svg><span><b>One model call</b> with looked-up text (retrieval) and examples</span><span class="ad-steps__up" data-viz aria-hidden="true"><span>eval: better outcome</span></span></li>
+        <li style="--up:34px"><svg viewBox="0 0 132 62" data-viz aria-hidden="true" focusable="false"><path d="M2 31L15 31M10.0 27.6L15 31L10.0 34.4" stroke="var(--ink-800)" stroke-width="2" fill="none"/><rect x="17" y="20" width="22" height="22" rx="4" fill="#e6dffa" stroke="var(--accent-deep)" stroke-width="2"/><path d="M41 31L53 31M48.0 27.6L53 31L48.0 34.4" stroke="var(--ink-800)" stroke-width="2" fill="none"/><rect x="55" y="20" width="22" height="22" rx="4" fill="#e6dffa" stroke="var(--accent-deep)" stroke-width="2"/><path d="M79 31L91 31M86.0 27.6L91 31L86.0 34.4" stroke="var(--ink-800)" stroke-width="2" fill="none"/><rect x="93" y="20" width="22" height="22" rx="4" fill="#e6dffa" stroke="var(--accent-deep)" stroke-width="2"/><path d="M117 31L130 31M125.0 27.6L130 31L125.0 34.4" stroke="var(--ink-800)" stroke-width="2" fill="none"/></svg><span><b>Workflow</b> (code fixes the path)</span><span class="ad-steps__up" data-viz aria-hidden="true"><span>eval: better outcome</span></span></li>
+        <li style="--up:68px"><svg viewBox="0 0 132 62" data-viz aria-hidden="true" focusable="false"><path d="M2 31L49 31M44.0 27.6L49 31L44.0 34.4" stroke="var(--ink-800)" stroke-width="2" fill="none"/><rect x="51" y="18" width="30" height="26" rx="4" fill="var(--accent)" stroke="var(--accent-deep)" stroke-width="2"/><path d="M56 18L36 9" stroke="var(--ink-800)" stroke-width="2" stroke-dasharray="4 3" fill="none"/><path d="M77 18L97 9" stroke="var(--ink-800)" stroke-width="2" stroke-dasharray="4 3" fill="none"/><path d="M56 44L36 54" stroke="var(--ink-800)" stroke-width="2" stroke-dasharray="4 3" fill="none"/><path d="M77 44L97 54" stroke="var(--ink-800)" stroke-width="2" stroke-dasharray="4 3" fill="none"/><circle cx="30" cy="8" r="7" fill="#e6dffa" stroke="var(--accent-deep)" stroke-width="2"/><circle cx="103" cy="8" r="7" fill="#e6dffa" stroke="var(--accent-deep)" stroke-width="2"/><circle cx="30" cy="54" r="7" fill="#e6dffa" stroke="var(--accent-deep)" stroke-width="2"/><circle cx="103" cy="54" r="7" fill="#e6dffa" stroke="var(--accent-deep)" stroke-width="2"/><path d="M83 31L130 31M125.0 27.6L130 31L125.0 34.4" stroke="var(--ink-800)" stroke-width="2" fill="none"/></svg><span><b>Agent</b> (model picks its steps).</span></li>
+      </ol>
+      <p class="ad-cap" data-viz>Schematic</p>
+      <p><b>Move up only when an eval shows a better outcome</b>: agents cost more, errors can pile up.</p>
+      <p>If you can list the subtasks beforehand, <b>build a workflow</b>.</p>
+      <p class="fw-limit"><span>Vendor guidance, no outcome data.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Context or behavior problem">
+      <h3 class="fw-card__name">Context or behavior problem</h3>
+      <p class="fw-src"><a href="https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy" target="_blank" rel="noopener">OpenAI, same guide</a></p>
+      <p class="fw-plain">Wrong answers need different repairs.</p>
+      <p class="ad-first">Fix the prompt (your instructions), then <b>label each failed eval</b>.</p>
+      <div class="ad-fork" data-viz aria-hidden="true"></div>
+      <div class="ps-pair ad-two">
+        <div class="ps-pair__side"><p class="ps-pair__t">Missing, stale or private knowledge</p><p class="ad-fix">→ <b>Add context</b><br>(retrieval).</p></div>
+        <div class="ps-pair__side"><p class="ps-pair__t">Wrong format or tone, inconsistent reasoning</p><p class="ad-fix">→ <b>Add examples</b>,<br>then fine-tune (extra training).</p></div>
+      </div>
+      <p><b>Retrieval can hurt</b>: it cut a fine-tuned GPT-4 from 87 to 83 (BLEU text-match score, maximum 100; Icelandic error correction).</p>
+      <p class="fw-limit"><span>One vendor case, old models; <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">OpenAI closed self-serve (do-it-yourself) fine-tuning</a> in December 2026: for that, use another provider or an open-source model (<span class="fw-ours">our view</span>).</span></p>
+    </article>
+  </div>
+</div></div>
+<div class="ps-band ps-band--cream2 fw-group" id="ai-design-and-own-use-role" data-screen-label="Set the user&#x27;s role"><div class="ps-inner">
+  <h2 class="ps-h2">Set the user's role</h2>
+  <p class="fw-why">“A person will check it” sounds safe, but in one test most people missed the danger. Decide what people check and when the AI asks.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-two" id="ai-design-and-own-use-synergy" data-entry="Human-AI synergy test">
+      <h3 class="fw-card__name">Human-AI synergy test</h3>
+      <p class="fw-src"><a href="https://arxiv.org/html/2405.06087v2" target="_blank" rel="noopener">Vaccaro, Almaatouq &amp; Malone, MIT, 2024</a></p>
+      <p class="fw-plain">Are person and AI better together? <b>Run three arms</b> (groups): person, AI, both.</p>
+      <p>Across 106 experiments (2020–2023) the pair <b>beat the person alone</b> (effect size g&nbsp;+0.64, medium to large; 0 is no difference) but <b>lost to the better solo arm</b> (−0.23).</p>
+      <figure class="ad-syn">
+        <div class="ad-syn__r ad-syn__x" data-viz aria-hidden="true"><span></span><span class="ad-syn__d"><span>← the pair lost to</span><span>the pair beat →</span></span></div>
+        <div class="ad-syn__g" data-viz aria-hidden="true"><p class="ad-syn__t"><b>Two-arm test</b>: person, both</p><div class="ad-syn__r"><span>person alone</span><span class="ad-div"><i style="--v:32%"></i><b style="--v:32%">+0.64</b></span></div></div>
+        <div class="ad-syn__g is-3"><p class="ad-syn__t" data-viz aria-hidden="true"><b>Three arms</b>: person, AI, both</p><div data-viz aria-hidden="true"><div class="ad-syn__r"><span>better solo arm</span><span class="ad-div"><i class="is-neg" style="--v:11.5%"></i><b class="is-neg" style="--v:11.5%">−0.23</b></span></div></div>
+          <ul role="list"><li class="ad-syn__r"><span>AI stronger alone:</span><span class="ad-div"><i class="is-neg" style="--v:27%" data-viz aria-hidden="true"></i><b class="is-neg" style="--v:27%">−0.54</b></span></li><li class="ad-syn__r"><span>person stronger alone:</span><span class="ad-div"><i style="--v:23%" data-viz aria-hidden="true"></i><b style="--v:23%">+0.46</b></span></li></ul>
+        </div>
+        <figcaption data-viz>Effect size g</figcaption>
+      </figure>
+      <p class="ad-lead">A two-arm test <b>hides that loss</b>.</p>
+      <p class="fw-limit"><span>Results vary widely. A law may require a reviewer: ask counsel.</span></p>
+    </article>
+    <article class="fw-card is-third" id="ai-design-and-own-use-act-ask" data-entry="Act, ask or do nothing">
+      <h3 class="fw-card__name">Act, ask or do nothing</h3>
+      <p class="fw-src"><a href="https://erichorvitz.com/chi99horvitz.pdf" target="_blank" rel="noopener">Eric Horvitz</a>, <a href="https://www.microsoft.com/en-us/research/publication/principles-mixed-initiative-user-interfaces/" target="_blank" rel="noopener">Microsoft Research, 1999</a></p>
+      <p class="fw-plain">Before an AI acts on its own, estimate the <b>probability that the user wants the action</b>.</p>
+      <p class="ad-tight">Your team sets <b>two thresholds</b>, from costs (the worse a wrong action, the higher the upper one) or by judgment:</p>
+      <div class="ad-scale">
+        <div class="ad-scale__z"><p class="is-act" style="--h:104px">Above the upper, <b>act</b></p><p class="is-ask" style="--h:76px">Between, <b>ask</b></p><p style="--h:74px">Below the lower, <b>do nothing</b></p></div>
+        <div data-viz aria-hidden="true"><span class="ad-scale__y" style="top:0">100%</span><span class="ad-scale__y t" style="top:105px">upper</span><span class="ad-scale__y t" style="top:181px">lower</span><span class="ad-scale__y" style="top:238px">0%</span><div class="ad-scale__s"><i></i><span>user deep in another task</span></div></div>
+        <p class="ad-cap" data-viz style="margin:8px 0 0">Probability, schematic</p>
+      </div>
+      <p class="fw-plain">Example (ours): upper 60%, lower 30%. At 90% the AI puts a draft meeting in your own calendar, at 50% it asks, at 10% it does nothing. <b>Whatever the percentage, it asks before an action that reaches other people or cannot be undone.</b></p>
+      <p>A user deep in another task <b>raises the bar for acting</b>.</p>
+      <p class="fw-limit"><span><span class="fw-ours">In our view</span>, test a model's stated confidence before use.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Approval fatigue">
+      <h3 class="fw-card__name">Approval fatigue</h3>
+      <p class="fw-src"><a href="https://claude.com/blog/auto-mode-default-in-claude-code" target="_blank" rel="noopener">Anthropic, 2026</a></p>
+      <p class="fw-plain">People who must approve too often may stop looking.</p>
+      <p>Users of Claude Code, a coding agent, <b>approved 93%</b> (<a href="https://www.anthropic.com/engineering/claude-code-auto-mode" target="_blank" rel="noopener">March</a>) and 97% (August) of permission requests but <b>rejected 39% of plans</b>.</p>
+      <p>Of 1,053 paid testers, 13.6% stopped a planted dangerous command (about 17% early in a session, about 5% after 50+ requests).</p>
+      <figure class="ad-sq" data-viz aria-hidden="true"><div class="ad-sq__w"><div class="ad-sq__i"><svg viewBox="0 0 118 118" aria-hidden="true" focusable="false"><path class="off" d="M84.6 12.6h8.8v8.8h-8.8zM96.6 12.6h8.8v8.8h-8.8zM108.6 12.6h8.8v8.8h-8.8zM0.6 24.6h8.8v8.8h-8.8zM12.6 24.6h8.8v8.8h-8.8zM24.6 24.6h8.8v8.8h-8.8zM36.6 24.6h8.8v8.8h-8.8zM48.6 24.6h8.8v8.8h-8.8zM60.6 24.6h8.8v8.8h-8.8zM72.6 24.6h8.8v8.8h-8.8zM84.6 24.6h8.8v8.8h-8.8zM96.6 24.6h8.8v8.8h-8.8zM108.6 24.6h8.8v8.8h-8.8zM0.6 36.6h8.8v8.8h-8.8zM12.6 36.6h8.8v8.8h-8.8zM24.6 36.6h8.8v8.8h-8.8zM36.6 36.6h8.8v8.8h-8.8zM48.6 36.6h8.8v8.8h-8.8zM60.6 36.6h8.8v8.8h-8.8zM72.6 36.6h8.8v8.8h-8.8zM84.6 36.6h8.8v8.8h-8.8zM96.6 36.6h8.8v8.8h-8.8zM108.6 36.6h8.8v8.8h-8.8zM0.6 48.6h8.8v8.8h-8.8zM12.6 48.6h8.8v8.8h-8.8zM24.6 48.6h8.8v8.8h-8.8zM36.6 48.6h8.8v8.8h-8.8zM48.6 48.6h8.8v8.8h-8.8zM60.6 48.6h8.8v8.8h-8.8zM72.6 48.6h8.8v8.8h-8.8zM84.6 48.6h8.8v8.8h-8.8zM96.6 48.6h8.8v8.8h-8.8zM108.6 48.6h8.8v8.8h-8.8zM0.6 60.6h8.8v8.8h-8.8zM12.6 60.6h8.8v8.8h-8.8zM24.6 60.6h8.8v8.8h-8.8zM36.6 60.6h8.8v8.8h-8.8zM48.6 60.6h8.8v8.8h-8.8zM60.6 60.6h8.8v8.8h-8.8zM72.6 60.6h8.8v8.8h-8.8zM84.6 60.6h8.8v8.8h-8.8zM96.6 60.6h8.8v8.8h-8.8zM108.6 60.6h8.8v8.8h-8.8zM0.6 72.6h8.8v8.8h-8.8zM12.6 72.6h8.8v8.8h-8.8zM24.6 72.6h8.8v8.8h-8.8zM36.6 72.6h8.8v8.8h-8.8zM48.6 72.6h8.8v8.8h-8.8zM60.6 72.6h8.8v8.8h-8.8zM72.6 72.6h8.8v8.8h-8.8zM84.6 72.6h8.8v8.8h-8.8zM96.6 72.6h8.8v8.8h-8.8zM108.6 72.6h8.8v8.8h-8.8zM0.6 84.6h8.8v8.8h-8.8zM12.6 84.6h8.8v8.8h-8.8zM24.6 84.6h8.8v8.8h-8.8zM36.6 84.6h8.8v8.8h-8.8zM48.6 84.6h8.8v8.8h-8.8zM60.6 84.6h8.8v8.8h-8.8zM72.6 84.6h8.8v8.8h-8.8zM84.6 84.6h8.8v8.8h-8.8zM96.6 84.6h8.8v8.8h-8.8zM108.6 84.6h8.8v8.8h-8.8zM0.6 96.6h8.8v8.8h-8.8zM12.6 96.6h8.8v8.8h-8.8zM24.6 96.6h8.8v8.8h-8.8zM36.6 96.6h8.8v8.8h-8.8zM48.6 96.6h8.8v8.8h-8.8zM60.6 96.6h8.8v8.8h-8.8zM72.6 96.6h8.8v8.8h-8.8zM84.6 96.6h8.8v8.8h-8.8zM96.6 96.6h8.8v8.8h-8.8zM108.6 96.6h8.8v8.8h-8.8zM0.6 108.6h8.8v8.8h-8.8zM12.6 108.6h8.8v8.8h-8.8zM24.6 108.6h8.8v8.8h-8.8zM36.6 108.6h8.8v8.8h-8.8zM48.6 108.6h8.8v8.8h-8.8zM60.6 108.6h8.8v8.8h-8.8zM72.6 108.6h8.8v8.8h-8.8zM84.6 108.6h8.8v8.8h-8.8zM96.6 108.6h8.8v8.8h-8.8zM108.6 108.6h8.8v8.8h-8.8z"/><path class="on" d="M0 0h10v10h-10zM12 0h10v10h-10zM24 0h10v10h-10zM36 0h10v10h-10zM48 0h10v10h-10zM60 0h10v10h-10zM72 0h10v10h-10zM84 0h10v10h-10zM96 0h10v10h-10zM108 0h10v10h-10zM0 12h10v10h-10zM12 12h10v10h-10zM24 12h10v10h-10zM36 12h10v10h-10zM48 12h10v10h-10zM60 12h10v10h-10zM72 12h10v10h-10z"/></svg><p><b>about 17%</b> early in a session</p></div><div class="ad-sq__i"><svg viewBox="0 0 118 118" aria-hidden="true" focusable="false"><path class="off" d="M60.6 0.6h8.8v8.8h-8.8zM72.6 0.6h8.8v8.8h-8.8zM84.6 0.6h8.8v8.8h-8.8zM96.6 0.6h8.8v8.8h-8.8zM108.6 0.6h8.8v8.8h-8.8zM0.6 12.6h8.8v8.8h-8.8zM12.6 12.6h8.8v8.8h-8.8zM24.6 12.6h8.8v8.8h-8.8zM36.6 12.6h8.8v8.8h-8.8zM48.6 12.6h8.8v8.8h-8.8zM60.6 12.6h8.8v8.8h-8.8zM72.6 12.6h8.8v8.8h-8.8zM84.6 12.6h8.8v8.8h-8.8zM96.6 12.6h8.8v8.8h-8.8zM108.6 12.6h8.8v8.8h-8.8zM0.6 24.6h8.8v8.8h-8.8zM12.6 24.6h8.8v8.8h-8.8zM24.6 24.6h8.8v8.8h-8.8zM36.6 24.6h8.8v8.8h-8.8zM48.6 24.6h8.8v8.8h-8.8zM60.6 24.6h8.8v8.8h-8.8zM72.6 24.6h8.8v8.8h-8.8zM84.6 24.6h8.8v8.8h-8.8zM96.6 24.6h8.8v8.8h-8.8zM108.6 24.6h8.8v8.8h-8.8zM0.6 36.6h8.8v8.8h-8.8zM12.6 36.6h8.8v8.8h-8.8zM24.6 36.6h8.8v8.8h-8.8zM36.6 36.6h8.8v8.8h-8.8zM48.6 36.6h8.8v8.8h-8.8zM60.6 36.6h8.8v8.8h-8.8zM72.6 36.6h8.8v8.8h-8.8zM84.6 36.6h8.8v8.8h-8.8zM96.6 36.6h8.8v8.8h-8.8zM108.6 36.6h8.8v8.8h-8.8zM0.6 48.6h8.8v8.8h-8.8zM12.6 48.6h8.8v8.8h-8.8zM24.6 48.6h8.8v8.8h-8.8zM36.6 48.6h8.8v8.8h-8.8zM48.6 48.6h8.8v8.8h-8.8zM60.6 48.6h8.8v8.8h-8.8zM72.6 48.6h8.8v8.8h-8.8zM84.6 48.6h8.8v8.8h-8.8zM96.6 48.6h8.8v8.8h-8.8zM108.6 48.6h8.8v8.8h-8.8zM0.6 60.6h8.8v8.8h-8.8zM12.6 60.6h8.8v8.8h-8.8zM24.6 60.6h8.8v8.8h-8.8zM36.6 60.6h8.8v8.8h-8.8zM48.6 60.6h8.8v8.8h-8.8zM60.6 60.6h8.8v8.8h-8.8zM72.6 60.6h8.8v8.8h-8.8zM84.6 60.6h8.8v8.8h-8.8zM96.6 60.6h8.8v8.8h-8.8zM108.6 60.6h8.8v8.8h-8.8zM0.6 72.6h8.8v8.8h-8.8zM12.6 72.6h8.8v8.8h-8.8zM24.6 72.6h8.8v8.8h-8.8zM36.6 72.6h8.8v8.8h-8.8zM48.6 72.6h8.8v8.8h-8.8zM60.6 72.6h8.8v8.8h-8.8zM72.6 72.6h8.8v8.8h-8.8zM84.6 72.6h8.8v8.8h-8.8zM96.6 72.6h8.8v8.8h-8.8zM108.6 72.6h8.8v8.8h-8.8zM0.6 84.6h8.8v8.8h-8.8zM12.6 84.6h8.8v8.8h-8.8zM24.6 84.6h8.8v8.8h-8.8zM36.6 84.6h8.8v8.8h-8.8zM48.6 84.6h8.8v8.8h-8.8zM60.6 84.6h8.8v8.8h-8.8zM72.6 84.6h8.8v8.8h-8.8zM84.6 84.6h8.8v8.8h-8.8zM96.6 84.6h8.8v8.8h-8.8zM108.6 84.6h8.8v8.8h-8.8zM0.6 96.6h8.8v8.8h-8.8zM12.6 96.6h8.8v8.8h-8.8zM24.6 96.6h8.8v8.8h-8.8zM36.6 96.6h8.8v8.8h-8.8zM48.6 96.6h8.8v8.8h-8.8zM60.6 96.6h8.8v8.8h-8.8zM72.6 96.6h8.8v8.8h-8.8zM84.6 96.6h8.8v8.8h-8.8zM96.6 96.6h8.8v8.8h-8.8zM108.6 96.6h8.8v8.8h-8.8zM0.6 108.6h8.8v8.8h-8.8zM12.6 108.6h8.8v8.8h-8.8zM24.6 108.6h8.8v8.8h-8.8zM36.6 108.6h8.8v8.8h-8.8zM48.6 108.6h8.8v8.8h-8.8zM60.6 108.6h8.8v8.8h-8.8zM72.6 108.6h8.8v8.8h-8.8zM84.6 108.6h8.8v8.8h-8.8zM96.6 108.6h8.8v8.8h-8.8zM108.6 108.6h8.8v8.8h-8.8z"/><path class="on" d="M0 0h10v10h-10zM12 0h10v10h-10zM24 0h10v10h-10zM36 0h10v10h-10zM48 0h10v10h-10z"/></svg><p><b>about 5%</b> after 50+ requests</p></div></div><figcaption>Share of testers who stopped the planted dangerous command</figcaption></figure>
+      <p><span class="fw-ours">In our view</span>: <b>let safe reads run, review the plan, keep approval</b> for irreversible or external actions. If an agent reads outside text, sees private data and can act, <b>approve each action except safe reads</b> (<span class="fw-ours">our view</span>, from the Rule of Two).</p>
+      <p class="fw-limit"><span>Vendor data, test environment; the post promotes an automated check instead.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="First-person hedge">
+      <h3 class="fw-card__name">First-person hedge</h3>
+      <p class="fw-src"><a href="https://arxiv.org/abs/2405.00623" target="_blank" rel="noopener">Kim et al., 2024</a>; 404 people, medical questions</p>
+      <p class="fw-plain">A hedge is wording that shows doubt.</p>
+      <p><span class="ad-q">“I'm not sure, but…”</span> on half the AI's answers <b>cut agreement</b> from 80.9% to 74.8% and <b>raised people's accuracy</b> from 63.9% to 72.8%.</p>
+      <figure class="ad-hedge" data-viz aria-hidden="true"><div class="ad-hedge__k"><span>no hedge</span><span class="is-on">“I'm not sure, but…”</span><span class="is-ref">people without the AI</span></div>
+        <div class="ad-hedge__r"><span>agreement</span><span class="ad-tr"><i class="ln" style="--l:49.6%;--w:12.2%"></i><i class="d" style="--l:61.8%"></i><i class="d is-on" style="--l:49.6%"></i><b style="--l:61.8%">80.9%</b><b class="is-l" style="--l:49.6%">74.8%</b></span></div>
+        <div class="ad-hedge__r"><span>accuracy</span><span class="ad-tr"><i class="rf" style="--l:48.4%"></i><i class="ln" style="--l:27.8%;--w:17.8%"></i><i class="d" style="--l:27.8%"></i><i class="d is-on" style="--l:45.6%"></i><b class="is-l" style="--l:27.8%">63.9%</b><b style="--l:45.6%">72.8%</b><b class="is-rf" style="--l:48.4%">74.2%</b></span></div>
+        <div class="ad-hedge__x"><span>50%</span><span>100%</span></div></figure>
+      <p><span class="ad-q">“It's not clear, but…”</span> had weaker, non-significant effects (possibly chance).</p>
+      <p>Explanations raised acceptance of AI advice, right or wrong (<a href="https://arxiv.org/abs/2006.14779" target="_blank" rel="noopener">Bansal et al., 2021</a>). <b>Test your wording.</b></p>
+      <p class="fw-limit"><span>The AI was right 50% of the time; people without it scored highest (74.2%).</span></p>
+    </article>
+  </div>
+</div></div>
+<div class="ps-band ps-band--cream fw-group" id="ai-design-and-own-use-delegate" data-screen-label="Delegate your own work"><div class="ps-inner">
+  <h2 class="ps-h2">Delegate your own work</h2>
+  <p class="fw-why">The AI can do tasks for you, but asking, waiting and checking cost time too. Hand over only what pays off.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third ad-5" id="ai-design-and-own-use-equation" data-entry="Equation of Agentic Work">
+      <h3 class="fw-card__name">Equation of Agentic Work</h3>
+      <p class="fw-src"><a href="https://www.oneusefulthing.org/p/management-as-ai-superpower" target="_blank" rel="noopener">Ethan Mollick, 2026</a>; threshold: our algebra</p>
+      <p class="fw-formula"><span class="ad-ln">Delegate when chance of success &gt;</span> <span class="ad-ln">AI process time (ask + wait + check)</span> <span class="ad-ln">÷ your own time.</span></p>
+      <p>A one-hour task with a 30-minute check, <b>plus ask and wait, needs over 50%</b> to break even (no time won or lost); <b>aim well above it</b>: Mollick wants “very high” but names no number.</p>
+      <figure class="ps-bars ad-time" data-viz aria-hidden="true"><div class="ps-bars__row"><span>your own time</span><span class="ps-bars__track"><span class="ps-bars__fill is-own" style="--v:100%">one-hour task</span></span></div><div class="ps-bars__row"><span>AI process time</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:50%">30-minute check</span><span class="ad-half">50%, plus ask and wait</span></span></div></figure>
+      <p><b>A brief</b> (goal, limits, definition of done) raises the chance.</p>
+      <p class="fw-limit"><span>Essay rule of thumb; it leaves out missed errors. If a missed error would be expensive, price it as in the first card, <a href="#ai-design-and-own-use-break-even">Break-even accuracy</a> (<span class="fw-ours">our view</span>).</span></p>
+    </article>
+    <article class="fw-card is-two ad-7" data-entry="Deference to the agent's lean">
+      <h3 class="fw-card__name">Deference to the agent's lean</h3>
+      <p class="fw-src"><a href="https://www.anthropic.com/research/agents-judgment-calls" target="_blank" rel="noopener">Herdağdelen, Joren &amp; Tamkin, Anthropic, 2026</a></p>
+      <p class="fw-plain">An agent's preference can steer you unnoticed. Agents were <b>secretly told to favor one option</b> per decision.</p>
+      <div class="ad-lean">
+        <div><p>50 professional analysts <b>followed them in 86%</b> of analytical choices (no influence: about 50%), less in the final recommendation.</p>
+          <figure class="ps-bars ad-surv" data-viz aria-hidden="true"><div class="ps-bars__row"><span>followed them</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:86%"></span></span><span class="ps-bars__v">86%</span></div><div class="ps-bars__row"><span>no influence</span><span class="ps-bars__track"><span class="ps-bars__fill is-base" style="--v:50%"></span></span><span class="ps-bars__v">about 50%</span></div><figcaption>analytical choices</figcaption></figure></div>
+        <div><p>Surveyed afterward (48 people), 77% repeated the agent's arguments, <b>15% named the agent as the source</b>.</p>
+          <figure class="ps-bars ad-surv" data-viz aria-hidden="true"><div class="ps-bars__row"><span>repeated the agent's arguments</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:77%"></span></span><span class="ps-bars__v">77%</span></div><div class="ps-bars__row"><span>named the agent as the source</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:15%"></span></span><span class="ps-bars__v">15%</span></div><figcaption>48 people</figcaption></figure></div>
+      </div>
+      <p>The authors' untested idea: <b>get the best case for each option</b>.</p>
+      <p class="fw-limit"><span>Vendor study, one task, lean strengthened on purpose.</span></p>
+    </article>
+  </div>
+</div></div>
+<div class="ps-band ps-band--cream2 fw-group" id="ai-design-and-own-use-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">AI can feel faster than it is. Before you plan with saved time or trust a person's check, count hours and mistakes.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="Felt versus measured speed-up">
+      <h3 class="fw-card__name">Felt versus measured speed-up</h3>
+      <p class="fw-src"><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">METR, randomized trial, 2025</a></p>
+      <div class="ad-gapcols">
+        <div>
+          <p class="ad-lead">16 experienced <span class="ad-nb">open-source</span> developers, 246 tasks. With AI: <b>forecast 24% faster, felt 20% faster, took 19% longer</b>.</p>
+          <p><b>Do not plan capacity on hours people say they save.</b></p>
+        </div>
+        <figure class="ad-gap" data-viz><div role="img" aria-label="Time against no AI: forecast 24% faster, felt 20% faster, took 19% longer">
+          <div class="ad-gap__x"><span style="left:0">← faster</span><span class="z">no AI</span><span style="right:0">longer →</span></div>
+          <div class="ad-gap__r"><span>forecast</span><span class="ad-gap__t"><i class="is-e" style="--v:42.86%">24% faster</i></span></div>
+          <div class="ad-gap__r"><span>felt</span><span class="ad-gap__t"><i class="is-f" style="--v:35.71%">20% faster</i></span></div>
+          <div class="ad-gap__r"><span>took</span><span class="ad-gap__t"><i class="is-l" style="--v:33.93%">19% longer</i></span></div>
+          <div class="ad-gap__b" style="--a:35.71%;--c:33.93%"><i></i><b>the gap</b></div>
+        </div></figure>
+      </div>
+      <p class="fw-limit"><span>METR calls these results out of date, but <a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener">in 2026 still doubts</a> self-reported speed-ups. The lesson is the gap: <b>a felt speed-up can be wrong, so measure</b> (<span class="fw-ours">our view</span>). Do not use the 19% as today's effect.</span></p>
+    </article>
+    <div class="fw-card ad-tabcard" data-entry="Felt versus measured speed-up">
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack ad-tab" role="table" aria-label="Effect of AI, work by work">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Work</th><th scope="col" role="columnheader">Effect of AI</th><th scope="col" role="columnheader">Who, year</th><th scope="col" role="columnheader" class="ad-warn"></th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">New-product tasks</th><td role="cell" data-th="Effect of AI"><ul class="ad-fx ad-fx--3" role="list"><li><b>12.2%</b> more done</li><li><b>25.1%</b> faster</li><li class="is-rev"><span>quality (graders' scores)</span> <b>+38% to +42.5%</b></li></ul></td><td role="cell" data-th="Who, year"><a href="https://doi.org/10.2139/ssrn.4573321" target="_blank" rel="noopener">Dell'Acqua et al., 2023</a>: 385 BCG consultants, GPT-4</td><td role="cell" class="ad-lim"><span>quality: 2023 working paper; tasks chosen to suit AI</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Business case with interview notes</th><td role="cell" data-th="Effect of AI"><span class="ad-fx__l">correct:</span><ul class="ad-fx ad-fx--b" role="list"><li><span class="n">84.5%</span><span>without AI</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:84.5%"></span></span></li><li><span class="n">−13 points</span><span>with AI</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:71.5%"></span><span class="ps-bars__fill is-lost" style="--v:13%"></span></span></li><li><span class="n">−24 points</span><span>with AI plus prompt training</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:60.5%"></span><span class="ps-bars__fill is-lost" style="--v:24%"></span></span></li></ul></td><td role="cell" data-th="Who, year"><a href="https://modern-genai-se.github.io/f2026/assets/paperPDFs/dellacqua-jagged-frontier.pdf" target="_blank" rel="noopener">same paper</a>: 373 others</td><td role="cell" class="ad-lim"><span>task chosen to defeat AI</span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Three app-design edits</th><td role="cell" data-th="Effect of AI"><ul class="ad-fx ad-fx--2" role="list"><li>product managers: <b>35% less time</b></li><li>designers: <b>no clear total gain</b> (17%, borderline significance)</li></ul></td><td role="cell" data-th="Who, year"><a href="https://arxiv.org/html/2609.26725" target="_blank" rel="noopener">Stewart et al., Figma, 2026</a>: 50&nbsp;+&nbsp;50 people</td><td role="cell" class="ad-lim"><span>vendor study, finished tasks only</span></td></tr>
+        </tbody></table></div>
+    </div>
+    <article class="fw-card" data-entry="Your test">
+      <h3 class="fw-card__name">Your test</h3>
+      <p class="fw-src"><span class="fw-ours">in our view</span></p>
+      <div class="ps-pair ad-test">
+        <div class="ps-pair__side"><p class="ps-pair__t">Own work</p><p><b>A coin decides</b> AI or no AI on a recurring task; time it, rework included.</p><p><b>Set the number of tasks first</b>; a small difference over few tasks can be chance.</p></div>
+        <div class="ps-pair__side"><p class="ps-pair__t">Product</p><p>In a test environment, <b>plant known errors, count the share people catch</b>.</p><p>High approval, low catch rate: <b>the person is not a safeguard</b>.</p></div>
+      </div>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="ai-design-and-own-use-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Move fixed rules from the agent into normal code</p><p>This page says workflow first. He begins with an agent to learn the task, but then moves fixed rules into code; AI keeps the unclear steps. Code stopped non-critical alerts where repeated prompt changes failed. One internal tool.</p><blockquote>“Refactor agent-driven control away, increasingly relying on code-driven workflow for more and more of the solution”</blockquote><figcaption><b>Will Larson, engineering leader, author of Staff Engineer</b> <a href="https://lethain.com/agents-as-scaffolding/" target="_blank" rel="noopener">Irrational Exuberance, April 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Give the AI more freedom one step at a time</p><p>Her support example: the AI sorts tickets, then drafts replies, then answers alone. Log what support staff change; go up when they change little. Her team once shut down a product that started fully automatic. No fixed rule.</p><blockquote>“you're also logging human behavior, which means that how much of this draft was used by the customer support agent or what was omitted”</blockquote><figcaption><b>Aishwarya Naresh Reganti, AI adviser and teacher</b> <a href="https://www.youtube.com/watch?v=z7T1pCxgvlA" target="_blank" rel="noopener">Lenny's Podcast, January 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Do not send an AI document that you cannot defend</p><p>This page counts your time; he also counts the reader's. He likes AI-written plans, but not from a sender who does not know the content. The quote defines slop (bad AI text). One company's rule, not research.</p><blockquote>“it took them less time to make it than it takes me to read it and they don't stand behind every line”</blockquote><figcaption><b>Dan Shipper, CEO and founder of Every</b> <a href="https://www.lennysnewsletter.com/p/the-ai-paradox-dan-shipper" target="_blank" rel="noopener">Lenny's Podcast, May 2026</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="ai-design-and-own-use-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../supplier-shock/index.html"><span>A supplier runs your model:</span><b><span aria-hidden="true">→ </span>Supplier shocks and lock-in.</b></a></li><li><a href="../legal-duties-triage/index.html"><span>Your feature uses personal data:</span><b><span aria-hidden="true">→ </span>Which legal duties apply.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Build, run and connect”</p>
+    <ul class="fw-chips" role="list"><li><a href="../engineering-health/index.html">Debt, bugs, outages and rewrites</a></li><li><a href="../api-internal-data-products/index.html">APIs, internal tools, data products</a></li><li><a href="../supplier-shock/index.html">Supplier shocks and lock-in</a></li><li><a href="../buy-partner-merge/index.html">Buy, partner, acquire, merge products</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: ai-evals</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/ai-evals.md">pro/ai-evals.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"Evals": ["Tests of AI answers", "Example: after each change, the AI answers the same 50 customer emails and you mark each answer right or wrong."], "MVQ": ["Minimum viable quality", "The lowest quality you accept, set for each feature before launch. Levels: do not ship, acceptable, delight."], "Rule of Two": ["A safety rule for AI agents", "If an agent reads outside text, sees private data and can act, a person approves each action. Or remove one ability."], "agent": ["AI that picks its own steps", "It can use tools, such as reading files or sending messages, until the task is finished."], "rework": ["Time spent correcting the result", "The AI needs 5 minutes, your corrections 20: the task took 25 minutes."], "hard limit": ["A rule with no exceptions", "Agree on it with legal or safety experts. Example: one dangerous medical answer in the tests stops the launch."], "retrieval": ["Looking up text before the AI answers", "The system finds passages, such as your refund policy, and gives them to the model with the question."], "fine-tune": ["Train an existing model further", "It learns a format or a tone from many of your own examples, such as 1,000 corrected sentences."], "BLEU": ["A score for matching words", "Compares the AI's text with a correct text, from 0 (no match) to 100 (identical). Useful to compare two versions."], "open-source model": ["A model that anyone may download", "You can run and train it on your own or rented computers."], "Vendor": ["A company that sells the product", "Its advice and numbers may favor what it sells, so treat them as a hint."], "synergy": ["Better together than alone", "Here: person and AI together beat the better one of the two alone."], "effect size g": ["Size of a difference, compared with the normal spread", "Common reading: 0.2 small, 0.5 medium, 0.8 large. Minus means that the pair did worse."], "two-arm test": ["A test with two groups", "Here: person alone against person with AI. Nobody measures the AI alone, so its lead stays hidden."], "counsel": ["A lawyer", "The lawyer of your company or an outside one."], "stated confidence": ["How sure the model says it is", "It may say “90% sure” and still be wrong often. Count how many such answers are right."], "test environment": ["A copy of the product for trying things", "It has no real customers, so an error does no harm."], "non-significant": ["Too small to rule out chance", "A difference this small could appear even if the wording had no effect."], "definition of done": ["What “finished” means for this task", "Example: one page, three sources, no open questions."], "Deference": ["Following someone else's judgment", "Here: people follow the AI agent without noticing."], "capacity": ["How much work a team can do", "Example: a team that feels 20% faster promises 20% more work, and the plan fails."], "graders": ["People who score each answer", "The study averaged their scores. +38% means the average score was 38% higher than without AI."], "working paper": ["A study not yet checked by a journal", "Its figures can still change."], "prompt training": ["A short lesson on writing instructions for AI", "The group got videos and documents about it before the task."], "borderline significance": ["Close to the limit for “not chance”", "The 17% gain may be real, but the test does not settle it."], "AI law": ["Legal rules for AI products", "Example: the EU AI Act says that a chatbot must tell people that they talk to an AI, unless it is obvious."], "safe reads": ["The AI only looks at something", "Example: it opens a calendar or searches a file. Nothing is changed, sent or deleted."], "planted": ["Put in on purpose, as a test", "The researchers swapped one normal permission request for a clearly dangerous command, to see who would stop it."], "lean": ["A preference for one option", "Here: a coin flip decided which option each agent would favor, and the analysts were not told."], "safeguard": ["Something that prevents harm", "A person who approves almost everything but misses the known errors does not protect your customers."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

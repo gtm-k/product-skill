@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behavioral economics for products — product-skill</title>
+<meta name="description" content="Behavioral economics studies how people really choose. How you present a choice changes what people do, usually a little. This page helps you find what stops people, change it, and predict the gain.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Behavioral economics for products — product-skill">
+<meta property="og:description" content="Behavioral economics studies how people really choose. How you present a choice changes what people do, usually a little. This page helps you find what stops people, change it, and predict the gain.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#behavioral-economics .be-nw { white-space: nowrap; }
+#behavioral-economics .be-meas { display: inline-block; font-size: 12.5px; line-height: 1.3; font-weight: 600; color: var(--fix); border: 1px solid var(--fix); border-radius: 3px; padding: 1px 7px 2px; margin-right: 3px; }
+#behavioral-economics .be-cap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#behavioral-economics .be-k { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-600); }
+#behavioral-economics .be-k::before { content: ""; width: 13px; height: 13px; border-radius: 3px; background: var(--ink-600); }
+#behavioral-economics .be-k.is-wait::before { background: repeating-linear-gradient(135deg, var(--ink-600) 0 2px, #cfc9bb 2px 5px); }
+#behavioral-economics .be-com { list-style: none; margin: 6px 0 18px; padding: 0; display: grid; gap: 22px; }
+#behavioral-economics .be-com li { display: grid; grid-template-rows: 1fr 24px auto; }
+#behavioral-economics .be-com__q { background: var(--paper); border: 1px solid var(--hair); border-top: 3px solid var(--ink-600); border-radius: 0 0 4px 4px; padding: 13px 16px 15px; font-size: 15px; line-height: 1.5; }
+#behavioral-economics .be-com__q b { display: block; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.2; margin-bottom: 5px; }
+#behavioral-economics .be-com__a { position: relative; }
+#behavioral-economics .be-com__a::before { content: ""; position: absolute; left: 50%; top: 0; height: 16px; margin-left: -1px; border-left: 2px solid var(--accent); }
+#behavioral-economics .be-com__a::after { content: ""; position: absolute; left: 50%; bottom: 0; margin-left: -6px; border: 6px solid transparent; border-top: 8px solid var(--accent); border-bottom: 0; }
+#behavioral-economics .be-com__f { background: var(--accent-deep); color: #fff; border-radius: 4px; padding: 10px 14px; text-align: center; font-size: 15px; font-weight: 600; line-height: 1.35; }
+#behavioral-economics .be-path { --l: 116px; position: relative; display: grid; gap: 14px; padding: 30px 0 10px; }
+#behavioral-economics .be-path__r { display: grid; grid-template-columns: var(--l) 1fr; align-items: center; font-size: 13px; line-height: 1.35; color: var(--ink-600); }
+#behavioral-economics .be-path__r > span:first-child { padding-right: 14px; }
+#behavioral-economics .be-path__t { display: grid; grid-template-columns: 12fr 20fr 12fr 34fr 11fr 11fr; }
+#behavioral-economics .be-path__t > * { margin: 0 2px; }
+#behavioral-economics .be-fin { height: 58px; align-items: end; border-bottom: 1.5px solid var(--ink-400); }
+#behavioral-economics .be-fin i { height: var(--h); background: var(--accent); border-radius: 3px 3px 0 0; }
+#behavioral-economics .be-tim i { height: 18px; background: var(--ink-600); border-radius: 3px; }
+#behavioral-economics .be-tim i.is-wait { background: repeating-linear-gradient(135deg, var(--ink-600) 0 2px, #cfc9bb 2px 6px); }
+#behavioral-economics .be-pips { display: flex; flex-direction: column-reverse; align-items: center; gap: 3px; }
+#behavioral-economics .be-pips i { width: 24px; max-width: 90%; height: 6px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--ink-400); }
+#behavioral-economics .be-pips i.is-on { background: var(--ink-800); box-shadow: none; }
+#behavioral-economics .be-worst { position: absolute; left: var(--l); right: 0; top: 0; bottom: 0; pointer-events: none; }
+#behavioral-economics .be-worst span { position: absolute; left: 44%; width: 34%; top: 0; bottom: 0; border: 2px solid var(--tell); border-radius: 5px; text-align: center; font-size: 13px; font-weight: 600; line-height: 26px; color: var(--tell); }
+#behavioral-economics .be-bars .ps-bars__row { grid-template-columns: 180px 1fr auto; line-height: 1.35; }
+#behavioral-economics .be-bars .ps-bars__v { min-width: 5ch; }
+#behavioral-economics .be-bars .ps-bars__track { height: 14px; }
+#behavioral-economics .be-bars figcaption { margin-top: 2px; }
+#behavioral-economics .be-bars .is-hatch { background: repeating-linear-gradient(135deg, var(--ink-600) 0 2px, #cfc9bb 2px 6px); }
+#behavioral-economics .be-ax { display: flex; justify-content: space-between; font-size: 12.5px; line-height: 1; color: var(--ink-400); }
+#behavioral-economics .be-def { margin: 6px 0 16px; }
+#behavioral-economics .be-def__r { display: grid; grid-template-columns: 78px 1fr minmax(118px, 34%); gap: 12px; align-items: center; }
+#behavioral-economics .be-def__r + .be-def__r { margin-top: 10px; }
+#behavioral-economics .be-who { display: grid; grid-template-columns: repeat(4, 14px); gap: 6px; justify-content: end; }
+#behavioral-economics .be-who i { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+#behavioral-economics .be-def .is-few .be-who i { background: none; border: 2px solid var(--ink-600); }
+#behavioral-economics .be-way { position: relative; font-size: 13px; line-height: 1.3; color: var(--ink-600); text-align: center; padding-bottom: 20px; margin-top: -4px; }
+#behavioral-economics .be-way::before { content: ""; position: absolute; left: 0; right: 9px; bottom: 5px; height: 8px; background: var(--accent); }
+#behavioral-economics .be-way::after { content: ""; position: absolute; right: 0; bottom: 0; border: 9px solid transparent; border-left: 11px solid var(--accent); border-right: 0; }
+#behavioral-economics .is-few .be-way::before { height: 0; bottom: 8px; background: none; border-top: 2px dashed var(--ink-600); }
+#behavioral-economics .is-few .be-way::after { border-width: 6px; border-left: 8px solid var(--ink-600); bottom: 3px; }
+#behavioral-economics .be-box { border: 2px solid var(--accent); background: rgba(124,58,237,.08); border-radius: 4px; padding: 12px 10px; text-align: center; font-size: 14px; line-height: 1.3; font-weight: 600; color: var(--ink-800); }
+#behavioral-economics .is-few .be-box { border: 1.5px dashed var(--ink-400); background: none; font-weight: 400; padding: 9px 10px; }
+#behavioral-economics .be-ask { list-style: none; margin: 4px 0 16px; padding: 0; border-bottom: 1px solid var(--hair); }
+#behavioral-economics .be-ask li { display: grid; grid-template-columns: 16px 1fr; gap: 12px; align-items: baseline; border-top: 1px solid var(--hair); padding: 9px 0; font-family: var(--serif); font-size: 17.5px; line-height: 1.3; color: var(--ink-800); }
+#behavioral-economics .be-ask li::before { content: ""; width: 13px; height: 13px; border: 1.5px solid var(--ink-600); border-radius: 3px; transform: translateY(2px); }
+#behavioral-economics .be-trip { margin: 14px 0 6px; display: grid; gap: 10px; }
+#behavioral-economics .be-trip__r { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; font-size: 13px; line-height: 1.3; color: var(--ink-600); }
+#behavioral-economics .be-rail { position: relative; display: block; height: 36px; }
+#behavioral-economics .be-rail::before { content: ""; position: absolute; left: 6px; right: 6px; top: 17px; border-top: 2px dashed var(--ink-400); }
+#behavioral-economics .be-rail::after { content: ""; position: absolute; right: 0; top: 11px; width: 10px; height: 10px; border: 2px solid var(--ink-400); border-radius: 50%; background: var(--cream-card); }
+#behavioral-economics .be-rail i { position: absolute; z-index: 1; left: 0; top: 6px; height: 24px; width: var(--v); border-radius: 4px 12px 12px 4px; background: var(--ink-600); }
+#behavioral-economics .be-rail.is-wifi i { background: var(--accent); }
+#behavioral-economics .be-rail svg { position: absolute; z-index: 2; left: var(--x); top: 11px; width: 19px; height: 14px; margin-left: -9px; }
+#behavioral-economics .be-rail path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+#behavioral-economics .be-rail circle { fill: #fff; }
+#behavioral-economics .be-wait { --l: 74px; position: relative; margin: 6px 0 18px; }
+#behavioral-economics .be-wait__h { margin-left: var(--l); }
+#behavioral-economics .be-wait__m { position: absolute; left: var(--l); right: 0; top: 16px; bottom: 34px; pointer-events: none; }
+#behavioral-economics .be-wait__m::before { content: ""; position: absolute; left: 62%; top: 0; bottom: 0; margin-left: -1px; border-left: 1px dashed var(--ink-600); }
+#behavioral-economics .be-dim { position: relative; display: block; width: 62%; height: 18px; font-size: 13px; line-height: 18px; color: var(--ink-600); text-align: center; }
+#behavioral-economics .be-dim::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; border-top: 1px solid var(--ink-400); }
+#behavioral-economics .be-dim::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 10px; border: solid var(--ink-400); border-width: 0 1px; }
+#behavioral-economics .be-dim span { position: relative; z-index: 1; background: var(--cream-card); padding: 0 8px; }
+#behavioral-economics .be-wait__r { display: grid; grid-template-columns: var(--l) 1fr; align-items: center; margin-top: 6px; font-size: 13px; line-height: 1.3; color: var(--ink-600); }
+#behavioral-economics .be-wait__r.is-new { margin-top: 18px; }
+#behavioral-economics .be-real { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 62%; }
+#behavioral-economics .be-real i { font-style: normal; height: 26px; display: grid; place-items: center; font-size: 12.5px; line-height: 1; color: var(--ink-800); background: rgba(26,23,18,.13); white-space: nowrap; }
+#behavioral-economics .is-unk .be-real i { background: repeating-linear-gradient(135deg, rgba(26,23,18,.13) 0 3px, transparent 3px 7px); font-family: var(--mono); font-size: 14px; }
+#behavioral-economics .be-feel { display: flex; align-items: center; height: 26px; width: var(--v); padding-left: 10px; background: var(--accent-deep); color: #fff; font-size: 12.5px; line-height: 1; white-space: nowrap; border-radius: 0 4px 4px 0; }
+#behavioral-economics .is-unk .be-feel { background: var(--tell); }
+#behavioral-economics .be-lift { --l: 156px; --r: 62px; position: relative; margin: 4px 0 6px; padding-bottom: 40px; }
+#behavioral-economics .be-lift__r { position: relative; z-index: 1; display: grid; grid-template-columns: var(--l) 1fr var(--r); align-items: center; padding: 13px 0; font-size: 14px; line-height: 1.35; color: var(--ink-800); }
+#behavioral-economics .be-lift__r b { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1; text-align: right; }
+#behavioral-economics .be-lift__r > span:first-child { padding-right: 14px; }
+#behavioral-economics .be-lift__t { display: block; height: 26px; }
+#behavioral-economics .be-lift__t i { display: block; height: 100%; width: var(--v); border-radius: 0 4px 4px 0; background: var(--accent); }
+#behavioral-economics .be-lift__t i.is-pub { background: repeating-linear-gradient(135deg, var(--ink-600) 0 2px, #cfc9bb 2px 7px); }
+#behavioral-economics .be-band { position: absolute; left: var(--l); right: var(--r); top: 0; bottom: 0; border-left: 2px solid var(--ink-800); margin-bottom: 40px; }
+#behavioral-economics .be-band i { position: absolute; left: 11.1%; width: 11.1%; top: 0; bottom: -8px; background: rgba(47,111,94,.14); border: solid var(--fix); border-width: 0 1.5px; }
+#behavioral-economics .be-band span { position: absolute; left: 11.1%; top: calc(100% + 12px); font-size: 13.5px; line-height: 1.3; font-weight: 600; color: var(--fix); white-space: nowrap; }
+#behavioral-economics .be-two { display: grid; gap: 22px 40px; }
+#behavioral-economics .be-two > * { min-width: 0; }
+#behavioral-economics .be-two > div { display: flex; flex-direction: column; }
+#behavioral-economics .fw-card .be-two > div > figure.ps-bars { margin-top: auto; }
+#behavioral-economics .fw-card .be-rule > p { margin: 0 0 14px; }
+#behavioral-economics .be-help.be-rule { row-gap: 0; }
+#behavioral-economics .be-rule .fw-split { margin: 4px 0 16px; }
+#behavioral-economics .be-rule { border-top: 1px solid var(--hair); margin-top: 18px; padding-top: 18px; }
+#behavioral-economics .be-rise .ps-bars__row { grid-template-columns: 52px 1fr; }
+#behavioral-economics .be-rise .ps-bars__row > span:first-child { font-family: var(--mono); font-size: 13px; color: var(--ink-800); }
+#behavioral-economics .be-tab th:nth-child(1) { width: 29%; }
+#behavioral-economics .be-tab th:nth-child(3) { width: 23%; }
+#behavioral-economics .be-tab td, #behavioral-economics .be-tab tbody th { padding: 18px 30px 18px 0; }
+#behavioral-economics .be-tab tr > :last-child { padding-right: 0; }
+#behavioral-economics .be-tab p { margin: 0; font-size: 14.5px; line-height: 1.5; }
+#behavioral-economics .be-tab p + p, #behavioral-economics .be-tab p + div { margin-top: 10px; }
+#behavioral-economics .be-tab tbody tr:last-child > * { border-bottom: 0; padding-bottom: 6px; }
+#behavioral-economics .be-tab .be-bars { margin: 10px 0 0; max-width: 340px; }
+#behavioral-economics .be-tab .be-bars .ps-bars__row { grid-template-columns: 62px 1fr auto; }
+#behavioral-economics .be-tab .ps-bars__track { display: block; margin: 0; height: 10px; }
+#behavioral-economics .be-91 { display: grid; grid-template-columns: repeat(23, 8px); gap: 4px; margin-top: 11px; }
+#behavioral-economics .be-91 i { width: 8px; height: 8px; border-radius: 50%; border: 1.3px solid var(--ink-400); }
+#behavioral-economics .be-91 i.is-on { background: var(--ink-800); border-color: var(--ink-800); }
+#behavioral-economics .be-opts { display: flex; gap: 5px; margin-top: 11px; }
+#behavioral-economics .be-opts i { flex: 1; max-width: 30px; height: 26px; border: 1.5px solid var(--ink-400); border-radius: 4px; display: grid; place-items: center; }
+#behavioral-economics .be-opts i.is-on { background: var(--accent); border-color: var(--accent); }
+#behavioral-economics .be-opts i.is-on::after { content: ""; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+#behavioral-economics .fw-card .be-cap--pair { margin: -8px 0 14px; }
+#behavioral-economics .be-who-t { font-family: var(--serif); font-size: 19px; line-height: 1.25; color: var(--ink-800); }
+#behavioral-economics .be-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#behavioral-economics .be-rules li { background: var(--paper); border: 1px solid var(--hair); border-left: 3px solid var(--fix); border-radius: 0 4px 4px 0; padding: 12px 16px; font-size: 15px; line-height: 1.45; color: var(--ink-800); }
+#behavioral-economics .be-qbox { border: 2px solid var(--accent); background: rgba(124,58,237,.08); border-radius: 4px; padding: 14px 18px 15px; }
+#behavioral-economics .fw-card .be-qbox p { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.32; color: var(--ink-800); text-wrap: balance; }
+#behavioral-economics .be-fork { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; position: relative; padding-top: 34px; margin: 0; }
+#behavioral-economics .be-fork::before { content: ""; position: absolute; left: 50%; top: 0; height: 14px; margin-left: -1px; border-left: 2px solid var(--ink-600); }
+#behavioral-economics .be-fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 14px; height: 14px; border: 2px solid var(--ink-600); border-bottom: 0; }
+#behavioral-economics .be-end { position: relative; border: 1px solid var(--hair); border-top: 4px solid var(--fix); background: var(--paper); border-radius: 0 0 4px 4px; padding: 11px 14px 13px; font-size: 14.5px; line-height: 1.3; color: var(--ink-600); text-align: center; }
+#behavioral-economics .be-end::before { content: ""; position: absolute; left: 50%; top: -11px; margin-left: -6px; border: 6px solid transparent; border-top: 8px solid var(--ink-600); border-bottom: 0; }
+#behavioral-economics .be-end b { display: block; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.2; margin-top: 3px; color: var(--fix); }
+#behavioral-economics .be-end b::before { content: "\2713"; content: "\2713" / ""; font-family: var(--sans); font-size: 17px; margin-right: 7px; }
+#behavioral-economics .be-end.is-no { border-top-color: var(--tell); }
+#behavioral-economics .be-end.is-no b { color: var(--tell); }
+#behavioral-economics .be-end.is-no b::before { content: "\2715"; content: "\2715" / ""; }
+#behavioral-economics .be-fork .be-cap { grid-column: 1 / -1; }
+#behavioral-economics .be-8 { margin: 0; }
+@media (min-width: 760px) {
+  #behavioral-economics .be-com { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 860px) {
+  #behavioral-economics .be-two { grid-template-columns: 1fr 1fr; }
+  #behavioral-economics .be-help { grid-template-columns: 5fr 6fr; }
+}
+@media (min-width: 760px) and (max-width: 1039px) {
+  #behavioral-economics .fw-grid > .is-half { grid-column: span 12; }
+}
+@media (max-width: 680px) {
+  #behavioral-economics .be-path { --l: 0px; gap: 12px; }
+  #behavioral-economics .be-path__r { grid-template-columns: 1fr; gap: 5px; }
+  #behavioral-economics .be-pips i { width: 20px; }
+  #behavioral-economics .be-bars .ps-bars__row { grid-template-columns: 1fr auto; gap: 4px 12px; }
+  #behavioral-economics .be-bars .ps-bars__track, #behavioral-economics .be-bars .be-ax { grid-column: 1 / -1; grid-row: 2; }
+  #behavioral-economics .be-bars .is-ax > :not(.be-ax) { display: none; }
+  #behavioral-economics .be-bars .is-ax .be-ax { grid-row: 1; }
+  #behavioral-economics .be-rise .ps-bars__row { grid-template-columns: 52px 1fr; }
+  #behavioral-economics .be-rise .ps-bars__track, #behavioral-economics .be-rise .be-ax { grid-column: 2; grid-row: 1; }
+  #behavioral-economics .be-def__r { grid-template-columns: 54px 1fr 112px; gap: 9px; }
+  #behavioral-economics .be-who { grid-template-columns: repeat(3, 13px); gap: 5px; }
+  #behavioral-economics .be-who i { width: 13px; height: 13px; }
+  #behavioral-economics .be-trip__r { grid-template-columns: 1fr; gap: 3px; }
+  #behavioral-economics .be-wait { --l: 0px; }
+  #behavioral-economics .be-wait__r { grid-template-columns: 1fr; gap: 2px; }
+  #behavioral-economics .be-lift { --l: 0px; }
+  #behavioral-economics .be-lift__r { grid-template-columns: 1fr var(--r); gap: 6px 0; padding: 9px 0; }
+  #behavioral-economics .be-lift__r > span:first-child { grid-column: 1 / -1; padding: 0 0 0 calc((100% - var(--r)) * .222 + 10px); }
+  #behavioral-economics .be-91 { grid-template-columns: repeat(13, 8px); }
+  #behavioral-economics .be-tab td, #behavioral-economics .be-tab tbody th { padding: 0 0 10px; }
+  #behavioral-economics .be-path__r > span:first-child { font-size: 12.5px; white-space: nowrap; padding: 0; }
+  #behavioral-economics .be-tab tbody th:nth-child(1) { width: auto; }
+  #behavioral-economics .be-tab tbody th[data-th]::before { content: attr(data-th); display: block; font-family: var(--sans); font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--ink-400); margin-bottom: 3px; }
+  #behavioral-economics .be-tab .be-bars .ps-bars__track { grid-column: 2; grid-row: 1; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#behavioral-economics-find" data-target="Find what stops people"><span class="ps-rail__label">Find what stops people</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#behavioral-economics-choice" data-target="Change the choice"><span class="ps-rail__label">Change the choice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#behavioral-economics-feel" data-target="Change how it feels"><span class="ps-rail__label">Change how it feels</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#behavioral-economics-gains" data-target="Expect small gains"><span class="ps-rail__label">Expect small gains</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#behavioral-economics-help" data-target="Stay on the side of help"><span class="ps-rail__label">Stay on the side of help</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#behavioral-economics-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#behavioral-economics-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#behavioral-economics-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="behavioral-economics">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#grow">Grow, price and win</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Behavioral economics for products</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Behavioral economics studies how people really choose. How you present a choice changes what people do, usually a little. This page helps you find what stops people, change it, and predict the gain.</p></div>
+  <p class="fw-start"><b>Start here:</b> Pick one step where users stop. Write who does what, by when: “new users do two workouts within seven days”, not “log in” (rule: consultancy <a href="https://irrationallabs.com/content/uploads/2024/05/Irrational-Labs-3B-Framework-2024.pdf" target="_blank" rel="noopener">Irrational Labs</a>). Then ask the questions in <a href="#behavioral-economics-comb">COM-B diagnosis</a> (first card below).</p></div>
+  <ol class="fw-path" role="list" data-viz aria-label="The parts of this page, in order"><li><a href="#behavioral-economics-find"><b>Find what stops people</b><span>the real cause first</span></a></li><li><a href="#behavioral-economics-choice"><b>Change the choice</b><span>before you change the words</span></a></li><li><a href="#behavioral-economics-feel"><b>Change how it feels</b><span>without an expensive change</span></a></li><li><a href="#behavioral-economics-gains"><b>Expect small gains</b><span>so that your test can see it</span></a></li><li><a href="#behavioral-economics-help"><b>Stay on the side of help</b><span>help people, not trick them</span></a></li><li><a href="#behavioral-economics-measure"><b>Measure it</b><span>did they get what they wanted?</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#behavioral-economics-comb">Why do they ask for it but not use it?</a></li><li><a href="#behavioral-economics-default">Should this be on by default?</a></li><li><a href="#behavioral-economics-options">Too many options?</a></li><li><a href="#behavioral-economics-value">Must it be faster?</a></li><li><a href="#behavioral-economics-lift">How much gain to expect?</a></li><li><a href="#behavioral-economics-regret">Is this help or a trick?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="behavioral-economics-find" data-screen-label="Find what stops people"><div class="ps-inner">
+  <h2 class="ps-h2">Find what stops people</h2>
+  <p class="fw-why">People stop for different reasons, and each needs its own fix. Ask them why, then check a long path step by step.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="behavioral-economics-comb" data-entry="COM-B diagnosis">
+      <h3 class="fw-card__name">COM-B diagnosis</h3>
+      <p class="fw-src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3096582/" target="_blank" rel="noopener">Michie, van Stralen &amp; West, 2011</a>; questions: <a href="https://assets.publishing.service.gov.uk/media/5e7b4e85d3bf7f133c923435/PHEBI_Achieving_Behaviour_Change_Local_Government.pdf" target="_blank" rel="noopener">Public Health England, 2019</a></p>
+      <p class="fw-plain">Behavior (B) comes from capability, opportunity and motivation. <b>Ask people who stopped, and find which one is missing.</b> Match the fix (<span class="fw-ours">examples ours</span>):</p>
+      <ul class="be-com" role="list">
+        <li><div class="be-com__q"><b>Capability:</b> do they know how?</div><span class="be-com__a" data-viz aria-hidden="true"></span><div class="be-com__f">explain</div></li>
+        <li><div class="be-com__q"><b>Opportunity:</b> do they have the time and money, and does anything prompt them?</div><span class="be-com__a" data-viz aria-hidden="true"></span><div class="be-com__f">change the step</div></li>
+        <li><div class="be-com__q"><b>Motivation:</b> do they want this more than the alternatives?</div><span class="be-com__a" data-viz aria-hidden="true"></span><div class="be-com__f">show the benefit sooner</div></li>
+      </ul>
+      <p>If they want something else, return to discovery, the search for what people need (<span class="fw-ours">our view</span>; → <a class="fw-ref" href="../../pro/discovery/index.html#why">Discovery PRO guide: why people switch</a>).</p>
+      <p class="fw-limit"><span>Tested in <a href="https://eprints.whiterose.ac.uk/id/eprint/173903/1/bjhp.12417.pdf" target="_blank" rel="noopener">a survey of health workers</a>; no product case found.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Sludge audit">
+      <h3 class="fw-card__name">Sludge audit</h3>
+      <p class="fw-src">idea: <a href="https://www.nsw.gov.au/departments-and-agencies/behavioural-insights-unit/blog/making-government-easier-by-eliminating-sludge" target="_blank" rel="noopener">Cass Sunstein</a>; method: <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/06/fixing-frictions-sludge-audits-around-the-world_1b4bbf1a/5e9bb35c-en.pdf" target="_blank" rel="noopener">New South Wales government, 2024</a></p>
+      <div class="fw-cols fw-cols--wide">
+        <div>
+          <p class="fw-plain">Friction slows people down; sludge is friction without a good reason.</p>
+          <p><b>List every action and wait</b> on a long path, such as a refund: how many finish, how long it takes, how hard it is (1 to 5).</p>
+          <p><b>Remove, shorten or explain the worst.</b></p>
+          <p><b><a href="https://laweconcenter.law.harvard.edu/wp-content/uploads/2024/11/Sunstein_981.pdf" target="_blank" rel="noopener">Keep friction that prevents harm:</a></b> <a href="https://irrationallabs.com/content/uploads/2021/03/IL-TikTok-Whitepaper2.pdf" target="_blank" rel="noopener">TikTok prompts</a> on unverified videos cut shares by 24% (controlled test: another group saw the old version; told by the designers, size not given).</p>
+        </div>
+        <figure class="fw-fig" data-viz>
+          <div class="be-path" role="img" aria-label="Schematic of a refund as a path of actions and waits. For each action and wait: how many finish, how long it takes, how hard it is, 1 to 5. One long wait is the worst: many do not finish.">
+            <div class="be-worst"><span>the worst</span></div>
+            <div class="be-path__r"><span>how many finish</span><div class="be-path__t be-fin"><i style="--h:100%"></i><i style="--h:94%"></i><i style="--h:90%"></i><i style="--h:46%"></i><i style="--h:42%"></i><i style="--h:40%"></i></div></div>
+            <div class="be-path__r"><span>how long it takes</span><div class="be-path__t be-tim"><i></i><i class="is-wait"></i><i></i><i class="is-wait"></i><i></i><i></i></div></div>
+            <div class="be-path__r"><span>how hard it is <span class="be-nw">(1 to 5)</span></span><div class="be-path__t"><span class="be-pips"><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i></span><span class="be-pips"><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i></span><span class="be-pips"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i><i></i></span><span class="be-pips"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i></span><span class="be-pips"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i><i></i></span><span class="be-pips"><i class="is-on"></i><i></i><i></i><i></i><i></i></span></div></div>
+          </div>
+          <div class="be-cap"><span class="be-k">action</span><span class="be-k is-wait">wait</span><span>Schematic: a refund</span></div>
+        </figure>
+      </div>
+      <p class="fw-limit"><span>Results we found: <a href="https://www.nsw.gov.au/departments-and-agencies/behavioural-insights-unit/blog/making-government-easier-by-eliminating-sludge" target="_blank" rel="noopener">public services</a>, no control group.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="behavioral-economics-choice" data-screen-label="Change the choice"><div class="ps-inner">
+  <h2 class="ps-h2">Change the choice</h2>
+  <p class="fw-why">Change what people must do before you change the words. The cards check what happens when people do nothing, and how many options they see.</p>
+  <div class="fw-grid">
+    <div class="fw-card">
+      <div class="fw-cols">
+        <div>
+          <p class="fw-plain"><a href="https://sdellavi.com/pdf/NudgeToScale2021-04-19.pdf" target="_blank" rel="noopener">Two US nudge units</a> tested nudges, small changes in how a choice is presented, in 126 trials.</p>
+          <p class="be-8">On average, <b>redesigned choices gained 7.0 percentage points</b> (20% to 27%, say; 12 trials), reminders 2.5, “others do this” messages 0.9. A pattern, not proof.</p>
+        </div>
+        <figure class="ps-bars be-bars" data-viz aria-hidden="true"><div class="ps-bars__row"><span>redesigned choices</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:100%"></span></span><span class="ps-bars__v">7.0</span></div><div class="ps-bars__row"><span>reminders</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:35.7%"></span></span><span class="ps-bars__v">2.5</span></div><div class="ps-bars__row"><span>“others do this” messages</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:12.9%"></span></span><span class="ps-bars__v">0.9</span></div><figcaption>percentage points gained, on average</figcaption></figure>
+      </div>
+    </div>
+    <article class="fw-card is-half" id="behavioral-economics-default" data-entry="Default check">
+      <h3 class="fw-card__name">Default check</h3>
+      <p class="fw-src">58 studies: <a href="https://doi.org/10.1017/bpp.2018.43" target="_blank" rel="noopener">Jachimowicz et al., 2019</a></p>
+      <p class="fw-plain">A default is what happens when people do nothing. <b>Pick what most users would choose with time to think</b> (<span class="fw-ours">our view</span>).</p>
+      <figure class="be-def" data-viz role="img" aria-label="Schematic: people who do nothing get the default; people who choose can get another option.">
+        <div class="be-def__r"><div class="be-who"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="be-way">do nothing</div><div class="be-box">the default</div></div>
+        <div class="be-def__r is-few"><div class="be-who"><i></i><i></i></div><div class="be-way">choose</div><div class="be-box">another option</div></div>
+        <div class="be-cap"><span>Schematic</span></div>
+      </figure>
+      <p><b>Count the end result, not who keeps the default:</b> on a German donation site, defaults changed single gifts but not the total; a higher default tip to the site did raise tips (<a href="https://www.ifo.de/DocDL/cesifo1_wp5118.pdf" target="_blank" rel="noopener">Altmann et al., 2014</a>).</p>
+      <p>At nine US employers, savings defaults <b>seemed to add 2.6% of pay</b>; counting people who left or cashed out, <b>0.6%</b> (<a href="https://bfi.uchicago.edu/wp-content/uploads/2025/08/Beshears.pdf" target="_blank" rel="noopener">Choi et al., 2024</a>).</p>
+      <figure class="ps-bars be-bars" data-viz aria-hidden="true"><div class="ps-bars__row"><span>seemed to add</span><span class="ps-bars__track"><span class="ps-bars__fill is-hatch" style="--v:100%"></span></span><span class="ps-bars__v">2.6%</span></div><div class="ps-bars__row"><span>counting people who left or cashed out</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:23.1%"></span></span><span class="ps-bars__v">0.6%</span></div></figure>
+      <p>For paid extras or users under 18: → <a class="fw-ref" href="../user-harm/index.html">User harm, minors, abuse and moderation</a>.</p>
+      <p class="fw-limit"><span>Usually strong at first; several studies found no effect.</span></p>
+    </article>
+    <article class="fw-card is-half" id="behavioral-economics-options" data-entry="Four checks before you cut options">
+      <h3 class="fw-card__name">Four checks before you cut options</h3>
+      <p class="fw-src"><a href="https://chernev.com/wp-content/uploads/2017/02/ChoiceOverload_JCP_2015.pdf" target="_blank" rel="noopener">Chernev, Böckenholt &amp; Goodman, 2015</a></p>
+      <ul class="be-ask" role="list"><li>Is the choice hard?</li><li>Are options hard to compare?</li><li>Are people unsure what they want?</li><li>Do they want to finish fast?</li></ul>
+      <div class="ps-pair">
+        <div class="ps-pair__side"><p class="ps-pair__t">Mostly yes:</p><p><b>recommend one option</b>, then test a shorter list (<span class="fw-ours">our order</span>).</p><div class="be-opts" data-viz aria-hidden="true"><i></i><i class="is-on"></i><i></i><i></i><i></i></div></div>
+        <div class="ps-pair__side"><p class="ps-pair__t">Mostly no:</p><p><b>keep the range.</b></p><div class="be-opts" data-viz aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="be-cap be-cap--pair" data-viz aria-hidden="true"><span>Schematic</span></div>
+      <p><a href="https://irrationallabs.com/case-studies/one-medical-case-study/" target="_blank" rel="noopener">One Medical’s sign-up</a> ended on one recommended provider, not a homepage: <b>20% more bookings</b> (controlled test, employer-paid members, size not given).</p>
+      <p class="fw-limit"><span>In <a href="https://doi.org/10.1086/651235" target="_blank" rel="noopener">50 earlier experiments</a>, more options had an average effect near zero (2010).</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="behavioral-economics-feel" data-screen-label="Change how it feels"><div class="ps-inner">
+  <h2 class="ps-h2">Change how it feels</h2>
+  <p class="fw-why">Rory Sutherland (ad agency Ogilvy UK, author of <a href="https://www.alexmurrell.co.uk/summaries/rory-sutherland-alchemy" target="_blank" rel="noopener"><em>Alchemy</em></a>) argues that changing how a thing feels can beat an expensive change to the thing. He tells stories; <span class="be-meas">“measured”</span> marks other people’s results.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" id="behavioral-economics-value" data-entry="Perceived-value check">
+      <h3 class="fw-card__name">Perceived-value check</h3>
+      <p class="fw-src"><a href="https://www.ted.com/talks/rory_sutherland_perspective_is_everything?view=transcript" target="_blank" rel="noopener">Rory Sutherland</a>, talks, 2011–2024; <span class="fw-ours">steps ours</span></p>
+      <ol class="ps-flow ps-flow--stack" role="list">
+        <li>Before you pay for “faster” or “more”, <b>write what users doubt at that moment.</b></li>
+        <li><b>Test one cheap change to what they see or know</b> (story: <a href="https://www.ted.com/talks/rory_sutherland_perspective_is_everything?view=transcript" target="_blank" rel="noopener">wi-fi on Eurostar trains</a>, not a shorter trip).
+        <figure class="be-trip" data-viz role="img" aria-label="Schematic of two trips by train. A shorter trip ends sooner. With wi-fi the trip is as long as before, but people see and feel a change.">
+        <div class="be-trip__r"><span>a shorter trip</span><span class="be-rail"><i style="--v:78%"></i></span></div>
+        <div class="be-trip__r"><span>wi-fi, not shorter</span><span class="be-rail is-wifi"><i style="--v:100%"></i><svg viewBox="0 0 16 12" style="--x:12%" aria-hidden="true"><path d="M1.5 4.6a9.2 9.2 0 0 1 13 0M4.4 7.6a5.1 5.1 0 0 1 7.2 0"/><circle cx="8" cy="10.4" r="1.4"/></svg><svg viewBox="0 0 16 12" style="--x:31%" aria-hidden="true"><path d="M1.5 4.6a9.2 9.2 0 0 1 13 0M4.4 7.6a5.1 5.1 0 0 1 7.2 0"/><circle cx="8" cy="10.4" r="1.4"/></svg><svg viewBox="0 0 16 12" style="--x:50%" aria-hidden="true"><path d="M1.5 4.6a9.2 9.2 0 0 1 13 0M4.4 7.6a5.1 5.1 0 0 1 7.2 0"/><circle cx="8" cy="10.4" r="1.4"/></svg><svg viewBox="0 0 16 12" style="--x:69%" aria-hidden="true"><path d="M1.5 4.6a9.2 9.2 0 0 1 13 0M4.4 7.6a5.1 5.1 0 0 1 7.2 0"/><circle cx="8" cy="10.4" r="1.4"/></svg><svg viewBox="0 0 16 12" style="--x:88%" aria-hidden="true"><path d="M1.5 4.6a9.2 9.2 0 0 1 13 0M4.4 7.6a5.1 5.1 0 0 1 7.2 0"/><circle cx="8" cy="10.4" r="1.4"/></svg></span></div>
+        <div class="be-cap" style="margin-top:0"><span>Schematic</span></div>
+      </figure></li>
+        <li><a href="https://www.lennysnewsletter.com/p/what-most-people-miss-about-marketing" target="_blank" rel="noopener">Write the opposite of your plan</a> and ask who would want it.</li>
+      </ol>
+      <div class="ps-pair"><div class="ps-pair__side"><p class="ps-pair__t">Price too low to trust?</p><p>Say what the offer leaves out (story: budget airline <a href="https://podscripts.co/podcasts/the-diary-of-a-ceo-with-steven-bartlett/the-marketing-secrets-apple-tesla-always-use-rory-sutherland" target="_blank" rel="noopener">easyJet</a>).</p></div></div>
+      <p class="fw-limit"><span>Ideas, not proof: he says that <a href="https://podcasts.happyscribe.com/the-knowledge-project-with-shane-parrish/19-rory-sutherland-the-psychology-of-advertising" target="_blank" rel="noopener">marketing results do not always repeat</a>.</span></p>
+    </article>
+    <article class="fw-card is-half" id="behavioral-economics-wait" data-entry="Wait audit">
+      <h3 class="fw-card__name">Wait audit</h3>
+      <p class="fw-src"><a href="https://davidmaister.com/articles/1/52/" target="_blank" rel="noopener">David Maister, 1985</a>; Sutherland’s story: <a href="https://www.ted.com/talks/rory_sutherland_perspective_is_everything?view=transcript" target="_blank" rel="noopener">London Underground countdown boards</a></p>
+      <p class="fw-plain">For Maister, not knowing makes a wait feel longer. <b>Show the true time, the reason, and that you have started.</b></p>
+      <figure class="be-wait" data-viz role="img" aria-label="Schematic of the same wait, twice. Not knowing makes the wait feel longer. With the true time, the reason, and that you have started, it feels shorter.">
+        <div class="be-wait__m"></div><div class="be-wait__h"><span class="be-dim"><span>the same wait</span></span></div>
+        <div class="be-wait__r is-unk"><span>real wait</span><span class="be-real"><i>?</i><i>?</i><i>?</i></span></div>
+        <div class="be-wait__r is-unk"><span>feels</span><span class="be-feel" style="--v:84%">longer</span></div>
+        <div class="be-wait__r is-new"><span>real wait</span><span class="be-real"><i>started</i><i>reason</i><i>true time</i></span></div>
+        <div class="be-wait__r"><span>feels</span><span class="be-feel" style="--v:62%">shorter</span></div>
+        <div class="be-cap"><span>Schematic</span></div>
+      </figure>
+      <p><span class="be-meas">Measured:</span> with live bus times on their phones, riders <b>felt the wait as about 13% shorter</b> (<a href="https://nacto.org/wp-content/uploads/10-Watkins-Where-is-my-Bus_2010.pdf" target="_blank" rel="noopener">Watkins et al., Seattle, 2011</a>; not a random test: they chose the app).</p>
+      <p><span class="be-meas">Measured:</span> when <a href="https://www.uber.com/us/en/blog/applied-behavioral-science-at-scale/" target="_blank" rel="noopener">Uber explained each step</a> of a shared-ride match, <b>cancellations fell by 11%</b> (controlled test, reported 2019, size not given).</p>
+      <p class="fw-limit"><span>Track the real wait too: a nicer screen can hide a worse service (<span class="fw-ours">our view</span>).</span></p>
+    </article>
+    <article class="fw-card" data-entry="Show the work">
+      <h3 class="fw-card__name">Show the work</h3>
+      <p class="fw-src"><a href="https://www.hbs.edu/ris/Publication+Files/Norton_Michael_The+labor+illusion+How+operational_f4269b70-3732-4fc4-8113-72d0c47533e0.pdf" target="_blank" rel="noopener">Buell &amp; Norton, 2011</a></p>
+      <p class="fw-plain">People value a service more when they see its effort.</p>
+      <div class="be-two">
+        <div>
+          <p><span class="be-meas">Measured</span> on a simulated travel site (118 people in four groups): <b>62% chose a 30-second wait that showed its work</b>, not the same results at once; 42% with only a progress bar. Poor results reverse this.</p>
+          <figure class="ps-bars be-bars" data-viz aria-hidden="true"><div class="ps-bars__row"><span>wait that showed its work</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:62%"></span></span><span class="ps-bars__v">62%</span></div><div class="ps-bars__row"><span>only a progress bar</span><span class="ps-bars__track"><span class="ps-bars__fill is-hatch" style="--v:42%"></span></span><span class="ps-bars__v">42%</span></div><div class="ps-bars__row is-ax"><span></span><span class="be-ax"><span>0%</span><span>100%</span></span><span class="ps-bars__v"></span></div></figure>
+        </div>
+        <div>
+          <p><b>Stream AI answers as they are written</b>, except those that a check or a person must approve first. <span class="be-meas">Measured:</span> the same text won 57% of decisive votes (no ties) streamed, 29% when shown at once (<a href="https://arxiv.org/pdf/2611.33050" target="_blank" rel="noopener">one site, 265 texts, 2026</a>, not yet peer-reviewed). <b>Add no delay:</b> slower first answers cut follow-up questions.</p>
+          <figure class="ps-bars be-bars" data-viz aria-hidden="true"><div class="ps-bars__row"><span>streamed</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:57%"></span></span><span class="ps-bars__v">57%</span></div><div class="ps-bars__row"><span>shown at once</span><span class="ps-bars__track"><span class="ps-bars__fill is-hatch" style="--v:29%"></span></span><span class="ps-bars__v">29%</span></div><div class="ps-bars__row is-ax"><span></span><span class="be-ax"><span>0%</span><span>100%</span></span><span class="ps-bars__v"></span></div></figure>
+        </div>
+      </div>
+      <p class="fw-limit"><span>Show only real work.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="behavioral-economics-gains" data-screen-label="Expect small gains"><div class="ps-inner">
+  <h2 class="ps-h2">Expect small gains</h2>
+  <p class="fw-why">A test with too few people can miss a small gain, so first decide what gain to expect. The table lists claims that promise too much.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="behavioral-economics-lift" data-entry="Realistic-lift rule">
+      <h3 class="fw-card__name">Realistic-lift rule</h3>
+      <p class="fw-src"><a href="https://www.econometricsociety.org/publications/econometrica/2022/01/01/rcts-scale-comprehensive-evidence-two-nudge-units" target="_blank" rel="noopener">DellaVigna &amp; Linos, 2022</a></p>
+      <div class="fw-cols fw-cols--wide">
+        <div>
+          <p class="fw-plain">Lift is the gain that a change brings. Nudges gained 8.7 points in 26 published papers, but <b>1.4 in the 126 trials above</b>.</p>
+          <p>A separate review of 200+ nudge studies, corrected for unpublished failures, showed <b>no clear average effect</b>; some nudges may still work (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9351501/" target="_blank" rel="noopener">Maier et al., 2022</a>).</p>
+          <p class="fw-plain"><b>Plan for 1 to 2 points</b> (<span class="fw-ours">our view</span>).</p>
+        </div>
+        <figure class="be-lift" data-viz role="img" aria-label="Points gained, on one scale: 8.7 in 26 published papers, 1.4 in the 126 trials. A band marks the plan: 1 to 2.">
+          <div class="be-band"><i></i><span>plan for 1 to 2 points</span></div>
+          <div class="be-lift__r"><span>26 published papers</span><span class="be-lift__t"><i class="is-pub" style="--v:96.7%"></i></span><b>8.7</b></div>
+          <div class="be-lift__r"><span>126 trials</span><span class="be-lift__t"><i style="--v:15.6%"></i></span><b>1.4</b></div>
+        </figure>
+      </div>
+      <div class="be-two be-rule">
+        <div>
+          <p>To see 17.3% rise to 18.7%, you need about <b>11,800 people per group</b> (<span class="fw-ours">our arithmetic</span>: 5% false alarms, 80% chance to see it). Twice the gain needs about a quarter of the people (<span class="fw-ours">same arithmetic</span>).</p>
+          <figure class="ps-bars be-bars be-rise" data-viz aria-hidden="true"><div class="ps-bars__row"><span>17.3%</span><span class="ps-bars__track"><span class="ps-bars__fill is-hatch" style="--v:17.3%"></span></span></div><div class="ps-bars__row"><span>18.7%</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:18.7%"></span></span></div><div class="ps-bars__row"><span></span><span class="be-ax"><span>0%</span><span>100%</span></span></div></figure>
+        </div>
+        <div>
+          <p>In <a href="https://gwern.net/doc/economics/advertising/2017-browne.pdf" target="_blank" rel="noopener">6,700 tests on websites</a>, mostly shops and travel sites, <b>90% moved revenue under 1.2%</b> (one vendor, 2017).</p>
+          <div class="fw-split" data-viz aria-hidden="true"><span style="--v:90%">90% under 1.2%</span><span class="is-rest" style="--v:10%"></span></div>
+        </div>
+      </div>
+      <p class="fw-limit"><span>The trials: mostly emails and letters; default changes left out.</span></p>
+    </article>
+    <div class="fw-card" data-entry="Realistic-lift rule">
+      <div class="fw-tablewrap" style="margin:0"><table class="fw-table fw-table--stack be-tab" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Stop quoting</th><th scope="col" role="columnheader">Later evidence</th><th scope="col" role="columnheader">Do this <span class="fw-ours">(our view)</span></th></tr></thead><tbody>
+        <tr role="row"><th scope="row" role="rowheader" data-th="Stop quoting">“Losses feel twice as strong, so threaten a loss”</th><td role="cell" data-th="Later evidence"><p>On average <a href="https://www.aeaweb.org/articles?id=10.1257/jel.20221698" target="_blank" rel="noopener">1.96 times in one review</a>, <a href="https://doi.org/10.1016/j.joep.2024.102740" target="_blank" rel="noopener">1.31 in a review of risky choices</a> (both 2024).</p><p>Loss wording in pay contracts: <a href="https://digitalcommons.chapman.edu/esi_working_papers/357/" target="_blank" rel="noopener">effect 0.33 in the lab, 0.02 in the field</a> (0 is none; we read only the abstracts)</p><div class="ps-bars be-bars" data-viz aria-hidden="true"><div class="ps-bars__row"><span>lab</span><span class="ps-bars__track"><span class="ps-bars__fill is-hatch" style="--v:100%"></span></span><span class="ps-bars__v">0.33</span></div><div class="ps-bars__row"><span>field</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:6.1%"></span></span><span class="ps-bars__v">0.02</span></div></div></td><td role="cell" data-th="Do this (our view)"><p><b>Expect about zero gain</b></p></td></tr>
+        <tr role="row"><th scope="row" role="rowheader" data-th="Stop quoting">“A decoy tier sells the tier beside it”</th><td role="cell" data-th="Later evidence"><p>A decoy is there only to make another option look better. <a href="https://doi.org/10.1509/jmr.14.0020" target="_blank" rel="noopener">11 reliable effects in 91 attempts</a>, chance level when words or pictures describe the options (2014).</p><div class="be-91" data-viz aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p style="margin-top:12px">About 1% shift in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12371001/" target="_blank" rel="noopener">3.6 million UK wine purchases</a> (2025; both abstracts only)</p></td><td role="cell" data-th="Do this (our view)"><p><b>Test the page without it</b> <span class="be-nw">(→ <a class="fw-ref" href="../../pro/pricing/index.html#packaging">Pricing PRO guide: price tiers</a>)</span></p></td></tr>
+        <tr role="row"><th scope="row" role="rowheader" data-th="Stop quoting">“Sign the form at the top and people tell the truth”</th><td role="cell" data-th="Later evidence"><p><a href="https://doi.org/10.1073/pnas.1911695117" target="_blank" rel="noopener">No effect in repeats (2020)</a>; <a href="https://retractionwatch.com/2021/09/14/highly-criticized-paper-on-dishonesty-retracted/" target="_blank" rel="noopener">original retracted, 2021</a></p></td><td role="cell" data-th="Do this (our view)"><p><b>Check the data people enter</b></p></td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="behavioral-economics-help" data-screen-label="Stay on the side of help"><div class="ps-inner">
+  <h2 class="ps-h2">Stay on the side of help</h2>
+  <p class="fw-why">The same tools can help people or trick them. Check which before launch.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="behavioral-economics-regret" data-entry="Three rules and the regret test">
+      <h3 class="fw-card__name">Three rules and the regret test</h3>
+      <p class="fw-src"><a href="https://www.ethicalpsychology.com/2015/11/the-power-of-nudges-for-good-and-bad.html" target="_blank" rel="noopener">Richard Thaler, 2015</a>; <a href="https://www.nirandfar.com/regret-test/" target="_blank" rel="noopener">Nir Eyal, 2018</a></p>
+      <div class="be-two be-help">
+        <div>
+          <p class="be-who-t">Thaler:</p>
+          <ul class="be-rules" role="list"><li>never mislead</li><li>make “no” one click away</li><li>have good reason to believe the person gains</li></ul>
+        </div>
+        <div>
+          <p class="be-who-t">Eyal:</p>
+          <div class="be-qbox"><p>if users knew all you know, would they still do it, or regret it?</p></div>
+          <figure class="be-fork" data-viz role="img" aria-label="Schematic of the regret test. They would still do it: help. They would regret it: a trick.">
+            <div class="be-end">still do it<b>help</b></div><div class="be-end is-no">regret it<b>trick</b></div>
+            <div class="be-cap"><span>Schematic</span></div>
+          </figure>
+        </div>
+      </div>
+      <div class="be-two be-help be-rule">
+        <p><b>Ask a few users before launch</b> and each test group a week after. <b>Do not ship</b> a version that wins sign-ups but loses on regret or refunds (<span class="fw-ours">both our view</span>).</p>
+        <p>For the screen, run the dark-pattern test (does it push or mislead people? → <a class="fw-ref" href="../user-harm/index.html">User harm, minors, abuse and moderation</a>).</p>
+      </div>
+      <p class="fw-limit"><span>Not a legal test.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="behavioral-economics-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">Count both: did more people act, and did they get what they wanted?</p>
+  <div class="fw-grid">
+    <div class="fw-card is-half">
+      <p class="fw-plain">Example: budgeting was one finance app’s <a href="https://www.youtube.com/watch?v=u53fplD_C30" target="_blank" rel="noopener">most requested feature</a>.</p>
+      <p><a href="https://irrationallabs.com/case-studies/budgeting/" target="_blank" rel="noopener">A controlled test</a> (9,035 people, 2019) showed <b>more use</b> but <b>no clear change in spending</b>.</p>
+    </div>
+    <div class="fw-card is-half">
+      <p class="fw-plain"><b>Measure again later:</b> only 8% of 54 four-week gym programs had a measurable effect afterward (<a href="https://doi.org/10.1038/s41586-021-04128-4" target="_blank" rel="noopener">2021, abstract only</a>).</p>
+    </div>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="behavioral-economics-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Fix the return visit too, not only sign-up</p><p>At Headspace, sign-up questions and one recommended course doubled course starts, but meditation did not clearly rise. One likely reason: the course was hidden later. Show it when people return. Her firm's controlled test, size not given.</p><blockquote>“we got doubled course enrollments from this intervention, very impressive. And we did not get more people to meditate.”</blockquote><figcaption><b>Kristen Berman, CEO and co-founder, Irrational Labs</b> <a href="https://www.professorgame.com/podcast/463/" target="_blank" rel="noopener">Professor Game, September 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Do not preselect when choosing is the commitment</p><p>Let people pick their own goal. In his team's Duolingo tests, a button to refuse a streak goal won; a preselected, harder goal sped people up but lost clearly (no figures; the losing test changed two things).</p><blockquote>“that act of selecting, I think it's 30 days, I think it's 14 days, was where we were getting so much of the engagement”</blockquote><figcaption><b>Jackson Shuttleworth, Group PM, Retention Team, Duolingo</b> <a href="https://www.lennysnewsletter.com/p/behind-the-product-duolingo-streaks" target="_blank" rel="noopener">Lenny's Podcast, December 2024</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">After a failure, show what the user did well</p><p>Test an encouraging screen after a failure. Chess.com showed best moves, not blunders, after a lost game: 25% more game reviews and 20% more subscriptions, he says (his company's experiment, size and length not given).</p><blockquote>“we flip it on its head and so we show you your brilliant moves, your best moves, and we have coach say something encouraging”</blockquote><figcaption><b>Albert Cheng, Chief Growth Officer, Chess.com</b> <a href="https://www.lennysnewsletter.com/p/how-to-find-hidden-growth-opportunities-albert-cheng" target="_blank" rel="noopener">Lenny's Podcast, October 2025</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="behavioral-economics-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../no-ab-proof/index.html"><span>No test possible:</span><b><span aria-hidden="true">→ </span>Prove a change without A/B tests.</b></a></li><li><a href="../activation-and-churn/index.html"><span>People act once, then stop:</span><b><span aria-hidden="true">→ </span>Activation, retention, churn and channels.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Grow, price and win”</p>
+    <ul class="fw-chips" role="list"><li><a href="../activation-and-churn/index.html">Activation, retention, churn and channels</a></li><li><a href="../price-changes/index.html">Price rises, discounts and billing</a></li><li><a href="../rivals-and-deals/index.html">Rivals, win/loss and deals</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: growth</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/growth.md">pro/growth.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"COM-B diagnosis": ["Capability, Opportunity, Motivation: Behavior", "People act only if they can, if the situation allows it, and if they want to. One missing part stops them."], "Sludge audit": ["a check for needless effort", "You walk the path as a customer does, measure each step, and take out what only costs time."], "unverified videos": ["videos with claims nobody could confirm", "Fact-checkers could not say if they were true. TikTok asked people to think again before they shared one."], "controlled test": ["a test with a comparison group", "Some people get the change while another group sees the old version. Then you compare the two results."], "nudges": ["small pushes without force", "For example, a reminder, or a letter in simpler words. People can still say no."], "126 trials": ["tests by two teams that work for US agencies and cities", "For example, a city sends two versions of a letter to see which one more people answer."], "redesigned choices": ["the study calls this choice design", "For example, a form asks you to tick yes or no, so that you cannot just skip the question."], "percentage points": ["the difference between two percentages", "From 20% to 27% is a gain of 7 percentage points."], "default tip": ["an amount that is already filled in", "The site suggests a tip for itself. It stays in the form unless the donor changes it."], "savings defaults": ["automatic saving for old age", "The employer puts part of each pay into a savings plan, unless the employee says no."], "cashed out": ["took the savings early", "The money was meant for old age, but people took it out before, for example after changing jobs."], "employer-paid members": ["people whose company pays the fee", "One Medical is a US chain of doctors' offices. Members pay a yearly fee, or their employer does."], "live bus times": ["the real minutes until the bus comes", "The bus does not come sooner, but people know how long they must wait."], "shared-ride match": ["finding riders for one car", "Uber looks for people who go the same way, so that they share a car and pay less."], "simulated travel site": ["a made-up website for the study", "It looked like a travel search site, but nobody could book a real trip."], "Stream AI answers": ["show the words while the AI writes", "The user reads the first sentence before the last one is ready."], "decisive votes": ["votes with a winner", "Visitors saw two AI answers and picked the better one. A tie does not count."], "peer-reviewed": ["checked by other researchers", "Before a journal prints a study, independent experts read it and look for mistakes."], "unpublished failures": ["tests that nobody printed", "Studies without an effect often stay in a drawer. The review estimates how much they would lower the average."], "false alarms": ["a signal without a real change", "The test shows a difference, but it was only chance. With a useless change, this happens in 5 of 100 tests."], "80% chance to see it": ["called power in statistics", "If the gain is real, 80 of 100 such tests find it and 20 miss it."], "one vendor": ["a company that sells test software", "Qubit counted the tests of its own clients, mostly shops and travel sites."], "Loss wording": ["text that speaks of losing", "“You lose $10 if you miss the target” in place of “You get $10 if you reach it”."], "0 is none": ["the size of an effect", "0.33 is a small to medium effect, 0.02 almost nothing. Lab: volunteers in a study. Field: people in their normal job."], "abstracts": ["short summaries of studies", "Each stands at the top of a research paper. We did not read the full papers."], "decoy tier": ["a price option that is there to steer", "Small $4, medium $7, large $7.50: the medium price is there to make the large one look cheap."], "chance level": ["no more than luck", "The effect showed up about as often as it would if the decoy did nothing."], "dark-pattern test": ["five questions about a screen", "For example, does it hide facts or make one option harder? The questions are in the topic User harm."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

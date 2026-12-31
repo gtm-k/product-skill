@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive updates and bad news — product-skill</title>
+<meta name="description" content="The people who run your company ask how your project is going, and part of the answer is bad. This page helps you choose what to say first, report a status they can trust, and deliver the bad news.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Executive updates and bad news — product-skill">
+<meta property="og:description" content="The people who run your company ask how your project is going, and part of the answer is bad. This page helps you choose what to say first, report a status they can trust, and deliver the bad news.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#exec-updates .ps-h1 { text-wrap: balance; }
+#exec-updates .fw-src { text-wrap: balance; }
+#exec-updates .eu-nw { white-space: nowrap; }
+#exec-updates .eu-m.eu-m--in.is-a { margin: 0 4px 0 0; width: 13px !important; }
+#exec-updates .eu-m--in { width: 11px !important; height: 11px !important; margin: 0 5px 0 1px; }
+/* status marks: a color always has its own shape */
+#exec-updates .eu-m { display: inline-block; flex: none; width: 14px; height: 14px; }
+#exec-updates .eu-m.is-g { border-radius: 50%; background: var(--fix); }
+#exec-updates .eu-m.is-a { width: 16px; margin: 0 -1px; background: var(--disc-calibration); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+#exec-updates .eu-m.is-r { border-radius: 2px; background: var(--tell); }
+#exec-updates .eu-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 13px; line-height: 1.45; color: var(--ink-400); margin: 8px 0 0; }
+#exec-updates .eu-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+#exec-updates .eu-g text, #exec-updates .eu-fc text { font-family: var(--sans); fill: var(--ink-600); }
+/* where the point stands on the page */
+#exec-updates .eu-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 28px; margin: 0 0 20px; }
+#exec-updates .fw-card .eu-top p { margin: 0; }
+#exec-updates .fw-card .eu-top .eu-lead b { font-family: var(--serif); font-weight: 500; font-size: 22px; letter-spacing: -.01em; }
+#exec-updates .eu-top .eu-legend { margin: 0; }
+#exec-updates .eu-keybar { width: 34px; height: 11px; border-radius: 2px; background: var(--accent); }
+#exec-updates .eu-table { margin: 0; }
+#exec-updates .fw-tablewrap { margin-bottom: 0; }
+#exec-updates .eu-table tbody th { font-size: 19px; line-height: 1.2; text-wrap: balance; }
+#exec-updates .eu-table tbody th small { margin-top: 5px; }
+#exec-updates .eu-table td, #exec-updates .eu-table tbody th { padding-top: 16px; padding-bottom: 16px; }
+#exec-updates .eu-table tbody tr:last-child > * { border-bottom: 0; padding-bottom: 2px; }
+#exec-updates .eu-warn::before { content: "\26A0"; content: "\26A0" / "Limit:"; color: var(--tell); font-size: 15px; }
+#exec-updates .eu-what { display: grid; grid-template-columns: 84px 1fr; gap: 20px; align-items: start; }
+#exec-updates .fw-card .eu-what p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.45; }
+#exec-updates .eu-page { width: 84px; height: 100px; }
+#exec-updates .eu-page--six { height: 80px; }
+#exec-updates .eu-page .sheet { fill: var(--paper); stroke: var(--ink-400); stroke-opacity: .55; stroke-width: 1.2; }
+#exec-updates .eu-page .ln { fill: var(--ink-400); fill-opacity: .5; }
+#exec-updates .eu-page .lt { fill: var(--ink-400); fill-opacity: .24; }
+#exec-updates .eu-page .ky { fill: var(--accent); }
+#exec-updates .eu-page .nd { fill: var(--ink-400); }
+#exec-updates .eu-page .nd2 { fill: var(--ink-400); fill-opacity: .7; }
+#exec-updates .eu-page .wire { fill: none; stroke: var(--ink-400); stroke-opacity: .6; stroke-width: 1; }
+#exec-updates .eu-page text { font-family: var(--sans); font-weight: 600; font-size: 12.5px; fill: var(--ink-800); }
+#exec-updates .eu-26 { display: grid; grid-template-columns: repeat(13, 9px); gap: 4px; margin-top: 9px; }
+#exec-updates .eu-26 i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink-400); }
+#exec-updates .eu-26 i.is-on { background: var(--ink-800); border-color: var(--ink-800); }
+@media (min-width: 1040px) { #exec-updates .eu-nb { white-space: nowrap; } }
+@media (max-width: 759px) {
+  #exec-updates .fw-tablewrap .eu-table { min-width: 0; display: block; }
+  #exec-updates .eu-table tbody, #exec-updates .eu-table tr, #exec-updates .eu-table th, #exec-updates .eu-table td { display: block; }
+  #exec-updates .eu-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #exec-updates .eu-table tbody tr { border-top: 2px solid var(--ink-800); padding: 14px 0 20px; }
+  #exec-updates .eu-table tbody tr:last-child { padding-bottom: 0; }
+  #exec-updates .eu-table tbody tr > *, #exec-updates .eu-table tbody tr:last-child > * { border: 0; padding: 0 0 12px; }
+  #exec-updates .eu-table tbody tr > .eu-lim, #exec-updates .eu-table tbody tr:last-child > .eu-lim { padding-bottom: 0; }
+  #exec-updates .eu-table td[data-l]::before { content: attr(data-l); content: attr(data-l) / ""; display: block; font-size: 13px; font-weight: 600; color: var(--ink-400); margin-bottom: 4px; }
+  #exec-updates .eu-table td.eu-lim { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 13.5px; }
+  #exec-updates .eu-table td.eu-lim::before { content: "\26A0"; content: "\26A0" / ""; color: var(--tell); }
+}
+/* the color as a forecast */
+#exec-updates .eu-fc { width: 100%; height: auto; }
+#exec-updates .eu-fc text { font-size: 15px; }
+#exec-updates .eu-fc .goal { stroke: var(--ink-800); stroke-width: 1.5; stroke-dasharray: 2 4; }
+#exec-updates .eu-fc .past { fill: none; stroke: var(--ink-800); stroke-width: 3; stroke-linecap: round; }
+#exec-updates .eu-fc .fr { fill: none; stroke: var(--tell); stroke-width: 2.5; stroke-dasharray: 7 6; }
+#exec-updates .eu-fc .fa { fill: none; stroke: var(--disc-calibration); stroke-width: 2.5; stroke-dasharray: 7 6; }
+#exec-updates .eu-fc .rr { fill: var(--tell); fill-opacity: .16; stroke: var(--tell); stroke-width: 1.5; }
+#exec-updates .eu-fc .ra { fill: var(--disc-calibration); fill-opacity: .2; stroke: var(--disc-calibration); stroke-width: 1.5; }
+#exec-updates .eu-fc .hr { fill: var(--tell); }
+#exec-updates .eu-fc .ha { fill: var(--disc-calibration); }
+#exec-updates .eu-fc .mr { fill: var(--tell); stroke: var(--cream-card); stroke-width: 2; }
+#exec-updates .eu-fc .ma { fill: var(--disc-calibration); stroke: var(--cream-card); stroke-width: 2; stroke-linejoin: round; }
+#exec-updates .eu-fc .ld { stroke: var(--ink-800); stroke-width: 1.5; }
+#exec-updates .eu-fc .chg { fill: var(--accent); }
+#exec-updates .eu-fc .now { fill: var(--ink-800); }
+#exec-updates .eu-fc .s { font-weight: 600; fill: var(--ink-800); }
+@media (max-width: 1039px) { #exec-updates .eu-fc { max-width: 460px; } #exec-updates .eu-fc text { font-size: 21px; } }
+@media (max-width: 380px) { #exec-updates .eu-fc text { font-size: 22.5px; } }
+/* biased reports */
+#exec-updates .eu-bias { margin: 6px 0 18px; }
+#exec-updates .eu-bias__br { width: 60%; border: 1px solid var(--ink-400); border-bottom: 0; height: 8px; margin-bottom: 5px; }
+#exec-updates .eu-bias__t { width: 60%; text-align: center; font-size: 13.5px; line-height: 1.4; color: var(--ink-800); margin-bottom: 5px; }
+#exec-updates .eu-bias .fw-split { margin: 0; }
+#exec-updates .eu-bias__x { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-400); margin-top: 5px; }
+/* 6-12 graph */
+#exec-updates .eu-wbr { display: grid; gap: 14px; margin: 4px 0 6px; }
+#exec-updates .eu-wbr__two { display: grid; gap: 14px 22px; }
+#exec-updates .eu-g { width: 100%; max-width: 400px; height: auto; }
+#exec-updates .eu-g text { font-size: 13.5px; }
+@media (max-width: 1100px) { #exec-updates .eu-g text { font-size: 17px; } }
+@media (max-width: 380px) { #exec-updates .eu-g text { font-size: 19px; } }
+@media (max-width: 340px) { #exec-updates .eu-g text { font-size: 21px; } }
+@media (min-width: 640px) and (max-width: 1039px) { #exec-updates .eu-wbr .ps-pair__side > figure > .eu-g { max-width: calc(50% - 11px); } }
+#exec-updates .eu-g .bd { fill: var(--ink-400); fill-opacity: .13; }
+#exec-updates .eu-g .tg { stroke: var(--ink-800); stroke-width: 1.5; stroke-dasharray: 5 4; }
+#exec-updates .eu-g .ax { stroke: var(--ink-400); stroke-opacity: .5; }
+#exec-updates .eu-g .pl { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+#exec-updates .eu-g .pt { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
+#exec-updates .eu-g .bx { fill: var(--paper); stroke: var(--tell); stroke-width: 3; }
+#exec-updates .eu-wbr .ps-pair__side { display: flex; flex-direction: column; gap: 10px; }
+#exec-updates .fw-card .eu-wbr .ps-pair__side > p { font-size: 15px; }
+#exec-updates .eu-wbr figure { margin: 0; }
+#exec-updates .eu-wbr .ps-pair__side > :last-child { margin-top: auto; }
+#exec-updates .eu-wkey { margin: 12px 0 16px !important; }
+#exec-updates .eu-wbr figcaption { font-size: 13.5px; line-height: 1.35; color: var(--ink-800); font-weight: 600; margin: 0 0 4px; }
+#exec-updates .eu-swb { width: 26px; height: 14px; background: rgba(107,100,86,.22); }
+#exec-updates .eu-swt { width: 26px; border-top: 2px dashed var(--ink-800); }
+#exec-updates .eu-sws { width: 13px; height: 13px; border-radius: 50%; border: 3px solid var(--tell); }
+@media (min-width: 640px) { #exec-updates .eu-wbr__two { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1040px) { #exec-updates .eu-wbr { grid-template-columns: 1fr 2fr; } }
+/* owner or messenger */
+#exec-updates .eu-fork { margin: 6px 0 18px; flex: 1; display: flex; flex-direction: column; }
+#exec-updates .fw-card .eu-fork .ps-pair__side { padding: 16px 16px 18px; }
+#exec-updates .fw-card .eu-fork .ps-pair__side > .ps-pair__t { margin-bottom: 0; }
+#exec-updates .eu-fork .eu-dos { margin-top: 10px; }
+#exec-updates .fw-card .eu-fork__q { font-family: var(--serif); font-size: 22px; line-height: 1.25; color: var(--ink-800); text-align: center; border: 2px solid var(--accent); background: rgba(124,58,237,.08); border-radius: 4px; padding: 13px 18px; margin: 0 auto; width: fit-content; }
+#exec-updates .eu-fork__w { position: relative; height: 44px; }
+#exec-updates .eu-fork__w::before { content: ""; position: absolute; left: 50%; top: 0; height: 18px; border-left: 2px solid var(--ink-400); }
+#exec-updates .eu-fork__w::after { content: ""; position: absolute; left: 20%; right: 30%; top: 18px; bottom: 0; border: 2px solid var(--ink-400); border-bottom: 0; }
+#exec-updates .eu-fork__s { flex: 1; display: grid; grid-template-columns: 2fr 3fr; gap: 14px; }
+#exec-updates .eu-fork .ps-pair__side { border: 1px solid var(--hair); border-top: 3px solid var(--sh-accent); border-radius: 0 0 var(--radius) var(--radius); }
+#exec-updates .eu-role { color: var(--accent-deep); }
+#exec-updates .eu-dos { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: 16px; font-size: 15px; line-height: 1.5; }
+#exec-updates .eu-dos li { display: grid; grid-template-columns: 14px 1fr; gap: 8px; }
+#exec-updates .eu-dos li::before { content: "\2713"; content: "\2713" / ""; color: var(--fix); font-weight: 700; }
+#exec-updates .eu-dos li.is-x::before { content: "\2715"; content: "\2715" / ""; color: var(--tell); }
+@media (max-width: 1039px) { #exec-updates .fw-card .eu-fork__q { font-size: 20px; } #exec-updates .eu-dos { gap: 9px; } #exec-updates .eu-fork__s { grid-template-columns: 1fr; } #exec-updates .eu-fork__w { height: 16px; } #exec-updates .eu-fork__w::before { height: 16px; } #exec-updates .eu-fork__w::after { display: none; } }
+/* news order */
+#exec-updates .eu-ord { list-style: none; margin: 2px 0 14px; padding: 0; }
+#exec-updates .eu-ord li { border-top: 1px solid var(--hair); padding: 12px 0 13px; }
+#exec-updates .fw-card .eu-ord p { margin: 0; }
+#exec-updates .fw-card .eu-ord p + p, #exec-updates .fw-card .eu-ord .eu-strip + p { margin-top: 8px; }
+#exec-updates .eu-strip { display: flex; gap: 3px; margin-top: 9px; font-size: 13.5px; line-height: 1.25; }
+#exec-updates .eu-strip span { flex: 1 1 0; display: grid; place-items: center; text-align: center; min-height: 34px; padding: 4px 8px; border-radius: 3px; border: 1.5px solid transparent; }
+#exec-updates .eu-strip .is-bad { background: var(--tell); color: #fff; font-weight: 600; }
+#exec-updates .eu-strip .is-good { border-color: var(--fix); color: var(--ink-800); background: rgba(47,111,94,.08); }
+#exec-updates .eu-strip .is-act { background: var(--accent-deep); color: #fff; font-weight: 600; }
+#exec-updates .eu-strip .is-open { flex: .6 1 0; border: 0; padding: 0; }
+#exec-updates .eu-strip .is-open::before { content: ""; width: 100%; border-top: 2px dashed var(--ink-400); }
+/* update rhythm */
+#exec-updates .eu-beat { margin: 4px 0 16px; display: grid; gap: 12px; }
+#exec-updates .eu-beat__r { display: grid; gap: 5px; font-size: 13.5px; line-height: 1.35; color: var(--ink-800); }
+#exec-updates .eu-beat__t { position: relative; height: 32px; border-radius: 4px; background: var(--sh-track); overflow: hidden; }
+#exec-updates .eu-beat__t i { position: absolute; top: 0; bottom: 0; width: 3.4%; background: var(--accent); }
+#exec-updates .eu-beat__t.is-no i { background: var(--tell); }
+#exec-updates .eu-beat figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#exec-updates .eu-msg { border: 1px solid var(--ink-400); border-radius: 4px 4px 4px 0; background: var(--paper); padding: 6px 18px; margin: 4px 0 14px; }
+#exec-updates .eu-msg ul { list-style: none; margin: 0; padding: 0; }
+#exec-updates .eu-msg li { position: relative; padding: 9px 0 9px 22px; font-family: var(--serif); font-size: 17.5px; line-height: 1.25; color: var(--ink-800); }
+#exec-updates .eu-msg li::before { content: ""; position: absolute; left: 0; top: 15px; width: 9px; height: 9px; border-radius: 2px; background: var(--accent); }
+#exec-updates .eu-msg li + li { border-top: 1px solid var(--hair); }
+/* late surprises */
+#exec-updates .eu-late { display: grid; grid-template-columns: auto 14px 1fr; gap: 0 12px; align-items: center; margin: 4px 0 10px; font-size: 13.5px; line-height: 1.35; color: var(--ink-800); }
+#exec-updates .eu-late__g { display: grid; gap: 6px; }
+#exec-updates .eu-run { position: relative; display: flex; align-items: center; gap: 22px; padding: 7px 14px; border: 2px solid transparent; border-radius: 4px; }
+#exec-updates .eu-run::before { content: ""; position: absolute; left: 20px; right: 20px; top: 50%; border-top: 1.5px solid var(--ink-400); opacity: .45; }
+#exec-updates .eu-run i { position: relative; }
+#exec-updates .eu-run.is-late { border-color: var(--accent); background: rgba(124,58,237,.08); }
+#exec-updates .eu-late__b { align-self: stretch; border: 1.5px solid var(--ink-400); border-left: 0; }
+#exec-updates .eu-swl { width: 26px; height: 14px; border: 2px solid var(--accent); border-radius: 3px; background: rgba(124,58,237,.08); }
+#exec-updates .eu-bias .fw-key { margin: 9px 0 0; font-size: 13px; color: var(--ink-400); }
+/* several levels give the same answer */
+#exec-updates .eu-agree { display: grid; grid-template-columns: 170px 12px 1fr; gap: 0 14px; align-items: center; margin: 2px 0 16px; font-size: 14px; line-height: 1.4; color: var(--ink-800); }
+#exec-updates .eu-agree .eu-late__b { margin: 8px 0; }
+#exec-updates .eu-lv { width: 100%; height: auto; }
+#exec-updates .eu-lv .pp { fill: var(--ink-400); }
+#exec-updates .eu-lv .st { fill: none; stroke: var(--ink-400); stroke-opacity: .5; stroke-width: 1.5; }
+#exec-updates .eu-lv .ws { stroke: var(--ink-400); stroke-opacity: .5; stroke-width: 1.5; stroke-dasharray: 2 4; }
+#exec-updates .eu-lv .gm { fill: var(--fix); }
+#exec-updates .eu-agree b { display: block; }
+#exec-updates .eu-agree small { display: block; font-size: 13px; color: var(--ink-400); margin-top: 3px; }
+@media (min-width: 860px) {
+  #exec-updates .eu-side { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr auto; column-gap: 34px; }
+  #exec-updates .eu-side > .fw-fig { grid-column: 2; grid-row: 1 / 5; }
+  #exec-updates .eu-side > .fw-limit { grid-column: 1 / -1; }
+}
+@media (min-width: 1040px) { #exec-updates .eu-run { gap: 34px; } }
+@media (max-width: 420px) { #exec-updates .eu-agree { grid-template-columns: 136px 10px 1fr; gap: 0 10px; } #exec-updates .eu-run { gap: 17px; padding-left: 10px; padding-right: 10px; } }
+@media (max-width: 340px) { #exec-updates .eu-late { gap: 0 8px; } #exec-updates .eu-run { gap: 9px; padding-left: 7px; padding-right: 7px; } }
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#exec-updates-choose" data-target="Choose the opening"><span class="ps-rail__label">Choose the opening</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#exec-updates-status" data-target="Keep the status true"><span class="ps-rail__label">Keep the status true</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#exec-updates-badnews" data-target="Deliver bad news"><span class="ps-rail__label">Deliver bad news</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#exec-updates-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#exec-updates-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#exec-updates-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="exec-updates">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#decide">Decide and plan</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Executive updates and bad news</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> The people who run your company ask how your project is going, and part of the answer is bad. This page helps you choose what to say first, report a status they can trust, and deliver the bad news.</p></div>
+  <p class="fw-start"><b>Start here:</b> Open your next message to your manager with three things: the update, the one thing you need, and the date you need it by (“Update, ask, date” in the first table).</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#exec-updates-choose"><b>Choose the opening</b><span>five formats by situation</span></a></li><li><a href="#exec-updates-status"><b>Keep the status true</b><span>a color people can trust</span></a></li><li><a href="#exec-updates-badnews"><b>Deliver bad news</b><span>your role, what to say first</span></a></li><li><a href="#exec-updates-measure"><b>Measure it</b><span>red projects that gave no warning</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#exec-updates-opening">What goes in the first line?</a></li><li><a href="#exec-updates-color">Is this amber or red?</a></li><li><a href="#exec-updates-reports">Why was it green until last week?</a></li><li><a href="#exec-updates-missed">How do I tell leadership we missed?</a></li><li><a href="#exec-updates-outage">How often to update executives in an outage?</a></li><li><a href="#exec-updates-late">Do our projects turn red too late?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="exec-updates-choose" data-screen-label="Choose the opening"><div class="ps-inner">
+  <h2 class="ps-h2">Choose the opening</h2>
+  <p class="fw-why">The opening is the first thing an executive reads, so say early what you want from them. Pick one of five formats by your situation.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="exec-updates-opening">
+      <div class="eu-top"><p class="eu-lead"><b>Open with your recommendation</b> (→ <a class="fw-ref" href="../../guide/operating-system/index.html">Operating system guide</a>, rule 3). Exceptions <span class="fw-ours">(our view)</span>: SCQA, SBAR and bad news (below).</p>
+        <p class="eu-legend" data-viz><span><i class="eu-keybar"></i>recommendation, ask or answer</span><span>Schematic</span></p></div>
+      <div class="fw-tablewrap"><table class="fw-table eu-table" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" style="width:20%">Format</th><th scope="col" role="columnheader" style="width:42%">What goes in</th><th scope="col" role="columnheader" style="width:17%">Choose it when <span class="fw-ours">(our view)</span></th><th scope="col" role="columnheader" class="eu-warn"></th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">BLUF, <span class="eu-nb">bottom line up front</span> <small><a href="https://corpslakes.erdc.dren.mil/partners/pdfs/AR_25-50%20Preparing%20and%20Managing%20Correspondence%202020.pdf" target="_blank" rel="noopener">US Army Regulation 25-50, 2020</a></small></th>
+            <td role="cell" data-l="What goes in"><div class="eu-what"><svg class="eu-page" viewBox="0 0 84 100" aria-hidden="true" data-viz><rect class="sheet" x=".75" y=".75" width="82.5" height="98.5" rx="3"/><rect class="ln" x="11" y="13.5" width="40" height="5" rx="1.5"/><rect class="ky" x="11" y="27.5" width="62" height="11" rx="2"/><rect class="lt" x="11" y="52" width="62" height="4" rx="1.5"/><rect class="lt" x="11" y="62" width="58" height="4" rx="1.5"/><rect class="lt" x="11" y="72" width="62" height="4" rx="1.5"/><rect class="lt" x="11" y="82" width="34" height="4" rx="1.5"/></svg><div>One sentence on why you write, then the <b>recommendation, conclusion or most important information</b>. Test: understood “in a single rapid reading”.</div></div></td>
+            <td role="cell" data-l="Choose it when (our view)">A message is read once.</td><td role="cell" class="eu-lim"><div>Too thin when people disagree <span class="fw-ours">(our view)</span>.</div></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Update, ask, date <small><a href="https://newsletter.weskao.com/p/how-to-get-faster-approval-from-your-manager" target="_blank" rel="noopener">Wes Kao, 2025</a></small></th>
+            <td role="cell" data-l="What goes in"><div class="eu-what"><svg class="eu-page" viewBox="0 0 84 100" aria-hidden="true" data-viz><rect class="sheet" x=".75" y=".75" width="82.5" height="98.5" rx="3"/><text x="10" y="28.4">X</text><rect class="ln" x="27" y="21.5" width="46" height="5" rx="1.5"/><text x="10" y="54.4">Y</text><rect class="ky" x="27" y="44.5" width="46" height="11" rx="2"/><text x="10" y="80.4">Z</text><rect class="ln" x="27" y="73.5" width="24" height="5" rx="1.5"/></svg><div>Give “an update about X, and <b>the thing I need from you is Y</b>, ideally by Z date.” Name risks before anyone asks.</div></div></td>
+            <td role="cell" data-l="Choose it when (our view)">You need one thing from one manager.</td><td role="cell" class="eu-lim"><div>Nothing to ask? Write “no action needed” <span class="fw-ours">(our view)</span>.</div></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">SCQA on a pyramid <small><a href="https://www.barbaraminto.com/concept" target="_blank" rel="noopener">Barbara Minto</a>; <span class="eu-nb">this version <a href="https://lethain.com/present-to-executives/" target="_blank" rel="noopener">Will Larson, 2021</a></span></small></th>
+            <td role="cell" data-l="What goes in"><div class="eu-what"><svg class="eu-page" viewBox="0 0 84 100" aria-hidden="true" data-viz><rect class="sheet" x=".75" y=".75" width="82.5" height="98.5" rx="3"/><text x="10" y="16.4">S</text><rect class="ln" x="27" y="9.5" width="38" height="5" rx="1.5"/><text x="10" y="29.4">C</text><rect class="ln" x="27" y="22.5" width="46" height="5" rx="1.5"/><text x="10" y="42.4">Q</text><rect class="ln" x="27" y="35.5" width="30" height="5" rx="1.5"/><text x="10" y="56.4">A</text><rect class="ky" x="27" y="46.5" width="46" height="11" rx="2"/><path class="wire" d="M42 58V64M16 70V64H68V70M42 64V70"/><rect class="nd" x="11" y="69" width="10" height="7" rx="1.5"/><path class="wire" d="M16 76V86M8 87V81H24V87"/><circle class="nd2" cx="8" cy="89" r="2.6"/><circle class="nd2" cx="16" cy="89" r="2.6"/><circle class="nd2" cx="24" cy="89" r="2.6"/><rect class="nd" x="37" y="69" width="10" height="7" rx="1.5"/><path class="wire" d="M42 76V86M34 87V81H50V87"/><circle class="nd2" cx="34" cy="89" r="2.6"/><circle class="nd2" cx="42" cy="89" r="2.6"/><circle class="nd2" cx="50" cy="89" r="2.6"/><rect class="nd" x="63" y="69" width="10" height="7" rx="1.5"/><path class="wire" d="M68 76V86M60 87V81H76V87"/><circle class="nd2" cx="60" cy="89" r="2.6"/><circle class="nd2" cx="68" cy="89" r="2.6"/><circle class="nd2" cx="76" cy="89" r="2.6"/></svg><div>First paragraph: <b>Situation, Complication, Question, Answer.</b> Below: three reasons, each with up to three supporting points, most important first.<p class="fw-plain">Example (ours): Sales grow. Refunds doubled. What do we fix first? The size guide.</p></div></div></td>
+            <td role="cell" data-l="Choose it when (our view)">A decision needs written reasons.</td><td role="cell" class="eu-lim"><div>Larson: full pyramid only if people find you hard to follow.</div></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">SBAR <small><a href="https://www.ihi.org/library/tools/sbar-tool-situation-background-assessment-recommendation" target="_blank" rel="noopener">Leonard et al., Kaiser Permanente</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7700115/" target="_blank" rel="noopener" class="eu-nb">US Navy origin reported</a></small></th>
+            <td role="cell" data-l="What goes in"><div class="eu-what"><svg class="eu-page" viewBox="0 0 84 100" aria-hidden="true" data-viz><rect class="sheet" x=".75" y=".75" width="82.5" height="98.5" rx="3"/><text x="10" y="20.4">S</text><rect class="ln" x="27" y="13.5" width="40" height="5" rx="1.5"/><text x="10" y="42.4">B</text><rect class="ln" x="27" y="35.5" width="46" height="5" rx="1.5"/><text x="10" y="64.4">A</text><rect class="ln" x="27" y="57.5" width="36" height="5" rx="1.5"/><text x="10" y="87.4">R</text><rect class="ky" x="27" y="77.5" width="46" height="11" rx="2"/></svg><div><b>Situation</b> (the problem), <b>Background</b> (what led to it), <b>Assessment</b> (what you think), <b>Recommendation</b> (what you want).</div></div></td>
+            <td role="cell" data-l="Choose it when (our view)">You escalate to someone who was not there.</td><td role="cell" class="eu-lim"><div>Evidence only from healthcare, of low quality: 8 of 26 patient outcomes significantly better (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6112409/" target="_blank" rel="noopener">review of 11 studies, 2018</a>).<span class="eu-26" data-viz aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Six-page memo <small>Amazon; <a href="https://www.aboutamazon.com/news/company-news/2017-letter-to-shareholders" target="_blank" rel="noopener">Jeff Bezos, 2017 letter</a></small></th>
+            <td role="cell" data-l="What goes in"><div class="eu-what"><svg class="eu-page eu-page--six" viewBox="0 8 84 80" aria-hidden="true" data-viz><rect class="sheet" x="0.75" y="8.75" width="24.5" height="36" rx="2"/><rect class="ln" x="4.75" y="15.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="4.75" y="20.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="4.75" y="25.75" width="14" height="2.4" rx="1"/><rect class="ln" x="4.75" y="30.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="4.75" y="35.75" width="11" height="2.4" rx="1"/><rect class="sheet" x="29.75" y="8.75" width="24.5" height="36" rx="2"/><rect class="ln" x="33.75" y="15.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="33.75" y="20.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="33.75" y="25.75" width="14" height="2.4" rx="1"/><rect class="ln" x="33.75" y="30.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="33.75" y="35.75" width="11" height="2.4" rx="1"/><rect class="sheet" x="58.75" y="8.75" width="24.5" height="36" rx="2"/><rect class="ln" x="62.75" y="15.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="62.75" y="20.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="62.75" y="25.75" width="14" height="2.4" rx="1"/><rect class="ln" x="62.75" y="30.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="62.75" y="35.75" width="11" height="2.4" rx="1"/><rect class="sheet" x="0.75" y="51.75" width="24.5" height="36" rx="2"/><rect class="ln" x="4.75" y="58.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="4.75" y="63.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="4.75" y="68.75" width="14" height="2.4" rx="1"/><rect class="ln" x="4.75" y="73.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="4.75" y="78.75" width="11" height="2.4" rx="1"/><rect class="sheet" x="29.75" y="51.75" width="24.5" height="36" rx="2"/><rect class="ln" x="33.75" y="58.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="33.75" y="63.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="33.75" y="68.75" width="14" height="2.4" rx="1"/><rect class="ln" x="33.75" y="73.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="33.75" y="78.75" width="11" height="2.4" rx="1"/><rect class="sheet" x="58.75" y="51.75" width="24.5" height="36" rx="2"/><rect class="ln" x="62.75" y="58.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="62.75" y="63.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="62.75" y="68.75" width="14" height="2.4" rx="1"/><rect class="ln" x="62.75" y="73.75" width="16.5" height="2.4" rx="1"/><rect class="ln" x="62.75" y="78.75" width="11" height="2.4" rx="1"/></svg><div>Full sentences, <b>no slides, read in silence</b> as the meeting starts.</div></div></td>
+            <td role="cell" data-l="Choose it when (our view)">A large decision, over a week away.</td><td role="cell" class="eu-lim"><div>Bezos: a great one may take a week or more.</div></td></tr>
+        </tbody></table></div>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="exec-updates-status" data-screen-label="Keep the status true"><div class="ps-inner">
+  <h2 class="ps-h2">Keep the status true</h2>
+  <p class="fw-why">A status is one color per project: green for on track, amber (yellow) for at risk, red for unlikely to hit the goal unless something changes. A false green hides a problem from the people who could help.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" id="exec-updates-color" data-entry="Color as a forecast">
+      <h3 class="fw-card__name">Color as a forecast</h3>
+      <p class="fw-src">Amazon: Bryar and Carr, quoted by <a href="https://commoncog.com/the-amazon-weekly-business-review/" target="_blank" rel="noopener" class="eu-nb">Commoncog, 2024</a>; UK government, <a href="https://www.gov.uk/government/publications/infrastructure-and-projects-authority-annual-report-2023-24/infrastructure-and-projects-authority-annual-report-2023-24-html" target="_blank" rel="noopener">2023–24</a> and <a href="https://www.gov.uk/government/publications/nista-major-projects-annual-report-2025-26/nista-major-projects-annual-report-2025-26" target="_blank" rel="noopener">2025–26</a></p>
+      <p>A color states the <b>chance to hit the goal if nothing changes</b>.</p>
+      <figure class="fw-fig" data-viz><svg class="eu-fc" viewBox="0 14 500 204" role="img" aria-label="Schematic: if nothing changes, red is not likely to hit the goal; the change would make it amber."><path class="past" d="M16 212L52 200L92 194L130 176"/><path class="fr" d="M138 175L420 131"/><path class="fa" d="M207 160L319 87"/><rect class="ra" x="322" y="24" width="16" height="112" rx="2"/><rect class="ha" x="322" y="24" width="16" height="54" rx="2"/><rect class="rr" x="422" y="74" width="16" height="112" rx="2"/><rect class="hr" x="422" y="74" width="16" height="4" rx="1"/><path class="goal" d="M16 78H484"/><path class="ma" d="M330 67L343 90H317Z"/><rect class="mr" x="419" y="119" width="22" height="22" rx="3"/><circle class="now" cx="130" cy="176" r="6"/><rect class="chg" x="192" y="157" width="16" height="16" rx="2" transform="rotate(45 200 165)"/><text x="16" y="68">goal</text><text x="306" y="50" text-anchor="end">chance to hit the goal</text><path class="ld" d="M310 45H321"/><text x="122" y="202">today</text><text class="s" x="210" y="142" text-anchor="end">the change</text><text x="214" y="202">if nothing changes</text><text class="s" x="346" y="64">amber</text><text class="s" x="448" y="136">red</text></svg><p class="eu-legend"><span>Schematic</span></p></figure>
+      <div class="ps-pair">
+        <div class="ps-pair__side"><p>Amazon <i class="eu-m eu-m--in is-r"></i>red: “not likely to hit the goal unless something meaningful changes”.</p></div>
+        <div class="ps-pair__side"><p>UK: <i class="eu-m eu-m--in is-a"></i>amber issues “appear resolvable” and, “if addressed promptly, should not present a cost/schedule overrun”; <i class="eu-m eu-m--in is-r"></i>red ones do not appear resolvable.</p></div>
+      </div>
+      <p>So <b>each red must name the change</b> that would make it amber <span class="fw-ours">(our view)</span>.</p>
+      <p class="fw-plain">Example (ours): “Red for May 1. Amber if we cut the export or add an engineer.”</p>
+      <p>In UK government, an independent reviewer (NISTA) <b>replaces the project owner’s rating with its own</b> if it supported or checked the project in the past six months. For your largest bets, <b>ask someone outside the project to rate it too</b>; if the two colors differ, report the outsider’s <span class="fw-ours">(our view)</span>.</p>
+      <p class="fw-limit"><span>Red does not mean failure (NISTA).</span></p>
+    </article>
+    <article class="fw-card is-half" id="exec-updates-reports" data-entry="Optimistic reports and the MUM effect">
+      <h3 class="fw-card__name">Optimistic reports and the MUM effect</h3>
+      <p class="fw-src"><a href="https://sloanreview.mit.edu/article/the-pitfalls-of-project-status-reporting/" target="_blank" rel="noopener">Keil et al., MIT SMR, 2014</a>; MUM: <a href="https://doi.org/10.2307/2786156" target="_blank" rel="noopener">Rosen and Tesser, 1970</a></p>
+      <p>“Mum” means silent: <b>people tend to hold back bad news</b>. In a controlled study, they passed it on less readily than good news.</p>
+      <p>Reports by 56 software project managers were <b>biased 60% of the time</b>, more than twice as often optimistic as pessimistic (<a href="https://sloanreview.mit.edu/wp-content/uploads/2014/03/2786f52352.pdf" target="_blank" rel="noopener">Snow et al., 2007, cited there</a>).</p>
+      <figure class="eu-bias" data-viz aria-hidden="true"><div class="eu-bias__t">biased 60% of the time</div><div class="eu-bias__br"></div><div class="fw-split"><span style="--v:42%"></span><span class="is-2" style="--v:18%"></span><span class="is-rest" style="--v:40%"></span></div><div class="eu-bias__x"><span>0%</span><span>100%</span></div><ul class="fw-key fw-key--row"><li><span>optimistic</span></li><li class="is-2"><span>pessimistic (split schematic)</span></li></ul></figure>
+      <p>Staff reported problems less if they <b>felt responsible</b> or thought there was <b>time to fix them</b>.</p>
+      <p>So <b>ask people at several levels</b> near the work (Keil’s advice), and trust a green more when they agree.</p>
+      <div class="eu-agree" data-viz aria-hidden="true"><svg class="eu-lv" viewBox="0 0 170 106" aria-hidden="true"><path class="st" d="M2 34H46V68H90V102H134"/><g transform="translate(14 7)"><circle class="pp" cx="10" cy="5.5" r="5.5"/><path class="pp" d="M0 25C0 16 4 13 10 13S20 16 20 25Z"/></g><g transform="translate(58 41)"><circle class="pp" cx="10" cy="5.5" r="5.5"/><path class="pp" d="M0 25C0 16 4 13 10 13S20 16 20 25Z"/></g><g transform="translate(102 75)"><circle class="pp" cx="10" cy="5.5" r="5.5"/><path class="pp" d="M0 25C0 16 4 13 10 13S20 16 20 25Z"/></g><path class="ws" d="M40 20H146M84 54H146M128 88H146"/><circle class="gm" cx="156" cy="20" r="7"/><circle class="gm" cx="156" cy="54" r="7"/><circle class="gm" cx="156" cy="88" r="7"/></svg><div class="eu-late__b"></div><div>several levels agree: <b>trust a green more</b><small>Schematic</small></div></div>
+      <p class="fw-limit"><span>A powerful sponsor (executive backer), or aggressive audits where trust is low, can make reports less accurate. 60% is no base rate (usual share) for product updates. MUM study: abstract only.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Weekly Business Review, 6-12 graph">
+      <h3 class="fw-card__name">Weekly Business Review, 6-12 graph</h3>
+      <p class="fw-src">Amazon; <a href="https://commoncog.com/the-amazon-weekly-business-review/" target="_blank" rel="noopener">Cedric Chin, 2024</a>, taught by Colin Bryar</p>
+      <p class="fw-plain">A weekly meeting where owners explain their metrics.</p>
+      <p>Draw each metric’s <b>last 6 weeks</b> (a dot a week) beside its <b>last 12 months</b> (a dot a month). Discuss the inputs you control; only report outputs (the results).</p>
+      <div class="eu-wbr">
+        <div class="ps-pair__side"><p><b>Routine variation</b> (normal ups and downs): the owner says “nothing to see here”.</p><figure data-viz><svg class="eu-g" viewBox="0 32 340 150" role="img" aria-label="Schematic, last 6 weeks beside last 12 months: routine variation"><path class="bd" d="M2 43H117V108H2ZM136 43H338V108H136Z"/><path class="ax" d="M2 158H117M136 158H338"/><polyline class="pl" points="12.0,80 31.0,57 50.0,89 69.0,69 88.0,97 107.0,74"/><polyline class="pl" points="146.0,83 162.6,63 179.2,94 195.8,72 212.4,55 229.0,86 245.6,69 262.2,97 278.8,77 295.4,60 312.0,89 328.6,74"/><circle class="pt" cx="12" cy="80" r="4"/><circle class="pt" cx="31" cy="57" r="4"/><circle class="pt" cx="50" cy="89" r="4"/><circle class="pt" cx="69" cy="69" r="4"/><circle class="pt" cx="88" cy="97" r="4"/><circle class="pt" cx="107" cy="74" r="4"/><circle class="pt" cx="146.0" cy="83" r="4"/><circle class="pt" cx="162.6" cy="63" r="4"/><circle class="pt" cx="179.2" cy="94" r="4"/><circle class="pt" cx="195.8" cy="72" r="4"/><circle class="pt" cx="212.4" cy="55" r="4"/><circle class="pt" cx="229.0" cy="86" r="4"/><circle class="pt" cx="245.6" cy="69" r="4"/><circle class="pt" cx="262.2" cy="97" r="4"/><circle class="pt" cx="278.8" cy="77" r="4"/><circle class="pt" cx="295.4" cy="60" r="4"/><circle class="pt" cx="312.0" cy="89" r="4"/><circle class="pt" cx="328.6" cy="74" r="4"/><text x="59.5" y="177" text-anchor="middle">last 6 weeks</text><text x="237" y="177" text-anchor="middle">last 12 months</text></svg></figure></div>
+        <div class="ps-pair__side ps-pair__side--no"><p><b>An exception, or a target missed for a few weeks:</b> explain it, or say “we don’t know and are still investigating”.</p><div class="eu-wbr__two"><figure data-viz><figcaption>An exception</figcaption><svg class="eu-g" viewBox="0 32 340 150" role="img" aria-label="Schematic, last 6 weeks beside last 12 months: an exception"><path class="bd" d="M2 43H117V108H2ZM136 43H338V108H136Z"/><path class="ax" d="M2 158H117M136 158H338"/><polyline class="pl" points="12.0,74 31.0,89 50.0,63 69.0,83 88.0,145 107.0,72"/><polyline class="pl" points="146.0,72 162.6,89 179.2,60 195.8,80 212.4,94 229.0,69 245.6,83 262.2,63 278.8,91 295.4,74 312.0,66 328.6,86"/><circle class="pt" cx="12" cy="74" r="4"/><circle class="pt" cx="31" cy="89" r="4"/><circle class="pt" cx="50" cy="63" r="4"/><circle class="pt" cx="69" cy="83" r="4"/><circle class="bx" cx="88" cy="145" r="5"/><circle class="pt" cx="107" cy="72" r="4"/><circle class="pt" cx="146.0" cy="72" r="4"/><circle class="pt" cx="162.6" cy="89" r="4"/><circle class="pt" cx="179.2" cy="60" r="4"/><circle class="pt" cx="195.8" cy="80" r="4"/><circle class="pt" cx="212.4" cy="94" r="4"/><circle class="pt" cx="229.0" cy="69" r="4"/><circle class="pt" cx="245.6" cy="83" r="4"/><circle class="pt" cx="262.2" cy="63" r="4"/><circle class="pt" cx="278.8" cy="91" r="4"/><circle class="pt" cx="295.4" cy="74" r="4"/><circle class="pt" cx="312.0" cy="66" r="4"/><circle class="pt" cx="328.6" cy="86" r="4"/><text x="59.5" y="177" text-anchor="middle">last 6 weeks</text><text x="237" y="177" text-anchor="middle">last 12 months</text></svg></figure><figure data-viz><figcaption>A target missed for a few weeks</figcaption><svg class="eu-g" viewBox="0 32 340 150" role="img" aria-label="Schematic, last 6 weeks beside last 12 months: a target missed for a few weeks"><path class="tg" d="M2 94H117M136 94H338"/><text x="338" y="112" text-anchor="end">target</text><path class="ax" d="M2 158H117M136 158H338"/><polyline class="pl" points="12.0,63 31.0,52 50.0,72 69.0,114 88.0,128 107.0,120"/><polyline class="pl" points="146.0,57 162.6,74 179.2,49 195.8,66 212.4,55 229.0,72 245.6,46 262.2,60 278.8,69 295.4,52 312.0,63 328.6,83"/><circle class="pt" cx="12" cy="63" r="4"/><circle class="pt" cx="31" cy="52" r="4"/><circle class="pt" cx="50" cy="72" r="4"/><circle class="bx" cx="69" cy="114" r="5"/><circle class="bx" cx="88" cy="128" r="5"/><circle class="bx" cx="107" cy="120" r="5"/><circle class="pt" cx="146.0" cy="57" r="4"/><circle class="pt" cx="162.6" cy="74" r="4"/><circle class="pt" cx="179.2" cy="49" r="4"/><circle class="pt" cx="195.8" cy="66" r="4"/><circle class="pt" cx="212.4" cy="55" r="4"/><circle class="pt" cx="229.0" cy="72" r="4"/><circle class="pt" cx="245.6" cy="46" r="4"/><circle class="pt" cx="262.2" cy="60" r="4"/><circle class="pt" cx="278.8" cy="69" r="4"/><circle class="pt" cx="295.4" cy="52" r="4"/><circle class="pt" cx="312.0" cy="63" r="4"/><circle class="pt" cx="328.6" cy="83" r="4"/><text x="59.5" y="177" text-anchor="middle">last 6 weeks</text><text x="237" y="177" text-anchor="middle">last 12 months</text></svg></figure></div></div>
+      </div>
+      <p class="eu-legend eu-wkey" data-viz><span><i class="eu-swb"></i>routine variation</span><span><i class="eu-swt"></i>target</span><span><i class="eu-sws"></i>explain it</span><span>Schematic</span></p>
+      <p class="fw-limit"><span>One company’s practice. Routine or not? → <a class="fw-ref" href="../tracking-and-diagnosis/index.html">Tracking plans and metric drops</a>.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="exec-updates-badnews" data-screen-label="Deliver bad news"><div class="ps-inner">
+  <h2 class="ps-h2">Deliver bad news</h2>
+  <p class="fw-why">Something slipped or broke, and leadership has to hear it from you. This part covers your role, what to say first, and how often to write in an outage, when the product is down.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" id="exec-updates-missed" data-entry="Owner or messenger, sort first">
+      <h3 class="fw-card__name">Owner or messenger, sort first</h3>
+      <p class="fw-src">messenger: <a href="https://newsletter.weskao.com/p/delivering-bad-news-thats-not-your-fault" target="_blank" rel="noopener">Wes Kao, 2024</a>; owner: <a href="https://levelupwithethanevans.substack.com/p/up-your-game-to-influence-senior" target="_blank" rel="noopener">Ethan Evans, 2024</a>; <span class="fw-ours">our pairing</span></p>
+      <div class="eu-fork">
+        <p class="eu-fork__q">Did you cause any part of it?</p>
+        <div class="eu-fork__w" data-viz aria-hidden="true"></div>
+        <div class="eu-fork__s">
+          <div class="ps-pair__side"><p class="ps-pair__t">No, <span class="eu-role">you are the messenger</span>:</p><ul class="eu-dos" role="list"><li><span>Short preface</span></li><li><span>Key facts</span></li><li class="is-x"><span><b>No “unfortunately”</b></span></li><li class="is-x"><span>No wording that takes the blame</span></li></ul></div>
+          <div class="ps-pair__side"><p class="ps-pair__t">Yes, <span class="eu-role">you are the owner</span>:</p><ul class="eu-dos" role="list"><li><span><b>State your role</b>, then the plan that prevents a repeat.</span></li><li><span><b>Say whether you knew the risk</b> <span class="fw-ours">(our inference)</span>: Evans’s leader found a known, misjudged risk more acceptable than an unseen one. Example <span class="fw-ours">(ours)</span>: “I knew the supplier was slow, and I judged the risk too low.”</span></li></ul></div>
+        </div>
+      </div>
+      <p class="fw-limit"><span>Evans: one failed Amazon launch. Kao: a coach’s advice.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Bad-news-first order effect">
+      <h3 class="fw-card__name">Bad-news-first order effect</h3>
+      <p class="fw-src"><a href="https://pubmed.ncbi.nlm.nih.gov/24177520/" target="_blank" rel="noopener">Legg and Sweeny, 2014</a></p>
+      <ul class="eu-ord" role="list">
+        <li><p>For executives, <b>open with the miss and end on the decision and its deadline</b>, not good news <span class="fw-ours">(our compromise, untested)</span>.</p><div class="eu-strip" data-viz aria-hidden="true"><span class="is-bad">the miss</span><span class="is-open"></span><span class="is-act">the decision and its deadline</span></div></li>
+        <li><p>Recipients prefer <b>bad news first</b>.</p><div class="eu-strip" data-viz aria-hidden="true"><span class="is-bad">bad news</span><span class="is-good">good news</span></div><p>That order lowered worry, but also motivation to change behavior (one study).</p></li>
+        <li><p><a href="https://www.sciencedaily.com/releases/2013/11/131105093122.htm" target="_blank" rel="noopener">Legg’s advice</a> (to doctors): if the person can act, give <b>bad news last, then say what to do</b>.</p><div class="eu-strip" data-viz aria-hidden="true"><span class="is-good">good news</span><span class="is-bad">bad news</span><span class="is-act">what to do</span></div></li>      </ul>
+      <p class="fw-limit"><span>Abstract and press release only. New date → <a class="fw-ref" href="../plan-and-release/index.html">Slices, dates, go/no-go, releases</a>.</span></p>
+    </article>
+    <article class="fw-card" id="exec-updates-outage" data-entry="Incident update cadence">
+      <h3 class="fw-card__name">Incident update cadence</h3>
+      <p class="fw-src"><a href="https://docs.pagerduty.com/ops-guides/incident-response-guide/anti-patterns" target="_blank" rel="noopener">PagerDuty guides</a>, read 2026</p>
+      <p>In a major incident (<a href="https://docs.pagerduty.com/ops-guides/incident-response-guide/severity-levels" target="_blank" rel="noopener">SEV‑1 or SEV‑2</a>, the worst severity levels), update executives <b>every 20–30 minutes</b> (every 5 takes all your time):</p>
+      <div class="fw-cols">
+        <div>
+          <div class="eu-msg"><ul role="list"><li>State</li><li>Actions in progress</li><li>Customer impact</li><li>Expected time left</li><li><a href="https://docs.pagerduty.com/ops-guides/stakeholder-comms-guide/frequency" target="_blank" rel="noopener">Latest time of the next update</a></li></ul></div>
+          <p>You may leave out unknowns.</p>
+        </div>
+        <div>
+          <figure class="eu-beat" data-viz aria-hidden="true"><div class="eu-beat__r"><span>an update every 20–30 minutes</span><div class="eu-beat__t"><i style="left:0%"></i><i style="left:20%"></i><i style="left:50%"></i><i style="left:75%"></i></div></div><div class="eu-beat__r"><span>an update every 5 minutes</span><div class="eu-beat__t is-no"><i style="left:0%"></i><i style="left:5%"></i><i style="left:10%"></i><i style="left:15%"></i><i style="left:20%"></i><i style="left:25%"></i><i style="left:30%"></i><i style="left:35%"></i><i style="left:40%"></i><i style="left:45%"></i><i style="left:50%"></i><i style="left:55%"></i><i style="left:60%"></i><i style="left:65%"></i><i style="left:70%"></i><i style="left:75%"></i><i style="left:80%"></i><i style="left:85%"></i><i style="left:90%"></i><i style="left:95%"></i></div></div><figcaption>Same time scale, schematic</figcaption></figure>
+          <p>An <a href="https://docs.pagerduty.com/ops-guides/incident-response-guide/internal-liaison" target="_blank" rel="noopener">Internal Liaison</a> (contact for colleagues) <b>sends it, not the Incident Commander</b> (who leads the fix). No such role? <b>Name someone who is not repairing</b>; it can be you <span class="fw-ours">(our view)</span>. Severity levels, customers: → <a class="fw-ref" href="../engineering-health/index.html">Debt, bugs, outages and rewrites</a>.</p>
+        </div>
+      </div>
+      <p class="fw-limit"><span>Vendor practice (<a href="https://docs.pagerduty.com/ops-guides/incident-response-guide/internal-liaison" target="_blank" rel="noopener">one page</a> names only SEV‑1); not for project slips.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="exec-updates-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">One number helps you check your colors: the share of red projects that gave no warning first.</p>
+  <div class="fw-grid">
+    <article class="fw-card eu-side" id="exec-updates-late" data-entry="Late-surprise rate">
+      <h3 class="fw-card__name">Late-surprise rate</h3>
+      <p class="fw-src"><span class="fw-ours">our measure, no benchmark</span></p>
+      <p class="fw-formula">projects that went from green straight to red ÷ all projects that turned red, per quarter.</p>
+      <p class="fw-plain">Example (ours): 5 projects turned red in a quarter, 2 without amber first: <span class="eu-nw">2 ÷ 5 = 40%</span>.</p>
+      <p>A high rate <b>points to a problem in reporting</b>, not only in delivery.</p>
+      <figure class="fw-fig" data-viz aria-hidden="true"><div class="eu-late"><div class="eu-late__g"><div class="eu-run is-late"><i class="eu-m is-g"></i><i class="eu-m is-g"></i><i class="eu-m is-g"></i><i class="eu-m is-g"></i><i class="eu-m is-r"></i></div><div class="eu-run is-late"><i class="eu-m is-g"></i><i class="eu-m is-g"></i><i class="eu-m is-g"></i><i class="eu-m is-g"></i><i class="eu-m is-r"></i></div><div class="eu-run"><i class="eu-m is-g"></i><i class="eu-m is-g"></i><i class="eu-m is-a"></i><i class="eu-m is-a"></i><i class="eu-m is-r"></i></div><div class="eu-run"><i class="eu-m is-g"></i><i class="eu-m is-a"></i><i class="eu-m is-a"></i><i class="eu-m is-a"></i><i class="eu-m is-r"></i></div><div class="eu-run"><i class="eu-m is-g"></i><i class="eu-m is-g"></i><i class="eu-m is-g"></i><i class="eu-m is-a"></i><i class="eu-m is-r"></i></div></div><div class="eu-late__b"></div><div>all projects that turned red</div></div><p class="eu-legend"><span><i class="eu-m is-g"></i>green</span><span><i class="eu-m is-a"></i>amber</span><span><i class="eu-m is-r"></i>red</span><span><i class="eu-swl"></i>green straight to red</span><span>Schematic</span></p></figure>
+      <p class="fw-limit"><span>Marking everything amber also lowers it: track the amber share.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream fw-group" id="exec-updates-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Keep your proof in the appendix, ready to show</p><p>Put research detail in an appendix. Show the main options, and keep the others ready. Fain made both mistakes in product reviews: too much proof once, only one option another time. Executives differ, so learn what yours prefers.</p><blockquote>“I totally blew the meeting because I was trying to prove that I had done my homework. Put it in the appendix, right?”</blockquote><figcaption><b>Jessica Fain, product leader at Webflow, formerly at Slack</b> <a href="https://www.youtube.com/watch?v=RP4vJeIb7WU" target="_blank" rel="noopener">Lenny's Podcast, March 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Flag every move of the date or the scope</p><p>Beside the status, say when the date or scope has moved since the last update; a slow slide is then easier to see (our reading). Project owners at Nordhealth write this weekly. He reports no measured result.</p><blockquote>“On track, at risk, or off track, plus an explicit flag whenever the target date or the scope has moved since last time.”</blockquote><figcaption><b>James Stanier, engineering leader at Nordhealth</b> <a href="https://www.theengineeringmanager.com/growth/put-a-name-on-it/" target="_blank" rel="noopener">The Engineering Manager, October 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Report the trouble before the goal is missed</p><p>Tell your leader about hard circumstances, and the trade-off you made, before the goal is missed. The leader may be able to help. These words are his answer to his own team at Eventbrite during the pandemic.</p><blockquote>“of course I don't understand this situation because you haven't told me about it.”</blockquote><figcaption><b>Casey Winters, then Chief Product Officer at Eventbrite</b> <a href="https://www.lennysnewsletter.com/p/how-to-sell-your-ideas-and-rise-within" target="_blank" rel="noopener">Lenny's Podcast, July 2022</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="exec-updates-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../plan-and-release/index.html"><span>You missed a date and need a new one:</span><b><span aria-hidden="true">→ </span>Slices, dates, go/no-go, releases.</b></a></li><li><a href="../stakeholders/index.html"><span>Nobody knows who makes the decision:</span><b><span aria-hidden="true">→ </span>Stakeholders and decision rights.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Decide and plan”</p>
+    <ul class="fw-chips" role="list"><li><a href="../stakeholders/index.html">Stakeholders and decision rights</a></li><li><a href="../yearly-plan/index.html">Yearly plan and hiring freeze</a></li><li><a href="../business-case/index.html">Business case, forecast and budget</a></li><li><a href="../plan-and-release/index.html">Slices, dates, go/no-go, releases</a></li><li><a href="../incoming-requests/index.html">Requests, surveys and PM time</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: people</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/people.md">pro/people.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"BLUF": ["Bottom line up front", "Your main point comes first. Example: “Please approve two more weeks.” The reasons follow below it."], "SCQA": ["Situation, Complication, Question, Answer", "Four short sentences: what is true now, what went wrong, what we must decide, and what you propose."], "SBAR": ["Situation, Background, Assessment, Recommendation", "Four lines that brief a person who knows nothing yet: a nurse tells a doctor, you tell a director."], "pyramid": ["Answer on top, reasons below", "Your answer comes first, your reasons stand under it, and the facts stand under each reason."], "escalate": ["Take it to someone higher up", "Ask a person with more power to decide, because you cannot solve the problem yourself."], "meaningful": ["Big enough to matter", "For example fewer features, more people, more money or a later date. “We will try harder” is not enough."], "NISTA": ["National Infrastructure and Service Transformation Authority", "The UK government office that checks large government projects. For a company project, you only borrow the idea."], "MUM effect": ["Keeping quiet about bad news", "A tester sees a serious bug but says nothing until you ask, because bad news is unpleasant to give."], "controlled study": ["Study with a fair comparison", "Researchers keep everything else the same for the groups, so that only one thing can explain a difference."], "biased": ["Better or worse than the truth", "An optimistic report says “nearly done” when half the work is left. A pessimistic one sounds worse than it is."], "audits": ["Formal checks", "People from outside the team go through its plans, budget and results to see if the reports are right."], "abstract only": ["We read only the summary", "The abstract is the short summary at the top of a study. We did not read the full paper."], "metrics": ["Numbers you track", "Numbers that show how the product does, such as orders a week or late deliveries."], "6-12 graph": ["Two line charts side by side", "Left: one dot for each of the last 6 weeks. Right: one dot for each of the last 12 months."], "exception": ["Something unusual", "A value far outside the normal ups and downs, such as half the usual orders in one week."], "inputs": ["Things you can change directly", "A shop controls how many items it has in stock. Sales are the output that follows."], "Owner": ["You caused part of it", "You chose, approved or did something that led to the problem. Example: you set the date that failed."], "misjudged risk": ["You saw it but rated it too low", "Evans thinks his leader reasoned: a person can learn to judge risks better, but not seeing one shows a missing skill."], "messenger": ["You only report it", "Nothing you did led to the problem. Example: a supplier is late and you tell leadership."], "the miss": ["The goal you did not reach", "Say it in the first sentence, for example: “We will launch on May 20, not May 1.”"], "cadence": ["Rhythm", "How often something happens, such as one update every 30 minutes."], "major incident": ["Serious outage", "The product fails for many customers, so a team stops other work until it runs again."], "severity levels": ["Scale for how bad it is", "Many companies give numbers: 1 is the worst, such as “nobody can log in”. Ask engineering for your scale."], "overrun": ["More than planned", "The project costs more money or takes more time than its plan allows. Example: a launch two weeks late."], "Incident Commander": ["Person who leads the repair", "In an outage, one person directs everybody who works on it. Ask engineering: “Who leads incidents here?”"], "Vendor practice": ["What one supplier does", "PagerDuty sells software for outages. Its guides describe its own habits, not a tested rule."], "benchmark": ["A number to compare with", "We know no figure from other companies, so compare with your own last quarter."], "quarter": ["Three months", "Companies often plan and report in blocks of three months, such as January to March."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 **Load when:** writing a Strategy Blocks doc, a full Aumayr Product Business Plan, allocating portfolio capacity (Cooper Strategic Buckets), pricing a build-vs-partner-vs-buy market-entry call, deciding platform / product-family strategy, pricing a multi-sided platform, assessing envelopment & openness, igniting a cold-start / chicken-and-egg launch, running a roadmapping workshop, or you hit RICE breaking on interdependent items. All numbers below are **illustrative / point-in-time** unless a source is named.
 
+**Contents:** 1. Strategy Blocks · 2. Aumayr Product Business Plan · 3. Portfolio allocation · 4. RICE-inversion · 5. Build–Partner–Buy · 6. Platform strategy · 7. Commonality vs distinctiveness · 8. Design for Variety · 9. Multi-sided platform pricing · 10. Winner-take-all & the fight-vs-share decision · 11. Platform envelopment & openness · 12. Chicken-and-egg / cold-start · 13. Fast-start roadmapping workshops · 14. Overshoot-driven integrate-vs-modularize & value migration (Christensen, Verlinden & Westerman, *Industrial and Corporate Change* 11(5), 2002) · 15. Ten Types of Innovation · 16. Aggregate Project Plan · 17. Infrastructural-technology commoditization · 18. Postponement / delayed differentiation · 19. Design for changeability & flexible platforms · From practice.
+
 ---
 
 ## 1. Strategy Blocks — full doc template (adapted from Janakiraman, Lenny's 2025; "winning aspiration" is Lafley & Martin's term, *Playing to Win*)
@@ -107,7 +109,7 @@ Above the backlog you **allocate**, you don't rank (Perri). Set %-capacity **bef
 
 ## 4. RICE-inversion — WORKED example (where naive RICE breaks on interdependence)
 
-RICE = Reach × Impact × Confidence ÷ Effort (Intercom). It assumes items are **independent**. Marketplace backlog, 5 items; **C is shared identity/payments infra that D and E depend on.** [all numbers illustrative]
+RICE = Reach × Impact × Confidence ÷ Effort (Intercom). Its scale: Reach = people per time span; Impact = 3 massive, 2 high, 1 medium, 0.5 low, 0.25 minimal; Confidence = 100% high, 80% medium, 50% low; Effort = person-months for the whole team. It assumes items are **independent**. Marketplace backlog, 5 items; **C is shared identity/payments infra that D and E depend on.** [all numbers illustrative]
 
 | Item | Depends on | Reach (k/qtr) | Impact | Conf | Effort (pm) | **RICE** | Naive rank |
 |---|---|---|---|---|---|---|---|
@@ -117,7 +119,7 @@ RICE = Reach × Impact × Confidence ÷ Effort (Intercom). It assumes items are 
 | D Instant payout | **C** | 30 | 2.0 | .70 | 3 | **14.0** | 2 |
 | E Trust badges | **C** | 50 | 1.0 | .60 | 2 | **15.0** | 1 |
 
-**The break:** naive RICE says build **E → D → B → A → C**. But E and D are *blocked on C* — that order is physically impossible, and the enabler everything depends on ranks DEAD LAST because its own direct reach is small and its effort large. RICE's Effort-in-denominator quietly punishes the big enabling bet; its independence assumption ignores the dependency edge entirely.
+**The break:** naive RICE says build **E → D → B → A → C**. But E and D are *blocked on C* — that order is physically impossible, and the enabler that D and E depend on ranks DEAD LAST because its own direct reach is small and its effort large. RICE's Effort-in-denominator quietly punishes the big enabling bet; its independence assumption ignores the dependency edge entirely.
 
 **Fix (two moves):**
 1. **Respect the DAG as a hard constraint** — topologically sort, score only the *ready* set (A, B, C). That forces C ahead of D and E only; A and B are also ready and still out-score it on RICE, so move 2 decides whether C goes first.
@@ -143,7 +145,7 @@ For a new capability needed to enter a market/segment. Score each option 1-5 per
 **Decision heuristics (from the rubric, not just the sum):**
 - **Build** when the capability is **core/differentiating** and control > speed — you're buying a moat, accept the slow clock.
 - **Partner** when speed > ownership and the capability is **non-core** — fastest, lowest capital, but you're renting; never rent your differentiator.
-- **Buy/Acquire** when **time-to-market is decisive AND a credible target exists** — fast + control, but price in integration risk as the #1 failure mode.
+- **Buy/Acquire** when **time-to-market is decisive AND a credible target exists** — fast + control, but price in integration risk.
 
 Gate the winner with the §Strategy entry sequence: bottom-up TAM/SAM/SOM → Moore beachhead test → require a switch-worthy **Zone-of-Benefit** (~3×, a B2B-software heuristic — the Udezues) → first-90-day milestones + explicit **kill criteria** + ring-fenced resources so the core doesn't starve the bet.
 
@@ -324,7 +326,7 @@ Staff three roles: **owner/customer** (owns content, budget, decisions), **facil
 
 ## 16. Aggregate Project Plan — project-type mix, capacity & multi-year sequencing (Wheelwright & Clark, "Creating Project Plans to Focus Product Development," HBR 1992; *Revolutionizing Product Development*)
 
-**Use when** you own a *portfolio* of development projects and the symptom is over-commitment, cascading delays, quality corner-cutting, or a project set drifted off strategy (the opening case: PreQuip's budget rose while completed projects fell — 30 projects against ~2-3× the capacity to deliver them). The reframe: stop micromanaging individual projects — "no single project defines a company's future; the *set* of projects does." Manage the set, the mix, and the sequence. This is the canonical origin of the **platform/derivative/breakthrough** vocabulary the other entries assume.
+**Use when** you own a *portfolio* of development projects and the symptom is over-commitment, cascading delays, quality corner-cutting, or a project set drifted off strategy (the opening case: PreQuip's budget rose while completed projects fell — 30 projects under way, ~2-3× the work it had the capacity to deliver). The reframe: stop micromanaging individual projects — the *set* of projects shapes a company's future, not one project. Manage the set, the mix, and the sequence. This is the canonical origin of the **platform/derivative/breakthrough** vocabulary the other entries assume.
 
 **Classify every project on two axes — degree of product change × degree of process change — into five types:**
 
@@ -387,4 +389,27 @@ Modularity (§6-§8) decides *what* to share; **postponement decides where & whe
 
 **Software translation:** robustness = absorbs input/load/dependency variance with no redeploy (graceful degradation, config over code); flexibility = clean modules/feature-flags make change easy; agility = CI/CD + decoupled deploy ship it fast; adaptability = autoscaling/adaptive ranking/self-healing. The "multiplier" is the high-fan-out module (a core schema, a shared contract, an identity/payments layer); paying upfront for an adapter/abstraction/versioned interface *there* is the real option — justified only when the *expected* avoided rework across plausible futures beats the cost; under low uncertainty, don't pre-abstract. The harmful pairs survive the translation (replication adds coupling that fights independence; a mesh that lets anything call anything erodes encapsulation). **Confidence: HIGH** (both peer-reviewed; the FPDP case GM-funded). **Blind spot:** flexibility only insures against the uncertainties you *named* — no protection against wholly unknown futures; principle-level implementation is engineering's job, the PM call is *which* aspect, *how much*, *where*, and *whether* it pays at all.
 
+
+---
+
+## From practice: the everyday subjects
+
+What people who do this work say about subjects of the base file, in their own words.
+
+### Strategy
+
+- Ask if buyers find it natural that you make this. This page asks where to play; he adds two checks from Box and Cisco: do buyers expect this from you, and can your sales route carry it to large scale? His rule of thumb, not a study. “Is it going to be logical for people that Box built it versus another company building it?” Jeetu Patel, President and Chief Product Officer, Cisco, Lenny's Podcast, February 2026.
+- Check the fit before you build on your fastest-growing feature. Around 2019 the first Reels (short videos) sat inside Stories; most were never seen, because people lack time for all Stories. He thinks TikTok would be smaller had the 2020 version come then. One case, in hindsight. “we were trying to build in the thing that was growing the fastest. But it was not a strong foundation.” Adam Mosseri, Head of Instagram (Meta), Lenny's Podcast, July 2026.
+- Design vision may shrink to months when technology moves fast. This page sets product vision at 2-5 years. At an AI lab, she sees design vision shrink, because nobody knows the technology in two years; a prototype can replace the deck. She still calls such direction important. “it usually becomes a vision that's three to six months out” Jenny Wen, design lead, Claude Cowork, Anthropic, Lenny's Podcast, March 2026.
+
+### Prioritization
+
+- As a leader, keep some hands-on product work yourself. This page warns against over-polishing low-payoff (low-leverage) tasks. Wen adds that leaders she respects choose some anyway: they test the product and reproduce bugs, so they know it better and show care. One design leader's opinion. “they choose low leverage tasks that they take on themselves, and that actually ends up being actually a very high leverage thing” Jenny Wen, design lead for Claude Cowork, Anthropic, Lenny's Podcast, March 2026.
+
+### Operating principles
+
+- A truly new product needs named people for judgment calls. This page puts evidence over opinion. For a truly new product, Fadell says data is thin: tests of the iPhone keyboard did not settle the choice, so Steve Jobs decided. Explain such decisions to the team. “you have to have one or two or a very, very small set of people who are charged with making the opinion-based decisions” Tony Fadell, co-creator of the iPod and iPhone, Lenny's Podcast, June 2026.
+- Sometimes an open tool shows which problem to solve. This page puts the problem first; Mansour also sees cases where a solution comes first. Atlassian gave customers open AI chat, then built common uses, such as grouping notes, into features. He still values asking about the problem. “if you give people a canvas, it's sometimes the fastest way to discover what the main problems are and productize some of those problems.” Sherif Mansour, Head of AI and product craft at Atlassian, Lenny's Podcast, November 2026.
+
+In “From practice”, “this page” means the section on that subject. The quotes belong to the people quoted and to their publishers; the CC BY-SA license does not cover them.
 ===== END PRO: STRATEGY =====

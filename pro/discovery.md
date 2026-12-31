@@ -1,11 +1,14 @@
 ===== BEGIN PRO: DISCOVERY =====
 Load when: writing an interview guide, building or pruning an Opportunity Solution Tree, or designing the assumption test that decides a build/no-build call. Base §Discovery names the models; this is the worked depth — templates, scripts, and decision bars you paste and fill. Attributions: Teresa Torres (*Continuous Discovery Habits* — Trio, OST, story-based interviewing, AI-era cautions); Christensen (JTBD, Milkshake competition); Moesta & Spiek (Four Forces); Ulwick (ODI / opportunity scoring); Perri (Product Kata); the Udezues (*Building Rocketships* 2025 — sharp-problem test, Zone-of-Benefit); Klein (pre-mortem; Doshi in PM). Model-Capability assumption ties to §AI-Native.
 
+**Contents:** 1. Run discovery as a system, not a study · 2. The story-based interview guide · 3. Building the Opportunity Solution Tree · 4. Assumption-test design · 5. Pre-mortem the irreversible or harmful discovery bet · 6. JTBD inside the interview · 7. The build gate · 8. Synthesis & the interview snapshot · 9. AI-era discovery disciplines · 10. Quality Function Deployment · From practice.
+
 ## 1. Run discovery as a system, not a study — the weekly loop
 Discovery fails when it's a one-off "research phase" before a build. Make it a standing cadence the Trio owns:
 - **Every week:** ≥1 customer touch (interview, observed session, or support-ticket read) → ≥1 opportunity added/updated on the tree → ≥1 assumption test in flight. If a week passes with zero customer contact, that's the bug — fix the cadence before fixing any feature.
 - **Recruiting is the silent killer.** Set up *automated, continuous* recruiting (in-app "talk to us" prompt triggered on a relevant action, a rolling panel, or a recruiter cadence) so you never have to *start* finding people — interviews stall the moment recruiting is manual. Target a steady trickle (1–2/wk) over a quarterly batch of 20.
 - **Who you talk to is the result.** Recruit on *recent behavior* ("did the job in the last 2 weeks"), not volunteers or your friendliest power users — a panel skewed to fans produces a tree skewed to confirmation.
+- **Example week (ours; learn / build):** Mon opportunity tree, plan tests / sprint planning · Tue customer interview, 30–60 min / design review · Wed read test results, update assumptions / unblock the team · Thu prototype or assumption test / stakeholder update, demo · Fri write down learnings, update the roadmap / sprint review, retro. Move the days, keep the interview.
 
 ## 2. The story-based interview guide (paste and fill)
 Goal: collect **specific past stories**, not opinions or feature wishlists. People can't reliably predict future behavior or design your product; they *can* recount what they actually did. Every question mines a concrete, recent instance.
@@ -58,7 +61,7 @@ The OST (Torres) is a living artifact, not a one-time diagram. Build it in this 
 **Step 5 — Drop assumption tests under each solution (§4).** The leaves of the tree are *tests*, not features. This is where Product Kata (Perri) plugs in: outcome (root) → current state → **target condition** → obstacle (the chosen opportunity) → experiment (the leaf). Skipping the target condition and jumping root→solution is the classic kata failure.
 
 ### Worked example — B2B SaaS activation (all numbers illustrative)
-> **OUTCOME (root, one measurable product behavior):** lift week-1 activation — new accounts that complete a first successful data export — from **34% → 50%** *(illustrative)*. (Not "ship onboarding" = solution; not "grow revenue" = business outcome translated down to the behavior that drives it.)
+> **OUTCOME (root, one measurable product behavior):** lift week-1 activation — new accounts that complete a first successful data export — from **34% → 50%** *(illustrative)*. A team must import its data before it can export it, so a failed import blocks this goal. (Not "ship onboarding" = solution; not "grow revenue" = business outcome translated down to the behavior that drives it.)
 >
 > **OPPORTUNITIES (needs in customer words, mention-counts from ~20 interviews, illustrative):**
 > - **O1 "I couldn't tell if my import actually worked"** — 12/20 · can recur on any import; each failure costs a re-import or a support ticket → work this first
@@ -76,7 +79,7 @@ The OST (Torres) is a living artifact, not a one-time diagram. Build it in this 
 > **ASSUMPTION TESTS (leaves — riskiest first, §4):**
 > - S4 riskiest = **Model-Capability** ("LLM maps arbitrary columns at the bar") → offline golden-set eval *before any UI*; pre-set bar e.g. ≥90% correct column maps on 50 real files *(illustrative)*.
 > - S3 riskiest = **Viability** (does white-glove margin survive at scale?) → margin model on time-per-import × volume.
-> - S1 riskiest = **Desirability/Usability** (does a confirmation screen actually move completion?) → 5-user prototype task.
+> - S1 riskiest = **Desirability/Usability** (do users notice and understand the confirmation screen?) → 5-user prototype task; it can't show that completion rises.
 >
 > Before any of these tests: harm-screen every branch and **pre-mortem (§5)** the risky ones (S4 can silently corrupt customer data → its validation preview is not optional). After them, run **one end-to-end Wizard-of-Oz** of the whole import flow before full build — branch assumptions can each pass yet the integrated flow still fail.
 
@@ -116,7 +119,7 @@ Run by: [date].  Owner: [Trio member].
 
 **Step 5 — Guard the two traps:**
 - **Each assumption can pass alone yet the whole flow fails.** Riskiest-first is necessary, not sufficient. Before full build, run an **end-to-end concierge / Wizard-of-Oz** (you manually deliver the outcome behind a real-looking front end) to test the *integrated* experience and the value, not just the parts.
-- **Don't out-discover a reversible bet.** For a small, low-cost, low-risk, Type-2 (reversible) change, *shipping behind a flag is the experiment* — discovery theater on a one-way-cheap decision is wasted weeks. Reserve the full test rigor for irreversible, harmful or expensive bets (→ §5).
+- **Don't out-discover a reversible bet.** For a small, low-cost, low-risk, Type-2 (reversible) change, *shipping behind a flag is the experiment* — weeks of discovery on a decision that is cheap to undo are wasted. Reserve the full test rigor for irreversible, harmful or expensive bets (→ §5).
 
 ## 5. Pre-mortem the irreversible or harmful discovery bet (Klein; Doshi in PM)
 Before committing to a Type-1 / one-way-door or potentially harmful solution coming off the tree, run a pre-mortem — *not* on every sprint, only when irreversibility or harm is real (data model, pricing change, public API, regulated flow).
@@ -176,4 +179,18 @@ AI accelerates synthesis but is a research *assistant*, not the researcher — u
 **Software translation:** customer attributes = the ranked opportunities off the OST (§3); ECs = measurable system behaviors (p95 latency, time-to-first-value, error rate); the roof = architecture trade-offs (cache freshness vs write cost; recall vs precision). The discipline that ports: **set targets as satisfaction values, not ranges, and surface the roof trade-off *before* committing the spec** — most "the feature shipped but something else got worse" misses are unmapped roof effects.
 
 **When NOT to draw the full house:** it's heavy — reserve the full grid for multi-team, high-coordination, expensive-to-change builds (hardware, regulated, platform); for a small reversible software bet, borrow the relationship-matrix *thinking* (which spec serves which ranked need, what it trades against) without drawing the chart. **Confidence: HIGH** (canonical HBR; figures verbatim from the article).
+
+---
+
+## From practice: the everyday subjects
+
+What people who do this work say about subjects of the base file, in their own words.
+
+### Discovery
+
+- Build for the unplanned use you already see. Look for people who use your product for a job it was not designed for. Cherny saw data scientists analyze data in Claude Code, a coding tool. Our note: it tells you nothing about non-users. “it's just such a strong indicator that you should just build a product and people are going to like that.” Boris Cherny, Head of Claude Code, Anthropic, Lenny's Podcast, February 2026.
+- Look for a project the buyer cannot postpone. Ask which project on the buyer's list cannot wait, and why present tools fall short. In the quote, Snyder speaks as a buyer. His startup had daily test users but, he says, struggled for two years to sell. “it's great that your product solves our pain points, problems, offers a ton of value, but I'm not going to drop my priorities to buy it.” Rob Snyder, author of The Power of Pull, Lenny's Podcast, October 2026.
+- Check if you can predict problems before support tickets show them. Like this page, Patton asks for at least weekly talks with users. His added test of enough: you see problems coming before support tickets report them. It is his rule of thumb, not a measured threshold. “the other test for enough is when you can predict problems before they show up in support tickets.” Jeff Patton, product coach, author of User Story Mapping, Lenny's Podcast, December 2026.
+
+In “From practice”, “this page” means the section on that subject. The quotes belong to the people quoted and to their publishers; the CC BY-SA license does not cover them.
 ===== END PRO: DISCOVERY =====

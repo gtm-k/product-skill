@@ -19,8 +19,8 @@
     { key: "metrics", num: "04", title: "Metrics", tagline: "Pick one metric; ship its guardrail.",
       blurb: "Every metric is a bet that it tracks real value. Name how it could rise while value falls.",
       frameworks: ["North Star", "AARRR", "HEART", "Value-driver tree"], url: "../guide/metrics/" },
-    { key: "ai", num: "05", title: "AI-Native PM", tagline: "Prove it works before you ship.",
-      blurb: "For any LLM feature the eval suite is the spec. Error analysis is the job.",
+    { key: "ai", num: "05", title: "AI-Native PM", tagline: "Set the bar, ship small, test what fails.",
+      blurb: "Before launch, set the quality bar and the hard limits. Then read real answers and write tests for the failures you saw.",
       frameworks: ["Evals-as-QA", "MVQ", "AIPDL", "Generative vs agentic"], url: "../guide/ai-native/" },
     { key: "gtm", num: "06", title: "GTM", tagline: "Position deliberately; launch to de-risk.",
       blurb: "Derive the five positioning components in order. Launch is risk reduction, not a date.",
@@ -39,8 +39,8 @@
       frameworks: ["Skills matrix", "Magic Loop", "Super-IC"], url: "../guide/career/" }
   ];
   var TEMPLATES = { key: "templates", num: "T", title: "Templates", tagline: "Pick one, fill it, lead with the decision.",
-    blurb: "Route by reader: people who must agree → 10-section PRD first; a coding agent → 6-section AI-codegen PRD. If it's LLM-powered, attach golden set + eval rubric to either.",
-    frameworks: ["10-section PRD", "AI-codegen PRD", "Strategy doc", "OKR fill-in"], url: "../templates/" };
+    blurb: "Route by reader: people who must agree → 10-section PRD first; a coding agent → 6-section AI-codegen PRD. If it uses AI, add the quality bar and the hard limits. Before you design, check on a small test set that the AI can do the job. After launch, add test cases from real failures.",
+    frameworks: ["10-section PRD", "AI-codegen PRD", "Strategy doc", "OKR fill-in", "Business plan"], url: "../templates/" };
 
   var TASKS = [
     { label: "Decide what to build next", key: "prioritization" },
@@ -80,7 +80,7 @@
     head.appendChild(el("span", "tl-panel__formula", "one task → one discipline"));
     container.appendChild(head);
     container.appendChild(el("p", "tl-panel__note",
-      "Tap a task — the skill routes it to the one discipline that owns the answer."));
+      "Tap a task to see the one guide page that helps with it."));
 
     var chips = el("div", "tl-chips tl-chips--tasks");
     chips.setAttribute("role", "group");
@@ -104,7 +104,7 @@
     var b = el("b", null, "Calibration trap: ");
     trap.appendChild(b);
     trap.appendChild(document.createTextNode(
-      "pick the ONE discipline that owns the answer — routing the whole toolbox at every task is the tell of a menu-dump, not judgment."));
+      "one page is enough for one task. Reaching for the whole toolbox every time is not judgment."));
     container.appendChild(trap);
 
     function render(activeTask) {
@@ -116,7 +116,7 @@
       result.textContent = "";
       var card = compute(route);
       if (!card) {
-        result.appendChild(el("p", "tl-route__empty", "Pick a task above to see where it routes…"));
+        result.appendChild(el("p", "tl-route__empty", "Your page shows here."));
         return;
       }
       var wrap = el("div", "tl-route__card");

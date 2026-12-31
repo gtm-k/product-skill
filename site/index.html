@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/topics.css">
 <link rel="stylesheet" href="assets/glossary.css">
 <link rel="stylesheet" href="tools/w/widgets.css">
 
@@ -110,6 +111,22 @@
   }
   @keyframes hm-cue { 0% { transform: rotate(45deg) translate(0,0); opacity:.3 } 50% { opacity:1 } 100% { transform: rotate(45deg) translate(4px,4px); opacity:.3 } }
   @media (prefers-reduced-motion: reduce) { .hm-cue__chev { animation: none; } }
+
+  /* ---- Common traps: sign and way out ---- */
+  .hm-traps { display: grid; gap: 1px; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--hair); border: 1px solid var(--hair); border-radius: var(--radius); overflow: hidden; }
+  .hm-trap { background: var(--cream-card); padding: 20px 20px 22px; }
+  .hm-trap__n { font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.15; color: var(--ink-800); margin: 0 0 14px; }
+  .hm-trap__n small { display: block; font-family: var(--sans); font-size: 13px; color: var(--ink-600); margin-top: 3px; }
+  .hm-trap__r { margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; color: var(--ink-600); }
+  .hm-trap__r:last-child { margin-bottom: 0; color: var(--ink-800); }
+  .hm-trap__r b { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; }
+  .hm-trap__r--tell b { color: var(--tell); }
+  .hm-trap__r--fix b { color: var(--fix); }
+  .hm-trap__r--tell b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .hm-trap__r--fix b::before { content: ""; width: 5px; height: 9px; margin: 0 2px 2px 1px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .hm-traps__more { margin: 22px 0 0; }
+  @media (max-width: 1000px) { .hm-traps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .hm-traps { grid-template-columns: 1fr; } .hm-trap { padding: 16px 18px 18px; } .hm-trap__n { margin-bottom: 10px; } .hm-trap__r b { display: inline-flex; width: 50px; } }
 
   /* ---- Before / after ---- */
   .hm-ba { margin-top: clamp(44px, 4.4vw, 56px); }
@@ -228,6 +245,56 @@
 
   /* ---- Explore doors ---- */
   .hm-doors { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+
+  /* p5: reading order and legibility repairs */
+  .hm-hero__h1 { font-size: clamp(33px, 6.4vw, 82px); max-width: 20ch; }
+  .hm-go { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+  .hm-go a { padding: 12px 18px; border-radius: 8px; font-size: 16px; line-height: 1.3; text-decoration: none; color: var(--on-dark); border: 1px solid var(--accent-on-dark); }
+  .hm-go a:first-child { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hm-go a:hover { border-color: #fff; }
+  .hm-go a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .hm-panel--plain { align-self: stretch; }
+  @media (max-width: 760px) {
+    .hm-step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px 16px; align-items: center; }
+    .hm-step__t { margin: 0; }
+    .hm-step__b { grid-column: 2; }
+    .hm-go a { flex: 1 1 100%; }
+  }
+  .hm-disc__fws { margin-top: 0; }
+  .hm-disc__go { margin-top: auto; padding-top: 14px; }
+  @media (min-width: 1000px) {
+    .hm-discgrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .hm-disc { grid-column: span 2; }
+    .hm-disc:nth-child(n+7) { grid-column: span 3; }
+  }
+  .ps-lead, .hm-hero__sub { text-wrap: pretty; }
+  #first-five { scroll-margin-top: 90px; }
+  #topics .tp-first b { font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.2; }
+  #topics .tp-mini { background: var(--cream-card); }
+  #topics .tp-mini--all { justify-content: flex-start; background: rgba(124,58,237,.08); }
+  #topics .tp-by { margin: 34px 0 0; }
+  #topics .tp-by + .tp-minis { margin-top: 16px; }
+  .ps-rel { display: flex; flex-direction: column; }
+  .ps-rel__arrow { margin-top: auto; padding-top: 12px; }
+
+  /* one path for a newcomer, cards that look like links, a loop that closes */
+  #topics .tp-first a::after, #topics .tp-mini:not(.tp-mini--all)::after { content: "Read \2192"; content: "Read \2192" / ""; margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 12.5px; color: var(--accent-deep); }
+  #topics .tp-mini:not(.tp-mini--all)::after { content: "Open \2192"; content: "Open \2192" / ""; }
+  @media (max-width: 620px) { #topics .tp-first a::after { grid-column: 2; padding-top: 0; } }
+  .hm-doors__first { grid-column: 1 / -1; border-color: rgba(124,58,237,.45); background: rgba(124,58,237,.07); }
+  @media (min-width: 860px) {
+    .hm-doors__first { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 0 36px; align-items: center; padding: 24px 28px; }
+    .hm-doors__first .ps-rel__kick { grid-column: 1; }
+    .hm-doors__first .ps-rel__name { grid-column: 1; grid-row: 2; margin: 8px 0 0; font-size: 24px; }
+    .hm-doors__first .ps-rel__desc { grid-column: 2; grid-row: 1 / span 2; font-size: 15px; }
+    .hm-doors__first .ps-rel__arrow { grid-column: 3; grid-row: 1 / span 2; margin: 0; padding: 0; }
+  }
+  .hm-loop__repeat { font-family: var(--sans); font-size: 15px; letter-spacing: 0; color: var(--ink-600); }
+  @media (min-width: 761px) {
+    .hm-loop__track { left: 17px; right: calc(20% - 35px); }
+    .hm-loop__repeat { position: relative; margin: 24px calc(20% - 35px) 0 17px; padding: 14px 20px 16px; text-align: center; border: solid var(--accent); border-width: 0 2px 2px; border-radius: 0 0 12px 12px; }
+    .hm-loop__repeat::before { content: ""; position: absolute; left: -8px; top: -4px; border: 7px solid transparent; border-top: 0; border-bottom: 11px solid var(--accent); }
+  }
 </style>
 </head>
 <body>
@@ -242,11 +309,12 @@
     <nav class="ps-doors" aria-label="Primary">
       <a class="ps-door" href="start/index.html">Start</a>
       <a class="ps-door" href="guide/index.html">Field Guide</a>
+      <a class="ps-door" href="topics/index.html">Topics</a>
       <a class="ps-door" href="pro/index.html">PRO</a>
       <a class="ps-door" href="templates/index.html">Templates</a>
       <a class="ps-door" href="tools/index.html">Tools</a>
       <a class="ps-door" href="reference/index.html">Reference</a>
-      <button class="ps-door" data-search-open type="button" aria-label="Open search">⌘K</button>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
     </nav>
   </div>
 </header>
@@ -268,7 +336,8 @@
   <a class="ps-rail__item" href="#loop" data-target="The loop"><span class="ps-rail__label">The loop</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#router" data-target="Router"><span class="ps-rail__label">Router</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#disciplines" data-target="Disciplines"><span class="ps-rail__label">Disciplines</span><span class="ps-rail__dot"></span></a>
-  <a class="ps-rail__item" href="#start-here" data-target="Start here"><span class="ps-rail__label">Start here</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#topics" data-target="Topics"><span class="ps-rail__label">Topics</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#start-here" data-target="Twelve frameworks"><span class="ps-rail__label">Twelve frameworks</span><span class="ps-rail__dot"></span></a>
   <a class="ps-rail__item" href="#explore" data-target="Explore"><span class="ps-rail__label">Explore</span><span class="ps-rail__dot"></span></a>
 </nav>
 
@@ -283,7 +352,8 @@
         <span class="l"><span data-hero-line style="display:inline-block;">senior <em>product</em> mentor</span></span>
         <span class="l"><span data-hero-line style="display:inline-block;">— with one paste.</span></span>
       </h1>
-      <p class="hm-hero__sub" data-reveal>Generic answers become the kind of advice a seasoned product leader gives: a clear recommendation, the right framework for the moment, and a gut-check on your blind spots. This guide makes the whole skill <em>visual</em> — 30+ frameworks across 10 disciplines, the way a practitioner actually uses them.</p>
+      <p class="hm-hero__sub" data-reveal>Generic answers become the kind of advice a seasoned product leader gives: a clear recommendation, the right framework for the moment, and a gut-check on your blind spots. product-skill is one text file you paste into your AI chat. This guide makes the whole skill <em>visual</em> — 30+ frameworks across 10 disciplines, plus 24 topics for the situations a product manager meets. The aim: a one-stop shop for product management.</p>
+      <p class="hm-go" data-reveal><a href="start/index.html">Get the file and paste it</a><a href="#first-five">New to the job? Read five topics first</a></p>
 
       <!-- before / after -->
       <div class="hm-ba">
@@ -334,7 +404,7 @@
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>The operating loop</p>
         <h2 class="ps-h2" data-reveal>For <em>any</em> product task, it runs the same five moves.</h2>
-        <p class="ps-lead ps-measure" data-reveal>Not a menu dump — a disciplined sequence that ends in a decision you can defend.</p>
+        <p class="ps-lead ps-measure" data-reveal>After you paste the file, your AI does this with each question. The five steps end in a decision you can defend. If your question needs a module, the AI reads it, or gives you its link.</p>
       </div>
 
       <div class="hm-loop">
@@ -363,10 +433,10 @@
           <li class="hm-step hm-step--last">
             <span class="hm-step__n">05</span>
             <h3 class="hm-step__t">Run the blind-spot check</h3>
-            <p class="hm-step__b">Full ritual for high-stakes, irreversible calls; a one-line tag otherwise. Drop the ritual, never the thought.</p>
+            <p class="hm-step__b">It asks what the answer may have missed: in full for high-stakes, irreversible calls, in one line otherwise.</p>
           </li>
         </ol>
-        <p class="hm-loop__repeat"><span aria-hidden="true">↻</span> Then the next task runs the same five moves — <b>the loop, not a checklist</b>.</p>
+        <p class="hm-loop__repeat"><span aria-hidden="true">↻</span> The next question runs the <b>same five moves</b>.</p>
       </div>
     </div>
   </section>
@@ -376,8 +446,8 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>The router</p>
-        <h2 class="ps-h2" data-reveal>What are you trying to do right now?</h2>
-        <p class="ps-lead ps-measure" data-reveal>Tap a task — the skill routes it to the one discipline that owns the answer, then hands you the page.</p>
+        <h2 class="ps-h2" data-reveal>You know your task. Which method fits?</h2>
+        <p class="ps-lead ps-measure" data-reveal>Pick the task. You get the one page that teaches the method.</p>
       </div>
       <div class="hm-routerwrap" data-reveal>
         <div class="tl-mount" data-tool="router">
@@ -392,7 +462,7 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>The ten disciplines</p>
-        <h2 class="ps-h2" data-reveal>The whole craft, in ten moves.</h2>
+        <h2 class="ps-h2" data-reveal>The whole craft, in ten disciplines.</h2>
         <p class="ps-lead ps-measure" data-reveal>Each links to its page in the Field Guide — the frameworks, the traps, and the live tools for that discipline.</p>
       </div>
       <div class="hm-discgrid" data-stagger="scale">
@@ -400,21 +470,21 @@
         <a class="hm-disc" href="guide/strategy/index.html">
           <div class="hm-disc__head"><span class="hm-disc__glyph" aria-hidden="true" style="background:#3b5bdb;">STR</span><h3 class="hm-disc__name">Strategy</h3><span class="hm-disc__num">01</span></div>
           <p class="hm-disc__tag">A focused sequence of bets — not a feature list.</p>
-          <div class="hm-disc__fws"><span class="hm-disc__fw">DHM moat</span><span class="hm-disc__fw">Playing-to-Win</span><span class="hm-disc__fw">Ten Types</span></div>
+          <div class="hm-disc__fws"><span class="hm-disc__fw">Moat test (DHM)</span><span class="hm-disc__fw">Playing-to-Win</span><span class="hm-disc__fw">Ten Types</span></div>
           <span class="hm-disc__go">Open Strategy →</span>
         </a>
 
         <a class="hm-disc" href="guide/discovery/index.html">
           <div class="hm-disc__head"><span class="hm-disc__glyph" aria-hidden="true" style="background:#2f6f5e;">DIS</span><h3 class="hm-disc__name">Discovery</h3><span class="hm-disc__num">02</span></div>
           <p class="hm-disc__tag">Knowing what to build is the constraint.</p>
-          <div class="hm-disc__fws"><span class="hm-disc__fw">Continuous Discovery</span><span class="hm-disc__fw">OST</span><span class="hm-disc__fw">JTBD</span></div>
+          <div class="hm-disc__fws"><span class="hm-disc__fw">Continuous Discovery</span><span class="hm-disc__fw">Opportunity tree</span><span class="hm-disc__fw">Jobs to be done</span></div>
           <span class="hm-disc__go">Open Discovery →</span>
         </a>
 
         <a class="hm-disc" href="guide/prioritization/index.html">
           <div class="hm-disc__head"><span class="hm-disc__glyph" aria-hidden="true" style="background:#7c3aed;">PRI</span><h3 class="hm-disc__name">Prioritization</h3><span class="hm-disc__num">03</span></div>
           <p class="hm-disc__tag">Match the method to the decision.</p>
-          <div class="hm-disc__fws"><span class="hm-disc__fw">RICE</span><span class="hm-disc__fw">WSJF / CD3</span><span class="hm-disc__fw">Kano</span></div>
+          <div class="hm-disc__fws"><span class="hm-disc__fw">RICE</span><span class="hm-disc__fw">Cost of delay</span><span class="hm-disc__fw">Kano</span></div>
           <span class="hm-disc__go">Open Prioritization →</span>
         </a>
 
@@ -427,29 +497,29 @@
 
         <a class="hm-disc" href="guide/ai-native/index.html">
           <div class="hm-disc__head"><span class="hm-disc__glyph" aria-hidden="true" style="background:#16130e;">AI</span><h3 class="hm-disc__name">AI-Native PM</h3><span class="hm-disc__num">05</span></div>
-          <p class="hm-disc__tag">Prove it works before you ship.</p>
-          <div class="hm-disc__fws"><span class="hm-disc__fw">Evals-as-QA</span><span class="hm-disc__fw">MVQ</span><span class="hm-disc__fw">Generative vs agentic</span></div>
+          <p class="hm-disc__tag">Set the bar, ship small, test what fails.</p>
+          <div class="hm-disc__fws"><span class="hm-disc__fw">Evals (AI tests)</span><span class="hm-disc__fw">Quality bar</span><span class="hm-disc__fw">Generative vs agentic</span></div>
           <span class="hm-disc__go">Open AI-Native →</span>
         </a>
 
         <a class="hm-disc" href="guide/gtm/index.html">
           <div class="hm-disc__head"><span class="hm-disc__glyph" aria-hidden="true" style="background:#a8442c;">GTM</span><h3 class="hm-disc__name">GTM</h3><span class="hm-disc__num">06</span></div>
           <p class="hm-disc__tag">Position deliberately; launch to de-risk.</p>
-          <div class="hm-disc__fws"><span class="hm-disc__fw">Dunford positioning</span><span class="hm-disc__fw">Crossing the Chasm</span><span class="hm-disc__fw">JOLT</span></div>
+          <div class="hm-disc__fws"><span class="hm-disc__fw">Dunford positioning</span><span class="hm-disc__fw">Crossing the Chasm</span><span class="hm-disc__fw">Buyers who stall</span></div>
           <span class="hm-disc__go">Open GTM →</span>
         </a>
 
         <a class="hm-disc" href="guide/pricing/index.html">
           <div class="hm-disc__head"><span class="hm-disc__glyph" aria-hidden="true" style="background:#6d28d9;">PRC</span><h3 class="hm-disc__name">Pricing</h3><span class="hm-disc__num">07</span></div>
           <p class="hm-disc__tag">Price is a product decision.</p>
-          <div class="hm-disc__fws"><span class="hm-disc__fw">Price-before-product</span><span class="hm-disc__fw">WTP</span><span class="hm-disc__fw">EVC</span></div>
+          <div class="hm-disc__fws"><span class="hm-disc__fw">Price-before-product</span><span class="hm-disc__fw">Willingness to pay</span><span class="hm-disc__fw">Value to the customer</span></div>
           <span class="hm-disc__go">Open Pricing →</span>
         </a>
 
         <a class="hm-disc" href="guide/growth/index.html">
           <div class="hm-disc__head"><span class="hm-disc__glyph" aria-hidden="true" style="background:#1f7a5a;">GRW</span><h3 class="hm-disc__name">Growth &amp; PLG</h3><span class="hm-disc__num">08</span></div>
           <p class="hm-disc__tag">Build loops, not funnels.</p>
-          <div class="hm-disc__fws"><span class="hm-disc__fw">PLG</span><span class="hm-disc__fw">PQA &gt; PQL</span><span class="hm-disc__fw">Trustworthy A/B</span></div>
+          <div class="hm-disc__fws"><span class="hm-disc__fw">PLG</span><span class="hm-disc__fw">Score accounts</span><span class="hm-disc__fw">Trustworthy A/B</span></div>
           <span class="hm-disc__go">Open Growth →</span>
         </a>
 
@@ -471,13 +541,91 @@
     </div>
   </section>
 
-  <!-- ===== START HERE — the pinned canon ===== -->
-  <section class="ps-band ps-band--dark" id="start-here" data-screen-label="Start here">
+  <!-- ===== TOPICS ===== -->
+  <section class="ps-band ps-band--cream2" id="topics" data-screen-label="Topics">
     <div class="ps-inner">
       <div class="ps-sechead">
-        <p class="ps-eyebrow" data-reveal>Start here</p>
-        <h2 class="ps-h2" data-reveal>Twelve moves that carry most of the judgment.</h2>
-        <p class="ps-lead ps-measure" data-reveal>If you read nothing else, read these. The canon the skill reaches for first — each links straight to where it lives.</p>
+        <p class="ps-eyebrow" data-reveal>24 topics</p>
+        <h2 class="ps-h2" data-reveal>Start from the situation you are in.</h2>
+        <p class="ps-lead ps-measure" data-reveal>The disciplines teach the craft. The topics take one situation from work, say why it matters, and give you the first step.</p>
+      </div>
+      <h3 class="ps-h3" id="first-five">New to product management? Read these five first, in this order.</h3>
+      <ol class="tp-first" role="list"><li><a href="topics/stakeholders/index.html"><b>Learn who decides</b><span>Stakeholders and decision rights</span></a></li><li><a href="topics/incoming-requests/index.html"><b>Sort what people ask for</b><span>Requests, surveys and PM time</span></a></li><li><a href="topics/plan-and-release/index.html"><b>Ship a small piece</b><span>Slices, dates, go/no-go, releases</span></a></li><li><a href="topics/tracking-and-diagnosis/index.html"><b>See if it worked</b><span>Tracking plans and metric drops</span></a></li><li><a href="topics/exec-updates/index.html"><b>Tell your leaders</b><span>Executive updates and bad news</span></a></li></ol>
+      <h3 class="ps-h3 tp-by">Later: find the situation you are in.</h3>
+      <div class="tp-minis">
+        <a class="tp-mini" href="topics/index.html#decide"><b>Decide and plan</b><span>Who decides, what gets the money, what ships when</span><i>6 topics</i></a>
+        <a class="tp-mini" href="topics/index.html#build"><b>Build, run and connect</b><span>Keep it fast and stable, and depend on others safely</span><i>5 topics</i></a>
+        <a class="tp-mini" href="topics/index.html#grow"><b>Grow, price and win</b><span>Get users to act and stay, change a price, beat a rival</span><i>4 topics</i></a>
+        <a class="tp-mini" href="topics/index.html#measure"><b>Measure and prove</b><span>Find why a number moved, and prove what worked</span><i>2 topics</i></a>
+        <a class="tp-mini" href="topics/index.html#protect"><b>Protect people and stay legal</b><span>Harm, duties and regulated products</span><i>3 topics</i></a>
+        <a class="tp-mini" href="topics/index.html#physical"><b>Physical products</b><span>Gates, cost, stock and returns</span><i>2 topics</i></a>
+        <a class="tp-mini" href="topics/index.html#people"><b>People and special settings</b><span>Build the team, start from zero, turn around</span><i>2 topics</i></a>
+        <a class="tp-mini tp-mini--all" href="topics/index.html"><b>All 24 topics on one map &rarr;</b><span>See how they connect</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMMON TRAPS ===== -->
+  <section class="ps-band ps-band--cream" id="traps" data-screen-label="Common traps">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>Common traps</p>
+        <h2 class="ps-h2" data-reveal>The tell, and the fix.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Eight classic ways product work goes wrong. The tell is the sign that you are in the trap; the fix gets you out. Which one do you see at work?</p>
+      </div>
+      <div class="hm-traps" data-stagger>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Feature Factory</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>Success is the count of features shipped.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Give each item a problem and an outcome metric.</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">HiPPO<small>highest-paid person's opinion</small></h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>The highest rank decides, not the evidence.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Compare the options with a framework, then run an experiment.</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Analysis paralysis</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>Endless research, no decision.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Set an end date for discovery, and say how sure is sure enough.</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Solution-first</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>The spec is written before the problem is clear.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Write the customer's problem as a job to be done (JTBD) first.</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Stakeholder appeasement</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>Every request gets a yes.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Show how you prioritize, and publish a “not doing” list.</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Metric vanity</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>Signups or downloads are the headline.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Report the North Star, activation and retention instead.</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Premature scaling</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>You scale before product-market fit.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>First make sure that customers stay (retention).</span></p>
+        </article>
+        <article class="hm-trap">
+          <h3 class="hm-trap__n">Ivory-tower PM</h3>
+          <p class="hm-trap__r hm-trap__r--tell"><b>Tell</b><span>The PM sees only data and never talks to customers.</span></p>
+          <p class="hm-trap__r hm-trap__r--fix"><b>Fix</b><span>Talk to customers every week.</span></p>
+        </article>
+      </div>
+      <p class="hm-traps__more"><a class="ps-rel__arrow" href="guide/heuristics/index.html#anti-patterns">Five more traps from the AI era &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- ===== START HERE — the pinned canon ===== -->
+  <section class="ps-band ps-band--dark" id="start-here" data-screen-label="Twelve frameworks">
+    <div class="ps-inner">
+      <div class="ps-sechead">
+        <p class="ps-eyebrow" data-reveal>The short list</p>
+        <h2 class="ps-h2" data-reveal>Twelve frameworks that carry most of the judgment.</h2>
+        <p class="ps-lead ps-measure" data-reveal>Your AI reaches for these first; each card links to its page. New to the job? Start with the <a href="#first-five">five topics</a>.</p>
       </div>
       <div class="hm-canon" data-stagger>
 
@@ -488,7 +636,7 @@
         </a>
 
         <a class="hm-canon__card" href="guide/discovery/index.html#jtbd">
-          <div class="hm-canon__top"><span class="hm-canon__k">02</span><h3 class="hm-canon__name">JTBD job story</h3></div>
+          <div class="hm-canon__top"><span class="hm-canon__k">02</span><h3 class="hm-canon__name">Job story (JTBD)</h3></div>
           <p class="hm-canon__desc">“When I [situation], I want to [motivation], so I can [expected outcome].” Frame the struggle, not the feature.</p>
           <span class="hm-canon__go">Discovery →</span>
         </a>
@@ -500,7 +648,7 @@
         </a>
 
         <a class="hm-canon__card" href="guide/strategy/index.html">
-          <div class="hm-canon__top"><span class="hm-canon__k">04</span><h3 class="hm-canon__name">DHM moat</h3></div>
+          <div class="hm-canon__top"><span class="hm-canon__k">04</span><h3 class="hm-canon__name">Moat test (DHM)</h3></div>
           <p class="hm-canon__desc">Delight · Hard-to-copy · Margin-enhancing — the three tests a durable strategic bet has to pass (Biddle).</p>
           <span class="hm-canon__go">Strategy →</span>
         </a>
@@ -524,14 +672,14 @@
         </a>
 
         <a class="hm-canon__card" href="guide/pricing/index.html">
-          <div class="hm-canon__top"><span class="hm-canon__k">08</span><h3 class="hm-canon__name">Price before product / WTP</h3></div>
-          <p class="hm-canon__desc">Have the willingness-to-pay conversation during design. No WTP evidence, no spec (Ramanujam).</p>
+          <div class="hm-canon__top"><span class="hm-canon__k">08</span><h3 class="hm-canon__name">Price before product</h3></div>
+          <p class="hm-canon__desc">Have the willingness-to-pay conversation during design. No such evidence, no spec (Ramanujam).</p>
           <span class="hm-canon__go">Pricing →</span>
         </a>
 
         <a class="hm-canon__card" href="guide/ai-native/index.html#evals">
           <div class="hm-canon__top"><span class="hm-canon__k">09</span><h3 class="hm-canon__name">Evals-as-QA loop</h3></div>
-          <p class="hm-canon__desc">For any LLM feature the eval suite is the spec. Analyze → measure → improve; re-run on every change and on a schedule.</p>
+          <p class="hm-canon__desc">For any LLM feature the eval suite is the spec. Evals are repeatable tests of how well the AI does its job. Analyze → measure → improve; re-run on every change and on a schedule.</p>
           <span class="hm-canon__go">AI-Native →</span>
         </a>
 
@@ -543,7 +691,7 @@
 
         <a class="hm-canon__card" href="guide/heuristics/index.html#heuristics">
           <div class="hm-canon__top"><span class="hm-canon__k">11</span><h3 class="hm-canon__name">Type-1 / Type-2 reversibility</h3></div>
-          <p class="hm-canon__desc">One-way doors need pre-mortems and staged approvals; two-way doors just need a fast, reversible call.</p>
+          <p class="hm-canon__desc">One-way doors (Type-1, irreversible) need pre-mortems and staged approvals; two-way doors (Type-2) just need a fast, reversible call.</p>
           <span class="hm-canon__go">Heuristics →</span>
         </a>
 
@@ -562,9 +710,16 @@
     <div class="ps-inner">
       <div class="ps-sechead">
         <p class="ps-eyebrow" data-reveal>Explore the guide</p>
-        <h2 class="ps-h2" data-reveal>Six ways in.</h2>
+        <h2 class="ps-h2" data-reveal>Seven ways in.</h2>
+        <p class="ps-lead ps-measure" data-reveal>New to the job? Take the first one: Topics. Want better answers from your AI today? Open Start. The rest can wait.</p>
       </div>
       <div class="hm-doors" data-stagger>
+        <a class="ps-rel hm-doors__first" href="topics/index.html">
+          <span class="ps-rel__kick">Topics</span>
+          <p class="ps-rel__name">24 situations from work</p>
+          <p class="ps-rel__desc">Each topic says why it matters and gives you the first step. New to the job? Read the five numbered ones first.</p>
+          <span class="ps-rel__arrow">Open the topics →</span>
+        </a>
         <a class="ps-rel" href="start/index.html">
           <span class="ps-rel__kick">Start</span>
           <p class="ps-rel__name">Use it in 60 seconds</p>
@@ -579,14 +734,14 @@
         </a>
         <a class="ps-rel" href="pro/index.html">
           <span class="ps-rel__kick">PRO</span>
-          <p class="ps-rel__name">Curated worked depth</p>
-          <p class="ps-rel__desc">Seven modules — pricing, evals, positioning, growth, discovery, metrics, strategy — with the numbers worked through.</p>
+          <p class="ps-rel__name">More depth for your AI</p>
+          <p class="ps-rel__desc">Twelve optional, free text files for your AI assistant: full methods with worked numbers, and the 24 topics.</p>
           <span class="ps-rel__arrow">Go deeper →</span>
         </a>
         <a class="ps-rel" href="templates/index.html">
           <span class="ps-rel__kick">Templates</span>
-          <p class="ps-rel__name">Copy-ready skeletons</p>
-          <p class="ps-rel__desc">The 10-section PRD, the AI-codegen PRD, a strategy doc and an OKR fill-in — lead with the decision, not the structure.</p>
+          <p class="ps-rel__name">Five documents to fill in</p>
+          <p class="ps-rel__desc">Two PRDs (product requirements documents, one for people and one for AI coding agents), a strategy doc, OKRs and a business plan.</p>
           <span class="ps-rel__arrow">Copy one →</span>
         </a>
         <a class="ps-rel" href="tools/index.html">
@@ -598,7 +753,7 @@
         <a class="ps-rel" href="reference/index.html">
           <span class="ps-rel__kick">Reference</span>
           <p class="ps-rel__name">The A–Z index</p>
-          <p class="ps-rel__desc">Every framework, one line each, filterable by discipline — plus ⌘K search from any page.</p>
+          <p class="ps-rel__desc">Every framework, one line each. Filter by discipline, or search from any page.</p>
           <span class="ps-rel__arrow">Look it up →</span>
         </a>
       </div>
@@ -609,7 +764,7 @@
 
 <!-- ===== Footer stamp ===== -->
 <footer class="ps-band--dark ps-footer">
-  <p class="ps-footer__stamp">Built from <a href="sources/index.html">SKILL.md v4.3</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a> · a visual field guide by Gowtham Kethineedi</p>
+  <p class="ps-footer__stamp">Built from <a href="sources/index.html">SKILL.md v5.0</a> · CC BY-SA 4.0 · <a href="https://github.com/gtm-k/product-skill" target="_blank" rel="noopener">the repository</a> · a visual field guide by Gowtham Kethineedi</p>
 </footer>
 
 <script src="assets/vendor/gsap.min.js"></script>

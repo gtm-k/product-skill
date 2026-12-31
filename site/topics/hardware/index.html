@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware build gates and cost — product-skill</title>
+<meta name="description" content="Your prototype works, and the factory wants your yes. This page helps you judge each trial build, prove the product lasts, and see what a good unit costs.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hardware build gates and cost — product-skill">
+<meta property="og:description" content="Your prototype works, and the factory wants your yes. This page helps you judge each trial build, prove the product lasts, and see what a good unit costs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#hardware .fw-card { scroll-margin-top: 84px; }
+#hardware .fw-formula { text-wrap: balance; }
+#hardware svg { width: 100%; height: auto; }
+#hardware svg text { font-family: var(--sans); font-size: var(--fs); fill: var(--ink-600); }
+#hardware svg .s { fill: var(--ink-800); font-weight: 600; }
+#hardware svg .t { fill: var(--tell); font-weight: 600; }
+#hardware svg .v { fill: var(--accent-deep); font-weight: 600; }
+#hardware svg .ax { stroke: var(--ink-400); stroke-width: 1; }
+#hardware svg .loop { fill: none; stroke: var(--tell); stroke-width: 2; stroke-dasharray: 5 4; }
+#hardware svg .lh { fill: var(--tell); }
+#hardware svg .hd { fill: var(--ink-400); }
+#hardware .hw-s { display: none; max-width: 400px; }
+#hardware .hw-track { margin: 6px 0 14px; }
+#hardware .hw-track .bar { fill: var(--accent-deep); }
+#hardware .hw-track .w { font-family: var(--serif); font-size: 21px; font-weight: 500; fill: #fff; }
+#hardware .hw-track .hw-s .w { font-size: 16px; }
+#hardware .hw-track .wl { font-size: 15px; fill: #fff; }
+#hardware .hw-track .fw { stroke: var(--ink-400); stroke-width: 2; }
+#hardware .hw-track .gate { fill: var(--cream-card); stroke: var(--ink-800); stroke-width: 2.5; }
+#hardware .hw-gates tbody th { font-size: 20px; }
+#hardware .hw-gates th:nth-child(1) { width: 9%; }
+#hardware .hw-gates th:nth-child(2) { width: 34%; }
+#hardware .hw-gates th:nth-child(3) { width: 24%; }
+#hardware .hw-gates tr > :last-child { padding-right: 0; }
+@media (min-width: 681px) { #hardware .hw-gates td, #hardware .hw-gates tbody th { padding-top: 14px; padding-bottom: 14px; } #hardware .hw-gates tbody tr:last-child > * { border-bottom: 0; padding-bottom: 2px; } }
+#hardware .hw-rng { display: block; position: relative; height: 12px; margin-top: 8px; border-radius: 4px; background: var(--sh-track); }
+#hardware .hw-rng i { position: absolute; top: 0; bottom: 0; left: var(--l); width: calc(var(--r) - var(--l)); border-radius: 3px; background: var(--accent); }
+#hardware .hw-rng i.is-other { background: var(--cream-card); border: 2px dashed var(--accent-deep); }
+#hardware .hw-gates .hw-cap { font-size: 12.5px; color: var(--ink-400); display: block; margin-top: 7px; }
+#hardware .hw-weeks { display: grid; gap: 12px; margin: 2px 0 16px; font-size: 14px; line-height: 1.35; }
+#hardware .hw-weeks__l { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 5px; }
+#hardware .hw-weeks .n, #hardware .hw-gantt .n { font-family: var(--mono); font-size: 13px; color: var(--ink-800); white-space: nowrap; }
+#hardware .hw-weeks__b { position: relative; display: block; height: 16px; border-radius: 4px; background: var(--sh-track); overflow: hidden; }
+#hardware .hw-weeks__b i { position: absolute; top: 0; bottom: 0; left: 0; width: var(--l); background: var(--c, var(--accent)); }
+#hardware .hw-weeks__b i + i { left: var(--l); width: calc(var(--r) - var(--l)); background: repeating-linear-gradient(135deg, var(--c, var(--accent)) 0 3px, transparent 3px 7px); }
+#hardware figcaption { font-size: 13px; line-height: 1.45; color: var(--ink-400); }
+#hardware .hw-lanes { display: grid; grid-template-columns: 158px 1fr 130px; gap: 6px 0; margin: 4px 0 18px; font-size: 14px; line-height: 1.35; }
+#hardware .hw-lanes > * { min-width: 0; }
+#hardware .hw-lanes__h { font-size: 13px; color: var(--ink-800); font-weight: 600; padding: 0 12px 2px; }
+#hardware .hw-lanes__l { align-self: center; padding-right: 12px; font-weight: 600; color: var(--ink-800); }
+#hardware .hw-lanes__b { text-wrap: balance; display: grid; align-items: center; min-height: 42px; padding: 7px 12px; border-radius: 4px 0 0 4px; border: 1px solid var(--hair); border-right: 0; background: var(--paper); }
+#hardware .hw-lanes__b.is-wait { background: repeating-linear-gradient(135deg, rgba(168,68,44,.17) 0 2px, transparent 2px 8px); border-color: rgba(168,68,44,.4); }
+#hardware .hw-lanes__b.is-wait span { justify-self: start; background: var(--cream-card); padding: 1px 7px; margin-left: -5px; border-radius: 3px; color: var(--tell); font-weight: 600; }
+#hardware .hw-lanes__b.is-if { background: rgba(124,58,237,.1); border: 2px dashed var(--accent); border-right: 0; }
+#hardware .hw-lanes__a { position: relative; background: var(--accent); border-radius: 0 4px 4px 0; border-left: 3px solid var(--ink-800); }
+#hardware .hw-lanes__h:nth-child(3) { border-left: 3px solid var(--ink-800); }
+#hardware .hw-halt { max-width: 350px; }
+@media (min-width: 1040px) { #hardware #hardware-halt .fw-fig { margin-top: auto; margin-bottom: auto; padding-bottom: 14px; } }
+#hardware .hw-halt .norm { fill: rgba(26,23,18,.1); }
+#hardware .hw-halt .area { fill: rgba(124,58,237,.1); }
+#hardware .hw-halt .stair { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+#hardware .hw-halt .brk { stroke: var(--tell); stroke-width: 3.5; stroke-linecap: round; fill: none; }
+#hardware .hw-dots { --p: 17px; display: grid; grid-template-columns: auto auto 1fr; gap: 14px 22px; align-items: center; margin: 4px 0 16px; font-size: 14px; line-height: 1.35; }
+#hardware .hw-dots__r { text-align: right; font-family: var(--serif); font-size: 17px; line-height: 1.2; color: var(--ink-800); }
+#hardware .hw-dots__r b { font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -.01em; }
+#hardware .hw-dots i { display: block; width: calc(var(--n) * var(--p)); height: calc(var(--h, 1) * var(--p)); background: radial-gradient(circle closest-side, var(--accent) 66%, transparent 72%) 0 0 / var(--p) var(--p); }
+#hardware .hw-dots i.is-few { background-image: radial-gradient(circle closest-side, var(--tell) 66%, transparent 72%); }
+#hardware .hw-dots__row { display: contents; }
+#hardware .hw-dots__row > span { white-space: nowrap; }
+@media (min-width: 681px) and (max-width: 799px), (min-width: 1040px) and (max-width: 1219px) { #hardware .hw-dots { --p: 13.5px; gap: 14px 16px; } }
+#hardware .hw-dots figcaption { grid-column: 1 / -1; }
+#hardware .hw-dfa { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 30px; margin: 2px 0 18px; }
+#hardware .hw-dfa figure { margin: 0; }
+#hardware .hw-parts { display: grid; grid-template-columns: 62px 1fr; gap: 7px 8px; align-items: center; font-size: 14px; }
+#hardware .hw-parts i { display: block; height: 14px; width: calc(var(--n) * 14px); --f: var(--accent); background: linear-gradient(90deg, var(--f) 11px, transparent 11px) 0 0 / 14px 14px; }
+#hardware .hw-parts i.is-old { --f: var(--ink-400); }
+#hardware .hw-cost { display: grid; gap: 7px; font-size: 14px; line-height: 1.35; }
+#hardware .hw-cost__b { display: flex; height: 22px; border-radius: 4px; overflow: hidden; background: #cbbdeb; }
+#hardware .hw-cost__b i { width: 5.96%; background: var(--accent-deep); }
+#hardware .hw-cost__k { display: flex; justify-content: space-between; }
+#hardware .hw-yield .loss { fill: rgba(168,68,44,.1); }
+#hardware .hw-yield .each { stroke: var(--ink-400); stroke-width: 2; stroke-dasharray: 6 5; }
+#hardware .hw-yield .cv { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+#hardware .hw-yield .drop { stroke: var(--ink-400); stroke-width: 1; stroke-dasharray: 2 4; }
+#hardware .hw-yield .pt { fill: var(--accent-deep); stroke: var(--cream-card); stroke-width: 2; }
+#hardware .hw-war { table-layout: fixed; }
+#hardware .hw-war th, #hardware .hw-war td { padding-right: 0; }
+#hardware .hw-war tbody td, #hardware .hw-war thead th { padding-left: 12px; }
+#hardware .hw-war thead tr:first-child > * { border-bottom: 0; padding-bottom: 1px; }
+#hardware .hw-war thead tr + tr > * { font-weight: 400; }
+#hardware .hw-war thead td { border-bottom: 2px solid var(--ink-800) !important; }
+#hardware .hw-war th { line-height: 1.35; }
+#hardware .hw-war .ps-bars__track { min-width: 0; }
+#hardware .hw-gantt { display: grid; gap: 12px; margin: 2px 0 16px; font-size: 14px; line-height: 1.35; }
+#hardware .hw-gantt__b { position: relative; display: block; height: 28px; margin-top: 5px; }
+#hardware .hw-gantt__b i { position: absolute; top: 0; bottom: 0; left: var(--l); width: var(--w); background: var(--accent-deep); border-radius: 4px; color: #fff; font-style: normal; font-size: 13px; line-height: 28px; text-align: center; }
+#hardware .hw-gantt__b i.is-2 { background: #cbbdeb; color: var(--ink-800); }
+#hardware .hw-gantt__b i.is-open { background: none; border: 2px dashed var(--accent); border-left: 0; border-right: 0; }
+#hardware .hw-gantt__b i.is-date { border-right: 4px solid var(--ink-800); border-radius: 4px 0 0 4px; }
+#hardware .hw-gantt__b i.is-sale { background: var(--ink-400); }
+#hardware .hw-gantt__b i.is-extra { background: none; border: 2px dashed var(--ink-400); border-left: 0; border-right: 0; border-radius: 0; line-height: 24px; color: var(--ink-800); }
+#hardware .hw-gantt__at { display: block; margin-left: 20%; padding: 0 0 5px 7px; border-left: 2px solid var(--ink-800); }
+#hardware .hw-gantt__at + .hw-gantt__b { margin-top: 0; }
+#hardware .hw-clock { grid-template-columns: repeat(3, 1fr); gap: 14px 28px; margin-bottom: 0 !important; }
+#hardware .hw-days { display: block; --d: 28px; height: calc(var(--d) - 6px); width: calc(var(--n) * var(--d) - 4px); background: linear-gradient(90deg, var(--accent) calc(var(--d) - 6px), transparent 0) 0 0 / var(--d) 100%; margin: 2px 0 10px; }
+#hardware .hw-days.is-hot { background-image: linear-gradient(90deg, var(--tell) calc(var(--d) - 6px), transparent 0); }
+#hardware .hw-now { margin: 4px 0 18px; padding: 4px 0 4px 18px; border-left: 3px solid var(--tell); }
+#hardware .hw-now p { margin: 0; }
+#hardware .hw-now p:first-child { font-family: var(--serif); font-size: 20px; line-height: 1.35; color: var(--ink-800); }
+#hardware .hw-clock + p { margin: 14px 0 18px; }
+#hardware .hw-sum { display: grid; grid-template-columns: 1.55fr auto 1fr auto 1fr; gap: 12px; align-items: stretch; margin: 2px 0 20px; }
+#hardware .hw-sum p { margin: 0; }
+#hardware .hw-sum__p { font-family: var(--mono); font-size: 20px; color: var(--ink-400); align-self: center; }
+#hardware .hw-sum__b { text-wrap: balance; display: grid; align-content: center; justify-items: center; text-align: center; background: var(--paper); border: 1px solid var(--hair); border-top: 3px solid var(--accent); border-radius: 4px; padding: 14px 14px; font-family: var(--serif); font-size: 18px; line-height: 1.3; color: var(--ink-800); }
+#hardware .hw-sum__d { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; width: 100%; margin: 6px 0; font-family: var(--mono); font-size: 15px; color: var(--ink-400); }
+#hardware .hw-sum__d::before, #hardware .hw-sum__d::after { content: ""; border-top: 1.5px solid var(--ink-800); }
+#hardware .hw-move { display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; align-items: center; margin: 2px 0 16px; font-size: 13.5px; }
+#hardware .hw-move__b { display: grid; grid-template-columns: var(--a) minmax(0, 1fr); min-height: 28px; }
+#hardware .hw-move__b i { display: grid; align-items: center; padding: 5px 10px; line-height: 1.3; font-style: normal; background: var(--accent-deep); color: #fff; border-radius: 4px 0 0 4px; }
+#hardware .hw-move__b i + i { background: #cbbdeb; color: var(--ink-800); border-radius: 0 4px 4px 0; }
+#hardware .hw-move figcaption { grid-column: 2; }
+@media (max-width: 1039px) {
+  #hardware .hw-l { display: none; }
+  #hardware .hw-s { display: block; }
+  #hardware .hw-dfa { grid-template-columns: 1fr; }
+}
+@media (min-width: 760px) and (max-width: 1039px) {
+  #hardware .fw-grid > .is-half { grid-column: span 12; }
+  #hardware .hw-dfa { grid-template-columns: 1fr 1fr; }
+  #hardware .hw-yield .hw-l { display: block; max-width: 560px; }
+  #hardware .hw-yield .hw-s { display: none; }
+}
+@media (max-width: 680px) {
+  #hardware .hw-gates th:nth-child(n) { width: auto; }
+  #hardware .hw-gates tbody tr:last-child, #hardware .hw-gates tbody tr:last-child td:last-child { padding-bottom: 0; }
+  #hardware #hardware-approval .fw-cols { gap: 0; }
+  #hardware .hw-lanes { grid-template-columns: 1fr 74px; gap: 0; }
+  #hardware .hw-lanes__l { grid-column: 1 / -1; padding: 10px 0 4px; }
+  #hardware .hw-lanes__h:first-child { display: none; }
+  #hardware .hw-lanes__h { padding: 0 8px; }
+  #hardware .hw-lanes__b { padding: 6px 9px; font-size: 13px; }
+  #hardware .hw-dots { --p: clamp(9px, calc((100vw - 114px) / 23), 12px); display: block; }
+  #hardware .hw-dots__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; align-items: baseline; }
+  #hardware .hw-dots__r { text-align: left; }
+  #hardware .hw-dots i { grid-column: 1 / -1; grid-row: 2; margin-bottom: 14px; }
+  #hardware .hw-clock { grid-template-columns: 1fr; }
+  #hardware .hw-days { --d: clamp(18px, calc((100vw - 116px) / 10), 28px); margin-bottom: 8px; }
+  #hardware .hw-sum { grid-template-columns: 1fr; gap: 4px; justify-items: stretch; }
+  #hardware .hw-sum__p { justify-self: center; }
+  #hardware .hw-move { grid-template-columns: 1fr; gap: 4px; }
+  #hardware .hw-move figcaption { grid-column: 1; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-build" data-target="Pass the build, or repeat it"><span class="ps-rail__label">Pass the build, or repeat it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-survive" data-target="Prove it survives"><span class="ps-rail__label">Prove it survives</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-cut" data-target="Cut the cost of a good unit"><span class="ps-rail__label">Cut the cost of a good unit</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-budget" data-target="Budget for what comes back"><span class="ps-rail__label">Budget for what comes back</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#hardware-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="hardware">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#physical">Physical products</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Hardware build gates and cost</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Your prototype works, and the factory wants your yes. This page helps you judge each trial build, prove the product lasts, and see what a good unit costs.</p></div>
+  <p class="fw-start"><b>Start here:</b> Write down what your next build must prove, and how many units may fail: its exit test (first card). Agree with your team now: a miss means a repeat.</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#hardware-build"><b>Pass the build, or repeat it</b><span>when to move on</span></a></li><li><a href="#hardware-survive"><b>Prove it survives</b><span>how many units to test</span></a></li><li><a href="#hardware-cut"><b>Cut the cost of a good unit</b><span>fewer parts, fewer steps</span></a></li><li><a href="#hardware-budget"><b>Budget for what comes back</b><span>repairs, spare parts, safety reports</span></a></li><li><a href="#hardware-measure"><b>Measure it</b><span>shows if a unit got cheaper</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#hardware-evt">Does this build pass?</a></li><li><a href="#hardware-approval">Pre-orders before approval?</a></li><li><a href="#hardware-sample">How many test units?</a></li><li><a href="#hardware-cut">How to lower unit cost?</a></li><li><a href="#hardware-safety">Safety complaint: how fast to report?</a></li><li><a href="#hardware-cost">Did cost fall, or just move?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="hardware-build" data-screen-label="Pass the build, or repeat it"><div class="ps-inner">
+  <h2 class="ps-h2">Pass the build, or repeat it</h2>
+  <p class="fw-why">A build is a trial run before mass production. Its gate, the exit test, keeps known problems away from customers.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="hardware-evt" data-entry="EVT, DVT, PVT exit tests">
+      <h3 class="fw-card__name">EVT, DVT, PVT exit tests</h3>
+      <p class="fw-src">industry practice; <a href="https://instrumental.com/build-better-handbook/evt-dvt-pvt" target="_blank" rel="noopener">Anna-Katrina Shedletsky, Instrumental, 2015</a></p>
+      <p class="fw-plain">Three builds: engineering, design, production validation tests. <b>Exit test missed: repeat the build, whatever the deadline.</b> Business gates → <a class="fw-ref" href="../../guide/execution/index.html">Execution guide</a>.</p>
+      <figure class="hw-track" data-viz><svg class="hw-l" viewBox="0 0 1066 122" role="img" aria-label="EVT, DVT, PVT: each build ends at its exit test. Missed: repeat the build." style="--fs:14px"><rect class="bar" x="0" y="60" width="236" height="46" rx="4"/><text class="w" x="16" y="89">EVT</text><text class="wl" x="64" y="88">engineering</text><line class="fw" x1="236" y1="83" x2="269" y2="83"/><line class="fw" x1="295" y1="83" x2="355" y2="83"/><path class="hd" d="M360 83l-8 -5v10z"/><path class="gate" d="M282 70l13 13l-13 13l-13 -13z"/><path class="loop" d="M282 67V32Q282 20 270 20H38Q26 20 26 32V50"/><path class="lh" d="M26 58l-5 -9h10z"/><text class="t" x="154" y="12" text-anchor="middle">missed: repeat the build</text><text x="282" y="113" text-anchor="middle">exit test</text><rect class="bar" x="362" y="60" width="236" height="46" rx="4"/><text class="w" x="378" y="89">DVT</text><text class="wl" x="429" y="88">design</text><line class="fw" x1="598" y1="83" x2="631" y2="83"/><line class="fw" x1="657" y1="83" x2="717" y2="83"/><path class="hd" d="M722 83l-8 -5v10z"/><path class="gate" d="M644 70l13 13l-13 13l-13 -13z"/><path class="loop" d="M644 67V32Q644 20 632 20H400Q388 20 388 32V50"/><path class="lh" d="M388 58l-5 -9h10z"/><text class="t" x="516" y="12" text-anchor="middle">missed: repeat the build</text><text x="644" y="113" text-anchor="middle">exit test</text><rect class="bar" x="724" y="60" width="236" height="46" rx="4"/><text class="w" x="740" y="89">PVT</text><text class="wl" x="788" y="88">production</text><line class="fw" x1="960" y1="83" x2="993" y2="83"/><line class="fw" x1="1019" y1="83" x2="1059" y2="83"/><path class="hd" d="M1064 83l-8 -5v10z"/><path class="gate" d="M1006 70l13 13l-13 13l-13 -13z"/><path class="loop" d="M1006 67V32Q1006 20 994 20H762Q750 20 750 32V50"/><path class="lh" d="M750 58l-5 -9h10z"/><text class="t" x="878" y="12" text-anchor="middle">missed: repeat the build</text><text x="1006" y="113" text-anchor="middle">exit test</text></svg><svg class="hw-s" viewBox="-5 0 276 112" role="img" aria-label="EVT, DVT, PVT: each build ends at its exit test. Missed: repeat the build." style="--fs:12.5px"><rect class="bar" x="2" y="58" width="56" height="30" rx="4"/><text class="w" x="30" y="78" text-anchor="middle">EVT</text><text x="30" y="105" text-anchor="middle">engineering</text><line class="fw" x1="58" y1="73" x2="65" y2="73"/><line class="fw" x1="81" y1="73" x2="88" y2="73"/><path class="hd" d="M93 73l-8 -5v10z"/><path class="gate" d="M73 65l8 8l-8 8l-8 -8z"/><path class="loop" d="M73 62V36Q73 28 65 28H24Q16 28 16 36V48"/><path class="lh" d="M16 56l-5 -9h10z"/><rect class="bar" x="95" y="58" width="56" height="30" rx="4"/><text class="w" x="123" y="78" text-anchor="middle">DVT</text><text x="123" y="105" text-anchor="middle">design</text><line class="fw" x1="151" y1="73" x2="158" y2="73"/><line class="fw" x1="174" y1="73" x2="181" y2="73"/><path class="hd" d="M186 73l-8 -5v10z"/><path class="gate" d="M166 65l8 8l-8 8l-8 -8z"/><path class="loop" d="M166 62V36Q166 28 158 28H117Q109 28 109 36V48"/><path class="lh" d="M109 56l-5 -9h10z"/><rect class="bar" x="188" y="58" width="56" height="30" rx="4"/><text class="w" x="216" y="78" text-anchor="middle">PVT</text><text x="216" y="105" text-anchor="middle">production</text><line class="fw" x1="244" y1="73" x2="251" y2="73"/><path class="gate" d="M259 65l8 8l-8 8l-8 -8z"/><path class="loop" d="M259 62V36Q259 28 251 28H210Q202 28 202 36V48"/><path class="lh" d="M202 56l-5 -9h10z"/><text class="t" x="133" y="13" text-anchor="middle">exit test missed: repeat the build</text></svg></figure>
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack hw-gates" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Build</th><th scope="col" role="columnheader">Exit test</th><th scope="col" role="columnheader">Warning sign</th><th scope="col" role="columnheader">Usual units</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">EVT</th><td role="cell" data-th="Exit test">One version meets <b>function, performance and reliability</b> requirements</td><td role="cell" data-th="Warning sign">3D-printed parts</td><td role="cell" data-th="Usual units"><span class="n">100–1,000</span><span class="hw-rng" data-viz aria-hidden="true"><i style="--l:23.3%;--r:56.6%"></i></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">DVT</th><td role="cell" data-th="Exit test">High confidence in <b>fixes for all unacceptable yield loss</b> (failed units), on production-tool parts (from final molds, say)</td><td role="cell" data-th="Warning sign">Side versions of 20 units: call it EVT2 (second EVT)</td><td role="cell" data-th="Usual units"><span class="n">300–2,000</span><span class="hw-rng" data-viz aria-hidden="true"><i style="--l:39.2%;--r:66.7%"></i></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">PVT</th><td role="cell" data-th="Exit test"><b>Production yield</b> (share of units that pass) <b>at production speed</b> on at least one line</td><td role="cell" data-th="Warning sign">Experimental units in parallel</td><td role="cell" data-th="Usual units"><span class="n">1,000–20,000</span><span class="hw-rng" data-viz aria-hidden="true"><i class="is-other" style="--l:0%;--r:23.3%"></i><i style="--l:56.6%;--r:100%"></i></span><span class="hw-cap" data-viz aria-hidden="true">Units, log scale. Dashed: Komaspec’s PVT pilots, 20–100</span></td></tr>
+        </tbody></table></div>
+      <p class="fw-limit"><span>One vendor’s electronics experience. Contract manufacturer <a href="https://www.komaspec.com/about-us/blog/evt-dvt-pvt/" target="_blank" rel="noopener">Komaspec’s PVT pilots</a>: 20–100 units (2026).</span></p>
+    </article>
+    <article class="fw-card is-third" id="hardware-tools" data-entry="Hard-tool kickoff">
+      <h3 class="fw-card__name">Hard-tool kickoff</h3>
+      <p class="fw-src"><a href="https://instrumental.com/build-better-handbook/reject-fake-npi-schedules-to-ship-on-time" target="_blank" rel="noopener">Instrumental, Build Better Handbook</a>, undated</p>
+      <p>Order hard (production) tools, such as molds, <b>only after EVT reliability tests pass</b>.</p>
+      <p>After a major EVT failure, adding an EVT2 <b>delays you 6–9 weeks</b>; pushing on with unproven tools, <b>8–11</b>.</p>
+      <figure class="hw-weeks" data-viz aria-hidden="true"><div><span class="hw-weeks__l"><span>adding an EVT2</span><span class="n">6–9 weeks</span></span><span class="hw-weeks__b" style="--l:54.5%;--r:81.8%"><i></i><i></i></span></div><div><span class="hw-weeks__l"><span>pushing on with unproven tools</span><span class="n">8–11 weeks</span></span><span class="hw-weeks__b" style="--c:var(--tell);--l:72.7%;--r:100%"><i></i><i></i></span></div><figcaption>Delay after a major EVT failure</figcaption></figure>
+      <p><span class="fw-ours">In our view</span>, any open issue that could change a part <b>blocks its tool order</b>.</p>
+      <p class="fw-limit"><span>Vendors’ experience, and they differ: Instrumental’s ideal is after DVT, yet its DVT exit needs parts from those tools; <a href="https://www.komaspec.com/about-us/blog/evt-dvt-pvt/" target="_blank" rel="noopener">Komaspec</a> orders at EVT exit. <b>Both agree: not before EVT passes.</b></span></p>
+    </article>
+    <article class="fw-card is-two" id="hardware-approval" data-entry="Approval before delivery">
+      <h3 class="fw-card__name">Approval before delivery</h3>
+      <p class="fw-src">US radio regulator FCC, 47 CFR <a href="https://www.law.cornell.edu/cfr/text/47/2.801" target="_blank" rel="noopener">2.801</a>, <a href="https://www.law.cornell.edu/cfr/text/47/2.803" target="_blank" rel="noopener">2.803</a>, <a href="https://www.law.cornell.edu/cfr/text/47/2.907" target="_blank" rel="noopener">2.907</a> and <a href="https://www.law.cornell.edu/cfr/text/47/2.1043" target="_blank" rel="noopener">2.1043</a>; <a href="https://europa.eu/youreurope/business/product-requirements/labels-markings/ce-marking/index_en.htm" target="_blank" rel="noopener">EU CE marking</a>; read December 2026</p>
+      <p>US <b>offers and ads</b> for any device that can emit radio energy, even unintentionally, <b>generally need authorization first</b>. Conditional sales contracts (delivery depends on approval) are excepted only if a prominent notice tells buyers this, and what you owe them if approval fails. Other conditions apply: ask a lawyer. End-user delivery still waits.</p>
+      <figure class="hw-lanes" data-viz aria-hidden="true"><span class="hw-lanes__h"></span><span class="hw-lanes__h">before US authorization</span><span class="hw-lanes__h">after</span>
+        <span class="hw-lanes__l">Offers and ads</span><span class="hw-lanes__b is-wait"><span>generally need authorization first</span></span><span class="hw-lanes__a"></span>
+        <span class="hw-lanes__l">Conditional sales contracts</span><span class="hw-lanes__b is-if">excepted, with prominent notice and other conditions</span><span class="hw-lanes__a"></span>
+        <span class="hw-lanes__l">End-user delivery</span><span class="hw-lanes__b is-wait"><span>still waits</span></span><span class="hw-lanes__a"></span></figure>
+      <div class="fw-cols"><p>US certification covers units identical to the tested sample, except permitted changes; <span class="fw-ours">in our view</span>, <b>send DVT units, not EVT</b>.</p>
+      <p>EU: selling under your own brand makes you the manufacturer. Where an EU law requires CE marking, your claim to meet its rules, you are responsible for it.</p></div>
+      <p class="fw-limit"><span>Ask counsel (a lawyer): which route applies? Does our pre-order page fit the exception? Which changes reopen approval?</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="hardware-survive" data-screen-label="Prove it survives"><div class="ps-inner">
+  <h2 class="ps-h2">Prove it survives</h2>
+  <p class="fw-why">A unit that works today can fail next year. Find weak points early; test enough units.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third" id="hardware-halt" data-entry="HALT, highly accelerated life test">
+      <h3 class="fw-card__name">HALT, highly accelerated life test</h3>
+      <p class="fw-src"><a href="https://www.haltandhass.com/portals/4/pdf/haltandhass_paradigm.pdf" target="_blank" rel="noopener">Gregg Hobbs</a>; named 1988</p>
+      <p>During design, step up heat, cold, vibration and voltage <b>far beyond normal use</b> on a few units <b>until something breaks</b>. Fix, repeat. Tests planned to pass hide weak links.</p>
+      <figure class="fw-fig" data-viz><svg class="hw-halt" viewBox="0 0 310 300" role="img" aria-label="Step up far beyond normal use until something breaks. Fix, repeat." style="--fs:13.6px">
+        <rect class="norm" x="0" y="258" width="310" height="34"/><text x="302" y="280" text-anchor="end">normal use</text>
+        <path class="area" d="M12 274H52V228H92V182H132V136H172V90H212V292H12Z"/>
+        <path class="stair" d="M12 274H52V228H92V182H132V136H172V90H206"/>
+        <path class="loop" d="M214 104C226 190 150 222 66 265"/><path class="lh" d="M56 270l7.2 -10.2l4.8 8.4z"/>
+        <path class="brk" d="M205 83l14 14m0 -14l-14 14"/>
+        <text class="t" x="228" y="86">something</text><text class="t" x="228" y="103">breaks</text>
+        <text class="s" x="224" y="172">fix, repeat</text>
+        <text x="0" y="14">heat, cold, vibration, voltage</text>
+        <line class="ax" x1="4" y1="292" x2="4" y2="30"/><path class="hd" d="M4 22l-4.5 9h9z"/>
+      </svg><figcaption>Schematic</figcaption></figure>
+      <p class="fw-limit"><span>Gives no reliability figure (<a href="https://www.osti.gov/servlets/purl/2439441" target="_blank" rel="noopener">Collins and others, 2024</a>).</span></p>
+    </article>
+    <article class="fw-card is-two" id="hardware-sample" data-entry="Zero-failure sample size">
+      <h3 class="fw-card__name">Zero-failure sample size</h3>
+      <p class="fw-src">classical binomial; <a href="https://help.reliasoft.com/reference/life_data_analysis/lda/reliability_test_design.html" target="_blank" rel="noopener">ReliaSoft</a></p>
+      <p class="fw-plain">How many units to test before claiming reliability (share that lasts). Confidence: how sure you are; ln: natural logarithm.</p>
+      <p class="fw-formula">Units needed, none failing =&nbsp;ln(1&nbsp;−&nbsp;confidence) ÷&nbsp;ln(reliability).</p>
+      <p class="fw-plain">Example (ours): 90% confidence, 90% reliability: <span style="white-space:nowrap">ln(0.1) ÷ ln(0.9)</span> = 21.9, so <b>22 units</b>.</p>
+      <p><b>One failure: claim not proven.</b> Fix the cause, then test a new full set (<span class="fw-ours">our view</span>).</p>
+      <p><span class="fw-ours">Our arithmetic</span>, at 90% confidence: 99% reliability needs <b>230</b>; “five tested, none broke” shows <b>only about 63% reliability</b>. At 95% confidence, 99% needs 299 (shortcut “rule of three”: 300; <span style="white-space:nowrap">→ <a class="fw-ref" href="../rivals-and-deals/index.html">Rivals, win/loss and deals</a></span>).</p>
+      <figure class="hw-dots" data-viz aria-hidden="true"><span class="hw-dots__row"><span class="hw-dots__r">about <b>63%</b> reliability</span><i class="is-few" style="--n:5"></i><span>five tested</span></span>
+        <span class="hw-dots__row"><span class="hw-dots__r"><b>90%</b> reliability</span><i style="--n:22"></i><span>22 units</span></span>
+        <span class="hw-dots__row"><span class="hw-dots__r"><b>99%</b> reliability</span><i style="--n:23;--h:10"></i><span>230 units</span></span><figcaption>One dot is one unit tested, none failing, at 90% confidence</figcaption></figure>
+      <p class="fw-limit"><span>Units must match production and run the full period claimed; later wear-out unknown.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="hardware-cut" data-screen-label="Cut the cost of a good unit"><div class="ps-inner">
+  <h2 class="ps-h2">Cut the cost of a good unit</h2>
+  <p class="fw-why">A good unit is fit to ship. Each extra part or step costs money and can go wrong.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" id="hardware-dfa" data-entry="DFA minimum-part test">
+      <h3 class="fw-card__name">DFA minimum-part test</h3>
+      <p class="fw-src"><a href="https://www.dfma.com/resources/what-is-dfma.asp" target="_blank" rel="noopener">Geoffrey Boothroyd, late 1970s; Peter Dewhurst from 1980</a></p>
+      <p class="fw-plain">Design for assembly: must each part exist?</p>
+      <p>Does it move against the others, need another material, or have to be separate for (dis)assembly? <b>Three noes: candidate to merge.</b></p>
+      <p class="fw-formula">DFA Index (higher is better) =&nbsp;minimum&nbsp;parts ×&nbsp;3&nbsp;seconds ÷&nbsp;estimated assembly&nbsp;time.</p>
+      <p class="fw-plain">Example (ours): 5 necessary parts, 60 seconds to assemble: <span style="white-space:nowrap">5 × 3 ÷ 60 = 0.25.</span></p>
+      <p>In the <a href="https://www.dfma.com/resources/what-is-dfma.asp" target="_blank" rel="noopener">textbook’s motor drive</a> (estimates), <b>19 parts became 7</b> and a unit cost $15.95 less, tools included, <b>only $0.95 of it labor</b>.</p>
+      <div class="hw-dfa" data-viz aria-hidden="true"><figure class="hw-parts"><span>19 parts</span><i class="is-old" style="--n:10"></i><span></span><i class="is-old" style="--n:9"></i><span>7 parts</span><i style="--n:7"></i></figure>
+        <figure class="hw-cost"><span>$15.95 less a unit</span><span class="hw-cost__b"><i></i></span><span class="hw-cost__k"><span>$0.95 labor</span></span></figure></div>
+      <p class="fw-formula">Payback units (our arithmetic) =&nbsp;tool&nbsp;cost ÷&nbsp;unit&nbsp;saving before&nbsp;tool&nbsp;cost.</p>
+      <p class="fw-limit"><span>Vendor source. Keep wear parts separate, or repairs cost more.</span></p>
+    </article>
+    <article class="fw-card is-half" id="hardware-yield" data-entry="Rolled throughput yield">
+      <h3 class="fw-card__name">Rolled throughput yield</h3>
+      <p class="fw-src">Six Sigma <a href="https://www.isixsigma.com/dictionary/rolled-throughput-yield-rty/" target="_blank" rel="noopener">practice</a>; figures <a href="https://www.bunniestudios.com/blog/2026/formlabs-form-studio-1-teardown/" target="_blank" rel="noopener">Andrew “bunnie” Huang, 2026</a></p>
+      <p class="fw-plain">The chance to pass every step without repair.</p>
+      <p><b>Multiply the first-pass yields of all steps.</b> Fifty steps at 99% each give about 60%; 100 steps, under 40%.</p>
+      <p class="fw-plain">Example (ours): of 100 units, 99 are left after step one, 98 after two, about 60 after fifty.</p>
+      <figure class="fw-fig hw-yield" data-viz><svg class="hw-l" viewBox="0 0 499 250" role="img" aria-label="Yield of all steps, 99% each: fifty steps give about 60%, 100 steps under 40%." style="--fs:14px">
+        <path class="loss" d="M46.5 27.9L51 29.8L59.9 33.6L68.9 37.2L77.8 40.8L86.8 44.4L95.8 47.8L104.7 51.2L113.7 54.5L122.6 57.8L131.6 61L140.6 64.1L149.5 67.1L158.5 70.2L167.4 73.1L176.4 76L185.4 78.8L194.3 81.6L203.3 84.3L212.2 86.9L221.2 89.6L230.2 92.1L239.1 94.6L248.1 97.1L257 99.5L266 101.8L275 104.2L283.9 106.4L292.9 108.6L301.8 110.8L310.8 112.9L319.8 115L328.7 117.1L337.7 119.1L346.6 121.1L355.6 123L364.6 124.9L373.5 126.7L382.5 128.6L391.4 130.3L400.4 132.1L409.4 133.8L418.3 135.5L427.3 137.1L436.2 138.7L445.2 140.3L454.2 141.8L463.1 143.4L472.1 144.8L481 146.3L490 147.7L490 27.9Z"/>
+        <line class="ax" x1="42" y1="218" x2="490" y2="218"/><line class="ax" x1="42" y1="26" x2="42" y2="218"/>
+        <line class="each" x1="42" y1="27.9" x2="490" y2="27.9"/>
+        <line class="drop" x1="266" y1="101.8" x2="266" y2="218"/><line class="drop" x1="490" y1="147.7" x2="490" y2="218"/>
+        <path class="cv" d="M46.5 27.9L51 29.8L59.9 33.6L68.9 37.2L77.8 40.8L86.8 44.4L95.8 47.8L104.7 51.2L113.7 54.5L122.6 57.8L131.6 61L140.6 64.1L149.5 67.1L158.5 70.2L167.4 73.1L176.4 76L185.4 78.8L194.3 81.6L203.3 84.3L212.2 86.9L221.2 89.6L230.2 92.1L239.1 94.6L248.1 97.1L257 99.5L266 101.8L275 104.2L283.9 106.4L292.9 108.6L301.8 110.8L310.8 112.9L319.8 115L328.7 117.1L337.7 119.1L346.6 121.1L355.6 123L364.6 124.9L373.5 126.7L382.5 128.6L391.4 130.3L400.4 132.1L409.4 133.8L418.3 135.5L427.3 137.1L436.2 138.7L445.2 140.3L454.2 141.8L463.1 143.4L472.1 144.8L481 146.3L490 147.7"/>
+        <circle class="pt" cx="266" cy="101.8" r="6"/><circle class="pt" cx="490" cy="147.7" r="6"/>
+        <text x="42" y="17">yield</text><text x="35" y="32.9" text-anchor="end">99%</text><text x="35" y="218" text-anchor="end">0%</text>
+        <text x="490" y="46.8" text-anchor="end">each step</text>
+        <text class="v" x="154" y="98.1" text-anchor="middle">all steps</text>
+        <text class="s" x="274" y="91.3">about 60%</text><text class="s" x="490" y="125.3" text-anchor="end">under 40%</text>
+        <text x="266" y="237.6" text-anchor="middle">fifty steps</text><text x="490" y="237.6" text-anchor="end">100 steps</text>
+      </svg><svg class="hw-s" viewBox="0 0 276 220" role="img" aria-label="Yield of all steps, 99% each: fifty steps give about 60%, 100 steps under 40%." style="--fs:12.5px">
+        <path class="loss" d="M38.3 27.7L40.6 29.3L45.3 32.5L49.9 35.7L54.6 38.8L59.2 41.9L63.8 44.9L68.5 47.8L73.1 50.7L77.8 53.5L82.4 56.2L87 58.9L91.7 61.6L96.3 64.2L101 66.7L105.6 69.2L110.2 71.7L114.9 74L119.5 76.4L124.2 78.7L128.8 81L133.4 83.2L138.1 85.3L142.7 87.4L147.4 89.5L152 91.6L156.6 93.6L161.3 95.5L165.9 97.4L170.6 99.3L175.2 101.2L179.8 103L184.5 104.8L189.1 106.5L193.8 108.2L198.4 109.9L203 111.5L207.7 113.1L212.3 114.7L217 116.2L221.6 117.7L226.2 119.2L230.9 120.6L235.5 122.1L240.2 123.5L244.8 124.8L249.4 126.2L254.1 127.5L258.7 128.7L263.4 130L268 131.2L268 27.7Z"/>
+        <line class="ax" x1="36" y1="192" x2="268" y2="192"/><line class="ax" x1="36" y1="26" x2="36" y2="192"/>
+        <line class="each" x1="36" y1="27.7" x2="268" y2="27.7"/>
+        <line class="drop" x1="152" y1="91.6" x2="152" y2="192"/><line class="drop" x1="268" y1="131.2" x2="268" y2="192"/>
+        <path class="cv" d="M38.3 27.7L40.6 29.3L45.3 32.5L49.9 35.7L54.6 38.8L59.2 41.9L63.8 44.9L68.5 47.8L73.1 50.7L77.8 53.5L82.4 56.2L87 58.9L91.7 61.6L96.3 64.2L101 66.7L105.6 69.2L110.2 71.7L114.9 74L119.5 76.4L124.2 78.7L128.8 81L133.4 83.2L138.1 85.3L142.7 87.4L147.4 89.5L152 91.6L156.6 93.6L161.3 95.5L165.9 97.4L170.6 99.3L175.2 101.2L179.8 103L184.5 104.8L189.1 106.5L193.8 108.2L198.4 109.9L203 111.5L207.7 113.1L212.3 114.7L217 116.2L221.6 117.7L226.2 119.2L230.9 120.6L235.5 122.1L240.2 123.5L244.8 124.8L249.4 126.2L254.1 127.5L258.7 128.7L263.4 130L268 131.2"/>
+        <circle class="pt" cx="152" cy="91.6" r="6"/><circle class="pt" cx="268" cy="131.2" r="6"/>
+        <text x="36" y="17">yield</text><text x="29" y="32.2" text-anchor="end">99%</text><text x="29" y="192" text-anchor="end">0%</text>
+        <text x="268" y="44.6" text-anchor="end">each step</text>
+        <text class="v" x="94" y="89.2" text-anchor="middle">all steps</text>
+        <text class="s" x="160" y="82.2">about 60%</text><text class="s" x="268" y="110" text-anchor="end">under 40%</text>
+        <text x="152" y="209.5" text-anchor="middle">fifty steps</text><text x="268" y="209.5" text-anchor="end">100 steps</text>
+      </svg></figure>
+      <p><b>Remove steps</b> before you polish one.</p>
+      <p class="fw-limit"><span>Assumes independent failures. Yield after rework (repair) hides the loss.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="hardware-budget" data-screen-label="Budget for what comes back"><div class="ps-inner">
+  <h2 class="ps-h2">Budget for what comes back</h2>
+  <p class="fw-why">Some units come back broken. Plan repair money and spare parts, and report dangers fast.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third" id="hardware-warranty" data-entry="Warranty claims and accrual rates">
+      <h3 class="fw-card__name">Warranty claims and accrual rates</h3>
+      <p class="fw-src"><a href="https://www.warrantyweek.com/archive/ww20260416.html" target="_blank" rel="noopener">Warranty Week</a>, US-based manufacturers’ SEC (stock-market regulator) filings, 2025 data</p>
+      <p class="fw-plain">An accrual adds money to the reserve for later claims.</p>
+      <div class="fw-tablewrap"><table class="fw-table hw-war" style="min-width:0">
+        <colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><thead><tr><td rowspan="2"></td><th scope="col">Claims paid</th><th scope="col">Reserve added</th></tr><tr><th colspan="2" scope="colgroup">each ÷ product sales</th></tr></thead>
+        <tbody><tr><th scope="row">All industries</th><td><span class="n">1.30%</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:86.7%"></span></span></td><td><span class="n">1.43%</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:95.3%"></span></span></td></tr>
+          <tr><th scope="row"><a href="https://www.warrantyweek.com/archive/ww20260716.html" target="_blank" rel="noopener">Computers</a></th><td><span class="n">1.11%</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:74%"></span></span></td><td><span class="n">1.05%</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:70%"></span></span></td></tr>
+          <tr><th scope="row"><a href="https://www.warrantyweek.com/archive/ww20260716.html" target="_blank" rel="noopener">Consumer electronics</a></th><td><span class="n">1.38%</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:92%"></span></span></td><td><span class="n">1.50%</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:100%"></span></span></td></tr></tbody></table></div>
+      <p><span class="fw-ours">In our view</span>: reserve <b>expected claims × cost per claim</b>, then compare rates.</p>
+      <p class="fw-plain">Example (ours): $100,000 sales, 20 claims at $50: reserve $1,000, a rate of 1%.</p>
+      <p class="fw-limit"><span>Not a target. Apple, Microsoft and Google missing; Garmin paid $96M of consumer electronics’ $108M.</span></p>
+    </article>
+    <article class="fw-card is-two" id="hardware-ltb" data-entry="Last-time buy">
+      <h3 class="fw-card__name">Last-time buy</h3>
+      <p class="fw-src">supplier policies; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1670" target="_blank" rel="noopener">EU Regulation 2023/1670</a></p>
+      <p class="fw-plain">The final order before a supplier drops a part.</p>
+      <p class="fw-formula">Last order (our arithmetic) =&nbsp;remaining&nbsp;production +&nbsp;warranty&nbsp;units +&nbsp;spares −&nbsp;stock.</p>
+      <div class="fw-cols"><div><p>Months to order after notice, normally: <a href="https://www.ti.com/support-quality/quality-policies-procedures/product-change-notification.html" target="_blank" rel="noopener">Texas Instruments</a> <b>up to 12</b>, then up to six for delivery; <a href="https://www.toradex.com/support/product-change-notification-policy" target="_blank" rel="noopener">Toradex</a> <b>at least 6</b> (read December 2026).</p>
+        <figure class="hw-gantt" data-viz aria-hidden="true"><div>Texas Instruments<span class="hw-gantt__b"><i style="--l:0%;--w:66.2%">up to 12 months to order</i><i class="is-2" style="--l:66.7%;--w:33.3%">delivery</i></span></div><div>Toradex<span class="hw-gantt__b"><i class="is-open" style="--l:33.3%;--w:66.7%"></i><i style="--l:0%;--w:33.3%">at least 6</i></span></div><figcaption>Months after notice</figcaption></figure></div>
+      <div><p><a href="https://energy-efficient-products.ec.europa.eu/product-list/smartphones-and-tablets_en" target="_blank" rel="noopener">The EU rule</a> covers smartphones and slate tablets, from June 2025: listed spare parts must stay available for <b>at least 7 years after the model’s last placement on the market</b>, so extra sales years move the date.</p>
+        <figure class="hw-gantt" data-viz aria-hidden="true"><div><span class="hw-gantt__at">last placement on the market</span><span class="hw-gantt__b"><i class="is-sale" style="--l:0%;--w:20%">sales</i><i class="is-2 is-date" style="--l:20%;--w:56%">at least 7 years</i></span></div><div>extra sales years move the date<span class="hw-gantt__b"><i class="is-sale" style="--l:0%;--w:20%">sales</i><i class="is-extra" style="--l:20%;--w:24%">extra</i><i class="is-2 is-date" style="--l:44%;--w:56%">at least 7 years</i></span></div><figcaption>Schematic</figcaption></figure></div></div>
+      <p class="fw-limit"><span>Other products, markets: ask counsel.</span></p>
+    </article>
+    <article class="fw-card" id="hardware-safety" data-entry="US safety-defect clock">
+      <h3 class="fw-card__name">US safety-defect clock</h3>
+      <p class="fw-src">product-safety regulator CPSC, 16 CFR <a href="https://www.law.cornell.edu/cfr/text/16/1115.14" target="_blank" rel="noopener">1115.14</a>, amended 1992; read December 2026</p>
+      <p class="fw-plain">Time limits for reporting unsafe products.</p>
+      <div class="fw-cols hw-now"><p>Clear information, even one complaint, can start the 24-hour limit <b>at once</b>.</p><p><span class="fw-ours">In our view</span>: <b>the same day, give a fire or injury complaint to the responsible officer and a lawyer</b>; they decide if you must report. No officer named? Ask your boss today.</p></div>
+      <p>Three limits, none counting weekends or holidays:</p>
+      <ol class="ps-flow hw-clock" role="list"><li><span class="hw-days" style="--n:5" data-viz aria-hidden="true"></span><span>ordinarily <b>at most 5 days</b> for information to reach the responsible officer;</span></li><li><span class="hw-days" style="--n:10" data-viz aria-hidden="true"></span><span>an investigation that <b>“should not exceed 10 days”</b> unless the firm shows longer is reasonable;</span></li><li><span class="hw-days is-hot" style="--n:1" data-viz aria-hidden="true"></span><span>a <b>report within 24 hours</b> of information that reasonably supports a reportable defect, safety-rule breach or serious-injury risk.</span></li></ol>
+      <p>The 5 and 10 days are <b>upper limits, not waiting time</b>.</p>
+      <p class="fw-limit"><span>US consumer products only.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="hardware-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">This number shows if a unit really got cheaper.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="hardware-cost" data-entry="Cost per good unit">
+      <h3 class="fw-card__name">Cost per good unit</h3>
+      <p class="fw-src"><span class="fw-ours">our test</span></p>
+      <div class="hw-sum"><div class="hw-sum__b"><span>(parts + assembly + test + rework + scrap)</span><span class="hw-sum__d">÷</span><span>units that ship</span></div><span class="hw-sum__p">+</span><div class="hw-sum__b"><span>tool cost</span><span class="hw-sum__d">÷</span><span>forecast units</span></div><span class="hw-sum__p">+</span><div class="hw-sum__b"><span>warranty accrual per unit</span></div></div>
+      <p class="fw-plain">Example (ours): $9,500 ÷ 95 units + $10,000 tools ÷ 5,000 units + $1 = $103.</p>
+      <div class="fw-cols"><div><p><b>Compute at each build.</b></p><p>If the parts bill falls and this does not, <b>the cost moved</b> into assembly, yield, tools or warranty.</p></div>
+      <figure class="hw-move" data-viz aria-hidden="true"><span>one build</span><span class="hw-move__b" style="--a:40%"><i>parts bill</i><i>assembly, yield, tools or warranty</i></span><span>the next</span><span class="hw-move__b" style="--a:27%"><i>parts bill</i><i>assembly, yield, tools or warranty</i></span><figcaption>Cost per good unit, schematic</figcaption></figure></div>
+      <p class="fw-limit"><span>Includes tools, unlike unit margin (CM I; → <a class="fw-ref" href="../../pro/strategy/index.html#documents">Strategy PRO guide: business plan</a>). Leaves out freight, duty and returns of units that work.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="hardware-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Fix price and other main goals early; change them rarely</p><p>This page names three builds; she counts four or five in total, each about three to five months. In her example, halving a $300 price target midway wastes much early work. Holding goals steady is hard.</p><blockquote>“halfway through you say, "Oh, it actually has to be $150," you've almost burned a lot of that early time”</blockquote><figcaption><b>Caitlin Kalinowski, hardware leader, formerly OpenAI, Meta and Apple</b> <a href="https://www.lennysnewsletter.com/p/why-were-at-the-beginning-of-the" target="_blank" rel="noopener">Lenny's Podcast, May 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Put every detail that matters on the supplier's drawing</p><p>In his first hardware product, a run of 500 lamps, a drawing lacked the knob spacing. It came out 0.5 mm larger than intended; with a thicker coating, some knobs scraped, and 1,000 were remade before shipment.</p><blockquote>“Anything you don’t specify will fail to meet the implicit specification.”</blockquote><figcaption><b>Simon Berens, founder of lamp company Brighter</b> <a href="https://www.simonberens.com/p/lessons-learned-shipping-500-units" target="_blank" rel="noopener">Simon's Newsletter, February 2026</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Expect three generations before the margin arrives</p><p>He reports that the first iPods and iPhones made no money, and that Nest needed several generations. Our caution: these products won in the end, so this is no reason to fund one that nobody wants.</p><blockquote>“make the product, fix the product after you get customer feedback and then make the business, which means make the margins”</blockquote><figcaption><b>Tony Fadell, co-creator of iPod, iPhone and Nest thermostat</b> <a href="https://www.lennysnewsletter.com/p/father-of-the-ipod-and-iphone-on" target="_blank" rel="noopener">Lenny's Podcast, June 2026</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream fw-group" id="hardware-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../hardware-on-sale/index.html"><span>You go on sale:</span><b><span aria-hidden="true">→ </span>Physical product: stock and returns.</b></a></li><li><a href="../business-case/index.html"><span>The plan needs money:</span><b><span aria-hidden="true">→ </span>Business case, forecast and budget.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Physical products”</p>
+    <ul class="fw-chips" role="list"><li><a href="../hardware-on-sale/index.html">Physical product: stock and returns</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: product-types</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/product-types.md">pro/product-types.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"EVT": ["Engineering validation test", "The first trial build. Question: does one version of the product do all that it must?"], "DVT": ["Design validation test", "The second trial build, with parts from the final tools. Question: are the faults fixed, so that few units fail?"], "PVT": ["Production validation test", "The last trial build, on the real factory line at full speed. Question: do enough units pass?"], "Business gates": ["Business gates", "Points where leaders decide whether the project goes on. A passed build test does not settle that."], "yield": ["Yield", "Share of units that pass their tests. Example: 95 of 100 units pass, so the yield is 95%."], "reliability": ["Reliability", "Share of units that still work after a set time. Example: 90 of 100 still work after one year: 90%."], "molds": ["Molds", "Metal forms that shape melted plastic into parts, like a cake tin. Changing one later costs time and money."], "Hard-tool kickoff": ["Order for the production tools", "The day you tell the factory to make the final tools. After it, a design change can mean changing a tool."], "FCC": ["Federal Communications Commission", "The US agency that makes the rules for radio signals and for devices that can disturb them."], "CFR": ["Code of Federal Regulations", "The collection of US federal rules. The numbers say where a rule stands; give them to your lawyer."], "radio energy": ["Radio energy", "Signals such as Wi-Fi or Bluetooth, but also the weak radio noise that electronics make, for example a computer."], "authorization": ["Equipment authorization", "The go-ahead under US radio rules. Depending on the device, an approved body grants it or the maker declares it after tests."], "HALT": ["Highly accelerated life test", "No fixed limit: raise the stress until something breaks. Example (ours): a speaker made for 40 °C at 50, 60, 70 °C."], "Confidence": ["Confidence level", "At 90%, a product worse than you claim would show a failure in at least 9 of 10 such tests."], "natural logarithm": ["Natural logarithm (ln)", "A function in every spreadsheet: type =LN(0.9) and you get about −0.105. You need no theory to use it."], "rule of three": ["Rule of three", "No failure in n units? Then, at 95% confidence, at most about 3 ÷ n fail. Example: 300 units, 1%."], "DFA Index": ["Design-for-assembly index", "Minimum parts are those that must exist; 3 seconds is the ideal time to fit one. An index of 1 is perfect."], "Payback units": ["Payback units", "How many units pay for a new tool. Example: an $8,000 mold that saves $2 a unit: 4,000 units."], "wear parts": ["Wear parts", "Parts that wear out first and get replaced, such as a battery, a brush or a filter."], "first-pass yields": ["First-pass yield", "Share of units that pass a step the first time, with no repair. Example: 99 of 100, so 99%."], "independent failures": ["Independent failures", "A failure in one step does not make a failure in another step more likely."], "accrual": ["Accrual", "Money that a company sets aside now, as a cost, for a bill that comes later, here warranty repairs."], "Last order": ["Last order", "All parts you still need, minus those you have. Example: 5,000 + 100 + 200 − 500 in stock = 4,800."], "slate tablets": ["Slate tablets", "Tablets without a built-in keyboard. For any other product, such as a speaker, ask which rule applies."], "CPSC": ["Consumer Product Safety Commission", "The US agency for dangerous consumer products. Makers, importers and shops may have to report such products to it."], "reportable defect": ["Reportable defect", "A fault that could hurt people badly enough that the law wants a report. Example: a battery that can catch fire."], "Clear information": ["Clear information", "Facts that show a danger, such as a photo of a burned battery. Not clear yet? Still pass it on today."], "CM I": ["Contribution margin I", "Price of a unit minus the costs that come with each unit, such as its parts. Example: $100 − $35 = $65."], "prominent notice": ["Prominent notice", "A notice the buyer cannot miss. It also gives any refund policy and says that FCC rules do not settle consumer or contract law."], "binomial": ["Binomial", "Standard math for tests with two results, pass or fail. The formula and the example below are all you need."], "Six Sigma": ["Six Sigma", "A method to cut faults in production by measuring each step. Here you need only this one measure from it."], "reserve": ["Reserve", "An amount in the accounts for repairs still to come, not separate cash. Accruals raise it; paid claims lower it."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

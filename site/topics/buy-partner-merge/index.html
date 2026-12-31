@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy, partner, acquire, merge products — product-skill</title>
+<meta name="description" content="Your boss asks: build the missing feature, find a partner or buy a company? This page helps you choose, test the deal, and move customers when products merge.">
+<meta name="theme-color" content="#16130e">
+<meta name="author" content="Gowtham Kethineedi · product-skill (CC BY-SA 4.0)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Buy, partner, acquire, merge products — product-skill">
+<meta property="og:description" content="Your boss asks: build the missing feature, find a partner or buy a company? This page helps you choose, test the deal, and move customers when products merge.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316130e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23f0ebe0' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237c3aed'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/glossary.css">
+<link rel="stylesheet" href="../../assets/topics.css">
+<style>
+#buy-partner-merge .fw-card p.bm-lead { font-family: var(--serif); font-size: 20px; line-height: 1.35; color: var(--ink-800); margin: 0 0 14px; }
+#buy-partner-merge .bm-lead b { font-weight: 600; }
+#buy-partner-merge .bm-nb { white-space: nowrap; }
+/* four questions in order, each with its own way out */
+#buy-partner-merge .bm-path { list-style: none; counter-reset: q; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(4, 1.12fr) 1fr; gap: 0 34px; }
+#buy-partner-merge .bm-path > li { counter-increment: q; position: relative; display: flex; flex-direction: column; }
+#buy-partner-merge .fw-card .bm-path__q { flex: 1; margin: 0; background: var(--paper); border: 1px solid var(--hair); border-top: 3px solid var(--accent-deep); border-radius: 0 0 var(--radius) var(--radius); padding: 12px 14px 14px; font-size: 15px; line-height: 1.45; color: var(--ink-800); }
+#buy-partner-merge .bm-path__q::before { content: counter(q); content: counter(q) / ""; display: block; font-family: var(--mono); font-size: 12px; color: var(--accent-deep); margin-bottom: 4px; }
+#buy-partner-merge .fw-card .bm-path__a { position: relative; margin: 36px 0 0; background: var(--accent-deep); border-radius: var(--radius); padding: 10px 14px; text-align: center; font-family: var(--serif); font-size: 21px; line-height: 1.2; }
+#buy-partner-merge .bm-path__a b { color: #fff; font-weight: 500; }
+#buy-partner-merge .bm-path__a .ps-gloss { text-decoration-color: #fff; -webkit-text-decoration-color: #fff; }
+#buy-partner-merge .bm-path i { font-style: normal; font-family: var(--sans); font-size: 13px; line-height: 1; position: absolute; }
+#buy-partner-merge .bm-path__y { left: 50%; top: -36px; height: 36px; display: flex; align-items: center; padding-left: 10px; color: var(--accent-deep); font-weight: 600; }
+#buy-partner-merge .bm-path__y::before { content: ""; position: absolute; left: -1px; top: 0; height: 28px; border-left: 2px solid var(--accent-deep); }
+#buy-partner-merge .bm-path__y::after { content: ""; position: absolute; left: -5px; bottom: 1px; border: 5px solid transparent; border-top: 8px solid var(--accent-deep); border-bottom: 0; }
+#buy-partner-merge .bm-path__n { left: 100%; width: 34px; top: 44px; text-align: center; color: var(--ink-600); padding-bottom: 7px; }
+#buy-partner-merge .bm-path__n::before { content: ""; position: absolute; left: 3px; width: 22px; bottom: 0; border-bottom: 1.5px dashed var(--ink-600); }
+#buy-partner-merge .bm-path__n::after { content: ""; position: absolute; right: 2px; bottom: -4px; border: 4.5px solid transparent; border-left: 7px solid var(--ink-600); border-right: 0; }
+#buy-partner-merge .fw-card .bm-path__e { flex: 1; margin: 0; border: 1.5px dashed var(--ink-400); border-radius: var(--radius); padding: 14px; font-size: 15px; line-height: 1.45; color: var(--ink-800); display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 959px) {
+  #buy-partner-merge .bm-path { grid-template-columns: 1fr; gap: 30px; }
+  #buy-partner-merge .bm-path > li { display: grid; grid-template-columns: 1fr 104px; }
+  #buy-partner-merge .fw-card .bm-path__q { border-top: 1px solid var(--hair); border-left: 3px solid var(--accent-deep); border-radius: 0 var(--radius) var(--radius) 0; }
+  #buy-partner-merge .fw-card .bm-path__a { margin: 0 0 0 40px; padding: 8px 6px; font-size: 18px; align-self: center; width: 64px; }
+  #buy-partner-merge .bm-path > li { grid-template-columns: 1fr 134px; }
+  #buy-partner-merge .fw-card .bm-path__a { width: 94px; }
+  #buy-partner-merge .bm-path__y { left: -40px; top: calc(50% - 20px); width: 40px; height: 20px; padding: 0 6px 0 0; justify-content: center; align-items: flex-start; }
+  #buy-partner-merge .bm-path__y::before { left: 0; top: 19px; width: 32px; height: 0; border-left: 0; border-top: 2px solid var(--accent-deep); }
+  #buy-partner-merge .bm-path__y::after { left: auto; right: 1px; bottom: -5px; border: 5px solid transparent; border-left: 8px solid var(--accent-deep); border-right: 0; }
+  #buy-partner-merge .bm-path__n { left: 24px; width: auto; top: 100%; height: 30px; display: flex; align-items: center; padding: 0 0 0 10px; }
+  #buy-partner-merge .bm-path__n::before { left: 0; width: 0; top: 0; bottom: 8px; border-bottom: 0; border-left: 1.5px dashed var(--ink-600); }
+  #buy-partner-merge .bm-path__n::after { right: auto; left: -4px; bottom: 1px; border: 4.5px solid transparent; border-top: 7px solid var(--ink-600); border-bottom: 0; }
+  #buy-partner-merge .bm-path > li.is-none { display: block; }
+}
+#buy-partner-merge .bm-odds { align-items: end; }
+#buy-partner-merge .bm-odds .fw-nums { grid-template-columns: repeat(3, 1fr); gap: 12px 18px; }
+/* bid scale, starts at zero */
+#buy-partner-merge .bm-bid { align-items: center; }
+#buy-partner-merge .bm-scale { margin: 0 0 14px; font-size: 13px; line-height: 1.3; color: var(--ink-600); }
+#buy-partner-merge .bm-scale__top { position: relative; height: 26px; }
+#buy-partner-merge .bm-scale__top span { position: absolute; right: 16.667%; padding-right: 8px; bottom: 5px; color: var(--ink-800); font-weight: 600; white-space: nowrap; }
+#buy-partner-merge .bm-scale__bar { position: relative; height: 54px; background: var(--sh-track); border-radius: 4px; }
+#buy-partner-merge .bm-scale__bar .low { position: absolute; left: 0; width: 75%; top: 0; bottom: 0; border-radius: 4px 0 0 4px; background: repeating-linear-gradient(135deg, rgba(168,68,44,.34) 0 2px, transparent 2px 8px); border-right: 2px solid var(--tell); display: grid; place-items: center; }
+#buy-partner-merge .bm-scale__bar .low b { color: var(--tell); background: var(--cream-card); border-radius: 3px; padding: 3px 10px; font-size: 14.5px; }
+#buy-partner-merge .bm-scale__bar .ref { position: absolute; left: 83.333%; margin-left: -1px; top: -24px; bottom: 0; border-left: 2px solid var(--ink-800); }
+#buy-partner-merge .bm-scale__x { position: relative; height: 34px; }
+#buy-partner-merge .bm-scale__x span { position: absolute; top: 14px; white-space: nowrap; }
+#buy-partner-merge .bm-scale__x .brk { left: 75%; width: 8.333%; top: 5px; height: 6px; border: 1.5px solid var(--ink-800); border-top: 0; }
+#buy-partner-merge .bm-scale__x .gap { left: 79.167%; transform: translateX(-50%); font-weight: 600; color: var(--ink-800); }
+/* four checks: all must hold */
+#buy-partner-merge .bm-gates { list-style: none; margin: 0 0 14px; padding: 0; flex: 1; display: flex; flex-direction: column; border-top: 1px solid var(--hair); }
+#buy-partner-merge .bm-gates li { flex: 1 0 auto; position: relative; display: flex; align-items: center; border-bottom: 1px solid var(--hair); padding: 12px 0 12px 36px; font-size: 15.5px; line-height: 1.45; }
+#buy-partner-merge .bm-gates li::before { content: ""; position: absolute; left: 2px; top: calc(50% - 10px); width: 20px; height: 20px; border: 2px solid var(--accent-deep); border-radius: 3px; background: var(--paper); }
+#buy-partner-merge .fw-card p.bm-out { border-left: 3px solid var(--tell); padding: 6px 14px; margin: 0 0 18px; color: var(--ink-800); }
+/* fee rows: one scale from zero, no track, because a track would read as 100% */
+#buy-partner-merge .bm-fees { container-type: inline-size; margin: 0 0 16px; font-size: 14.5px; line-height: 1.4; }
+#buy-partner-merge .fw-card .bm-fees__h { margin: 0 0 2px; font-size: 13px; font-weight: 600; color: var(--ink-800); }
+#buy-partner-merge .bm-fees ul { list-style: none; margin: 0 0 13px; padding: 0; }
+#buy-partner-merge .bm-fees li { display: grid; grid-template-columns: 184px 1fr; gap: 12px; align-items: center; padding: 4px 0; }
+#buy-partner-merge .bm-fees .n { font-family: var(--mono); font-size: 13.5px; color: var(--ink-800); white-space: nowrap; }
+#buy-partner-merge .bm-fees__v { align-self: stretch; display: flex; align-items: center; gap: 9px; border-left: 1.5px solid var(--ink-400); margin: -4px 0; }
+#buy-partner-merge .bm-fees__v i { flex: none; height: 12px; width: calc((100% - 46px) * var(--fee) / 20); background: var(--accent); border-radius: 0 3px 3px 0; }
+#buy-partner-merge .bm-fees .bm-fees__add { margin: 0; border-top: 1px solid var(--hair); padding-top: 9px; }
+#buy-partner-merge .bm-fees__add li > :first-child { font-size: 13px; font-weight: 600; color: var(--ink-800); }
+#buy-partner-merge .bm-hatch { background: repeating-linear-gradient(135deg, var(--accent-deep) 0 2px, #cbbdeb 2px 5px); }
+@container (max-width: 400px) {
+  #buy-partner-merge .bm-fees li { grid-template-columns: 1fr; gap: 3px; padding: 5px 0; }
+  #buy-partner-merge .bm-fees__v { margin: 0; padding: 2px 0; }
+}
+/* audited code */
+#buy-partner-merge .bm-shares { list-style: none; margin: 2px 0 16px; padding: 0; display: grid; gap: 12px; }
+#buy-partner-merge .bm-shares li { display: grid; grid-template-columns: 84px 1fr; gap: 0 16px; align-items: center; font-size: 15px; line-height: 1.4; }
+#buy-partner-merge .bm-shares b { grid-row: span 2; font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1; letter-spacing: -.01em; }
+#buy-partner-merge .bm-shares li.is-sub { margin: -5px 0 6px; }
+#buy-partner-merge .bm-shares li.is-sub b { font-size: 24px; color: var(--ink-600); }
+#buy-partner-merge .bm-shares .ps-bars__track { display: block; height: 12px; margin-top: 6px; }
+/* integration type */
+@media (min-width: 681px) { #buy-partner-merge .bm-types td, #buy-partner-merge .bm-types tbody th { padding-top: 18px; padding-bottom: 18px; } #buy-partner-merge .bm-types tbody tr:last-child > * { padding-bottom: 6px; } }
+@media (min-width: 960px) { #buy-partner-merge .fw-tablewrap + p.bm-cap { padding-left: 65%; } }
+#buy-partner-merge .bm-types tbody th { font-size: 21px; }
+#buy-partner-merge .bm-types tbody td, #buy-partner-merge .bm-types tbody th { vertical-align: middle; }
+#buy-partner-merge .bm-types tbody tr:last-child > * { border-bottom: 0; }
+#buy-partner-merge .bm-types .plan { font-family: var(--serif); font-size: 18px; line-height: 1.25; color: var(--ink-800); padding-right: 0; }
+#buy-partner-merge .bm-types svg { width: 100%; height: auto; margin-bottom: 10px; }
+#buy-partner-merge .bm-types .ln { fill: none; stroke: var(--ink-600); stroke-width: 4; stroke-linejoin: round; }
+#buy-partner-merge .bm-types .st { fill: var(--ink-600); }
+#buy-partner-merge .bm-types .on { stroke: var(--accent); stroke-width: 7; }
+#buy-partner-merge .bm-types .hd { fill: var(--accent); }
+#buy-partner-merge .bm-types .rg { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 5 4; }
+#buy-partner-merge .bm-lv { display: grid; gap: 7px; justify-items: start; }
+#buy-partner-merge .bm-lv i { display: grid; grid-template-columns: 26px 26px; gap: 3px; }
+#buy-partner-merge .bm-lv i::before, #buy-partner-merge .bm-lv i::after { content: ""; height: 10px; border-radius: 2px; background: var(--accent-deep); border: 1.5px solid var(--accent-deep); }
+#buy-partner-merge .bm-lv i.is-high::after { background: var(--accent-deep); }
+#buy-partner-merge .bm-lv i.is-low::after { background: none; border-color: var(--ink-400); border-style: dashed; }
+#buy-partner-merge .fw-card p.bm-cap, #buy-partner-merge .bm-cap { font-size: 13px; line-height: 1.45; color: var(--ink-400); margin: 0 0 16px; }
+#buy-partner-merge .bm-cap .k { margin-right: 14px; }
+#buy-partner-merge .bm-cap span { display: inline-block; }
+#buy-partner-merge .bm-cap .v { display: inline-block; width: 18px; height: 5px; border-radius: 2px; background: var(--accent); vertical-align: middle; margin-right: 5px; }
+/* speed lines; the sentences stand at the ends of their lines */
+#buy-partner-merge .bm-speed { container-type: inline-size; margin: 2px 0 16px; font-size: 13px; line-height: 1.3; color: var(--ink-600); }
+#buy-partner-merge .bm-speed__g { display: grid; grid-template-columns: 1fr 212px; gap: 6px 12px; margin-top: 6px; }
+#buy-partner-merge .bm-speed__p { position: relative; height: 252px; border-left: 1.5px solid var(--ink-800); border-bottom: 1.5px solid var(--ink-800); }
+#buy-partner-merge .bm-speed__p svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#buy-partner-merge .bm-speed path { fill: none; stroke-width: 3.5; vector-effect: non-scaling-stroke; }
+#buy-partner-merge .bm-up { stroke: var(--accent); }
+#buy-partner-merge .bm-dn { stroke: var(--tell); stroke-dasharray: 8 5; }
+#buy-partner-merge .bm-fl { stroke: var(--ink-400); }
+#buy-partner-merge .bm-speed__l { position: relative; list-style: none; margin: 0; padding: 0; }
+#buy-partner-merge .bm-speed__l li { position: absolute; left: 0; right: 0; top: var(--y); transform: translateY(-50%); font-size: 15px; line-height: 1.42; }
+#buy-partner-merge .bm-speed__l li b { display: block; }
+#buy-partner-merge .bm-speed__l li.is-all { font-size: 13px; color: var(--ink-400); }
+#buy-partner-merge .bm-speed__x { display: flex; justify-content: space-between; }
+#buy-partner-merge .bm-speed figcaption { margin-top: 8px; color: var(--ink-400); }
+@container (max-width: 400px) {
+  #buy-partner-merge .bm-speed__g { grid-template-columns: 1fr 172px; gap: 6px 10px; }
+  #buy-partner-merge .bm-speed__p { height: 220px; }
+  #buy-partner-merge .bm-speed__l li { font-size: 14.5px; line-height: 1.38; }
+}
+@container (max-width: 270px) { #buy-partner-merge .bm-speed__g { grid-template-columns: 82px 1fr; } }
+/* old and new product around the launch day */
+#buy-partner-merge .bm-rolls { grid-template-columns: 1fr; margin-bottom: 8px !important; }
+#buy-partner-merge .bm-roll { position: relative; margin: 12px 0 2px; padding: 22px 0 0 40px; font-size: 13px; line-height: 1; color: var(--ink-600); }
+#buy-partner-merge .bm-roll__r { position: relative; height: 16px; margin-bottom: 6px; }
+#buy-partner-merge .bm-roll__r span { position: absolute; left: -40px; top: 1px; }
+#buy-partner-merge .bm-roll__r i { position: absolute; left: var(--l); width: var(--w); top: 0; bottom: 0; background: var(--accent); border-radius: 0 3px 3px 0; }
+#buy-partner-merge .bm-roll__r i.is-old { background: repeating-linear-gradient(135deg, var(--ink-400) 0 3px, transparent 3px 7px); outline: 1px solid var(--ink-400); outline-offset: -1px; }
+#buy-partner-merge .bm-roll--two { padding-bottom: 20px; }
+#buy-partner-merge .bm-roll__o { position: absolute; left: calc(40px + (100% - 40px) * .5); width: calc((100% - 40px) * .3); top: 18px; bottom: 0; background: rgba(124,58,237,.14); border-right: 2px dashed var(--accent-deep); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; color: var(--ink-800); white-space: nowrap; }
+#buy-partner-merge .bm-roll__d { position: absolute; left: calc(40px + (100% - 40px) * .5); top: 0; bottom: 0; border-left: 2px solid var(--ink-800); padding-left: 7px; color: var(--ink-800); font-weight: 600; white-space: nowrap; }
+/* teams that moved */
+#buy-partner-merge .bm-move { grid-template-columns: repeat(3, 1fr); gap: 22px 34px; margin-bottom: 14px; }
+#buy-partner-merge .bm-move__t { font-family: var(--serif); font-size: 21px; line-height: 1.2; color: var(--ink-800); margin: 0 0 12px !important; }
+#buy-partner-merge .bm-teams { width: 100%; height: auto; margin: 0 0 14px; }
+#buy-partner-merge .bm-teams .now { fill: var(--accent-deep); stroke: var(--accent-deep); stroke-width: 1.5; }
+#buy-partner-merge .bm-teams .done { fill: #cbbdeb; stroke: #7455c6; stroke-width: 1.5; }
+#buy-partner-merge .bm-teams .old { fill: none; stroke: var(--ink-400); stroke-width: 1.5; }
+#buy-partner-merge .bm-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; line-height: 1.45; color: var(--ink-400); margin: 0 0 18px; }
+#buy-partner-merge .bm-key span { display: inline-flex; align-items: center; gap: 7px; }
+#buy-partner-merge .bm-key svg { width: 14px; height: 14px; overflow: visible; }
+#buy-partner-merge .bm-keep .ps-bars__row { grid-template-columns: 150px 1fr auto; }
+@media (max-width: 760px) {
+  #buy-partner-merge .bm-move { grid-template-columns: 1fr; }
+  #buy-partner-merge .bm-teams { max-width: 300px; }
+}
+@media (max-width: 350px) {
+  #buy-partner-merge .bm-scale__x .gap { transform: translateX(-66%); }
+  #buy-partner-merge .bm-path > li { grid-template-columns: 1fr 108px; }
+  #buy-partner-merge .fw-card .bm-path__q { padding: 10px 6px 12px 10px; font-size: 14.5px; }
+  #buy-partner-merge .fw-card .bm-path__a { width: 74px; margin-left: 34px; padding: 8px 2px; font-size: 16.5px; }
+  #buy-partner-merge .bm-path__y { left: -34px; width: 34px; } #buy-partner-merge .bm-path__y::before { width: 26px; }
+}
+@media (max-width: 520px) {
+  #buy-partner-merge .bm-shares li { grid-template-columns: 70px 1fr; gap: 0 12px; }
+  #buy-partner-merge .bm-shares b { font-size: 28px; }
+  #buy-partner-merge .bm-keep .ps-bars__row { grid-template-columns: 1fr auto; gap: 2px 12px; }
+  #buy-partner-merge .bm-keep .ps-bars__row > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  #buy-partner-merge .bm-types tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  #buy-partner-merge .bm-types tbody tr > * { grid-column: 1 / -1; }
+  #buy-partner-merge .bm-types tbody tr > :nth-child(2) { grid-column: 1; }
+  #buy-partner-merge .bm-types tbody tr > :nth-child(3) { grid-column: 2; }
+  #buy-partner-merge .bm-types td[data-th]::before { font-family: var(--sans); margin-bottom: 6px; }
+  #buy-partner-merge .bm-types .plan svg { max-width: 330px; margin-top: 8px; }
+  #buy-partner-merge .bm-types tbody tr:first-child { border-top: 0; padding-top: 0; }
+}
+</style>
+</head>
+<body>
+
+<a class="ps-skip" href="#main">Skip to content</a>
+<div class="ps-progress"><div class="ps-progress__fill" data-progress-fill></div></div>
+
+<header class="ps-header">
+  <div class="ps-header__inner">
+    <a class="ps-brand" href="../../index.html"><span class="ps-brand__mark"></span>product-skill</a>
+    <nav class="ps-doors" aria-label="Primary">
+      <a class="ps-door" href="../../start/index.html">Start</a>
+      <a class="ps-door" href="../../guide/index.html">Field Guide</a>
+      <a class="ps-door" href="../../topics/index.html" aria-current="page">Topics</a>
+      <a class="ps-door" href="../../pro/index.html">PRO</a>
+      <a class="ps-door" href="../../templates/index.html">Templates</a>
+      <a class="ps-door" href="../../tools/index.html">Tools</a>
+      <a class="ps-door" href="../../reference/index.html">Reference</a>
+      <button class="ps-door" data-search-open type="button" aria-label="Search" title="Search (Ctrl K or ⌘K)">Search</button>
+    </nav>
+  </div>
+</header>
+
+<div class="ps-search" data-search data-search-src="../../search-index.json" hidden role="dialog" aria-modal="true" aria-label="Search the field guide">
+  <div class="ps-search__panel">
+    <button class="ps-search__close" data-search-close type="button" aria-label="Close search"><span aria-hidden="true">×</span></button>
+    <label class="ps-visually-hidden" for="ps-q">Search frameworks</label>
+    <input class="ps-search__input" id="ps-q" data-search-input type="text" placeholder="Search frameworks, sectors, heuristics…" autocomplete="off">
+    <div class="ps-search__results" data-search-results></div>
+    <div class="ps-search__hint">Esc to close · <a href="../../reference/index.html">full A–Z on Reference</a></div>
+  </div>
+</div>
+
+<nav class="ps-rail" aria-label="On this page">
+  <a class="ps-rail__item" href="#overview" data-target="Overview"><span class="ps-rail__label">Overview</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#buy-partner-merge-choose" data-target="Choose the route"><span class="ps-rail__label">Choose the route</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#buy-partner-merge-partner" data-target="Check the partner route"><span class="ps-rail__label">Check the partner route</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#buy-partner-merge-test" data-target="Test the deal"><span class="ps-rail__label">Test the deal</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#buy-partner-merge-move" data-target="Merge the products, move the customers"><span class="ps-rail__label">Merge the products, move the customers</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#buy-partner-merge-measure" data-target="Measure it"><span class="ps-rail__label">Measure it</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#buy-partner-merge-practice" data-target="From practice"><span class="ps-rail__label">From practice</span><span class="ps-rail__dot"></span></a>
+  <a class="ps-rail__item" href="#buy-partner-merge-next" data-target="Where to go next"><span class="ps-rail__label">Where to go next</span><span class="ps-rail__dot"></span></a>
+</nav>
+
+<main id="main">
+
+<section class="fw-topic" id="buy-partner-merge">
+<div class="ps-band ps-band--dark fw-head" id="overview" data-screen-label="Overview"><div class="ps-inner">
+    <div class="ps-crumb"><a href="../../index.html">product-skill</a><span class="ps-crumb__sep">/</span><a href="../index.html">Topics</a><span class="ps-crumb__sep">/</span><a href="../index.html#build">Build, run and connect</a></div>
+  <div class="fw-intro"><div><h1 class="ps-h1">Buy, partner, acquire, merge products</h1>
+  <p class="fw-lead"><span class="ps-visually-hidden">In short:</span> Your boss asks: build the missing feature, find a partner or buy a company? This page helps you choose, test the deal, and move customers when products merge.</p></div>
+  <p class="fw-start"><b>Start here:</b> Name one thing your product lacks. Ask the first card’s four questions: the first yes is your route.</p></div>
+  <ol class="fw-path fw-path--any" role="list" data-viz aria-label="The parts of this page"><li><a href="#buy-partner-merge-choose"><b>Choose the route</b><span>build, partner or buy</span></a></li><li><a href="#buy-partner-merge-partner"><b>Check the partner route</b><span>if others sell for you</span></a></li><li><a href="#buy-partner-merge-test"><b>Test the deal</b><span>before you buy a company</span></a></li><li><a href="#buy-partner-merge-move"><b>Merge the products, move the customers</b><span>how far and how fast</span></a></li><li><a href="#buy-partner-merge-measure"><b>Measure it</b><span>do customers stay?</span></a></li></ol>
+  <div class="fw-use fw-use--ask"><b>Use when</b><ul class="fw-ask" role="list"><li><a href="#buy-partner-merge-route">Build it, sign a supplier or buy the company?</a></li><li><a href="#buy-partner-merge-bid">Is this bid too cheap?</a></li><li><a href="#buy-partner-merge-fees">What does a marketplace keep?</a></li><li><a href="#buy-partner-merge-test">What do we check before signing?</a></li><li><a href="#buy-partner-merge-move">How do we merge products, and how fast?</a></li><li><a href="#buy-partner-merge-stay">Do customers stay after the move?</a></li></ul></div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="buy-partner-merge-choose" data-screen-label="Choose the route"><div class="ps-inner">
+  <h2 class="ps-h2">Choose the route</h2>
+  <p class="fw-why">The route is how you get a skill or technology that your product lacks. If you sign a supplier, check its bid; if you buy a company, test the deal first.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="buy-partner-merge-route" data-entry="Resource pathways">
+      <h3 class="fw-card__name">Resource pathways</h3>
+      <p class="fw-src">Capron &amp; Mitchell, <i>Build, Borrow, or Buy</i>, 2012; via <a href="https://www.strategy-business.com/article/00138" target="_blank" rel="noopener">review</a> and <a href="https://www.europeanfinancialreview.com/build-borrow-or-buy-selecting-successful-paths-to-growing-your-company/" target="_blank" rel="noopener">article</a></p>
+      <p class="bm-lead">Ask in order, <b>stop at the first yes</b>.</p>
+      <ol class="bm-path" role="list">
+        <li><p class="bm-path__q">Are our resources close to what we need and better than rivals’?</p><p class="bm-path__a"><i class="bm-path__y" data-viz aria-hidden="true">yes</i><b>Build</b></p><i class="bm-path__n" data-viz aria-hidden="true">no</i></li>
+        <li><p class="bm-path__q">Can a contract define the resource and the relationship?</p><p class="bm-path__a"><i class="bm-path__y" data-viz aria-hidden="true">yes</i><b>Contract</b></p><i class="bm-path__n" data-viz aria-hidden="true">no</i></li>
+        <li><p class="bm-path__q">Are the partner’s goals aligned, with few points of contact?</p><p class="bm-path__a"><i class="bm-path__y" data-viz aria-hidden="true">yes</i><b>Ally</b></p><i class="bm-path__n" data-viz aria-hidden="true">no</i></li>
+        <li><p class="bm-path__q">Can we name the milestones for joining the companies, and keep the key people?</p><p class="bm-path__a"><i class="bm-path__y" data-viz aria-hidden="true">yes</i><b>Acquire</b></p><i class="bm-path__n" data-viz aria-hidden="true">no</i></li>
+        <li class="is-none"><p class="bm-path__e"><span>If none: try a complex alliance or partial acquisition, or change the goal.</span></p></li>
+      </ol>
+      <div class="fw-cols bm-odds">
+        <div><p>They put <b>buying last</b>, arguing it succeeds least; our scoring table (→ <a class="fw-ref" href="../../pro/strategy/index.html#allocate">Strategy PRO guide: build, partner or buy</a>) can put it <b>first when speed decides</b>.</p>
+        <p>In their <a href="https://www.europeanfinancialreview.com/build-borrow-or-buy-selecting-successful-paths-to-growing-your-company/" target="_blank" rel="noopener">telecom study</a>, firms using several routes were <b>more likely to survive five years</b>:</p></div>
+        <ul class="fw-nums" role="list"><li><b>12%</b> more than <span class="bm-nb">build-only</span> firms</li><li><b>26%</b> more than <span class="bm-nb">buy-only</span></li><li><b>46%</b> more than <span class="bm-nb">alliance-only</span></li></ul>
+      </div>
+      <p class="fw-limit"><span>One industry; correlation, not proof.</span></p>
+    </article>
+    <article class="fw-card" id="buy-partner-merge-bid" data-entry="Should Cost Model">
+      <h3 class="fw-card__name">Should Cost Model</h3>
+      <p class="fw-src"><a href="https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/the-sourcing-playbook-html" target="_blank" rel="noopener">UK Cabinet Office, <i>The Sourcing Playbook</i>, version 4, 2023</a></p>
+      <div class="fw-cols bm-bid">
+        <div>
+          <p>Before bids arrive, <b>estimate whole-life cost</b> (set-up, running, upkeep, management and exit over the contract’s life) <b>three ways</b>: in-house, market (with supplier risk and profit), mixed. <b>Judge bids against the market estimate</b>, not the lowest bid.</p>
+          <p>For complex services, the Playbook tells UK departments to send <b>abnormally low bids</b> (over 10% below either the average bid or the estimate) to the Cabinet Office for review. In a company, <b>ask the bidder what is missing</b> (<span class="fw-ours">ours</span>).</p>
+          <p class="fw-plain">Example (<span class="fw-ours">ours</span>): with an estimate of $100,000, question bids under $90,000.</p>
+        </div>
+        <figure class="bm-scale" data-viz role="img" aria-label="Scale of bids from 0. Over 10% below either the average bid or the estimate: ask what is missing."><div class="bm-scale__top"><span>average bid or the estimate</span></div><div class="bm-scale__bar"><div class="low"><b>ask what is missing</b></div><div class="ref"></div></div><div class="bm-scale__x"><span style="left:0">0</span><span class="brk"></span><span class="gap">10% below</span><span style="right:0">bid</span></div></figure>
+      </div>
+      <p class="fw-limit"><span>UK public-buying policy that predates the Procurement Act 2023; no outcome data.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="buy-partner-merge-partner" data-screen-label="Check the partner route"><div class="ps-inner">
+  <h2 class="ps-h2">Check the partner route</h2>
+  <p class="fw-why">This partner is not the ally above. It is a channel: a reseller or marketplace that sells for you. Check that you are ready, and what it keeps of each sale.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-half" data-entry="Channel readiness">
+      <h3 class="fw-card__name">Channel readiness</h3>
+      <p class="fw-src"><a href="https://www.forentrepreneurs.com/channel-sales/" target="_blank" rel="noopener">David Skok, “The 8 Dangers of Channel Sales”, 2009</a></p>
+      <p class="bm-lead">Warnings turned into four checks:</p>
+      <ul class="bm-gates" role="list"><li><span><b>You made the first sales</b> yourself</span></li><li><span>A channel <b>already sells similar products</b> to your buyer</span></li><li><span><b>You create the demand</b>; resellers prefer products in demand</span></li><li><span><b>You take no direct orders</b>, unless clear rules cover them</span></li></ul>
+      <p class="bm-out"><b>If one fails, sell it yourself</b> (<span class="fw-ours">ours</span>).</p>
+      <p class="fw-limit"><span>Practitioner essay, no data.</span></p>
+    </article>
+    <article class="fw-card is-half" id="buy-partner-merge-fees" data-entry="AWS Marketplace fees">
+      <h3 class="fw-card__name">AWS Marketplace fees</h3>
+      <p class="fw-src"><a href="https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html" target="_blank" rel="noopener">AWS seller guide</a>, read December 2026; % of pre-tax contract value</p>
+      <p class="fw-plain">What Amazon’s software store keeps per sale.</p>
+      <div class="bm-fees">
+        <p class="bm-fees__h">Public offer:</p>
+        <ul role="list"><li><span>SaaS (software you host)</span><span class="bm-fees__v"><i data-viz aria-hidden="true" style="--fee:3"></i><span class="n">3%</span></span></li><li><span>server image or container (software the buyer runs)</span><span class="bm-fees__v"><i data-viz aria-hidden="true" style="--fee:20"></i><span class="n">20%</span></span></li></ul>
+        <p class="bm-fees__h">Private offer (for one buyer):</p>
+        <ul role="list"><li><span>under $1M</span><span class="bm-fees__v"><i data-viz aria-hidden="true" style="--fee:3"></i><span class="n">3%</span></span></li><li><span>from $1M</span><span class="bm-fees__v"><i data-viz aria-hidden="true" style="--fee:2"></i><span class="n">2%</span></span></li><li><span>from $10M</span><span class="bm-fees__v"><i data-viz aria-hidden="true" style="--fee:1.5"></i><span class="n">1.5%</span></span></li><li><span>renewals</span><span class="bm-fees__v"><i data-viz aria-hidden="true" style="--fee:1.5"></i><span class="n">1.5%</span></span></li></ul>
+        <ul role="list" class="bm-fees__add"><li><span>Through a channel partner:</span><span class="bm-fees__v"><i data-viz aria-hidden="true" style="--fee:0.5"></i><span class="n">+0.5 point</span></span></li></ul>
+      </div>
+      <p><b>Prefer private offers for server products</b> (<span class="fw-ours">ours</span>).</p>
+      <p class="fw-plain">Example (<span class="fw-ours">ours</span>): on a $50,000 sale, a $1,500 fee (3%) instead of $10,000 (20%).</p>
+      <p class="fw-limit"><span>One vendor’s changing price list, with exceptions; the reseller’s own share is extra.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="buy-partner-merge-test" data-screen-label="Test the deal"><div class="ps-inner">
+  <h2 class="ps-h2">Test the deal</h2>
+  <p class="fw-why">Before you buy a company, name what you gain and what needs repair. Both affect the price.</p>
+  <div class="fw-grid">
+    <article class="fw-card is-third" data-entry="Acquirer base rate">
+      <h3 class="fw-card__name">Acquirer base rate</h3>
+      <p class="fw-src"><a href="https://ideas.repec.org/a/bla/stratm/v25y2004i2p187-200.html" target="_blank" rel="noopener">King et al., <i>Strategic Management Journal</i>, 2004</a>, meta-analysis: pooled studies</p>
+      <p class="fw-plain">The usual result (base rate): acquirers’ performance <b>fell modestly on average</b>.</p>
+      <p class="bm-lead"><b>So start your case at zero gain;</b> add only gains whose cause you can name (<span class="fw-ours">ours</span>).</p>
+      <p class="fw-limit"><span>We read only the abstract; company results, not product purchases; no proof of the <a href="https://hbr.org/2011/03/the-big-idea-the-new-ma-playbook" target="_blank" rel="noopener">often-quoted <span class="bm-nb">70–90%</span> failure rate</a>.</span></p>
+    </article>
+    <article class="fw-card is-two" data-entry="Code audit before signing">
+      <h3 class="fw-card__name">Code audit before signing</h3>
+      <p class="fw-src"><a href="https://www.blackduck.com/resources/analyst-reports/open-source-security-risk-analysis.html" target="_blank" rel="noopener">Black Duck open-source risk report, 2026</a></p>
+      <p class="fw-plain">This audit checks open-source parts (public code) and their licenses (rules of use).</p>
+      <p>Of 947 commercial codebases audited 2024–2025:</p>
+      <ul class="bm-shares" role="list"><li><b>68%</b><span>had open-source license conflicts</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:68%"></span></span></li><li class="is-sub"><b>59%</b><span>had conflicts that affect distribution (shipping the software)</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill bm-hatch" style="--v:59%"></span></span></li><li><b>93%</b><span>had parts with no development in 2+ years</span><span class="ps-bars__track" data-viz aria-hidden="true"><span class="ps-bars__fill" style="--v:93%"></span></span></li></ul>
+      <p><b>Conflict is the norm:</b> ask a lawyer which ones block your use; <b>price the rework</b>.</p>
+      <p class="fw-limit"><span>Vendor data; audited code is not a random sample.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream2 fw-group" id="buy-partner-merge-move" data-screen-label="Merge the products, move the customers"><div class="ps-inner">
+  <h2 class="ps-h2">Merge the products, move the customers</h2>
+  <p class="fw-why">After buying, you may own two products for one job. Decide how far to join them (integration), how fast, and how customers move.</p>
+  <div class="fw-grid">
+    <article class="fw-card" data-entry="Integration type">
+      <h3 class="fw-card__name">Integration type</h3>
+      <p class="fw-src">Haspeslagh &amp; Jemison, <i>Managing Acquisitions</i>, 1991; via <a href="https://strategicmanagementreview.net/assets/articles/Schijven%20et%20al.pdf" target="_blank" rel="noopener">a later retrospective</a></p>
+      <p class="bm-lead">How much must the sides <b>depend on each other</b> (interdependence), and how much <b>freedom</b> (autonomy) keeps what you paid for?</p>
+      <p><b>Settle this before you sign</b> (<span class="fw-ours">ours</span>).</p>
+      <div class="fw-tablewrap"><table class="fw-table fw-table--stack bm-types" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" style="width:15%">Type</th><th scope="col" role="columnheader" style="width:14%">Interdependence</th><th scope="col" role="columnheader" style="width:12%">Autonomy</th><th scope="col" role="columnheader" style="width:24%">Choose when the value is</th><th scope="col" role="columnheader">Product plan (<span class="fw-ours">ours</span>)</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Absorption</th><td role="cell" data-th="Interdependence"><span class="bm-lv"><i class="is-high" data-viz aria-hidden="true"></i><span>high</span></span></td><td role="cell" data-th="Autonomy"><span class="bm-lv"><i class="is-low" data-viz aria-hidden="true"></i><span>low</span></span></td><td role="cell" data-th="Choose when the value is">shared operations and assets</td><td role="cell" class="plan" data-th="Product plan (ours)"><svg viewBox="0 0 360 88" data-viz role="img" aria-label="Schematic: one product goes on, the other ends and joins it."><path class="ln" d="M12 16H172"/><path class="ln" d="M12 72H70C126 72 112 16 172 16"/><path class="ln on" d="M170 16H342"/><path class="hd" d="M340 4L358 16L340 28Z"/><circle class="st" cx="12" cy="16" r="9"/><rect class="st" x="4" y="64" width="16" height="16" rx="2"/></svg>One product survives</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Symbiosis</th><td role="cell" data-th="Interdependence"><span class="bm-lv"><i class="is-high" data-viz aria-hidden="true"></i><span>high</span></span></td><td role="cell" data-th="Autonomy"><span class="bm-lv"><i class="is-high" data-viz aria-hidden="true"></i><span>high</span></span></td><td role="cell" data-th="Choose when the value is">skills to transfer between cultures</td><td role="cell" class="plan" data-th="Product plan (ours)"><svg viewBox="0 0 360 88" data-viz role="img" aria-label="Schematic: two products, first connected, then merged in steps."><path class="rg" d="M56 16V72M86 16V72M116 16V72"/><path class="ln" d="M12 16H150V25H200V34H250V44"/><path class="ln" d="M12 72H150V63H200V54H250V44"/><path class="ln on" d="M248 44H342"/><path class="hd" d="M340 32L358 44L340 56Z"/><circle class="st" cx="12" cy="16" r="9"/><rect class="st" x="4" y="64" width="16" height="16" rx="2"/></svg>Connect first, merge in steps</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Preservation</th><td role="cell" data-th="Interdependence"><span class="bm-lv"><i class="is-low" data-viz aria-hidden="true"></i><span>low</span></span></td><td role="cell" data-th="Autonomy"><span class="bm-lv"><i class="is-high" data-viz aria-hidden="true"></i><span>high</span></span></td><td role="cell" data-th="Choose when the value is">their own culture; you add only management skill</td><td role="cell" class="plan" data-th="Product plan (ours)"><svg viewBox="0 0 360 88" data-viz role="img" aria-label="Schematic: two products, each on its own roadmap."><path class="ln" d="M12 16H344M12 72H344"/><path class="st" d="M342 7L358 16L342 25ZM342 63L358 72L342 81Z"/><circle class="st" cx="12" cy="16" r="9"/><rect class="st" x="4" y="64" width="16" height="16" rx="2"/></svg>Separate roadmap</td></tr>
+        </tbody></table></div>
+      <p class="bm-cap" data-viz><span class="k"><span class="v"></span>shared part</span> <span>Schematic: two products over time</span></p>
+      <p class="fw-limit"><span>From case studies.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Integration speed by relatedness">
+      <h3 class="fw-card__name">Integration speed by relatedness</h3>
+      <p class="fw-src"><a href="https://doi.org/10.1002/smj.520" target="_blank" rel="noopener">Homburg &amp; Bucerius, <i>Strategic Management Journal</i>, 2006</a>; via <a href="https://madoc.bib.uni-mannheim.de/24864/1/W091_Is%20Speed%20of%20Integration%20really%20a%20success%20Factor%20of%20Mergers%20and%20Aquisitions.pdf" target="_blank" rel="noopener">working paper</a></p>
+      <p class="fw-plain">Relatedness means how alike target markets (customers) and strategies are.</p>
+      <p>Across 232 same-industry mergers in Central Europe <span class="bm-nb">(1996–1999)</span>, speed of marketing and sales integration had <b>no significant overall effect</b> on self-reported return on sales (profit ÷ sales).</p>
+      <figure class="bm-speed">
+        <div data-viz>return on sales</div>
+        <div class="bm-speed__g">
+          <div class="bm-speed__p" data-viz><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Schematic of return on sales by speed of integration: overall a flat line, one line up and one line down."><path class="bm-fl" d="M0 50H100"/><path class="bm-dn" d="M0 20L100 80"/><path class="bm-up" d="M0 80L100 20"/></svg></div>
+          <ul class="bm-speed__l" role="list"><li style="--y:20%">Different target markets, similar strategy: <b>faster did better.</b></li><li class="is-all" style="--y:50%" data-viz>overall</li><li style="--y:80%">Similar target markets, different strategy: <b>faster did worse.</b></li></ul>
+          <div class="bm-speed__x" data-viz><span>slower</span><span>faster</span></div>
+        </div>
+        <figcaption data-viz>Schematic: direction only</figcaption>
+      </figure>
+      <p>Similar target markets: <b>no reason to hurry</b> (<span class="fw-ours">ours</span>).</p>
+      <p class="fw-plain">Example (<span class="fw-ours">ours</span>): both serve dentists: take your time. You serve dentists, they serve vets, both are cheap: speed may help.</p>
+      <p class="fw-limit"><span>Survey of acquirers’ managers; 17.8% responded.</span></p>
+    </article>
+    <article class="fw-card is-half" data-entry="Solo roll or dual roll">
+      <h3 class="fw-card__name">Solo roll or dual roll</h3>
+      <p class="fw-src"><a href="https://sloanreview.mit.edu/article/successful-strategies-for-product-rollovers/" target="_blank" rel="noopener">Billington, Lee &amp; Tang, <i>MIT Sloan Management Review</i>, 1998</a></p>
+      <p class="fw-plain">A roll replaces an old product. Supply risk: can you deliver? Demand risk: will customers buy?</p>
+      <div class="ps-pair bm-rolls">
+        <div class="ps-pair__side"><p class="ps-pair__t">Supply and demand risk both low:</p><p><b>Solo roll</b>, the old product sold out by launch day.</p><div class="bm-roll" data-viz aria-hidden="true"><span class="bm-roll__d">launch day</span><div class="bm-roll__r"><span>old</span><i class="is-old" style="--l:0%;--w:50%"></i></div><div class="bm-roll__r"><span>new</span><i style="--l:50%;--w:50%"></i></div></div></div>
+        <div class="ps-pair__side"><p class="ps-pair__t">Either one significant:</p><p><b>Dual roll</b>, sell both for a period.</p><div class="bm-roll bm-roll--two" data-viz aria-hidden="true"><span class="bm-roll__d">launch day</span><span class="bm-roll__o">sell both</span><div class="bm-roll__r"><span>old</span><i class="is-old" style="--l:0%;--w:80%"></i></div><div class="bm-roll__r"><span>new</span><i style="--l:50%;--w:50%"></i></div></div></div>
+      </div>
+      <p class="bm-cap" data-viz>Schematic: old and new product around launch day</p>
+      <p>Either way, <b>agree what would change the plan</b>.</p>
+      <p>For software (<span class="fw-ours">ours</span>): <b>set the old product’s end date first</b>; even a solo roll needs <b>customer notice</b>: 6+ months for companies, 3+ for consumers (→ <a class="fw-ref" href="../../guide/execution/index.html">Execution guide</a>). Check the contract too.</p>
+      <p class="fw-limit"><span>Based on physical goods.</span></p>
+    </article>
+    <article class="fw-card" data-entry="Derisk, Enable, Finish">
+      <h3 class="fw-card__name">Derisk, Enable, Finish</h3>
+      <p class="fw-src"><a href="https://lethain.com/migrations/" target="_blank" rel="noopener">Will Larson, 2018</a></p>
+      <p class="fw-plain">Three steps to retire an old system. For “teams”, read “customers” (<span class="fw-ours">ours</span>).</p>
+      <ol class="ps-flow bm-move">
+        <li><div data-viz><p class="bm-move__t">Derisk</p><svg class="bm-teams" viewBox="0 0 200 80" role="img" aria-label="Schematic: the hardest teams move first."><rect class="now" x="4.4" y="4.4" width="11.2" height="11.2" rx="1.5" transform="rotate(45 10 10)"/><rect class="now" x="24.4" y="4.4" width="11.2" height="11.2" rx="1.5" transform="rotate(45 30 10)"/><circle class="old" cx="50" cy="10" r="6.6"/><circle class="old" cx="70" cy="10" r="6.6"/><circle class="old" cx="90" cy="10" r="6.6"/><circle class="old" cx="110" cy="10" r="6.6"/><circle class="old" cx="130" cy="10" r="6.6"/><circle class="old" cx="150" cy="10" r="6.6"/><circle class="old" cx="170" cy="10" r="6.6"/><circle class="old" cx="190" cy="10" r="6.6"/><circle class="old" cx="10" cy="30" r="6.6"/><circle class="old" cx="30" cy="30" r="6.6"/><circle class="old" cx="50" cy="30" r="6.6"/><circle class="old" cx="70" cy="30" r="6.6"/><circle class="old" cx="90" cy="30" r="6.6"/><circle class="old" cx="110" cy="30" r="6.6"/><circle class="old" cx="130" cy="30" r="6.6"/><circle class="old" cx="150" cy="30" r="6.6"/><circle class="old" cx="170" cy="30" r="6.6"/><circle class="old" cx="190" cy="30" r="6.6"/><circle class="old" cx="10" cy="50" r="6.6"/><circle class="old" cx="30" cy="50" r="6.6"/><circle class="old" cx="50" cy="50" r="6.6"/><circle class="old" cx="70" cy="50" r="6.6"/><circle class="old" cx="90" cy="50" r="6.6"/><circle class="old" cx="110" cy="50" r="6.6"/><circle class="old" cx="130" cy="50" r="6.6"/><circle class="old" cx="150" cy="50" r="6.6"/><circle class="old" cx="170" cy="50" r="6.6"/><circle class="old" cx="190" cy="50" r="6.6"/><circle class="old" cx="10" cy="70" r="6.6"/><circle class="old" cx="30" cy="70" r="6.6"/><circle class="old" cx="50" cy="70" r="6.6"/><circle class="old" cx="70" cy="70" r="6.6"/><circle class="old" cx="90" cy="70" r="6.6"/><circle class="old" cx="110" cy="70" r="6.6"/><circle class="old" cx="130" cy="70" r="6.6"/><circle class="old" cx="150" cy="70" r="6.6"/><circle class="old" cx="170" cy="70" r="6.6"/><circle class="old" cx="190" cy="70" r="6.6"/></svg></div><p><b>Move the hardest one or two teams first;</b> easy ones give false confidence.</p></li>
+        <li><div data-viz><p class="bm-move__t">Enable</p><svg class="bm-teams" viewBox="0 0 200 80" role="img" aria-label="Schematic: the easy 90% move."><rect class="done" x="4.4" y="4.4" width="11.2" height="11.2" rx="1.5" transform="rotate(45 10 10)"/><rect class="done" x="24.4" y="4.4" width="11.2" height="11.2" rx="1.5" transform="rotate(45 30 10)"/><circle class="now" cx="50" cy="10" r="6.6"/><circle class="now" cx="70" cy="10" r="6.6"/><circle class="now" cx="90" cy="10" r="6.6"/><circle class="now" cx="110" cy="10" r="6.6"/><circle class="now" cx="130" cy="10" r="6.6"/><circle class="now" cx="150" cy="10" r="6.6"/><circle class="now" cx="170" cy="10" r="6.6"/><circle class="now" cx="190" cy="10" r="6.6"/><circle class="now" cx="10" cy="30" r="6.6"/><circle class="now" cx="30" cy="30" r="6.6"/><circle class="now" cx="50" cy="30" r="6.6"/><circle class="now" cx="70" cy="30" r="6.6"/><circle class="now" cx="90" cy="30" r="6.6"/><circle class="now" cx="110" cy="30" r="6.6"/><circle class="now" cx="130" cy="30" r="6.6"/><circle class="now" cx="150" cy="30" r="6.6"/><circle class="now" cx="170" cy="30" r="6.6"/><circle class="now" cx="190" cy="30" r="6.6"/><circle class="now" cx="10" cy="50" r="6.6"/><circle class="now" cx="30" cy="50" r="6.6"/><circle class="now" cx="50" cy="50" r="6.6"/><circle class="now" cx="70" cy="50" r="6.6"/><circle class="now" cx="90" cy="50" r="6.6"/><circle class="now" cx="110" cy="50" r="6.6"/><circle class="now" cx="130" cy="50" r="6.6"/><circle class="now" cx="150" cy="50" r="6.6"/><circle class="now" cx="170" cy="50" r="6.6"/><circle class="now" cx="190" cy="50" r="6.6"/><circle class="now" cx="10" cy="70" r="6.6"/><circle class="now" cx="30" cy="70" r="6.6"/><circle class="now" cx="50" cy="70" r="6.6"/><circle class="now" cx="70" cy="70" r="6.6"/><circle class="now" cx="90" cy="70" r="6.6"/><circle class="now" cx="110" cy="70" r="6.6"/><circle class="now" cx="130" cy="70" r="6.6"/><circle class="now" cx="150" cy="70" r="6.6"/><circle class="old" cx="170" cy="70" r="6.6"/><circle class="old" cx="190" cy="70" r="6.6"/></svg></div><p><b>Automate the easy 90%</b> (rule of thumb).</p></li>
+        <li><div data-viz><p class="bm-move__t">Finish</p><svg class="bm-teams" viewBox="0 0 200 80" role="img" aria-label="Schematic: the remaining teams move."><rect class="done" x="4.4" y="4.4" width="11.2" height="11.2" rx="1.5" transform="rotate(45 10 10)"/><rect class="done" x="24.4" y="4.4" width="11.2" height="11.2" rx="1.5" transform="rotate(45 30 10)"/><circle class="done" cx="50" cy="10" r="6.6"/><circle class="done" cx="70" cy="10" r="6.6"/><circle class="done" cx="90" cy="10" r="6.6"/><circle class="done" cx="110" cy="10" r="6.6"/><circle class="done" cx="130" cy="10" r="6.6"/><circle class="done" cx="150" cy="10" r="6.6"/><circle class="done" cx="170" cy="10" r="6.6"/><circle class="done" cx="190" cy="10" r="6.6"/><circle class="done" cx="10" cy="30" r="6.6"/><circle class="done" cx="30" cy="30" r="6.6"/><circle class="done" cx="50" cy="30" r="6.6"/><circle class="done" cx="70" cy="30" r="6.6"/><circle class="done" cx="90" cy="30" r="6.6"/><circle class="done" cx="110" cy="30" r="6.6"/><circle class="done" cx="130" cy="30" r="6.6"/><circle class="done" cx="150" cy="30" r="6.6"/><circle class="done" cx="170" cy="30" r="6.6"/><circle class="done" cx="190" cy="30" r="6.6"/><circle class="done" cx="10" cy="50" r="6.6"/><circle class="done" cx="30" cy="50" r="6.6"/><circle class="done" cx="50" cy="50" r="6.6"/><circle class="done" cx="70" cy="50" r="6.6"/><circle class="done" cx="90" cy="50" r="6.6"/><circle class="done" cx="110" cy="50" r="6.6"/><circle class="done" cx="130" cy="50" r="6.6"/><circle class="done" cx="150" cy="50" r="6.6"/><circle class="done" cx="170" cy="50" r="6.6"/><circle class="done" cx="190" cy="50" r="6.6"/><circle class="done" cx="10" cy="70" r="6.6"/><circle class="done" cx="30" cy="70" r="6.6"/><circle class="done" cx="50" cy="70" r="6.6"/><circle class="done" cx="70" cy="70" r="6.6"/><circle class="done" cx="90" cy="70" r="6.6"/><circle class="done" cx="110" cy="70" r="6.6"/><circle class="done" cx="130" cy="70" r="6.6"/><circle class="done" cx="150" cy="70" r="6.6"/><circle class="now" cx="170" cy="70" r="6.6"/><circle class="now" cx="190" cy="70" r="6.6"/></svg></div><p>Block new use of the old system, send tickets (tasks) to the remaining teams, then <b>finish it yourself</b>.</p></li>
+      </ol>
+      <p class="bm-key" data-viz><span><svg viewBox="0 0 14 14" aria-hidden="true" class="bm-teams" style="margin:0"><rect class="old" x="2" y="2" width="10" height="10" rx="1.5" transform="rotate(45 7 7)"/></svg>hardest</span><span><svg viewBox="0 0 14 14" aria-hidden="true" class="bm-teams" style="margin:0"><circle class="now" cx="7" cy="7" r="6"/></svg>moved in this step</span><span><svg viewBox="0 0 14 14" aria-hidden="true" class="bm-teams" style="margin:0"><circle class="done" cx="7" cy="7" r="6"/></svg>moved before</span><span><svg viewBox="0 0 14 14" aria-hidden="true" class="bm-teams" style="margin:0"><circle class="old" cx="7" cy="7" r="6"/></svg>on the old system</span><span>Schematic: one mark, one team</span></p>
+      <p>Left to users, a move <b>“will never organically finish”</b> (<a href="https://abseil.io/resources/swe-book/html/ch15.html" target="_blank" rel="noopener">Hyrum Wright, <i>Software Engineering at Google</i>, 2020</a>).</p>
+      <p class="fw-limit"><span>Written for internal systems; customers also need notice, price and contract terms.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<div class="ps-band ps-band--cream fw-group" id="buy-partner-merge-measure" data-screen-label="Measure it"><div class="ps-inner">
+  <h2 class="ps-h2">Measure it</h2>
+  <p class="fw-why">Retention means customers stay. Here you see if the move drives them away.</p>
+  <div class="fw-grid">
+    <article class="fw-card" id="buy-partner-merge-stay" data-entry="Retention at the move">
+      <h3 class="fw-card__name">Retention at the move</h3>
+      <p class="fw-src"><a href="https://pure.tue.nl/ws/portalfiles/portal/301662597/1_s2.0_S0167811622000738_main.pdf" target="_blank" rel="noopener">Kocaman et al., <i>International Journal of Research in Marketing</i>, 2023</a></p>
+      <div class="fw-cols">
+        <div>
+          <p>Among 4,659 Benelux (Belgium, Netherlands, Luxembourg) customers of 30 enterprise software brands <span class="bm-nb">(2011–2016)</span>, <b>69% of moves</b> from on-premise (own servers) to cloud <b>stayed with the same brand</b>, against <span class="bm-nb">97–98%</span> in years without a move.</p>
+          <figure class="ps-bars bm-keep" data-viz><div class="ps-bars__row"><span>years without a move</span><span class="ps-bars__track"><span class="ps-bars__fill" style="--v:97%"></span></span><span class="ps-bars__v">97–98%</span></div><div class="ps-bars__row"><span>moves to cloud</span><span class="ps-bars__track"><span class="ps-bars__fill ps-bars__fill--no" style="--v:69%"></span></span><span class="ps-bars__v">69%</span></div><figcaption>Share that stayed with the same brand</figcaption></figure>
+        </div>
+        <div>
+          <p class="fw-formula"><span class="fw-ours">Our test</span>: recurring revenue (like subscriptions) of moved customers 3 and 12 months later ÷ before, against similar unmoved customers.</p>
+          <p>If moved customers lag, <b>pause the next wave</b>.</p>
+          <p class="fw-plain">Example (<span class="fw-ours">ours</span>): moved customers went from $100,000 to $90,000 (90%), unmoved ones kept 99%: pause.</p>
+        </div>
+      </div>
+      <p class="fw-limit"><span>Cloud moves, not mergers; customers chose when to move.</span></p>
+    </article>
+  </div>
+</div></div>
+
+<!-- from practice -->
+<div class="ps-band ps-band--cream2 fw-group" id="buy-partner-merge-practice" data-screen-label="From practice"><div class="ps-inner">
+  <h2 class="ps-h2">From practice</h2>
+  <p class="fw-why">What people who do this work say about it, in their own words.</p>
+  <div class="fw-voices is-3">
+    <figure class="fw-voice"><p class="fw-voice__head">Give customers a reason to move before you end support</p><p>This page sets the old product's end date first. Fugere starts with a reason to move, but says it is usually too weak. Ending support makes customers compare rivals, so symplr delays it; he gives no loss figures.</p><blockquote>“you are inviting your customers to pick their head up and look around in the market”</blockquote><figcaption><b>Brian Fugere, then Chief Product Officer at symplr</b> <a href="https://productinstitute.com/resources/podcast/merging-teams-and-technologies" target="_blank" rel="noopener">Product Thinking, October 2024</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Expect a bought product to slow down first</p><p>This page says buying can come first when speed decides. Crusson ran Statuspage's integration into Atlassian: new hiring steps, forecasts and long roadmaps interrupt the team. Cases differ, he says; Statuspage later became a huge success.</p><blockquote>“you don't expect the business to join and keep running at exactly the same pace, because going to be a big slowdown before it accelerates again”</blockquote><figcaption><b>Tanguy Crusson, Head of Jira Product Discovery, Atlassian</b> <a href="https://www.youtube.com/watch?v=cZqpqb5qR5A" target="_blank" rel="noopener">Lenny's Podcast, June 2024</a></figcaption></figure>
+    <figure class="fw-voice"><p class="fw-voice__head">Test a partner deal by hand before you build</p><p>DoorDash built an integration for a hotel chain and it flopped. Yandell says to try one site by hand first. That also shows who must care: here the franchise owners (independent operators), not only head office.</p><blockquote>“we should have gone out and tested this at one hotel”</blockquote><figcaption><b>Keith Yandell, corporate and business development lead, DoorDash</b> <a href="https://www.youtube.com/watch?v=tlCK9TuALtk" target="_blank" rel="noopener">Lenny's Podcast, February 2023</a></figcaption></figure>
+  </div>
+</div></div>
+
+<!-- /from practice -->
+<div class="ps-band ps-band--cream fw-group" id="buy-partner-merge-next" data-screen-label="Where to go next"><div class="ps-inner">
+  <h2 class="ps-h2">Where to go next</h2>
+  <ul class="fw-go" role="list"><li><a href="../business-case/index.html"><span>You need money for the route:</span><b><span aria-hidden="true">→ </span>Business case, forecast and budget.</b></a></li><li><a href="../supplier-shock/index.html"><span>You depend on a supplier:</span><b><span aria-hidden="true">→ </span>Supplier shocks and lock-in.</b></a></li></ul>
+  <div class="fw-more">
+    <p class="fw-more__t">More in “Build, run and connect”</p>
+    <ul class="fw-chips" role="list"><li><a href="../engineering-health/index.html">Debt, bugs, outages and rewrites</a></li><li><a href="../api-internal-data-products/index.html">APIs, internal tools, data products</a></li><li><a href="../ai-design-and-own-use/index.html">AI feature design and own use</a></li><li><a href="../supplier-shock/index.html">Supplier shocks and lock-in</a></li><li><a href="../index.html"><b>All 24 topics</b></a></li></ul>
+    <p class="fw-more__ai">Your AI can use this page too: type <code>Load PRO: commercial</code> and paste <a href="https://github.com/gtm-k/product-skill/blob/main/pro/commercial.md">pro/commercial.md</a>. <a href="../../pro/index.html">How it works</a></p>
+  </div>
+</div></div>
+</section>
+
+</main>
+<script type="application/json" id="ps-gloss-page">{"Contract": ["Pay for one defined thing", "You pay another company for one clearly described thing. Example: you pay a map company to show its maps in your app."], "Ally": ["Form an alliance", "Two independent companies share the work and the result. Example: a bank and an app maker build a payment app together."], "Acquire": ["Buy the whole company", "You then own its product, staff and customers, and also its problems."], "complex alliance": ["A wider partnership", "More people and more shared work than in a simple alliance. Example: both companies start a third company together."], "partial acquisition": ["Buying a part of a company", "You buy only some of its shares or one of its business units. Example: 30% of the shares."], "scoring table": ["Build–Partner–Buy table", "It gives build, partner and buy 1 to 5 points for speed, cost, control and more. The highest weighted total wins."], "Should Cost Model": ["Your own estimate of a fair cost", "You calculate what a service should cost before you see any offer. Then you notice a price that cannot be true."], "reseller": ["A company that sells products of others", "Example: an IT shop that sells your program to its own customers and keeps part of the price."], "direct orders": ["Orders without the reseller", "The customer buys from you, so the reseller loses the sale and may stop selling your product."], "pre-tax contract value": ["All the customer pays, before tax", "Example: a two-year contract at $10,000 a year has a value of $20,000."], "Private offer": ["A price for one customer", "You agree the price and terms with one customer; the store then shows them only to that customer."], "server image": ["A ready copy of a server", "The buyer starts this copy, with your software already installed, on a rented server."], "container": ["A package for software", "It holds a program and all it needs, so that the buyer can start it on their own servers."], "base rate": ["What usually happens", "The average result of many similar cases. Buyers of companies gained nothing on average, so your plan starts at zero."], "gains": ["Extra profit from the purchase", "A gain with a cause: closing one of two offices saves its rent. Without a cause: “we are stronger together.”"], "open-source": ["Code that anyone may use", "Its authors publish it, often free of charge. Its license says what you must do in return."], "license conflicts": ["Rules of use that clash", "Example: a free part demands that you publish your own code, but you want to keep that code secret."], "Absorption": ["One company takes in the other", "The bought company becomes part of yours. Example: its app closes and its customers move to your app."], "Symbiosis": ["Both keep their style and learn from each other", "At first both work as before and exchange skills. Later they grow together step by step."], "Preservation": ["Leave it as it is", "The bought company keeps its name, team and way of working. You help only with management."], "no significant overall effect": ["No clear difference in total", "The difference was so small that it can be chance."], "Solo roll": ["Change on one day", "Example: a shop sells its last old phone on Friday and starts with the new phone on Saturday."], "dual roll": ["Both on sale for a time", "Example: a shop sells the old and the new phone together for three months, then only the new one."], "Derisk": ["Remove the risk first", "Do the part that can go wrong first, so that you find the problems before most people move."], "few points of contact": ["Few people work with the partner", "Example: one small team on each side talks, not ten departments."], "codebases": ["The full code of software products", "One codebase is all the code behind one product or app."], "rework": ["Repair work on the code you buy", "Example: replacing a part that you may not use. Estimate the cost before you agree on the price."], "more likely to survive five years": ["A comparison, not points", "The article writes “12 percent more likely”. Invented example: if 50 of 100 build-only firms survived, that is 56, not 62."], "bids": ["Offers from suppliers", "Each supplier that wants the work writes what it will do and at what price."], "Procurement Act 2023": ["A UK law on public buying", "It sets how most UK public bodies buy, since February 2025. It matters only if you sell to or work for one."], "Enable": ["Make the move easy", "Build tools first. Example: a program moves 90 of 100 teams the same way; people help the 10 special ones."], "organically": ["By itself", "If you only ask users to move, some never do. Somebody must finish the move for them."]}</script>
+
+<footer class="ps-band--dark ps-footer">
+  <p class="ps-footer__stamp">Built from <a href="../../index.html">SKILL.md v5.0</a> · CC BY-SA 4.0</p>
+</footer>
+
+<script src="../../assets/site.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>

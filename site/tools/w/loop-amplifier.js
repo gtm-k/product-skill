@@ -98,8 +98,8 @@
     container.appendChild(head);
     var note = el("p", "tl-panel__note");
     note.appendChild(document.createTextNode(
-      "A loop's gain K decides whether it amplifies or just leaks. The math is symmetric; default to conversion, because more invites per user often lowers the accept rate."));
-    note.appendChild(el("span", "tl-illus", "worked example"));
+      "A loop's gain K decides whether it amplifies or just leaks. Invites and accept rate count the same; raise the accept rate first: more invites per user often lowers it."));
+    note.appendChild(el("span", "tl-illus", "illustrative example"));
     container.appendChild(note);
 
     // Acquisition
@@ -139,7 +139,7 @@
     ]);
     container.appendChild(trap);
 
-    var preset = el("button", "tl-preset", "Try the worked numbers");
+    var preset = el("button", "tl-preset", "Reset to the example");
     preset.type = "button";
     preset.addEventListener("click", function () {
       Object.keys(BOOK).forEach(function (k) { s[k] = BOOK[k]; });
